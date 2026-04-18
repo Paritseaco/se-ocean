@@ -18,6 +18,7 @@ const { _key, headline, items } = node;
 	<div class="container">
 		{headline && (
 			<header class="faq-header">
+				<p class="faq-kicker">Questions</p>
 				<h2 class="faq-headline">{headline}</h2>
 			</header>
 		)}
@@ -41,13 +42,21 @@ const { _key, headline, items } = node;
 
 <style>
 	.faq-header {
-		text-align: center;
 		margin-bottom: var(--spacing-4xl);
+	}
+
+	.faq-kicker {
+		margin-bottom: var(--spacing-sm);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
 	}
 
 	.faq-headline {
 		font-size: var(--font-size-3xl);
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.faq-list {
@@ -59,9 +68,9 @@ const { _key, headline, items } = node;
 	}
 
 	.faq-item {
-		background: var(--color-surface);
+		background: rgba(255, 253, 250, 0.8);
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius);
+		border-radius: var(--radius-lg);
 		overflow: hidden;
 		transition: border-color var(--transition-fast);
 	}
@@ -71,7 +80,7 @@ const { _key, headline, items } = node;
 	}
 
 	.faq-item[open] {
-		border-color: var(--color-primary-light);
+		border-color: var(--color-accent);
 	}
 
 	.faq-question {

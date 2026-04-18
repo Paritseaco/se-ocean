@@ -8,6 +8,7 @@ interface Props {
 			icon: string;
 			title: string;
 			description: string;
+			url?: string;
 		}>;
 	};
 }
@@ -15,7 +16,6 @@ interface Props {
 const { node } = Astro.props;
 const { _key, headline, subheadline, features } = node;
 
-// Map feature icon names to Phosphor icon names
 const iconMap: Record<string, string> = {
 	zap: "lightning",
 	shield: "shield-check",
@@ -36,19 +36,23 @@ const iconMap: Record<string, string> = {
 	<div class="container">
 		{(headline || subheadline) && (
 			<header class="features-header">
+				<p class="features-kicker">Core Services</p>
 				{headline && <h2 class="features-headline">{headline}</h2>}
 				{subheadline && <p class="features-subheadline">{subheadline}</p>}
 			</header>
 		)}
 		<div class="features-grid">
-			{features.map((feature) => (
-				<div class="feature-card">
-					<div class="feature-icon">
-						<i class={`ph ph-${iconMap[feature.icon] || "sparkle"}`} aria-hidden="true"></i>
+			{features.map((feature, index) => (
+				<a href={feature.url || "#"} class:list={["feature-card", { "feature-card-link": !!feature.url }]}>
+					<div class="feature-meta">
+						<div class="feature-icon">
+							<i class={`ph ph-${iconMap[feature.icon] || "sparkle"}`} aria-hidden="true"></i>
+						</div>
+						<span class="feature-index">{String(index + 1).padStart(2, "0")}</span>
 					</div>
 					<h3 class="feature-title">{feature.title}</h3>
 					<p class="feature-description">{feature.description}</p>
-				</div>
+				</a>
 			))}
 		</div>
 	</div>
@@ -56,14 +60,22 @@ const iconMap: Record<string, string> = {
 
 <style>
 	.features-header {
-		text-align: center;
-		max-width: var(--max-width);
+		max-width: 52rem;
 		margin: 0 auto var(--spacing-4xl);
+	}
+
+	.features-kicker {
+		margin-bottom: var(--spacing-sm);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
 	}
 
 	.features-headline {
 		font-size: var(--font-size-3xl);
-		font-weight: 800;
+		font-weight: 600;
 		margin-bottom: var(--spacing-md);
 	}
 
@@ -79,8 +91,11 @@ const iconMap: Record<string, string> = {
 	}
 
 	.feature-card {
+		display: block;
 		padding: var(--spacing-xl);
-		background: var(--color-surface);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(239, 231, 216, 0.35)),
+			var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
 		transition:
@@ -92,7 +107,18 @@ const iconMap: Record<string, string> = {
 	.feature-card:hover {
 		transform: translateY(-4px);
 		box-shadow: var(--shadow-lg);
-		border-color: var(--color-primary-light);
+		border-color: var(--color-accent);
+	}
+
+	.feature-card-link {
+		cursor: pointer;
+	}
+
+	.feature-meta {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: var(--spacing-lg);
 	}
 
 	.feature-icon {
@@ -102,10 +128,18 @@ const iconMap: Record<string, string> = {
 		align-items: center;
 		justify-content: center;
 		font-size: 1.5rem;
-		color: white;
-		background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+		color: var(--color-primary-dark);
+		background: linear-gradient(135deg, rgba(28, 59, 80, 0.14), rgba(162, 122, 66, 0.14));
 		border-radius: var(--radius);
-		margin-bottom: var(--spacing-lg);
+		border: 1px solid rgba(210, 204, 191, 0.9);
+	}
+
+	.feature-index {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--color-muted);
 	}
 
 	.feature-title {

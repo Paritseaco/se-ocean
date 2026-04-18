@@ -1,19 +1,7 @@
 ---
-import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
 import MarketingBlocks from "../components/MarketingBlocks.astro";
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact");
-
-try {
-	Astro.cache.set(cacheHint);
-} catch {}
-
-// Handle form submission
-// NOTE: This is demo code. For production, add:
-// - CSRF token validation
-// - Rate limiting (e.g., via Cloudflare or middleware)
-// - Actual email sending or webhook integration
 let formStatus: "idle" | "success" | "error" = "idle";
 let formMessage = "";
 
@@ -32,7 +20,6 @@ if (Astro.request.method === "POST") {
 			formStatus = "error";
 			formMessage = "Please enter a valid email address.";
 		} else {
-			// TODO: Replace with actual email/webhook integration
 			console.log("Contact form submission:", {
 				name,
 				email,
@@ -41,7 +28,7 @@ if (Astro.request.method === "POST") {
 			});
 			formStatus = "success";
 			formMessage =
-				"Thanks for reaching out! We'll get back to you within 24 hours.";
+				"Thank you. Your request has been received and can now be reviewed for structural scope.";
 		}
 	} catch {
 		formStatus = "error";
@@ -49,48 +36,60 @@ if (Astro.request.method === "POST") {
 	}
 }
 
-const pageContent = page?.data.content;
+const pageContent = [
+	{
+		_type: "marketing.hero",
+		_key: "contact-hero",
+		headline: "Request a structural diagnostic conversation",
+		subheadline:
+			"Begin with the operating condition, not with a generic sales inquiry. Describe the structural symptoms and the current pressure on the organisation.",
+		centered: true,
+	},
+] as any;
 ---
 
 <Base
 	title="Contact"
-	description="Have questions? Want a demo? We'd love to hear from you."
+	description="Request a structural diagnostic conversation with SE Ocean."
 >
-	{pageContent && <MarketingBlocks value={pageContent} />}
+	<MarketingBlocks value={pageContent} />
 
 	<section class="contact-form-section section">
 		<div class="container">
 			<div class="contact-grid">
 				<div class="contact-info">
-					<h2>Talk to our team</h2>
-					<p>Fill out the form and we'll be in touch within 24 hours.</p>
+					<h2>Begin with the structural condition</h2>
+					<p>
+						Share the operating symptoms, authority problems, or automation ambitions
+						you are facing. We will review the structural condition first.
+					</p>
 
 					<div class="contact-methods">
 						<div class="contact-method">
 							<div class="contact-icon">
-								<i class="ph ph-envelope" aria-hidden="true"></i>
+								<i class="ph ph-magnifying-glass" aria-hidden="true"></i>
 							</div>
 							<div class="contact-method-content">
-								<h4>Email</h4>
-								<a href="mailto:hello@acme.example">hello@acme.example</a>
+								<h4>What to send</h4>
+								<p>Describe the organisational friction, decision bottlenecks, or system instability you are observing.</p>
 							</div>
 						</div>
 						<div class="contact-method">
 							<div class="contact-icon">
-								<i class="ph ph-lifebuoy" aria-hidden="true"></i>
+								<i class="ph ph-clock-countdown" aria-hidden="true"></i>
 							</div>
 							<div class="contact-method-content">
-								<h4>Support</h4>
-								<a href="mailto:support@acme.example">support@acme.example</a>
+								<h4>Response</h4>
+								<p>Initial review is typically arranged after the request has been screened for scope and urgency.</p>
 							</div>
 						</div>
 						<div class="contact-method">
 							<div class="contact-icon">
-								<i class="ph ph-currency-dollar" aria-hidden="true"></i>
+								<i class="ph ph-shield-check" aria-hidden="true"></i>
 							</div>
 							<div class="contact-method-content">
-								<h4>Sales</h4>
-								<a href="mailto:sales@acme.example">sales@acme.example</a>
+								<h4>Confidentiality</h4>
+								<p>For sensitive situations, provide high-level facts only. Detailed review can follow under the appropriate engagement structure.</p>
 							</div>
 						</div>
 					</div>
@@ -101,10 +100,10 @@ const pageContent = page?.data.content;
 						formStatus === "success" ? (
 							<div class="form-success">
 								<div class="success-icon">✓</div>
-								<h3>Message Sent!</h3>
+								<h3>Request Received</h3>
 								<p>{formMessage}</p>
 								<a href="/contact" class="btn btn-secondary">
-									Send another message
+									Send another request
 								</a>
 							</div>
 						) : (
@@ -141,29 +140,29 @@ const pageContent = page?.data.content;
 								</div>
 
 								<div class="form-field">
-									<label for="company">Company</label>
+									<label for="company">Organisation</label>
 									<input
 										type="text"
 										id="company"
 										name="company"
-										placeholder="Your company"
+										placeholder="Organisation name"
 										autocomplete="organization"
 									/>
 								</div>
 
 								<div class="form-field">
-									<label for="message">Message *</label>
+									<label for="message">Structural condition *</label>
 									<textarea
 										id="message"
 										name="message"
 										required
-										rows="5"
-										placeholder="Tell us about your project or question..."
+										rows="6"
+										placeholder="Describe the structural issue, where authority or workflow is failing, and what outcomes you are trying to stabilise."
 									/>
 								</div>
 
 								<button type="submit" class="btn btn-primary btn-lg">
-									Send Message
+									Request Diagnostic Review
 								</button>
 							</form>
 						)
@@ -204,7 +203,7 @@ const pageContent = page?.data.content;
 
 	.contact-method {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--spacing-md);
 	}
 
@@ -215,13 +214,10 @@ const pageContent = page?.data.content;
 		align-items: center;
 		justify-content: center;
 		font-size: 1.25rem;
-		color: white;
-		background: linear-gradient(
-			135deg,
-			var(--color-primary),
-			var(--color-accent)
-		);
+		color: var(--color-primary-dark);
+		background: linear-gradient(135deg, rgba(28, 59, 80, 0.14), rgba(162, 122, 66, 0.14));
 		border-radius: var(--radius);
+		border: 1px solid rgba(210, 204, 191, 0.9);
 		flex-shrink: 0;
 	}
 
@@ -231,20 +227,17 @@ const pageContent = page?.data.content;
 		margin-bottom: var(--spacing-xs);
 	}
 
-	.contact-method-content a {
-		color: var(--color-primary);
-		font-size: var(--font-size-lg);
-	}
-
-	.contact-method-content a:hover {
-		text-decoration: underline;
+	.contact-method-content p {
+		color: var(--color-muted);
+		line-height: 1.65;
 	}
 
 	.contact-form-wrapper {
-		background: var(--color-surface);
+		background: rgba(255, 253, 250, 0.84);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
 		padding: var(--spacing-2xl);
+		box-shadow: var(--shadow);
 	}
 
 	.contact-form {
@@ -276,9 +269,9 @@ const pageContent = page?.data.content;
 		font-family: inherit;
 		font-size: var(--font-size-base);
 		color: var(--color-text);
-		background: var(--color-bg);
+		background: rgba(255, 255, 255, 0.7);
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-sm);
+		border-radius: var(--radius);
 		transition:
 			border-color var(--transition-fast),
 			box-shadow var(--transition-fast);
@@ -288,7 +281,7 @@ const pageContent = page?.data.content;
 	.form-field textarea:focus {
 		outline: none;
 		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+		box-shadow: 0 0 0 3px rgba(28, 59, 80, 0.08);
 	}
 
 	.form-field input::placeholder,
@@ -298,22 +291,16 @@ const pageContent = page?.data.content;
 
 	.form-field textarea {
 		resize: vertical;
-		min-height: 120px;
+		min-height: 140px;
 	}
 
 	.form-error {
 		padding: var(--spacing-md);
-		background: rgba(239, 68, 68, 0.1);
-		border: 1px solid rgba(239, 68, 68, 0.3);
-		border-radius: var(--radius-sm);
-		color: #dc2626;
+		background: rgba(185, 137, 40, 0.08);
+		border: 1px solid rgba(185, 137, 40, 0.24);
+		border-radius: var(--radius);
+		color: var(--color-primary-dark);
 		font-size: var(--font-size-sm);
-	}
-
-	@media (prefers-color-scheme: dark) {
-		.form-error {
-			color: #f87171;
-		}
 	}
 
 	.form-success {

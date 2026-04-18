@@ -22,13 +22,14 @@ const { headline, plans } = node;
 	<div class="container">
 		{headline && (
 			<header class="pricing-header">
+				<p class="pricing-kicker">Engagement Models</p>
 				<h2 class="pricing-headline">{headline}</h2>
 			</header>
 		)}
 		<div class="pricing-grid">
 			{plans.map((plan) => (
 				<div class:list={["pricing-card", { "pricing-highlighted": plan.highlighted }]}>
-					{plan.highlighted && <div class="pricing-badge">Most popular</div>}
+					{plan.highlighted && <div class="pricing-badge">Recommended starting point</div>}
 					<div class="pricing-plan-header">
 						<h3 class="pricing-name">{plan.name}</h3>
 						<div class="pricing-price">
@@ -63,13 +64,21 @@ const { headline, plans } = node;
 
 <style>
 	.pricing-header {
-		text-align: center;
 		margin-bottom: var(--spacing-2xl);
+	}
+
+	.pricing-kicker {
+		margin-bottom: var(--spacing-sm);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
 	}
 
 	.pricing-headline {
 		font-size: var(--font-size-3xl);
-		font-weight: 800;
+		font-weight: 600;
 	}
 
 	.pricing-grid {
@@ -82,7 +91,9 @@ const { headline, plans } = node;
 	.pricing-card {
 		position: relative;
 		padding: var(--spacing-xl);
-		background: var(--color-surface);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(239, 231, 216, 0.32)),
+			var(--color-surface);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
 		display: flex;
@@ -91,8 +102,8 @@ const { headline, plans } = node;
 	}
 
 	.pricing-highlighted {
-		background: var(--color-bg);
-		border-color: var(--color-primary);
+		background: rgba(255, 253, 250, 0.92);
+		border-color: var(--color-accent);
 		box-shadow: var(--shadow-xl);
 		transform: scale(1.02);
 	}
@@ -105,13 +116,12 @@ const { headline, plans } = node;
 		padding: var(--spacing-xs) var(--spacing-md);
 		font-size: var(--font-size-xs);
 		font-weight: 600;
-		color: white;
+		color: #fffdfa;
 		background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
 		border-radius: var(--radius-full);
 	}
 
 	.pricing-plan-header {
-		text-align: center;
 		padding-bottom: var(--spacing-lg);
 		border-bottom: 1px solid var(--color-border);
 	}
@@ -125,14 +135,13 @@ const { headline, plans } = node;
 	.pricing-price {
 		display: flex;
 		align-items: baseline;
-		justify-content: center;
 		gap: var(--spacing-xs);
 		margin-bottom: var(--spacing-sm);
 	}
 
 	.pricing-amount {
 		font-size: var(--font-size-4xl);
-		font-weight: 800;
+		font-weight: 600;
 		letter-spacing: -0.03em;
 	}
 

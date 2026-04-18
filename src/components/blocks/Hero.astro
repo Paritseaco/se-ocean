@@ -16,6 +16,7 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 
 <section class:list={["hero", { "hero-centered": centered, "hero-with-image": !!image }]}>
 	<div class="hero-content">
+		<p class="hero-kicker">Structural Examination Ocean</p>
 		<h1 class="hero-headline">{headline}</h1>
 		{subheadline && <p class="hero-subheadline">{subheadline}</p>}
 		{(primaryCta || secondaryCta) && (
@@ -39,7 +40,31 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 		</div>
 	) : !centered && (
 		<div class="hero-visual" aria-hidden="true">
-			<img src="/hero-visual.svg" alt="" width="800" height="800" />
+			<div class="hero-panel">
+				<div class="hero-panel-row">
+					<span class="hero-panel-label">Authority</span>
+					<span class="hero-panel-value">Mapped</span>
+				</div>
+				<div class="hero-panel-row">
+					<span class="hero-panel-label">Responsibility</span>
+					<span class="hero-panel-value">Aligned</span>
+				</div>
+				<div class="hero-panel-row">
+					<span class="hero-panel-label">Workflow</span>
+					<span class="hero-panel-value">Tested</span>
+				</div>
+				<div class="hero-panel-row">
+					<span class="hero-panel-label">Automation</span>
+					<span class="hero-panel-value">Validated</span>
+				</div>
+			</div>
+			<div class="hero-diagram">
+				<div class="hero-node hero-node-primary">Diagnosis</div>
+				<div class="hero-node">Transformation</div>
+				<div class="hero-node">Automation</div>
+				<div class="hero-node">Performance</div>
+				<div class="hero-node hero-node-accent">Intervention</div>
+			</div>
 		</div>
 	)}
 </section>
@@ -50,7 +75,7 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 		margin: 0 auto;
 		padding: var(--spacing-4xl) var(--spacing-lg);
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: 1.15fr 0.85fr;
 		gap: var(--spacing-2xl);
 		align-items: center;
 	}
@@ -78,21 +103,27 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 		max-width: 560px;
 	}
 
+	.hero-kicker {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		color: var(--color-accent);
+	}
+
 	.hero-headline {
 		font-size: var(--font-size-5xl);
-		font-weight: 800;
-		line-height: 1.1;
-		letter-spacing: -0.03em;
-		background: linear-gradient(135deg, var(--color-text) 0%, var(--color-muted) 100%);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
+		font-weight: 600;
+		line-height: 0.98;
+		letter-spacing: -0.05em;
+		max-width: 12ch;
 	}
 
 	.hero-subheadline {
 		font-size: var(--font-size-xl);
 		line-height: 1.6;
 		color: var(--color-muted);
+		max-width: 42rem;
 	}
 
 	.hero-actions {
@@ -119,21 +150,84 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 		background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-accent-light) 100%);
 		border-radius: var(--radius-lg);
 		z-index: -1;
-		opacity: 0.3;
+		opacity: 0.22;
 		filter: blur(20px);
 	}
 
-	/* Hero visual (external SVG image) */
 	.hero-visual {
 		position: relative;
 		width: 100%;
-		max-width: 550px;
+		max-width: 580px;
 		justify-self: center;
+		display: grid;
+		gap: var(--spacing-lg);
 	}
 
-	.hero-visual img {
-		width: 100%;
-		height: auto;
+	.hero-panel,
+	.hero-diagram {
+		background: rgba(251, 248, 241, 0.82);
+		border: 1px solid rgba(210, 204, 191, 0.95);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow);
+		backdrop-filter: blur(10px);
+	}
+
+	.hero-panel {
+		padding: var(--spacing-lg);
+		display: grid;
+		gap: 0.9rem;
+	}
+
+	.hero-panel-row {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding-bottom: 0.85rem;
+		border-bottom: 1px solid rgba(210, 204, 191, 0.8);
+	}
+
+	.hero-panel-row:last-child {
+		padding-bottom: 0;
+		border-bottom: none;
+	}
+
+	.hero-panel-label {
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+	}
+
+	.hero-panel-value {
+		font-family: var(--font-display);
+		font-size: var(--font-size-lg);
+		color: var(--color-primary-dark);
+	}
+
+	.hero-diagram {
+		padding: var(--spacing-xl);
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-md);
+	}
+
+	.hero-node {
+		padding: 1rem 1.15rem;
+		border-radius: var(--radius);
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(239, 231, 216, 0.7));
+		border: 1px solid rgba(210, 204, 191, 0.9);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		color: var(--color-primary-dark);
+	}
+
+	.hero-node-primary {
+		background: linear-gradient(180deg, rgba(28, 59, 80, 0.12), rgba(28, 59, 80, 0.04));
+	}
+
+	.hero-node-accent {
+		background: linear-gradient(180deg, rgba(162, 122, 66, 0.18), rgba(162, 122, 66, 0.06));
 	}
 
 	@media (max-width: 1024px) {
@@ -145,6 +239,7 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 
 		.hero-headline {
 			font-size: var(--font-size-4xl);
+			max-width: none;
 		}
 
 		.hero-subheadline {
@@ -162,6 +257,12 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 		.hero-image,
 		.hero-visual {
 			order: -1;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.hero-diagram {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

@@ -1,0 +1,88 @@
+---
+import Base from "../layouts/Base.astro";
+import MarketingBlocks from "../components/MarketingBlocks.astro";
+
+const pageContent = [
+	{
+		_type: "marketing.hero",
+		_key: "approach-hero",
+		headline: "Approach and engagement models",
+		subheadline:
+			"Each engagement begins from the organisational condition itself, not from a preselected tool, vendor framework, or transformation fashion.",
+		centered: true,
+	},
+	{
+		_type: "marketing.pricing",
+		_key: "approach-models",
+		headline: "Choose the mode that matches the structural condition",
+		plans: [
+			{
+				name: "Diagnosis",
+				price: "Initial",
+				description: "For organisations needing structural examination before action.",
+				features: [
+					"Authority and responsibility review",
+					"Workflow and decision-path analysis",
+					"Structural risk mapping",
+					"Diagnostic recommendations",
+				],
+				cta: { label: "Request Diagnostic", url: "/contact" },
+				highlighted: true,
+			},
+			{
+				name: "Transformation",
+				price: "Scoped",
+				description: "For redesign after the structural condition has been clarified.",
+				features: [
+					"Redesign of operating structure",
+					"Alignment of authority and execution",
+					"Automation-readiness logic",
+					"Implementation framing",
+				],
+				cta: { label: "Discuss Transformation", url: "/contact" },
+			},
+			{
+				name: "Intervention",
+				price: "Urgent",
+				description: "For unstable or exception-state organisations requiring immediate structural entry.",
+				features: [
+					"Rapid situation review",
+					"Stabilisation priorities",
+					"Critical authority clarification",
+					"Intervention pathway",
+				],
+				cta: { label: "Request Immediate Review", url: "/contact" },
+			},
+		],
+	},
+	{
+		_type: "marketing.faq",
+		_key: "approach-faq",
+		headline: "Engagement questions",
+		items: [
+			{
+				question: "Are these fixed-price packages?",
+				answer:
+					"No. They are engagement models. Final scope depends on the organisational condition, urgency, and level of structural complexity.",
+			},
+			{
+				question: "Can automation begin immediately?",
+				answer:
+					"Only if the structural logic is already sound. Otherwise automation should follow diagnosis, not replace it.",
+			},
+			{
+				question: "How do we know whether we need diagnosis or intervention?",
+				answer:
+					"If the organisation is unstable, blocked, or in an exception state, intervention may be necessary. Otherwise diagnosis is the usual starting point.",
+			},
+		],
+	},
+] as any;
+---
+
+<Base
+	title="Approach"
+	description="Engagement models for diagnosis, transformation, automation architecture, and structural intervention."
+>
+	<MarketingBlocks value={pageContent} />
+</Base>

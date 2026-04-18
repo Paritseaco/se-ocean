@@ -1,51 +1,125 @@
 ---
-import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
 import MarketingBlocks from "../components/MarketingBlocks.astro";
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", "home");
-
-try {
-	Astro.cache.set(cacheHint);
-} catch {}
-
-const pageTitle = page?.data.title;
-const pageContent = page?.data.content;
+const pageContent = [
+	{
+		_type: "marketing.hero",
+		_key: "hero",
+		headline: "Architecting the infrastructure for autonomous organisations",
+		subheadline:
+			"SE Ocean examines whether authority, responsibility, workflow, and operational systems are structurally coherent before transformation, automation, or scaling begins.",
+		primaryCta: { label: "Request Structural Diagnostic", url: "/contact" },
+		secondaryCta: { label: "View Our Approach", url: "/approach" },
+	},
+	{
+		_type: "marketing.features",
+		_key: "services",
+		headline: "Structural work begins where operational noise begins",
+		subheadline:
+			"SE Ocean addresses organisations whose performance problems are not behavioural at root, but structural.",
+		features: [
+			{
+				icon: "shield",
+				title: "Diagnosis",
+				description:
+					"Structural examination of authority, decision flow, accountability, and organisational coherence.",
+				url: "/diagnosis",
+			},
+			{
+				icon: "users",
+				title: "Transformation",
+				description:
+					"Redesigning the organisation so authority, execution, and responsibility align without constant managerial intervention.",
+				url: "/transformation",
+			},
+			{
+				icon: "code",
+				title: "Automation Architecture",
+				description:
+					"Designing automation only after the operating logic has been validated structurally.",
+				url: "/automation",
+			},
+			{
+				icon: "chart",
+				title: "Performance Systems",
+				description:
+					"Governance and measurement systems that preserve structural alignment over time.",
+				url: "/performance",
+			},
+			{
+				icon: "clock",
+				title: "Intervention",
+				description:
+					"Rapid structural entry when the organisation has entered an unstable or exception state.",
+				url: "/intervention",
+			},
+			{
+				icon: "globe",
+				title: "Single-Authority Review",
+				description:
+					"A non-fragmented analytical approach that avoids consensus drift and focuses on institutional clarity.",
+				url: "/approach",
+			},
+		],
+	},
+	{
+		_type: "marketing.testimonials",
+		_key: "signals",
+		headline: "What organisations usually experience before structural examination",
+		testimonials: [
+			{
+				quote:
+					"Our executive team was carrying operational decisions that should never have reached that level.",
+				author: "Operating Lead",
+				role: "Industrial Group",
+			},
+			{
+				quote:
+					"Every automation attempt increased friction because the underlying authority model was never resolved.",
+				author: "Transformation Sponsor",
+				role: "Regional Enterprise",
+			},
+			{
+				quote:
+					"The issue was not motivation. The issue was that responsibility and control had never been structurally aligned.",
+				author: "Founder",
+				role: "Growth-stage Organisation",
+			},
+		],
+	},
+	{
+		_type: "marketing.faq",
+		_key: "questions",
+		headline: "Questions leaders ask before engagement",
+		items: [
+			{
+				question: "When is structural diagnosis necessary?",
+				answer:
+					"When decisions escalate too high, meetings substitute for authority, automation compounds confusion, or execution depends on continuous managerial correction.",
+			},
+			{
+				question: "Does SE Ocean begin with tools or reorganisation plans?",
+				answer:
+					"No. The starting point is examination of the structure itself. Tooling and redesign only follow once the operating condition has been assessed.",
+			},
+			{
+				question: "Is this only for organisations in crisis?",
+				answer:
+					"No. Intervention is one path, but many engagements begin before collapse, when the organisation needs structural clarity prior to transformation or scale.",
+			},
+			{
+				question: "What should an initial request include?",
+				answer:
+					"A concise description of the organisational symptoms, where authority or workflow appears unstable, and what decision or transformation pressure currently exists.",
+			},
+		],
+	},
+] as any;
 ---
 
 <Base
-	title={pageTitle !== "Home" ? pageTitle : undefined}
-	description="Build products people actually want. The all-in-one platform for modern teams."
+	description="SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally sound before transformation, automation, or scale."
 >
-	{
-		pageContent ? (
-			<MarketingBlocks value={pageContent} />
-		) : (
-			<div class="empty-state">
-				<h1>Welcome to Acme</h1>
-				<p>Edit the home page content in the admin to get started.</p>
-				<a href="/_emdash/admin" class="btn btn-primary">
-					Open Admin
-				</a>
-			</div>
-		)
-	}
+	<MarketingBlocks value={pageContent} />
 </Base>
-
-<style>
-	.empty-state {
-		text-align: center;
-		padding: var(--spacing-5xl) var(--spacing-lg);
-		max-width: var(--max-width);
-		margin: 0 auto;
-	}
-
-	.empty-state h1 {
-		margin-bottom: var(--spacing-md);
-	}
-
-	.empty-state p {
-		color: var(--color-muted);
-		margin-bottom: var(--spacing-xl);
-	}
-</style>

@@ -2,16 +2,14 @@
 	"$schema": "https://emdashcms.com/seed.schema.json",
 	"version": "1",
 	"meta": {
-		"name": "Marketing Starter",
-		"description": "A conversion-focused marketing site with landing pages",
-		"author": "EmDash"
+		"name": "SE Ocean",
+		"description": "Structural examination and institutional redesign site",
+		"author": "SE Ocean"
 	},
-
 	"settings": {
-		"title": "Acme",
-		"tagline": "Build products people actually want"
+		"title": "SE Ocean",
+		"tagline": "Architecting the infrastructure for autonomous organisations"
 	},
-
 	"collections": [
 		{
 			"slug": "pages",
@@ -33,19 +31,18 @@
 			]
 		}
 	],
-
 	"menus": [
 		{
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "Features", "url": "/#features" },
-				{ "type": "custom", "label": "Pricing", "url": "/pricing" },
+				{ "type": "custom", "label": "Services", "url": "/#services" },
+				{ "type": "custom", "label": "Approach", "url": "/approach" },
+				{ "type": "custom", "label": "Questions", "url": "/#questions" },
 				{ "type": "custom", "label": "Contact", "url": "/contact" }
 			]
 		}
 	],
-
 	"content": {
 		"pages": [
 			{
@@ -58,94 +55,91 @@
 						{
 							"_type": "marketing.hero",
 							"_key": "hero",
-							"headline": "Build products people actually want",
-							"subheadline": "The all-in-one platform for modern teams. Ship faster, collaborate better, and focus on what matters.",
-							"primaryCta": { "label": "Start Free Trial", "url": "/signup" },
-							"secondaryCta": { "label": "Watch Demo", "url": "/demo" }
+							"headline": "Architecting the infrastructure for autonomous organisations",
+							"subheadline": "SE Ocean examines whether authority, responsibility, workflow, and operational systems are structurally coherent before transformation, automation, or scaling begins.",
+							"primaryCta": { "label": "Request Structural Diagnostic", "url": "/contact" },
+							"secondaryCta": { "label": "View Our Approach", "url": "/approach" }
 						},
 						{
 							"_type": "marketing.features",
-							"_key": "features",
-							"headline": "Everything you need to ship",
-							"subheadline": "Powerful features that help your team move faster without sacrificing quality.",
+							"_key": "services",
+							"headline": "Structural work begins where operational noise begins",
+							"subheadline": "The site should feel less like a software pitch and more like a disciplined institutional review. These are the service lines that frame that experience.",
 							"features": [
 								{
-									"icon": "zap",
-									"title": "Lightning Fast",
-									"description": "Built for speed from the ground up. Your team will notice the difference from day one."
-								},
-								{
 									"icon": "shield",
-									"title": "Enterprise Security",
-									"description": "SOC 2 compliant with end-to-end encryption. Your data stays yours."
+									"title": "Diagnosis",
+									"description": "Structural examination of authority, decision flow, accountability, and organisational coherence."
 								},
 								{
 									"icon": "users",
-									"title": "Team Collaboration",
-									"description": "Real-time collaboration features that make working together feel effortless."
-								},
-								{
-									"icon": "chart",
-									"title": "Powerful Analytics",
-									"description": "Understand how your team works with detailed insights and reporting."
+									"title": "Transformation",
+									"description": "Redesigning the organisation so authority, execution, and responsibility align without constant managerial intervention."
 								},
 								{
 									"icon": "code",
-									"title": "Developer Friendly",
-									"description": "A robust API and CLI tools that integrate with your existing workflow."
+									"title": "Automation Architecture",
+									"description": "Designing automation only after the operating logic has been validated structurally."
+								},
+								{
+									"icon": "chart",
+									"title": "Performance Systems",
+									"description": "Governance and measurement systems that preserve structural alignment over time."
+								},
+								{
+									"icon": "clock",
+									"title": "Intervention",
+									"description": "Rapid structural entry when the organisation has entered an unstable or exception state."
 								},
 								{
 									"icon": "globe",
-									"title": "Global Scale",
-									"description": "Deployed to edge locations worldwide. Fast for everyone, everywhere."
+									"title": "Single-Authority Review",
+									"description": "A non-fragmented analytical approach that avoids consensus drift and focuses on institutional clarity."
 								}
 							]
 						},
 						{
 							"_type": "marketing.testimonials",
-							"_key": "testimonials",
-							"headline": "Trusted by teams everywhere",
+							"_key": "signals",
+							"headline": "What organisations usually experience before structural examination",
 							"testimonials": [
 								{
-									"quote": "We cut our deployment time by 80%. The team actually enjoys shipping now.",
-									"author": "Sarah Chen",
-									"role": "CTO",
-									"company": "Streamline"
+									"quote": "Our executive team was carrying operational decisions that should never have reached that level.",
+									"author": "Operating Lead",
+									"role": "Industrial Group"
 								},
 								{
-									"quote": "The best developer experience I've used. Everything just works the way you'd expect.",
-									"author": "Marcus Johnson",
-									"role": "Lead Engineer",
-									"company": "Volt Labs"
+									"quote": "Every automation attempt increased friction because the underlying authority model was never resolved.",
+									"author": "Transformation Sponsor",
+									"role": "Regional Enterprise"
 								},
 								{
-									"quote": "Finally, a tool that doesn't get in the way. Our team is more productive than ever.",
-									"author": "Elena Rodriguez",
-									"role": "VP Engineering",
-									"company": "Nexus"
+									"quote": "The issue was not motivation. The issue was that responsibility and control had never been structurally aligned.",
+									"author": "Founder",
+									"role": "Growth-stage Organisation"
 								}
 							]
 						},
 						{
 							"_type": "marketing.faq",
-							"_key": "faq",
-							"headline": "Frequently asked questions",
+							"_key": "questions",
+							"headline": "Questions leaders ask before engagement",
 							"items": [
 								{
-									"question": "How long does setup take?",
-									"answer": "Most teams are up and running in under 15 minutes. Our onboarding wizard guides you through connecting your existing tools and inviting your team."
+									"question": "When is structural diagnosis necessary?",
+									"answer": "When decisions escalate too high, meetings substitute for authority, automation compounds confusion, or execution depends on continuous managerial correction."
 								},
 								{
-									"question": "Can I migrate from my current tool?",
-									"answer": "Yes. We have built-in importers for all major platforms, and our support team can help with custom migrations for larger teams."
+									"question": "Does SE Ocean begin with tools or reorganisation plans?",
+									"answer": "No. The starting point is examination of the structure itself. Tooling and redesign only follow once the operating condition has been assessed."
 								},
 								{
-									"question": "What kind of support do you offer?",
-									"answer": "All plans include email support with a 24-hour response time. Pro and Enterprise plans include priority support with dedicated account managers."
+									"question": "Is this only for organisations in crisis?",
+									"answer": "No. Intervention is one path, but many engagements begin before collapse, when the organisation needs structural clarity prior to transformation or scale."
 								},
 								{
-									"question": "Is there a free trial?",
-									"answer": "Yes, all plans come with a 14-day free trial. No credit card required. You can upgrade, downgrade, or cancel at any time."
+									"question": "What should an initial request include?",
+									"answer": "A concise description of the organisational symptoms, where authority or workflow appears unstable, and what decision or transformation pressure currently exists."
 								}
 							]
 						}
@@ -153,85 +147,79 @@
 				}
 			},
 			{
-				"id": "pricing",
-				"slug": "pricing",
+				"id": "approach",
+				"slug": "approach",
 				"status": "published",
 				"data": {
-					"title": "Pricing",
+					"title": "Engagement Models",
 					"content": [
 						{
 							"_type": "marketing.hero",
-							"_key": "pricing-hero",
-							"headline": "Simple, transparent pricing",
-							"subheadline": "No hidden fees. No surprises. Start free and scale as you grow.",
+							"_key": "approach-hero",
+							"headline": "Approach and engagement models",
+							"subheadline": "Each engagement begins from the organisational condition itself, not from a preselected tool, vendor framework, or transformation fashion.",
 							"centered": true
 						},
 						{
 							"_type": "marketing.pricing",
-							"_key": "pricing-plans",
+							"_key": "approach-plans",
+							"headline": "Choose the mode that matches the structural condition",
 							"plans": [
 								{
-									"name": "Starter",
-									"price": "$0",
-									"period": "/month",
-									"description": "Perfect for trying things out",
+									"name": "Diagnosis",
+									"price": "Initial",
+									"description": "For organisations needing structural examination before action.",
 									"features": [
-										"Up to 3 team members",
-										"5 projects",
-										"Basic analytics",
-										"Community support",
-										"1GB storage"
+										"Authority and responsibility review",
+										"Workflow and decision-path analysis",
+										"Structural risk mapping",
+										"Diagnostic recommendations"
 									],
-									"cta": { "label": "Get Started", "url": "/signup" }
-								},
-								{
-									"name": "Pro",
-									"price": "$29",
-									"period": "/user/month",
-									"description": "For growing teams",
-									"features": [
-										"Unlimited team members",
-										"Unlimited projects",
-										"Advanced analytics",
-										"Priority support",
-										"100GB storage",
-										"Custom integrations",
-										"API access"
-									],
-									"cta": { "label": "Start Free Trial", "url": "/signup?plan=pro" },
+									"cta": { "label": "Request Diagnostic", "url": "/contact" },
 									"highlighted": true
 								},
 								{
-									"name": "Enterprise",
-									"price": "Custom",
-									"description": "For large organizations",
+									"name": "Transformation",
+									"price": "Scoped",
+									"description": "For redesign after the structural condition has been clarified.",
 									"features": [
-										"Everything in Pro",
-										"Dedicated support",
-										"Custom contracts",
-										"SLA guarantee",
-										"Unlimited storage"
+										"Redesign of operating structure",
+										"Alignment of authority and execution",
+										"Automation-readiness logic",
+										"Implementation framing"
 									],
-									"cta": { "label": "Contact Sales", "url": "/contact" }
+									"cta": { "label": "Discuss Transformation", "url": "/contact" }
+								},
+								{
+									"name": "Intervention",
+									"price": "Urgent",
+									"description": "For unstable or exception-state organisations requiring immediate structural entry.",
+									"features": [
+										"Rapid situation review",
+										"Stabilisation priorities",
+										"Critical authority clarification",
+										"Intervention pathway"
+									],
+									"cta": { "label": "Request Immediate Review", "url": "/contact" }
 								}
 							]
 						},
 						{
 							"_type": "marketing.faq",
-							"_key": "pricing-faq",
-							"headline": "Pricing FAQ",
+							"_key": "approach-faq",
+							"headline": "Engagement questions",
 							"items": [
 								{
-									"question": "Can I change plans later?",
-									"answer": "Yes, you can upgrade or downgrade at any time. Changes take effect immediately and we'll prorate your billing."
+									"question": "Are these fixed-price packages?",
+									"answer": "No. They are engagement models. Final scope depends on the organisational condition, urgency, and level of structural complexity."
 								},
 								{
-									"question": "What payment methods do you accept?",
-									"answer": "We accept all major credit cards, and Enterprise customers can pay via invoice with NET 30 terms."
+									"question": "Can automation begin immediately?",
+									"answer": "Only if the structural logic is already sound. Otherwise automation should follow diagnosis, not replace it."
 								},
 								{
-									"question": "Is there a discount for annual billing?",
-									"answer": "Yes, annual plans receive a 20% discount compared to monthly billing."
+									"question": "How do we know whether we need diagnosis or intervention?",
+									"answer": "If the organisation is unstable, blocked, or in an exception state, intervention may be necessary. Otherwise diagnosis is the usual starting point."
 								}
 							]
 						}
@@ -248,8 +236,8 @@
 						{
 							"_type": "marketing.hero",
 							"_key": "contact-hero",
-							"headline": "Get in touch",
-							"subheadline": "Have questions? Want a demo? We'd love to hear from you.",
+							"headline": "Request a structural diagnostic conversation",
+							"subheadline": "Begin with the operating condition, not with a generic sales inquiry. Describe the structural symptoms and the current pressure on the organisation.",
 							"centered": true
 						}
 					]

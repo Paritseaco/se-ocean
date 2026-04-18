@@ -1,0 +1,273 @@
+---
+import Base from "../layouts/Base.astro";
+import type { ServiceDetail } from "../data/services";
+
+interface Props {
+	service: ServiceDetail;
+}
+
+const { service } = Astro.props;
+---
+
+<Base title={service.title} description={service.metaDescription}>
+	<section class="service-hero">
+		<div class="container service-hero-inner">
+			<div class="service-copy">
+				<p class="service-kicker">{service.kicker}</p>
+				<h1>{service.title}</h1>
+				<p class="service-summary">{service.summary}</p>
+				<p class="service-intro">{service.intro}</p>
+				<div class="service-actions">
+					<a href="/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
+					<a href="/approach" class="btn btn-secondary btn-lg">View Engagement Models</a>
+				</div>
+			</div>
+			<aside class="service-panel">
+				<p class="service-panel-label">{service.problemTitle}</p>
+				<p class="service-panel-text">{service.problem}</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="service-body section">
+		<div class="container service-grid">
+			<section class="service-section">
+				<p class="service-section-kicker">{service.outcomesTitle}</p>
+				<ul class="service-list">
+					{service.outcomes.map((item) => <li>{item}</li>)}
+				</ul>
+			</section>
+
+			<section class="service-section">
+				<p class="service-section-kicker">{service.scopeTitle}</p>
+				<ul class="service-list">
+					{service.scope.map((item) => <li>{item}</li>)}
+				</ul>
+			</section>
+		</div>
+	</section>
+
+	<section class="service-signals section">
+		<div class="container">
+			<header class="signals-header">
+				<p class="signals-kicker">{service.signalsTitle}</p>
+				<h2>Organisational signals that usually point here</h2>
+			</header>
+			<div class="signals-grid">
+				{service.signals.map((signal, index) => (
+					<article class="signal-card">
+						<p class="signal-index">{String(index + 1).padStart(2, "0")}</p>
+						<p class="signal-text">{signal}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="service-cta section">
+		<div class="container service-cta-inner">
+			<div>
+				<p class="service-cta-kicker">Next Step</p>
+				<h2>Start with the structural condition</h2>
+				<p class="service-cta-text">
+					Describe the current friction, authority problem, or transformation pressure.
+					We can determine whether {service.title.toLowerCase()} is the right entry point.
+				</p>
+			</div>
+			<a href="/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.service-hero {
+		padding: var(--spacing-4xl) 0 var(--spacing-2xl);
+	}
+
+	.service-hero-inner {
+		display: grid;
+		grid-template-columns: 1.15fr 0.85fr;
+		gap: var(--spacing-2xl);
+		align-items: start;
+	}
+
+	.service-copy {
+		max-width: 48rem;
+	}
+
+	.service-kicker,
+	.service-section-kicker,
+	.signals-kicker,
+	.service-cta-kicker {
+		margin-bottom: var(--spacing-sm);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
+	}
+
+	.service-summary {
+		margin-top: var(--spacing-lg);
+		font-size: var(--font-size-xl);
+		line-height: 1.5;
+		color: var(--color-primary-dark);
+		max-width: 38rem;
+	}
+
+	.service-intro {
+		margin-top: var(--spacing-lg);
+		font-size: var(--font-size-lg);
+		line-height: 1.75;
+		color: var(--color-muted);
+		max-width: 40rem;
+	}
+
+	.service-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--spacing-md);
+		margin-top: var(--spacing-xl);
+	}
+
+	.service-panel {
+		padding: var(--spacing-xl);
+		background: rgba(255, 253, 250, 0.82);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow);
+	}
+
+	.service-panel-label {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.service-panel-text {
+		font-size: var(--font-size-lg);
+		line-height: 1.7;
+		color: var(--color-text);
+	}
+
+	.service-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--spacing-xl);
+	}
+
+	.service-section {
+		padding: var(--spacing-xl);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(239, 231, 216, 0.35)),
+			var(--color-surface);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	.service-list {
+		list-style: none;
+		display: grid;
+		gap: var(--spacing-md);
+	}
+
+	.service-list li {
+		padding-left: 1.5rem;
+		position: relative;
+		color: var(--color-text);
+		line-height: 1.7;
+	}
+
+	.service-list li::before {
+		content: "";
+		position: absolute;
+		top: 0.7rem;
+		left: 0;
+		width: 0.55rem;
+		height: 0.55rem;
+		border-radius: 50%;
+		background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+	}
+
+	.service-signals {
+		background:
+			linear-gradient(180deg, rgba(16, 39, 54, 0.04), rgba(16, 39, 54, 0)),
+			var(--color-surface);
+	}
+
+	.signals-header {
+		margin-bottom: var(--spacing-2xl);
+		max-width: 46rem;
+	}
+
+	.signals-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: var(--spacing-xl);
+	}
+
+	.signal-card {
+		padding: var(--spacing-xl);
+		background: rgba(255, 253, 250, 0.82);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+	}
+
+	.signal-index {
+		margin-bottom: var(--spacing-md);
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		color: var(--color-muted);
+	}
+
+	.signal-text {
+		font-size: var(--font-size-lg);
+		line-height: 1.65;
+		color: var(--color-text);
+	}
+
+	.service-cta-inner {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: var(--spacing-xl);
+		padding: var(--spacing-2xl);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: rgba(255, 253, 250, 0.82);
+		box-shadow: var(--shadow);
+	}
+
+	.service-cta-text {
+		margin-top: var(--spacing-md);
+		max-width: 42rem;
+		color: var(--color-muted);
+		line-height: 1.7;
+	}
+
+	@media (max-width: 960px) {
+		.service-hero-inner,
+		.service-grid,
+		.signals-grid,
+		.service-cta-inner {
+			grid-template-columns: 1fr;
+			display: grid;
+		}
+
+		.service-cta-inner {
+			justify-content: stretch;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.signal-text,
+		.service-panel-text,
+		.service-summary {
+			font-size: var(--font-size-base);
+		}
+	}
+</style>
