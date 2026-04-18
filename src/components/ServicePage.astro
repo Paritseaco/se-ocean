@@ -17,6 +17,10 @@ const { service } = Astro.props;
 				<h1>{service.title}</h1>
 				<p class="service-summary">{service.summary}</p>
 				<p class="service-intro">{service.intro}</p>
+				<p class="service-standalone-note">
+					This service can be used as part of a broader structural engagement or as
+					a focused standalone service.
+				</p>
 				<div class="service-actions">
 					<a href="/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
 					<a href="/approach" class="btn btn-secondary btn-lg">View Engagement Models</a>
@@ -25,7 +29,47 @@ const { service } = Astro.props;
 			<aside class="service-panel">
 				<p class="service-panel-label">{service.problemTitle}</p>
 				<p class="service-panel-text">{service.problem}</p>
+				<div class="service-entry-points">
+					<p class="service-entry-label">{service.entryPointsTitle}</p>
+					<div class="service-entry-list">
+						{service.entryPoints.map((item) => (
+							<p class="service-entry-chip">{item}</p>
+						))}
+					</div>
+				</div>
 			</aside>
+		</div>
+	</section>
+
+	<section class="service-diagram section">
+		<div class="container service-diagram-inner">
+			<div class="service-diagram-copy">
+				<p class="service-section-kicker">{service.diagramTitle}</p>
+				<h2>Structural logic at a glance</h2>
+				<p class="service-diagram-intro">{service.diagramIntro}</p>
+			</div>
+			<div class="diagram-board" aria-hidden="true">
+				<div class="diagram-core">
+					<p class="diagram-core-label">Service lens</p>
+					<h3>{service.title}</h3>
+					<p class="diagram-core-text">
+						Full engagement or targeted sub-service, depending on where the friction
+						sits.
+					</p>
+				</div>
+				<div class="diagram-node-grid">
+					{service.diagramNodes.map((node, index) => (
+						<div class:list={["diagram-node", `diagram-${node.tone || "neutral"}`]}>
+							<span class="diagram-node-index">{String(index + 1).padStart(2, "0")}</span>
+							<span>{node.label}</span>
+						</div>
+					))}
+				</div>
+				<div class="diagram-footer">
+					<p>Sub-services available</p>
+					<p>{service.subservices.map((item) => item.title).join(" • ")}</p>
+				</div>
+			</div>
 		</div>
 	</section>
 
@@ -44,6 +88,28 @@ const { service } = Astro.props;
 					{service.scope.map((item) => <li>{item}</li>)}
 				</ul>
 			</section>
+		</div>
+	</section>
+
+	<section class="service-subservices section">
+		<div class="container">
+			<header class="subservices-header">
+				<p class="service-section-kicker">{service.subservicesTitle}</p>
+				<h2>Targeted commissions are available</h2>
+				<p class="subservices-intro">{service.subservicesIntro}</p>
+			</header>
+			<div class="subservices-grid">
+				{service.subservices.map((item, index) => (
+					<article class="subservice-card">
+						<p class="subservice-index">{String(index + 1).padStart(2, "0")}</p>
+						<h3>{item.title}</h3>
+						<p class="subservice-description">{item.description}</p>
+						<p class="subservice-deliverable">
+							<span>Typical output:</span> {item.deliverable}
+						</p>
+					</article>
+				))}
+			</div>
 		</div>
 	</section>
 
@@ -68,10 +134,11 @@ const { service } = Astro.props;
 		<div class="container service-cta-inner">
 			<div>
 				<p class="service-cta-kicker">Next Step</p>
-				<h2>Start with the structural condition</h2>
+				<h2>Begin with the present structural condition</h2>
 				<p class="service-cta-text">
-					Describe the current friction, authority problem, or transformation pressure.
-					We can determine whether {service.title.toLowerCase()} is the right entry point.
+					Share the current friction, authority issue, or transformation pressure.
+					We can help determine whether {service.title.toLowerCase()} or one of its
+					sub-services is the right place to start.
 				</p>
 			</div>
 			<a href="/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
@@ -84,7 +151,8 @@ const { service } = Astro.props;
 		padding: var(--spacing-4xl) 0 var(--spacing-2xl);
 	}
 
-	.service-hero-inner {
+	.service-hero-inner,
+	.service-diagram-inner {
 		display: grid;
 		grid-template-columns: 1.15fr 0.85fr;
 		gap: var(--spacing-2xl);
@@ -115,12 +183,24 @@ const { service } = Astro.props;
 		max-width: 38rem;
 	}
 
-	.service-intro {
+	.service-intro,
+	.service-diagram-intro,
+	.subservices-intro {
 		margin-top: var(--spacing-lg);
 		font-size: var(--font-size-lg);
 		line-height: 1.75;
 		color: var(--color-muted);
-		max-width: 40rem;
+		max-width: 42rem;
+	}
+
+	.service-standalone-note {
+		margin-top: var(--spacing-lg);
+		padding: 1rem 1.15rem;
+		border-left: 3px solid var(--color-accent);
+		background: rgba(255, 253, 250, 0.78);
+		color: var(--color-primary-dark);
+		font-size: var(--font-size-base);
+		line-height: 1.7;
 	}
 
 	.service-actions {
@@ -130,12 +210,20 @@ const { service } = Astro.props;
 		margin-top: var(--spacing-xl);
 	}
 
-	.service-panel {
-		padding: var(--spacing-xl);
+	.service-panel,
+	.diagram-board,
+	.service-section,
+	.subservice-card,
+	.signal-card,
+	.service-cta-inner {
 		background: rgba(255, 253, 250, 0.82);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
 		box-shadow: var(--shadow);
+	}
+
+	.service-panel {
+		padding: var(--spacing-xl);
 	}
 
 	.service-panel-label {
@@ -147,25 +235,171 @@ const { service } = Astro.props;
 		margin-bottom: var(--spacing-md);
 	}
 
-	.service-panel-text {
+	.service-panel-text,
+	.signal-text {
 		font-size: var(--font-size-lg);
 		line-height: 1.7;
 		color: var(--color-text);
 	}
 
-	.service-grid {
+	.service-entry-points {
+		margin-top: var(--spacing-xl);
+		padding-top: var(--spacing-lg);
+		border-top: 1px solid rgba(210, 204, 191, 0.9);
+	}
+
+	.service-entry-label {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--color-muted);
+		margin-bottom: var(--spacing-md);
+	}
+
+	.service-entry-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem;
+	}
+
+	.service-entry-chip {
+		padding: 0.7rem 0.9rem;
+		border-radius: var(--radius-full);
+		font-size: var(--font-size-sm);
+		line-height: 1.5;
+		color: var(--color-primary-dark);
+		background: linear-gradient(180deg, rgba(28, 59, 80, 0.08), rgba(162, 122, 66, 0.08));
+		border: 1px solid rgba(210, 204, 191, 0.9);
+	}
+
+	.service-diagram {
+		padding-top: 0;
+	}
+
+	.diagram-board {
+		padding: var(--spacing-xl);
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		gap: var(--spacing-lg);
+		align-self: stretch;
+		position: relative;
+		overflow: hidden;
+	}
+
+	.diagram-board::before {
+		content: "";
+		position: absolute;
+		inset: auto -20% -30% auto;
+		width: 15rem;
+		height: 15rem;
+		border-radius: 50%;
+		background: radial-gradient(circle, rgba(162, 122, 66, 0.14), rgba(162, 122, 66, 0));
+		pointer-events: none;
+	}
+
+	.diagram-core {
+		padding: var(--spacing-xl);
+		border-radius: calc(var(--radius-lg) - 8px);
+		background:
+			linear-gradient(180deg, rgba(16, 39, 54, 0.94), rgba(28, 59, 80, 0.88)),
+			var(--color-primary-dark);
+		color: #f8f4ec;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		min-height: 18rem;
+		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+	}
+
+	.diagram-core-label {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: rgba(248, 244, 236, 0.68);
+	}
+
+	.diagram-core h3 {
+		margin-top: var(--spacing-md);
+		font-size: clamp(1.6rem, 3vw, 2.4rem);
+		font-family: var(--font-display);
+		font-weight: 500;
+	}
+
+	.diagram-core-text {
+		margin-top: var(--spacing-md);
+		line-height: 1.75;
+		color: rgba(248, 244, 236, 0.84);
+	}
+
+	.diagram-node-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--spacing-md);
+		align-content: start;
+	}
+
+	.diagram-node {
+		padding: 1rem 1.15rem;
+		border-radius: var(--radius);
+		font-size: var(--font-size-sm);
+		font-weight: 700;
+		letter-spacing: 0.02em;
+		border: 1px solid rgba(210, 204, 191, 0.9);
+		color: var(--color-primary-dark);
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(239, 231, 216, 0.7));
+		display: grid;
+		gap: 0.45rem;
+		min-height: 7rem;
+		align-content: space-between;
+	}
+
+	.diagram-node-index {
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		color: var(--color-muted);
+	}
+
+	.diagram-primary {
+		background: linear-gradient(180deg, rgba(28, 59, 80, 0.14), rgba(28, 59, 80, 0.05));
+	}
+
+	.diagram-accent {
+		background: linear-gradient(180deg, rgba(162, 122, 66, 0.18), rgba(162, 122, 66, 0.07));
+	}
+
+	.diagram-footer {
+		grid-column: 1 / -1;
+		padding-top: var(--spacing-sm);
+		border-top: 1px solid rgba(210, 204, 191, 0.75);
+		display: grid;
+		gap: 0.35rem;
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+
+	.diagram-footer p:first-child {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.14em;
+		color: var(--color-primary-dark);
+	}
+
+	.service-grid,
+	.subservices-grid,
+	.signals-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		gap: var(--spacing-xl);
 	}
 
-	.service-section {
+	.service-section,
+	.subservice-card,
+	.signal-card {
 		padding: var(--spacing-xl);
-		background:
-			linear-gradient(180deg, rgba(255, 255, 255, 0.52), rgba(239, 231, 216, 0.35)),
-			var(--color-surface);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
 	}
 
 	.service-list {
@@ -192,30 +426,13 @@ const { service } = Astro.props;
 		background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
 	}
 
-	.service-signals {
-		background:
-			linear-gradient(180deg, rgba(16, 39, 54, 0.04), rgba(16, 39, 54, 0)),
-			var(--color-surface);
-	}
-
+	.subservices-header,
 	.signals-header {
 		margin-bottom: var(--spacing-2xl);
 		max-width: 46rem;
 	}
 
-	.signals-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: var(--spacing-xl);
-	}
-
-	.signal-card {
-		padding: var(--spacing-xl);
-		background: rgba(255, 253, 250, 0.82);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-	}
-
+	.subservice-index,
 	.signal-index {
 		margin-bottom: var(--spacing-md);
 		font-size: var(--font-size-xs);
@@ -224,10 +441,27 @@ const { service } = Astro.props;
 		color: var(--color-muted);
 	}
 
-	.signal-text {
-		font-size: var(--font-size-lg);
-		line-height: 1.65;
-		color: var(--color-text);
+	.subservice-description {
+		margin-top: var(--spacing-sm);
+		color: var(--color-muted);
+		line-height: 1.7;
+	}
+
+	.subservice-deliverable {
+		margin-top: var(--spacing-lg);
+		font-size: var(--font-size-sm);
+		line-height: 1.7;
+		color: var(--color-primary-dark);
+	}
+
+	.subservice-deliverable span {
+		font-weight: 700;
+	}
+
+	.service-signals {
+		background:
+			linear-gradient(180deg, rgba(16, 39, 54, 0.04), rgba(16, 39, 54, 0)),
+			var(--color-surface);
 	}
 
 	.service-cta-inner {
@@ -236,10 +470,6 @@ const { service } = Astro.props;
 		align-items: center;
 		gap: var(--spacing-xl);
 		padding: var(--spacing-2xl);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		background: rgba(255, 253, 250, 0.82);
-		box-shadow: var(--shadow);
 	}
 
 	.service-cta-text {
@@ -251,21 +481,30 @@ const { service } = Astro.props;
 
 	@media (max-width: 960px) {
 		.service-hero-inner,
+		.service-diagram-inner,
 		.service-grid,
-		.signals-grid,
-		.service-cta-inner {
+		.subservices-grid,
+		.signals-grid {
 			grid-template-columns: 1fr;
-			display: grid;
+		}
+
+		.diagram-board {
+			grid-template-columns: 1fr;
 		}
 
 		.service-cta-inner {
-			justify-content: stretch;
+			flex-direction: column;
+			align-items: flex-start;
 		}
 	}
 
 	@media (max-width: 640px) {
-		.signal-text,
+		.diagram-node-grid {
+			grid-template-columns: 1fr;
+		}
+
 		.service-panel-text,
+		.signal-text,
 		.service-summary {
 			font-size: var(--font-size-base);
 		}
