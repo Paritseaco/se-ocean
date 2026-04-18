@@ -1,88 +1,314 @@
 ---
 import Base from "../layouts/Base.astro";
-import MarketingBlocks from "../components/MarketingBlocks.astro";
 
-const pageContent = [
+const models = [
 	{
-		_type: "marketing.hero",
-		_key: "approach-hero",
-		headline: "Approach and engagement models",
-		subheadline:
-			"Each engagement begins with the organisational condition itself, not with a preselected tool, vendor framework, or transformation trend. Core services and narrower sub-services can be used separately where appropriate.",
-		centered: true,
-	},
-	{
-		_type: "marketing.pricing",
-		_key: "approach-models",
-		headline: "Choose the mode that matches the structural condition",
-		plans: [
-			{
-				name: "Diagnosis",
-				price: "Initial",
-				description: "For organisations that need structural examination before action.",
-				features: [
-					"Authority and responsibility review",
-					"Workflow and decision-path analysis",
-					"Structural risk mapping",
-					"Diagnostic recommendations",
-				],
-				cta: { label: "Request Diagnostic", url: "/contact" },
-				highlighted: true,
-			},
-			{
-				name: "Transformation",
-				price: "Scoped",
-				description: "For redesign once the structural condition is clear.",
-				features: [
-					"Redesign of operating structure",
-					"Alignment of authority and execution",
-					"Automation-readiness logic",
-					"Implementation framing",
-				],
-				cta: { label: "Discuss Transformation", url: "/contact" },
-			},
-			{
-				name: "Intervention",
-				price: "Urgent",
-				description: "For unstable or exception-state organisations requiring immediate structural entry.",
-				features: [
-					"Rapid situation review",
-					"Stabilisation priorities",
-					"Critical authority clarification",
-					"Intervention pathway",
-				],
-				cta: { label: "Request Immediate Review", url: "/contact" },
-			},
-		],
-	},
-	{
-		_type: "marketing.faq",
-		_key: "approach-faq",
-		headline: "Engagement questions",
+		name: "Diagnosis",
+		tag: "Initial",
+		description:
+			"For organisations that need to determine whether the friction is structural, where authority sits, and what must be stabilised first.",
 		items: [
-			{
-				question: "Are these fixed-price packages?",
-				answer:
-					"No. They are engagement models. Final scope depends on the organisational condition, urgency, and level of structural complexity.",
-			},
-			{
-				question: "Can automation begin immediately?",
-				answer:
-					"Only if the structural logic is already sound. Otherwise automation should follow diagnosis, not replace it.",
-			},
-			{
-				question: "How do we know whether we need diagnosis or intervention?",
-				answer:
-					"If the organisation is unstable, blocked, or in an exception state, intervention may be necessary. Otherwise diagnosis is the usual starting point.",
-			},
+			"Authority and responsibility review",
+			"Workflow and decision-path analysis",
+			"Structural bottleneck and risk mapping",
+			"Recommended entry path into redesign or intervention",
 		],
 	},
-] as any;
+	{
+		name: "Transformation",
+		tag: "Scoped",
+		description:
+			"For redesign work once the operating condition is clear enough to restructure roles, authority, execution, or governance coherently.",
+		items: [
+			"Responsibility boundary redesign",
+			"Decision layer realignment",
+			"Operating model refinement",
+			"Implementation framing for the next stage",
+		],
+	},
+	{
+		name: "Intervention",
+		tag: "Urgent",
+		description:
+			"For instability, exception states, or active breakdown where structural triage and short-term containment are needed immediately.",
+		items: [
+			"Rapid situation review",
+			"Critical authority clarification",
+			"Stabilisation priorities",
+			"Recovery pathway back into controlled diagnosis",
+		],
+	},
+];
+
+const principles = [
+	"SE Ocean does not begin with generic strategy workshops or vendor-led solution framing.",
+	"Core services and narrower sub-services can be commissioned separately where a contained review is enough.",
+	"Automation follows structural clarity. It does not replace it.",
+	"Engagement scope is set by the organisational condition, not by a fixed package menu.",
+];
 ---
 
 <Base
 	title="Approach"
-	description="Engagement models for diagnosis, transformation, automation architecture, and structural intervention."
+	description="How SE Ocean structures engagements across diagnosis, redesign, automation architecture, governance, and intervention."
 >
-	<MarketingBlocks value={pageContent} />
+	<section class="approach-hero section">
+		<div class="container hero-grid">
+			<div class="hero-copy">
+				<p class="eyebrow">Approach</p>
+				<h1>Each engagement begins with the condition of the structure itself.</h1>
+				<p class="hero-lead">
+					SE Ocean determines the right mode of work from the operating condition, the
+					level of instability, and the concentration of authority friction.
+				</p>
+			</div>
+			<div class="hero-note panel">
+				<p class="hero-note-label">Working principle</p>
+				<p>
+					Services are not sold as decorative packages. They are commissioned according
+					to what the organisation can structurally support at the time.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Engagement Models</p>
+				<h2>Three common modes of engagement.</h2>
+				<p>
+					Most work starts with diagnosis, moves into transformation when the path is
+					clear, or enters through intervention when the organisation is already under
+					structural stress.
+				</p>
+			</div>
+
+			<div class="model-grid">
+				{models.map((model) => (
+					<article class="model-card card">
+						<div class="model-top">
+							<h3>{model.name}</h3>
+							<p class="model-tag">{model.tag}</p>
+						</div>
+						<p class="model-description">{model.description}</p>
+						<ul class="model-list">
+							{model.items.map((item) => <li>{item}</li>)}
+						</ul>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section framework-section">
+		<div class="container framework-grid">
+			<div class="section-heading framework-heading">
+				<p class="eyebrow">Commission Logic</p>
+				<h2>What shapes scope.</h2>
+			</div>
+			<div class="principles-panel panel">
+				{principles.map((item, index) => (
+					<div class="principle-row">
+						<p class="principle-index">{String(index + 1).padStart(2, "0")}</p>
+						<p>{item}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container delivery-shell panel">
+			<div class="delivery-copy">
+				<p class="eyebrow">How Engagements Progress</p>
+				<h2>From examination to the right structural move.</h2>
+				<p>
+					SE Ocean first determines the state of the system, then identifies whether
+					the next move is redesign, automation architecture, performance governance, or
+					urgent intervention.
+				</p>
+			</div>
+			<div class="delivery-steps">
+				<div class="delivery-step">
+					<p class="delivery-step-index">01</p>
+					<h3>Diagnostic entry</h3>
+					<p>Used when the organisation needs clarity before acting.</p>
+				</div>
+				<div class="delivery-step">
+					<p class="delivery-step-index">02</p>
+					<h3>Scoped structural work</h3>
+					<p>Used when one layer of redesign or analysis is enough on its own.</p>
+				</div>
+				<div class="delivery-step">
+					<p class="delivery-step-index">03</p>
+					<h3>Longer transformation path</h3>
+					<p>Used when the structure requires redesign across multiple layers.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section final-cta">
+		<div class="container">
+			<div class="final-cta-shell panel">
+				<div>
+					<p class="eyebrow">Next Step</p>
+					<h2>If the correct entry point is unclear, start with diagnosis.</h2>
+				</div>
+				<a href="/contact" class="btn btn-primary btn-lg">Book a Diagnostic Conversation</a>
+			</div>
+		</div>
+	</section>
 </Base>
+
+<style>
+	.hero-grid,
+	.framework-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.hero-lead,
+	.delivery-copy p:last-child {
+		margin-top: 1.4rem;
+		max-width: 42rem;
+		font-size: var(--font-size-lg);
+		color: var(--color-muted);
+	}
+
+	.hero-note,
+	.model-card,
+	.delivery-shell,
+	.final-cta-shell {
+		padding: 1.5rem;
+	}
+
+	.hero-note-label,
+	.model-tag,
+	.principle-index,
+	.delivery-step-index {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
+	}
+
+	.model-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.model-top {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		align-items: start;
+	}
+
+	.model-description {
+		margin-top: 1rem;
+		color: var(--color-muted);
+	}
+
+	.model-list {
+		margin-top: 1.2rem;
+		list-style: none;
+		display: grid;
+		gap: 0.7rem;
+	}
+
+	.model-list li {
+		padding-top: 0.7rem;
+		border-top: 1px solid rgba(67, 77, 89, 0.08);
+	}
+
+	.framework-section {
+		padding-top: 0;
+	}
+
+	.principles-panel {
+		padding: 1.5rem;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.principle-row {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1rem;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid rgba(67, 77, 89, 0.08);
+	}
+
+	.principle-row:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+
+	.delivery-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: 2rem;
+	}
+
+	.delivery-steps {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.delivery-step {
+		padding: 1.2rem;
+		border-radius: var(--radius);
+		background: rgba(255, 250, 243, 0.72);
+		border: 1px solid rgba(67, 77, 89, 0.08);
+	}
+
+	.delivery-step h3 {
+		margin-top: 0.75rem;
+	}
+
+	.delivery-step p:last-child {
+		margin-top: 0.65rem;
+		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+	}
+
+	.final-cta {
+		padding-top: 1rem;
+	}
+
+	.final-cta-shell {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: 1.5rem;
+	}
+
+	@media (max-width: 980px) {
+		.hero-grid,
+		.framework-grid,
+		.model-grid,
+		.delivery-shell,
+		.delivery-steps {
+			grid-template-columns: 1fr;
+		}
+
+		.final-cta-shell {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.principle-row {
+			grid-template-columns: 1fr;
+			gap: 0.45rem;
+		}
+	}
+</style>
