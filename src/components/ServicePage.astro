@@ -49,14 +49,6 @@ const { service } = Astro.props;
 				<p class="service-diagram-intro">{service.diagramIntro}</p>
 			</div>
 			<div class="diagram-board" aria-hidden="true">
-				<div class="diagram-core">
-					<p class="diagram-core-label">Service lens</p>
-					<h3>{service.title}</h3>
-					<p class="diagram-core-text">
-						Full engagement or targeted sub-service, depending on where the friction
-						sits.
-					</p>
-				</div>
 				<div class="diagram-node-grid">
 					{service.diagramNodes.map((node, index) => (
 						<div class:list={["diagram-node", `diagram-${node.tone || "neutral"}`]}>
@@ -66,8 +58,11 @@ const { service } = Astro.props;
 					))}
 				</div>
 				<div class="diagram-footer">
-					<p>Sub-services available</p>
-					<p>{service.subservices.map((item) => item.title).join(" • ")}</p>
+					<p>How to use it</p>
+					<p>
+						Commission the full service or begin with a focused sub-service, depending
+						on where the friction is concentrated.
+					</p>
 				</div>
 			</div>
 		</div>
@@ -280,7 +275,7 @@ const { service } = Astro.props;
 	.diagram-board {
 		padding: var(--spacing-xl);
 		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+		grid-template-columns: 1fr;
 		gap: var(--spacing-lg);
 		align-self: stretch;
 		position: relative;
@@ -298,44 +293,9 @@ const { service } = Astro.props;
 		pointer-events: none;
 	}
 
-	.diagram-core {
-		padding: var(--spacing-xl);
-		border-radius: calc(var(--radius-lg) - 8px);
-		background:
-			linear-gradient(180deg, rgba(16, 39, 54, 0.94), rgba(28, 59, 80, 0.88)),
-			var(--color-primary-dark);
-		color: #f8f4ec;
-		display: flex;
-		flex-direction: column;
-		justify-content: flex-end;
-		min-height: 18rem;
-		box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-	}
-
-	.diagram-core-label {
-		font-size: var(--font-size-xs);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		color: rgba(248, 244, 236, 0.68);
-	}
-
-	.diagram-core h3 {
-		margin-top: var(--spacing-md);
-		font-size: clamp(1.6rem, 3vw, 2.4rem);
-		font-family: var(--font-display);
-		font-weight: 500;
-	}
-
-	.diagram-core-text {
-		margin-top: var(--spacing-md);
-		line-height: 1.75;
-		color: rgba(248, 244, 236, 0.84);
-	}
-
 	.diagram-node-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--spacing-md);
 		align-content: start;
 	}
@@ -351,8 +311,8 @@ const { service } = Astro.props;
 		background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(239, 231, 216, 0.7));
 		display: grid;
 		gap: 0.45rem;
-		min-height: 7rem;
-		align-content: space-between;
+		min-height: 6.25rem;
+		align-content: start;
 	}
 
 	.diagram-node-index {
@@ -371,11 +331,12 @@ const { service } = Astro.props;
 	}
 
 	.diagram-footer {
-		grid-column: 1 / -1;
-		padding-top: var(--spacing-sm);
-		border-top: 1px solid rgba(210, 204, 191, 0.75);
+		padding: 1rem 1.15rem;
+		border-radius: var(--radius);
+		background: rgba(28, 59, 80, 0.05);
+		border: 1px solid rgba(210, 204, 191, 0.75);
 		display: grid;
-		gap: 0.35rem;
+		gap: 0.4rem;
 		font-size: var(--font-size-sm);
 		color: var(--color-muted);
 	}
@@ -490,6 +451,10 @@ const { service } = Astro.props;
 
 		.diagram-board {
 			grid-template-columns: 1fr;
+		}
+
+		.diagram-node-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 
 		.service-cta-inner {
