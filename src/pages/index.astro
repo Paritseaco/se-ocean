@@ -152,8 +152,8 @@ const principles = [
 	</section>
 
 	<section class="section">
-		<div class="container framework-grid">
-			<div class="section-heading framework-heading">
+		<div class="container">
+			<div class="section-heading positioning-heading">
 				<p class="eyebrow">Positioning</p>
 				<h2>Not conventional consulting. Not internal transformation theatre.</h2>
 			</div>
@@ -374,12 +374,28 @@ const principles = [
 	}
 
 	.principle-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(16rem, 1fr));
+		align-items: start;
+	}
+
+	.positioning-heading {
+		max-width: 70rem;
+	}
+
+	.principle-card {
+		min-height: 100%;
+	}
+
+	.principle-card h3 {
+		font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+		line-height: 1.08;
 	}
 
 	.principle-card p {
 		margin-top: 0.8rem;
 		color: var(--color-muted);
+		font-size: clamp(1rem, 1.5vw, 1.1rem);
+		line-height: 1.75;
 	}
 
 	.final-cta {
@@ -404,7 +420,6 @@ const principles = [
 		.hero-grid,
 		.process-grid,
 		.diagnosis-grid,
-		.framework-grid,
 		.service-index,
 		.process-cards,
 		.principle-grid {
