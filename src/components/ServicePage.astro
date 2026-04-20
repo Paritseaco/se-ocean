@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import type { ServiceDetail } from "../data/services";
+import { servicesBySlug, type ServiceDetail } from "../data/services";
 import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 interface Props {
@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { service } = Astro.props;
+const relatedServices = service.relatedServiceSlugs
+	.map((slug) => servicesBySlug[slug])
+	.filter(Boolean);
 const serviceStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
@@ -24,7 +27,7 @@ const serviceStructuredData = {
 ---
 
 <Base
-	title={service.title}
+	title={service.metaTitle}
 	description={service.metaDescription}
 	structuredData={serviceStructuredData}
 >
@@ -107,11 +110,38 @@ const serviceStructuredData = {
 						<p class="subservice-index">{String(index + 1).padStart(2, "0")}</p>
 						<h3>{item.title}</h3>
 						<p class="subservice-description">{item.description}</p>
+						<p class="subservice-use-case">
+							<span>Best suited when</span>
+							{item.useCase}
+						</p>
 						<p class="subservice-deliverable">
 							<span>Typical output</span>
 							{item.deliverable}
 						</p>
 					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section service-links">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Related Paths</p>
+				<h2>Where this service usually connects next.</h2>
+				<p>
+					Structural work rarely sits in isolation. These adjacent services are the
+					most common next moves once the present condition is clear.
+				</p>
+			</div>
+			<div class="related-grid">
+				{relatedServices.map((related) => (
+					<a href={`/${related.slug}`} class="related-card card">
+						<p class="related-kicker">{related.kicker}</p>
+						<h3>{related.title}</h3>
+						<p>{related.summary}</p>
+						<span class="related-link">View service</span>
+					</a>
 				))}
 			</div>
 		</div>
@@ -295,13 +325,16 @@ const serviceStructuredData = {
 	}
 
 	.subservice-description,
+	.subservice-use-case,
 	.subservice-deliverable,
 	.signal-card p:last-child {
 		margin-top: 0.8rem;
 		color: var(--color-muted);
 	}
 
-	.subservice-deliverable span {
+	.subservice-use-case span,
+	.subservice-deliverable span,
+	.related-link {
 		display: block;
 		margin-bottom: 0.3rem;
 		font-size: var(--font-size-xs);
@@ -309,6 +342,52 @@ const serviceStructuredData = {
 		text-transform: uppercase;
 		letter-spacing: 0.14em;
 		color: var(--color-text);
+	}
+
+	.service-links {
+		padding-top: 0;
+	}
+
+	.related-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.related-card {
+		display: grid;
+		gap: 0.8rem;
+		padding: 1.5rem;
+		text-decoration: none;
+		color: inherit;
+		transition:
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.related-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow);
+		border-color: rgba(24, 52, 77, 0.18);
+	}
+
+	.related-kicker {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
+	}
+
+	.related-card p {
+		color: var(--color-muted);
+	}
+
+	.related-link {
+		margin-bottom: 0;
+		margin-top: 0.4rem;
+		color: var(--color-accent);
 	}
 
 	.signal-section {
@@ -338,7 +417,8 @@ const serviceStructuredData = {
 		.dual-grid,
 		.logic-steps,
 		.subservice-grid,
-		.signal-grid {
+		.signal-grid,
+		.related-grid {
 			grid-template-columns: 1fr;
 		}
 

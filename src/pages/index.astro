@@ -43,6 +43,7 @@ const homepageStructuredData = {
 ---
 
 <Base
+	title="Structural Design, Automation Readiness and Governance"
 	description="SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before transformation, automation, or scale."
 	structuredData={homepageStructuredData}
 >
@@ -111,8 +112,39 @@ const homepageStructuredData = {
 						<ul class="service-tile-subservices">
 							{service.subservices.slice(0, 2).map((item) => <li>{item.title}</li>)}
 						</ul>
+						<p class="service-tile-meta">Also available as focused sub-services.</p>
 					</a>
 				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section pathway-section">
+		<div class="container pathway-grid">
+			<div class="section-heading pathway-heading">
+				<p class="eyebrow">Entry Paths</p>
+				<h2>Choose the starting point that matches the condition.</h2>
+				<p>
+					If the right service is not yet obvious, these common routes help narrow the
+					most likely entry point before booking.
+				</p>
+			</div>
+			<div class="pathway-cards">
+				<a href="/diagnosis" class="pathway-card card">
+					<p class="pathway-index">01</p>
+					<h3>Unclear where the fault sits</h3>
+					<p>Begin with diagnosis when the organisation needs structural clarity before choosing a larger programme.</p>
+				</a>
+				<a href="/automation" class="pathway-card card">
+					<p class="pathway-index">02</p>
+					<h3>Automation is under discussion</h3>
+					<p>Use automation services when AI or workflow tooling is moving faster than the operating logic beneath it.</p>
+				</a>
+				<a href="/intervention" class="pathway-card card">
+					<p class="pathway-index">03</p>
+					<h3>Instability is already visible</h3>
+					<p>Enter through intervention when authority is contested, decisions are blocked, or the system is under active stress.</p>
+				</a>
 			</div>
 		</div>
 	</section>
@@ -356,8 +388,60 @@ const homepageStructuredData = {
 		border-top: 1px solid rgba(67, 77, 89, 0.08);
 	}
 
+	.service-tile-meta {
+		font-size: var(--font-size-sm);
+		color: var(--color-accent);
+	}
+
 	.process-section {
 		padding-top: 1rem;
+	}
+
+	.pathway-section {
+		padding-top: 0;
+	}
+
+	.pathway-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.pathway-cards {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.pathway-card {
+		padding: 1.4rem;
+		text-decoration: none;
+		color: inherit;
+		display: grid;
+		gap: 0.8rem;
+		transition:
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.pathway-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow);
+		border-color: rgba(24, 52, 77, 0.18);
+	}
+
+	.pathway-index {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
+	}
+
+	.pathway-card p:last-child {
+		color: var(--color-muted);
 	}
 
 	.process-heading {
@@ -435,11 +519,13 @@ const homepageStructuredData = {
 
 	@media (max-width: 980px) {
 		.hero-grid,
+		.pathway-grid,
 		.process-grid,
 		.diagnosis-grid,
 		.service-index,
 		.process-cards,
-		.principle-grid {
+		.principle-grid,
+		.pathway-cards {
 			grid-template-columns: 1fr;
 		}
 

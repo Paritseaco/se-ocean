@@ -1,6 +1,7 @@
 export interface ServiceSubItem {
 	title: string;
 	description: string;
+	useCase: string;
 	deliverable: string;
 }
 
@@ -32,7 +33,9 @@ export interface ServiceDetail {
 	diagramTitle: string;
 	diagramIntro: string;
 	diagramNodes: ServiceDiagramNode[];
+	relatedServiceSlugs: string[];
 	ctaLabel: string;
+	metaTitle: string;
 	metaDescription: string;
 }
 
@@ -84,18 +87,21 @@ export const services: ServiceDetail[] = [
 				title: "Authority Mapping Review",
 				description:
 					"A focused examination of where formal authority, practical authority, and decision burden diverge.",
+				useCase: "Used when decisions keep flowing back to senior leaders despite a formal structure being in place.",
 				deliverable: "Authority map with points of contradiction and escalation risk.",
 			},
 			{
 				title: "Workflow Logic Audit",
 				description:
 					"A targeted review of the operational path through which work, approval, and exception handling currently move.",
+				useCase: "Used when teams keep coordination alive through meetings, follow-ups, and manual intervention.",
 				deliverable: "Workflow fault map with structural bottlenecks and instability points.",
 			},
 			{
 				title: "Structural Readiness Assessment",
 				description:
 					"A short-form review used before transformation, automation, or restructuring begins.",
+				useCase: "Used when the organisation needs a quick judgement on whether change should begin yet at all.",
 				deliverable: "Readiness view with recommended entry path.",
 			},
 		],
@@ -108,9 +114,11 @@ export const services: ServiceDetail[] = [
 			{ label: "Workflow", tone: "neutral" },
 			{ label: "Escalation", tone: "accent" },
 		],
+		relatedServiceSlugs: ["transformation", "automation", "intervention"],
 		ctaLabel: "Request Diagnostic Review",
+		metaTitle: "Structural Diagnosis Services",
 		metaDescription:
-			"Structural diagnosis for organisations requiring clarity on authority, responsibility, workflow, and decision architecture.",
+			"Structural diagnosis services for organisations needing clarity on authority, responsibility, workflow, and decision architecture before change begins.",
 	},
 	{
 		slug: "transformation",
@@ -159,18 +167,21 @@ export const services: ServiceDetail[] = [
 				title: "Responsibility Boundary Redesign",
 				description:
 					"A focused restructuring of role boundaries where accountability is duplicated or unclear.",
+				useCase: "Used when the organisation can see the friction clearly but only one layer of responsibility design needs to move first.",
 				deliverable: "Revised responsibility architecture for the affected area.",
 			},
 			{
 				title: "Decision Layer Realignment",
 				description:
 					"A narrower intervention addressing the organisational layer at which approval and control have become distorted.",
+				useCase: "Used when approvals are trapped too high, too low, or in the wrong function entirely.",
 				deliverable: "Decision placement model with revised escalation thresholds.",
 			},
 			{
 				title: "Operating Model Refinement",
 				description:
 					"A targeted redesign of one business unit, team structure, or operating stream.",
+				useCase: "Used when one business area needs structural redesign without opening a whole-company programme.",
 				deliverable: "Scoped operating model blueprint.",
 			},
 		],
@@ -183,9 +194,11 @@ export const services: ServiceDetail[] = [
 			{ label: "Execution Design", tone: "neutral" },
 			{ label: "Governance", tone: "accent" },
 		],
+		relatedServiceSlugs: ["diagnosis", "performance", "automation"],
 		ctaLabel: "Discuss Transformation Scope",
+		metaTitle: "Organisational Transformation Services",
 		metaDescription:
-			"Structural transformation service for redesigning authority, execution, and accountability into a coherent operating model.",
+			"Organisational transformation services for redesigning authority, execution, and accountability into a more coherent operating model.",
 	},
 	{
 		slug: "automation",
@@ -234,18 +247,21 @@ export const services: ServiceDetail[] = [
 				title: "Automation Readiness Review",
 				description:
 					"A targeted assessment of whether one workflow or function is structurally fit for automation.",
+				useCase: "Used when a team wants to automate a workflow but needs a clear readiness verdict before investing further.",
 				deliverable: "Readiness verdict with blocking issues and next steps.",
 			},
 			{
 				title: "Decision Logic Design",
 				description:
 					"A focused design exercise for rule paths, overrides, approvals, and escalation behaviour in automated systems.",
+				useCase: "Used when automation is technically possible but the governing logic is still incomplete or contested.",
 				deliverable: "Decision logic framework for implementation.",
 			},
 			{
 				title: "AI Governance Blueprint",
 				description:
 					"A narrower engagement defining human control, auditability, and exception handling around AI usage.",
+				useCase: "Used when AI is already under discussion and control boundaries need defining before rollout.",
 				deliverable: "Governance blueprint for controlled deployment.",
 			},
 		],
@@ -258,9 +274,11 @@ export const services: ServiceDetail[] = [
 			{ label: "Human Override", tone: "accent" },
 			{ label: "Audit Trail", tone: "neutral" },
 		],
+		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],
 		ctaLabel: "Assess Automation Readiness",
+		metaTitle: "Automation Readiness and AI Governance Services",
 		metaDescription:
-			"Automation architecture for organisations that require structural clarity before implementing AI or workflow automation.",
+			"Automation readiness and AI governance services for organisations that need structural clarity before implementing workflow automation.",
 	},
 	{
 		slug: "performance",
@@ -309,18 +327,21 @@ export const services: ServiceDetail[] = [
 				title: "Governance Review Design",
 				description:
 					"A focused redesign of meeting, review, and escalation structures.",
+				useCase: "Used when governance exists on paper but not as a stable operating rhythm.",
 				deliverable: "Governance cadence and decision review model.",
 			},
 			{
 				title: "Performance Metric Architecture",
 				description:
 					"A narrower engagement to rebuild performance measurement around actual responsibility.",
+				useCase: "Used when KPIs are present but still detached from who truly owns the work.",
 				deliverable: "Metric architecture tied to structural accountability.",
 			},
 			{
 				title: "Stability Controls",
 				description:
 					"A targeted design of control mechanisms to preserve alignment after redesign or automation.",
+				useCase: "Used when earlier improvements are fading because no control layer is holding them in place.",
 				deliverable: "Control framework and monitoring structure.",
 			},
 		],
@@ -333,9 +354,11 @@ export const services: ServiceDetail[] = [
 			{ label: "Review Cadence", tone: "neutral" },
 			{ label: "Correction", tone: "accent" },
 		],
+		relatedServiceSlugs: ["transformation", "automation", "diagnosis"],
 		ctaLabel: "Design Performance Architecture",
+		metaTitle: "Performance Governance Services",
 		metaDescription:
-			"Performance and governance system design for maintaining structural alignment after organisational redesign.",
+			"Performance governance services for maintaining structural alignment after organisational redesign, automation, or growth.",
 	},
 	{
 		slug: "intervention",
@@ -384,18 +407,21 @@ export const services: ServiceDetail[] = [
 				title: "Exception-State Triage",
 				description:
 					"A rapid assessment of where structural failure is currently producing the highest operational risk.",
+				useCase: "Used when the organisation is already in visible instability and cannot wait for a full diagnostic cycle.",
 				deliverable: "Emergency triage view with first-order stabilisation sequence.",
 			},
 			{
 				title: "Critical Authority Clarification",
 				description:
 					"A focused intervention to establish immediate decision authority in a contested environment.",
+				useCase: "Used when urgent work is blocked because no one can state who is entitled to decide now.",
 				deliverable: "Temporary authority structure for stabilisation.",
 			},
 			{
 				title: "Stabilisation Pathway",
 				description:
 					"A narrower programme defining how the organisation moves from disruption into controlled diagnosis.",
+				useCase: "Used when rapid containment is needed first, with a clear bridge back into structured review afterwards.",
 				deliverable: "Short-term containment and recovery pathway.",
 			},
 		],
@@ -408,9 +434,11 @@ export const services: ServiceDetail[] = [
 			{ label: "Authority Reset", tone: "neutral" },
 			{ label: "Stabilisation", tone: "neutral" },
 		],
+		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],
 		ctaLabel: "Request Immediate Review",
+		metaTitle: "Structural Intervention Services",
 		metaDescription:
-			"Structural intervention for unstable organisations requiring urgent authority clarification and stabilisation.",
+			"Structural intervention services for unstable organisations that require urgent authority clarification, triage, and stabilisation.",
 	},
 ];
 

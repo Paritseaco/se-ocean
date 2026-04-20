@@ -59,8 +59,8 @@ const approachStructuredData = {
 ---
 
 <Base
-	title="Approach"
-	description="How SE Ocean structures engagements across diagnosis, redesign, automation architecture, governance, and intervention."
+	title="Approach to Structural Diagnosis and Organisational Design"
+	description="How SE Ocean structures engagements across structural diagnosis, redesign, automation readiness, governance, and intervention."
 	structuredData={approachStructuredData}
 >
 	<section class="approach-hero section">
@@ -160,6 +160,42 @@ const approachStructuredData = {
 		</div>
 	</section>
 
+	<section class="section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Navigate by Need</p>
+				<h2>Follow the service path that fits the immediate condition.</h2>
+				<p>
+					These links are useful when the commissioning route is clear and a general
+					overview is no longer enough.
+				</p>
+			</div>
+			<div class="model-grid">
+				<a href="/diagnosis" class="model-card card linked-card">
+					<div class="model-top">
+						<h3>Diagnosis</h3>
+						<p class="model-tag">Clarity first</p>
+					</div>
+					<p class="model-description">Use when the structure needs examining before any larger move is made.</p>
+				</a>
+				<a href="/transformation" class="model-card card linked-card">
+					<div class="model-top">
+						<h3>Transformation</h3>
+						<p class="model-tag">Redesign</p>
+					</div>
+					<p class="model-description">Use when the structural fault is known and redesign can begin in a controlled way.</p>
+				</a>
+				<a href="/contact" class="model-card card linked-card">
+					<div class="model-top">
+						<h3>Book a diagnostic</h3>
+						<p class="model-tag">Booking</p>
+					</div>
+					<p class="model-description">Use when the fastest next step is a live conversation about the current condition.</p>
+				</a>
+			</div>
+		</div>
+	</section>
+
 	<section class="section final-cta">
 		<div class="container">
 			<div class="final-cta-shell panel">
@@ -195,6 +231,21 @@ const approachStructuredData = {
 	.delivery-shell,
 	.final-cta-shell {
 		padding: 1.5rem;
+	}
+
+	.linked-card {
+		text-decoration: none;
+		color: inherit;
+		transition:
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.linked-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow);
+		border-color: rgba(24, 52, 77, 0.18);
 	}
 
 	.hero-note-label,
