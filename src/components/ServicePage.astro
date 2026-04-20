@@ -1,15 +1,33 @@
 ---
 import Base from "../layouts/Base.astro";
 import type { ServiceDetail } from "../data/services";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 interface Props {
 	service: ServiceDetail;
 }
 
 const { service } = Astro.props;
+const serviceStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: `${SITE_NAME} ${service.title}`,
+	serviceType: service.title,
+	description: service.metaDescription,
+	provider: {
+		"@type": "Organization",
+		name: SITE_NAME,
+	},
+	url: absoluteUrl(`/${service.slug}`),
+	areaServed: "Thailand and international engagements",
+};
 ---
 
-<Base title={service.title} description={service.metaDescription}>
+<Base
+	title={service.title}
+	description={service.metaDescription}
+	structuredData={serviceStructuredData}
+>
 	<section class="service-hero section">
 		<div class="container service-hero-grid">
 			<div class="service-copy">

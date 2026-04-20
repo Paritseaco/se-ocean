@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 const models = [
 	{
@@ -46,11 +47,21 @@ const principles = [
 	"Automation follows structural clarity. It does not replace it.",
 	"Engagement scope is set by the organisational condition, not by a fixed package menu.",
 ];
+
+const approachStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "CollectionPage",
+	name: `${SITE_NAME} approach`,
+	url: absoluteUrl("/approach"),
+	description:
+		"How SE Ocean structures engagements across diagnosis, redesign, automation architecture, governance, and intervention.",
+};
 ---
 
 <Base
 	title="Approach"
 	description="How SE Ocean structures engagements across diagnosis, redesign, automation architecture, governance, and intervention."
+	structuredData={approachStructuredData}
 >
 	<section class="approach-hero section">
 		<div class="container hero-grid">

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { services } from "../data/services";
+import { SITE_NAME, SITE_URL, absoluteUrl } from "../lib/site";
 
 const signals = [
 	"Leaders are carrying operational decisions that should have been structurally distributed.",
@@ -26,9 +27,25 @@ const principles = [
 			"Structural conclusions are not diluted through advisory theatre or consensus-led consulting structures.",
 	},
 ];
+
+const homepageStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name: `${SITE_NAME} services`,
+	itemListElement: services.map((service, index) => ({
+		"@type": "ListItem",
+		position: index + 1,
+		url: absoluteUrl(`/${service.slug}`),
+		name: service.title,
+		description: service.summary,
+	})),
+};
 ---
 
-<Base description="SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before transformation, automation, or scale.">
+<Base
+	description="SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before transformation, automation, or scale."
+	structuredData={homepageStructuredData}
+>
 	<section class="home-hero section">
 		<div class="container hero-grid">
 			<div class="hero-copy">

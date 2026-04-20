@@ -1,12 +1,26 @@
 ---
 import Base from "../layouts/Base.astro";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../lib/site";
 
-const calcomUrl = "https://cal.com/parit/diagnostic";
+const calcomUrl = BOOKING_URL;
+const contactStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "ContactPage",
+	name: `${SITE_NAME} contact`,
+	url: absoluteUrl("/contact"),
+	description: "Book a structural diagnostic conversation with SE Ocean.",
+	mainEntity: {
+		"@type": "Organization",
+		name: SITE_NAME,
+		url: absoluteUrl("/"),
+	},
+};
 ---
 
 <Base
 	title="Contact"
 	description="Book a structural diagnostic conversation with SE Ocean through Cal.com."
+	structuredData={contactStructuredData}
 >
 	<section class="contact-hero section">
 		<div class="container hero-grid">

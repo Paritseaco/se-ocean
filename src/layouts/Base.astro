@@ -3,28 +3,39 @@ import { getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import { Font } from "astro:assets";
+import {
+	ORGANIZATION_SCHEMA,
+	SITE_DESCRIPTION,
+	SITE_LOGO_PATH,
+	SITE_LOCALE,
+	SITE_NAME,
+	SITE_URL,
+	absoluteUrl,
+} from "../lib/site";
 import "../styles/theme.css";
 
 interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	structuredData?: Record<string, any> | Record<string, any>[];
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, structuredData } = Astro.props;
 const settings = await getSiteSettings();
 const siteTitle =
-	settings?.title && settings.title !== "Acme" ? settings.title : "SE Ocean";
+	settings?.title && settings.title !== "Acme" ? settings.title : SITE_NAME;
 const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle;
 const siteDescription =
 	settings?.tagline && settings.tagline !== "Build products people actually want"
 		? settings.tagline
-		: "Structural examination before transformation, automation, or scale.";
+		: SITE_DESCRIPTION;
 const siteLogo = {
-	url: "/brand/se-ocean-logo.svg",
+	url: SITE_LOGO_PATH,
 	alt: "SE Ocean logo",
 };
 const pathname = Astro.url.pathname;
+const canonicalUrl = absoluteUrl(`${Astro.url.pathname}${Astro.url.search}`);
 const navLinks = [
 	{ href: "/diagnosis", label: "Services" },
 	{ href: "/approach", label: "Approach" },
@@ -66,11 +77,50 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: title ?? siteTitle,
 	description: description || siteDescription,
-	canonical: Astro.url.href,
+	canonical: canonicalUrl,
 	image,
 	seo: { ogImage: image },
 	siteName: siteTitle,
 });
+
+const pageSchema = {
+	"@context": "https://schema.org",
+	"@type": "WebPage",
+	name: fullTitle,
+	url: canonicalUrl,
+	description: description || siteDescription,
+	inLanguage: SITE_LOCALE,
+	isPartOf: {
+		"@type": "WebSite",
+		name: siteTitle,
+		url: SITE_URL,
+	},
+};
+
+const websiteSchema = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: siteTitle,
+	url: SITE_URL,
+	description: siteDescription,
+	inLanguage: SITE_LOCALE,
+	publisher: {
+		"@type": "Organization",
+		name: siteTitle,
+		url: SITE_URL,
+	},
+};
+
+const schemaGraph = [
+	ORGANIZATION_SCHEMA,
+	websiteSchema,
+	pageSchema,
+	...(structuredData
+		? Array.isArray(structuredData)
+			? structuredData
+			: [structuredData]
+		: []),
+];
 ---
 
 <!doctype html>
@@ -79,8 +129,19 @@ const pageCtx = createPublicPageContext({
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
+		<meta
+			name="robots"
+			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+		/>
+		<meta
+			name="googlebot"
+			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+		/>
+		<meta name="format-detection" content="telephone=no,address=no,email=no" />
 		<link rel="icon" href="/brand/se-ocean-favicon.svg" type="image/svg+xml" />
+		<link rel="canonical" href={canonicalUrl} />
 		<EmDashHead page={pageCtx} />
+		<script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
 		<Font cssVariable="--font-sans" preload />
 		<link
 			href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css"
