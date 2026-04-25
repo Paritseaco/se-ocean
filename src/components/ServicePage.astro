@@ -21,7 +21,7 @@ const serviceStructuredData = {
 		"@type": "Organization",
 		name: SITE_NAME,
 	},
-	url: absoluteUrl(`/${service.slug}`),
+	url: absoluteUrl(`/en/${service.slug}`),
 	areaServed: "Thailand and international engagements",
 };
 ---
@@ -39,8 +39,8 @@ const serviceStructuredData = {
 				<p class="service-summary">{service.summary}</p>
 				<p class="service-intro">{service.intro}</p>
 				<div class="service-actions">
-					<a href="/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
-					<a href="/approach" class="btn btn-secondary btn-lg">View Approach</a>
+					<a href="/en/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
+					<a href="/en/approach" class="btn btn-secondary btn-lg">View Approach</a>
 				</div>
 			</div>
 
@@ -136,7 +136,7 @@ const serviceStructuredData = {
 			</div>
 			<div class="related-grid">
 				{relatedServices.map((related) => (
-					<a href={`/${related.slug}`} class="related-card card">
+					<a href={`/en/${related.slug}`} class="related-card card">
 						<p class="related-kicker">{related.kicker}</p>
 						<h3>{related.title}</h3>
 						<p>{related.summary}</p>
@@ -176,7 +176,7 @@ const serviceStructuredData = {
 						sub-services is the right entry point.
 					</p>
 				</div>
-				<a href="/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
+				<a href="/en/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
 			</div>
 		</div>
 	</section>

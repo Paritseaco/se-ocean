@@ -1,0 +1,544 @@
+---
+import Base from "../../layouts/Base.astro";
+import { services } from "../../data/services";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
+
+const signals = [
+	"Leaders are carrying operational decisions that should have been structurally distributed.",
+	"Cross-team execution depends on repeated meetings, follow-ups, and manual correction.",
+	"Automation is being discussed before authority, ownership, and workflow logic are stable.",
+	"Growth is increasing complexity faster than the current structure can absorb it.",
+];
+
+const principles = [
+	{
+		title: "Examination before intervention",
+		description:
+			"SE Ocean starts with the operating condition itself, not with a preferred method or pre-packaged transformation agenda.",
+	},
+	{
+		title: "Structure before tooling",
+		description:
+			"Technology is only useful when the logic it formalises is already coherent enough to hold under pressure.",
+	},
+	{
+		title: "Single accountable judgement",
+		description:
+			"Structural conclusions are not diluted through advisory theatre or consensus-led consulting structures.",
+	},
+];
+
+const homepageStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name: `${SITE_NAME} services`,
+	itemListElement: services.map((service, index) => ({
+		"@type": "ListItem",
+		position: index + 1,
+		url: absoluteUrl(`/en/${service.slug}`),
+		name: service.title,
+		description: service.summary,
+	})),
+};
+---
+
+<Base
+	title="Structural Design, Automation Readiness and Governance"
+	description="SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before transformation, automation, or scale."
+	structuredData={homepageStructuredData}
+>
+	<section class="home-hero section">
+		<div class="container hero-grid">
+			<div class="hero-copy">
+				<p class="eyebrow">Structural Examination Ocean</p>
+				<h1>Structural clarity for organisations under pressure.</h1>
+				<p class="hero-lead">
+					SE Ocean examines whether authority, responsibility, workflow, and operating
+					logic are coherent enough to support change before transformation, automation,
+					or scale begins.
+				</p>
+				<p class="hero-support">
+					This is not process polishing. It is structural examination for organisations
+					that need to know whether the system itself can hold.
+				</p>
+				<div class="hero-actions">
+					<a href="/en/contact" class="btn btn-primary btn-lg">Book Structural Diagnostic</a>
+					<a href="/en/approach" class="btn btn-secondary btn-lg">See How SE Ocean Works</a>
+				</div>
+			</div>
+
+			<div class="hero-rail">
+				<div class="hero-brief card">
+					<p class="hero-brief-label">What SE Ocean looks at</p>
+					<ul>
+						<li>Decision authority and escalation</li>
+						<li>Responsibility design and overlap</li>
+						<li>Workflow coherence across teams</li>
+						<li>Automation readiness and governance</li>
+					</ul>
+				</div>
+				<div class="hero-manifesto panel">
+					<p class="hero-manifesto-index">01</p>
+					<h2>Before transformation, determine whether the structure is sound.</h2>
+					<p>
+						Where structural integrity is absent, new tools, more meetings, and larger
+						teams usually increase complexity rather than resolve it.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Service Index</p>
+				<h2 id="service-index">Five service lines, plus narrower entry points.</h2>
+				<p>
+					Each main service can operate as a full engagement or as a focused
+					sub-service where the problem is more contained.
+				</p>
+			</div>
+
+			<div class="service-index">
+				{services.map((service) => (
+					<a href={`/en/${service.slug}`} class="service-tile card">
+						<div class="service-tile-top">
+							<p class="service-tile-kicker">{service.kicker}</p>
+							<p class="service-tile-arrow">Open</p>
+						</div>
+						<h3>{service.title}</h3>
+						<p class="service-tile-summary">{service.summary}</p>
+						<ul class="service-tile-subservices">
+							{service.subservices.slice(0, 2).map((item) => <li>{item.title}</li>)}
+						</ul>
+						<p class="service-tile-meta">Also available as focused sub-services.</p>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section pathway-section">
+		<div class="container pathway-grid">
+			<div class="section-heading pathway-heading">
+				<p class="eyebrow">Entry Paths</p>
+				<h2>Choose the starting point that matches the condition.</h2>
+				<p>
+					If the right service is not yet obvious, these common routes help narrow the
+					most likely entry point before booking.
+				</p>
+			</div>
+			<div class="pathway-cards">
+				<a href="/en/diagnosis" class="pathway-card card">
+					<p class="pathway-index">01</p>
+					<h3>Unclear where the fault sits</h3>
+					<p>Begin with diagnosis when the organisation needs structural clarity before choosing a larger programme.</p>
+				</a>
+				<a href="/en/automation" class="pathway-card card">
+					<p class="pathway-index">02</p>
+					<h3>Automation is under discussion</h3>
+					<p>Use automation services when AI or workflow tooling is moving faster than the operating logic beneath it.</p>
+				</a>
+				<a href="/en/intervention" class="pathway-card card">
+					<p class="pathway-index">03</p>
+					<h3>Instability is already visible</h3>
+					<p>Enter through intervention when authority is contested, decisions are blocked, or the system is under active stress.</p>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section process-section">
+		<div class="container process-grid">
+			<div class="section-heading process-heading">
+				<p class="eyebrow">Working Logic</p>
+				<h2>SE Ocean follows the structure, not the noise around it.</h2>
+				<p>
+					The work usually moves through examination, structural decision, and then the
+					appropriate path into redesign, automation, governance, or intervention.
+				</p>
+			</div>
+			<div class="process-cards">
+				<article class="process-card card">
+					<p class="process-index">01</p>
+					<h3>Examine</h3>
+					<p>Identify whether the friction is structural, where authority sits, and what is creating repeated instability.</p>
+				</article>
+				<article class="process-card card">
+					<p class="process-index">02</p>
+					<h3>Determine</h3>
+					<p>Clarify which service line or sub-service is actually appropriate, rather than defaulting to a fashionable solution.</p>
+				</article>
+				<article class="process-card card">
+					<p class="process-index">03</p>
+					<h3>Stabilise</h3>
+					<p>Redesign, automate, govern, or intervene only once the structural condition is clear enough to support it.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container diagnosis-grid">
+			<div class="section-heading diagnosis-heading">
+				<p class="eyebrow">When To Start</p>
+				<h2>Common signals that the problem is not behavioural.</h2>
+				<p>
+					These patterns usually indicate that the issue sits in structural design, not
+					in motivation, discipline, or communication alone.
+				</p>
+			</div>
+			<div class="signal-list">
+				{signals.map((signal, index) => (
+					<article class="signal-row card">
+						<p class="signal-number">{String(index + 1).padStart(2, "0")}</p>
+						<p>{signal}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="section-heading positioning-heading">
+				<p class="eyebrow">Positioning</p>
+				<h2>Not conventional consulting. Not internal transformation theatre.</h2>
+			</div>
+			<div class="principle-grid">
+				{principles.map((item) => (
+					<article class="principle-card card">
+						<h3>{item.title}</h3>
+						<p>{item.description}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section final-cta">
+		<div class="container">
+			<div class="final-cta-shell panel">
+				<div>
+					<p class="eyebrow">Next Step</p>
+					<h2>Start with the present structural condition.</h2>
+					<p>
+						Bring the current friction, authority problem, or transformation pressure
+						into a diagnostic conversation. We can determine the right entry point from
+						there.
+					</p>
+				</div>
+				<a href="/en/contact" class="btn btn-primary btn-lg">Request Structural Diagnostic</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.hero-grid,
+	.process-grid,
+	.diagnosis-grid,
+	.framework-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.home-hero {
+		padding-top: clamp(4rem, 9vw, 7rem);
+	}
+
+	.hero-copy {
+		max-width: 49rem;
+	}
+
+	.hero-lead {
+		margin-top: 1.6rem;
+		font-size: clamp(1.2rem, 2vw, 1.45rem);
+		line-height: 1.7;
+		color: var(--color-text);
+		max-width: 42rem;
+	}
+
+	.hero-support {
+		margin-top: 1rem;
+		max-width: 36rem;
+		color: var(--color-muted);
+		font-size: var(--font-size-lg);
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem;
+		margin-top: 2rem;
+	}
+
+	.hero-rail {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.hero-brief,
+	.hero-manifesto,
+	.service-tile,
+	.process-card,
+	.signal-row,
+	.principle-card,
+	.final-cta-shell {
+		padding: 1.4rem;
+	}
+
+	.hero-brief-label,
+	.service-tile-kicker,
+	.process-index,
+	.signal-number {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-muted);
+	}
+
+	.hero-brief ul {
+		margin-top: 1rem;
+		list-style: none;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.hero-brief li {
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid rgba(67, 77, 89, 0.1);
+	}
+
+	.hero-manifesto {
+		background: linear-gradient(180deg, rgba(16, 31, 48, 0.98), rgba(24, 41, 58, 0.98));
+		color: rgba(248, 245, 239, 0.92);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.hero-manifesto-index {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-sm);
+		color: rgba(207, 178, 138, 0.92);
+	}
+
+	.hero-manifesto h2 {
+		margin-top: 1rem;
+		font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+	}
+
+	.hero-manifesto p:last-child {
+		margin-top: 1rem;
+		color: rgba(248, 245, 239, 0.72);
+	}
+
+	.service-index {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.service-tile {
+		display: grid;
+		gap: 1rem;
+		transition:
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.service-tile:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow);
+		border-color: rgba(24, 52, 77, 0.18);
+	}
+
+	.service-tile-top {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		align-items: center;
+	}
+
+	.service-tile-arrow {
+		font-size: var(--font-size-xs);
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-accent);
+	}
+
+	.service-tile-summary {
+		color: var(--color-muted);
+	}
+
+	.service-tile-subservices {
+		list-style: none;
+		display: grid;
+		gap: 0.55rem;
+		font-size: var(--font-size-sm);
+		color: var(--color-text);
+	}
+
+	.service-tile-subservices li {
+		padding-top: 0.55rem;
+		border-top: 1px solid rgba(67, 77, 89, 0.08);
+	}
+
+	.service-tile-meta {
+		font-size: var(--font-size-sm);
+		color: var(--color-accent);
+	}
+
+	.process-section {
+		padding-top: 1rem;
+	}
+
+	.pathway-section {
+		padding-top: 0;
+	}
+
+	.pathway-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.pathway-cards {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.pathway-card {
+		padding: 1.4rem;
+		text-decoration: none;
+		color: inherit;
+		display: grid;
+		gap: 0.8rem;
+		transition:
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast),
+			border-color var(--transition-fast);
+	}
+
+	.pathway-card:hover {
+		transform: translateY(-2px);
+		box-shadow: var(--shadow);
+		border-color: rgba(24, 52, 77, 0.18);
+	}
+
+	.pathway-index {
+		font-size: var(--font-size-xs);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--color-accent);
+	}
+
+	.pathway-card p:last-child {
+		color: var(--color-muted);
+	}
+
+	.process-heading {
+		margin-bottom: 0;
+	}
+
+	.process-cards {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.process-card {
+		min-height: 17rem;
+		display: grid;
+		align-content: start;
+		gap: 0.9rem;
+	}
+
+	.signal-list,
+	.principle-grid {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.signal-row {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1rem;
+		align-items: start;
+	}
+
+	.principle-grid {
+		grid-template-columns: repeat(3, minmax(16rem, 1fr));
+		align-items: start;
+	}
+
+	.positioning-heading {
+		max-width: 70rem;
+	}
+
+	.principle-card {
+		min-height: 100%;
+	}
+
+	.principle-card h3 {
+		font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+		line-height: 1.08;
+	}
+
+	.principle-card p {
+		margin-top: 0.8rem;
+		color: var(--color-muted);
+		font-size: clamp(1rem, 1.5vw, 1.1rem);
+		line-height: 1.75;
+	}
+
+	.final-cta {
+		padding-top: 1rem;
+	}
+
+	.final-cta-shell {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: 1.5rem;
+	}
+
+	.final-cta-shell p:last-of-type {
+		margin-top: 1rem;
+		max-width: 38rem;
+		color: var(--color-muted);
+		font-size: var(--font-size-lg);
+	}
+
+	@media (max-width: 980px) {
+		.hero-grid,
+		.pathway-grid,
+		.process-grid,
+		.diagnosis-grid,
+		.service-index,
+		.process-cards,
+		.principle-grid,
+		.pathway-cards {
+			grid-template-columns: 1fr;
+		}
+
+		.final-cta-shell {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.signal-row {
+			grid-template-columns: 1fr;
+			gap: 0.5rem;
+		}
+	}
+</style>

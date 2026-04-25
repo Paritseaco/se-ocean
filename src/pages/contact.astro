@@ -1,98 +1,164 @@
 ---
 import Base from "../layouts/Base.astro";
-import { servicesBySlug } from "../data/services";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../lib/site";
+import { BOOKING_URL, SITE_NAME, CONTACT_EMAIL, absoluteUrl } from "../lib/site";
 
 const calcomUrl = BOOKING_URL;
-const bookingPaths = [
-	servicesBySlug.diagnosis,
-	servicesBySlug.automation,
-	servicesBySlug.intervention,
-];
+
 const contactStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "ContactPage",
-	name: `${SITE_NAME} contact`,
+	name: `${SITE_NAME} — จอง Problem Mapping Session`,
 	url: absoluteUrl("/contact"),
-	description: "Book a structural diagnostic conversation with SE Ocean.",
+	inLanguage: "th",
+	description:
+		"จอง Problem Mapping Session 90 นาที ราคา ฿3,500 กับ SE Ocean เพื่อเริ่มเห็นปัญหาจริงก่อนตัดสินใจทำ Sprint",
 	mainEntity: {
 		"@type": "Organization",
 		name: SITE_NAME,
 		url: absoluteUrl("/"),
+		email: CONTACT_EMAIL,
 	},
 };
+
+const bringInto = [
+	{
+		title: "สภาพปัจจุบัน",
+		desc: "เล่าอาการที่เห็น ไม่ต้องวิเคราะห์เอง — เราจะช่วยจับสาเหตุให้",
+	},
+	{
+		title: "จุดที่กดดันที่สุด",
+		desc: "อะไรที่ทำให้รู้สึกว่าธุรกิจ 'ติด' — คน งาน อำนาจ หรือระบบ",
+	},
+	{
+		title: "การตัดสินใจที่รออยู่",
+		desc: "มีการลงทุน เปลี่ยนโครงสร้าง หรือจ้างคนเพิ่มที่กำลังจะเริ่มไหม",
+	},
+];
+
+const fitOptions = [
+	{
+		title: "Problem Mapping Session",
+		meta: "90 นาที · ฿3,500",
+		desc: "อยากได้ความชัดเร็ว ๆ โดยยังไม่ต้องมีคำตอบก่อนมาคุย",
+	},
+	{
+		title: "Problem Clarity Sprint",
+		meta: "7–14 วัน · เริ่ม ฿25,000",
+		desc: "ต้องการวินิจฉัยโครงสร้างทั้งระบบก่อนตัดสินใจครั้งใหญ่",
+	},
+	{
+		title: "Custom Engagement",
+		meta: "เสนอราคาตามขอบเขต",
+		desc: "ธุรกิจหลายสาขา หลายทีม หรือต้องการการทำงานต่อเนื่อง",
+	},
+];
 ---
 
 <Base
-	title="Book a Structural Diagnostic"
-	description="Book a structural diagnostic with SE Ocean through Cal.com for main services or focused sub-service engagements."
+	lang="th"
+	title="จอง Problem Mapping Session"
+	description="จอง Problem Mapping Session 90 นาที ราคา ฿3,500 กับ SE Ocean ผ่าน Cal.com เพื่อเริ่มเห็นปัญหาจริงก่อนตัดสินใจทำ Sprint"
 	structuredData={contactStructuredData}
 >
-	<section class="contact-hero section">
+	<section class="hero section">
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				<p class="eyebrow">Contact</p>
-				<h1>Book a structural diagnostic conversation.</h1>
+				<p class="eyebrow-marker"><span class="em-pos">01<span class="em-sep">/</span>03</span> ติดต่อ</p>
+				<h1>
+					จอง Problem Mapping Session<br />เพื่อเริ่มเห็นว่า<br />อะไรติดอยู่จริง
+				</h1>
 				<p class="hero-lead">
-					Start with the current operating condition, not with a generic sales enquiry.
-					Bring the friction, the bottleneck, and the transformation pressure that needs
-					clarity.
+					ไม่ต้องมีคำตอบก่อนมาคุย แค่มาเล่าว่าอะไรกำลังติดอยู่
+					เราจะช่วยแยกโจทย์และวางแผนที่ปัญหาเบื้องต้นร่วมกัน
 				</p>
 			</div>
-			<div class="hero-card panel">
-				<p class="hero-card-label">Best suited for</p>
-				<ul>
-					<li>Main service enquiries</li>
-					<li>Narrower sub-service commissions</li>
-					<li>Early-stage structural diagnosis</li>
-					<li>Urgent intervention conversations</li>
-				</ul>
+
+			<aside class="hero-aside">
+				<p class="eyebrow">เหมาะกับ</p>
+				<dl class="fit-list">
+					{fitOptions.map((opt) => (
+						<div class="fit-row">
+							<dt>{opt.title}</dt>
+							<dd>
+								<span class="fit-meta">{opt.meta}</span>
+								<span class="fit-desc">{opt.desc}</span>
+							</dd>
+						</div>
+					))}
+				</dl>
+			</aside>
+		</div>
+	</section>
+
+	<section class="section bring-section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow-marker"><span class="em-pos">02<span class="em-sep">/</span>03</span> ก่อนคุย</p>
+				<h2>เตรียม 3 อย่าง<br />ก่อนเข้า session</h2>
+				<p>
+					ไม่ต้องเตรียมเอกสารหรือ slide — แค่เตรียมความตั้งใจที่จะมองโจทย์ตามจริง
+				</p>
 			</div>
+			<ol class="bring-list">
+				{bringInto.map((item, idx) => (
+					<li class="bring-row">
+						<span class="bring-mark">{String(idx + 1).padStart(2, "0")}</span>
+						<div class="bring-body">
+							<h3>{item.title}</h3>
+							<p>{item.desc}</p>
+						</div>
+					</li>
+				))}
+			</ol>
 		</div>
 	</section>
 
 	<section class="section booking-section">
 		<div class="container booking-grid">
-			<div class="booking-sidebar">
-				<div class="booking-copy">
-					<p class="eyebrow">Before You Book</p>
-					<h2>What to bring into the conversation.</h2>
-				</div>
+			<div class="booking-side">
+				<p class="eyebrow-marker"><span class="em-pos">03<span class="em-sep">/</span>03</span> จองเวลา</p>
+				<h2>เลือกเวลาที่สะดวก<br />ผ่าน Cal.com</h2>
+				<p class="booking-lead">
+					Problem Mapping Session ใช้เวลา 90 นาที ราคา ฿3,500
+					สำหรับธุรกิจที่อยากเห็นโจทย์ให้ชัด ก่อนเสียเงินกับทางแก้ที่ผิด
+				</p>
 
-				<div class="info-list">
-					<article class="info-card card">
-						<h3>Current condition</h3>
-						<p>Describe the structural symptom, not just the desired solution.</p>
-					</article>
-					<article class="info-card card">
-						<h3>Where the pressure sits</h3>
-						<p>Note whether the pressure is in authority, workflow, automation, governance, or instability.</p>
-					</article>
-					<article class="info-card card">
-						<h3>What needs to unblock</h3>
-						<p>Bring the decision, redesign, or intervention outcome that matters now.</p>
-					</article>
-				</div>
+				<dl class="booking-meta">
+					<div>
+						<dt>ความยาว</dt>
+						<dd>90 นาที</dd>
+					</div>
+					<div>
+						<dt>ค่าใช้จ่าย</dt>
+						<dd>฿3,500</dd>
+					</div>
+					<div>
+						<dt>ภาษา</dt>
+						<dd>ไทย / English</dd>
+					</div>
+					<div>
+						<dt>รูปแบบ</dt>
+						<dd>วิดีโอคอล</dd>
+					</div>
+				</dl>
 
-				<div class="entry-links card">
-					<p class="entry-links-label">Common booking paths</p>
-					{bookingPaths.map((service) => (
-						<a href={`/${service.slug}`} class="entry-link">
-							<span>{service.title}</span>
-							<small>{service.summary}</small>
-						</a>
-					))}
+				<div class="contact-fallback">
+					<p class="eyebrow">ถ้าไม่สะดวก calendar</p>
+					<p>
+						อีเมลมาเล่าโจทย์สั้น ๆ ที่
+						<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+					</p>
 				</div>
 			</div>
 
-			<div class="booking-shell panel">
+			<div class="booking-frame">
 				<div class="booking-top">
-					<p>Prefer full-screen booking?</p>
+					<p>หรือเปิดเต็มหน้าจอ</p>
 					<a href={calcomUrl} class="btn btn-secondary" target="_blank" rel="noreferrer">
-						Open Cal.com
+						เปิด Cal.com
 					</a>
 				</div>
-				<div class="booking-frame-shell">
+				<div class="booking-shell">
 					<div id="my-cal-inline-diagnostic" class="booking-inline"></div>
 				</div>
 			</div>
@@ -147,10 +213,10 @@ const contactStructuredData = {
 		window.Cal.ns.diagnostic("ui", {
 			cssVarsPerTheme: {
 				light: {
-					"cal-brand": "#18344d",
+					"cal-brand": "#8b3a1f",
 				},
 				dark: {
-					"cal-brand": "#58c3c3",
+					"cal-brand": "#c95f35",
 				},
 			},
 			hideEventTypeDetails: false,
@@ -160,7 +226,130 @@ const contactStructuredData = {
 </Base>
 
 <style>
-	.hero-grid,
+	.hero {
+		padding-top: clamp(4rem, 8vw, 7rem);
+		padding-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.hero-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		gap: clamp(2.5rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.hero-copy h1 {
+		margin-top: 1.5rem;
+		font-size: clamp(2.2rem, 5.6vw, 3.8rem);
+		line-height: 1.2;
+		font-weight: 500;
+		letter-spacing: 0;
+	}
+
+	.hero-lead {
+		margin-top: 2rem;
+		max-width: 36rem;
+		font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+		line-height: 1.7;
+		color: var(--ink-soft);
+	}
+
+	body.lang-th .hero-lead {
+		line-height: 1.85;
+	}
+
+	.hero-aside {
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--ink);
+	}
+
+	.hero-aside .eyebrow {
+		display: block;
+		margin-top: 1rem;
+	}
+
+	.fit-list {
+		margin-top: 1.4rem;
+		display: grid;
+		gap: 0;
+	}
+
+	.fit-row {
+		padding: 1.1rem 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.fit-row:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+
+	.fit-row dt {
+		font-weight: 500;
+		color: var(--ink);
+	}
+
+	.fit-row dd {
+		margin-top: 0.45rem;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.fit-meta {
+		font-size: 0.8rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.fit-desc {
+		color: var(--ink-soft);
+		font-size: 0.95rem;
+		line-height: 1.6;
+	}
+
+	.bring-section {
+		background: var(--paper-deep);
+	}
+
+	.bring-list {
+		list-style: none;
+		display: grid;
+		gap: 0;
+		max-width: 56rem;
+		border-top: 1px solid var(--ink);
+	}
+
+	.bring-row {
+		display: grid;
+		grid-template-columns: 4rem 1fr;
+		gap: clamp(1rem, 3vw, 2rem);
+		padding: clamp(1.5rem, 2.5vw, 2rem) 0;
+		border-bottom: 1px solid var(--rule);
+		align-items: baseline;
+	}
+
+	.bring-mark {
+		font-variant-numeric: tabular-nums;
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.18em;
+		color: var(--accent);
+	}
+
+	.bring-body h3 {
+		font-size: 1.15rem;
+		font-weight: 500;
+	}
+
+	.bring-body p {
+		margin-top: 0.5rem;
+		color: var(--ink-soft);
+		max-width: 38rem;
+	}
+
 	.booking-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
@@ -168,111 +357,92 @@ const contactStructuredData = {
 		align-items: start;
 	}
 
-	.hero-lead {
-		margin-top: 1.4rem;
-		max-width: 40rem;
-		font-size: var(--font-size-lg);
-		color: var(--color-muted);
+	.booking-side {
+		position: sticky;
+		top: 6rem;
 	}
 
-	.hero-card,
-	.booking-shell,
-	.info-card,
-	.entry-links {
-		padding: 1.5rem;
+	.booking-side h2 {
+		margin-top: 1.2rem;
 	}
 
-	.hero-card-label {
-		font-size: var(--font-size-xs);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		color: var(--color-accent);
+	.booking-lead {
+		margin-top: 1.5rem;
+		color: var(--ink-soft);
+		max-width: 32rem;
+		line-height: 1.75;
 	}
 
-	.hero-card ul {
-		margin-top: 1rem;
-		list-style: none;
+	.booking-meta {
+		margin-top: 2rem;
 		display: grid;
-		gap: 0.75rem;
+		gap: 0;
+		max-width: 28rem;
+		border-top: 1px solid var(--ink);
 	}
 
-	.hero-card li {
-		padding-bottom: 0.75rem;
-		border-bottom: 1px solid rgba(67, 77, 89, 0.08);
-	}
-
-	.booking-section {
-		padding-top: 0;
-	}
-
-	.booking-sidebar {
+	.booking-meta > div {
 		display: grid;
+		grid-template-columns: 1fr auto;
 		gap: 1rem;
+		padding: 0.85rem 0;
+		border-bottom: 1px solid var(--rule);
+		align-items: baseline;
 	}
 
-	.info-list {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.entry-links {
-		display: grid;
-		gap: 0.85rem;
-	}
-
-	.entry-links-label {
-		font-size: var(--font-size-xs);
-		font-weight: 700;
+	.booking-meta dt {
+		font-size: 0.78rem;
+		font-weight: 500;
 		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		color: var(--color-accent);
+		letter-spacing: 0.18em;
+		color: var(--ink-mute);
 	}
 
-	.entry-link {
-		display: grid;
-		gap: 0.3rem;
-		padding-top: 0.85rem;
-		border-top: 1px solid rgba(67, 77, 89, 0.08);
-		text-decoration: none;
-		color: inherit;
+	.booking-meta dd {
+		color: var(--ink);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
 	}
 
-	.entry-link small {
-		color: var(--color-muted);
-		font-size: var(--font-size-sm);
-		line-height: 1.6;
+	.contact-fallback {
+		margin-top: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
 	}
 
-	.info-card p {
-		margin-top: 0.7rem;
-		color: var(--color-muted);
+	.contact-fallback p:not(.eyebrow) {
+		margin-top: 0.6rem;
+		color: var(--ink-soft);
+	}
+
+	.contact-fallback a {
+		color: var(--accent-link);
+		font-weight: 500;
 	}
 
 	.booking-top {
 		display: flex;
 		justify-content: space-between;
-		gap: 1rem;
 		align-items: center;
+		gap: 1rem;
 		padding-bottom: 1.2rem;
 		margin-bottom: 1.2rem;
-		border-bottom: 1px solid rgba(67, 77, 89, 0.08);
+		border-bottom: 1px solid var(--rule);
 	}
 
 	.booking-top p {
-		color: var(--color-muted);
+		color: var(--ink-mute);
+		font-size: 0.92rem;
 	}
 
-	.booking-frame-shell {
-		border-radius: calc(var(--radius-lg) - 4px);
-		overflow: hidden;
-		background: rgba(255, 255, 255, 0.8);
-		border: 1px solid rgba(67, 77, 89, 0.08);
+	.booking-shell {
+		border: 1px solid var(--rule);
+		background: var(--paper-soft);
 	}
 
 	.booking-inline {
 		width: 100%;
-		height: 840px;
+		height: 760px;
 		overflow: auto;
 	}
 
@@ -280,6 +450,10 @@ const contactStructuredData = {
 		.hero-grid,
 		.booking-grid {
 			grid-template-columns: 1fr;
+		}
+
+		.booking-side {
+			position: static;
 		}
 	}
 
@@ -290,7 +464,12 @@ const contactStructuredData = {
 		}
 
 		.booking-inline {
-			height: 760px;
+			height: 700px;
+		}
+
+		.bring-row {
+			grid-template-columns: 3rem 1fr;
+			gap: 1rem;
 		}
 	}
 </style>

@@ -1,5 +1,33 @@
 # SE Ocean
 
+## Site Notes
+
+Thai-first rebrand iteration 1 focuses on `/`, `/problem-clarity-sprint`, and
+minimal `/contact` alignment for the first paid entry point.
+
+### Build and deploy
+
+```bash
+npm run build
+npm run deploy
+```
+
+The site is configured for Cloudflare via the existing Astro adapter and Wrangler
+config. Do not change deployment plumbing for content/theme iterations.
+
+### EmDash dashboard checks
+
+The current EmDash `pages` collection only has `title` and `content`. This
+iteration updates Astro templates directly, so the dashboard may still contain
+older seed content. If the dashboard is used later, update the site tagline and
+any menu labels to match the Thai offer:
+
+- Main offer: `Problem Clarity Sprint`
+- Entry point: `Problem Mapping Session · 90 นาที · ฿3,500`
+- Avoid the previous free 30-minute CTA language.
+
+---
+
 **SE Ocean** stands for **Structural Examination Ocean**.
 
 SE Ocean is an organisation dedicated to the **structural examination of organisational systems**. Its work focuses on determining whether an organisation’s internal structure is capable of operating **coherently, sustainably, and with clear authority**—without depending on constant managerial intervention, repeated coordination meetings, or leaders absorbing day-to-day operational decisions.

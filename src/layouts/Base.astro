@@ -2,16 +2,18 @@
 import { getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
-import { Font } from "astro:assets";
 import {
 	ORGANIZATION_SCHEMA,
-	SITE_DESCRIPTION,
+	SITE_DESCRIPTION_EN,
+	SITE_DESCRIPTION_TH,
 	SITE_LOGO_PATH,
-	SITE_LOCALE,
 	SITE_NAME,
 	SITE_URL,
 	absoluteUrl,
+	localePath,
+	type SiteLang,
 } from "../lib/site";
+import "../styles/tokens.css";
 import "../styles/theme.css";
 
 interface Props {
@@ -19,56 +21,141 @@ interface Props {
 	description?: string;
 	image?: string;
 	structuredData?: Record<string, any> | Record<string, any>[];
+	lang?: SiteLang;
 }
 
-const { title, description, image, structuredData } = Astro.props;
+const { title, description, image, structuredData, lang = "th" } = Astro.props;
+const isThai = lang === "th";
+
 const settings = await getSiteSettings();
 const siteTitle =
 	settings?.title && settings.title !== "Acme" ? settings.title : SITE_NAME;
 const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle;
+
+const defaultDescription = isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN;
+const legacyTaglineTerms = ["auto" + "nomous", "infra" + "structure"];
+const hasLegacyTagline =
+	settings?.tagline &&
+	legacyTaglineTerms.some((term) => settings.tagline?.includes(term));
 const siteDescription =
-	settings?.tagline && settings.tagline !== "Build products people actually want"
+	settings?.tagline &&
+	settings.tagline !== "Build products people actually want" &&
+	!hasLegacyTagline
 		? settings.tagline
-		: SITE_DESCRIPTION;
+		: defaultDescription;
+
 const siteLogo = {
 	url: SITE_LOGO_PATH,
 	alt: "SE Ocean logo",
 };
+
 const pathname = Astro.url.pathname;
-const canonicalUrl = absoluteUrl(`${Astro.url.pathname}${Astro.url.search}`);
-const navLinks = [
-	{ href: "/diagnosis", label: "Services" },
-	{ href: "/approach", label: "Approach" },
-	{ href: "/contact", label: "Contact" },
+const canonicalUrl = absoluteUrl(`${pathname}${Astro.url.search}`);
+const thEquivalentPath = isThai
+	? pathname
+	: pathname === "/en/contact"
+		? "/contact"
+		: "/";
+const enEquivalentPath = isThai
+	? pathname === "/"
+		? "/en/"
+		: pathname === "/contact"
+			? "/en/contact"
+			: pathname === "/problem-clarity-sprint"
+				? "/en/diagnosis"
+				: localePath("en", pathname)
+	: pathname;
+
+const navLinksTH = [
+	{ href: "/problem-clarity-sprint", label: "บริการ" },
+	{ href: "/#process", label: "กระบวนการ" },
+	{ href: "/#fit", label: "เหมาะกับใคร" },
+	{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
 ];
-const footerGroups = [
+const navLinksEN = [
+	{ href: "/en/diagnosis", label: "Services" },
+	{ href: "/en/approach", label: "Approach" },
+	{ href: "/en/contact", label: "Contact" },
+];
+const navLinks = isThai ? navLinksTH : navLinksEN;
+const navCta = isThai
+	? { href: "/contact", label: "จอง Session" }
+	: { href: "/en/contact", label: "Book Diagnostic" };
+
+const footerGroupsTH = [
+	{
+		title: "บริการ",
+		links: [
+			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
+			{ href: "/contact", label: "Problem Mapping Session" },
+			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
+		],
+	},
+	{
+		title: "ดูลึกขึ้น (EN)",
+		links: [
+			{ href: "/en/", label: "Full service index" },
+			{ href: "/en/approach", label: "How we work" },
+			{ href: "/en/diagnosis", label: "Structural diagnosis" },
+		],
+	},
+	{
+		title: "หลักคิด",
+		links: [
+			{ href: "/problem-clarity-sprint#process", label: "เห็นก่อน ค่อยแก้" },
+			{ href: "/problem-clarity-sprint#deliverables", label: "สิ่งที่คุณจะได้" },
+			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
+		],
+	},
+];
+const footerGroupsEN = [
 	{
 		title: "Services",
 		links: [
-			{ href: "/diagnosis", label: "Diagnosis" },
-			{ href: "/transformation", label: "Transformation" },
-			{ href: "/automation", label: "Automation" },
-			{ href: "/performance", label: "Performance" },
-			{ href: "/intervention", label: "Intervention" },
+			{ href: "/en/diagnosis", label: "Diagnosis" },
+			{ href: "/en/transformation", label: "Transformation" },
+			{ href: "/en/automation", label: "Automation" },
+			{ href: "/en/performance", label: "Performance" },
+			{ href: "/en/intervention", label: "Intervention" },
 		],
 	},
 	{
 		title: "Entry points",
 		links: [
-			{ href: "/approach", label: "How we work" },
-			{ href: "/contact", label: "Book a diagnostic" },
-			{ href: "/#service-index", label: "Service overview" },
+			{ href: "/en/approach", label: "How we work" },
+			{ href: "/en/contact", label: "Book a diagnostic" },
+			{ href: "/en/#service-index", label: "Service overview" },
 		],
 	},
 	{
 		title: "Principles",
 		links: [
-			{ href: "/", label: "Structure before tooling" },
-			{ href: "/", label: "Authority before scale" },
-			{ href: "/", label: "Clarity before redesign" },
+			{ href: "/en/", label: "Structure before tooling" },
+			{ href: "/en/", label: "Authority before scale" },
+			{ href: "/en/", label: "Clarity before redesign" },
 		],
 	},
 ];
+const footerGroups = isThai ? footerGroupsTH : footerGroupsEN;
+
+const footerKicker = isThai
+	? "Structural Clarity for Thai Business"
+	: "Structural Examination Ocean";
+const footerTagline = isThai
+	? "SE Ocean ช่วยเจ้าของธุรกิจและทีมบริหารเห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิดจุด"
+	: "SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before change begins.";
+const footerCta = isThai
+	? { href: "/contact", label: "จอง Problem Mapping Session" }
+	: { href: "/en/contact", label: "Request Structural Diagnostic" };
+const footerNote = isThai
+	? "ออกแบบเพื่อความชัดเจนเชิงโครงสร้าง ไม่ใช่คำที่ใหญ่กว่าปัญหาจริง"
+	: "Designed around structural clarity, not consulting theatre.";
+
+const langSwitchHref = isThai ? enEquivalentPath : thEquivalentPath;
+const langSwitchLabel = isThai ? "EN" : "ไทย";
+const langSwitchAria = isThai
+	? "Switch to English version"
+	: "เปลี่ยนเป็นภาษาไทย";
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -89,7 +176,7 @@ const pageSchema = {
 	name: fullTitle,
 	url: canonicalUrl,
 	description: description || siteDescription,
-	inLanguage: SITE_LOCALE,
+	inLanguage: lang,
 	isPartOf: {
 		"@type": "WebSite",
 		name: siteTitle,
@@ -103,7 +190,7 @@ const websiteSchema = {
 	name: siteTitle,
 	url: SITE_URL,
 	description: siteDescription,
-	inLanguage: SITE_LOCALE,
+	inLanguage: lang,
 	publisher: {
 		"@type": "Organization",
 		name: siteTitle,
@@ -121,10 +208,12 @@ const schemaGraph = [
 			: [structuredData]
 		: []),
 ];
+
+const ogLocale = isThai ? "th_TH" : "en_US";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -138,26 +227,43 @@ const schemaGraph = [
 			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
 		/>
 		<meta name="format-detection" content="telephone=no,address=no,email=no" />
+		<meta property="og:locale" content={ogLocale} />
+		<meta
+			property="og:locale:alternate"
+			content={isThai ? "en_US" : "th_TH"}
+		/>
 		<link rel="icon" href="/brand/se-ocean-favicon.svg" type="image/svg+xml" />
 		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="th" href={absoluteUrl(thEquivalentPath)} />
+		<link rel="alternate" hreflang="en" href={absoluteUrl(enEquivalentPath)} />
+		<link rel="alternate" hreflang="x-default" href={absoluteUrl("/")} />
 		<EmDashHead page={pageCtx} />
-		<script type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
-		<Font cssVariable="--font-sans" preload />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital@1&family=JetBrains+Mono:wght@400;500&display=swap"
+			rel="stylesheet"
+		/>
 		<link
 			href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css"
 			rel="stylesheet"
 		/>
 	</head>
-	<body>
+	<body data-lang={lang} class:list={["body-shell", isThai ? "lang-th" : "lang-en"]}>
+		<a href="#main-content" class="skip-link">
+			{isThai ? "ข้ามไปที่เนื้อหาหลัก" : "Skip to main content"}
+		</a>
+
 		<div class="page-grid page-grid-top" aria-hidden="true"></div>
 		<div class="page-grid page-grid-bottom" aria-hidden="true"></div>
 
 		<header class="site-header">
 			<div class="nav-shell">
-				<a href="/" class="site-logo">
-					<img src={siteLogo.url} alt={siteLogo.alt} class="site-logo-img" />
+				<a href={isThai ? "/" : "/en/"} class="site-logo" aria-label={siteTitle}>
+					<span class="site-logo-text">SE OCEAN</span>
 				</a>
-				<nav class="nav-links" aria-label="Primary">
+				<nav class="nav-links" aria-label={isThai ? "เมนูหลัก" : "Primary"}>
 					{navLinks.map((link) => (
 						<a
 							href={link.href}
@@ -172,29 +278,36 @@ const schemaGraph = [
 						</a>
 					))}
 				</nav>
-				<a href="/contact" class="nav-cta">Book Diagnostic</a>
+				<div class="nav-actions">
+					<a
+						href={langSwitchHref}
+						class="lang-switch"
+						aria-label={langSwitchAria}
+						hreflang={isThai ? "en" : "th"}
+					>
+						{langSwitchLabel}
+					</a>
+					<a href={navCta.href} class="nav-cta">{navCta.label}</a>
+				</div>
 			</div>
 		</header>
 
-		<main class="site-main">
+		<main id="main-content" class="site-main">
 			<slot />
 		</main>
 
 		<footer class="site-footer">
 			<div class="footer-shell">
 				<div class="footer-intro">
-					<p class="footer-kicker">Structural Examination Ocean</p>
+					<p class="footer-kicker">{footerKicker}</p>
 					<img
 						src={siteLogo.url}
 						alt={siteLogo.alt}
 						class="footer-logo-img footer-logo-lockup"
 					/>
-					<p class="footer-tagline">
-						SE Ocean examines whether authority, responsibility, workflow, and system
-						logic are structurally capable of holding before change begins.
-					</p>
-					<a href="/contact" class="btn btn-primary footer-cta">
-						Request Structural Diagnostic
+					<p class="footer-tagline">{footerTagline}</p>
+					<a href={footerCta.href} class="btn btn-primary footer-cta">
+						{footerCta.label}
 					</a>
 				</div>
 
@@ -211,8 +324,8 @@ const schemaGraph = [
 			</div>
 
 			<div class="footer-bottom">
-				<p>&copy; {new Date().getFullYear()} {siteTitle}. All rights reserved.</p>
-				<p class="footer-note">Designed around structural clarity, not consulting theatre.</p>
+				<p>&copy; {new Date().getFullYear()} {siteTitle}. {isThai ? "สงวนลิขสิทธิ์ทั้งหมด" : "All rights reserved."}</p>
+				<p class="footer-note">{footerNote}</p>
 			</div>
 		</footer>
 
@@ -229,59 +342,61 @@ const schemaGraph = [
 				}
 
 				:root {
-					--color-bg: #f5f1e8;
-					--color-bg-strong: #ece4d7;
-					--color-text: #1b2430;
-					--color-muted: #616974;
-					--color-border: rgba(67, 77, 89, 0.16);
-					--color-surface: rgba(255, 251, 245, 0.78);
-					--color-surface-strong: #fffaf3;
-					--color-surface-dark: #172330;
-					--color-primary: #18344d;
-					--color-primary-dark: #101f30;
-					--color-primary-light: #3d5872;
-					--color-accent: #8c6a3d;
-					--color-accent-light: #cfb28a;
-					--color-success: #2d6a4f;
+					/* fallbacks — theme.css is authoritative */
+					--paper: var(--cream);
+					--paper-deep: var(--cream-2);
+					--paper-soft: #fffaf3;
+					--paper-tint: #f8f4ed;
+					--ink-inverse: #fffaf3;
+					--rule: var(--line);
+					--rule-strong: rgba(26, 23, 20, 0.42);
+					--rule-cool: var(--line);
+					--accent-deep: #642812;
+					--accent-soft: var(--accent-2);
+					--accent-link: var(--accent);
 
-					--font-mono: ui-monospace, "SF Mono", monospace;
-					--font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+					--color-bg: var(--paper);
+					--color-text: var(--ink);
+					--color-muted: var(--ink-soft);
+					--color-border: var(--rule);
+					--color-surface: var(--paper-deep);
+					--color-surface-strong: var(--paper-deep);
+					--color-primary: var(--ink);
+					--color-primary-dark: #080604;
+					--color-primary-light: var(--ink-soft);
+					--color-accent: var(--accent);
+					--color-accent-light: var(--accent-soft);
+					--color-success: #1a4f6c;
 
-					--font-size-xs: 0.74rem;
-					--font-size-sm: 0.9rem;
-					--font-size-base: 1rem;
-					--font-size-lg: 1.12rem;
-					--font-size-xl: 1.34rem;
-					--font-size-2xl: 1.74rem;
+					--font-sans: var(--font-body);
+					--font-thai: var(--font-body);
+					--font-display: var(--font-heading);
+
+					--font-size-xs: 0.72rem;
+					--font-size-sm: 0.875rem;
+					--font-size-base: 1.0625rem;
+					--font-size-lg: 1.18rem;
+					--font-size-xl: 1.4rem;
+					--font-size-2xl: 1.8rem;
 					--font-size-3xl: 2.4rem;
-					--font-size-4xl: 3.5rem;
-					--font-size-5xl: 5.5rem;
+					--font-size-4xl: 3.4rem;
+					--font-size-5xl: 4.6rem;
 
-					--spacing-xs: 0.25rem;
-					--spacing-sm: 0.5rem;
-					--spacing-md: 1rem;
-					--spacing-lg: 1.5rem;
-					--spacing-xl: 2rem;
-					--spacing-2xl: 3rem;
-					--spacing-3xl: 4rem;
-					--spacing-4xl: 6rem;
-					--spacing-5xl: 8rem;
+					--max-width: 38rem;
+					--wide-width: 72rem;
+					--radius-sm: 8px;
+					--radius: 8px;
+					--radius-lg: 12px;
+					--radius-xl: 12px;
+					--radius-full: 999px;
 
-					--max-width: 46rem;
-					--wide-width: 1300px;
-					--radius-sm: 6px;
-					--radius: 18px;
-					--radius-lg: 30px;
-					--radius-xl: 40px;
-					--radius-full: 9999px;
-
-					--transition-fast: 150ms ease;
-					--transition-base: 220ms ease;
+					--transition-fast: 140ms ease;
+					--transition-base: 200ms ease;
 					--transition-slow: 320ms ease;
 
-					--shadow-sm: 0 2px 10px rgba(16, 31, 48, 0.04);
-					--shadow: 0 18px 48px rgba(16, 31, 48, 0.08);
-					--shadow-lg: 0 28px 80px rgba(16, 31, 48, 0.12);
+					--shadow-sm: none;
+					--shadow: none;
+					--shadow-lg: none;
 				}
 
 				html {
@@ -292,20 +407,49 @@ const schemaGraph = [
 					font-family: var(--font-sans);
 					font-size: var(--font-size-base);
 					line-height: 1.7;
-					color: var(--color-text);
-					background:
-						radial-gradient(circle at top left, rgba(140, 106, 61, 0.12), transparent 28%),
-						radial-gradient(circle at right 20%, rgba(24, 52, 77, 0.09), transparent 24%),
-						linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)),
-						var(--color-bg);
+					color: var(--ink);
+					background: var(--paper);
 					-webkit-font-smoothing: antialiased;
+					-moz-osx-font-smoothing: grayscale;
+					font-feature-settings: "ss01", "cv11";
 					min-height: 100vh;
 					position: relative;
+				}
+
+				body.lang-th {
+					font-family: var(--font-body);
+					font-size: 1rem;
+					line-height: 1.75;
+				}
+
+				body.lang-th h1,
+				body.lang-th h2,
+				body.lang-th h3,
+				body.lang-th h4,
+				body.lang-th h5,
+				body.lang-th h6 {
+					font-family: var(--font-heading);
+					letter-spacing: 0;
+					font-weight: 500;
+					line-height: 1.25;
+				}
+
+				body.lang-th p,
+				body.lang-th li {
+					line-height: 1.75;
 				}
 
 				a {
 					color: currentColor;
 					text-decoration: none;
+				}
+
+				a:focus-visible,
+				button:focus-visible,
+				[role="button"]:focus-visible {
+					outline: 1.5px solid var(--accent);
+					outline-offset: 4px;
+					border-radius: 0;
 				}
 
 				img {
@@ -320,174 +464,298 @@ const schemaGraph = [
 				h4,
 				h5,
 				h6 {
-					font-family: var(--font-display);
+					font-family: var(--font-sans);
 					font-weight: 500;
-					line-height: 1.06;
-					letter-spacing: -0.04em;
+					line-height: 1.2;
+					letter-spacing: 0;
+					color: var(--ink);
 				}
 
 				h1 {
-					font-size: clamp(3rem, 8vw, var(--font-size-5xl));
+					font-size: 38px;
+					font-weight: 500;
+					line-height: 1.15;
 				}
 
 				h2 {
-					font-size: clamp(2rem, 5vw, var(--font-size-3xl));
+					font-size: 30px;
+					font-weight: 500;
+					line-height: 1.25;
 				}
 
 				h3 {
-					font-size: clamp(1.35rem, 3vw, var(--font-size-2xl));
+					font-size: clamp(1.18rem, 2vw, var(--font-size-xl));
+					font-weight: 500;
+					letter-spacing: 0;
 				}
 
 				p {
 					text-wrap: pretty;
 				}
 
+				strong {
+					font-weight: 500;
+					color: var(--ink);
+				}
+
+				em {
+					font-style: italic;
+				}
+
+				::selection {
+					background: var(--accent);
+					color: var(--paper-soft);
+				}
+
 				.container {
 					max-width: var(--wide-width);
 					margin: 0 auto;
-					padding: 0 1.35rem;
+					padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+				}
+
+				.container-prose {
+					max-width: var(--max-width);
+					margin: 0 auto;
+					padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 				}
 
 				.section {
-					padding: clamp(4.5rem, 10vw, 8rem) 0;
+					padding: clamp(4rem, 9vw, 7rem) 0;
+				}
+
+				.section + .section {
+					position: relative;
+					border-top: 0.5px solid var(--rule);
+				}
+
+				.section + .section::before {
+					display: none;
 				}
 
 				.eyebrow {
-					display: inline-flex;
-					align-items: center;
-					gap: 0.6rem;
-					font-size: var(--font-size-xs);
-					font-weight: 700;
-					letter-spacing: 0.18em;
+					display: inline-block;
+					font-family: var(--font-mono);
+					font-size: 0.72rem;
+					font-weight: 500;
+					letter-spacing: 0.22em;
 					text-transform: uppercase;
-					color: var(--color-accent);
+					color: var(--ink-soft);
+					font-variant-numeric: tabular-nums;
 				}
 
-				.eyebrow::before {
+				.eyebrow-marker {
+					display: inline-flex;
+					align-items: center;
+					gap: 0.7rem;
+					font-family: var(--font-sans);
+					font-variant-numeric: tabular-nums;
+					font-size: 0.74rem;
+					font-weight: 500;
+					letter-spacing: 0.2em;
+					text-transform: uppercase;
+					color: var(--ink);
+				}
+
+				.eyebrow-marker::before {
 					content: "";
-					width: 2.8rem;
-					height: 1px;
-					background: rgba(140, 106, 61, 0.55);
+					display: inline-block;
+					width: 0.45rem;
+					height: 0.45rem;
+					background: var(--accent);
+					flex-shrink: 0;
+				}
+
+				.eyebrow-marker .em-pos {
+					color: var(--ink-mute);
+					font-weight: 400;
+				}
+
+				.eyebrow-marker .em-sep {
+					color: var(--ink-mute);
+					margin: 0 0.1rem;
+				}
+
+				.tick-rule {
+					height: 12px;
+					border-top: 1px solid var(--rule-strong);
+					border-bottom: none;
+					margin: 0;
+				}
+
+				.scale-mark {
+					font-family: var(--font-sans);
+					font-variant-numeric: tabular-nums;
+					font-size: 0.7rem;
+					letter-spacing: 0.1em;
+					color: var(--ink-mute);
 				}
 
 				.section-heading {
 					max-width: 44rem;
-					margin-bottom: 2rem;
+					margin-bottom: clamp(2rem, 5vw, 3.5rem);
 					display: grid;
-					gap: 1rem;
+					gap: 1.1rem;
 				}
 
 				.section-heading p {
 					font-size: var(--font-size-lg);
-					color: var(--color-muted);
+					color: var(--ink-soft);
+					line-height: 1.7;
+					max-width: 38rem;
+				}
+
+				body.lang-th .section-heading p {
+					line-height: 1.95;
 				}
 
 				.panel,
 				.card {
-					background: var(--color-surface);
-					backdrop-filter: blur(12px);
-					border: 1px solid var(--color-border);
-					border-radius: var(--radius-lg);
-					box-shadow: var(--shadow-sm);
+					background: transparent;
+					border: 1px solid var(--rule);
+					border-radius: var(--radius-md);
+					box-shadow: none;
+					backdrop-filter: none;
+				}
+
+				.panel-deep {
+					background: var(--paper-deep);
+				}
+
+				hr,
+				.rule {
+					border: 0;
+					height: 1px;
+					background: var(--rule);
+					margin: 0;
 				}
 
 				.btn {
 					display: inline-flex;
 					align-items: center;
 					justify-content: center;
-					gap: var(--spacing-sm);
-					padding: 0.95rem 1.4rem;
+					gap: 0.5rem;
+					padding: 0.85rem 1.4rem;
 					font-family: inherit;
 					font-size: var(--font-size-sm);
-					font-weight: 600;
-					letter-spacing: 0.01em;
-					border-radius: var(--radius-full);
+					font-weight: 500;
+					letter-spacing: 0.005em;
+					border-radius: var(--radius-md);
 					border: 1px solid transparent;
 					cursor: pointer;
 					transition:
 						background var(--transition-fast),
-						transform var(--transition-fast),
-						box-shadow var(--transition-fast),
+						color var(--transition-fast),
 						border-color var(--transition-fast);
 				}
 
-				.btn:hover {
-					transform: translateY(-1px);
-				}
-
-				.btn:active {
-					transform: translateY(0);
-				}
-
 				.btn-primary {
-					color: #f8f5ef;
-					background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-					box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+					color: var(--paper-soft);
+					background: var(--ink);
+					border-color: var(--ink);
 				}
 
 				.btn-primary:hover {
-					box-shadow: var(--shadow);
-					background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+					background: var(--accent);
+					color: var(--paper-soft);
+					border-color: var(--accent);
 				}
 
 				.btn-secondary {
-					color: var(--color-text);
-					background: rgba(255, 250, 243, 0.72);
-					border-color: var(--color-border);
+					color: var(--ink);
+					background: transparent;
+					border-color: var(--ink);
 				}
 
 				.btn-secondary:hover {
-					background: var(--color-surface-strong);
-					border-color: rgba(24, 52, 77, 0.22);
+					background: var(--ink);
+					color: var(--paper);
 				}
 
 				.btn-lg {
-					padding: 1rem 1.65rem;
+					padding: 1rem 1.6rem;
 					font-size: var(--font-size-base);
+				}
+
+				.link-arrow {
+					display: inline-flex;
+					align-items: baseline;
+					gap: 0.45rem;
+					padding-bottom: 0.18rem;
+					font-weight: 500;
+					color: var(--ink);
+					border-bottom: 1px solid var(--ink);
+					transition:
+						color var(--transition-fast),
+						border-color var(--transition-fast);
+				}
+
+				.link-arrow::after {
+					content: "→";
+					transition: transform var(--transition-fast);
+				}
+
+				.link-arrow:hover {
+					color: var(--accent-link);
+					border-color: var(--accent-link);
+				}
+
+				.link-arrow:hover::after {
+					transform: translateX(3px);
+				}
+
+				.skip-link {
+					position: absolute;
+					top: 0.5rem;
+					left: 0.5rem;
+					padding: 0.6rem 1rem;
+					background: var(--ink);
+					color: var(--paper);
+					font-weight: 500;
+					border-radius: 0;
+					transform: translateY(-140%);
+					transition: transform var(--transition-fast);
+					z-index: 2000;
+				}
+
+				.skip-link:focus {
+					transform: translateY(0);
+				}
+
+				@media (prefers-reduced-motion: reduce) {
+					*,
+					*::before,
+					*::after {
+						animation-duration: 0.01ms !important;
+						animation-iteration-count: 1 !important;
+						transition-duration: 0.01ms !important;
+						scroll-behavior: auto !important;
+					}
 				}
 			}
 		</style>
 
 		<style>
 			.page-grid {
-				position: fixed;
-				inset: 0;
-				pointer-events: none;
-				z-index: -1;
-				opacity: 0.34;
-				background-image:
-					linear-gradient(rgba(24, 52, 77, 0.03) 1px, transparent 1px),
-					linear-gradient(90deg, rgba(24, 52, 77, 0.03) 1px, transparent 1px);
-				background-size: 100% 7rem, 7rem 100%;
-			}
-
-			.page-grid-top {
-				mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.25), transparent 60%);
-			}
-
-			.page-grid-bottom {
-				mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0.18), transparent 60%);
+				display: none;
 			}
 
 			.site-header {
 				position: sticky;
 				top: 0;
 				z-index: 100;
-				padding: 1rem 0 0;
+				background: rgba(245, 241, 234, 0.94);
+				backdrop-filter: blur(10px);
+				-webkit-backdrop-filter: blur(10px);
+				border-bottom: 1px solid var(--rule);
 			}
 
 			.nav-shell {
-				max-width: calc(var(--wide-width) + 2rem);
+				max-width: var(--wide-width);
 				margin: 0 auto;
-				padding: 1rem 1.35rem;
+				padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
 				display: flex;
 				align-items: center;
-				gap: 1rem;
-				background: rgba(250, 246, 239, 0.82);
-				backdrop-filter: blur(18px);
-				border: 1px solid rgba(67, 77, 89, 0.1);
-				border-radius: var(--radius-full);
-				box-shadow: var(--shadow-sm);
+				gap: 1.5rem;
 			}
 
 			.site-logo {
@@ -496,168 +764,245 @@ const schemaGraph = [
 				flex-shrink: 0;
 			}
 
-			.site-logo-img {
-				height: 2.55rem;
-				width: auto;
+			.site-logo-text {
+				font-family: var(--font-heading);
+				font-size: 1rem;
+				font-weight: 500;
+				letter-spacing: 0.04em;
+				color: var(--ink);
+				text-transform: uppercase;
 			}
 
 			.nav-links {
 				display: flex;
 				align-items: center;
-				gap: 0.5rem;
+				gap: 0.25rem;
 				margin-left: auto;
 			}
 
 			.nav-link {
-				padding: 0.7rem 1rem;
-				font-size: var(--font-size-sm);
-				font-weight: 600;
-				color: var(--color-muted);
-				border-radius: var(--radius-full);
+				padding: 0.5rem 0.85rem;
+				font-size: 0.88rem;
+				font-weight: 400;
+				color: var(--ink-soft);
+				transition: color var(--transition-fast);
+				position: relative;
+			}
+
+			.nav-link:hover {
+				color: var(--ink);
+			}
+
+			.nav-link.is-active {
+				color: var(--ink);
+			}
+
+			.nav-link.is-active::after {
+				content: "";
+				position: absolute;
+				left: 0.85rem;
+				right: 0.85rem;
+				bottom: -0.15rem;
+				height: 1px;
+				background: var(--ink);
+			}
+
+			.nav-actions {
+				display: flex;
+				align-items: center;
+				gap: 0.6rem;
+				padding-left: 0.6rem;
+				border-left: 1px solid var(--rule);
+			}
+
+			.lang-switch {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				min-width: 2.4rem;
+				padding: 0.45rem 0.7rem;
+				font-size: 0.7rem;
+				font-weight: 500;
+				letter-spacing: 0.16em;
+				text-transform: uppercase;
+				color: var(--ink-soft);
+				border: 1px solid var(--rule);
+				border-radius: 0;
+				transition:
+					color var(--transition-fast),
+					border-color var(--transition-fast);
+			}
+
+			.lang-switch:hover,
+			.lang-switch:focus-visible {
+				color: var(--ink);
+				border-color: var(--ink);
+			}
+
+			.nav-cta {
+				padding: 0.65rem 1.1rem;
+				font-size: 0.92rem;
+				font-weight: 500;
+				color: var(--paper);
+				background: var(--ink);
+				border: 1px solid var(--ink);
+				border-radius: var(--radius-md);
 				transition:
 					background var(--transition-fast),
 					color var(--transition-fast);
 			}
 
-			.nav-link:hover,
-			.nav-link.is-active {
-				color: var(--color-text);
-				background: rgba(24, 52, 77, 0.06);
-			}
-
-			.nav-cta {
-				padding: 0.9rem 1.25rem;
-				font-size: var(--font-size-sm);
-				font-weight: 600;
-				color: #f8f5ef;
-				background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
-				border-radius: var(--radius-full);
-				transition:
-					background var(--transition-fast),
-					transform var(--transition-fast),
-					box-shadow var(--transition-fast);
-			}
-
 			.nav-cta:hover {
-				transform: translateY(-1px);
-				box-shadow: var(--shadow);
-				background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+				background: var(--paper);
+				color: var(--ink);
 			}
 
 			.site-main {
-				min-height: calc(100vh - 220px);
-				padding-top: 1.25rem;
+				min-height: calc(100vh - 280px);
 			}
 
 			.site-footer {
 				margin-top: clamp(4rem, 8vw, 7rem);
-				padding-top: 2rem;
+				border-top: 1px solid var(--rule);
+				background: var(--paper-deep);
 			}
 
 			.footer-shell {
-				max-width: calc(var(--wide-width) + 2rem);
+				max-width: var(--wide-width);
 				margin: 0 auto;
-				padding: clamp(2rem, 5vw, 3rem);
+				padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2rem, 4vw, 3rem);
 				display: grid;
-				grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-				gap: 3rem;
-				background: linear-gradient(180deg, rgba(16, 31, 48, 0.98), rgba(24, 41, 58, 0.98));
-				color: rgba(248, 245, 239, 0.92);
-				border-radius: var(--radius-xl);
-				box-shadow: var(--shadow-lg);
+				grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+				gap: clamp(2.5rem, 6vw, 5rem);
 			}
 
 			.footer-kicker {
-				font-size: var(--font-size-xs);
-				font-weight: 700;
+				font-size: 0.72rem;
+				font-weight: 500;
 				text-transform: uppercase;
-				letter-spacing: 0.16em;
-				color: rgba(207, 178, 138, 0.9);
+				letter-spacing: 0.22em;
+				color: var(--accent);
 			}
 
 			.footer-logo-lockup {
-				height: 2.9rem;
-				margin-top: 1rem;
+				height: 2.4rem;
+				margin-top: 1.25rem;
 			}
 
 			.footer-tagline {
 				margin-top: 1.2rem;
-				max-width: 30rem;
-				color: rgba(248, 245, 239, 0.72);
+				max-width: 28rem;
+				color: var(--ink-soft);
+				line-height: 1.85;
+			}
+
+			body.lang-th .footer-tagline {
+				line-height: 1.95;
 			}
 
 			.footer-cta {
-				margin-top: 1.5rem;
+				margin-top: 1.75rem;
 			}
 
 			.footer-links {
 				display: grid;
 				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: 1.5rem;
+				gap: clamp(1.5rem, 3vw, 2.5rem);
 			}
 
 			.footer-col h4 {
-				margin-bottom: 0.95rem;
-				font-size: var(--font-size-xs);
-				font-weight: 700;
+				margin-bottom: 1rem;
+				font-size: 0.7rem;
+				font-weight: 500;
 				text-transform: uppercase;
-				letter-spacing: 0.16em;
-				color: rgba(248, 245, 239, 0.48);
+				letter-spacing: 0.22em;
+				color: var(--ink);
+				padding-bottom: 0.7rem;
+				border-bottom: 1px solid var(--rule-strong);
 			}
 
 			.footer-col a {
 				display: block;
 				padding: 0.35rem 0;
-				color: rgba(248, 245, 239, 0.88);
-				font-size: var(--font-size-sm);
+				color: var(--ink-soft);
+				font-size: 0.92rem;
+				transition: color var(--transition-fast);
 			}
 
 			.footer-col a:hover {
-				color: #fff;
+				color: var(--ink);
 			}
 
 			.footer-bottom {
-				max-width: calc(var(--wide-width) + 2rem);
+				max-width: var(--wide-width);
 				margin: 0 auto;
-				padding: 1.1rem 1.35rem 2rem;
+				padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
 				display: flex;
 				justify-content: space-between;
 				gap: 1rem;
-				font-size: var(--font-size-sm);
-				color: var(--color-muted);
+				font-size: 0.82rem;
+				color: var(--ink-soft);
+				border-top: 1px solid var(--rule);
 			}
 
 			.footer-note {
 				text-align: right;
 			}
 
-			@media (max-width: 960px) {
-				.nav-shell,
-				.footer-shell,
-				.footer-links {
-					grid-template-columns: 1fr;
+			@media (max-width: 880px) {
+				.nav-shell {
+					flex-wrap: wrap;
+					gap: 0.75rem;
+					padding: 0.75rem 1.25rem;
 				}
 
-				.nav-shell {
-					border-radius: var(--radius-lg);
-					align-items: flex-start;
-					flex-wrap: wrap;
+				.site-logo-img {
+					height: 1.45rem;
+				}
+
+				.site-logo-text {
+					font-size: 0.92rem;
 				}
 
 				.nav-links {
-					margin-left: 0;
+					order: 3;
 					width: 100%;
+					margin-left: 0;
 					flex-wrap: wrap;
+					gap: 0;
+					padding-top: 0.6rem;
+					border-top: 1px solid var(--rule);
 				}
 
-				.site-main {
-					padding-top: 0.75rem;
+				.nav-link {
+					padding: 0.4rem 0.85rem 0.4rem 0;
+				}
+
+				.nav-actions {
+					margin-left: auto;
+					padding-left: 0;
+					border-left: none;
+					gap: 0.4rem;
+				}
+
+				.lang-switch {
+					padding: 0.35rem 0.6rem;
+					min-width: auto;
+				}
+
+				.nav-cta {
+					padding: 0.55rem 0.9rem;
+					font-size: 0.85rem;
+				}
+
+				.footer-shell {
+					grid-template-columns: 1fr;
 				}
 			}
 
-			@media (max-width: 680px) {
-				.nav-cta {
-					width: 100%;
+			@media (max-width: 600px) {
+				.footer-links {
+					grid-template-columns: 1fr;
 				}
 
 				.footer-bottom {

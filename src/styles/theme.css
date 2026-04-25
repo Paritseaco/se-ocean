@@ -1,38 +1,37 @@
 /*
-  theme.css -- override any :root variable here to retheme the site.
-
-  This is the only file you need to edit to customize the site's visual
-  appearance. All defaults are listed below as comments. Uncomment and
-  change any value to override it.
-
-  Base.astro puts its defaults inside @layer base, so declarations here
-  (which are unlayered) always take priority -- no specificity tricks needed.
-
-  Note: this template defines explicit dark mode colors in Base.astro.
-  Overriding light-mode --color-* variables here won't affect dark mode.
-  To customize dark mode, also override --color-* variables inside a
-  @media (prefers-color-scheme: dark) block and/or in the :root.dark rule.
+  Theme compatibility layer.
+  New brand tokens live in tokens.css; these aliases keep older English pages
+  rendering correctly while the Thai rebrand moves first.
 */
 
 :root {
-	--color-bg: #f3efe6;
-	--color-text: #14212b;
-	--color-muted: #5c6870;
-	--color-border: #d2ccbf;
-	--color-surface: #fbf8f1;
-	--color-surface-strong: #efe7d8;
-	--color-primary: #1c3b50;
-	--color-primary-dark: #102736;
-	--color-primary-light: #476176;
-	--color-accent: #a27a42;
-	--color-accent-light: #dcc59e;
-	--color-success: #2d6a4f;
-	--color-warning: #b98928;
-	--max-width: 760px;
-	--wide-width: 1240px;
-	--radius: 14px;
-	--radius-lg: 24px;
-	--shadow: 0 16px 40px rgba(20, 33, 43, 0.08);
-	--shadow-lg: 0 24px 60px rgba(20, 33, 43, 0.14);
-	--shadow-xl: 0 32px 80px rgba(12, 24, 33, 0.18);
+	--paper: var(--cream);
+	--paper-deep: var(--cream-2);
+	--paper-soft: #fffaf3;
+	--paper-tint: #f8f4ed;
+
+	--ink-inverse: var(--paper-soft);
+	--rule: var(--line);
+	--rule-strong: rgba(26, 23, 20, 0.42);
+	--rule-cool: var(--line);
+
+	--accent-deep: #642812;
+	--accent-soft: var(--accent-2);
+	--accent-link: var(--accent);
+
+	--color-bg: var(--cream);
+	--color-text: var(--ink);
+	--color-muted: var(--ink-soft);
+	--color-border: var(--line);
+	--color-surface: var(--cream-2);
+	--color-surface-strong: #fffaf3;
+	--color-primary: var(--ink);
+	--color-primary-dark: #080604;
+	--color-primary-light: var(--ink-soft);
+	--color-accent: var(--accent);
+	--color-accent-light: var(--accent-2);
+
+	--shadow-sm: none;
+	--shadow: none;
+	--shadow-lg: none;
 }

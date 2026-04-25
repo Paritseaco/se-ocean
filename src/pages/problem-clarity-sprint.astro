@@ -1,0 +1,510 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
+
+const deliverables = [
+	{
+		code: "D01",
+		title: "Problem Map",
+		text: "แผนที่ปัญหาทั้งระบบ ไม่ใช่เฉพาะอาการ",
+	},
+	{
+		code: "D02",
+		title: "Root Cause Summary",
+		text: "สาเหตุจริงที่ทำให้ปัญหาเดิมกลับมาซ้ำ",
+	},
+	{
+		code: "D03",
+		title: "Priority List",
+		text: "ลำดับสิ่งที่ควรแก้ก่อน และอะไรที่ยังไม่ต้องแตะ",
+	},
+	{
+		code: "D04",
+		title: "Recommended Next Steps",
+		text: "ทำเอง จ้างเพิ่ม หรือหยุดอะไร",
+	},
+	{
+		code: "D05",
+		title: "30-Day Action Plan",
+		text: "แผนเดือนแรกที่จับต้องได้ ไม่ใช่ slide สวย ๆ",
+	},
+];
+
+const faq = [
+	{
+		q: "ทำไมต้องใช้เวลา 7–14 วัน?",
+		a: "เพราะปัญหาจริงมักไม่ได้อยู่ในคำตอบแรกที่ได้ยิน เราต้องดูอาการ กระบวนการ โครงสร้าง และอำนาจตัดสินใจให้ครบก่อนสรุปว่าอะไรควรแก้ก่อน",
+	},
+	{
+		q: "ต่างจากที่ปรึกษาทั่วไปยังไง?",
+		a: "SE Ocean ไม่เริ่มจาก framework สำเร็จรูป เราเริ่มจากสภาพจริงของธุรกิจคุณ แล้วแยกให้ออกว่าอะไรคืออาการ อะไรคือสาเหตุ และก้าวแรกที่ควรทำคืออะไร",
+	},
+	{
+		q: "ราคาแล้วจริงเท่าไหร่?",
+		a: "Problem Mapping Session ราคา ฿3,500 สำหรับ 90 นาที ส่วน Problem Clarity Sprint เริ่มที่ ฿25,000 สำหรับงาน 7–14 วัน ขอบเขตเพิ่มเติมจะคุยให้ชัดก่อนเริ่มเท่านั้น",
+	},
+	{
+		q: "ถ้าไม่พอใจทำยังไง?",
+		a: "ถ้าหลัง session แรกเห็นว่าโจทย์ไม่ตรงกับวิธีทำงานของเรา เราจะไม่ผลักให้เริ่ม Sprint ต่อ งานนี้ควรช่วยให้คุณเห็นชัดขึ้น ไม่ใช่รู้สึกว่าถูกขายของเพิ่ม",
+	},
+	{
+		q: "เหมาะกับธุรกิจขนาดไหน?",
+		a: "เหมาะกับเจ้าของธุรกิจ founder หรือทีมบริหารขนาดเล็กถึงกลางที่เริ่มเห็นว่าปัญหาเดิมกลับมาซ้ำ แม้เคยจ้างคน เพิ่ม tool หรือทำ marketing แล้ว",
+	},
+	{
+		q: "ต้องเตรียม brief มาก่อนไหม?",
+		a: "ไม่ต้องมีคำตอบก่อนมาคุย แค่มาเล่าว่าอะไรกำลังติดอยู่ เราจะช่วยแยกโจทย์และบอกว่าควรเริ่มจาก session, sprint หรือยังไม่ควรเริ่มอะไร",
+	},
+	{
+		q: "หลังจบ Sprint ได้อะไรที่เอาไปใช้ต่อได้?",
+		a: "คุณจะได้ Problem Map, Root Cause Summary, Priority List, Recommended Next Steps และ 30-Day Action Plan ที่ทีมใช้คุยและตัดสินใจต่อได้ทันที",
+	},
+];
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: "Problem Clarity Sprint",
+	provider: {
+		"@type": "Organization",
+		name: SITE_NAME,
+		url: absoluteUrl("/"),
+	},
+	url: absoluteUrl("/problem-clarity-sprint"),
+	inLanguage: "th",
+	description:
+		"วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน เพื่อจัดลำดับสิ่งที่ควรแก้ก่อน และออกแบบก้าวแรกที่ลงมือได้",
+	areaServed: { "@type": "Country", name: "Thailand" },
+	offers: [
+		{
+			"@type": "Offer",
+			name: "Problem Mapping Session",
+			price: "3500",
+			priceCurrency: "THB",
+			description: "90 นาที สำหรับวางแผนที่ปัญหาเบื้องต้น",
+		},
+		{
+			"@type": "Offer",
+			name: "Problem Clarity Sprint",
+			price: "25000",
+			priceCurrency: "THB",
+			description: "7–14 วัน สำหรับวินิจฉัยปัญหาและออกแบบแผน 30 วันแรก",
+		},
+	],
+};
+---
+
+<Base
+	lang="th"
+	title="Problem Clarity Sprint"
+	description="Problem Clarity Sprint วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน ภายใน 7–14 วัน เริ่ม ฿25,000 พร้อมแผน 30 วันแรก"
+	structuredData={structuredData}
+>
+	<section class="service-hero section">
+		<div class="container hero-grid">
+			<div>
+				<p class="mono-label">→ SERVICE</p>
+				<h1>Problem Clarity Sprint</h1>
+				<p class="hero-lede">
+					วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน เพื่อจัดลำดับสิ่งที่ควรแก้ก่อน และออกแบบก้าวแรกที่ลงมือได้
+				</p>
+				<div class="hero-actions">
+					<a href="/contact" class="btn btn-primary btn-lg">จอง Problem Mapping Session →</a>
+					<p class="cta-meta">90 นาที · ฿3,500</p>
+				</div>
+			</div>
+			<aside class="service-facts">
+				<p class="mono-label">Sprint scope</p>
+				<dl>
+					<div>
+						<dt>ระยะเวลา</dt>
+						<dd>7–14 วัน</dd>
+					</div>
+					<div>
+						<dt>ราคาเริ่มต้น</dt>
+						<dd>฿25,000</dd>
+					</div>
+					<div>
+						<dt>เหมาะเมื่อ</dt>
+						<dd>แก้หลายอย่างแล้ว แต่ปัญหาเดิมยังกลับมา</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
+	</section>
+
+	<section class="section" id="deliverables">
+		<div class="container section-grid">
+			<div>
+				<p class="mono-label">→ What you get</p>
+				<h2>สิ่งที่ได้ต้องช่วยให้ตัดสินใจง่ายขึ้น</h2>
+			</div>
+			<div class="deliverable-list">
+				{deliverables.map((item) => (
+					<article>
+						<p>{item.code}</p>
+						<h3>{item.title}</h3>
+						<span>{item.text}</span>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section artifact-section">
+		<div class="container artifact-grid">
+			<div>
+				<p class="mono-label">→ Sample artifact</p>
+				<h2>Problem Map ตัวอย่าง</h2>
+				<p>
+					เราแยกปัญหาออกเป็นชั้น เพื่อไม่ให้ทีมรีบแก้อาการที่มองเห็น แต่พลาดสาเหตุที่ทำให้ปัญหาเดิมกลับมา
+				</p>
+			</div>
+			<div class="artifact">
+				<div class="artifact-row">
+					<span>อาการ</span>
+					<strong>ยอดไม่ขยับ แม้ทีมทำงานหนักขึ้น</strong>
+				</div>
+				<div class="artifact-row">
+					<span>กระบวนการ</span>
+					<strong>งานขายและ marketing ส่งข้อมูลกันไม่ครบ</strong>
+				</div>
+				<div class="artifact-row">
+					<span>โครงสร้าง</span>
+					<strong>ไม่มีเจ้าของภาพรวมของ demand → sales → delivery</strong>
+				</div>
+				<div class="artifact-row">
+					<span>ก้าวแรก</span>
+					<strong>ตั้ง owner ของ flow และหยุดเปลี่ยน tool ก่อน workflow ชัด</strong>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="section pricing-section">
+		<div class="container pricing-grid">
+			<div>
+				<p class="mono-label">→ Transparent pricing</p>
+				<h2>เริ่มจาก session เล็ก ก่อนตัดสินใจทำ Sprint</h2>
+			</div>
+			<div class="price-list">
+				<article>
+					<p class="price-label">Entry point</p>
+					<h3>Problem Mapping Session</h3>
+					<strong>90 นาที · ฿3,500</strong>
+					<span>เหมาะกับโจทย์ที่อยากเห็นภาพเร็ว ก่อนตัดสินใจว่าจะลงลึกต่อไหม</span>
+					<a href="/contact" class="btn btn-primary">จอง Session →</a>
+				</article>
+				<article>
+					<p class="price-label">Core service</p>
+					<h3>Problem Clarity Sprint</h3>
+					<strong>7–14 วัน · เริ่ม ฿25,000</strong>
+					<span>เหมาะกับธุรกิจที่ต้องการวินิจฉัยปัญหาและจัดลำดับก้าวแรกอย่างเป็นระบบ</span>
+					<a href="/contact" class="btn btn-secondary">เริ่มจาก Mapping Session</a>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="faq">
+		<div class="container faq-grid">
+			<div>
+				<p class="mono-label">→ คำถามที่พบบ่อย</p>
+				<h2>ตอบข้อสงสัยก่อนเริ่ม</h2>
+			</div>
+			<div class="faq-list">
+				{faq.map((item, index) => (
+					<details class="faq-row" open={index === 0}>
+						<summary>
+							<span>Q{String(index + 1).padStart(2, "0")}</span>
+							<strong>{item.q}</strong>
+						</summary>
+						<p>{item.a}</p>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section final-cta">
+		<div class="container final-grid">
+			<div>
+				<h2>
+					ยังไม่ต้องรู้ว่าปัญหาคืออะไรชัดเจน<br />
+					แค่มาเล่าว่าอะไรกำลังติดอยู่
+				</h2>
+				<p>
+					ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน เราเริ่มจากสภาพจริงของธุรกิจคุณ
+				</p>
+			</div>
+			<div class="final-action">
+				<a href="/contact" class="btn btn-primary btn-lg">จอง Problem Mapping Session →</a>
+				<p class="cta-meta">90 นาที · ฿3,500</p>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.service-hero {
+		min-height: calc(72svh - var(--header-height));
+		display: flex;
+		align-items: center;
+		padding-top: clamp(4rem, 8vw, 7rem);
+		padding-bottom: clamp(4rem, 8vw, 7rem);
+	}
+
+	.hero-grid,
+	.section-grid,
+	.artifact-grid,
+	.pricing-grid,
+	.faq-grid,
+	.final-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.mono-label,
+	.cta-meta,
+	.service-facts dt,
+	.deliverable-list p,
+	.artifact-row span,
+	.price-label,
+	.faq-row summary span {
+		font-family: var(--font-mono);
+		font-size: 0.76rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		margin-top: 1rem;
+		font-size: 38px;
+		line-height: 1.15;
+	}
+
+	h2 {
+		font-size: 30px;
+		line-height: 1.25;
+	}
+
+	.hero-lede {
+		margin-top: 1.3rem;
+		max-width: 42rem;
+		color: var(--ink-soft);
+	}
+
+	.hero-actions,
+	.final-action {
+		margin-top: 1.6rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.service-facts {
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: clamp(1.25rem, 3vw, 1.8rem);
+		background: var(--cream-2);
+	}
+
+	.service-facts dl {
+		margin-top: 1rem;
+		display: grid;
+		gap: 0;
+	}
+
+	.service-facts div,
+	.deliverable-list article,
+	.faq-row {
+		border-top: 0.5px solid var(--line);
+	}
+
+	.service-facts div {
+		display: grid;
+		grid-template-columns: 8rem 1fr;
+		gap: 1rem;
+		padding: 0.9rem 0;
+	}
+
+	.service-facts dd,
+	.artifact-grid p,
+	.price-list span,
+	.faq-row p {
+		color: var(--ink-soft);
+	}
+
+	.deliverable-list {
+		display: grid;
+		gap: 0;
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.deliverable-list article {
+		display: grid;
+		grid-template-columns: 4rem minmax(10rem, 0.55fr) minmax(0, 1fr);
+		gap: 1rem;
+		padding: 1rem 0;
+		align-items: baseline;
+	}
+
+	.deliverable-list h3 {
+		font-size: 20px;
+	}
+
+	.artifact-section,
+	.pricing-section {
+		background: var(--cream-2);
+	}
+
+	.artifact {
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--cream);
+		overflow: hidden;
+	}
+
+	.artifact-row {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 1rem;
+		padding: 1rem;
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.artifact-row:last-child {
+		border-bottom: 0;
+	}
+
+	.artifact-row strong {
+		font-weight: 500;
+	}
+
+	.price-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0;
+		border-top: 0.5px solid var(--ink);
+	}
+
+	.price-list article {
+		display: grid;
+		align-content: start;
+		gap: 1rem;
+		padding: 1.25rem;
+		border-right: 0.5px solid var(--line);
+		border-bottom: 0.5px solid var(--line);
+		background: var(--cream);
+	}
+
+	.price-list article:last-child {
+		border-right: 0;
+	}
+
+	.price-list strong {
+		font-size: 1.1rem;
+		font-weight: 500;
+		color: var(--ink);
+	}
+
+	.price-list .btn {
+		justify-self: start;
+		margin-top: 0.4rem;
+	}
+
+	.faq-list {
+		border-top: 0.5px solid var(--ink);
+	}
+
+	.faq-row {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.faq-row summary {
+		display: grid;
+		grid-template-columns: 3.5rem 1fr;
+		gap: 1rem;
+		padding: 1rem 0;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.faq-row summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-row summary strong {
+		font-weight: 500;
+	}
+
+	.faq-row p {
+		padding: 0 0 1.1rem 4.5rem;
+	}
+
+	.final-cta {
+		background: var(--ink);
+		color: var(--cream);
+	}
+
+	.final-cta h2,
+	.final-cta .cta-meta {
+		color: var(--cream);
+	}
+
+	.final-cta p {
+		margin-top: 1rem;
+		max-width: 36rem;
+		color: rgba(245, 241, 234, 0.78);
+	}
+
+	.final-cta .btn-primary {
+		background: var(--cream);
+		color: var(--ink);
+		border-color: var(--cream);
+	}
+
+	@media (max-width: 820px) {
+		.service-hero {
+			min-height: auto;
+		}
+
+		.hero-grid,
+		.section-grid,
+		.artifact-grid,
+		.pricing-grid,
+		.faq-grid,
+		.final-grid,
+		.price-list {
+			grid-template-columns: 1fr;
+		}
+
+		.service-facts div,
+		.deliverable-list article,
+		.artifact-row,
+		.faq-row summary {
+			grid-template-columns: 1fr;
+			gap: 0.45rem;
+		}
+
+		.price-list article {
+			border-right: 0;
+		}
+
+		.faq-row p {
+			padding-left: 0;
+		}
+
+		.hero-actions,
+		.final-action {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+	}
+</style>

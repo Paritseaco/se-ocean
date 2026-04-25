@@ -1,0 +1,194 @@
+---
+const layers = [
+	{
+		id: "symptom",
+		label: "อาการ",
+		detail:
+			"สิ่งที่เห็นบนผิวหน้า เช่น ยอดไม่ขยับ งานช้า ทีมโยนกันไปมา หรือเจ้าของต้องลงมาแก้เอง",
+		example: "ทีมทำงานหนัก แต่ผลลัพธ์ไม่ขยับ",
+	},
+	{
+		id: "process",
+		label: "กระบวนการ",
+		detail:
+			"วิธีที่งานไหลผ่านทีมจริง ๆ ตั้งแต่รับโจทย์ ตัดสินใจ ส่งต่อ ตรวจงาน ไปจนถึงแก้ข้อผิดพลาด",
+		example: "มี tool เยอะ แต่ workflow ยังติด",
+	},
+	{
+		id: "structure",
+		label: "โครงสร้าง",
+		detail:
+			"บทบาท ความรับผิดชอบ และขอบเขตงานที่ทำให้ปัญหาบางอย่างเกิดซ้ำ แม้ทุกคนพยายามเต็มที่",
+		example: "คนเพิ่ม แต่เจ้าของยังแบกเหมือนเดิม",
+	},
+	{
+		id: "authority",
+		label: "อำนาจตัดสินใจ",
+		detail:
+			"ชั้นที่บอกว่าใครมีสิทธิ์ตัดสินใจ อะไรต้อง escalate และทำไมบางเรื่องถึงค้างอยู่ที่คนเดิมเสมอ",
+		example: "ไม่มีใครเห็นภาพรวมจนตัดสินใจแทนกันไม่ได้",
+	},
+];
+---
+
+<div class="problem-map" data-problem-map>
+	<div class="problem-stack" role="tablist" aria-label="Problem map layers">
+		{layers.map((layer, index) => (
+			<button
+				class:list={["problem-layer", index === 0 ? "is-active" : ""]}
+				type="button"
+				role="tab"
+				aria-selected={index === 0 ? "true" : "false"}
+				aria-controls={`problem-panel-${layer.id}`}
+				id={`problem-tab-${layer.id}`}
+				data-layer={layer.id}
+			>
+				<span class="layer-code">L{String(index + 1).padStart(2, "0")}</span>
+				<span>{layer.label}</span>
+			</button>
+		))}
+	</div>
+
+	<div class="problem-detail">
+		{layers.map((layer, index) => (
+			<article
+				class:list={["problem-panel", index === 0 ? "is-active" : ""]}
+				id={`problem-panel-${layer.id}`}
+				role="tabpanel"
+				aria-labelledby={`problem-tab-${layer.id}`}
+				data-panel={layer.id}
+			>
+				<p class="panel-kicker">Problem layer</p>
+				<h3>{layer.label}</h3>
+				<p>{layer.detail}</p>
+				<div class="panel-example">
+					<span>ตัวอย่างสัญญาณ</span>
+					<strong>{layer.example}</strong>
+				</div>
+			</article>
+		))}
+	</div>
+</div>
+
+<script is:inline>
+	document.querySelectorAll("[data-problem-map]").forEach((map) => {
+		const tabs = Array.from(map.querySelectorAll("[data-layer]"));
+		const panels = Array.from(map.querySelectorAll("[data-panel]"));
+
+		function activate(id) {
+			tabs.forEach((tab) => {
+				const active = tab.dataset.layer === id;
+				tab.classList.toggle("is-active", active);
+				tab.setAttribute("aria-selected", String(active));
+			});
+			panels.forEach((panel) => {
+				panel.classList.toggle("is-active", panel.dataset.panel === id);
+			});
+		}
+
+		tabs.forEach((tab) => {
+			tab.addEventListener("click", () => activate(tab.dataset.layer));
+			tab.addEventListener("focus", () => activate(tab.dataset.layer));
+		});
+	});
+</script>
+
+<style>
+	.problem-map {
+		display: grid;
+		grid-template-columns: minmax(14rem, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(1rem, 4vw, 3rem);
+		align-items: stretch;
+	}
+
+	.problem-stack {
+		display: grid;
+		gap: 0;
+		border-top: 0.5px solid var(--ink);
+	}
+
+	.problem-layer {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		width: 100%;
+		padding: 1.05rem 0;
+		font: inherit;
+		font-weight: 500;
+		color: var(--ink-soft);
+		background: transparent;
+		border: 0;
+		border-bottom: 0.5px solid var(--line);
+		text-align: left;
+		cursor: pointer;
+		transition: color var(--transition-fast), padding-left var(--transition-fast);
+	}
+
+	.problem-layer.is-active,
+	.problem-layer:hover,
+	.problem-layer:focus-visible {
+		color: var(--ink);
+		padding-left: 0.5rem;
+	}
+
+	.layer-code,
+	.panel-kicker,
+	.panel-example span {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		text-transform: uppercase;
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.problem-detail {
+		min-height: 22rem;
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--cream-2);
+		padding: clamp(1.3rem, 3vw, 2rem);
+	}
+
+	.problem-panel {
+		display: none;
+	}
+
+	.problem-panel.is-active {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.problem-panel h3 {
+		font-size: 30px;
+	}
+
+	.problem-panel p {
+		color: var(--ink-soft);
+		max-width: 32rem;
+	}
+
+	.panel-example {
+		margin-top: 1rem;
+		display: grid;
+		gap: 0.45rem;
+		padding-top: 1rem;
+		border-top: 0.5px solid var(--line);
+	}
+
+	.panel-example strong {
+		font-weight: 500;
+		color: var(--ink);
+	}
+
+	@media (max-width: 720px) {
+		.problem-map {
+			grid-template-columns: 1fr;
+		}
+
+		.problem-detail {
+			min-height: 0;
+		}
+	}
+</style>

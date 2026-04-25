@@ -1,6 +1,6 @@
 ---
-import Base from "../layouts/Base.astro";
-import { SITE_NAME, absoluteUrl } from "../lib/site";
+import Base from "../../layouts/Base.astro";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const models = [
 	{
@@ -52,7 +52,7 @@ const approachStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "CollectionPage",
 	name: `${SITE_NAME} approach`,
-	url: absoluteUrl("/approach"),
+	url: absoluteUrl("/en/approach"),
 	description:
 		"How SE Ocean structures engagements across diagnosis, redesign, automation architecture, governance, and intervention.",
 };
@@ -171,21 +171,21 @@ const approachStructuredData = {
 				</p>
 			</div>
 			<div class="model-grid">
-				<a href="/diagnosis" class="model-card card linked-card">
+				<a href="/en/diagnosis" class="model-card card linked-card">
 					<div class="model-top">
 						<h3>Diagnosis</h3>
 						<p class="model-tag">Clarity first</p>
 					</div>
 					<p class="model-description">Use when the structure needs examining before any larger move is made.</p>
 				</a>
-				<a href="/transformation" class="model-card card linked-card">
+				<a href="/en/transformation" class="model-card card linked-card">
 					<div class="model-top">
 						<h3>Transformation</h3>
 						<p class="model-tag">Redesign</p>
 					</div>
 					<p class="model-description">Use when the structural fault is known and redesign can begin in a controlled way.</p>
 				</a>
-				<a href="/contact" class="model-card card linked-card">
+				<a href="/en/contact" class="model-card card linked-card">
 					<div class="model-top">
 						<h3>Book a diagnostic</h3>
 						<p class="model-tag">Booking</p>
@@ -203,7 +203,7 @@ const approachStructuredData = {
 					<p class="eyebrow">Next Step</p>
 					<h2>If the correct entry point is unclear, start with diagnosis.</h2>
 				</div>
-				<a href="/contact" class="btn btn-primary btn-lg">Book a Diagnostic Conversation</a>
+				<a href="/en/contact" class="btn btn-primary btn-lg">Book a Diagnostic Conversation</a>
 			</div>
 		</div>
 	</section>
