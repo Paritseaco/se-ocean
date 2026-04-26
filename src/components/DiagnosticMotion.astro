@@ -1,0 +1,476 @@
+---
+---
+
+<div class="diagnostic-motion" role="img" aria-hidden="true">
+  <div class="xray-composition">
+    <!-- Back layer — core structure -->
+    <div class="plate plate-back">
+      <span class="plate-surface"></span>
+      <span class="struct-line hl-back"></span>
+      <span class="struct-line vl-back"></span>
+      <div class="core-assembly">
+        <span class="core-point"></span>
+        <span class="core-ring"></span>
+        <span class="locator-bracket lb-tl"></span>
+        <span class="locator-bracket lb-tr"></span>
+        <span class="locator-bracket lb-bl"></span>
+        <span class="locator-bracket lb-br"></span>
+      </div>
+    </div>
+
+    <!-- Middle layer — structural grid -->
+    <div class="plate plate-mid">
+      <span class="plate-surface"></span>
+      <span class="struct-line hl-mid-1"></span>
+      <span class="struct-line hl-mid-2"></span>
+      <span class="struct-line vl-mid"></span>
+      <span class="struct-node sn-1"></span>
+      <span class="struct-node sn-2"></span>
+    </div>
+
+    <!-- Front layer — surface -->
+    <div class="plate plate-front">
+      <span class="plate-surface"></span>
+      <span class="surface-marker sm-1"></span>
+      <span class="surface-marker sm-2"></span>
+      <span class="surface-marker sm-3"></span>
+      <span class="surface-marker sm-4"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .diagnostic-motion {
+    position: relative;
+    width: 100%;
+    min-height: clamp(26rem, 40vw, 36rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .xray-composition {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Plates — structural diagnostic layers */
+  .plate {
+    position: absolute;
+    left: 8%;
+    top: 17%;
+    width: 84%;
+    height: 66%;
+  }
+
+  .plate-surface {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+    animation: surface-reveal 6s ease-in-out infinite;
+  }
+
+  .plate-front .plate-surface {
+    border: 1.5px solid rgba(10, 37, 64, 0.20);
+    background: rgba(246, 249, 252, 0.60);
+    box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  }
+
+  .plate-mid .plate-surface {
+    border: 1.5px solid rgba(10, 37, 64, 0.16);
+    background: rgba(246, 249, 252, 0.50);
+    box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  }
+
+  .plate-back .plate-surface {
+    border: 1.5px solid rgba(10, 37, 64, 0.13);
+    background: rgba(246, 249, 252, 0.42);
+    box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  }
+
+  /* Structural lines inside plates */
+  .struct-line {
+    position: absolute;
+    background: rgba(10, 37, 64, 0.13);
+    animation: geometry-reveal 6s ease-in-out infinite;
+  }
+
+  .hl-back {
+    left: 10%;
+    right: 10%;
+    height: 1.5px;
+    top: 50%;
+  }
+
+  .vl-back {
+    top: 10%;
+    bottom: 10%;
+    width: 1.5px;
+    left: 50%;
+  }
+
+  .hl-mid-1 {
+    left: 8%;
+    right: 8%;
+    height: 1.5px;
+    top: 36%;
+  }
+
+  .hl-mid-2 {
+    left: 8%;
+    right: 8%;
+    height: 1.5px;
+    top: 64%;
+  }
+
+  .vl-mid {
+    top: 8%;
+    bottom: 8%;
+    width: 1.5px;
+    left: 50%;
+  }
+
+  /* Structural nodes */
+  .struct-node {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(10, 37, 64, 0.24);
+    animation: geometry-reveal 6s ease-in-out infinite;
+  }
+
+  .sn-1 {
+    left: calc(50% - 3px);
+    top: calc(36% - 3px);
+  }
+
+  .sn-2 {
+    left: calc(50% - 3px);
+    top: calc(64% - 3px);
+  }
+
+  /* Surface markers */
+  .surface-marker {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--ink-3);
+    animation: geometry-reveal 6s ease-in-out infinite;
+  }
+
+  .sm-1 { left: 16%; top: 20%; }
+  .sm-2 { left: 80%; top: 18%; }
+  .sm-3 { left: 14%; top: 76%; }
+  .sm-4 { left: 82%; top: 74%; }
+
+  /* Core assembly — identified structural issue */
+  .core-assembly {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+  }
+
+  .core-point {
+    position: absolute;
+    left: -7px;
+    top: -7px;
+    width: 15px;
+    height: 15px;
+    border-radius: 999px;
+    background: var(--ink);
+    animation: core-point-reveal 6s ease-in-out infinite;
+  }
+
+  .core-ring {
+    position: absolute;
+    left: -28px;
+    top: -28px;
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(99, 91, 255, 0.24);
+    animation: core-ring-reveal 6s ease-in-out infinite;
+  }
+
+  /* Locator brackets — precision focus frame */
+  .locator-bracket {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: locator-reveal 6s ease-in-out infinite;
+  }
+
+  .lb-tl {
+    left: -19px;
+    top: -19px;
+    border-top: 1.5px solid var(--ink-2);
+    border-left: 1.5px solid var(--ink-2);
+  }
+
+  .lb-tr {
+    left: 9px;
+    top: -19px;
+    border-top: 1.5px solid var(--ink-2);
+    border-right: 1.5px solid var(--ink-2);
+  }
+
+  .lb-bl {
+    left: -19px;
+    top: 9px;
+    border-bottom: 1.5px solid var(--ink-2);
+    border-left: 1.5px solid var(--ink-2);
+  }
+
+  .lb-br {
+    left: 9px;
+    top: 9px;
+    border-bottom: 1.5px solid var(--ink-2);
+    border-right: 1.5px solid var(--ink-2);
+  }
+
+  /* Plate position animations */
+  .plate-front {
+    animation: plate-front-shift 6s ease-in-out infinite;
+  }
+
+  .plate-back {
+    animation: plate-back-shift 6s ease-in-out infinite;
+  }
+
+  /* Keyframes */
+  @keyframes plate-front-shift {
+    0%, 16% {
+      transform: translateY(0);
+    }
+    33%, 100% {
+      transform: translateY(-1.6rem);
+    }
+  }
+
+  @keyframes plate-back-shift {
+    0%, 16% {
+      transform: translateY(0);
+    }
+    33%, 100% {
+      transform: translateY(1.6rem);
+    }
+  }
+
+  @keyframes surface-reveal {
+    0%, 16% {
+      opacity: 0.25;
+    }
+    33%, 100% {
+      opacity: 0.80;
+    }
+  }
+
+  @keyframes geometry-reveal {
+    0%, 25% {
+      opacity: 0;
+    }
+    42%, 100% {
+      opacity: 0.55;
+    }
+  }
+
+  @keyframes core-point-reveal {
+    0%, 45% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    58%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes core-ring-reveal {
+    0%, 48% {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    60%, 100% {
+      opacity: 0.32;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes locator-reveal {
+    0%, 52% {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    64%, 100% {
+      opacity: 0.48;
+      transform: scale(1);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 720px) {
+    .diagnostic-motion {
+      min-height: 20rem;
+    }
+
+    .plate {
+      left: 6%;
+      top: 16%;
+      width: 88%;
+      height: 68%;
+    }
+
+    .plate-front {
+      animation: plate-front-shift-mobile 6s ease-in-out infinite;
+    }
+
+    .plate-back {
+      animation: plate-back-shift-mobile 6s ease-in-out infinite;
+    }
+
+    .surface-marker {
+      width: 4px;
+      height: 4px;
+    }
+
+    .struct-node {
+      width: 5px;
+      height: 5px;
+    }
+
+    .sn-1 {
+      left: calc(50% - 2.5px);
+      top: calc(36% - 2.5px);
+    }
+
+    .sn-2 {
+      left: calc(50% - 2.5px);
+      top: calc(64% - 2.5px);
+    }
+
+    .core-point {
+      left: -6px;
+      top: -6px;
+      width: 13px;
+      height: 13px;
+    }
+
+    .core-ring {
+      left: -24px;
+      top: -24px;
+      width: 48px;
+      height: 48px;
+    }
+
+    .locator-bracket {
+      width: 8px;
+      height: 8px;
+    }
+
+    .lb-tl {
+      left: -16px;
+      top: -16px;
+    }
+
+    .lb-tr {
+      left: 8px;
+      top: -16px;
+    }
+
+    .lb-bl {
+      left: -16px;
+      top: 8px;
+    }
+
+    .lb-br {
+      left: 8px;
+      top: 8px;
+    }
+
+    @keyframes plate-front-shift-mobile {
+      0%, 16% {
+        transform: translateY(0);
+      }
+      33%, 100% {
+        transform: translateY(-0.9rem);
+      }
+    }
+
+    @keyframes plate-back-shift-mobile {
+      0%, 16% {
+        transform: translateY(0);
+      }
+      33%, 100% {
+        transform: translateY(0.9rem);
+      }
+    }
+  }
+
+  /* Reduced motion — static layered x-ray composition */
+  @media (prefers-reduced-motion: reduce) {
+    .plate-front,
+    .plate-back {
+      animation: none;
+    }
+
+    .plate-front {
+      transform: translateY(-1.6rem);
+    }
+
+    .plate-back {
+      transform: translateY(1.6rem);
+    }
+
+    .plate-surface,
+    .struct-line,
+    .struct-node,
+    .surface-marker {
+      animation: none;
+    }
+
+    .plate-surface {
+      opacity: 0.80;
+    }
+
+    .struct-line,
+    .struct-node,
+    .surface-marker {
+      opacity: 0.55;
+    }
+
+    .core-point,
+    .core-ring,
+    .locator-bracket {
+      animation: none;
+    }
+
+    .core-point {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .core-ring {
+      opacity: 0.32;
+      transform: scale(1);
+    }
+
+    .locator-bracket {
+      opacity: 0.48;
+      transform: scale(1);
+    }
+  }
+
+  /* Mobile reduced motion */
+  @media (prefers-reduced-motion: reduce) and (max-width: 720px) {
+    .plate-front {
+      transform: translateY(-0.9rem);
+    }
+
+    .plate-back {
+      transform: translateY(0.9rem);
+    }
+  }
+</style>

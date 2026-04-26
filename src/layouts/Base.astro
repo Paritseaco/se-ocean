@@ -8,10 +8,12 @@ import {
 	SITE_DESCRIPTION_TH,
 	SITE_LOGO_PATH,
 	SITE_NAME,
+	SITE_SOCIAL_IMAGE_PATH,
 	SITE_URL,
 	absoluteUrl,
 	findSeoPage,
-	localePath,
+	inferLangFromPath,
+	normalizePathname,
 	type SiteLang,
 } from "../lib/site";
 import "../styles/tokens.css";
@@ -25,7 +27,15 @@ interface Props {
 	lang?: SiteLang;
 }
 
-const { title, description, image, structuredData, lang = "th" } = Astro.props;
+const pathname = Astro.url.pathname;
+const normalizedPathname = normalizePathname(pathname);
+const {
+	title,
+	description,
+	image,
+	structuredData,
+	lang = inferLangFromPath(pathname),
+} = Astro.props;
 const isThai = lang === "th";
 
 const settings = await getSiteSettings();
@@ -39,6 +49,7 @@ const hasLegacyTagline =
 	settings?.tagline &&
 	legacyTaglineTerms.some((term) => settings.tagline?.includes(term));
 const siteDescription =
+	isThai &&
 	settings?.tagline &&
 	settings.tagline !== "Build products people actually want" &&
 	!hasLegacyTagline
@@ -50,28 +61,22 @@ const siteLogo = {
 	alt: "SE Ocean logo",
 };
 
-const pathname = Astro.url.pathname;
 const canonicalUrl = absoluteUrl(pathname);
 const metaDescription = description || siteDescription;
-const socialImageUrl = absoluteUrl(image || SITE_LOGO_PATH);
-const currentSeoPage = findSeoPage(pathname);
-const thEquivalentPath = isThai
-	? pathname
-	: pathname === "/en/contact"
-		? "/contact"
-		: currentSeoPage?.alternate ?? "/";
-const enEquivalentPath = isThai
-	? pathname === "/"
-		? "/en/"
-		: pathname === "/contact"
-			? "/en/contact"
-			: pathname === "/problem-clarity-sprint"
-				? "/en/diagnosis"
-				: currentSeoPage?.alternate ?? localePath("en", pathname)
-	: pathname;
+const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
+const socialImageAlt = `${siteTitle} structural clarity preview`;
+const currentSeoPage = findSeoPage(normalizedPathname);
+const thEquivalentPath = isThai ? pathname : currentSeoPage?.alternate;
+const enEquivalentPath = isThai ? currentSeoPage?.alternate : pathname;
+const alternateLinks = [
+	thEquivalentPath ? { lang: "th", href: absoluteUrl(thEquivalentPath) } : null,
+	enEquivalentPath ? { lang: "en", href: absoluteUrl(enEquivalentPath) } : null,
+	{ lang: "x-default", href: absoluteUrl("/") },
+].filter(Boolean) as { lang: string; href: string }[];
 
 const navLinksTH = [
 	{ href: "/problem-clarity-sprint", label: "บริการ" },
+	{ href: "/blog", label: "บทความ" },
 	{ href: "/#process", label: "กระบวนการ" },
 	{ href: "/#fit", label: "เหมาะกับใคร" },
 	{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
@@ -92,6 +97,7 @@ const footerGroupsTH = [
 		links: [
 			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
 			{ href: "/contact", label: "Problem Mapping Session" },
+			{ href: "/blog", label: "บทความ" },
 			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
 		],
 	},
@@ -143,19 +149,20 @@ const footerGroupsEN = [
 const footerGroups = isThai ? footerGroupsTH : footerGroupsEN;
 
 const footerKicker = isThai
-	? "Structural Clarity for Thai Business"
+	? "Structural Examination Ocean"
 	: "Structural Examination Ocean";
 const footerTagline = isThai
-	? "SE Ocean ช่วยเจ้าของธุรกิจและทีมบริหารเห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิดจุด"
+	? "SE Ocean ตรวจวิเคราะห์และจัดวางโครงสร้างการทำงานขององค์กร เพื่อให้เห็นปัญหาจริง ตัดสินใจชัด และปรับระบบได้อย่างมีวินัย"
 	: "SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before change begins.";
 const footerCta = isThai
 	? { href: "/contact", label: "จอง Problem Mapping Session" }
 	: { href: "/en/contact", label: "Request Structural Diagnostic" };
 const footerNote = isThai
-	? "ออกแบบเพื่อความชัดเจนเชิงโครงสร้าง ไม่ใช่คำที่ใหญ่กว่าปัญหาจริง"
+	? "ยึดจุดตัดสินใจหลักเดียว เพื่อรักษาทิศทาง ความชัดเจน และวินัยในการลงมือ"
 	: "Designed around structural clarity, not consulting theatre.";
 
 const langSwitchHref = isThai ? enEquivalentPath : thEquivalentPath;
+const safeLangSwitchHref = langSwitchHref ?? (isThai ? "/en/" : "/");
 const langSwitchLabel = isThai ? "EN" : "ไทย";
 const langSwitchAria = isThai
 	? "Switch to English version"
@@ -166,17 +173,22 @@ const pageCtx = createPublicPageContext({
 	kind: "custom",
 	pageType: "website",
 	title: fullTitle,
-	pageTitle: title ?? siteTitle,
+	pageTitle: fullTitle,
 	description: metaDescription,
 	canonical: canonicalUrl,
 	image: socialImageUrl,
-	seo: { ogImage: socialImageUrl },
-	siteName: siteTitle,
+	seo: {
+		ogTitle: fullTitle,
+		ogDescription: metaDescription,
+		ogImage: socialImageUrl,
+		robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+	},
 });
 
 const pageSchema = {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
+	"@id": `${canonicalUrl}#webpage`,
 	name: fullTitle,
 	url: canonicalUrl,
 	description: metaDescription,
@@ -191,6 +203,7 @@ const pageSchema = {
 const websiteSchema = {
 	"@context": "https://schema.org",
 	"@type": "WebSite",
+	"@id": `${SITE_URL}/#website`,
 	name: siteTitle,
 	url: SITE_URL,
 	description: siteDescription,
@@ -223,10 +236,6 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
 		<meta
-			name="robots"
-			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
-		/>
-		<meta
 			name="googlebot"
 			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
 		/>
@@ -237,21 +246,18 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			property="og:locale:alternate"
 			content={isThai ? "en_US" : "th_TH"}
 		/>
-		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={siteTitle} />
-		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:image" content={socialImageUrl} />
-		<meta property="og:image:alt" content={`${siteTitle} logo`} />
-		<meta name="twitter:card" content="summary_large_image" />
+		<meta property="og:image:alt" content={socialImageAlt} />
 		<meta name="twitter:url" content={canonicalUrl} />
-		<meta name="twitter:image" content={socialImageUrl} />
+		<meta name="twitter:image:alt" content={socialImageAlt} />
 		<link rel="icon" href="/brand/se-ocean-favicon.svg" type="image/svg+xml" />
-		<link rel="canonical" href={canonicalUrl} />
-		<link rel="alternate" hreflang="th" href={absoluteUrl(thEquivalentPath)} />
-		<link rel="alternate" hreflang="en" href={absoluteUrl(enEquivalentPath)} />
-		<link rel="alternate" hreflang="x-default" href={absoluteUrl("/")} />
+		{alternateLinks.map((link) => (
+			<link rel="alternate" hreflang={link.lang} href={link.href} />
+		))}
 		<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
 		<link rel="alternate" type="text/plain" title="ai.txt" href="/ai.txt" />
+		<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
+		<link rel="sitemap" type="application/xml" title="Pages sitemap" href="/sitemap-pages.xml" />
 		<EmDashHead page={pageCtx} />
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -274,7 +280,24 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				<a href={isThai ? "/" : "/en/"} class="site-logo" aria-label={siteTitle}>
 					<img src={siteLogo.url} alt={siteLogo.alt} class="site-logo-img" />
 				</a>
-				<nav class="nav-links" aria-label={isThai ? "เมนูหลัก" : "Primary"}>
+				<button
+					class="nav-toggle"
+					type="button"
+					aria-controls="primary-nav"
+					aria-expanded="false"
+					aria-label={isThai ? "เปิดเมนู" : "Toggle menu"}
+					data-nav-toggle
+				>
+					<span class="nav-toggle-bar" aria-hidden="true"></span>
+					<span class="nav-toggle-bar" aria-hidden="true"></span>
+					<span class="nav-toggle-bar" aria-hidden="true"></span>
+				</button>
+				<nav
+					id="primary-nav"
+					class="nav-links"
+					aria-label={isThai ? "เมนูหลัก" : "Primary"}
+					data-nav-panel
+				>
 					{navLinks.map((link) => (
 						<a
 							href={link.href}
@@ -288,10 +311,21 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 							{link.label}
 						</a>
 					))}
+					<div class="nav-actions nav-actions-mobile">
+						<a
+							href={safeLangSwitchHref}
+							class="lang-switch"
+							aria-label={langSwitchAria}
+							hreflang={isThai ? "en" : "th"}
+						>
+							{langSwitchLabel}
+						</a>
+						<a href={navCta.href} class="nav-cta">{navCta.label}</a>
+					</div>
 				</nav>
-				<div class="nav-actions">
+				<div class="nav-actions nav-actions-desktop">
 					<a
-						href={langSwitchHref}
+						href={safeLangSwitchHref}
 						class="lang-switch"
 						aria-label={langSwitchAria}
 						hreflang={isThai ? "en" : "th"}
@@ -302,6 +336,38 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				</div>
 			</div>
 		</header>
+
+		<script is:inline>
+			(() => {
+				const toggle = document.querySelector("[data-nav-toggle]");
+				const panel = document.querySelector("[data-nav-panel]");
+				if (!toggle || !panel) return;
+				const close = () => {
+					toggle.setAttribute("aria-expanded", "false");
+					panel.classList.remove("is-open");
+					document.body.classList.remove("nav-open");
+				};
+				toggle.addEventListener("click", () => {
+					const open = toggle.getAttribute("aria-expanded") === "true";
+					if (open) {
+						close();
+					} else {
+						toggle.setAttribute("aria-expanded", "true");
+						panel.classList.add("is-open");
+						document.body.classList.add("nav-open");
+					}
+				});
+				panel.querySelectorAll("a").forEach((a) =>
+					a.addEventListener("click", close),
+				);
+				document.addEventListener("keydown", (e) => {
+					if (e.key === "Escape") close();
+				});
+				window.matchMedia("(min-width: 881px)").addEventListener("change", (e) => {
+					if (e.matches) close();
+				});
+			})();
+		</script>
 
 		<main id="main-content" class="site-main">
 			<slot />
@@ -766,7 +832,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			.site-header {
 				position: sticky;
 				top: 0;
-				z-index: 100;
+				z-index: 50;
 				background: rgba(255, 255, 255, 0.92);
 				backdrop-filter: blur(10px);
 				-webkit-backdrop-filter: blur(10px);
@@ -780,6 +846,55 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				display: flex;
 				align-items: center;
 				gap: 1.5rem;
+			}
+
+			.nav-toggle {
+				display: none;
+				width: 40px;
+				height: 40px;
+				margin-left: auto;
+				padding: 0;
+				background: transparent;
+				border: 1px solid var(--rule);
+				border-radius: var(--radius-md);
+				cursor: pointer;
+				flex-direction: column;
+				justify-content: center;
+				align-items: center;
+				gap: 5px;
+				transition: border-color var(--transition-fast);
+			}
+
+			.nav-toggle:hover {
+				border-color: var(--ink);
+			}
+
+			.nav-toggle-bar {
+				display: block;
+				width: 18px;
+				height: 1.5px;
+				background: var(--ink);
+				transition: transform var(--transition-fast), opacity var(--transition-fast);
+			}
+
+			.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+				transform: translateY(6.5px) rotate(45deg);
+			}
+
+			.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+				opacity: 0;
+			}
+
+			.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+				transform: translateY(-6.5px) rotate(-45deg);
+			}
+
+			.nav-actions-desktop {
+				display: flex;
+			}
+
+			.nav-actions.nav-actions-mobile {
+				display: none;
 			}
 
 			.site-logo {
@@ -965,7 +1080,6 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 			@media (max-width: 880px) {
 				.nav-shell {
-					flex-wrap: wrap;
 					gap: 0.75rem;
 					padding: 0.75rem 1.25rem;
 				}
@@ -974,39 +1088,76 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					height: 24px;
 				}
 
-				.nav-links {
-					order: 3;
-					width: 100%;
-					margin-left: 0;
-					flex-wrap: wrap;
-					gap: 0;
-					padding-top: 0.6rem;
+				.nav-toggle {
+					display: inline-flex;
+				}
+
+				.nav-actions-desktop {
+					display: none;
+				}
+
+				.nav-actions-mobile {
+					display: flex;
+					align-items: center;
+					gap: 0.75rem;
+					margin-top: 1rem;
+					padding-top: 1rem;
 					border-top: 1px solid var(--rule);
+					width: 100%;
+				}
+
+				.nav-actions-mobile .nav-cta {
+					flex: 1;
+					justify-content: center;
+				}
+
+				.nav-links {
+					position: fixed;
+					top: 0;
+					right: 0;
+					left: 0;
+					margin: 0;
+					padding: 5rem 1.5rem 2rem;
+					background: var(--paper);
+					border-bottom: 1px solid var(--rule);
+					flex-direction: column;
+					align-items: stretch;
+					gap: 0;
+					transform: translateY(-100%);
+					transition: transform var(--transition-base), opacity var(--transition-base);
+					opacity: 0;
+					visibility: hidden;
+					z-index: 90;
+					max-height: 100vh;
+					overflow-y: auto;
+				}
+
+				.nav-links.is-open {
+					transform: translateY(0);
+					opacity: 1;
+					visibility: visible;
 				}
 
 				.nav-link {
-					padding: 0.4rem 0.85rem 0.4rem 0;
+					padding: 0.85rem 0;
+					font-size: 1rem;
+					border-bottom: 1px solid var(--rule);
 				}
 
-				.nav-actions {
-					margin-left: auto;
-					padding-left: 0;
-					border-left: none;
-					gap: 0.4rem;
+				.nav-link.is-active::after {
+					display: none;
 				}
 
-				.lang-switch {
-					padding: 0.35rem 0.6rem;
-					min-width: auto;
-				}
-
-				.nav-cta {
-					padding: 0.55rem 0.9rem;
-					font-size: 0.85rem;
+				.nav-link.is-active {
+					font-weight: 500;
 				}
 
 				.footer-shell {
 					grid-template-columns: 1fr;
+				}
+
+				body.nav-open {
+					overflow: hidden;
 				}
 			}
 

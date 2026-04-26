@@ -1,3 +1,5 @@
+import { articles } from "../data/articles";
+
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
 
@@ -9,6 +11,7 @@ export const SITE_DESCRIPTION_EN =
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_TH;
 
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
+export const SITE_SOCIAL_IMAGE_PATH = "/hero-visual.svg";
 export const BOOKING_URL = "https://cal.com/parit/diagnostic";
 export const CONTACT_EMAIL = "parit.ritchai@gmail.com";
 
@@ -35,6 +38,7 @@ export function altLangPath(lang: SiteLang, path: string) {
 export const ORGANIZATION_SCHEMA = {
 	"@context": "https://schema.org",
 	"@type": "Organization",
+	"@id": `${SITE_URL}/#organization`,
 	name: SITE_NAME,
 	url: SITE_URL,
 	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
@@ -70,6 +74,17 @@ export function absoluteUrl(pathname: string) {
 	return new URL(pathname, SITE_URL).toString();
 }
 
+export function normalizePathname(pathname: string) {
+	if (pathname !== "/" && pathname.endsWith("/")) {
+		return pathname.slice(0, -1);
+	}
+	return pathname;
+}
+
+export function inferLangFromPath(pathname: string): SiteLang {
+	return pathname === "/en" || pathname.startsWith("/en/") ? "en" : "th";
+}
+
 export type SeoPage = {
 	path: string;
 	lang: SiteLang;
@@ -95,7 +110,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "th",
 		title: "Problem Clarity Sprint",
 		description:
-			"วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน ภายใน 7-14 วัน เริ่ม ฿25,000 พร้อมแผน 30 วันแรก",
+			"เห็นจุดที่ธุรกิจติด ก่อนลงทุนแก้ผิดจุด ด้วย Sprint 7-14 วัน เริ่ม ฿25,000 พร้อมลำดับสิ่งที่ควรแก้ก่อน",
 		priority: 0.95,
 		changefreq: "weekly",
 		alternate: "/en/diagnosis",
@@ -110,6 +125,23 @@ export const SEO_PAGES: SeoPage[] = [
 		changefreq: "weekly",
 		alternate: "/en/contact",
 	},
+	{
+		path: "/blog",
+		lang: "th",
+		title: "บทความวิเคราะห์ปัญหาธุรกิจ",
+		description:
+			"บทความจาก SE Ocean สำหรับเจ้าของธุรกิจที่อยากเห็นปัญหาจริงก่อนลงทุนกับคน ระบบ software automation หรือการเปลี่ยนแปลงองค์กร",
+		priority: 0.8,
+		changefreq: "weekly",
+	},
+	...articles.map((article) => ({
+		path: `/blog/${article.slug}`,
+		lang: "th" as const,
+		title: article.seoTitle,
+		description: article.description,
+		priority: 0.65,
+		changefreq: "monthly" as const,
+	})),
 	{
 		path: "/en/",
 		lang: "en",
@@ -187,5 +219,6 @@ export const SEO_PAGES: SeoPage[] = [
 ];
 
 export function findSeoPage(pathname: string) {
-	return SEO_PAGES.find((page) => page.path === pathname);
+	const normalized = normalizePathname(pathname);
+	return SEO_PAGES.find((page) => normalizePathname(page.path) === normalized);
 }
