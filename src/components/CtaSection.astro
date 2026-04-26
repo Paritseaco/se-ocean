@@ -5,9 +5,10 @@ interface Props {
 	ctaLabel: string;
 	ctaUrl: string;
 	meta?: string;
+	metaHref?: string;
 }
 
-const { headline, body, ctaLabel, ctaUrl, meta } = Astro.props;
+const { headline, body, ctaLabel, ctaUrl, meta, metaHref } = Astro.props;
 ---
 
 <section class="cta-section">
@@ -19,7 +20,15 @@ const { headline, body, ctaLabel, ctaUrl, meta } = Astro.props;
 				<span>{ctaLabel}</span>
 				<span class="cta-arrow" aria-hidden="true">→</span>
 			</a>
-			{meta && <p class="cta-meta">{meta}</p>}
+			{meta && (
+				<p class="cta-meta">
+					{metaHref ? (
+						<a href={metaHref} target="_blank" rel="noreferrer">{meta}</a>
+					) : (
+						meta
+					)}
+				</p>
+			)}
 		</div>
 	</div>
 </section>
@@ -119,5 +128,13 @@ const { headline, body, ctaLabel, ctaUrl, meta } = Astro.props;
 		color: var(--ink-on-dark-mute);
 		font-size: 0.88rem;
 		margin: 0;
+	}
+
+	.cta-meta a {
+		border-bottom: 1px solid currentColor;
+	}
+
+	.cta-meta a:hover {
+		color: var(--ink-on-dark);
 	}
 </style>

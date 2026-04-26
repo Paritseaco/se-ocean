@@ -11,19 +11,67 @@ const { service } = Astro.props;
 const relatedServices = service.relatedServiceSlugs
 	.map((slug) => servicesBySlug[slug])
 	.filter(Boolean);
-const serviceStructuredData = {
-	"@context": "https://schema.org",
-	"@type": "Service",
-	name: `${SITE_NAME} ${service.title}`,
-	serviceType: service.title,
-	description: service.metaDescription,
-	provider: {
-		"@type": "Organization",
-		name: SITE_NAME,
+const serviceUrl = absoluteUrl(`/en/${service.slug}`);
+const serviceStructuredData = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Service",
+		name: `${SITE_NAME} ${service.title}`,
+		serviceType: service.title,
+		description: service.metaDescription,
+		provider: {
+			"@type": "Organization",
+			name: SITE_NAME,
+			url: absoluteUrl("/"),
+		},
+		url: serviceUrl,
+		areaServed: [
+			{
+				"@type": "Country",
+				name: "Thailand",
+			},
+			{
+				"@type": "Place",
+				name: "International engagements",
+			},
+		],
+		audience: {
+			"@type": "BusinessAudience",
+			audienceType: "Founders, executives, and leadership teams",
+		},
+		hasOfferCatalog: {
+			"@type": "OfferCatalog",
+			name: `${service.title} sub-services`,
+			itemListElement: service.subservices.map((item) => ({
+				"@type": "Offer",
+				itemOffered: {
+					"@type": "Service",
+					name: item.title,
+					description: item.description,
+					serviceOutput: item.deliverable,
+				},
+			})),
+		},
 	},
-	url: absoluteUrl(`/en/${service.slug}`),
-	areaServed: "Thailand and international engagements",
-};
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{
+				"@type": "ListItem",
+				position: 1,
+				name: "Home",
+				item: absoluteUrl("/en/"),
+			},
+			{
+				"@type": "ListItem",
+				position: 2,
+				name: service.title,
+				item: serviceUrl,
+			},
+		],
+	},
+];
 ---
 
 <Base

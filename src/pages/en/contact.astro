@@ -13,7 +13,7 @@ const contactStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "ContactPage",
 	name: `${SITE_NAME} contact`,
-	url: absoluteUrl("/contact"),
+	url: absoluteUrl("/en/contact"),
 	description: "Book a structural diagnostic conversation with SE Ocean.",
 	mainEntity: {
 		"@type": "Organization",
@@ -77,7 +77,7 @@ const contactStructuredData = {
 				<div class="entry-links card">
 					<p class="entry-links-label">Common booking paths</p>
 					{bookingPaths.map((service) => (
-						<a href={`/${service.slug}`} class="entry-link">
+						<a href={`/en/${service.slug}`} class="entry-link">
 							<span>{service.title}</span>
 							<small>{service.summary}</small>
 						</a>

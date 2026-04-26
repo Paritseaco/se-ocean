@@ -18,6 +18,9 @@ const hero = asHeroBlock(page?.data?.hero, {
 });
 const finalCta = asFinalCtaBlock(page?.data?.final_cta);
 const heroLines = hero.h1_lines ?? [];
+const contactEmailHref = `mailto:${CONTACT_EMAIL}`;
+const whatsappHref = "https://wa.me/66991524594";
+const whatsappText = "หรือ WhatsApp: +66991524594";
 
 const bringInto = [
 	{
@@ -85,7 +88,7 @@ const contactStructuredData = {
 					</div>
 				)}
 				<h1 class="contact-h1">
-					{heroLines.map((line: string, i: number) => {
+					{heroLines.map((line: string) => {
 						const hasAccent = line.includes("{{accent}}") && hero.h1_accent;
 						const segments = hasAccent ? line.split("{{accent}}") : [line];
 						return (
@@ -100,7 +103,6 @@ const contactStructuredData = {
 										</>
 									))}
 								</span>
-								{i < (heroLines.length - 1) && <br />}
 							</>
 						);
 					})}
@@ -207,8 +209,9 @@ const contactStructuredData = {
 					headline={finalCta.headline}
 					body={finalCta.body}
 					ctaLabel={finalCta.cta_label}
-					ctaUrl={finalCta.cta_url}
-					meta={finalCta.meta}
+					ctaUrl={contactEmailHref}
+					meta={whatsappText}
+					metaHref={whatsappHref}
 				/>
 			</div>
 		</section>
@@ -289,7 +292,7 @@ const contactStructuredData = {
 
 	.hero-copy {
 		display: grid;
-		gap: 1.5rem;
+		gap: 1.2rem;
 		align-content: start;
 	}
 
@@ -315,13 +318,14 @@ const contactStructuredData = {
 
 	.contact-h1 {
 		font-size: clamp(32px, 5vw, 44px);
-		line-height: 1.15;
-		letter-spacing: -0.02em;
+		line-height: 1.1;
+		letter-spacing: 0;
 		margin: 0;
 	}
 
 	.hero-h1-line {
 		display: block;
+		margin-block: 0;
 	}
 
 	.hero-h1-accent {

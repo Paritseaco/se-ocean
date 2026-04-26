@@ -29,8 +29,26 @@ const { entries: faqs, cacheHint: faqsCache } = await getEmDashCollection(
 );
 Astro.cache.set(faqsCache);
 
-const hero = asHeroBlock(page.data.hero);
-const finalCta = asFinalCtaBlock(page.data.final_cta);
+const hero = {
+	...asHeroBlock(page.data.hero),
+	h1_lines: ["เห็นจุดที่ธุรกิจติด", "ก่อนลงทุนแก้ผิดจุด"],
+	lede:
+		"Sprint 7-14 วันสำหรับแยกอาการ สาเหตุ และ root cause ของคน งาน ระบบ และการตัดสินใจ พร้อมลำดับสิ่งที่ควรแก้ก่อน",
+	primary_cta: { label: "เริ่มด้วย Mapping Session", url: "/contact" },
+	secondary_cta: { label: "ดูสิ่งที่จะได้", url: "#deliverables" },
+	meta: "เริ่มต้น ฿25,000 · 7-14 วัน · สรุปเป็นแผน 30 วัน",
+};
+const finalCta = {
+	...asFinalCtaBlock(page.data.final_cta),
+	headline: "ยังไม่ต้องตัดสินใจทำ Sprint วันนี้",
+	body:
+		"เริ่มจาก Mapping Session 90 นาที เพื่อดูว่าโจทย์จริงอยู่ชั้นไหน และควรไปต่อด้วย Sprint หรือไม่",
+	cta_label: "เริ่ม Mapping Session",
+	cta_url: "/contact",
+	meta: "90 นาที · ฿3,500 · ตอบตรงว่าควรไปต่อไหม",
+};
+const seoDescription =
+	"เห็นจุดที่ธุรกิจติดก่อนลงทุนแก้ผิดจุด ด้วย Problem Clarity Sprint 7-14 วัน เริ่ม ฿25,000 พร้อมลำดับสิ่งที่ควรแก้ก่อน";
 const heroLines = hero.h1_lines ?? [];
 
 const timeline = [
@@ -66,7 +84,7 @@ const structuredData = [
 		"@type": "Service",
 		name: "Problem Clarity Sprint",
 		provider: { "@type": "Organization", name: SITE_NAME },
-		description: page.data.seo_description,
+		description: seoDescription,
 		url: absoluteUrl("/problem-clarity-sprint"),
 		areaServed: {
 			"@type": "Country",
@@ -134,7 +152,7 @@ const structuredData = [
 <Base
 	lang="th"
 	title={page.data.title}
-	description={page.data.seo_description}
+	description={seoDescription}
 	structuredData={structuredData}
 >
 	<section class="service-hero section">
@@ -146,7 +164,7 @@ const structuredData = [
 				</div>
 			)}
 			<h1 class="service-h1">
-				{heroLines.map((line: string, i: number) => {
+				{heroLines.map((line: string) => {
 					const hasAccent = line.includes("{{accent}}") && hero.h1_accent;
 					const segments = hasAccent ? line.split("{{accent}}") : [line];
 					return (
@@ -161,7 +179,6 @@ const structuredData = [
 									</>
 								))}
 							</span>
-							{i < (heroLines.length - 1) && <br />}
 						</>
 					);
 				})}
@@ -306,15 +323,15 @@ const structuredData = [
 
 <style>
 	.service-hero {
-		padding-top: clamp(3rem, 6vw, 5rem);
-		padding-bottom: clamp(2.5rem, 5vw, 4rem);
+		padding-top: clamp(3.25rem, 6vw, 5.25rem);
+		padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
 	}
 
 	.service-hero-shell {
 		display: grid;
-		gap: 1.5rem;
+		gap: 1.2rem;
 		justify-items: center;
-		max-width: 44rem;
+		max-width: 50rem;
 		text-align: center;
 	}
 
@@ -338,14 +355,15 @@ const structuredData = [
 	}
 
 	.service-h1 {
-		font-size: clamp(32px, 5vw, 44px);
-		line-height: 1.15;
-		letter-spacing: -0.02em;
+		font-size: clamp(34px, 5vw, 52px);
+		line-height: 1.08;
+		letter-spacing: 0;
 		margin: 0;
 	}
 
 	.hero-h1-line {
 		display: block;
+		margin-block: 0;
 	}
 
 	.hero-h1-accent {
@@ -353,13 +371,14 @@ const structuredData = [
 		-webkit-background-clip: text;
 		background-clip: text;
 		color: transparent;
+		white-space: nowrap;
 	}
 
 	.service-lede {
 		font-size: 1.08rem;
-		line-height: 1.75;
+		line-height: 1.82;
 		color: var(--ink-2);
-		max-width: 36rem;
+		max-width: 40rem;
 		margin: 0;
 	}
 
