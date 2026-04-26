@@ -38,7 +38,8 @@ export const ORGANIZATION_SCHEMA = {
 	name: SITE_NAME,
 	url: SITE_URL,
 	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
-	description: SITE_DESCRIPTION_EN,
+	description: SITE_DESCRIPTION_TH,
+	slogan: "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
 	areaServed: [
 		{
 			"@type": "Country",
@@ -50,12 +51,12 @@ export const ORGANIZATION_SCHEMA = {
 		},
 	],
 	knowsAbout: [
-		"Organisational structure",
-		"Decision authority",
-		"Responsibility mapping",
-		"Workflow design",
-		"Automation readiness",
-		"Governance systems",
+		"Problem diagnosis",
+		"Business workflow clarity",
+		"Decision authority mapping",
+		"Root cause analysis",
+		"Operational system design",
+		"AI and digital readiness",
 	],
 	contactPoint: {
 		"@type": "ContactPoint",
@@ -67,4 +68,124 @@ export const ORGANIZATION_SCHEMA = {
 
 export function absoluteUrl(pathname: string) {
 	return new URL(pathname, SITE_URL).toString();
+}
+
+export type SeoPage = {
+	path: string;
+	lang: SiteLang;
+	title: string;
+	description: string;
+	priority: number;
+	changefreq: "weekly" | "monthly";
+	alternate?: string;
+};
+
+export const SEO_PAGES: SeoPage[] = [
+	{
+		path: "/",
+		lang: "th",
+		title: "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
+		description: SITE_DESCRIPTION_TH,
+		priority: 1,
+		changefreq: "weekly",
+		alternate: "/en/",
+	},
+	{
+		path: "/problem-clarity-sprint",
+		lang: "th",
+		title: "Problem Clarity Sprint",
+		description:
+			"วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน ภายใน 7-14 วัน เริ่ม ฿25,000 พร้อมแผน 30 วันแรก",
+		priority: 0.95,
+		changefreq: "weekly",
+		alternate: "/en/diagnosis",
+	},
+	{
+		path: "/contact",
+		lang: "th",
+		title: "จอง Problem Mapping Session",
+		description:
+			"จอง Problem Mapping Session 90 นาที ราคา ฿3,500 ผ่าน Cal.com เพื่อเริ่มเห็นปัญหาจริงก่อนตัดสินใจทำ Sprint",
+		priority: 0.9,
+		changefreq: "weekly",
+		alternate: "/en/contact",
+	},
+	{
+		path: "/en/",
+		lang: "en",
+		title: "SE Ocean",
+		description: SITE_DESCRIPTION_EN,
+		priority: 0.65,
+		changefreq: "monthly",
+		alternate: "/",
+	},
+	{
+		path: "/en/diagnosis",
+		lang: "en",
+		title: "Structural Diagnosis",
+		description:
+			"SE Ocean examines authority, responsibility, workflow, and decision logic before organisations invest in the wrong fix.",
+		priority: 0.6,
+		changefreq: "monthly",
+		alternate: "/problem-clarity-sprint",
+	},
+	{
+		path: "/en/approach",
+		lang: "en",
+		title: "How We Work",
+		description:
+			"How SE Ocean turns operational friction into a clear map of causes, priorities, and next steps.",
+		priority: 0.5,
+		changefreq: "monthly",
+	},
+	{
+		path: "/en/contact",
+		lang: "en",
+		title: "Contact SE Ocean",
+		description:
+			"Book a diagnostic session with SE Ocean to clarify what is blocking the business before committing to a larger engagement.",
+		priority: 0.5,
+		changefreq: "monthly",
+		alternate: "/contact",
+	},
+	{
+		path: "/en/transformation",
+		lang: "en",
+		title: "Transformation Readiness",
+		description:
+			"Assess whether the organisation is structurally ready for change before committing to a transformation programme.",
+		priority: 0.35,
+		changefreq: "monthly",
+	},
+	{
+		path: "/en/automation",
+		lang: "en",
+		title: "Automation Architecture",
+		description:
+			"Clarify workflow and decision logic before adding automation, AI tooling, or system integrations.",
+		priority: 0.35,
+		changefreq: "monthly",
+	},
+	{
+		path: "/en/performance",
+		lang: "en",
+		title: "Performance Systems",
+		description:
+			"Design operating rhythms, accountability, and measurement loops that make performance visible and actionable.",
+		priority: 0.35,
+		changefreq: "monthly",
+	},
+	{
+		path: "/en/intervention",
+		lang: "en",
+		title: "Structural Intervention",
+		description:
+			"Focused intervention for organisations where responsibility, authority, workflow, or decision quality has become unclear.",
+		priority: 0.35,
+		changefreq: "monthly",
+	},
+];
+
+export function findSeoPage(pathname: string) {
+	return SEO_PAGES.find((page) => page.path === pathname);
 }

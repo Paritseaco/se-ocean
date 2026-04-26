@@ -1,37 +1,49 @@
 /*
   Theme compatibility layer.
-  New brand tokens live in tokens.css; these aliases keep older English pages
-  rendering correctly while the Thai rebrand moves first.
+  Maps legacy aliases (cream/paper/accent) to the new Stripe-inspired tokens
+  so existing pages render under the new palette without per-file rewrites.
 */
 
 :root {
-	--paper: var(--cream);
-	--paper-deep: var(--cream-2);
-	--paper-soft: #fffaf3;
-	--paper-tint: #f8f4ed;
+	/* Legacy paper/cream → white system */
+	--paper: var(--bg);
+	--paper-deep: var(--bg-soft);
+	--paper-soft: var(--bg);
+	--paper-tint: var(--bg-tint);
+	--cream: var(--bg);
+	--cream-2: var(--bg-soft);
 
-	--ink-inverse: var(--paper-soft);
+	/* Legacy ink */
+	--ink-soft: var(--ink-2);
+	--ink-mute: var(--ink-3);
+	--ink-inverse: var(--ink-on-dark);
+
+	/* Legacy rules */
 	--rule: var(--line);
-	--rule-strong: rgba(26, 23, 20, 0.42);
+	--rule-strong: var(--line);
 	--rule-cool: var(--line);
 
-	--accent-deep: #642812;
-	--accent-soft: var(--accent-2);
-	--accent-link: var(--accent);
+	/* Legacy accent → brand */
+	--accent: var(--brand);
+	--accent-2: var(--brand-2);
+	--accent-deep: #4a44d6;
+	--accent-soft: var(--brand-soft);
+	--accent-link: var(--brand);
 
-	--color-bg: var(--cream);
+	/* Color tokens */
+	--color-bg: var(--bg);
 	--color-text: var(--ink);
-	--color-muted: var(--ink-soft);
+	--color-muted: var(--ink-2);
 	--color-border: var(--line);
-	--color-surface: var(--cream-2);
-	--color-surface-strong: #fffaf3;
+	--color-surface: var(--bg-soft);
+	--color-surface-strong: var(--bg-tint);
 	--color-primary: var(--ink);
-	--color-primary-dark: #080604;
-	--color-primary-light: var(--ink-soft);
-	--color-accent: var(--accent);
-	--color-accent-light: var(--accent-2);
+	--color-primary-dark: #061a2e;
+	--color-primary-light: var(--ink-2);
+	--color-accent: var(--brand);
+	--color-accent-light: var(--brand-2);
 
-	--shadow-sm: none;
-	--shadow: none;
-	--shadow-lg: none;
+	--shadow-sm: var(--shadow-button);
+	--shadow: var(--shadow-card);
+	--shadow-lg: var(--shadow-card-hover);
 }

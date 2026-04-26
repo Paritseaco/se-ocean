@@ -3,28 +3,84 @@
 
 /// <reference types="emdash/locals" />
 
-import type { ContentBylineCredit, PortableTextBlock } from "emdash";
+import type { ContentBylineCredit } from "emdash";
 
-export interface Page {
+export interface Deliverable {
   id: string;
   slug: string | null;
   status: string;
-  title: string;
-  content?: PortableTextBlock[];
+  label: string;
+  description?: string;
+  order?: number;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
   bylines?: ContentBylineCredit[];
 }
 
-export interface Post {
+export interface Faq {
+  id: string;
+  slug: string | null;
+  status: string;
+  question: string;
+  answer?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface Page {
   id: string;
   slug: string | null;
   status: string;
   title: string;
-  featured_image?: { id: string; src?: string; alt?: string; width?: number; height?: number };
-  content?: PortableTextBlock[];
-  excerpt?: string;
+  seo_description?: string;
+  hero?: unknown;
+  service_offer?: unknown;
+  final_cta?: unknown;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface Persona {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface ProcessStep {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  step_number?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface Signal {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  description?: string;
+  icon?: string;
+  page?: string;
+  order?: number;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -33,7 +89,11 @@ export interface Post {
 
 declare module "emdash" {
   interface EmDashCollections {
+    deliverables: Deliverable;
+    faqs: Faq;
     pages: Page;
-    posts: Post;
+    personas: Persona;
+    process_steps: ProcessStep;
+    signals: Signal;
   }
 }

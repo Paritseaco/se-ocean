@@ -1,510 +1,666 @@
 ---
+import { getEmDashEntry, getEmDashCollection } from "emdash";
 import Base from "../layouts/Base.astro";
+import StepCard from "../components/StepCard.astro";
+import CtaSection from "../components/CtaSection.astro";
+import { asFinalCtaBlock, asHeroBlock } from "../lib/content-blocks";
 import { SITE_NAME, absoluteUrl } from "../lib/site";
 
-const deliverables = [
+const { entry: page, cacheHint: pageCache } = await getEmDashEntry(
+	"pages",
+	"problem-clarity-sprint",
+);
+if (!page) return Astro.redirect("/404");
+Astro.cache.set(pageCache);
+
+const { entries: deliverables, cacheHint: deliverablesCache } =
+	await getEmDashCollection("deliverables", { orderBy: { order: "asc" } });
+Astro.cache.set(deliverablesCache);
+
+const { entries: steps, cacheHint: stepsCache } = await getEmDashCollection(
+	"process_steps",
+	{ orderBy: { step_number: "asc" } },
+);
+Astro.cache.set(stepsCache);
+
+const { entries: faqs, cacheHint: faqsCache } = await getEmDashCollection(
+	"faqs",
+	{ orderBy: { order: "asc" } },
+);
+Astro.cache.set(faqsCache);
+
+const hero = asHeroBlock(page.data.hero);
+const finalCta = asFinalCtaBlock(page.data.final_cta);
+const heroLines = hero.h1_lines ?? [];
+
+const timeline = [
 	{
-		code: "D01",
-		title: "Problem Map",
-		text: "แผนที่ปัญหาทั้งระบบ ไม่ใช่เฉพาะอาการ",
+		days: "วัน 1-2",
+		title: "Discovery & Interview",
+		description:
+			"สัมภาษณ์เจ้าของธุรกิจและผู้รับผิดชอบหลัก 2-4 คน เพื่อเข้าใจอาการและสภาพการตัดสินใจปัจจุบัน",
 	},
 	{
-		code: "D02",
-		title: "Root Cause Summary",
-		text: "สาเหตุจริงที่ทำให้ปัญหาเดิมกลับมาซ้ำ",
+		days: "วัน 3-7",
+		title: "Structural Mapping",
+		description:
+			"ตรวจ workflow จริง (ไม่ใช่ workflow ที่อยู่ใน slide) แมป authority + responsibility + decision flow",
 	},
 	{
-		code: "D03",
-		title: "Priority List",
-		text: "ลำดับสิ่งที่ควรแก้ก่อน และอะไรที่ยังไม่ต้องแตะ",
+		days: "วัน 8-11",
+		title: "Root Cause Analysis",
+		description:
+			"แยกอาการ → สาเหตุชั้นกลาง → root cause และจัดลำดับว่าอะไรควรแก้ก่อน",
 	},
 	{
-		code: "D04",
-		title: "Recommended Next Steps",
-		text: "ทำเอง จ้างเพิ่ม หรือหยุดอะไร",
-	},
-	{
-		code: "D05",
-		title: "30-Day Action Plan",
-		text: "แผนเดือนแรกที่จับต้องได้ ไม่ใช่ slide สวย ๆ",
+		days: "วัน 12-14",
+		title: "Deliver & Walkthrough",
+		description:
+			"ส่งมอบ Problem Map + Priority + แผน 30 วัน พร้อม session walkthrough 90 นาทีกับเจ้าของธุรกิจ",
 	},
 ];
 
-const faq = [
+const structuredData = [
 	{
-		q: "ทำไมต้องใช้เวลา 7–14 วัน?",
-		a: "เพราะปัญหาจริงมักไม่ได้อยู่ในคำตอบแรกที่ได้ยิน เราต้องดูอาการ กระบวนการ โครงสร้าง และอำนาจตัดสินใจให้ครบก่อนสรุปว่าอะไรควรแก้ก่อน",
+		"@context": "https://schema.org",
+		"@type": "Service",
+		name: "Problem Clarity Sprint",
+		provider: { "@type": "Organization", name: SITE_NAME },
+		description: page.data.seo_description,
+		url: absoluteUrl("/problem-clarity-sprint"),
+		areaServed: {
+			"@type": "Country",
+			name: "Thailand",
+		},
+		serviceType: "Business problem diagnosis and operational clarity sprint",
+		audience: {
+			"@type": "Audience",
+			audienceType: "Business owners, founders, and leadership teams",
+		},
+		offers: [
+			{
+				"@type": "Offer",
+				name: "Problem Mapping Session",
+				url: absoluteUrl("/contact"),
+				price: "3500",
+				priceCurrency: "THB",
+				description: "90 นาที เพื่อเริ่มวางแผนที่ปัญหาและเลือกก้าวแรก",
+				availability: "https://schema.org/InStock",
+			},
+			{
+				"@type": "Offer",
+				name: "Problem Clarity Sprint",
+				url: absoluteUrl("/problem-clarity-sprint"),
+				price: "25000",
+				priceCurrency: "THB",
+				description: "วินิจฉัยปัญหาธุรกิจ ทีม และระบบงาน ภายใน 7-14 วัน",
+				availability: "https://schema.org/InStock",
+			},
+		],
 	},
 	{
-		q: "ต่างจากที่ปรึกษาทั่วไปยังไง?",
-		a: "SE Ocean ไม่เริ่มจาก framework สำเร็จรูป เราเริ่มจากสภาพจริงของธุรกิจคุณ แล้วแยกให้ออกว่าอะไรคืออาการ อะไรคือสาเหตุ และก้าวแรกที่ควรทำคืออะไร",
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: faqs.map((faq) => ({
+			"@type": "Question",
+			name: faq.data.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: faq.data.answer ?? "",
+			},
+		})),
 	},
 	{
-		q: "ราคาแล้วจริงเท่าไหร่?",
-		a: "Problem Mapping Session ราคา ฿3,500 สำหรับ 90 นาที ส่วน Problem Clarity Sprint เริ่มที่ ฿25,000 สำหรับงาน 7–14 วัน ขอบเขตเพิ่มเติมจะคุยให้ชัดก่อนเริ่มเท่านั้น",
-	},
-	{
-		q: "ถ้าไม่พอใจทำยังไง?",
-		a: "ถ้าหลัง session แรกเห็นว่าโจทย์ไม่ตรงกับวิธีทำงานของเรา เราจะไม่ผลักให้เริ่ม Sprint ต่อ งานนี้ควรช่วยให้คุณเห็นชัดขึ้น ไม่ใช่รู้สึกว่าถูกขายของเพิ่ม",
-	},
-	{
-		q: "เหมาะกับธุรกิจขนาดไหน?",
-		a: "เหมาะกับเจ้าของธุรกิจ founder หรือทีมบริหารขนาดเล็กถึงกลางที่เริ่มเห็นว่าปัญหาเดิมกลับมาซ้ำ แม้เคยจ้างคน เพิ่ม tool หรือทำ marketing แล้ว",
-	},
-	{
-		q: "ต้องเตรียม brief มาก่อนไหม?",
-		a: "ไม่ต้องมีคำตอบก่อนมาคุย แค่มาเล่าว่าอะไรกำลังติดอยู่ เราจะช่วยแยกโจทย์และบอกว่าควรเริ่มจาก session, sprint หรือยังไม่ควรเริ่มอะไร",
-	},
-	{
-		q: "หลังจบ Sprint ได้อะไรที่เอาไปใช้ต่อได้?",
-		a: "คุณจะได้ Problem Map, Root Cause Summary, Priority List, Recommended Next Steps และ 30-Day Action Plan ที่ทีมใช้คุยและตัดสินใจต่อได้ทันที",
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{
+				"@type": "ListItem",
+				position: 1,
+				name: "หน้าแรก",
+				item: absoluteUrl("/"),
+			},
+			{
+				"@type": "ListItem",
+				position: 2,
+				name: "Problem Clarity Sprint",
+				item: absoluteUrl("/problem-clarity-sprint"),
+			},
+		],
 	},
 ];
-
-const structuredData = {
-	"@context": "https://schema.org",
-	"@type": "Service",
-	name: "Problem Clarity Sprint",
-	provider: {
-		"@type": "Organization",
-		name: SITE_NAME,
-		url: absoluteUrl("/"),
-	},
-	url: absoluteUrl("/problem-clarity-sprint"),
-	inLanguage: "th",
-	description:
-		"วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน เพื่อจัดลำดับสิ่งที่ควรแก้ก่อน และออกแบบก้าวแรกที่ลงมือได้",
-	areaServed: { "@type": "Country", name: "Thailand" },
-	offers: [
-		{
-			"@type": "Offer",
-			name: "Problem Mapping Session",
-			price: "3500",
-			priceCurrency: "THB",
-			description: "90 นาที สำหรับวางแผนที่ปัญหาเบื้องต้น",
-		},
-		{
-			"@type": "Offer",
-			name: "Problem Clarity Sprint",
-			price: "25000",
-			priceCurrency: "THB",
-			description: "7–14 วัน สำหรับวินิจฉัยปัญหาและออกแบบแผน 30 วันแรก",
-		},
-	],
-};
 ---
 
 <Base
 	lang="th"
-	title="Problem Clarity Sprint"
-	description="Problem Clarity Sprint วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน ภายใน 7–14 วัน เริ่ม ฿25,000 พร้อมแผน 30 วันแรก"
+	title={page.data.title}
+	description={page.data.seo_description}
 	structuredData={structuredData}
 >
 	<section class="service-hero section">
-		<div class="container hero-grid">
-			<div>
-				<p class="mono-label">→ SERVICE</p>
-				<h1>Problem Clarity Sprint</h1>
-				<p class="hero-lede">
-					วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน เพื่อจัดลำดับสิ่งที่ควรแก้ก่อน และออกแบบก้าวแรกที่ลงมือได้
-				</p>
-				<div class="hero-actions">
-					<a href="/contact" class="btn btn-primary btn-lg">จอง Problem Mapping Session →</a>
-					<p class="cta-meta">90 นาที · ฿3,500</p>
+		<div class="container service-hero-shell">
+			{hero.eyebrow && (
+				<div class="hero-eyebrow">
+					<span class="hero-eyebrow-dot" aria-hidden="true"></span>
+					<span>{hero.eyebrow}</span>
+				</div>
+			)}
+			<h1 class="service-h1">
+				{heroLines.map((line: string, i: number) => {
+					const hasAccent = line.includes("{{accent}}") && hero.h1_accent;
+					const segments = hasAccent ? line.split("{{accent}}") : [line];
+					return (
+						<>
+							<span class="hero-h1-line">
+								{segments.map((segment, j) => (
+									<>
+										{segment}
+										{j < segments.length - 1 && (
+											<span class="hero-h1-accent">{hero.h1_accent}</span>
+										)}
+									</>
+								))}
+							</span>
+							{i < (heroLines.length - 1) && <br />}
+						</>
+					);
+				})}
+			</h1>
+			{hero.lede && <p class="service-lede">{hero.lede}</p>}
+
+			<div class="price-bar">
+				<div class="price-block">
+					<span class="price-label">เริ่มต้น</span>
+					<span class="price-amount">฿25,000</span>
+				</div>
+				<div class="price-divider" aria-hidden="true"></div>
+				<div class="price-block">
+					<span class="price-label">ระยะเวลา</span>
+					<span class="price-amount">7-14 วัน</span>
+				</div>
+				<div class="price-divider" aria-hidden="true"></div>
+				<div class="price-block">
+					<span class="price-label">ส่งมอบ</span>
+					<span class="price-amount">4 ชิ้นงาน</span>
 				</div>
 			</div>
-			<aside class="service-facts">
-				<p class="mono-label">Sprint scope</p>
-				<dl>
-					<div>
-						<dt>ระยะเวลา</dt>
-						<dd>7–14 วัน</dd>
-					</div>
-					<div>
-						<dt>ราคาเริ่มต้น</dt>
-						<dd>฿25,000</dd>
-					</div>
-					<div>
-						<dt>เหมาะเมื่อ</dt>
-						<dd>แก้หลายอย่างแล้ว แต่ปัญหาเดิมยังกลับมา</dd>
-					</div>
-				</dl>
-			</aside>
+
+			<div class="hero-actions">
+				{hero.primary_cta && (
+					<a href={hero.primary_cta.url} class="btn btn-primary btn-lg">
+						{hero.primary_cta.label} →
+					</a>
+				)}
+				{hero.secondary_cta && (
+					<a href={hero.secondary_cta.url} class="btn btn-secondary btn-lg">
+						{hero.secondary_cta.label}
+					</a>
+				)}
+			</div>
+			{hero.meta && <p class="hero-meta">{hero.meta}</p>}
 		</div>
 	</section>
 
-	<section class="section" id="deliverables">
-		<div class="container section-grid">
-			<div>
-				<p class="mono-label">→ What you get</p>
-				<h2>สิ่งที่ได้ต้องช่วยให้ตัดสินใจง่ายขึ้น</h2>
+	<section id="deliverables" class="deliverables-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow-label">สิ่งที่คุณจะได้</p>
+				<h2>4 ชิ้นงาน ที่ลงมือได้จริง ไม่ใช่ slide สวย ๆ</h2>
 			</div>
-			<div class="deliverable-list">
-				{deliverables.map((item) => (
-					<article>
-						<p>{item.code}</p>
-						<h3>{item.title}</h3>
-						<span>{item.text}</span>
+			<div class="deliverables-grid">
+				{deliverables.map((d) => (
+					<article class="deliverable-card">
+						<span class="deliverable-check" aria-hidden="true">
+							<svg viewBox="0 0 16 16" fill="none">
+								<path
+									d="M3.5 8.5l3 3 6-7"
+									stroke="currentColor"
+									stroke-width="1.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</span>
+						<h3>{d.data.label}</h3>
+						<p>{d.data.description}</p>
 					</article>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<section class="section artifact-section">
-		<div class="container artifact-grid">
-			<div>
-				<p class="mono-label">→ Sample artifact</p>
-				<h2>Problem Map ตัวอย่าง</h2>
-				<p>
-					เราแยกปัญหาออกเป็นชั้น เพื่อไม่ให้ทีมรีบแก้อาการที่มองเห็น แต่พลาดสาเหตุที่ทำให้ปัญหาเดิมกลับมา
-				</p>
+	<section id="process" class="timeline-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow-label">Timeline</p>
+				<h2>วันไหนทำอะไร — ตลอด 14 วัน</h2>
 			</div>
-			<div class="artifact">
-				<div class="artifact-row">
-					<span>อาการ</span>
-					<strong>ยอดไม่ขยับ แม้ทีมทำงานหนักขึ้น</strong>
-				</div>
-				<div class="artifact-row">
-					<span>กระบวนการ</span>
-					<strong>งานขายและ marketing ส่งข้อมูลกันไม่ครบ</strong>
-				</div>
-				<div class="artifact-row">
-					<span>โครงสร้าง</span>
-					<strong>ไม่มีเจ้าของภาพรวมของ demand → sales → delivery</strong>
-				</div>
-				<div class="artifact-row">
-					<span>ก้าวแรก</span>
-					<strong>ตั้ง owner ของ flow และหยุดเปลี่ยน tool ก่อน workflow ชัด</strong>
-				</div>
+			<ol class="timeline">
+				{timeline.map((step) => (
+					<li class="timeline-item">
+						<div class="timeline-day">{step.days}</div>
+						<div class="timeline-body">
+							<h3>{step.title}</h3>
+							<p>{step.description}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="steps-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow-label">หลักคิด</p>
+				<h2>3 ขั้น จากคุยครั้งแรก<br />สู่แผนที่ลงมือได้</h2>
+			</div>
+			<div class="steps-grid">
+				{steps.map((step) => (
+					<StepCard
+						stepNumber={step.data.step_number ?? 0}
+						title={step.data.title}
+						description={step.data.description ?? ""}
+					/>
+				))}
 			</div>
 		</div>
 	</section>
 
-	<section class="section pricing-section">
-		<div class="container pricing-grid">
-			<div>
-				<p class="mono-label">→ Transparent pricing</p>
-				<h2>เริ่มจาก session เล็ก ก่อนตัดสินใจทำ Sprint</h2>
-			</div>
-			<div class="price-list">
-				<article>
-					<p class="price-label">Entry point</p>
-					<h3>Problem Mapping Session</h3>
-					<strong>90 นาที · ฿3,500</strong>
-					<span>เหมาะกับโจทย์ที่อยากเห็นภาพเร็ว ก่อนตัดสินใจว่าจะลงลึกต่อไหม</span>
-					<a href="/contact" class="btn btn-primary">จอง Session →</a>
-				</article>
-				<article>
-					<p class="price-label">Core service</p>
-					<h3>Problem Clarity Sprint</h3>
-					<strong>7–14 วัน · เริ่ม ฿25,000</strong>
-					<span>เหมาะกับธุรกิจที่ต้องการวินิจฉัยปัญหาและจัดลำดับก้าวแรกอย่างเป็นระบบ</span>
-					<a href="/contact" class="btn btn-secondary">เริ่มจาก Mapping Session</a>
-				</article>
-			</div>
-		</div>
-	</section>
-
-	<section class="section" id="faq">
-		<div class="container faq-grid">
-			<div>
-				<p class="mono-label">→ คำถามที่พบบ่อย</p>
-				<h2>ตอบข้อสงสัยก่อนเริ่ม</h2>
+	<section id="faq" class="faq-section section">
+		<div class="container faq-shell">
+			<div class="faq-heading">
+				<p class="eyebrow-label">คำถามที่พบบ่อย</p>
+				<h2>คำตอบตรงไปตรงมา</h2>
 			</div>
 			<div class="faq-list">
-				{faq.map((item, index) => (
-					<details class="faq-row" open={index === 0}>
+				{faqs.map((faq) => (
+					<details class="faq-item">
 						<summary>
-							<span>Q{String(index + 1).padStart(2, "0")}</span>
-							<strong>{item.q}</strong>
+							<span>{faq.data.question}</span>
+							<span class="faq-toggle" aria-hidden="true">+</span>
 						</summary>
-						<p>{item.a}</p>
+						<div class="faq-answer">
+							<p>{faq.data.answer}</p>
+						</div>
 					</details>
 				))}
 			</div>
 		</div>
 	</section>
 
-	<section class="section final-cta">
-		<div class="container final-grid">
-			<div>
-				<h2>
-					ยังไม่ต้องรู้ว่าปัญหาคืออะไรชัดเจน<br />
-					แค่มาเล่าว่าอะไรกำลังติดอยู่
-				</h2>
-				<p>
-					ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน เราเริ่มจากสภาพจริงของธุรกิจคุณ
-				</p>
+	{finalCta.headline && finalCta.cta_label && finalCta.cta_url && (
+		<section class="final-cta-wrap section">
+			<div class="container">
+				<CtaSection
+					headline={finalCta.headline}
+					body={finalCta.body}
+					ctaLabel={finalCta.cta_label}
+					ctaUrl={finalCta.cta_url}
+					meta={finalCta.meta}
+				/>
 			</div>
-			<div class="final-action">
-				<a href="/contact" class="btn btn-primary btn-lg">จอง Problem Mapping Session →</a>
-				<p class="cta-meta">90 นาที · ฿3,500</p>
-			</div>
-		</div>
-	</section>
+		</section>
+	)}
 </Base>
 
 <style>
 	.service-hero {
-		min-height: calc(72svh - var(--header-height));
-		display: flex;
-		align-items: center;
-		padding-top: clamp(4rem, 8vw, 7rem);
-		padding-bottom: clamp(4rem, 8vw, 7rem);
+		padding-top: clamp(3rem, 6vw, 5rem);
+		padding-bottom: clamp(2.5rem, 5vw, 4rem);
 	}
 
-	.hero-grid,
-	.section-grid,
-	.artifact-grid,
-	.pricing-grid,
-	.faq-grid,
-	.final-grid {
+	.service-hero-shell {
 		display: grid;
-		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-		gap: clamp(2rem, 6vw, 5rem);
-		align-items: start;
+		gap: 1.5rem;
+		justify-items: center;
+		max-width: 44rem;
+		text-align: center;
 	}
 
-	.mono-label,
-	.cta-meta,
-	.service-facts dt,
-	.deliverable-list p,
-	.artifact-row span,
-	.price-label,
-	.faq-row summary span {
-		font-family: var(--font-mono);
-		font-size: 0.76rem;
+	.hero-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		padding: 0.4rem 0.85rem;
+		background: var(--brand-soft);
+		color: var(--brand);
+		border-radius: 999px;
+		font-size: 0.78rem;
 		font-weight: 500;
-		letter-spacing: 0;
-		color: var(--accent);
-		font-variant-numeric: tabular-nums;
-		text-transform: uppercase;
 	}
 
-	h1 {
-		margin-top: 1rem;
-		font-size: 38px;
+	.hero-eyebrow-dot {
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 999px;
+		background: var(--brand);
+	}
+
+	.service-h1 {
+		font-size: clamp(32px, 5vw, 44px);
 		line-height: 1.15;
+		letter-spacing: -0.02em;
+		margin: 0;
 	}
 
-	h2 {
-		font-size: 30px;
-		line-height: 1.25;
+	.hero-h1-line {
+		display: block;
 	}
 
-	.hero-lede {
-		margin-top: 1.3rem;
-		max-width: 42rem;
-		color: var(--ink-soft);
+	.hero-h1-accent {
+		background: var(--gradient-brand);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
 
-	.hero-actions,
-	.final-action {
-		margin-top: 1.6rem;
-		display: flex;
+	.service-lede {
+		font-size: 1.08rem;
+		line-height: 1.75;
+		color: var(--ink-2);
+		max-width: 36rem;
+		margin: 0;
+	}
+
+	.price-bar {
+		display: inline-flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		align-items: center;
-		gap: 1rem;
-	}
-
-	.service-facts {
+		gap: 1.25rem;
+		padding: 0.85rem 1.5rem;
+		background: var(--bg-soft);
 		border: 0.5px solid var(--line);
-		border-radius: var(--radius-lg);
-		padding: clamp(1.25rem, 3vw, 1.8rem);
-		background: var(--cream-2);
-	}
-
-	.service-facts dl {
-		margin-top: 1rem;
-		display: grid;
-		gap: 0;
-	}
-
-	.service-facts div,
-	.deliverable-list article,
-	.faq-row {
-		border-top: 0.5px solid var(--line);
-	}
-
-	.service-facts div {
-		display: grid;
-		grid-template-columns: 8rem 1fr;
-		gap: 1rem;
-		padding: 0.9rem 0;
-	}
-
-	.service-facts dd,
-	.artifact-grid p,
-	.price-list span,
-	.faq-row p {
-		color: var(--ink-soft);
-	}
-
-	.deliverable-list {
-		display: grid;
-		gap: 0;
-		border-bottom: 0.5px solid var(--line);
-	}
-
-	.deliverable-list article {
-		display: grid;
-		grid-template-columns: 4rem minmax(10rem, 0.55fr) minmax(0, 1fr);
-		gap: 1rem;
-		padding: 1rem 0;
-		align-items: baseline;
-	}
-
-	.deliverable-list h3 {
-		font-size: 20px;
-	}
-
-	.artifact-section,
-	.pricing-section {
-		background: var(--cream-2);
-	}
-
-	.artifact {
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-lg);
-		background: var(--cream);
-		overflow: hidden;
-	}
-
-	.artifact-row {
-		display: grid;
-		grid-template-columns: 9rem 1fr;
-		gap: 1rem;
-		padding: 1rem;
-		border-bottom: 0.5px solid var(--line);
-	}
-
-	.artifact-row:last-child {
-		border-bottom: 0;
-	}
-
-	.artifact-row strong {
-		font-weight: 500;
-	}
-
-	.price-list {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0;
-		border-top: 0.5px solid var(--ink);
-	}
-
-	.price-list article {
-		display: grid;
-		align-content: start;
-		gap: 1rem;
-		padding: 1.25rem;
-		border-right: 0.5px solid var(--line);
-		border-bottom: 0.5px solid var(--line);
-		background: var(--cream);
-	}
-
-	.price-list article:last-child {
-		border-right: 0;
-	}
-
-	.price-list strong {
-		font-size: 1.1rem;
-		font-weight: 500;
-		color: var(--ink);
-	}
-
-	.price-list .btn {
-		justify-self: start;
+		border-radius: var(--radius-xl);
 		margin-top: 0.4rem;
 	}
 
-	.faq-list {
-		border-top: 0.5px solid var(--ink);
-	}
-
-	.faq-row {
-		border-bottom: 0.5px solid var(--line);
-	}
-
-	.faq-row summary {
+	.price-block {
 		display: grid;
-		grid-template-columns: 3.5rem 1fr;
-		gap: 1rem;
-		padding: 1rem 0;
-		cursor: pointer;
-		list-style: none;
+		gap: 0.15rem;
+		text-align: center;
 	}
 
-	.faq-row summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.faq-row summary strong {
+	.price-label {
+		font-size: 0.74rem;
+		color: var(--ink-3);
 		font-weight: 500;
 	}
 
-	.faq-row p {
-		padding: 0 0 1.1rem 4.5rem;
-	}
-
-	.final-cta {
-		background: var(--ink);
-		color: var(--cream);
-	}
-
-	.final-cta h2,
-	.final-cta .cta-meta {
-		color: var(--cream);
-	}
-
-	.final-cta p {
-		margin-top: 1rem;
-		max-width: 36rem;
-		color: rgba(245, 241, 234, 0.78);
-	}
-
-	.final-cta .btn-primary {
-		background: var(--cream);
+	.price-amount {
+		font-size: 1.05rem;
 		color: var(--ink);
-		border-color: var(--cream);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
 	}
 
-	@media (max-width: 820px) {
-		.service-hero {
-			min-height: auto;
-		}
+	.price-divider {
+		width: 1px;
+		height: 2rem;
+		background: var(--line);
+	}
 
-		.hero-grid,
-		.section-grid,
-		.artifact-grid,
-		.pricing-grid,
-		.faq-grid,
-		.final-grid,
-		.price-list {
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		justify-content: center;
+		margin-top: 0.4rem;
+	}
+
+	.hero-meta {
+		font-size: 0.88rem;
+		color: var(--ink-3);
+		margin: 0;
+	}
+
+	.section-heading {
+		max-width: 38rem;
+		margin: 0 auto clamp(2rem, 4vw, 3rem);
+		text-align: center;
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.section-heading h2 {
+		margin: 0;
+	}
+
+	.eyebrow-label {
+		font-size: 0.82rem;
+		font-weight: 500;
+		color: var(--brand);
+		margin: 0;
+	}
+
+	.deliverables-section {
+		background: var(--bg-soft);
+	}
+
+	.deliverables-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 1rem;
+	}
+
+	@media (min-width: 760px) {
+		.deliverables-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	.deliverable-card {
+		background: #ffffff;
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-xl);
+		padding: 1.6rem 1.6rem 1.7rem;
+		display: grid;
+		gap: 0.7rem;
+		align-content: start;
+		transition:
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.deliverable-card:hover {
+		border-color: var(--brand);
+		box-shadow: var(--shadow-card-hover);
+		transform: translateY(-2px);
+	}
+
+	.deliverable-check {
+		width: 1.6rem;
+		height: 1.6rem;
+		border-radius: 999px;
+		background: var(--gradient-brand);
+		color: #ffffff;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.deliverable-check svg {
+		width: 0.95rem;
+		height: 0.95rem;
+	}
+
+	.deliverable-card h3 {
+		font-size: 1.05rem;
+		margin: 0;
+	}
+
+	.deliverable-card p {
+		font-size: 0.95rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.timeline-section {
+		background: var(--bg);
+	}
+
+	.timeline {
+		list-style: none;
+		padding: 0;
+		margin: 0 auto;
+		display: grid;
+		gap: 0;
+		max-width: 44rem;
+	}
+
+	.timeline-item {
+		display: grid;
+		grid-template-columns: 9rem 1fr;
+		gap: 2rem;
+		padding: 1.4rem 0;
+		border-top: 0.5px solid var(--line);
+	}
+
+	.timeline-item:last-child {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.timeline-day {
+		font-size: 0.85rem;
+		font-weight: 500;
+		color: var(--brand);
+		font-variant-numeric: tabular-nums;
+		padding-top: 0.15rem;
+	}
+
+	.timeline-body h3 {
+		font-size: 1.05rem;
+		margin: 0 0 0.35rem;
+	}
+
+	.timeline-body p {
+		font-size: 0.95rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.steps-section {
+		background: var(--bg-soft);
+	}
+
+	.steps-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 1rem;
+	}
+
+	@media (min-width: 760px) {
+		.steps-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	.faq-section {
+		background: var(--bg);
+	}
+
+	.faq-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: clamp(2rem, 4vw, 3.5rem);
+		align-items: start;
+	}
+
+	.faq-heading {
+		display: grid;
+		gap: 0.6rem;
+		align-content: start;
+		text-align: left;
+	}
+
+	.faq-heading h2 {
+		margin: 0;
+	}
+
+	.faq-list {
+		display: grid;
+		gap: 0;
+	}
+
+	.faq-item {
+		border-top: 0.5px solid var(--line);
+		padding: 0;
+	}
+
+	.faq-list .faq-item:last-child {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.faq-item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.15rem 0;
+		cursor: pointer;
+		list-style: none;
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--ink);
+	}
+
+	.faq-item summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.faq-toggle {
+		font-size: 1.25rem;
+		font-weight: 400;
+		color: var(--ink-3);
+		transition: transform var(--transition-fast);
+	}
+
+	.faq-item[open] .faq-toggle {
+		transform: rotate(45deg);
+	}
+
+	.faq-answer {
+		padding: 0 0 1.25rem;
+	}
+
+	.faq-answer p {
+		font-size: 0.96rem;
+		line-height: 1.75;
+		color: var(--ink-2);
+		margin: 0;
+		max-width: 42rem;
+	}
+
+	.final-cta-wrap {
+		padding-bottom: clamp(4rem, 8vw, 6rem);
+	}
+
+	@media (max-width: 880px) {
+		.faq-shell {
 			grid-template-columns: 1fr;
 		}
 
-		.service-facts div,
-		.deliverable-list article,
-		.artifact-row,
-		.faq-row summary {
+		.timeline-item {
 			grid-template-columns: 1fr;
-			gap: 0.45rem;
+			gap: 0.4rem;
 		}
 
-		.price-list article {
-			border-right: 0;
+		.section-heading {
+			text-align: left;
 		}
 
-		.faq-row p {
-			padding-left: 0;
+		.service-hero-shell {
+			text-align: left;
+			justify-items: start;
 		}
 
 		.hero-actions,
-		.final-action {
-			align-items: flex-start;
-			flex-direction: column;
+		.price-bar {
+			justify-content: flex-start;
 		}
 	}
 </style>

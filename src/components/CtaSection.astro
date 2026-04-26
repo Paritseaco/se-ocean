@@ -1,0 +1,123 @@
+---
+interface Props {
+	headline: string;
+	body?: string;
+	ctaLabel: string;
+	ctaUrl: string;
+	meta?: string;
+}
+
+const { headline, body, ctaLabel, ctaUrl, meta } = Astro.props;
+---
+
+<section class="cta-section">
+	<div class="cta-inner">
+		<h2 class="cta-headline">{headline}</h2>
+		{body && <p class="cta-body">{body}</p>}
+		<div class="cta-actions">
+			<a href={ctaUrl} class="cta-button">
+				<span>{ctaLabel}</span>
+				<span class="cta-arrow" aria-hidden="true">→</span>
+			</a>
+			{meta && <p class="cta-meta">{meta}</p>}
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta-section {
+		background: var(--gradient-dark);
+		color: var(--ink-on-dark);
+		border-radius: var(--radius-xl);
+		padding: clamp(2.5rem, 6vw, 4.25rem) clamp(1.75rem, 5vw, 3.5rem);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.cta-section::before {
+		content: "";
+		position: absolute;
+		inset: -40% -10% auto auto;
+		width: 60%;
+		height: 120%;
+		background: radial-gradient(circle, rgba(99, 91, 255, 0.35), transparent 60%);
+		pointer-events: none;
+	}
+
+	.cta-section::after {
+		content: "";
+		position: absolute;
+		inset: auto auto -50% -10%;
+		width: 55%;
+		height: 110%;
+		background: radial-gradient(circle, rgba(0, 212, 255, 0.18), transparent 60%);
+		pointer-events: none;
+	}
+
+	.cta-inner {
+		position: relative;
+		max-width: 36rem;
+	}
+
+	.cta-headline {
+		color: var(--ink-on-dark);
+		font-size: clamp(24px, 3.4vw, 32px);
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+		margin: 0 0 1rem;
+	}
+
+	.cta-body {
+		color: var(--ink-on-dark-soft);
+		font-size: 1rem;
+		line-height: 1.7;
+		margin: 0 0 1.75rem;
+		max-width: 32rem;
+	}
+
+	.cta-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.5rem;
+	}
+
+	.cta-button {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.85rem 1.4rem;
+		background: #ffffff;
+		color: var(--ink);
+		font-weight: 500;
+		font-size: 0.95rem;
+		border-radius: var(--radius-md);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+		transition:
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.cta-button:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+	}
+
+	.cta-button:active {
+		transform: translateY(0);
+	}
+
+	.cta-arrow {
+		transition: transform var(--transition-fast);
+	}
+
+	.cta-button:hover .cta-arrow {
+		transform: translateX(3px);
+	}
+
+	.cta-meta {
+		color: var(--ink-on-dark-mute);
+		font-size: 0.88rem;
+		margin: 0;
+	}
+</style>

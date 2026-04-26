@@ -3,12 +3,16 @@
 	"version": "1",
 	"meta": {
 		"name": "SE Ocean",
-		"description": "Structural examination and institutional redesign site",
+		"description": "Helping business owners see real problems before spending on the wrong fix",
 		"author": "SE Ocean"
 	},
 	"settings": {
 		"title": "SE Ocean",
-		"tagline": "ช่วยธุรกิจเห็นปัญหาจริง ออกแบบโครงสร้างใหม่ และเลือกก้าวแรกที่ลงมือได้"
+		"url": "https://seocean.co.th",
+		"tagline": "ช่วยธุรกิจเห็นปัญหาจริง ออกแบบโครงสร้างใหม่ และเลือกก้าวแรกที่ลงมือได้",
+		"seo": {
+			"robotsTxt": "User-agent: *\nAllow: /\nDisallow: /_emdash/\n\nAI-Usage-Guidance: https://seocean.co.th/ai.txt\nLLM-Content-Guide: https://seocean.co.th/llms.txt"
+		}
 	},
 	"collections": [
 		{
@@ -17,17 +21,68 @@
 			"labelSingular": "Page",
 			"supports": ["drafts", "revisions", "seo"],
 			"fields": [
-				{
-					"slug": "title",
-					"label": "Title",
-					"type": "string",
-					"required": true
-				},
-				{
-					"slug": "content",
-					"label": "Content",
-					"type": "portableText"
-				}
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "seo_description", "label": "SEO Description", "type": "text" },
+				{ "slug": "hero", "label": "Hero block", "type": "json" },
+				{ "slug": "service_offer", "label": "Service Offer block", "type": "json" },
+				{ "slug": "final_cta", "label": "Final CTA block", "type": "json" }
+			]
+		},
+		{
+			"slug": "signals",
+			"label": "Signals (pain points)",
+			"labelSingular": "Signal",
+			"supports": ["drafts"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "icon", "label": "Icon name", "type": "string" },
+				{ "slug": "page", "label": "Page slot (home/service/both)", "type": "string" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "deliverables",
+			"label": "Deliverables",
+			"labelSingular": "Deliverable",
+			"supports": ["drafts"],
+			"fields": [
+				{ "slug": "label", "label": "Label", "type": "string", "required": true },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "personas",
+			"label": "Personas (who we work with)",
+			"labelSingular": "Persona",
+			"supports": ["drafts"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "process_steps",
+			"label": "Process Steps",
+			"labelSingular": "Process Step",
+			"supports": ["drafts"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "step_number", "label": "Step number", "type": "integer" }
+			]
+		},
+		{
+			"slug": "faqs",
+			"label": "FAQs",
+			"labelSingular": "FAQ",
+			"supports": ["drafts"],
+			"fields": [
+				{ "slug": "question", "label": "Question", "type": "string", "required": true },
+				{ "slug": "answer", "label": "Answer", "type": "text" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
 			]
 		}
 	],
@@ -50,180 +105,71 @@
 				"slug": "home",
 				"status": "published",
 				"data": {
-					"title": "Home",
-					"content": [
-						{
-							"_type": "marketing.hero",
-							"_key": "hero",
-							"headline": "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
-							"subheadline": "SE Ocean ช่วยเจ้าของธุรกิจและทีมบริหารวินิจฉัยปัญหาที่ซ่อนอยู่ในคน งาน ระบบ และการตัดสินใจ เพื่อออกแบบก้าวแรกที่ลงมือได้จริง",
-							"primaryCta": { "label": "จอง Problem Mapping Session", "url": "/contact" },
-							"secondaryCta": { "label": "อ่านเรื่องบริการเต็ม", "url": "/problem-clarity-sprint" }
-						},
-						{
-							"_type": "marketing.features",
-							"_key": "services",
-							"headline": "Structural work begins where operational noise begins",
-							"subheadline": "The site should feel less like a software pitch and more like a disciplined institutional review. These are the service lines that frame that experience.",
-							"features": [
-								{
-									"icon": "shield",
-									"title": "Diagnosis",
-									"description": "Structural examination of authority, decision flow, accountability, and organisational coherence."
-								},
-								{
-									"icon": "users",
-									"title": "Transformation",
-									"description": "Redesigning the organisation so authority, execution, and responsibility align without constant managerial intervention."
-								},
-								{
-									"icon": "code",
-									"title": "Automation Architecture",
-									"description": "Designing automation only after the operating logic has been validated structurally."
-								},
-								{
-									"icon": "chart",
-									"title": "Performance Systems",
-									"description": "Governance and measurement systems that preserve structural alignment over time."
-								},
-								{
-									"icon": "clock",
-									"title": "Intervention",
-									"description": "Rapid structural entry when the organisation has entered an unstable or exception state."
-								},
-								{
-									"icon": "globe",
-									"title": "Single-Authority Review",
-									"description": "A non-fragmented analytical approach that avoids consensus drift and focuses on institutional clarity."
-								}
-							]
-						},
-						{
-							"_type": "marketing.testimonials",
-							"_key": "signals",
-							"headline": "What organisations usually experience before structural examination",
-							"testimonials": [
-								{
-									"quote": "Our executive team was carrying operational decisions that should never have reached that level.",
-									"author": "Operating Lead",
-									"role": "Industrial Group"
-								},
-								{
-									"quote": "Every automation attempt increased friction because the underlying authority model was never resolved.",
-									"author": "Transformation Sponsor",
-									"role": "Regional Enterprise"
-								},
-								{
-									"quote": "The issue was not motivation. The issue was that responsibility and control had never been structurally aligned.",
-									"author": "Founder",
-									"role": "Growth-stage Organisation"
-								}
-							]
-						},
-						{
-							"_type": "marketing.faq",
-							"_key": "questions",
-							"headline": "Questions leaders ask before engagement",
-							"items": [
-								{
-									"question": "When is structural diagnosis necessary?",
-									"answer": "When decisions escalate too high, meetings substitute for authority, automation compounds confusion, or execution depends on continuous managerial correction."
-								},
-								{
-									"question": "Does SE Ocean begin with tools or reorganisation plans?",
-									"answer": "No. The starting point is examination of the structure itself. Tooling and redesign only follow once the operating condition has been assessed."
-								},
-								{
-									"question": "Is this only for organisations in crisis?",
-									"answer": "No. Many engagements begin earlier, when the organisation needs clarity before spending more on the wrong fix."
-								},
-								{
-									"question": "What should an initial request include?",
-									"answer": "A concise description of the symptoms, where workflow appears stuck, and what decision currently feels difficult."
-								}
+					"title": "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
+					"seo_description": "SE Ocean ช่วยเจ้าของธุรกิจวินิจฉัยปัญหาที่ซ่อนอยู่ในคน งาน ระบบ และการตัดสินใจ — เพื่อออกแบบก้าวแรกที่ลงมือได้จริง ไม่ใช่ slide สวย ๆ",
+					"hero": {
+						"layout": "split",
+						"eyebrow": "Structural Diagnosis · บริการที่ทำได้จริง",
+						"h1_lines": ["เห็นปัญหาจริง", "ก่อนเสียเงิน", "กับ {{accent}}"],
+						"h1_accent": "ทางแก้ที่ผิด",
+						"lede": "SE Ocean ช่วยเจ้าของธุรกิจวินิจฉัยปัญหาที่ซ่อนอยู่ในคน งาน ระบบ และการตัดสินใจ — เพื่อออกแบบก้าวแรกที่ลงมือได้จริง ไม่ใช่ slide สวย ๆ",
+						"primary_cta": { "label": "จอง Problem Mapping Session", "url": "/contact" },
+						"secondary_cta": { "label": "ดูบริการเต็ม", "url": "/problem-clarity-sprint" },
+						"meta": "90 นาที · ฿3,500 · ไม่มี package upsell",
+						"mockup": {
+							"title": "Problem Map / สรุปการวินิจฉัย",
+							"status_label": "Real-time",
+							"layers": [
+								{ "label": "โครงสร้างคน", "issues": "3 issues", "tone": "brand" },
+								{ "label": "กระบวนการทำงาน", "issues": "5 issues", "tone": "cyan" },
+								{ "label": "ระบบและเครื่องมือ", "issues": "2 issues", "tone": "orange" },
+								{ "label": "อำนาจตัดสินใจ", "issues": "root cause", "tone": "green" }
 							]
 						}
-					]
+					},
+					"service_offer": {
+						"eyebrow": "บริการแรกที่ควรเริ่ม",
+						"headline": "Problem Clarity Sprint",
+						"sub": "วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน เพื่อจัดลำดับสิ่งที่ควรแก้ก่อน และออกแบบก้าวแรกที่ลงมือได้",
+						"badge": "บริการเต็ม",
+						"name": "Structural Diagnosis + Action Plan",
+						"meta": "ระยะเวลา 7-14 วัน · เริ่มต้น ฿25,000",
+						"description": "เราเริ่มจากสภาพจริงของธุรกิจคุณ ตรวจว่าโครงสร้างที่มีอยู่รับทางแก้ที่กำลังจะมาได้จริงไหม แล้วค่อยพูดเรื่องระบบหรือ transformation",
+						"cta_label": "ดูรายละเอียดบริการ",
+						"cta_url": "/problem-clarity-sprint"
+					},
+					"final_cta": {
+						"headline": "ยังไม่ต้องรู้ชัดว่าปัญหาคืออะไร",
+						"body": "ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน — เราเริ่มจากสภาพจริงของธุรกิจคุณ",
+						"cta_label": "จอง Problem Mapping Session",
+						"cta_url": "/contact",
+						"meta": "90 นาที · ฿3,500 · ตรงไปตรงมา"
+					}
 				}
 			},
 			{
-				"id": "approach",
-				"slug": "approach",
+				"id": "problem-clarity-sprint",
+				"slug": "problem-clarity-sprint",
 				"status": "published",
 				"data": {
-					"title": "Engagement Models",
-					"content": [
-						{
-							"_type": "marketing.hero",
-							"_key": "approach-hero",
-							"headline": "Approach and engagement models",
-							"subheadline": "Each engagement begins from the actual business condition, not from a preselected tool or vendor framework.",
-							"centered": true
-						},
-						{
-							"_type": "marketing.pricing",
-							"_key": "approach-plans",
-							"headline": "Choose the mode that matches the structural condition",
-							"plans": [
-								{
-									"name": "Diagnosis",
-									"price": "Initial",
-									"description": "For organisations needing structural examination before action.",
-									"features": [
-										"Authority and responsibility review",
-										"Workflow and decision-path analysis",
-										"Structural risk mapping",
-										"Diagnostic recommendations"
-									],
-									"cta": { "label": "Request Diagnostic", "url": "/contact" },
-									"highlighted": true
-								},
-								{
-									"name": "Transformation",
-									"price": "Scoped",
-									"description": "For redesign after the structural condition has been clarified.",
-									"features": [
-										"Redesign of operating structure",
-										"Alignment of authority and execution",
-										"Automation-readiness logic",
-										"Implementation framing"
-									],
-									"cta": { "label": "Discuss Transformation", "url": "/contact" }
-								},
-								{
-									"name": "Intervention",
-									"price": "Urgent",
-									"description": "For unstable or exception-state organisations requiring immediate structural entry.",
-									"features": [
-										"Rapid situation review",
-										"Stabilisation priorities",
-										"Critical authority clarification",
-										"Intervention pathway"
-									],
-									"cta": { "label": "Request Immediate Review", "url": "/contact" }
-								}
-							]
-						},
-						{
-							"_type": "marketing.faq",
-							"_key": "approach-faq",
-							"headline": "Engagement questions",
-							"items": [
-								{
-									"question": "Are these fixed-price packages?",
-									"answer": "No. They are engagement models. Final scope depends on the organisational condition, urgency, and level of structural complexity."
-								},
-								{
-									"question": "Can automation begin immediately?",
-									"answer": "Only if the structural logic is already sound. Otherwise automation should follow diagnosis, not replace it."
-								},
-								{
-									"question": "How do we know whether we need diagnosis or intervention?",
-									"answer": "If the organisation is unstable, blocked, or in an exception state, intervention may be necessary. Otherwise diagnosis is the usual starting point."
-								}
-							]
-						}
-					]
+					"title": "Problem Clarity Sprint — บริการวินิจฉัยปัญหาเชิงโครงสร้าง",
+					"seo_description": "Problem Clarity Sprint: วินิจฉัยปัญหาเชิงโครงสร้างของธุรกิจในเวลา 7-14 วัน เริ่มต้น ฿25,000 ส่งมอบ Problem Map, Root Cause Summary, Priority List และแผน 30 วัน",
+					"hero": {
+						"layout": "centered",
+						"eyebrow": "Problem Clarity Sprint",
+						"h1_lines": ["วินิจฉัยปัญหาจริงใน 7-14 วัน", "ก่อนตัดสินใจครั้งใหญ่"],
+						"lede": "ตรวจคน งาน ระบบ และอำนาจตัดสินใจ ระบุว่าปัญหาจริงอยู่ที่ชั้นไหน ส่งมอบ Problem Map + Priority List + แผน 30 วันแรกที่ลงมือได้",
+						"primary_cta": { "label": "จอง Problem Mapping Session ฿3,500", "url": "/contact" },
+						"secondary_cta": { "label": "ดูคำถามที่พบบ่อย", "url": "#faq" },
+						"meta": "เริ่มต้น ฿25,000 · 7-14 วัน · ส่งมอบ 4 ชิ้นงาน"
+					},
+					"final_cta": {
+						"headline": "ก้าวแรกคือเห็นชัด ไม่ใช่ตัดสินใจครั้งใหญ่",
+						"body": "เริ่มที่ Problem Mapping Session 90 นาที (฿3,500) — เพื่อดูว่าโจทย์จริงคืออะไร และ Sprint จะตอบโจทย์ของธุรกิจคุณได้ไหม",
+						"cta_label": "จอง Problem Mapping Session",
+						"cta_url": "/contact",
+						"meta": "90 นาที · ฿3,500 · ตรงไปตรงมา"
+					}
 				}
 			},
 			{
@@ -231,16 +177,285 @@
 				"slug": "contact",
 				"status": "published",
 				"data": {
-					"title": "Contact",
-					"content": [
-						{
-							"_type": "marketing.hero",
-							"_key": "contact-hero",
-							"headline": "Request a structural diagnostic conversation",
-							"subheadline": "Begin with the operating condition, not with a generic sales inquiry. Describe the structural symptoms and the current pressure on the organisation.",
-							"centered": true
-						}
-					]
+					"title": "จอง Problem Mapping Session",
+					"seo_description": "จอง Problem Mapping Session 90 นาที (฿3,500) กับ SE Ocean — บทสนทนาตรงไปตรงมา เพื่อเห็นว่าโจทย์จริงในธุรกิจคุณอยู่ที่ไหน",
+					"hero": {
+						"layout": "centered",
+						"eyebrow": "Problem Mapping Session",
+						"h1_lines": ["เริ่มจากสภาพจริงของธุรกิจคุณ", "ไม่ใช่ {{accent}}"],
+						"h1_accent": "brief สมบูรณ์",
+						"lede": "บทสนทนา 90 นาที เพื่อดูว่าโจทย์จริงคืออะไร และต้องดูลึกแค่ไหน — ออกจากห้องแล้วคุณจะเห็นภาพชัดขึ้น ไม่ว่าจะตัดสินใจทำ Sprint ต่อหรือไม่ก็ตาม",
+						"meta": "90 นาที · ฿3,500 · online หรือ in-person (กรุงเทพฯ)"
+					},
+					"final_cta": {
+						"headline": "ส่งข้อมูลแล้วเรารับติดต่อกลับใน 1 วันทำการ",
+						"body": "ไม่มี sales script ไม่มี package upsell — เริ่มจากปัญหาที่คุณกำลังเจอจริง ๆ",
+						"cta_label": "ส่งข้อความถึง SE Ocean",
+						"cta_url": "mailto:hello@seocean.co.th",
+						"meta": "หรือ LINE: @seocean"
+					}
+				}
+			}
+		],
+		"signals": [
+			{
+				"id": "signal-team-output",
+				"slug": "signal-team-output",
+				"status": "published",
+				"data": {
+					"title": "ทีมทำงานหนัก แต่ผลลัพธ์ไม่ขยับ",
+					"description": "คนเพิ่มขึ้น แต่ output ไม่เพิ่มตาม",
+					"icon": "team",
+					"page": "home",
+					"order": 1
+				}
+			},
+			{
+				"id": "signal-owner-burden",
+				"slug": "signal-owner-burden",
+				"status": "published",
+				"data": {
+					"title": "เจ้าของยังแบกทุกอย่าง",
+					"description": "จ้างคนเพิ่มแล้ว แต่ตัดสินใจคนเดียวเหมือนเดิม",
+					"icon": "owner",
+					"page": "home",
+					"order": 2
+				}
+			},
+			{
+				"id": "signal-tool-stuck",
+				"slug": "signal-tool-stuck",
+				"status": "published",
+				"data": {
+					"title": "มี tool เยอะ แต่ workflow ยังติด",
+					"description": "เปลี่ยน software กี่รอบก็ยังเหมือนเดิม",
+					"icon": "tool",
+					"page": "home",
+					"order": 3
+				}
+			},
+			{
+				"id": "signal-loop-back",
+				"slug": "signal-loop-back",
+				"status": "published",
+				"data": {
+					"title": "แก้ไปแล้วปัญหาเดิมกลับมา",
+					"description": "เคยจ้าง consult เคยทำ training มาแล้ว",
+					"icon": "loop",
+					"page": "home",
+					"order": 4
+				}
+			},
+			{
+				"id": "signal-blame",
+				"slug": "signal-blame",
+				"status": "published",
+				"data": {
+					"title": "ฝ่ายขายโทษ marketing · marketing โทษ product",
+					"description": "ไม่มีใครเห็นภาพรวมเดียวกัน",
+					"icon": "fragmentation",
+					"page": "home",
+					"order": 5
+				}
+			},
+			{
+				"id": "signal-no-overview",
+				"slug": "signal-no-overview",
+				"status": "published",
+				"data": {
+					"title": "ทุกคนมีงาน แต่ไม่มีใครเห็นภาพรวม",
+					"description": "โตแบบกระจัดกระจาย",
+					"icon": "overview",
+					"page": "home",
+					"order": 6
+				}
+			}
+		],
+		"deliverables": [
+			{
+				"id": "deliverable-problem-map",
+				"slug": "deliverable-problem-map",
+				"status": "published",
+				"data": {
+					"label": "Problem Map",
+					"description": "แผนที่ปัญหาทั้งระบบ ไม่ใช่เฉพาะอาการ",
+					"order": 1
+				}
+			},
+			{
+				"id": "deliverable-root-cause",
+				"slug": "deliverable-root-cause",
+				"status": "published",
+				"data": {
+					"label": "Root Cause Summary",
+					"description": "สาเหตุจริงที่ทำให้ปัญหาเดิมกลับมาซ้ำ",
+					"order": 2
+				}
+			},
+			{
+				"id": "deliverable-priority",
+				"slug": "deliverable-priority",
+				"status": "published",
+				"data": {
+					"label": "Priority List",
+					"description": "ลำดับสิ่งที่ควรแก้ก่อน และอะไรที่ยังไม่ต้องแตะ",
+					"order": 3
+				}
+			},
+			{
+				"id": "deliverable-action-plan",
+				"slug": "deliverable-action-plan",
+				"status": "published",
+				"data": {
+					"label": "30-Day Action Plan",
+					"description": "แผนเดือนแรกที่จับต้องได้ ไม่ใช่ slide สวย ๆ",
+					"order": 4
+				}
+			}
+		],
+		"personas": [
+			{
+				"id": "persona-owner-multi-role",
+				"slug": "persona-owner-multi-role",
+				"status": "published",
+				"data": {
+					"title": "เจ้าของธุรกิจที่แบกหลายบทบาท",
+					"description": "ตัดสินใจคนเดียวเกือบทุกเรื่อง",
+					"order": 1
+				}
+			},
+			{
+				"id": "persona-team-outgrowing",
+				"slug": "persona-team-outgrowing",
+				"status": "published",
+				"data": {
+					"title": "ทีมที่โตขึ้นแต่ระบบไม่โตตาม",
+					"description": "คนเพิ่มแต่ output ไม่เพิ่มตาม",
+					"order": 2
+				}
+			},
+			{
+				"id": "persona-ai-curious",
+				"slug": "persona-ai-curious",
+				"status": "published",
+				"data": {
+					"title": "องค์กรที่อยากใช้ AI/digital แต่ไม่รู้เริ่มตรงไหน",
+					"description": "กลัวลงทุนผิด",
+					"order": 3
+				}
+			},
+			{
+				"id": "persona-recurring-issues",
+				"slug": "persona-recurring-issues",
+				"status": "published",
+				"data": {
+					"title": "ธุรกิจที่แก้หลายอย่างแล้วแต่ปัญหาเดิมกลับมา",
+					"description": "เคยจ้าง consult เคยทำ training",
+					"order": 4
+				}
+			}
+		],
+		"process_steps": [
+			{
+				"id": "step-listen",
+				"slug": "step-listen",
+				"status": "published",
+				"data": {
+					"title": "ฟังและสำรวจ",
+					"description": "คุยปัญหาเบื้องต้น เพื่อดูว่าโจทย์จริงคืออะไร และต้องดูลึกแค่ไหน",
+					"step_number": 1
+				}
+			},
+			{
+				"id": "step-diagnose",
+				"slug": "step-diagnose",
+				"status": "published",
+				"data": {
+					"title": "วินิจฉัยโครงสร้าง",
+					"description": "ตรวจคน งาน ระบบ และอำนาจตัดสินใจ เพื่อระบุว่าปัญหาจริงอยู่ที่ชั้นไหน",
+					"step_number": 2
+				}
+			},
+			{
+				"id": "step-deliver",
+				"slug": "step-deliver",
+				"status": "published",
+				"data": {
+					"title": "ส่งมอบแผนชัดเจน",
+					"description": "Problem Map + Priority + แผน 30 วันแรก พร้อม recommendation ที่ลงมือได้",
+					"step_number": 3
+				}
+			}
+		],
+		"faqs": [
+			{
+				"id": "faq-why-7-14",
+				"slug": "faq-why-7-14",
+				"status": "published",
+				"data": {
+					"question": "ทำไมต้องใช้เวลา 7-14 วัน?",
+					"answer": "เพราะการดูปัญหาเชิงโครงสร้างต้องอาศัยการสัมภาษณ์หลายมุม สังเกต workflow จริง และตรวจ artifact ที่มีอยู่ — เวลาที่น้อยกว่านี้ได้แค่อาการ ไม่ใช่สาเหตุ",
+					"order": 1
+				}
+			},
+			{
+				"id": "faq-vs-consultant",
+				"slug": "faq-vs-consultant",
+				"status": "published",
+				"data": {
+					"question": "ต่างจากที่ปรึกษาทั่วไปยังไง?",
+					"answer": "เราไม่ได้ส่งทีมไปนั่งหลายเดือนหรือเขียน slide สวย ๆ — เราส่งมอบ Problem Map, Priority List และแผน 30 วันที่ลงมือได้จริง โดยเริ่มจากสภาพจริง ไม่ใช่จาก framework",
+					"order": 2
+				}
+			},
+			{
+				"id": "faq-pricing",
+				"slug": "faq-pricing",
+				"status": "published",
+				"data": {
+					"question": "ราคา ฿25,000 รวมอะไรบ้าง? มีค่าใช้จ่ายแฝงไหม?",
+					"answer": "ครอบคลุมการสัมภาษณ์ ตรวจโครงสร้าง วิเคราะห์ และส่งมอบทั้ง 4 ชิ้นงาน (Problem Map, Root Cause Summary, Priority List, 30-Day Action Plan) — ไม่มี package upsell ระหว่างทาง ถ้าจำเป็นต้องขยายสโคป จะคุยกันก่อนเสมอ",
+					"order": 3
+				}
+			},
+			{
+				"id": "faq-not-satisfied",
+				"slug": "faq-not-satisfied",
+				"status": "published",
+				"data": {
+					"question": "ถ้า Sprint จบแล้วไม่พอใจทำยังไง?",
+					"answer": "เริ่มจาก Problem Mapping Session 90 นาที (฿3,500) ก่อน — ถ้าเห็นว่าทิศทางไม่ตรง ไม่ต้องไปต่อ Sprint ถ้าตัดสินใจไปต่อแล้ว แต่ระหว่างทางพบว่าโจทย์ใหญ่กว่าที่คิด เราจะหยุดและคุยใหม่ ไม่ดันต่อโดยปริยาย",
+					"order": 4
+				}
+			},
+			{
+				"id": "faq-business-size",
+				"slug": "faq-business-size",
+				"status": "published",
+				"data": {
+					"question": "เหมาะกับธุรกิจขนาดไหน?",
+					"answer": "ทีมเล็กถึงกลาง (10-150 คน) ที่เริ่มมีโครงสร้างซับซ้อนและเริ่มรู้สึกว่ามีอะไรไม่เข้าที่ — ไม่เหมาะกับ startup ก่อน product-market fit หรือองค์กรขนาดใหญ่ที่ต้องการ change management ทั้งระบบ",
+					"order": 5
+				}
+			},
+			{
+				"id": "faq-how-to-start",
+				"slug": "faq-how-to-start",
+				"status": "published",
+				"data": {
+					"question": "เริ่มยังไง?",
+					"answer": "จอง Problem Mapping Session 90 นาที ผ่านหน้า contact — ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน เราเริ่มจากสภาพจริงของธุรกิจคุณ",
+					"order": 6
+				}
+			},
+			{
+				"id": "faq-after-sprint",
+				"slug": "faq-after-sprint",
+				"status": "published",
+				"data": {
+					"question": "หลัง Sprint จบแล้วต้องทำอะไรต่อ?",
+					"answer": "Sprint ส่งมอบแผน 30 วันแรกที่คุณ (หรือทีม) ลงมือได้เอง — หลังจากนั้นถ้าต้องการให้ SE Ocean ช่วยต่อ (transformation, automation, intervention) ค่อยคุย scope ใหม่ตามสภาพ ไม่มี subscription หรือ retainer แบบบังคับ",
+					"order": 7
 				}
 			}
 		]
