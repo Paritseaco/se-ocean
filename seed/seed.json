@@ -128,14 +128,14 @@
 						}
 					},
 					"service_offer": {
-						"eyebrow": "บริการแรกที่ควรเริ่ม",
-						"headline": "Problem Clarity Sprint",
-						"sub": "วินิจฉัยปัญหาจริงในธุรกิจ ทีม และระบบงาน เพื่อจัดลำดับสิ่งที่ควรแก้ก่อน และออกแบบก้าวแรกที่ลงมือได้",
-						"badge": "บริการเต็ม",
-						"name": "Structural Diagnosis + Action Plan",
-						"meta": "ระยะเวลา 7-14 วัน · เริ่มต้น ฿25,000",
-						"description": "เราเริ่มจากสภาพจริงของธุรกิจคุณ ตรวจว่าโครงสร้างที่มีอยู่รับทางแก้ที่กำลังจะมาได้จริงไหม แล้วค่อยพูดเรื่องระบบหรือ transformation",
-						"cta_label": "ดูรายละเอียดบริการ",
+					"eyebrow": "บริการแรก",
+					"headline": "Problem Clarity Sprint",
+					"sub": "session ตั้งต้นเพื่อแยกอาการออกจากสาเหตุ ระบุทิศทางที่ควรลงลึกต่อ และกำหนดก้าวแรกที่ลงมือได้ ไม่ใช่การวินิจฉัยระบบเต็มรูปแบบ",
+					"badge": "Entry session",
+					"name": "Structural Read + Priority Direction",
+					"meta": "90 นาที · ฿3,500 · session ตั้งต้นเพื่ออ่านปัญหาระดับแรก",
+					"description": "อ่านปัญหาระดับแรกจากสภาพจริง เพื่อให้เห็นว่าควรลงลึกในมิติใดต่อ — ไม่ใช่การวินิจฉัยระบบเต็มรูปแบบ และไม่ใช่แผน implementation",
+						"cta_label": "ดูรายละเอียด Problem Clarity Sprint",
 						"cta_url": "/problem-clarity-sprint"
 					},
 					"final_cta": {
@@ -278,7 +278,7 @@
 				"status": "published",
 				"data": {
 					"label": "Problem Map",
-					"description": "แผนที่ปัญหาทั้งระบบ ไม่ใช่เฉพาะอาการ",
+					"description": "แผนที่ปัญหาระดับแรก เพื่อแยกอาการออกจากสาเหตุที่ควรตรวจต่อ",
 					"order": 1
 				}
 			},
@@ -287,8 +287,8 @@
 				"slug": "deliverable-root-cause",
 				"status": "published",
 				"data": {
-					"label": "Root Cause Summary",
-					"description": "สาเหตุจริงที่ทำให้ปัญหาเดิมกลับมาซ้ำ",
+					"label": "Root Cause Hypothesis",
+					"description": "สมมติฐานสาเหตุหลัก ไม่ใช่ข้อสรุปสุดท้ายของระบบทั้งหมด",
 					"order": 2
 				}
 			},
@@ -297,8 +297,8 @@
 				"slug": "deliverable-priority",
 				"status": "published",
 				"data": {
-					"label": "Priority List",
-					"description": "ลำดับสิ่งที่ควรแก้ก่อน และอะไรที่ยังไม่ต้องแตะ",
+					"label": "Priority Direction",
+					"description": "ลำดับสิ่งที่ควรแตะก่อน และสิ่งที่ยังไม่ควรรีบแก้",
 					"order": 3
 				}
 			},
@@ -307,8 +307,8 @@
 				"slug": "deliverable-action-plan",
 				"status": "published",
 				"data": {
-					"label": "30-Day Action Plan",
-					"description": "แผนเดือนแรกที่จับต้องได้ ไม่ใช่ slide สวย ๆ",
+					"label": "30-Day First Move",
+					"description": "ทิศทาง 30 วันแรก เพื่อเริ่มอย่างมีวินัย",
 					"order": 4
 				}
 			}
@@ -454,7 +454,7 @@
 				"status": "published",
 				"data": {
 					"question": "หลัง Sprint จบแล้วต้องทำอะไรต่อ?",
-					"answer": "Sprint ส่งมอบแผน 30 วันแรกที่คุณ (หรือทีม) ลงมือได้เอง — หลังจากนั้นถ้าต้องการให้ SE Ocean ช่วยต่อ (transformation, automation, intervention) ค่อยคุย scope ใหม่ตามสภาพ ไม่มี subscription หรือ retainer แบบบังคับ",
+					"answer": "Sprint ส่งมอบทิศทาง 30 วันแรกที่คุณ (หรือทีม) ลงมือได้เอง — ไม่ใช่แผน implementation เต็ม ถ้าผลชี้ว่าต้องตรวจโครงสร้างจริงต่อ ขั้นต่อไปคือ Systems Diagnosis and Architecture หรือบริการ pillar อื่น (transformation, automation, intervention) ค่อยคุย scope ใหม่ตามสภาพ ไม่มี subscription หรือ retainer แบบบังคับ",
 					"order": 7
 				}
 			}

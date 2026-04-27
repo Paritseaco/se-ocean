@@ -116,12 +116,21 @@ export const SEO_PAGES: SeoPage[] = [
 		alternate: "/en/diagnosis",
 	},
 	{
+		path: "/start",
+		lang: "th",
+		title: "เริ่มต้นทำงานกับ SE Ocean",
+		description:
+			"เลือกวิธีเริ่มต้นทำงานกับ SE Ocean ที่เหมาะกับปัญหาของคุณ — Problem Mapping Session, Problem Clarity Sprint หรือ Custom Engagement",
+		priority: 0.92,
+		changefreq: "weekly",
+	},
+	{
 		path: "/contact",
 		lang: "th",
-		title: "จอง Problem Mapping Session",
+		title: "ติดต่อ SE Ocean",
 		description:
-			"จอง Problem Mapping Session 90 นาที ราคา ฿3,500 ผ่าน Cal.com เพื่อเริ่มเห็นปัญหาจริงก่อนตัดสินใจทำ Sprint",
-		priority: 0.9,
+			"ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน",
+		priority: 0.88,
 		changefreq: "weekly",
 		alternate: "/en/contact",
 	},

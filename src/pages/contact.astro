@@ -1,8 +1,6 @@
 ---
 import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
-import CtaSection from "../components/CtaSection.astro";
-import { asFinalCtaBlock, asHeroBlock } from "../lib/content-blocks";
 import { BOOKING_URL, SITE_NAME, CONTACT_EMAIL, absoluteUrl } from "../lib/site";
 
 const calcomUrl = BOOKING_URL;
@@ -10,59 +8,17 @@ const calcomUrl = BOOKING_URL;
 const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact");
 if (page) Astro.cache.set(cacheHint);
 
-const hero = asHeroBlock(page?.data?.hero, {
-	eyebrow: "Problem Mapping Session",
-	h1_lines: ["เริ่มจากสภาพจริงของธุรกิจคุณ"],
-	lede: "ไม่ต้องมีคำตอบก่อนมาคุย แค่มาเล่าว่าอะไรกำลังติดอยู่ — เราจะช่วยแยกโจทย์และวางแผนที่ปัญหาเบื้องต้นร่วมกัน",
-	meta: "90 นาที · ฿3,500 · online หรือ in-person (กรุงเทพฯ)",
-});
-const finalCta = asFinalCtaBlock(page?.data?.final_cta);
-const heroLines = hero.h1_lines ?? [];
 const contactEmailHref = `mailto:${CONTACT_EMAIL}`;
 const whatsappHref = "https://wa.me/66991524594";
-const whatsappText = "หรือ WhatsApp: +66991524594";
-
-const bringInto = [
-	{
-		title: "สภาพปัจจุบัน",
-		desc: "เล่าอาการที่เห็น ไม่ต้องวิเคราะห์เอง — เราจะช่วยจับสาเหตุให้",
-	},
-	{
-		title: "จุดที่กดดันที่สุด",
-		desc: "อะไรที่ทำให้รู้สึกว่าธุรกิจ 'ติด' — คน งาน อำนาจ หรือระบบ",
-	},
-	{
-		title: "การตัดสินใจที่รออยู่",
-		desc: "มีการลงทุน เปลี่ยนโครงสร้าง หรือจ้างคนเพิ่มที่กำลังจะเริ่มไหม",
-	},
-];
-
-const fitOptions = [
-	{
-		title: "Problem Mapping Session",
-		meta: "90 นาที · ฿3,500",
-		desc: "อยากได้ความชัดเร็ว ๆ โดยยังไม่ต้องมีคำตอบก่อนมาคุย",
-	},
-	{
-		title: "Problem Clarity Sprint",
-		meta: "7-14 วัน · เริ่ม ฿25,000",
-		desc: "ต้องการวินิจฉัยโครงสร้างทั้งระบบก่อนตัดสินใจครั้งใหญ่",
-	},
-	{
-		title: "Custom Engagement",
-		meta: "เสนอราคาตามขอบเขต",
-		desc: "ธุรกิจหลายสาขา หลายทีม หรือต้องการการทำงานต่อเนื่อง",
-	},
-];
 
 const contactStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "ContactPage",
-	name: `${SITE_NAME} — จอง Problem Mapping Session`,
+	name: `ติดต่อ ${SITE_NAME}`,
 	url: absoluteUrl("/contact"),
 	inLanguage: "th",
 	description:
-		"จอง Problem Mapping Session 90 นาที ราคา ฿3,500 กับ SE Ocean เพื่อเริ่มเห็นปัญหาจริงก่อนตัดสินใจทำ Sprint",
+		"ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน",
 	mainEntity: {
 		"@type": "Organization",
 		name: SITE_NAME,
@@ -74,117 +30,84 @@ const contactStructuredData = {
 
 <Base
 	lang="th"
-	title="จอง Problem Mapping Session"
-	description="จอง Problem Mapping Session 90 นาที ราคา ฿3,500 กับ SE Ocean ผ่าน Cal.com เพื่อเริ่มเห็นปัญหาจริงก่อนตัดสินใจทำ Sprint"
+	title="ติดต่อ SE Ocean"
+	description="ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน"
 	structuredData={contactStructuredData}
 >
 	<section class="contact-hero section">
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				{hero.eyebrow && (
-					<div class="hero-eyebrow">
-						<span class="hero-eyebrow-dot" aria-hidden="true"></span>
-						<span>{hero.eyebrow}</span>
-					</div>
-				)}
-				<h1 class="contact-h1">
-					{heroLines.map((line: string) => {
-						const hasAccent = line.includes("{{accent}}") && hero.h1_accent;
-						const segments = hasAccent ? line.split("{{accent}}") : [line];
-						return (
-							<>
-								<span class="hero-h1-line">
-									{segments.map((segment, j) => (
-										<>
-											{segment}
-											{j < segments.length - 1 && (
-												<span class="hero-h1-accent">{hero.h1_accent}</span>
-											)}
-										</>
-									))}
-								</span>
-							</>
-						);
-					})}
-				</h1>
-				{hero.lede && <p class="hero-lede">{hero.lede}</p>}
-				{hero.meta && <p class="hero-meta">{hero.meta}</p>}
+				<div class="hero-eyebrow">
+					<span class="hero-eyebrow-dot" aria-hidden="true"></span>
+					<span>ติดต่อ SE Ocean</span>
+				</div>
+				<h1 class="contact-h1">ส่งบริบทปัญหา<br />หรือเลือกช่องทางติดต่อ</h1>
+				<p class="hero-lede">
+					ถ้ายังไม่แน่ใจว่าควรเริ่มอย่างไร สามารถส่งรายละเอียดเบื้องต้น
+					หรือจอง Problem Mapping Session เพื่ออ่านสถานการณ์ร่วมกันก่อน
+				</p>
+				<p class="inquiry-note">
+					ส่งข้อมูลเบื้องต้นเกี่ยวกับอาการที่เห็น จุดที่ติดขัด และสิ่งที่ลองแก้มาแล้ว
+					เพื่อให้การสนทนาเริ่มจากสภาพจริง ไม่ใช่ brief ที่สมบูรณ์แบบ
+				</p>
 			</div>
 
-			<aside class="fit-card" aria-labelledby="fit-heading">
-				<p class="eyebrow-label" id="fit-heading">เหมาะกับ</p>
-				<dl class="fit-list">
-					{fitOptions.map((opt) => (
-						<div class="fit-row">
-							<dt>{opt.title}</dt>
-							<dd>
-								<span class="fit-meta">{opt.meta}</span>
-								<span class="fit-desc">{opt.desc}</span>
-							</dd>
+			<aside class="contact-methods-card" aria-labelledby="contact-methods-heading">
+				<p class="eyebrow-label" id="contact-methods-heading">ช่องทางติดต่อ</p>
+				<div class="contact-links">
+					<a href={contactEmailHref} class="contact-link">
+						<span class="contact-link-label">อีเมล</span>
+						<span class="contact-link-value">{CONTACT_EMAIL}</span>
+					</a>
+					<a href={whatsappHref} class="contact-link" target="_blank" rel="noreferrer">
+						<span class="contact-link-label">WhatsApp</span>
+						<span class="contact-link-value">+66 99 152 4594</span>
+					</a>
+					<a href="#booking" class="contact-link">
+						<span class="contact-link-label">จอง</span>
+						<span class="contact-link-value">Problem Mapping Session</span>
+					</a>
+				</div>
+
+				<div class="mapping-info">
+					<p class="eyebrow-label">Problem Mapping Session</p>
+					<dl class="session-meta">
+						<div>
+							<dt>ความยาว</dt>
+							<dd>90 นาที</dd>
 						</div>
-					))}
-				</dl>
+						<div>
+							<dt>ค่าใช้จ่าย</dt>
+							<dd>฿3,500</dd>
+						</div>
+						<div>
+							<dt>ภาษา</dt>
+							<dd>ไทย / English</dd>
+						</div>
+						<div>
+							<dt>รูปแบบ</dt>
+							<dd>วิดีโอคอล</dd>
+						</div>
+					</dl>
+					<a href="#booking" class="btn btn-primary book-btn">จองเวลา</a>
+				</div>
 			</aside>
 		</div>
 	</section>
 
-	<section class="bring-section section">
-		<div class="container">
-			<div class="section-heading">
-				<p class="eyebrow-label">ก่อนคุย</p>
-				<h2>เตรียม 3 อย่าง<br />ก่อนเข้า session</h2>
-				<p>
-					ไม่ต้องเตรียมเอกสารหรือ slide — แค่เตรียมความตั้งใจที่จะมองโจทย์ตามจริง
-				</p>
-			</div>
-			<ol class="bring-list">
-				{bringInto.map((item, idx) => (
-					<li class="bring-row">
-						<span class="bring-mark">{String(idx + 1).padStart(2, "0")}</span>
-						<div class="bring-body">
-							<h3>{item.title}</h3>
-							<p>{item.desc}</p>
-						</div>
-					</li>
-				))}
-			</ol>
-		</div>
-	</section>
-
-	<section class="booking-section section">
+	{/* Cal.com booking embed */}
+	<section id="booking" class="booking-section section">
 		<div class="container booking-grid">
 			<div class="booking-side">
-				<p class="eyebrow-label">จองเวลา</p>
+				<p class="eyebrow-label">จอง Problem Mapping Session</p>
 				<h2>เลือกเวลาที่สะดวก<br />ผ่าน Cal.com</h2>
 				<p class="booking-lede">
-					Problem Mapping Session ใช้เวลา 90 นาที ราคา ฿3,500 — สำหรับธุรกิจที่อยากเห็นโจทย์ให้ชัด ก่อนเสียเงินกับทางแก้ที่ผิด
+					90 นาที · ฿3,500 — สำหรับธุรกิจที่อยากเห็นโจทย์ให้ชัด ก่อนเสียเงินกับทางแก้ที่ผิด
 				</p>
 
-				<dl class="booking-meta">
-					<div>
-						<dt>ความยาว</dt>
-						<dd>90 นาที</dd>
-					</div>
-					<div>
-						<dt>ค่าใช้จ่าย</dt>
-						<dd>฿3,500</dd>
-					</div>
-					<div>
-						<dt>ภาษา</dt>
-						<dd>ไทย / English</dd>
-					</div>
-					<div>
-						<dt>รูปแบบ</dt>
-						<dd>วิดีโอคอล</dd>
-					</div>
-				</dl>
-
-				<div class="contact-fallback">
-					<p class="eyebrow-label">ถ้าไม่สะดวก calendar</p>
-					<p>
-						อีเมลมาเล่าโจทย์สั้น ๆ ที่
-						<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-					</p>
+				<div class="other-options">
+					<p class="eyebrow-label">ต้องการบริการอื่น?</p>
+					<a href="/start" class="link-arrow">ดูตัวเลือกทั้งหมดสำหรับเริ่มต้น</a>
 				</div>
 			</div>
 
@@ -201,21 +124,6 @@ const contactStructuredData = {
 			</div>
 		</div>
 	</section>
-
-	{finalCta.headline && finalCta.cta_label && finalCta.cta_url && (
-		<section class="final-cta-wrap section">
-			<div class="container">
-				<CtaSection
-					headline={finalCta.headline}
-					body={finalCta.body}
-					ctaLabel={finalCta.cta_label}
-					ctaUrl={contactEmailHref}
-					meta={whatsappText}
-					metaHref={whatsappHref}
-				/>
-			</div>
-		</section>
-	)}
 
 	<script is:inline type="text/javascript">
 		(function (C, A, L) {
@@ -285,7 +193,7 @@ const contactStructuredData = {
 
 	.hero-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
 		gap: clamp(2.5rem, 5vw, 4.5rem);
 		align-items: start;
 	}
@@ -323,18 +231,6 @@ const contactStructuredData = {
 		margin: 0;
 	}
 
-	.hero-h1-line {
-		display: block;
-		margin-block: 0;
-	}
-
-	.hero-h1-accent {
-		background: var(--gradient-brand);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-	}
-
 	.hero-lede {
 		font-size: 1.05rem;
 		line-height: 1.75;
@@ -343,82 +239,14 @@ const contactStructuredData = {
 		margin: 0;
 	}
 
-	.hero-meta {
+	.inquiry-note {
 		font-size: 0.88rem;
-		color: var(--ink-3);
-		margin: 0;
-	}
-
-	.fit-card {
-		background: var(--bg-soft);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
-		padding: 1.5rem 1.5rem 1.6rem;
-	}
-
-	.fit-list {
-		display: grid;
-		gap: 0;
-		margin: 1rem 0 0;
-	}
-
-	.fit-row {
-		display: grid;
-		gap: 0.3rem;
-		padding: 0.85rem 0;
-		border-top: 0.5px solid var(--line);
-	}
-
-	.fit-row:first-child {
-		border-top: none;
-		padding-top: 0;
-	}
-
-	.fit-row:last-child {
-		padding-bottom: 0;
-	}
-
-	.fit-row dt {
-		font-size: 0.95rem;
-		font-weight: 500;
-		color: var(--ink);
-	}
-
-	.fit-row dd {
-		display: grid;
-		gap: 0.15rem;
-		margin: 0;
-	}
-
-	.fit-meta {
-		font-size: 0.78rem;
-		color: var(--brand);
-		font-weight: 500;
-	}
-
-	.fit-desc {
-		font-size: 0.9rem;
-		color: var(--ink-2);
-		line-height: 1.55;
-	}
-
-	.section-heading {
-		max-width: 38rem;
-		margin: 0 auto clamp(2rem, 4vw, 3rem);
-		text-align: center;
-		display: grid;
-		gap: 0.85rem;
-	}
-
-	.section-heading h2 {
-		margin: 0;
-	}
-
-	.section-heading p:last-child {
-		color: var(--ink-2);
-		font-size: 1rem;
 		line-height: 1.7;
+		color: var(--ink-3, var(--ink-soft));
+		max-width: 32rem;
 		margin: 0;
+		padding: 0.85rem 1rem;
+		border-left: 2px solid var(--line);
 	}
 
 	.eyebrow-label {
@@ -428,63 +256,95 @@ const contactStructuredData = {
 		margin: 0;
 	}
 
-	.bring-section {
+	/* Contact methods card */
+	.contact-methods-card {
 		background: var(--bg-soft);
-	}
-
-	.bring-list {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 1rem;
-		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-	}
-
-	@media (min-width: 760px) {
-		.bring-list {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-	}
-
-	.bring-row {
-		background: #ffffff;
 		border: 0.5px solid var(--line);
 		border-radius: var(--radius-xl);
-		padding: 1.4rem 1.4rem 1.5rem;
+		padding: 1.5rem;
 		display: grid;
-		gap: 0.65rem;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast),
-			transform var(--transition-fast);
+		gap: 1.5rem;
+		align-self: start;
 	}
 
-	.bring-row:hover {
-		border-color: var(--brand);
-		box-shadow: var(--shadow-card-hover);
-		transform: translateY(-2px);
+	.contact-links {
+		display: grid;
+		gap: 0;
+		margin-top: 0.75rem;
 	}
 
-	.bring-mark {
-		font-size: 0.82rem;
-		font-weight: 500;
+	.contact-link {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.7rem 0;
+		border-top: 0.5px solid var(--line);
+		text-decoration: none;
+		transition: color var(--transition-fast);
+	}
+
+	.contact-link:last-child {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.contact-link:hover .contact-link-value {
 		color: var(--brand);
-		font-variant-numeric: tabular-nums;
 	}
 
-	.bring-body h3 {
-		font-size: 1rem;
-		margin: 0 0 0.35rem;
+	.contact-link-label {
+		font-size: 0.78rem;
+		font-weight: 500;
+		color: var(--ink-3, var(--ink-soft));
+		min-width: 4rem;
 	}
 
-	.bring-body p {
-		font-size: 0.92rem;
-		color: var(--ink-2);
-		line-height: 1.65;
+	.contact-link-value {
+		font-size: 0.9rem;
+		color: var(--ink);
+		transition: color var(--transition-fast);
+	}
+
+	/* Session meta block */
+	.mapping-info {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.session-meta {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem 1.25rem;
+		margin: 0.5rem 0 0;
+		padding: 1rem;
+		background: #ffffff;
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-lg);
+	}
+
+	.session-meta div {
+		display: grid;
+		gap: 0.15rem;
+	}
+
+	.session-meta dt {
+		font-size: 0.72rem;
+		color: var(--ink-3, var(--ink-soft));
+		font-weight: 500;
+	}
+
+	.session-meta dd {
+		font-size: 0.9rem;
+		color: var(--ink);
+		font-weight: 500;
 		margin: 0;
 	}
 
+	.book-btn {
+		width: 100%;
+		justify-content: center;
+	}
+
+	/* Booking section */
 	.booking-section {
 		background: var(--bg);
 	}
@@ -514,55 +374,11 @@ const contactStructuredData = {
 		margin: 0;
 	}
 
-	.booking-meta {
+	.other-options {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1rem 1.5rem;
-		margin: 0;
-		padding: 1.25rem;
-		background: var(--bg-soft);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-lg);
-	}
-
-	.booking-meta div {
-		display: grid;
-		gap: 0.2rem;
-	}
-
-	.booking-meta dt {
-		font-size: 0.74rem;
-		color: var(--ink-3);
-		font-weight: 500;
-	}
-
-	.booking-meta dd {
-		font-size: 0.95rem;
-		color: var(--ink);
-		font-weight: 500;
-		margin: 0;
-	}
-
-	.contact-fallback {
-		display: grid;
-		gap: 0.4rem;
-	}
-
-	.contact-fallback p:last-child {
-		font-size: 0.92rem;
-		color: var(--ink-2);
-		margin: 0;
-	}
-
-	.contact-fallback a {
-		color: var(--brand);
-		font-weight: 500;
-		border-bottom: 1px solid var(--brand);
-	}
-
-	.contact-fallback a:hover {
-		color: var(--ink);
-		border-color: var(--ink);
+		gap: 0.5rem;
+		padding-top: 0.5rem;
+		border-top: 0.5px solid var(--line);
 	}
 
 	.booking-frame {
@@ -579,7 +395,7 @@ const contactStructuredData = {
 
 	.booking-top p {
 		font-size: 0.88rem;
-		color: var(--ink-3);
+		color: var(--ink-3, var(--ink-soft));
 		margin: 0;
 	}
 
@@ -597,21 +413,13 @@ const contactStructuredData = {
 		min-height: 580px;
 	}
 
-	.final-cta-wrap {
-		padding-bottom: clamp(4rem, 8vw, 6rem);
-	}
-
 	@media (max-width: 880px) {
 		.hero-grid,
 		.booking-grid {
 			grid-template-columns: 1fr;
 		}
 
-		.section-heading {
-			text-align: left;
-		}
-
-		.booking-meta {
+		.session-meta {
 			grid-template-columns: 1fr;
 		}
 	}

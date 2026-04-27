@@ -1,0 +1,713 @@
+---
+import Base from "../layouts/Base.astro";
+
+const metaTitle = "บริการทั้งหมด | SE Ocean";
+const metaDescription = "ภาพรวมบริการของ SE Ocean ตั้งแต่ Problem Mapping Session, Problem Clarity Sprint ไปจนถึงบริการเชิงโครงสร้างด้านระบบ องค์กร AI การวัดผล และการแทรกแซงโครงสร้าง";
+
+Astro.cache.set({ ttl: 3600 });
+
+const entryServices = [
+  {
+    name: "Problem Mapping Session",
+    meta: "90 นาที · ฿3,500",
+    description: "Session แรกเพื่ออ่านสถานการณ์ระดับต้น แยกอาการออกจากสาเหตุที่ควรตรวจต่อ และเลือกทิศทางแรก",
+    cta: "เริ่มจาก session แรก",
+    href: "/contact#booking",
+    primary: true
+  },
+  {
+    name: "Problem Clarity Sprint",
+    meta: "7–14 วัน · เริ่มต้น ฿25,000",
+    description: "งานเต็มขึ้นสำหรับจัดโครงสร้างปัญหา ลำดับสิ่งที่ควรแก้ และทิศทางการลงมือต่อ",
+    cta: "ดูรายละเอียด Sprint",
+    href: "/problem-clarity-sprint",
+    primary: false
+  },
+  {
+    name: "Custom Engagement",
+    meta: "เสนอราคาตามขอบเขต",
+    description: "งานเฉพาะทางที่ต้องประเมินขอบเขต โครงสร้าง ความเสี่ยง และรูปแบบการทำงานก่อนเริ่ม",
+    cta: "ติดต่อเพื่อประเมินขอบเขต",
+    href: "/contact",
+    primary: false
+  }
+];
+
+const servicePillars = [
+  {
+    name: "วินิจฉัยระบบและโครงสร้าง",
+    engName: "Systems Diagnosis and Architecture",
+    description: "ตรวจ workflow, responsibility, authority, decision flow และคอขวดเชิงโครงสร้าง",
+    href: "/diagnosis",
+    index: "01"
+  },
+  {
+    name: "เปลี่ยนแปลงองค์กร",
+    engName: "Organisational Transformation",
+    description: "จัดบทบาท อำนาจตัดสินใจ operating model และ governance ให้สอดคล้องกับทิศทางใหม่",
+    href: "/transformation",
+    index: "02"
+  },
+  {
+    name: "AI และระบบอัตโนมัติ",
+    engName: "AI Automation and System Implementation",
+    description: "ออกแบบ AI และ automation บน workflow ที่ตรวจแล้ว ไม่วางเทคโนโลยีทับระบบที่ยังไม่ชัด",
+    href: "/automation",
+    index: "03"
+  },
+  {
+    name: "ระบบวัดผลและการตัดสินใจ",
+    engName: "Performance, Governance, and Decision Systems",
+    description: "เชื่อม KPI, dashboard, governance, responsibility และการตัดสินใจเข้าด้วยกัน",
+    href: "/performance",
+    index: "04"
+  },
+  {
+    name: "แทรกแซงโครงสร้าง",
+    engName: "Structural Intervention and Chaos Resolution",
+    description: "จัดการภาวะติดขัดของ decision flow คอขวด และโครงสร้างชั่วคราวที่ทำให้องค์กรเดินต่อไม่ได้",
+    href: "/intervention",
+    index: "05"
+  }
+];
+
+const decisionGuide = [
+  { condition: "ถ้ายังไม่รู้ว่าปัญหาจริงคืออะไร", service: "Problem Mapping Session" },
+  { condition: "ถ้าต้องการจัดปัญหาให้เป็นระบบภายใน 7–14 วัน", service: "Problem Clarity Sprint" },
+  { condition: "ถ้าปัญหาอยู่ในระบบงานและโครงสร้าง", service: "Systems Diagnosis and Architecture" },
+  { condition: "ถ้าปัญหาเกี่ยวกับบทบาทและ operating model", service: "Organisational Transformation" },
+  { condition: "ถ้าต้องการใช้ AI หรือ automation", service: "AI Automation and System Implementation" },
+  { condition: "ถ้าปัญหาอยู่ที่ตัวชี้วัดและการตัดสินใจ", service: "Performance, Governance, and Decision Systems" },
+  { condition: "ถ้าระบบติดขัดหรือวุ่นวายมาก", service: "Structural Intervention and Chaos Resolution" }
+];
+---
+
+<Base
+  lang="th"
+  title={metaTitle}
+  description={metaDescription}
+>
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="services-hero section">
+    <div class="container hero-shell">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">บริการทั้งหมด</p>
+        <h1>บริการทั้งหมดของ SE Ocean</h1>
+        <p class="hero-sub">ดูภาพรวมตั้งแต่จุดเริ่มต้น ไปจนถึงบริการเชิงโครงสร้างที่ใช้เมื่อปัญหาต้องถูกตรวจและออกแบบลึกขึ้น</p>
+        <a href="/contact#booking" class="btn btn-primary">จอง Problem Mapping Session →</a>
+      </div>
+
+      <!-- Service architecture map -->
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="service-map" viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Entry point node -->
+          <circle class="node-start" cx="160" cy="22" r="7" />
+
+          <!-- Dashed branches to outer entry services -->
+          <line class="line-branch" x1="160" y1="29" x2="40" y2="72" />
+          <line class="line-branch" x1="160" y1="29" x2="280" y2="72" />
+          <!-- Solid center line to primary entry -->
+          <line class="line-primary" x1="160" y1="29" x2="160" y2="72" />
+
+          <!-- Three entry service boxes -->
+          <rect class="box-secondary" x="0" y="72" width="80" height="38" rx="3" fill="none" />
+          <rect class="box-primary" x="120" y="72" width="80" height="38" rx="3" fill="none" />
+          <rect class="box-secondary" x="240" y="72" width="80" height="38" rx="3" fill="none" />
+
+          <!-- Line from primary entry down to distributor -->
+          <line class="line-primary" x1="160" y1="110" x2="160" y2="148" />
+
+          <!-- Horizontal distributor bar -->
+          <line class="line-distributor" x1="28" y1="148" x2="292" y2="148" />
+
+          <!-- Vertical drops to 5 pillars -->
+          <line class="line-pillar" x1="28" y1="148" x2="28" y2="182" />
+          <line class="line-pillar" x1="94" y1="148" x2="94" y2="182" />
+          <line class="line-pillar" x1="160" y1="148" x2="160" y2="182" />
+          <line class="line-pillar" x1="226" y1="148" x2="226" y2="182" />
+          <line class="line-pillar" x1="292" y1="148" x2="292" y2="182" />
+
+          <!-- 5 pillar nodes -->
+          <circle class="node-pillar" cx="28" cy="188" r="5" fill="none" />
+          <circle class="node-pillar" cx="94" cy="188" r="5" fill="none" />
+          <circle class="node-pillar node-pillar-mid" cx="160" cy="188" r="5" fill="none" />
+          <circle class="node-pillar" cx="226" cy="188" r="5" fill="none" />
+          <circle class="node-pillar" cx="292" cy="188" r="5" fill="none" />
+
+          <!-- Signal dot travels down the architecture -->
+          <circle class="signal-dot" cx="160" cy="22" r="3.5" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Entry services ─────────────────────────────────── -->
+  <section class="section entry-section">
+    <div class="container">
+      <div class="sec-header">
+        <p class="sec-eyebrow">จุดเริ่มต้น</p>
+        <h2>ชั้นเริ่มต้น</h2>
+        <p class="sec-sub">เหมาะสำหรับองค์กรที่ยังไม่แน่ใจว่าปัญหาจริงอยู่ตรงไหน หรือยังไม่ควรลงทุนแก้ใหญ่ทันที</p>
+      </div>
+
+      <div class="entry-grid">
+        {entryServices.map((service, i) => (
+          <article class:list={["entry-card", service.primary ? "is-primary" : ""]}>
+            <div class="entry-header">
+              <span class="entry-index">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{service.name}</h3>
+            </div>
+            <p class="entry-meta">{service.meta}</p>
+            <p class="entry-desc">{service.description}</p>
+            <a href={service.href} class:list={["entry-cta", service.primary ? "btn btn-primary" : "link-arrow"]}>
+              {service.cta}
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Structural pillars ──────────────────────────────── -->
+  <section class="section pillar-section">
+    <div class="container">
+      <div class="sec-header">
+        <p class="sec-eyebrow">บริการเชิงลึก</p>
+        <h2>บริการเชิงโครงสร้างทั้งห้า</h2>
+        <p class="sec-sub">เมื่อต้องลงลึกกว่า session แรก งานของ SE Ocean จะถูกจัดเข้าสู่ห้ามิติหลักตามสภาพปัญหาจริง</p>
+      </div>
+
+      <div class="pillar-list">
+        {servicePillars.map((pillar) => (
+          <a href={pillar.href} class="pillar-item">
+            <span class="pillar-index">{pillar.index}</span>
+            <div class="pillar-body">
+              <h3 class="pillar-name">{pillar.name}</h3>
+              <p class="pillar-eng">{pillar.engName}</p>
+              <p class="pillar-desc">{pillar.description}</p>
+            </div>
+            <span class="pillar-arrow" aria-hidden="true">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+                <path d="M0 6H16M16 6L11 1M16 6L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Decision guide ─────────────────────────────────── -->
+  <section class="section guide-section">
+    <div class="container">
+      <div class="sec-header">
+        <p class="sec-eyebrow">เลือกบริการ</p>
+        <h2>ควรเริ่มจากทางไหน</h2>
+      </div>
+
+      <div class="decision-table">
+        {decisionGuide.map((row) => (
+          <div class="decision-row">
+            <div class="decision-condition">
+              <span class="decision-dot" aria-hidden="true"></span>
+              {row.condition}
+            </div>
+            <div class="decision-service">{row.service}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Final CTA ───────────────────────────────────────── -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>ยังไม่แน่ใจว่าควรเลือกบริการไหน?</h2>
+          <p>เริ่มจาก Problem Mapping Session เพื่ออ่านสถานการณ์ร่วมกันก่อน แล้วค่อยกำหนดทิศทางที่เหมาะสม</p>
+        </div>
+        <a href="/contact#booking" class="btn btn-primary btn-lg">จอง Problem Mapping Session →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ── Hero ─────────────────────────────────────────────── */
+  .services-hero {
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-shell {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brand);
+    margin: 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 32rem;
+  }
+
+  /* Service architecture map */
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .service-map {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+  }
+
+  /* SVG element styles */
+  .node-start {
+    fill: var(--brand);
+    transform-origin: 160px 22px;
+    animation: start-pulse 3s ease-in-out infinite;
+  }
+
+  .line-primary {
+    stroke: var(--ink-2);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .line-branch {
+    stroke: var(--line);
+    stroke-width: 1;
+    stroke-dasharray: 4 3;
+    fill: none;
+  }
+
+  .line-distributor {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+    fill: none;
+  }
+
+  .line-pillar {
+    stroke: var(--ink-3);
+    stroke-width: 1;
+    fill: none;
+  }
+
+  .box-primary {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+  }
+
+  .box-secondary {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .node-pillar {
+    fill: none;
+    stroke: var(--ink-3);
+    stroke-width: 1.5;
+  }
+
+  .node-pillar-mid {
+    stroke: var(--ink-2);
+    fill: var(--brand-tint);
+  }
+
+  .signal-dot {
+    fill: var(--brand);
+    transform-origin: 160px 22px;
+    animation: signal-travel 5s ease-in-out infinite;
+  }
+
+  @keyframes start-pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%       { transform: scale(1.25); opacity: 0.65; }
+  }
+
+  @keyframes signal-travel {
+    0%   { transform: translateY(0); opacity: 0; }
+    5%   { opacity: 1; }
+    18%  { transform: translateY(0); }
+    33%  { transform: translateY(69px); }
+    48%  { transform: translateY(69px); }
+    63%  { transform: translateY(126px); }
+    75%  { transform: translateY(166px); }
+    85%  { transform: translateY(166px); opacity: 1; }
+    96%  { opacity: 0; }
+    100% { transform: translateY(166px); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .node-start,
+    .signal-dot { animation: none !important; }
+  }
+
+  /* ── Section headers ─────────────────────────────────── */
+  .sec-header {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    max-width: 40rem;
+  }
+
+  .sec-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--brand);
+    margin: 0 0 0.6rem;
+  }
+
+  .sec-header h2 {
+    font-size: clamp(1.45rem, 2.8vw, 1.85rem);
+    letter-spacing: -0.015em;
+    margin: 0 0 0.75rem;
+    color: var(--ink);
+  }
+
+  .sec-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  /* ── Entry services ──────────────────────────────────── */
+  .entry-section {
+    background: var(--bg);
+  }
+
+  .entry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .entry-card {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .entry-card.is-primary {
+    border-top: 3px solid var(--brand);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: linear-gradient(180deg, var(--brand-soft) 0%, var(--bg) 60%);
+  }
+
+  .entry-card:hover {
+    border-color: var(--ink-3);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .entry-card.is-primary:hover {
+    border-top-color: var(--brand);
+    border-color: var(--brand);
+  }
+
+  .entry-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .entry-index {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .entry-card h3 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .entry-meta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--brand);
+    margin: 0;
+  }
+
+  .entry-desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+    flex: 1;
+  }
+
+  .entry-cta {
+    margin-top: 0.5rem;
+    align-self: flex-start;
+    font-size: 0.9rem;
+  }
+
+  /* ── Structural pillars ──────────────────────────────── */
+  .pillar-section {
+    background: var(--bg-soft);
+  }
+
+  .pillar-list {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .pillar-item {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem 1.75rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: background var(--transition-fast);
+  }
+
+  .pillar-item:last-child {
+    border-bottom: none;
+  }
+
+  .pillar-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: transparent;
+    transition: background var(--transition-fast);
+  }
+
+  .pillar-item:hover {
+    background: var(--bg-soft);
+  }
+
+  .pillar-item:hover::before {
+    background: var(--brand);
+  }
+
+  .pillar-index {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--brand);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pillar-body {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .pillar-name {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.3;
+    transition: color var(--transition-fast);
+  }
+
+  .pillar-item:hover .pillar-name {
+    color: var(--brand);
+  }
+
+  .pillar-eng {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  .pillar-desc {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .pillar-arrow {
+    color: var(--ink-3);
+    flex-shrink: 0;
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .pillar-item:hover .pillar-arrow {
+    transform: translateX(4px);
+    color: var(--brand);
+  }
+
+  /* ── Decision guide ──────────────────────────────────── */
+  .guide-section {
+    background: var(--bg);
+  }
+
+  .decision-table {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .decision-row {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 2rem;
+    padding: 1.1rem 1.75rem;
+    border-bottom: 1px solid var(--line-soft, var(--line));
+    align-items: center;
+    transition: background var(--transition-fast);
+  }
+
+  .decision-row:last-child {
+    border-bottom: none;
+  }
+
+  .decision-row:nth-child(odd) {
+    background: var(--bg-soft);
+  }
+
+  .decision-row:hover {
+    background: var(--bg-tint);
+  }
+
+  .decision-condition {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .decision-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--brand);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .decision-service {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  /* ── Final CTA ───────────────────────────────────────── */
+  .cta-section {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem 0;
+  }
+
+  .cta-text h2 {
+    font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+    letter-spacing: -0.015em;
+    margin: 0 0 0.6rem;
+    color: var(--ink);
+  }
+
+  .cta-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 36rem;
+  }
+
+  /* ── Responsive ──────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .hero-shell {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 880px) {
+    .entry-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .decision-row {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+
+    .decision-service {
+      color: var(--brand);
+      padding-left: 1.3rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pillar-item {
+      grid-template-columns: 2rem 1fr auto;
+      gap: 1rem;
+      padding: 1.25rem 1.25rem;
+    }
+
+    .cta-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

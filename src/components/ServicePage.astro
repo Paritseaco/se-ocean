@@ -1,19 +1,26 @@
 ---
-import Base from "../layouts/Base.astro";
-import { servicesBySlug, type ServiceDetail } from "../data/services";
-import { SITE_NAME, absoluteUrl } from "../lib/site";
+	import Base from "../layouts/Base.astro";
+	import { servicesBySlug, type ServiceDetail } from "../data/services";
+	import { SITE_NAME, absoluteUrl } from "../lib/site";
+	import ServiceHeroMotion from "./ServiceHeroMotion.astro";
 
 interface Props {
 	service: ServiceDetail;
 	lang?: "en" | "th";
+	primaryCta?: { href: string; label: string };
+	secondaryCta?: { href: string; label: string };
+	entryNote?: string;
 }
 
-const { service } = Astro.props;
-const relatedServices = service.relatedServiceSlugs
-	.map((slug) => servicesBySlug[slug])
-	.filter(Boolean);
-const lang = Astro.props.lang ?? "en";
-const isTh = lang === "th";
+	const { service, primaryCta, secondaryCta, entryNote } = Astro.props;
+	const relatedServices = service.relatedServiceSlugs
+		.map((slug) => servicesBySlug[slug])
+		.filter(Boolean);
+	const lang = Astro.props.lang ?? "en";
+	const isTh = lang === "th";
+
+	// expose accent color as a CSS variable for the whole page
+	const styleAccent = `--service-accent: ${service.accentColor};`;
 
 const serviceUrl = absoluteUrl(isTh ? `/${service.slug}` : `/en/${service.slug}`);
 const serviceStructuredData = [
@@ -83,19 +90,22 @@ const serviceStructuredData = [
 	description={isTh && service.th?.metaDescription ? service.th.metaDescription : service.metaDescription}
 	structuredData={serviceStructuredData}
 >
-	<section class="service-hero section">
+  <div class="service-page" style={styleAccent}>
+  <section class="service-hero section">
 		<div class="container service-hero-grid">
+			<ServiceHeroMotion stripe={service.heroStripe} />
 			<div class="service-copy">
 				<p class="eyebrow">{service.kicker}</p>
 				<h1>{isTh && service.th?.title ? service.th.title : service.title}</h1>
 				<p class="service-summary">{isTh && service.th?.summary ? service.th.summary : service.summary}</p>
 				<p class="service-intro">{isTh && service.th?.intro ? service.th.intro : service.intro}</p>
+				{entryNote && <p class="service-entry-note">{entryNote}</p>}
 				<div class="service-actions">
-					<a href={isTh ? "/contact" : "/en/contact"} class="btn btn-primary btn-lg">
-						{isTh && service.th?.ctaLabel ? service.th.ctaLabel : service.ctaLabel}
+					<a href={primaryCta?.href ?? (isTh ? "/contact" : "/en/contact")} class="btn btn-primary btn-lg">
+						{primaryCta?.label ?? (isTh && service.th?.ctaLabel ? service.th.ctaLabel : service.ctaLabel)}
 					</a>
-					<a href={isTh ? "/#process" : "/en/approach"} class="btn btn-secondary btn-lg">
-						{isTh ? "ดูแนวทางทำงาน" : "View Approach"}
+					<a href={secondaryCta?.href ?? (isTh ? "/#process" : "/en/approach")} class="btn btn-secondary btn-lg">
+						{secondaryCta?.label ?? (isTh ? "ดูแนวทางทำงาน" : "View Approach")}
 					</a>
 				</div>
 			</div>
@@ -255,6 +265,7 @@ const serviceStructuredData = [
 			</div>
 		</div>
 	</section>
+  </div>
 </Base>
 
 <style>
@@ -266,8 +277,26 @@ const serviceStructuredData = [
 		align-items: start;
 	}
 
+	.service-hero-grid {
+		position: relative;
+		overflow: hidden;
+	}
+
 	.service-copy {
 		max-width: 48rem;
+	}
+
+	.service-copy .eyebrow {
+		color: var(--service-accent, var(--color-accent));
+	}
+
+	.service-copy h1 {
+		font-size: clamp(2rem, 4.5vw, 2.8rem);
+		letter-spacing: -0.025em;
+		line-height: 1.1;
+		padding-left: 1.1rem;
+		border-left: 3px solid var(--service-accent, var(--brand));
+		margin-left: -1.1rem;
 	}
 
 	.service-summary {
@@ -285,11 +314,28 @@ const serviceStructuredData = [
 		color: var(--color-muted);
 	}
 
+	.service-entry-note {
+		margin-top: 1.5rem;
+		padding: 1rem 1.25rem;
+		background: var(--brand-soft);
+		border-left: 2px solid var(--brand);
+		border-radius: 0 var(--radius) var(--radius) 0;
+		font-size: 0.92rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
 	.service-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.85rem;
 		margin-top: 2rem;
+	}
+
+	.service-anchor {
+		border-top: 3px solid var(--service-accent, var(--brand));
+		border-top-left-radius: 0;
+		border-top-right-radius: 0;
 	}
 
 	.service-anchor,
@@ -298,7 +344,7 @@ const serviceStructuredData = [
 	.subservice-card,
 	.signal-card,
 	.final-cta-shell {
-		padding: 1.5rem;
+		padding: 1.75rem;
 	}
 
 	.service-anchor-label,
@@ -311,7 +357,7 @@ const serviceStructuredData = [
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.16em;
-		color: var(--color-accent);
+		color: var(--service-accent, var(--color-accent));
 	}
 
 	.service-anchor-text {
@@ -335,6 +381,28 @@ const serviceStructuredData = [
 
 	.service-anchor-box li {
 		color: var(--color-muted);
+	}
+
+	.section-heading .eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--service-accent, var(--color-accent));
+	}
+
+	.section-heading .eyebrow::before {
+		content: "";
+		display: inline-block;
+		width: 1.2rem;
+		height: 1px;
+		background: currentColor;
+		flex-shrink: 0;
+		opacity: 0.7;
+	}
+
+	.section-heading h2 {
+		font-size: clamp(1.5rem, 3vw, 1.9rem);
+		letter-spacing: -0.015em;
 	}
 
 	.service-logic {
@@ -370,7 +438,19 @@ const serviceStructuredData = [
 	}
 
 	.logic-accent {
-		background: linear-gradient(180deg, rgba(140, 106, 61, 0.14), rgba(140, 106, 61, 0.04));
+		background: rgba(255, 250, 243, 0.78);
+		position: relative;
+		overflow: hidden;
+	}
+
+	.logic-accent::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: var(--service-accent, #7A5A32);
+		opacity: 0.10;
+		border-radius: inherit;
+		pointer-events: none;
 	}
 
 	.logic-note {
@@ -384,12 +464,28 @@ const serviceStructuredData = [
 		margin-top: 1rem;
 		list-style: none;
 		display: grid;
-		gap: 0.8rem;
+		gap: 1rem;
 	}
 
 	.content-list li {
-		padding-top: 0.8rem;
-		border-top: 1px solid rgba(67, 77, 89, 0.08);
+		padding-top: 0;
+		border-top: none;
+		padding-left: 1.1rem;
+		position: relative;
+	}
+
+	.content-list li::before {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: 0.6em;
+		width: 0.3rem;
+		height: 0.3rem;
+		background: var(--service-accent, var(--brand));
+	}
+
+	.content-card {
+		border-left: 2px solid var(--service-accent, var(--brand));
 	}
 
 	.subservice-grid,
@@ -447,12 +543,17 @@ const serviceStructuredData = [
 		border-color: rgba(24, 52, 77, 0.18);
 	}
 
+	.subservice-card {
+		border-top-width: 2px;
+		border-top-color: var(--service-accent, var(--brand));
+	}
+
 	.related-kicker {
 		font-size: var(--font-size-xs);
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.16em;
-		color: var(--color-accent);
+		color: var(--service-accent, var(--color-accent));
 	}
 
 	.related-card p {
@@ -469,6 +570,19 @@ const serviceStructuredData = [
 		padding-top: 0;
 	}
 
+	.service-actions .btn-primary,
+	.final-cta-shell .btn-primary {
+		background: var(--service-accent, var(--ink));
+		border-color: var(--service-accent, var(--ink));
+		color: #fff;
+	}
+
+	.service-actions .btn-primary:hover,
+	.final-cta-shell .btn-primary:hover {
+		filter: brightness(0.88);
+		transform: translateY(-1px);
+	}
+
 	.final-cta {
 		padding-top: 1rem;
 	}
@@ -478,6 +592,7 @@ const serviceStructuredData = [
 		justify-content: space-between;
 		align-items: end;
 		gap: 1.5rem;
+		border-top: 3px solid var(--service-accent, var(--brand));
 	}
 
 	.final-cta-shell p:last-of-type {

@@ -5,11 +5,7 @@ import DiagnosticMotion from "../components/DiagnosticMotion.astro";
 import SignalCard from "../components/SignalCard.astro";
 import StepCard from "../components/StepCard.astro";
 import CtaSection from "../components/CtaSection.astro";
-import {
-	asFinalCtaBlock,
-	asHeroBlock,
-	asServiceOfferBlock,
-} from "../lib/content-blocks";
+import { asFinalCtaBlock, asHeroBlock } from "../lib/content-blocks";
 import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 const { entry: page, cacheHint: pageCache } = await getEmDashEntry(
@@ -25,10 +21,6 @@ const { entries: signals, cacheHint: signalsCache } = await getEmDashCollection(
 );
 Astro.cache.set(signalsCache);
 
-const { entries: deliverables, cacheHint: deliverablesCache } =
-	await getEmDashCollection("deliverables", { orderBy: { order: "asc" } });
-Astro.cache.set(deliverablesCache);
-
 const { entries: personas, cacheHint: personasCache } =
 	await getEmDashCollection("personas", { orderBy: { order: "asc" } });
 Astro.cache.set(personasCache);
@@ -41,16 +33,104 @@ Astro.cache.set(stepsCache);
 
 const hero = {
 	...asHeroBlock(page.data.hero),
-	h1_lines: ["เห็นปัญหาจริง", "ก่อนแก้ {{accent}}"],
-	h1_accent: "ผิดจุด",
+	h1_lines: ["เห็นปัญหาจริง", "ก่อนลงลึกเป็น {{accent}}"],
+	h1_accent: "งานเชิงโครงสร้าง",
 	lede:
-		"SE Ocean ช่วยเจ้าของธุรกิจแยกอาการ สาเหตุ และ root cause ในคน งาน ระบบ และการตัดสินใจ ก่อนเสียเงินกับทางแก้ที่ไม่ตรงโจทย์",
+		"SE Ocean แยกอาการออกจากสาเหตุ ตรวจทิศทางของปัญหา แล้วค่อยกำหนดว่าควรเริ่มจาก session สั้น งาน Sprint หรือบริการเชิงโครงสร้างด้านใด",
+	primary_cta: { url: "/contact", label: "จอง Problem Mapping Session" },
+	secondary_cta: { url: "/services", label: "ดูบริการทั้งหมด" },
 };
 const seoDescription =
 	"SE Ocean ช่วยเจ้าของธุรกิจแยกอาการ สาเหตุ และ root cause ในคน งาน ระบบ และการตัดสินใจ ก่อนเสียเงินกับทางแก้ที่ไม่ตรงโจทย์";
-const offer = asServiceOfferBlock(page.data.service_offer);
+
 const finalCta = asFinalCtaBlock(page.data.final_cta);
 const heroLines = hero.h1_lines ?? [];
+
+// ─────────────────────────────────────────────────────────────────────────
+// Problem Mapping Session — entry service (first step, 90 min / ฿3,500).
+// Copy is hardcoded here (not from DB) so the entry-offer positioning can
+// never regress to deeper Diagnosis pricing/wording when the EmDash
+// `service_offer` / `deliverables` records are stale or re-seeded.
+// Keep this in sync with the spec, not with the database.
+// ─────────────────────────────────────────────────────────────────────────
+const sprint = {
+	kicker: "บริการแรกที่ควรเริ่ม",
+	title: "Problem Mapping Session",
+	subtitle:
+		"Session สั้นเพื่ออ่านสถานการณ์จริง แยกอาการออกจากสาเหตุที่ควรตรวจต่อ และระบุว่าควรไปต่อด้วย Sprint, งานวินิจฉัยเชิงลึก หรือ engagement เฉพาะทาง",
+	badge: "Entry session",
+	cardTitle: "Problem Mapping Session",
+	meta: "90 นาที · ฿3,500 · ไม่มี package upsell",
+	description:
+		"Session สั้นเพื่ออ่านสถานการณ์จริง แยกอาการออกจากสาเหตุที่ควรตรวจต่อ และระบุว่าควรไปต่อด้วย Sprint, งานวินิจฉัยเชิงลึก หรือ engagement เฉพาะทาง",
+	deliverables: [
+		{
+			label: "Problem Map",
+			description:
+				"แผนที่ปัญหาระดับแรก เพื่อแยกอาการออกจากสาเหตุที่ควรตรวจต่อ",
+		},
+		{
+			label: "Root Cause Hypothesis",
+			description: "สมมติฐานสาเหตุหลัก ไม่ใช่ข้อสรุปสุดท้ายของระบบทั้งหมด",
+		},
+		{
+			label: "Priority Direction",
+			description: "ลำดับสิ่งที่ควรแตะก่อน และสิ่งที่ยังไม่ควรรีบแก้",
+		},
+		{
+			label: "Recommended Next Step",
+			description:
+				"ข้อเสนอว่าควรไปต่อด้วย Problem Clarity Sprint, งานวินิจฉัยระบบ, หรือ custom engagement",
+		},
+	],
+	primaryCta: { label: "จอง Problem Mapping Session", url: "/contact" },
+	secondaryCta: { label: "ดูรายละเอียด Sprint", url: "/problem-clarity-sprint" },
+	caveat:
+		"Problem Mapping Session ไม่ใช่งานวินิจฉัยระบบเต็มรูปแบบ แต่เป็นจุดเริ่มต้นเพื่ออ่านปัญหาระดับแรก และระบุว่าควรตรวจต่อในมิติใด",
+};
+
+// ─────────────────────────────────────────────────────────────────────────
+// Possible next steps after the first Mapping Session.
+// Problem Clarity Sprint is the next structured step; the five service
+// pillars are deeper structural directions that may follow after scope is
+// clearer. None of these should feel like alternatives to Mapping Session.
+// ─────────────────────────────────────────────────────────────────────────
+const pillars: { label: string; href: string; description: string }[] = [
+	{
+		label: "Problem Clarity Sprint",
+		href: "/problem-clarity-sprint",
+		description:
+			"เมื่อต้องการลงรายละเอียดต่อเป็นงาน 7–14 วัน พร้อมลำดับปัญหาและทิศทางการลงมือที่ชัดขึ้น",
+	},
+	{
+		label: "วินิจฉัยระบบและโครงสร้าง",
+		href: "/diagnosis",
+		description:
+			"เมื่อต้องตรวจ workflow, authority, responsibility และ decision flow ให้ลึกขึ้น",
+	},
+	{
+		label: "เปลี่ยนแปลงองค์กร",
+		href: "/transformation",
+		description: "เมื่อต้องจัดบทบาท อำนาจตัดสินใจ และ operating model ใหม่",
+	},
+	{
+		label: "AI และระบบอัตโนมัติ",
+		href: "/automation",
+		description:
+			"เมื่อ workflow พร้อมพอจะออกแบบ AI หรือ automation อย่างปลอดภัย",
+	},
+	{
+		label: "ระบบวัดผลและการตัดสินใจ",
+		href: "/performance",
+		description:
+			"เมื่อต้องเชื่อม KPI, dashboard, governance และการตัดสินใจเข้าด้วยกัน",
+	},
+	{
+		label: "แทรกแซงโครงสร้าง",
+		href: "/intervention",
+		description: "เมื่อระบบติดขัดจนต้องจัด decision flow หรือโครงสร้างชั่วคราวใหม่",
+	},
+];
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -111,17 +191,6 @@ const structuredData = {
 						</a>
 					)}
 				</div>
-				<nav class="hero-pillars" aria-label="บริการทั้งหมด">
-					<a href="/diagnosis">วินิจฉัยระบบและโครงสร้าง</a>
-					<span class="pillar-rule" aria-hidden="true"></span>
-					<a href="/transformation">เปลี่ยนแปลงองค์กร</a>
-					<span class="pillar-rule" aria-hidden="true"></span>
-					<a href="/automation">AI และระบบอัตโนมัติ</a>
-					<span class="pillar-rule" aria-hidden="true"></span>
-					<a href="/performance">ระบบวัดผลและการตัดสินใจ</a>
-					<span class="pillar-rule" aria-hidden="true"></span>
-					<a href="/intervention">แทรกแซงโครงสร้าง</a>
-				</nav>
 				{hero.meta && <p class="hero-meta">{hero.meta}</p>}
 			</div>
 
@@ -152,55 +221,105 @@ const structuredData = {
 		</div>
 	</section>
 
-	{offer && offer.headline && (
-		<section class="offer-section section">
-			<div class="container">
-				<div class="section-heading">
-					{offer.eyebrow && <p class="eyebrow-label">{offer.eyebrow}</p>}
-					<h2>{offer.headline}</h2>
-					{offer.sub && <p>{offer.sub}</p>}
-				</div>
-
-				<article class="offer-card">
-					<div class="offer-info">
-						{offer.badge && <span class="offer-badge">{offer.badge}</span>}
-						<h3 class="offer-name">{offer.name}</h3>
-						{offer.meta && <p class="offer-meta">{offer.meta}</p>}
-						{offer.description && (
-							<p class="offer-desc">{offer.description}</p>
-						)}
-						{offer.cta_url && (
-							<a href={offer.cta_url} class="offer-cta">
-								<span>{offer.cta_label}</span>
-								<span aria-hidden="true">→</span>
-							</a>
-						)}
-					</div>
-					<ul class="offer-deliverables">
-						{deliverables.map((d) => (
-							<li class="offer-deliverable">
-								<span class="offer-check" aria-hidden="true">
-									<svg viewBox="0 0 16 16" fill="none">
-										<path
-											d="M3.5 8.5l3 3 6-7"
-											stroke="currentColor"
-											stroke-width="1.6"
-											stroke-linecap="round"
-											stroke-linejoin="round"
-										/>
-									</svg>
-								</span>
-								<span class="offer-deliverable-text">
-									<strong>{d.data.label}</strong>
-									<span>{d.data.description}</span>
-								</span>
-							</li>
-						))}
-					</ul>
-				</article>
+	{/* Section 3: Problem Mapping Session — entry service, hardcoded. */}
+	<section class="offer-section section" aria-labelledby="sprint-section-heading">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow-label">{sprint.kicker}</p>
+				<h2 id="sprint-section-heading">{sprint.title}</h2>
+				<p>{sprint.subtitle}</p>
 			</div>
-		</section>
-	)}
+
+			<article class="sprint-card" aria-labelledby="sprint-card-heading">
+				<div class="sprint-info">
+					<span class="offer-badge">{sprint.badge}</span>
+					<h3 id="sprint-card-heading" class="offer-name">
+						{sprint.cardTitle}
+					</h3>
+					<p class="offer-meta">{sprint.meta}</p>
+					<p class="offer-desc">{sprint.description}</p>
+					<div class="sprint-actions">
+						<a href={sprint.primaryCta.url} class="btn btn-primary">
+							{sprint.primaryCta.label} →
+						</a>
+						<a href={sprint.secondaryCta.url} class="btn btn-secondary">
+							{sprint.secondaryCta.label}
+						</a>
+					</div>
+				</div>
+				<ul class="offer-deliverables">
+					{sprint.deliverables.map((d) => (
+						<li class="offer-deliverable">
+							<span class="offer-check" aria-hidden="true">
+								<svg viewBox="0 0 16 16" fill="none">
+									<path
+										d="M3.5 8.5l3 3 6-7"
+										stroke="currentColor"
+										stroke-width="1.6"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</span>
+							<span class="offer-deliverable-text">
+								<strong>{d.label}</strong>
+								<span>{d.description}</span>
+							</span>
+						</li>
+					))}
+				</ul>
+			</article>
+
+			<p class="sprint-caveat">
+				<span class="sprint-caveat-mark" aria-hidden="true">·</span>
+				{sprint.caveat}
+			</p>
+		</div>
+	</section>
+
+	{/* Section 4: Next service paths — possible deeper directions after Sprint. */}
+	<section
+		id="services"
+		class="services-section section"
+		aria-labelledby="services-heading"
+	>
+		<div class="container">
+			<div class="section-heading services-heading">
+				<p class="eyebrow-label">ขั้นต่อไปที่อาจเหมาะกับคุณ</p>
+				<h2 id="services-heading">หลังจาก session แรก อาจไปต่อทางไหน</h2>
+				<p>
+					เมื่อเห็นภาพปัญหาระดับแรกแล้ว งานต่อไปอาจเป็น Sprint ที่ลงรายละเอียดมากขึ้น
+					งานวินิจฉัยระบบเชิงลึก หรือ engagement เฉพาะทางตามสภาพจริงขององค์กร
+				</p>
+			</div>
+
+			<nav class="pillar-list" aria-labelledby="services-heading">
+				{pillars.map((pillar, i) => (
+					<a href={pillar.href} class="pillar-item">
+						<span class="pillar-rail" aria-hidden="true"></span>
+						<span class="pillar-index" aria-hidden="true">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<span class="pillar-label">{pillar.label}</span>
+						<span class="pillar-sub">{pillar.description}</span>
+						<span class="pillar-arrow" aria-hidden="true">→</span>
+					</a>
+				))}
+			</nav>
+
+			<aside class="services-note" aria-label="คำแนะนำการเริ่มต้น">
+				<p class="services-note-text">
+					<span class="services-note-mark" aria-hidden="true">·</span>
+					ยังไม่แน่ใจว่าควรเริ่มทางไหน? เริ่มจาก Problem Mapping Session ก่อน
+					เพื่ออ่านสถานการณ์จริงและระบุว่าควรไปต่อทางไหน
+				</p>
+				<a href="/contact" class="services-note-link">
+					จอง Mapping Session
+					<span aria-hidden="true">→</span>
+				</a>
+			</aside>
+		</div>
+	</section>
 
 	<section id="fit" class="fit-section section">
 		<div class="container">
@@ -332,45 +451,21 @@ const structuredData = {
 		margin: 0;
 	}
 
-	.hero-pillars {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.45rem 0.35rem;
-		margin-top: 0.2rem;
-		font-size: 0.7rem;
-		color: var(--ink-3);
-		letter-spacing: 0.01em;
-	}
-
-	.hero-pillars a {
-		white-space: nowrap;
-		color: var(--ink-3);
-		text-decoration: none;
-		transition: color var(--transition-fast);
-	}
-
-	.hero-pillars a:hover {
-		color: var(--ink);
-	}
-
-	.pillar-rule {
-		display: inline-block;
-		width: 1px;
-		height: 0.65rem;
-		background: var(--line);
-		flex-shrink: 0;
-	}
-
-	@media (max-width: 720px) {
-		.hero-pillars {
-			font-size: 0.68rem;
-			gap: 0.35rem 0.3rem;
-		}
-	}
-
 	.hero-visual {
 		min-width: 0;
+		position: relative;
+		-webkit-mask-image: radial-gradient(
+			ellipse at center,
+			#000 62%,
+			rgba(0, 0, 0, 0.85) 82%,
+			rgba(0, 0, 0, 0) 100%
+		);
+		mask-image: radial-gradient(
+			ellipse at center,
+			#000 62%,
+			rgba(0, 0, 0, 0.85) 82%,
+			rgba(0, 0, 0, 0) 100%
+		);
 	}
 
 	.section-heading {
@@ -411,7 +506,8 @@ const structuredData = {
 		}
 	}
 
-	.offer-card {
+	/* Sprint card — entry session offer, isolated and visually anchored. */
+	.sprint-card {
 		background: #ffffff;
 		border: 0.5px solid var(--line);
 		border-radius: var(--radius-xl);
@@ -422,7 +518,7 @@ const structuredData = {
 		gap: clamp(2rem, 4vw, 3rem);
 	}
 
-	.offer-info {
+	.sprint-info {
 		display: grid;
 		gap: 0.85rem;
 		align-content: start;
@@ -458,20 +554,11 @@ const structuredData = {
 		margin: 0;
 	}
 
-	.offer-cta {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		color: var(--brand);
-		font-weight: 500;
-		font-size: 0.95rem;
-		margin-top: 0.4rem;
-		width: fit-content;
-		transition: gap var(--transition-fast);
-	}
-
-	.offer-cta:hover {
-		gap: 0.7rem;
+	.sprint-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		margin-top: 0.5rem;
 	}
 
 	.offer-deliverables {
@@ -520,6 +607,196 @@ const structuredData = {
 		color: var(--ink-2);
 		font-size: 0.92rem;
 		line-height: 1.6;
+	}
+
+	/* Caveat under Sprint card — clarifies positioning vs deeper Diagnosis. */
+	.sprint-caveat {
+		max-width: 56rem;
+		margin: clamp(1.25rem, 2vw, 1.75rem) auto 0;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.5rem;
+		padding: 0 clamp(0.25rem, 1vw, 0.5rem);
+		font-size: 0.85rem;
+		color: var(--ink-3);
+		line-height: 1.75;
+	}
+
+	.sprint-caveat-mark {
+		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+		color: var(--brand);
+		opacity: 0.85;
+		line-height: 1.75;
+	}
+
+	/* Services section — five deeper service pillars as a "next step" list. */
+	.services-section {
+		background: var(--bg-soft);
+		scroll-margin-top: 5rem;
+	}
+
+	.services-heading {
+		max-width: 42rem;
+	}
+
+	.pillar-list {
+		max-width: 56rem;
+		margin: 0 auto;
+		display: grid;
+		gap: 0;
+		background: #ffffff;
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-xl);
+		overflow: hidden;
+	}
+
+	.pillar-item {
+		position: relative;
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		grid-template-rows: auto auto;
+		column-gap: clamp(1rem, 2.5vw, 1.5rem);
+		padding: 1.05rem clamp(1.25rem, 3vw, 1.75rem);
+		text-decoration: none;
+		transition: background-color var(--transition-fast);
+	}
+
+	.pillar-item + .pillar-item {
+		border-top: 0.5px solid var(--line);
+	}
+
+	.pillar-item:hover {
+		background: var(--bg-soft);
+	}
+
+	.pillar-rail {
+		position: absolute;
+		left: 0;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: transparent;
+		transition: background-color var(--transition-fast);
+	}
+
+	.pillar-item:hover .pillar-rail {
+		background: var(--brand);
+	}
+
+	.pillar-index {
+		grid-column: 1;
+		grid-row: 1 / 3;
+		align-self: center;
+		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		color: var(--ink-3);
+		min-width: 1.6rem;
+		transition: color var(--transition-fast);
+	}
+
+	.pillar-label {
+		grid-column: 2;
+		grid-row: 1;
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--ink);
+		line-height: 1.4;
+		transition: color var(--transition-fast);
+	}
+
+	.pillar-sub {
+		grid-column: 2;
+		grid-row: 2;
+		font-size: 0.83rem;
+		color: var(--ink-3);
+		margin-top: 0.25rem;
+		line-height: 1.6;
+	}
+
+	.pillar-arrow {
+		grid-column: 3;
+		grid-row: 1 / 3;
+		align-self: center;
+		font-size: 0.95rem;
+		color: var(--ink-3);
+		transition:
+			transform var(--transition-fast),
+			color var(--transition-fast);
+	}
+
+	.pillar-item:hover .pillar-label,
+	.pillar-item:hover .pillar-index {
+		color: var(--brand);
+	}
+
+	.pillar-item:hover .pillar-arrow {
+		transform: translateX(3px);
+		color: var(--ink);
+	}
+
+	.pillar-item:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: -2px;
+	}
+
+	/* Pathway note bar — sits below the five service paths, aligned to the
+	   pathway block width. Subtle structural framing rather than a paragraph. */
+	.services-note {
+		max-width: 56rem;
+		margin: clamp(1rem, 2vw, 1.5rem) auto 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.85rem 1.25rem;
+		padding: 0.85rem clamp(1rem, 2.5vw, 1.4rem);
+		background: rgba(0, 0, 0, 0.02);
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-md);
+	}
+
+	.services-note-text {
+		flex: 1 1 22rem;
+		min-width: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 0.55rem;
+		align-items: baseline;
+		font-size: 0.86rem;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	.services-note-mark {
+		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
+		color: var(--brand);
+		opacity: 0.85;
+		line-height: 1;
+	}
+
+	.services-note-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		flex-shrink: 0;
+		padding: 0.35rem 0;
+		font-size: 0.86rem;
+		font-weight: 500;
+		color: var(--ink);
+		border-bottom: 1px solid var(--line);
+		transition:
+			color var(--transition-fast),
+			border-color var(--transition-fast),
+			gap var(--transition-fast);
+	}
+
+	.services-note-link:hover {
+		color: var(--brand);
+		border-color: var(--brand);
+		gap: 0.55rem;
 	}
 
 	.personas-grid {
@@ -597,12 +874,27 @@ const structuredData = {
 			grid-template-columns: 1fr;
 		}
 
-		.offer-card {
+		.sprint-card {
 			grid-template-columns: 1fr;
 		}
 
 		.section-heading {
 			text-align: left;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.pillar-item {
+			padding: 0.95rem 1rem;
+			column-gap: 0.85rem;
+		}
+
+		.pillar-label {
+			font-size: 0.95rem;
+		}
+
+		.pillar-sub {
+			font-size: 0.78rem;
 		}
 	}
 </style>

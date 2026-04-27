@@ -38,6 +38,17 @@ export interface ServiceDetail {
 	ctaLabel: string;
 	metaTitle: string;
 	metaDescription: string;
+	/**
+	 * Hex color used as the accent for this service page. It is exposed as a CSS variable
+	 * `--service-accent` inside ServicePage. Allows each page to keep a distinct visual identity
+	 * while sharing the same layout.
+	 */
+	accentColor: string;
+	/**
+	 * Identifier for the hero stripe/motif (e.g., the name of an SVG file or a CSS class).
+	 * ServicePage will render a subtle animated background using this value.
+	 */
+	heroStripe: string;
 
 	th?: Partial<{
 		title: string;
@@ -141,13 +152,15 @@ export const services: ServiceDetail[] = [
 		],
 		relatedServiceSlugs: ["transformation", "automation", "intervention"],
 		ctaLabel: "Request Diagnostic Review",
+		accentColor: "#7A5A32",
+		heroStripe: "diagnosis-stripe",
 		metaTitle: "Structural Diagnosis Services",
 		metaDescription:
 			"Structural diagnosis services for organisations needing clarity on authority, responsibility, workflow, and decision architecture before change begins.",
 		th: {
 			title: "Systems Diagnosis and Architecture",
 			summary: "วินิจฉัยระบบและออกแบบโครงสร้างการทำงาน",
-			intro: "สำหรับองค์กรที่ปัญหาไม่ได้อยู่แค่ขั้นตอนใดขั้นตอนหนึ่ง แต่เกิดจากโครงสร้างงาน อำนาจตัดสินใจ หน้าที่รับผิดชอบ และการไหลของข้อมูลที่ไม่เชื่อมกัน",
+			intro: "Systems Diagnosis and Architecture ใช้เมื่อต้องตรวจโครงสร้างจริงหลังจากเห็นทิศทางปัญหาแล้ว ไม่ใช่แค่รู้ว่าอาการอยู่ตรงไหน แต่ต้องเห็นว่า workflow, authority, responsibility และ decision flow ทำให้ปัญหานั้นเกิดซ้ำอย่างไร",
 			metaTitle: "Systems Diagnosis and Architecture | SE Ocean",
 			metaDescription: "ตรวจวิเคราะห์ระบบงาน โครงสร้างความรับผิดชอบ อำนาจตัดสินใจ และจุดติดขัด เพื่อให้เห็นสาเหตุเชิงโครงสร้างก่อนลงมือแก้",
 			problemTitle: "เมื่อควรใช้บริการนี้",
@@ -282,6 +295,8 @@ export const services: ServiceDetail[] = [
 		],
 		relatedServiceSlugs: ["diagnosis", "performance", "automation"],
 		ctaLabel: "Discuss Transformation Scope",
+		accentColor: "#2B5F8A",
+		heroStripe: "transformation-stripe",
 		metaTitle: "Organisational Transformation Services",
 		metaDescription:
 			"Organisational transformation services for redesigning authority, execution, and accountability into a more coherent operating model.",
@@ -423,6 +438,8 @@ export const services: ServiceDetail[] = [
 		],
 		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],
 		ctaLabel: "Assess Automation Readiness",
+		accentColor: "#1E6B5E",
+		heroStripe: "automation-stripe",
 		metaTitle: "Automation Readiness and AI Governance Services",
 		metaDescription:
 			"Automation readiness and AI governance services for organisations that need structural clarity before implementing workflow automation.",
@@ -564,6 +581,8 @@ export const services: ServiceDetail[] = [
 		],
 		relatedServiceSlugs: ["transformation", "automation", "diagnosis"],
 		ctaLabel: "Design Performance Architecture",
+		accentColor: "#5A4A9A",
+		heroStripe: "performance-stripe",
 		metaTitle: "Performance Governance Services",
 		metaDescription:
 			"Performance governance services for maintaining structural alignment after organisational redesign, automation, or growth.",
@@ -705,6 +724,8 @@ export const services: ServiceDetail[] = [
 		],
 		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],
 		ctaLabel: "Request Immediate Review",
+		accentColor: "#8C3830",
+		heroStripe: "intervention-stripe",
 		metaTitle: "Structural Intervention Services",
 		metaDescription:
 			"Structural intervention services for unstable organisations that require urgent authority clarification, triage, and stabilisation.",
