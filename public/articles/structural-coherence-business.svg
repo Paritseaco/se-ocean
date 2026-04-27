@@ -1,0 +1,24 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F6F1EA"/>
+  <circle cx="600" cy="315" r="196" fill="#FFFDF8" stroke="#D9CFC1" stroke-width="2"/>
+  <circle cx="600" cy="315" r="72" fill="#1B1712"/>
+  <text x="542" y="306" fill="#FFFDF8" font-family="Arial, sans-serif" font-size="22" font-weight="700">Structural</text>
+  <text x="548" y="335" fill="#DCCFC0" font-family="Arial, sans-serif" font-size="19">Coherence</text>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#1B1712">
+    <rect x="478" y="82" width="244" height="64" rx="12" fill="#FFE7DA" stroke="#D88B67"/>
+    <text x="532" y="123">Authority</text>
+    <rect x="820" y="284" width="240" height="64" rx="12" fill="#E8F1EF" stroke="#7BA79C"/>
+    <text x="860" y="325">Workflow</text>
+    <rect x="472" y="484" width="256" height="64" rx="12" fill="#EDE8FF" stroke="#9487D9"/>
+    <text x="510" y="525">Decision Logic</text>
+    <rect x="140" y="284" width="268" height="64" rx="12" fill="#FFF6D7" stroke="#D6B759"/>
+    <text x="182" y="325">Responsibility</text>
+  </g>
+  <g stroke="#A59B8F" stroke-width="3">
+    <path d="M600 146V239"/>
+    <path d="M820 316H672"/>
+    <path d="M600 484V389"/>
+    <path d="M408 316H528"/>
+  </g>
+  <text x="102" y="570" fill="#6F675C" font-family="Arial, sans-serif" font-size="20">A business can look normal and still be structurally incoherent.</text>
+</svg>

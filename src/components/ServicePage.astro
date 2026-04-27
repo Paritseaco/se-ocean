@@ -5,13 +5,17 @@ import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 interface Props {
 	service: ServiceDetail;
+	lang?: "en" | "th";
 }
 
 const { service } = Astro.props;
 const relatedServices = service.relatedServiceSlugs
 	.map((slug) => servicesBySlug[slug])
 	.filter(Boolean);
-const serviceUrl = absoluteUrl(`/en/${service.slug}`);
+const lang = Astro.props.lang ?? "en";
+const isTh = lang === "th";
+
+const serviceUrl = absoluteUrl(isTh ? `/${service.slug}` : `/en/${service.slug}`);
 const serviceStructuredData = [
 	{
 		"@context": "https://schema.org",
@@ -75,30 +79,38 @@ const serviceStructuredData = [
 ---
 
 <Base
-	title={service.metaTitle}
-	description={service.metaDescription}
+	title={isTh && service.th?.metaTitle ? service.th.metaTitle : service.metaTitle}
+	description={isTh && service.th?.metaDescription ? service.th.metaDescription : service.metaDescription}
 	structuredData={serviceStructuredData}
 >
 	<section class="service-hero section">
 		<div class="container service-hero-grid">
 			<div class="service-copy">
 				<p class="eyebrow">{service.kicker}</p>
-				<h1>{service.title}</h1>
-				<p class="service-summary">{service.summary}</p>
-				<p class="service-intro">{service.intro}</p>
+				<h1>{isTh && service.th?.title ? service.th.title : service.title}</h1>
+				<p class="service-summary">{isTh && service.th?.summary ? service.th.summary : service.summary}</p>
+				<p class="service-intro">{isTh && service.th?.intro ? service.th.intro : service.intro}</p>
 				<div class="service-actions">
-					<a href="/en/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
-					<a href="/en/approach" class="btn btn-secondary btn-lg">View Approach</a>
+					<a href={isTh ? "/contact" : "/en/contact"} class="btn btn-primary btn-lg">
+						{isTh && service.th?.ctaLabel ? service.th.ctaLabel : service.ctaLabel}
+					</a>
+					<a href={isTh ? "/#process" : "/en/approach"} class="btn btn-secondary btn-lg">
+						{isTh ? "ดูแนวทางทำงาน" : "View Approach"}
+					</a>
 				</div>
 			</div>
 
 			<aside class="service-anchor panel">
-				<p class="service-anchor-label">{service.problemTitle}</p>
-				<p class="service-anchor-text">{service.problem}</p>
+				<p class="service-anchor-label">{isTh && service.th?.problemTitle ? service.th.problemTitle : service.problemTitle}</p>
+				<p class="service-anchor-text">{isTh && service.th?.problem ? service.th.problem : service.problem}</p>
 				<div class="service-anchor-box">
-					<p class="service-anchor-box-label">{service.entryPointsTitle}</p>
+					<p class="service-anchor-box-label">{isTh && service.th?.entryPointsTitle ? service.th.entryPointsTitle : service.entryPointsTitle}</p>
 					<ul>
-						{service.entryPoints.map((item) => <li>{item}</li>)}
+						{
+							isTh && service.th?.entryPoints
+								? service.th.entryPoints.map((item) => <li>{item}</li>)
+								: service.entryPoints.map((item) => <li>{item}</li>)
+						}
 					</ul>
 				</div>
 			</aside>
@@ -108,21 +120,21 @@ const serviceStructuredData = [
 	<section class="section service-logic">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">{service.diagramTitle}</p>
-				<h2>Structural logic at a glance.</h2>
-				<p>{service.diagramIntro}</p>
+				<p class="eyebrow">{isTh && service.th?.diagramTitle ? service.th.diagramTitle : service.diagramTitle}</p>
+				<h2>{isTh ? "โครงสร้างการทำงานของบริการ" : "Structural logic at a glance."}</h2>
+				<p>{isTh && service.th?.diagramIntro ? service.th.diagramIntro : service.diagramIntro}</p>
 			</div>
 			<div class="logic-board panel">
 				<div class="logic-steps">
 					{service.diagramNodes.map((node, index) => (
 						<article class:list={["logic-node", `logic-${node.tone || "neutral"}`]}>
 							<p class="logic-index">{String(index + 1).padStart(2, "0")}</p>
-							<h3>{node.label}</h3>
+							<h3>{isTh && node.thLabel ? node.thLabel : node.label}</h3>
 						</article>
 					))}
 				</div>
 				<div class="logic-note">
-					<p>Each service can begin as a full engagement or as a narrower sub-service when one layer of the problem needs focused work.</p>
+					<p>{isTh ? "แต่ละบริการสามารถเริ่มเป็นการมีส่วนร่วมเต็มรูปแบบหรือเป็นบริการย่อยที่แคบกว่าได้ เมื่อต้องการทำงานเฉพาะจุดของปัญหา" : "Each service can begin as a full engagement or as a narrower sub-service when one layer of the problem needs focused work."}</p>
 				</div>
 			</div>
 		</div>
@@ -131,15 +143,23 @@ const serviceStructuredData = [
 	<section class="section">
 		<div class="container dual-grid">
 			<article class="content-card card">
-				<p class="content-kicker">{service.outcomesTitle}</p>
+				<p class="content-kicker">{isTh && service.th?.outcomesTitle ? service.th.outcomesTitle : service.outcomesTitle}</p>
 				<ul class="content-list">
-					{service.outcomes.map((item) => <li>{item}</li>)}
+					{
+						isTh && service.th?.outcomes
+							? service.th.outcomes.map((item) => <li>{item}</li>)
+							: service.outcomes.map((item) => <li>{item}</li>)
+					}
 				</ul>
 			</article>
 			<article class="content-card card">
-				<p class="content-kicker">{service.scopeTitle}</p>
+				<p class="content-kicker">{isTh && service.th?.scopeTitle ? service.th.scopeTitle : service.scopeTitle}</p>
 				<ul class="content-list">
-					{service.scope.map((item) => <li>{item}</li>)}
+					{
+						isTh && service.th?.scope
+							? service.th.scope.map((item) => <li>{item}</li>)
+							: service.scope.map((item) => <li>{item}</li>)
+					}
 				</ul>
 			</article>
 		</div>
@@ -148,22 +168,22 @@ const serviceStructuredData = [
 	<section class="section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">{service.subservicesTitle}</p>
-				<h2>Focused entry points are available.</h2>
-				<p>{service.subservicesIntro}</p>
+				<p class="eyebrow">{isTh && service.th?.subservicesTitle ? service.th.subservicesTitle : service.subservicesTitle}</p>
+				<h2>{isTh ? "บริการย่อยเฉพาะทาง" : "Focused entry points are available."}</h2>
+				<p>{isTh && service.th?.subservicesIntro ? service.th.subservicesIntro : service.subservicesIntro}</p>
 			</div>
 			<div class="subservice-grid">
-				{service.subservices.map((item, index) => (
+				{(isTh && service.th?.subservices ? service.th.subservices : service.subservices).map((item, index) => (
 					<article class="subservice-card card">
 						<p class="subservice-index">{String(index + 1).padStart(2, "0")}</p>
 						<h3>{item.title}</h3>
 						<p class="subservice-description">{item.description}</p>
 						<p class="subservice-use-case">
-							<span>Best suited when</span>
+							<span>{isTh ? "เหมาะที่สุดเมื่อ" : "Best suited when"}</span>
 							{item.useCase}
 						</p>
 						<p class="subservice-deliverable">
-							<span>Typical output</span>
+							<span>{isTh ? "ผลลัพธ์ทั่วไป" : "Typical output"}</span>
 							{item.deliverable}
 						</p>
 					</article>
@@ -175,20 +195,21 @@ const serviceStructuredData = [
 	<section class="section service-links">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Related Paths</p>
-				<h2>Where this service usually connects next.</h2>
+				<p class="eyebrow">{isTh ? "บริการที่เชื่อมต่อ" : "Related Paths"}</p>
+				<h2>{isTh ? "บริการที่มักต่อเนื่องจากจุดนี้" : "Where this service usually connects next."}</h2>
 				<p>
-					Structural work rarely sits in isolation. These adjacent services are the
-					most common next moves once the present condition is clear.
+					{isTh
+						? "งานเชิงโครงสร้างแทบไม่เคยอยู่แยกเดี่ยว บริการที่อยู่ใกล้เคียงเหล่านี้คือการเคลื่อนไหวต่อไปที่พบบ่อยที่สุด"
+						: "Structural work rarely sits in isolation. These adjacent services are the most common next moves once the present condition is clear."}
 				</p>
 			</div>
 			<div class="related-grid">
 				{relatedServices.map((related) => (
-					<a href={`/en/${related.slug}`} class="related-card card">
+					<a href={isTh ? `/${related.slug}` : `/en/${related.slug}`} class="related-card card">
 						<p class="related-kicker">{related.kicker}</p>
-						<h3>{related.title}</h3>
-						<p>{related.summary}</p>
-						<span class="related-link">View service</span>
+						<h3>{isTh && related.th?.title ? related.th.title : related.title}</h3>
+						<p>{isTh && related.th?.summary ? related.th.summary : related.summary}</p>
+						<span class="related-link">{isTh ? "ดูบริการ" : "View service"}</span>
 					</a>
 				))}
 			</div>
@@ -198,14 +219,18 @@ const serviceStructuredData = [
 	<section class="section signal-section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">{service.signalsTitle}</p>
-				<h2>Signals that usually point here.</h2>
+				<p class="eyebrow">{isTh && service.th?.signalsTitle ? service.th.signalsTitle : service.signalsTitle}</p>
+				<h2>{isTh ? "สัญญาณที่บ่งชี้ว่าควรใช้บริการนี้" : "Signals that usually point here."}</h2>
 			</div>
 			<div class="signal-grid">
 				{service.signals.map((signal, index) => (
 					<article class="signal-card card">
 						<p class="signal-index">{String(index + 1).padStart(2, "0")}</p>
-						<p>{signal}</p>
+						<p>{
+					isTh && service.th?.signals
+						? service.th.signals[index] ?? signal
+						: signal
+				}</p>
 					</article>
 				))}
 			</div>
@@ -216,15 +241,17 @@ const serviceStructuredData = [
 		<div class="container">
 			<div class="final-cta-shell panel">
 				<div>
-					<p class="eyebrow">Next Step</p>
-					<h2>Start with the present structural condition.</h2>
+					<p class="eyebrow">{isTh ? "ขั้นตอนต่อไป" : "Next Step"}</p>
+					<h2>{isTh ? "เริ่มจากสภาวะเชิงโครงสร้างในปัจจุบัน" : "Start with the present structural condition."}</h2>
 					<p>
-						Bring the current friction, authority issue, or transformation pressure.
-						SE Ocean can determine whether {service.title.toLowerCase()} or one of its
-						sub-services is the right entry point.
+						{isTh
+							? "นำปัญหาเชิงโครงสร้าง อำนาจตัดสินใจ หรือแรงกดดันในการเปลี่ยนแปลงที่มีอยู่มา SE Ocean จะพิจารณาว่าบริการนี้หรือบริการย่อยใดเป็นจุดเริ่มต้นที่เหมาะสม"
+							: `Bring the current friction, authority issue, or transformation pressure. SE Ocean can determine whether ${service.title.toLowerCase()} or one of its sub-services is the right entry point.`}
 					</p>
 				</div>
-				<a href="/en/contact" class="btn btn-primary btn-lg">{service.ctaLabel}</a>
+				<a href={isTh ? "/contact" : "/en/contact"} class="btn btn-primary btn-lg">
+					{isTh && service.th?.ctaLabel ? service.th.ctaLabel : service.ctaLabel}
+				</a>
 			</div>
 		</div>
 	</section>

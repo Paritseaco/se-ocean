@@ -1,17 +1,7 @@
-# 301 redirects for legacy EN paths -> /en/* subtree
-# (site moved to Thai-first; English now lives under /en)
-
-/approach          /en/approach          301
-/diagnosis         /en/diagnosis         301
-/automation        /en/automation        301
-/transformation    /en/transformation    301
-/performance       /en/performance       301
-/intervention      /en/intervention      301
-
-# Trailing-slash variants
-/approach/         /en/approach          301
-/diagnosis/        /en/diagnosis         301
-/automation/       /en/automation        301
-/transformation/   /en/transformation    301
-/performance/      /en/performance       301
-/intervention/     /en/intervention      301
+# Trailing-slash normalisation for Thai service pages
+/approach/         /approach          301
+/diagnosis/        /diagnosis         301
+/automation/       /automation        301
+/transformation/   /transformation    301
+/performance/      /performance       301
+/intervention/     /intervention      301

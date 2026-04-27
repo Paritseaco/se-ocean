@@ -1,0 +1,20 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F6F1EA"/>
+  <rect x="122" y="92" width="956" height="446" rx="18" fill="#FFFDF8" stroke="#D9CFC1"/>
+  <rect x="212" y="158" width="340" height="240" rx="18" fill="#1B1712"/>
+  <rect x="238" y="190" width="288" height="34" rx="8" fill="#F7F2EA"/>
+  <rect x="238" y="244" width="206" height="34" rx="8" fill="#D88B67"/>
+  <rect x="238" y="298" width="252" height="34" rx="8" fill="#7BA79C"/>
+  <text x="246" y="372" fill="#DCCFC0" font-family="Arial, sans-serif" font-size="19">new software</text>
+  <path d="M586 278H718" stroke="#A59B8F" stroke-width="4"/>
+  <path d="M718 278L699 266V290L718 278Z" fill="#A59B8F"/>
+  <g font-family="Arial, sans-serif">
+    <rect x="746" y="152" width="250" height="58" rx="12" fill="#FFE7DA" stroke="#D88B67"/>
+    <text x="780" y="189" fill="#542C1C" font-size="20" font-weight="700">unclear owner</text>
+    <rect x="746" y="244" width="250" height="58" rx="12" fill="#FFF6D7" stroke="#D6B759"/>
+    <text x="780" y="281" fill="#5C4A16" font-size="20" font-weight="700">broken workflow</text>
+    <rect x="746" y="336" width="250" height="58" rx="12" fill="#E8F1EF" stroke="#7BA79C"/>
+    <text x="780" y="373" fill="#264B43" font-size="20" font-weight="700">missing decision rule</text>
+  </g>
+  <text x="122" y="586" fill="#6F675C" font-family="Arial, sans-serif" font-size="20">The tool rarely creates the problem. It makes the old structure visible.</text>
+</svg>

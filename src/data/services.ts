@@ -7,6 +7,7 @@ export interface ServiceSubItem {
 
 export interface ServiceDiagramNode {
 	label: string;
+	thLabel?: string;
 	tone?: "primary" | "accent" | "neutral";
 }
 
@@ -37,6 +38,30 @@ export interface ServiceDetail {
 	ctaLabel: string;
 	metaTitle: string;
 	metaDescription: string;
+
+	th?: Partial<{
+		title: string;
+		summary: string;
+		intro: string;
+		metaTitle: string;
+		metaDescription: string;
+		problemTitle: string;
+		problem: string;
+		entryPointsTitle: string;
+		entryPoints: string[];
+		outcomesTitle: string;
+		outcomes: string[];
+		scopeTitle: string;
+		scope: string[];
+		signalsTitle: string;
+		signals: string[];
+		subservicesTitle: string;
+		subservicesIntro: string;
+		subservices: ServiceSubItem[];
+		diagramTitle: string;
+		diagramIntro: string;
+		ctaLabel: string;
+	}>
 }
 
 export const services: ServiceDetail[] = [
@@ -109,16 +134,77 @@ export const services: ServiceDetail[] = [
 		diagramIntro:
 			"The diagnostic process follows the organisation from authority through responsibility into workflow and visible failure signals.",
 		diagramNodes: [
-			{ label: "Authority", tone: "primary" },
-			{ label: "Responsibility", tone: "neutral" },
-			{ label: "Workflow", tone: "neutral" },
-			{ label: "Escalation", tone: "accent" },
+			{ label: "Authority", thLabel: "อำนาจ", tone: "primary" },
+			{ label: "Responsibility", thLabel: "ความรับผิดชอบ", tone: "neutral" },
+			{ label: "Workflow", thLabel: "Workflow", tone: "neutral" },
+			{ label: "Escalation", thLabel: "การส่งต่อ", tone: "accent" },
 		],
 		relatedServiceSlugs: ["transformation", "automation", "intervention"],
 		ctaLabel: "Request Diagnostic Review",
 		metaTitle: "Structural Diagnosis Services",
 		metaDescription:
 			"Structural diagnosis services for organisations needing clarity on authority, responsibility, workflow, and decision architecture before change begins.",
+		th: {
+			title: "Systems Diagnosis and Architecture",
+			summary: "วินิจฉัยระบบและออกแบบโครงสร้างการทำงาน",
+			intro: "สำหรับองค์กรที่ปัญหาไม่ได้อยู่แค่ขั้นตอนใดขั้นตอนหนึ่ง แต่เกิดจากโครงสร้างงาน อำนาจตัดสินใจ หน้าที่รับผิดชอบ และการไหลของข้อมูลที่ไม่เชื่อมกัน",
+			metaTitle: "Systems Diagnosis and Architecture | SE Ocean",
+			metaDescription: "ตรวจวิเคราะห์ระบบงาน โครงสร้างความรับผิดชอบ อำนาจตัดสินใจ และจุดติดขัด เพื่อให้เห็นสาเหตุเชิงโครงสร้างก่อนลงมือแก้",
+			problemTitle: "เมื่อควรใช้บริการนี้",
+			problem: "ผู้นำองค์กรแบกรับการตัดสินใจที่ควรกระจายออกไปในเชิงโครงสร้าง ทีมพึ่งพาการประชุมประสานงานซ้ำเพื่อให้งานเดินต่อได้ และการดำเนินงานจะคงเสถียรได้ก็ต่อเมื่อมีคนคอยแก้ไขระบบด้วยตนเอง",
+			entryPointsTitle: "มักเริ่มจาก",
+			entryPoints: [
+				"ผู้ก่อตั้งหรือผู้บริหารยังถูกพึ่งพาในการตัดสินใจมากเกินไป",
+				"การดำเนินงานต้องอาศัยการประสานงานด้วยมือเพื่อให้ระบบเดินหน้า",
+				"ทีมไม่สามารถระบุได้ว่าความรับผิดชอบในการตัดสินใจอยู่ที่ใคร",
+			],
+			outcomesTitle: "ผลลัพธ์ที่ควรได้",
+			outcomes: [
+				"จุดที่อำนาจตัดสินใจถูกวางผิดตำแหน่งในเชิงโครงสร้าง",
+				"ความรับผิดชอบที่ซ้อนทับ ขาดหาย หรือไม่สอดคล้องกับความเป็นจริง",
+				"วิธีที่การออกแบบ workflow ก่อให้เกิดแรงเสียดทาน ความล่าช้า และการส่งต่อที่ไม่จำเป็น",
+				"สิ่งที่ต้องสร้างเสถียรภาพก่อนจะเริ่มการเปลี่ยนแปลงในขั้นต่อไป",
+			],
+			scopeTitle: "สิ่งที่ SE Ocean ตรวจดู",
+			scope: [
+				"การจัดทำแผนผังอำนาจและความรับผิดชอบ",
+				"การทบทวนเส้นทางการตัดสินใจและ workflow",
+				"การวิเคราะห์ความไม่สอดคล้องในเชิงโครงสร้าง",
+				"ความเสี่ยงเบื้องต้นและลำดับความสำคัญในการออกแบบใหม่",
+			],
+			signalsTitle: "สัญญาณที่พบบ่อย",
+			signals: [
+				"ปัญหาจำนวนมากถูกส่งต่อมายังผู้ก่อตั้งหรือผู้บริหารระดับสูง",
+				"การประสานงานขึ้นอยู่กับการประชุมและการติดตามงานอย่างต่อเนื่อง",
+				"ทีมไม่สามารถอธิบายได้ว่าใครเป็นเจ้าของการตัดสินใจตั้งแต่ต้นจนจบ",
+				"โครงการเปลี่ยนแปลงหยุดชะงักซ้ำๆ โดยไม่มีสาเหตุชัดเจน",
+			],
+			subservicesTitle: "ขอบเขตบริการย่อย",
+			subservicesIntro: "การวินิจฉัยไม่จำเป็นต้องเริ่มเป็นโครงการเต็มรูปแบบ บริการเฉพาะด้านเหล่านี้สามารถใช้แยกเดี่ยวได้หากต้องการทบทวนเฉพาะจุด",
+			subservices: [
+				{
+					title: "ทบทวนแผนผังอำนาจ",
+					description: "ตรวจวิเคราะห์จุดที่อำนาจในนาม อำนาจในทางปฏิบัติ และภาระการตัดสินใจแยกออกจากกัน",
+					useCase: "ใช้เมื่อการตัดสินใจยังคงไหลกลับสู่ผู้นำระดับสูงแม้จะมีโครงสร้างทางการอยู่แล้ว",
+					deliverable: "แผนผังอำนาจพร้อมจุดขัดแย้งและความเสี่ยงในการส่งต่องาน",
+				},
+				{
+					title: "ตรวจสอบ Logic ของ Workflow",
+					description: "ทบทวนเส้นทางการดำเนินงานที่งาน การอนุมัติ และการจัดการข้อยกเว้นเดินผ่านในปัจจุบัน",
+					useCase: "ใช้เมื่อทีมรักษาการประสานงานด้วยการประชุม การติดตาม และการแทรกแซงด้วยตนเอง",
+					deliverable: "แผนผังข้อบกพร่องของ workflow พร้อมคอขวดเชิงโครงสร้างและจุดที่ไม่เสถียร",
+				},
+				{
+					title: "ประเมินความพร้อมเชิงโครงสร้าง",
+					description: "การทบทวนรูปแบบย่อก่อนเริ่มการเปลี่ยนแปลง ระบบอัตโนมัติ หรือการปรับโครงสร้าง",
+					useCase: "ใช้เมื่อองค์กรต้องการการตัดสินว่าควรเริ่มการเปลี่ยนแปลงในเวลานี้หรือไม่",
+					deliverable: "มุมมองความพร้อมพร้อมเส้นทางการดำเนินการที่แนะนำ",
+				},
+			],
+			diagramTitle: "แนวทางการทำงาน",
+			diagramIntro: "กระบวนการวินิจฉัยดำเนินจากอำนาจตัดสินใจ ผ่านความรับผิดชอบ เข้าสู่ workflow และสัญญาณที่มองเห็นได้",
+			ctaLabel: "เริ่มวินิจฉัยระบบ",
+		}
 	},
 	{
 		slug: "transformation",
@@ -189,16 +275,77 @@ export const services: ServiceDetail[] = [
 		diagramIntro:
 			"Transformation moves from structural diagnosis into redesigned authority, execution, and governance layers.",
 		diagramNodes: [
-			{ label: "Current State", tone: "neutral" },
-			{ label: "Authority Reset", tone: "primary" },
-			{ label: "Execution Design", tone: "neutral" },
-			{ label: "Governance", tone: "accent" },
+			{ label: "Current State", thLabel: "สถานะปัจจุบัน", tone: "neutral" },
+			{ label: "Authority Reset", thLabel: "รีเซ็ตอำนาจ", tone: "primary" },
+			{ label: "Execution Design", thLabel: "ออกแบบการดำเนินงาน", tone: "neutral" },
+			{ label: "Governance", thLabel: "การกำกับดูแล", tone: "accent" },
 		],
 		relatedServiceSlugs: ["diagnosis", "performance", "automation"],
 		ctaLabel: "Discuss Transformation Scope",
 		metaTitle: "Organisational Transformation Services",
 		metaDescription:
 			"Organisational transformation services for redesigning authority, execution, and accountability into a more coherent operating model.",
+		th: {
+			title: "Organisational Transformation",
+			summary: "ออกแบบการเปลี่ยนแปลงองค์กรให้มีโครงสร้างรองรับ",
+			intro: "การเปลี่ยนแปลงองค์กรไม่ควรเริ่มจากการปรับตำแหน่งหรือประกาศนโยบายใหม่โดยไม่มีโครงสร้างรองรับ ปัญหาสำคัญมักอยู่ที่บทบาท อำนาจตัดสินใจ ระบบงาน และลำดับความรับผิดชอบที่ยังไม่ชัด",
+			metaTitle: "Organisational Transformation | SE Ocean",
+			metaDescription: "ออกแบบการเปลี่ยนแปลงองค์กร โครงสร้างบทบาท อำนาจตัดสินใจ และ operating model ให้การเปลี่ยนแปลงไม่เพิ่มความสับสนให้ระบบ",
+			problemTitle: "เมื่อควรใช้บริการนี้",
+			problem: "องค์กรเข้าใจข้อบกพร่องของตนเองแล้ว แต่โครงสร้างยังคงกระจายอำนาจอย่างไม่เหมาะสม สร้างคอขวดการตัดสินใจ หรือทำให้การดำเนินงานยังพึ่งพาการแก้ปัญหาแบบไม่เป็นทางการ",
+			entryPointsTitle: "มักเริ่มจาก",
+			entryPoints: [
+				"ปัญหาที่รู้จักยังคงไม่ได้รับการแก้ไขหลังจากริเริ่มโครงการซ้ำหลายครั้ง",
+				"อำนาจอยู่ในชั้นที่ไม่ถูกต้องแม้จะมีโครงสร้างทางการแล้ว",
+				"การดำเนินงานยังคงพึ่งพาการแก้ปัญหาแบบไม่เป็นทางการ",
+			],
+			outcomesTitle: "ผลลัพธ์ที่ควรได้",
+			outcomes: [
+				"โครงสร้างอำนาจและความเป็นเจ้าของการตัดสินใจที่ชัดเจนขึ้น",
+				"ความสอดคล้องที่ดีขึ้นระหว่างบทบาทการดำเนินงานและความรับผิดชอบที่แท้จริง",
+				"การพึ่งพาการส่งต่อและการซ่อมแซมโดยผู้บริหารลดลง",
+				"รากฐานสำหรับระบบวัดผลและระบบอัตโนมัติในอนาคต",
+			],
+			scopeTitle: "สิ่งที่ SE Ocean ตรวจดู",
+			scope: [
+				"การออกแบบขอบเขตความรับผิดชอบใหม่",
+				"การปรับอำนาจให้สอดคล้องกันข้ามทีมหรือชั้น",
+				"การปรับโครงสร้าง operating model",
+				"การปรับแต่งสถาปัตยกรรมการดำเนินงานและการกำกับดูแล",
+			],
+			signalsTitle: "สัญญาณที่พบบ่อย",
+			signals: [
+				"องค์กรรู้ว่ามีอะไรผิดพลาดแต่ไม่สามารถนำโครงสร้างที่ดีกว่ามาใช้ได้",
+				"โครงการใหม่ล้มเหลวเพราะการออกแบบการดำเนินงานยังคงไม่เปลี่ยนแปลง",
+				"แผนภูมิทางการและอำนาจในทางปฏิบัติไม่สอดคล้องกัน",
+				"ผู้นำยังคงทำหน้าที่เป็นชั้นการตัดสินใจที่ซ่อนอยู่",
+			],
+			subservicesTitle: "ขอบเขตบริการย่อย",
+			subservicesIntro: "การเปลี่ยนแปลงองค์กรสามารถใช้ในหน่วยที่แคบกว่าได้ เมื่อองค์กรต้องการการออกแบบใหม่เพียงบางส่วนมากกว่าทั้งโครงการ",
+			subservices: [
+				{
+					title: "ออกแบบขอบเขตความรับผิดชอบใหม่",
+					description: "การปรับโครงสร้างขอบเขตบทบาทอย่างเจาะจงในจุดที่ความรับผิดชอบซ้อนทับหรือไม่ชัดเจน",
+					useCase: "ใช้เมื่อองค์กรมองเห็นแรงเสียดทานอย่างชัดเจน แต่ต้องการปรับเพียงชั้นหนึ่งของการออกแบบความรับผิดชอบก่อน",
+					deliverable: "สถาปัตยกรรมความรับผิดชอบที่ปรับปรุงใหม่สำหรับพื้นที่ที่ได้รับผลกระทบ",
+				},
+				{
+					title: "ปรับชั้นการตัดสินใจให้สอดคล้อง",
+					description: "การแทรกแซงที่มุ่งเน้นเฉพาะชั้นองค์กรที่การอนุมัติและการควบคุมบิดเบี้ยวไป",
+					useCase: "ใช้เมื่อการอนุมัติติดอยู่ที่ชั้นสูงเกินไป ต่ำเกินไป หรืออยู่ในฟังก์ชันที่ผิดโดยสิ้นเชิง",
+					deliverable: "โมเดลการวางอำนาจตัดสินใจพร้อมเกณฑ์การส่งต่อที่ปรับปรุงใหม่",
+				},
+				{
+					title: "ปรับ Operating Model",
+					description: "การออกแบบใหม่อย่างเจาะจงสำหรับหนึ่งหน่วยธุรกิจ โครงสร้างทีม หรือสายการดำเนินงาน",
+					useCase: "ใช้เมื่อพื้นที่ธุรกิจหนึ่งต้องการการออกแบบเชิงโครงสร้างใหม่โดยไม่ต้องเปิดโครงการทั้งบริษัท",
+					deliverable: "แผนผัง operating model ที่กำหนดขอบเขตไว้",
+				},
+			],
+			diagramTitle: "แนวทางการทำงาน",
+			diagramIntro: "การเปลี่ยนแปลงองค์กรดำเนินจากการวินิจฉัยเชิงโครงสร้างไปสู่ชั้นอำนาจ การดำเนินงาน และการกำกับดูแลที่ออกแบบใหม่",
+			ctaLabel: "ประเมินโครงสร้างการเปลี่ยนแปลง",
+		}
 	},
 	{
 		slug: "automation",
@@ -269,16 +416,77 @@ export const services: ServiceDetail[] = [
 		diagramIntro:
 			"Automation is treated as a controlled layer sitting on top of validated structural logic and governed exception paths.",
 		diagramNodes: [
-			{ label: "Validated Logic", tone: "primary" },
-			{ label: "Automation Layer", tone: "neutral" },
-			{ label: "Human Override", tone: "accent" },
-			{ label: "Audit Trail", tone: "neutral" },
+			{ label: "Validated Logic", thLabel: "Logic ที่ตรวจสอบแล้ว", tone: "primary" },
+			{ label: "Automation Layer", thLabel: "ชั้นระบบอัตโนมัติ", tone: "neutral" },
+			{ label: "Human Override", thLabel: "Override โดยมนุษย์", tone: "accent" },
+			{ label: "Audit Trail", thLabel: "บันทึกการตรวจสอบ", tone: "neutral" },
 		],
 		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],
 		ctaLabel: "Assess Automation Readiness",
 		metaTitle: "Automation Readiness and AI Governance Services",
 		metaDescription:
 			"Automation readiness and AI governance services for organisations that need structural clarity before implementing workflow automation.",
+		th: {
+			title: "AI Automation and System Implementation",
+			summary: "ออกแบบ AI และระบบอัตโนมัติบน workflow ที่ตรวจแล้ว",
+			intro: "AI และระบบอัตโนมัติไม่ควรถูกนำเข้าไปแก้ปัญหาแทนโครงสร้างที่ยังไม่ชัด หาก workflow ยังสับสน อำนาจตัดสินใจยังไม่ชัด หรือข้อมูลยังไม่พร้อม ระบบอัตโนมัติจะขยายความยุ่งเหยิงเดิมให้เร็วขึ้น",
+			metaTitle: "AI Automation and System Implementation | SE Ocean",
+			metaDescription: "ออกแบบ AI และระบบอัตโนมัติจาก workflow ที่ผ่านการตรวจสอบแล้ว เพื่อไม่ให้เทคโนโลยีถูกนำไปวางบนระบบงานที่ยังไม่ชัด",
+			problemTitle: "เมื่อควรใช้บริการนี้",
+			problem: "องค์กรต้องการนำระบบอัตโนมัติหรือ AI มาใช้ แต่ workflow อำนาจตัดสินใจ หรือ logic การดำเนินงานในปัจจุบันยังไม่เสถียรพอที่จะทำให้เป็นอัตโนมัติได้อย่างปลอดภัย",
+			entryPointsTitle: "มักเริ่มจาก",
+			entryPoints: [
+				"กำลังพูดถึงระบบอัตโนมัติก่อนที่ความเป็นเจ้าของจะชัดเจน",
+				"AI หรือเครื่องมือ workflow กำลังเพิ่มความสับสนมากขึ้น",
+				"Logic การอนุมัติและการ override ยังไม่ได้กำหนดอย่างถูกต้อง",
+			],
+			outcomesTitle: "ผลลัพธ์ที่ควรได้",
+			outcomes: [
+				"Logic ใดบ้างที่พร้อมสำหรับระบบอัตโนมัติในเชิงโครงสร้าง",
+				"ข้อบกพร่องใดที่ต้องอยู่นอกระบบอัตโนมัติจนกว่าจะได้รับการแก้ไข",
+				"เส้นทางการตัดสินใจอัตโนมัติควรถูกกำกับดูแลอย่างไร",
+				"จะหลีกเลี่ยงการขยายสมมติฐานองค์กรที่ผิดพลาดผ่านเทคโนโลยีได้อย่างไร",
+			],
+			scopeTitle: "สิ่งที่ SE Ocean ตรวจดู",
+			scope: [
+				"การทบทวนความพร้อมสำหรับระบบอัตโนมัติ",
+				"การตรวจสอบ logic การดำเนินงาน",
+				"การออกแบบสถาปัตยกรรม AI และ workflow",
+				"กฎการกำกับดูแลสำหรับเส้นทางการตัดสินใจอัตโนมัติ",
+			],
+			signalsTitle: "สัญญาณที่พบบ่อย",
+			signals: [
+				"การทดลองระบบอัตโนมัติสร้างความสับสนมากกว่าประสิทธิภาพ",
+				"ทีมพยายามทำให้งานที่ยังไม่มีนิยามชัดเจนเป็นอัตโนมัติ",
+				"ข้อมูล อำนาจ และความเป็นเจ้าของ workflow กระจายอยู่ในหลายฝ่ายมากเกินไป",
+				"ผู้นำคาดหวังให้เทคโนโลยีแก้ปัญหาเชิงโครงสร้าง",
+			],
+			subservicesTitle: "ขอบเขตบริการย่อย",
+			subservicesIntro: "ระบบอัตโนมัติสามารถใช้เป็นบริการที่ปรึกษาเฉพาะด้านได้โดยไม่ต้องเข้าสู่โครงการเปลี่ยนแปลงเต็มรูปแบบ",
+			subservices: [
+				{
+					title: "ทบทวนความพร้อมสำหรับระบบอัตโนมัติ",
+					description: "การประเมินอย่างเจาะจงว่า workflow หรือฟังก์ชันหนึ่งพร้อมสำหรับระบบอัตโนมัติในเชิงโครงสร้างหรือไม่",
+					useCase: "ใช้เมื่อทีมต้องการทำให้ workflow เป็นอัตโนมัติ แต่ต้องการคำตัดสินความพร้อมที่ชัดเจนก่อนลงทุนเพิ่มเติม",
+					deliverable: "คำตัดสินความพร้อมพร้อมปัญหาที่ขัดขวางและขั้นตอนต่อไป",
+				},
+				{
+					title: "ออกแบบ Decision Logic",
+					description: "การออกแบบเส้นทาง rule, override, การอนุมัติ และพฤติกรรมการส่งต่อในระบบอัตโนมัติอย่างเจาะจง",
+					useCase: "ใช้เมื่อระบบอัตโนมัติเป็นไปได้ในเชิงเทคนิค แต่ logic การกำกับดูแลยังไม่สมบูรณ์หรือยังเป็นที่ถกเถียง",
+					deliverable: "กรอบ decision logic สำหรับการนำไปใช้งาน",
+				},
+				{
+					title: "แผนผังการกำกับดูแล AI",
+					description: "การกำหนดการควบคุมโดยมนุษย์ ความโปร่งใสในการตรวจสอบ และการจัดการข้อยกเว้นรอบการใช้งาน AI",
+					useCase: "ใช้เมื่อ AI อยู่ระหว่างการพิจารณาและต้องกำหนดขอบเขตการควบคุมก่อนเปิดใช้งาน",
+					deliverable: "แผนผังการกำกับดูแลสำหรับการ deploy ที่ควบคุมได้",
+				},
+			],
+			diagramTitle: "แนวทางการทำงาน",
+			diagramIntro: "ระบบอัตโนมัติถูกมองเป็นชั้นที่ควบคุมได้ซึ่งวางอยู่บน logic เชิงโครงสร้างที่ตรวจสอบแล้วและเส้นทางข้อยกเว้นที่กำกับดูแลแล้ว",
+			ctaLabel: "ประเมินความพร้อมระบบอัตโนมัติ",
+		}
 	},
 	{
 		slug: "performance",
@@ -349,16 +557,77 @@ export const services: ServiceDetail[] = [
 		diagramIntro:
 			"Performance work links governance rhythm, accountability, and operating feedback into one stabilising system.",
 		diagramNodes: [
-			{ label: "Governance", tone: "primary" },
-			{ label: "Measurement", tone: "neutral" },
-			{ label: "Review Cadence", tone: "neutral" },
-			{ label: "Correction", tone: "accent" },
+			{ label: "Governance", thLabel: "การกำกับดูแล", tone: "primary" },
+			{ label: "Measurement", thLabel: "การวัดผล", tone: "neutral" },
+			{ label: "Review Cadence", thLabel: "รอบการทบทวน", tone: "neutral" },
+			{ label: "Correction", thLabel: "การแก้ไข", tone: "accent" },
 		],
 		relatedServiceSlugs: ["transformation", "automation", "diagnosis"],
 		ctaLabel: "Design Performance Architecture",
 		metaTitle: "Performance Governance Services",
 		metaDescription:
 			"Performance governance services for maintaining structural alignment after organisational redesign, automation, or growth.",
+		th: {
+			title: "Performance, Governance, and Decision Systems",
+			summary: "ออกแบบระบบวัดผล การกำกับดูแล และการตัดสินใจ",
+			intro: "ตัวชี้วัดที่ดีไม่ใช่แค่ตัวเลขที่รายงานได้ แต่ต้องเชื่อมกับความรับผิดชอบ อำนาจตัดสินใจ และการลงมือจริง หากระบบวัดผลไม่สัมพันธ์กับโครงสร้างงาน องค์กรจะเห็นข้อมูลมากขึ้นแต่ตัดสินใจได้ไม่ชัดขึ้น",
+			metaTitle: "Performance, Governance, and Decision Systems | SE Ocean",
+			metaDescription: "ออกแบบระบบวัดผล กำกับดูแล และติดตามการตัดสินใจ ให้ตัวชี้วัดเชื่อมกับความรับผิดชอบและการลงมือจริง",
+			problemTitle: "เมื่อควรใช้บริการนี้",
+			problem: "องค์กรเริ่มสร้างเสถียรภาพให้โครงสร้างแล้ว แต่ขาดวิธีที่เชื่อถือได้ในการรักษาความสอดคล้อง ติดตามคุณภาพการดำเนินงาน หรือป้องกันไม่ให้การกำกับดูแลถดถอยกลับสู่การควบคุมแบบไม่เป็นทางการ",
+			entryPointsTitle: "มักเริ่มจาก",
+			entryPoints: [
+				"ตัวชี้วัดมีอยู่แต่ไม่สัมพันธ์กับความรับผิดชอบที่แท้จริง",
+				"กิจวัตรการกำกับดูแลเป็นแบบตอบสนองแทนที่จะเป็นเชิงโครงสร้าง",
+				"การปรับปรุงเบื้องต้นจางหายไปเพราะวินัยไม่คงอยู่",
+			],
+			outcomesTitle: "ผลลัพธ์ที่ควรได้",
+			outcomes: [
+				"ระบบวัดผลที่เชื่อมกับความรับผิดชอบที่แท้จริง",
+				"กลไกการกำกับดูแลที่รองรับความสอดคล้องเชิงโครงสร้าง",
+				"รอบการทบทวนและเกณฑ์การส่งต่อที่ชัดเจนขึ้น",
+				"ความเสถียรระยะยาวขององค์กรที่ดีขึ้นหลังการออกแบบใหม่",
+			],
+			scopeTitle: "สิ่งที่ SE Ocean ตรวจดู",
+			scope: [
+				"การออกแบบการกำกับดูแล",
+				"สถาปัตยกรรมการวัดผลการดำเนินงาน",
+				"การออกแบบรอบการทบทวนและการส่งต่อ",
+				"กลไกเสถียรภาพสำหรับการดำเนินงานหลังการเปลี่ยนแปลง",
+			],
+			signalsTitle: "สัญญาณที่พบบ่อย",
+			signals: [
+				"KPI มีอยู่แต่ไม่สะท้อนความเป็นเจ้าของการดำเนินงานที่แท้จริง",
+				"การกำกับดูแลกลายเป็นแบบตอบสนองและขึ้นอยู่กับบุคลิกของคน",
+				"การปรับปรุงเชิงโครงสร้างจางหายไปหลังการนำไปใช้เบื้องต้น",
+				"การรายงานเพิ่มขึ้น แต่ความชัดเจนไม่เพิ่มขึ้น",
+			],
+			subservicesTitle: "ขอบเขตบริการย่อย",
+			subservicesIntro: "งานด้านวัดผลสามารถใช้เดี่ยวได้ในกรณีที่ต้องการการกำกับดูแล การวัดผล หรือวินัยการดำเนินงานเป็นหลัก",
+			subservices: [
+				{
+					title: "ออกแบบรอบการทบทวนการกำกับดูแล",
+					description: "การออกแบบใหม่อย่างเจาะจงของโครงสร้างการประชุม การทบทวน และการส่งต่อ",
+					useCase: "ใช้เมื่อการกำกับดูแลมีอยู่บนกระดาษแต่ไม่ใช่จังหวะการดำเนินงานที่เสถียร",
+					deliverable: "จังหวะการกำกับดูแลและโมเดลการทบทวนการตัดสินใจ",
+				},
+				{
+					title: "สถาปัตยกรรมตัวชี้วัดวัดผล",
+					description: "การมีส่วนร่วมที่แคบกว่าเพื่อสร้างการวัดผลใหม่รอบความรับผิดชอบที่แท้จริง",
+					useCase: "ใช้เมื่อ KPI มีอยู่แต่ยังแยกออกจากผู้ที่เป็นเจ้าของงานอย่างแท้จริง",
+					deliverable: "สถาปัตยกรรมตัวชี้วัดที่ผูกกับความรับผิดชอบเชิงโครงสร้าง",
+				},
+				{
+					title: "กลไกควบคุมเสถียรภาพ",
+					description: "การออกแบบกลไกควบคุมอย่างเจาะจงเพื่อรักษาความสอดคล้องหลังการออกแบบใหม่หรือระบบอัตโนมัติ",
+					useCase: "ใช้เมื่อการปรับปรุงก่อนหน้าจางหายเพราะไม่มีชั้นควบคุมยึดไว้",
+					deliverable: "กรอบการควบคุมและโครงสร้างการติดตาม",
+				},
+			],
+			diagramTitle: "แนวทางการทำงาน",
+			diagramIntro: "งานด้านวัดผลเชื่อมโยงจังหวะการกำกับดูแล ความรับผิดชอบ และผลสะท้อนกลับการดำเนินงานเป็นระบบเสริมเสถียรภาพเดียว",
+			ctaLabel: "ตรวจระบบวัดผลและการตัดสินใจ",
+		}
 	},
 	{
 		slug: "intervention",
@@ -429,16 +698,77 @@ export const services: ServiceDetail[] = [
 		diagramIntro:
 			"Intervention compresses structural triage, authority clarification, and stabilisation into a rapid operating sequence.",
 		diagramNodes: [
-			{ label: "Breakdown", tone: "accent" },
-			{ label: "Triage", tone: "primary" },
-			{ label: "Authority Reset", tone: "neutral" },
-			{ label: "Stabilisation", tone: "neutral" },
+			{ label: "Breakdown", thLabel: "ความล้มเหลว", tone: "accent" },
+			{ label: "Triage", thLabel: "Triage", tone: "primary" },
+			{ label: "Authority Reset", thLabel: "รีเซ็ตอำนาจ", tone: "neutral" },
+			{ label: "Stabilisation", thLabel: "การสร้างเสถียรภาพ", tone: "neutral" },
 		],
 		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],
 		ctaLabel: "Request Immediate Review",
 		metaTitle: "Structural Intervention Services",
 		metaDescription:
 			"Structural intervention services for unstable organisations that require urgent authority clarification, triage, and stabilisation.",
+		th: {
+			title: "Structural Intervention and Chaos Resolution",
+			summary: "แทรกแซงโครงสร้างและคลี่คลายภาวะติดขัด",
+			intro: "บางปัญหาไม่สามารถแก้ได้ด้วยการประชุมเพิ่ม คนเพิ่ม หรือเครื่องมือเพิ่ม เพราะปัญหาอยู่ที่โครงสร้างการตัดสินใจ การส่งต่องาน และอำนาจที่ไม่สัมพันธ์กับความรับผิดชอบ",
+			metaTitle: "Structural Intervention and Chaos Resolution | SE Ocean",
+			metaDescription: "ตรวจประเมินภาวะติดขัดเชิงโครงสร้าง ความขัดแย้งของ decision flow และคอขวดที่ทำให้องค์กรเดินต่อไม่ได้อย่างเป็นระบบ",
+			problemTitle: "เมื่อควรใช้บริการนี้",
+			problem: "องค์กรไม่เสถียรแล้ว การตัดสินใจถูกบล็อก อำนาจถูกโต้แย้ง การดำเนินงานกำลังพังทลาย หรือแรงกดดันในการเปลี่ยนแปลงเกินกว่าโครงสร้างจะรองรับได้",
+			entryPointsTitle: "มักเริ่มจาก",
+			entryPoints: [
+				"ความล้มเหลวในการดำเนินงานมองเห็นได้แล้ว",
+				"อำนาจถูกโต้แย้งในสถานการณ์ที่มีแรงกดดันสูง",
+				"องค์กรต้องการการสร้างเสถียรภาพอย่างรวดเร็วก่อนการออกแบบใหม่",
+			],
+			outcomesTitle: "ผลลัพธ์ที่ควรได้",
+			outcomes: [
+				"ลำดับความสำคัญในการสร้างเสถียรภาพเชิงโครงสร้างทันที",
+				"การชี้แจงอำนาจการตัดสินใจที่สำคัญ",
+				"ลดความวุ่นวายในการส่งต่อและความไม่แน่นอนในการดำเนินงาน",
+				"เส้นทางที่เป็นไปได้กลับสู่การวินิจฉัยและการออกแบบใหม่",
+			],
+			scopeTitle: "สิ่งที่ SE Ocean ตรวจดู",
+			scope: [
+				"การประเมินสภาวะข้อยกเว้น",
+				"การ triage อำนาจที่สำคัญ",
+				"การจัดลำดับการสร้างเสถียรภาพ",
+				"มาตรการควบคุมเชิงโครงสร้างทันที",
+			],
+			signalsTitle: "สัญญาณที่พบบ่อย",
+			signals: [
+				"ความล้มเหลวในการดำเนินงานมองเห็นได้แล้ว",
+				"ผู้นำไม่สามารถระบุได้ว่าชั้นใดถืออำนาจ",
+				"ทีมทำงานหลีกเลี่ยงโครงสร้างเพื่อรักษาองค์กรให้ดำเนินงานต่อไปได้",
+				"มีแรงกดดันการเปลี่ยนแปลงเร่งด่วนโดยไม่มีฐานการดำเนินงานที่เสถียร",
+			],
+			subservicesTitle: "ขอบเขตบริการย่อย",
+			subservicesIntro: "การแทรกแซงสามารถใช้ในรูปแบบฉุกเฉินที่แคบกว่าได้ เมื่อองค์กรต้องการ triage เชิงโครงสร้างทันทีเท่านั้น",
+			subservices: [
+				{
+					title: "Triage สภาวะข้อยกเว้น",
+					description: "การประเมินอย่างรวดเร็วว่าความล้มเหลวเชิงโครงสร้างกำลังสร้างความเสี่ยงในการดำเนินงานสูงสุดที่จุดใด",
+					useCase: "ใช้เมื่อองค์กรอยู่ในสภาวะไม่เสถียรที่มองเห็นได้แล้วและไม่สามารถรอรอบการวินิจฉัยเต็มรูปแบบ",
+					deliverable: "มุมมอง triage ฉุกเฉินพร้อมลำดับการสร้างเสถียรภาพอันดับแรก",
+				},
+				{
+					title: "ชี้แจงอำนาจที่สำคัญ",
+					description: "การแทรกแซงเฉพาะด้านเพื่อกำหนดอำนาจการตัดสินใจทันทีในสภาพแวดล้อมที่มีการโต้แย้ง",
+					useCase: "ใช้เมื่องานเร่งด่วนถูกบล็อกเพราะไม่มีใครระบุได้ว่าใครมีสิทธิ์ตัดสินใจตอนนี้",
+					deliverable: "โครงสร้างอำนาจชั่วคราวสำหรับการสร้างเสถียรภาพ",
+				},
+				{
+					title: "เส้นทางการสร้างเสถียรภาพ",
+					description: "โครงการที่แคบกว่าที่กำหนดวิธีที่องค์กรเคลื่อนจากการหยุดชะงักไปสู่การวินิจฉัยที่มีการควบคุม",
+					useCase: "ใช้เมื่อต้องการการควบคุมอย่างรวดเร็วก่อน โดยมีสะพานที่ชัดเจนกลับไปสู่การทบทวนที่มีโครงสร้าง",
+					deliverable: "เส้นทางการควบคุมและการฟื้นตัวระยะสั้น",
+				},
+			],
+			diagramTitle: "แนวทางการทำงาน",
+			diagramIntro: "การแทรกแซงบีบ triage เชิงโครงสร้าง การชี้แจงอำนาจ และการสร้างเสถียรภาพให้เป็นลำดับการดำเนินงานที่รวดเร็ว",
+			ctaLabel: "ประเมินจุดติดขัดเชิงโครงสร้าง",
+		}
 	},
 ];
 

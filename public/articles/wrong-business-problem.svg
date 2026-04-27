@@ -1,0 +1,29 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F7F2EA"/>
+  <path d="M0 0H1200V630H0V0Z" fill="url(#grid)"/>
+  <rect x="92" y="90" width="1016" height="450" rx="18" fill="#FFFDF8" stroke="#D9CFC1"/>
+  <text x="130" y="155" fill="#1B1712" font-family="Arial, sans-serif" font-size="34" font-weight="700">Wrong Fix Map</text>
+  <text x="130" y="196" fill="#6F675C" font-family="Arial, sans-serif" font-size="20">แยกอาการออกจากสาเหตุจริงก่อนเลือกทางแก้</text>
+  <g font-family="Arial, sans-serif">
+    <rect x="138" y="270" width="220" height="96" rx="12" fill="#FFE7DA" stroke="#D88B67"/>
+    <text x="170" y="315" fill="#542C1C" font-size="24" font-weight="700">Symptom</text>
+    <text x="170" y="344" fill="#7A4A37" font-size="17">อาการที่เห็น</text>
+    <path d="M382 318H505" stroke="#A59B8F" stroke-width="3"/>
+    <path d="M505 318L489 307V329L505 318Z" fill="#A59B8F"/>
+    <rect x="530" y="270" width="220" height="96" rx="12" fill="#E8F1EF" stroke="#7BA79C"/>
+    <text x="562" y="315" fill="#264B43" font-size="24" font-weight="700">Middle Cause</text>
+    <text x="562" y="344" fill="#466A62" font-size="17">สาเหตุชั้นกลาง</text>
+    <path d="M774 318H897" stroke="#A59B8F" stroke-width="3"/>
+    <path d="M897 318L881 307V329L897 318Z" fill="#A59B8F"/>
+    <rect x="922" y="270" width="146" height="96" rx="12" fill="#1B1712"/>
+    <text x="954" y="315" fill="#FFFDF8" font-size="24" font-weight="700">Root</text>
+    <text x="954" y="344" fill="#DCCFC0" font-size="17">โครงสร้าง</text>
+    <rect x="188" y="420" width="824" height="46" rx="23" fill="#F3E8DC" stroke="#D9CFC1"/>
+    <text x="235" y="450" fill="#4C4034" font-size="18">authority · responsibility · workflow · decision logic</text>
+  </g>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" stroke="#E6DDD1" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>

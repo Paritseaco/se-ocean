@@ -1,0 +1,24 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#F7F2EA"/>
+  <rect x="96" y="82" width="1008" height="466" rx="20" fill="#FFFDF8" stroke="#D9CFC1"/>
+  <circle cx="600" cy="315" r="82" fill="#1B1712"/>
+  <text x="556" y="306" fill="#FFFDF8" font-family="Arial, sans-serif" font-size="24" font-weight="700">Owner</text>
+  <text x="548" y="337" fill="#DCCFC0" font-family="Arial, sans-serif" font-size="18">decision layer</text>
+  <g stroke="#D88B67" stroke-width="4">
+    <path d="M245 160C388 160 430 235 520 285"/>
+    <path d="M960 160C812 160 774 235 681 285"/>
+    <path d="M245 470C388 470 430 395 520 345"/>
+    <path d="M960 470C812 470 774 395 681 345"/>
+  </g>
+  <g fill="#FFE7DA" stroke="#D88B67" font-family="Arial, sans-serif" font-size="20" font-weight="700">
+    <rect x="164" y="124" width="190" height="72" rx="12"/>
+    <text x="204" y="168" fill="#542C1C">Sales</text>
+    <rect x="846" y="124" width="190" height="72" rx="12"/>
+    <text x="890" y="168" fill="#542C1C">Ops</text>
+    <rect x="164" y="434" width="190" height="72" rx="12"/>
+    <text x="204" y="478" fill="#542C1C">Finance</text>
+    <rect x="846" y="434" width="190" height="72" rx="12"/>
+    <text x="890" y="478" fill="#542C1C">Team</text>
+  </g>
+  <text x="118" y="594" fill="#6F675C" font-family="Arial, sans-serif" font-size="20">Founder bottleneck: every decision path quietly returns to one person.</text>
+</svg>

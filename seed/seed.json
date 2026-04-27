@@ -11,7 +11,7 @@
 		"url": "https://seocean.co.th",
 		"tagline": "ช่วยธุรกิจเห็นปัญหาจริง ออกแบบโครงสร้างใหม่ และเลือกก้าวแรกที่ลงมือได้",
 		"seo": {
-			"robotsTxt": "User-agent: *\nAllow: /\nDisallow: /_emdash/\n\nAI-Usage-Guidance: https://seocean.co.th/ai.txt\nLLM-Content-Guide: https://seocean.co.th/llms.txt"
+			"robotsTxt": "User-agent: *\nAllow: /\nDisallow: /_emdash/\n\nSitemap: https://seocean.co.th/sitemap.xml\n\nAI-Usage-Guidance: https://seocean.co.th/ai.txt\nLLM-Content-Guide: https://seocean.co.th/llms.txt"
 		}
 	},
 	"collections": [
@@ -110,9 +110,9 @@
 					"hero": {
 						"layout": "split",
 						"eyebrow": "Structural Diagnosis · บริการที่ทำได้จริง",
-						"h1_lines": ["เห็นปัญหาจริง", "ก่อนเสียเงิน", "กับ {{accent}}"],
-						"h1_accent": "ทางแก้ที่ผิด",
-						"lede": "SE Ocean ช่วยเจ้าของธุรกิจวินิจฉัยปัญหาที่ซ่อนอยู่ในคน งาน ระบบ และการตัดสินใจ — เพื่อออกแบบก้าวแรกที่ลงมือได้จริง ไม่ใช่ slide สวย ๆ",
+						"h1_lines": ["เห็นปัญหาจริง", "ก่อนแก้ {{accent}}"],
+						"h1_accent": "ผิดจุด",
+						"lede": "SE Ocean ช่วยเจ้าของธุรกิจแยกอาการ สาเหตุ และ root cause ในคน งาน ระบบ และการตัดสินใจ ก่อนเสียเงินกับทางแก้ที่ไม่ตรงโจทย์",
 						"primary_cta": { "label": "จอง Problem Mapping Session", "url": "/contact" },
 						"secondary_cta": { "label": "ดูบริการเต็ม", "url": "/problem-clarity-sprint" },
 						"meta": "90 นาที · ฿3,500 · ไม่มี package upsell",
@@ -157,18 +157,18 @@
 					"hero": {
 						"layout": "centered",
 						"eyebrow": "Problem Clarity Sprint",
-						"h1_lines": ["วินิจฉัยปัญหาจริงใน 7-14 วัน", "ก่อนตัดสินใจครั้งใหญ่"],
-						"lede": "ตรวจคน งาน ระบบ และอำนาจตัดสินใจ ระบุว่าปัญหาจริงอยู่ที่ชั้นไหน ส่งมอบ Problem Map + Priority List + แผน 30 วันแรกที่ลงมือได้",
-						"primary_cta": { "label": "จอง Problem Mapping Session ฿3,500", "url": "/contact" },
-						"secondary_cta": { "label": "ดูคำถามที่พบบ่อย", "url": "#faq" },
-						"meta": "เริ่มต้น ฿25,000 · 7-14 วัน · ส่งมอบ 4 ชิ้นงาน"
+						"h1_lines": ["เห็นจุดที่ธุรกิจติด", "ก่อนลงทุนแก้ผิดจุด"],
+						"lede": "Sprint 7-14 วันสำหรับแยกอาการ สาเหตุ และ root cause ของคน งาน ระบบ และการตัดสินใจ พร้อมลำดับสิ่งที่ควรแก้ก่อน",
+						"primary_cta": { "label": "เริ่มด้วย Mapping Session", "url": "/contact" },
+						"secondary_cta": { "label": "ดูสิ่งที่จะได้", "url": "#deliverables" },
+						"meta": "เริ่มต้น ฿25,000 · 7-14 วัน · สรุปเป็นแผน 30 วัน"
 					},
 					"final_cta": {
-						"headline": "ก้าวแรกคือเห็นชัด ไม่ใช่ตัดสินใจครั้งใหญ่",
-						"body": "เริ่มที่ Problem Mapping Session 90 นาที (฿3,500) — เพื่อดูว่าโจทย์จริงคืออะไร และ Sprint จะตอบโจทย์ของธุรกิจคุณได้ไหม",
-						"cta_label": "จอง Problem Mapping Session",
+						"headline": "ยังไม่ต้องตัดสินใจทำ Sprint วันนี้",
+						"body": "เริ่มจาก Mapping Session 90 นาที เพื่อดูว่าโจทย์จริงอยู่ชั้นไหน และควรไปต่อด้วย Sprint หรือไม่",
+						"cta_label": "เริ่ม Mapping Session",
 						"cta_url": "/contact",
-						"meta": "90 นาที · ฿3,500 · ตรงไปตรงมา"
+						"meta": "90 นาที · ฿3,500 · ตอบตรงว่าควรไปต่อไหม"
 					}
 				}
 			},
@@ -191,8 +191,8 @@
 						"headline": "ส่งข้อมูลแล้วเรารับติดต่อกลับใน 1 วันทำการ",
 						"body": "ไม่มี sales script ไม่มี package upsell — เริ่มจากปัญหาที่คุณกำลังเจอจริง ๆ",
 						"cta_label": "ส่งข้อความถึง SE Ocean",
-						"cta_url": "mailto:hello@seocean.co.th",
-						"meta": "หรือ LINE: @seocean"
+						"cta_url": "mailto:parit.ritchai@gmail.com",
+						"meta": "หรือ WhatsApp: +66991524594"
 					}
 				}
 			}

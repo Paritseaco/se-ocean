@@ -75,11 +75,10 @@ const alternateLinks = [
 ].filter(Boolean) as { lang: string; href: string }[];
 
 const navLinksTH = [
-	{ href: "/problem-clarity-sprint", label: "บริการ" },
-	{ href: "/blog", label: "บทความ" },
-	{ href: "/#process", label: "กระบวนการ" },
-	{ href: "/#fit", label: "เหมาะกับใคร" },
-	{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
+	{ href: "/", label: "หน้าแรก" },
+	{ href: "/problem-clarity-sprint", label: "บริการหลัก" },
+	{ href: "/single-decision-authority", label: "หลักการทำงาน" },
+	{ href: "/contact", label: "ติดต่อ" },
 ];
 const navLinksEN = [
 	{ href: "/en/diagnosis", label: "Services" },
@@ -96,9 +95,11 @@ const footerGroupsTH = [
 		title: "บริการ",
 		links: [
 			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
-			{ href: "/contact", label: "Problem Mapping Session" },
-			{ href: "/blog", label: "บทความ" },
-			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
+			{ href: "/diagnosis", label: "วินิจฉัยระบบและโครงสร้าง" },
+			{ href: "/transformation", label: "เปลี่ยนแปลงองค์กร" },
+			{ href: "/automation", label: "AI และระบบอัตโนมัติ" },
+			{ href: "/performance", label: "ระบบวัดผลและการตัดสินใจ" },
+			{ href: "/intervention", label: "แทรกแซงโครงสร้าง" },
 		],
 	},
 	{
@@ -110,12 +111,11 @@ const footerGroupsTH = [
 		],
 	},
 	{
-		title: "หลักคิด",
+		title: "หลักการทำงาน",
 		links: [
 			{ href: "/single-decision-authority", label: "Single-Decision Authority" },
 			{ href: "/problem-clarity-sprint#process", label: "เห็นก่อน ค่อยแก้" },
 			{ href: "/problem-clarity-sprint#deliverables", label: "สิ่งที่คุณจะได้" },
-			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
 		],
 	},
 ];
