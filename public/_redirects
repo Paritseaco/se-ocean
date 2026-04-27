@@ -1,7 +1,11 @@
 # Trailing-slash normalisation for Thai service pages
-/approach/         /approach          301
-/diagnosis/        /diagnosis         301
-/automation/       /automation        301
-/transformation/   /transformation    301
-/performance/      /performance       301
-/intervention/     /intervention      301
+/diagnosis/                   /diagnosis                   301
+/automation/                  /automation                  301
+/transformation/              /transformation              301
+/performance/                 /performance                 301
+/intervention/                /intervention                301
+/single-decision-authority/   /single-decision-authority   301
+
+# /approach has no Thai page — forward to English version
+/approach                     /en/approach                 301
+/approach/                    /en/approach                 301
