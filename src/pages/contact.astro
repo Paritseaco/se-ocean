@@ -34,14 +34,16 @@ const contactStructuredData = {
 	description="ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน"
 	structuredData={contactStructuredData}
 >
-	<section class="contact-hero section">
-		<div class="container hero-grid">
-			<div class="hero-copy">
+	<section class="contact-section section">
+		<div class="container contact-grid">
+
+			<!-- ── Left: copy + contact methods ────────────────── -->
+			<div class="contact-left">
 				<div class="hero-eyebrow">
-					<span class="hero-eyebrow-dot" aria-hidden="true"></span>
+					<span class="eyebrow-dot" aria-hidden="true"></span>
 					<span>ติดต่อ SE Ocean</span>
 				</div>
-				<h1 class="contact-h1">ส่งบริบทปัญหา<br />หรือเลือกช่องทางติดต่อ</h1>
+				<h1>ส่งบริบทปัญหา<br />หรือจอง session แรก</h1>
 				<p class="hero-lede">
 					ถ้ายังไม่แน่ใจว่าควรเริ่มอย่างไร สามารถส่งรายละเอียดเบื้องต้น
 					หรือจอง Problem Mapping Session เพื่ออ่านสถานการณ์ร่วมกันก่อน
@@ -50,11 +52,8 @@ const contactStructuredData = {
 					ส่งข้อมูลเบื้องต้นเกี่ยวกับอาการที่เห็น จุดที่ติดขัด และสิ่งที่ลองแก้มาแล้ว
 					เพื่อให้การสนทนาเริ่มจากสภาพจริง ไม่ใช่ brief ที่สมบูรณ์แบบ
 				</p>
-			</div>
 
-			<aside class="contact-methods-card" aria-labelledby="contact-methods-heading">
-				<p class="eyebrow-label" id="contact-methods-heading">ช่องทางติดต่อ</p>
-				<div class="contact-links">
+				<div class="contact-links" aria-label="ช่องทางติดต่อ">
 					<a href={contactEmailHref} class="contact-link">
 						<span class="contact-link-label">อีเมล</span>
 						<span class="contact-link-value">{CONTACT_EMAIL}</span>
@@ -63,121 +62,90 @@ const contactStructuredData = {
 						<span class="contact-link-label">WhatsApp</span>
 						<span class="contact-link-value">+66 99 152 4594</span>
 					</a>
-					<a href="#booking" class="contact-link">
-						<span class="contact-link-label">จอง</span>
-						<span class="contact-link-value">Problem Mapping Session</span>
-					</a>
 				</div>
+			</div>
 
-				<div class="mapping-info">
-					<p class="eyebrow-label">Problem Mapping Session</p>
-					<dl class="session-meta">
-						<div>
-							<dt>ความยาว</dt>
-							<dd>90 นาที</dd>
-						</div>
-						<div>
-							<dt>ค่าใช้จ่าย</dt>
-							<dd>฿3,500</dd>
-						</div>
-						<div>
-							<dt>ภาษา</dt>
-							<dd>ไทย / English</dd>
-						</div>
-						<div>
-							<dt>รูปแบบ</dt>
-							<dd>วิดีโอคอล</dd>
-						</div>
-					</dl>
-					<a href="#booking" class="btn btn-primary book-btn">จองเวลา</a>
-				</div>
-			</aside>
-		</div>
-	</section>
-
-	{/* Cal.com booking embed */}
-	<section id="booking" class="booking-section section">
-		<div class="container booking-grid">
-			<div class="booking-side">
-				<p class="eyebrow-label">จอง Problem Mapping Session</p>
-				<h2>เลือกเวลาที่สะดวก<br />ผ่าน Cal.com</h2>
+			<!-- ── Right: booking card ───────────────────────────── -->
+			<aside class="booking-card" aria-labelledby="booking-heading">
+				<div class="booking-kicker">Problem Mapping Session</div>
+				<h2 id="booking-heading">เลือกเวลาที่สะดวก</h2>
 				<p class="booking-lede">
-					90 นาที · ฿3,500 — สำหรับธุรกิจที่อยากเห็นโจทย์ให้ชัด ก่อนเสียเงินกับทางแก้ที่ผิด
+					Session แรกเพื่ออ่านสถานการณ์ แยกอาการออกจากสาเหตุ และระบุทิศทางต่อไป
 				</p>
 
-				<div class="other-options">
-					<p class="eyebrow-label">ต้องการบริการอื่น?</p>
-					<a href="/start" class="link-arrow">ดูตัวเลือกทั้งหมดสำหรับเริ่มต้น</a>
-				</div>
-			</div>
+				<dl class="session-meta">
+					<div>
+						<dt>ความยาว</dt>
+						<dd>90 นาที</dd>
+					</div>
+					<div>
+						<dt>ค่าใช้จ่าย</dt>
+						<dd>฿3,500</dd>
+					</div>
+					<div>
+						<dt>ภาษา</dt>
+						<dd>ไทย / English</dd>
+					</div>
+					<div>
+						<dt>รูปแบบ</dt>
+						<dd>วิดีโอคอล</dd>
+					</div>
+				</dl>
 
-			<div class="booking-frame">
-				<div class="booking-top">
-					<p>หรือเปิดเต็มหน้าจอ</p>
-					<a href={calcomUrl} class="btn btn-secondary" target="_blank" rel="noreferrer">
-						เปิด Cal.com
+				<button
+					class="btn btn-primary btn-lg book-btn"
+					data-cal-link="parit/diagnostic"
+					data-cal-namespace="diagnostic"
+					data-cal-config='{"layout":"month_view"}'
+				>
+					จองเวลา Problem Mapping Session →
+				</button>
+
+				<p class="book-alt">
+					หรือ
+					<a href={calcomUrl} target="_blank" rel="noreferrer" class="book-alt-link">
+						เปิด Cal.com โดยตรง
 					</a>
-				</div>
-				<div class="booking-shell">
-					<div id="my-cal-inline-diagnostic" class="booking-inline"></div>
-				</div>
-			</div>
+				</p>
+			</aside>
+
 		</div>
 	</section>
 
+	<!-- Cal.com popup (loads only when button is clicked) -->
 	<script is:inline type="text/javascript">
 		(function (C, A, L) {
-			let p = function (a, ar) {
-				a.q.push(ar);
-			};
+			let p = function (a, ar) { a.q.push(ar); };
 			let d = C.document;
-			C.Cal =
-				C.Cal ||
-				function () {
-					let cal = C.Cal;
-					let ar = arguments;
-					if (!cal.loaded) {
-						cal.ns = {};
-						cal.q = cal.q || [];
-						d.head.appendChild(d.createElement("script")).src = A;
-						cal.loaded = true;
-					}
-					if (ar[0] === L) {
-						const api = function () {
-							p(api, arguments);
-						};
-						const namespace = ar[1];
-						api.q = api.q || [];
-						if (typeof namespace === "string") {
-							cal.ns[namespace] = cal.ns[namespace] || api;
-							p(cal.ns[namespace], ar);
-							p(cal, ["initNamespace", namespace]);
-						} else {
-							p(cal, ar);
-						}
-						return;
-					}
-					p(cal, ar);
-				};
+			C.Cal = C.Cal || function () {
+				let cal = C.Cal;
+				let ar = arguments;
+				if (!cal.loaded) {
+					cal.ns = {};
+					cal.q = cal.q || [];
+					d.head.appendChild(d.createElement("script")).src = A;
+					cal.loaded = true;
+				}
+				if (ar[0] === L) {
+					const api = function () { p(api, arguments); };
+					const namespace = ar[1];
+					api.q = api.q || [];
+					if (typeof namespace === "string") {
+						cal.ns[namespace] = cal.ns[namespace] || api;
+						p(cal.ns[namespace], ar);
+						p(cal, ["initNamespace", namespace]);
+					} else p(cal, ar);
+					return;
+				}
+				p(cal, ar);
+			};
 		})(window, "https://app.cal.com/embed/embed.js", "init");
 
-		window.Cal("init", "diagnostic", { origin: "https://app.cal.com" });
-		window.Cal.ns.diagnostic("inline", {
-			elementOrSelector: "#my-cal-inline-diagnostic",
-			config: {
-				layout: "month_view",
-				useSlotsViewOnSmallScreen: true,
-			},
-			calLink: "parit/diagnostic",
-		});
-		window.Cal.ns.diagnostic("ui", {
+		Cal("init", "diagnostic", { origin: "https://app.cal.com" });
+		Cal.ns.diagnostic("ui", {
 			cssVarsPerTheme: {
-				light: {
-					"cal-brand": "#635BFF",
-				},
-				dark: {
-					"cal-brand": "#635BFF",
-				},
+				light: { "cal-brand": "#635BFF" },
+				dark:  { "cal-brand": "#635BFF" },
 			},
 			hideEventTypeDetails: false,
 			layout: "month_view",
@@ -186,21 +154,22 @@ const contactStructuredData = {
 </Base>
 
 <style>
-	.contact-hero {
+	.contact-section {
 		padding-top: clamp(3rem, 6vw, 5rem);
-		padding-bottom: clamp(2.5rem, 5vw, 4rem);
+		padding-bottom: clamp(3.5rem, 7vw, 6rem);
 	}
 
-	.hero-grid {
+	.contact-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-		gap: clamp(2.5rem, 5vw, 4.5rem);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: clamp(3rem, 6vw, 5rem);
 		align-items: start;
 	}
 
-	.hero-copy {
+	/* ── Left column ───────────────────────────────────────────── */
+	.contact-left {
 		display: grid;
-		gap: 1.2rem;
+		gap: 1.25rem;
 		align-content: start;
 	}
 
@@ -217,17 +186,18 @@ const contactStructuredData = {
 		width: fit-content;
 	}
 
-	.hero-eyebrow-dot {
+	.eyebrow-dot {
 		width: 0.4rem;
 		height: 0.4rem;
 		border-radius: 999px;
 		background: var(--brand);
+		flex-shrink: 0;
 	}
 
-	.contact-h1 {
-		font-size: clamp(32px, 5vw, 44px);
-		line-height: 1.1;
-		letter-spacing: 0;
+	.contact-left h1 {
+		font-size: clamp(2rem, 4.5vw, 2.8rem);
+		line-height: 1.12;
+		letter-spacing: -0.02em;
 		margin: 0;
 	}
 
@@ -235,56 +205,49 @@ const contactStructuredData = {
 		font-size: 1.05rem;
 		line-height: 1.75;
 		color: var(--ink-2);
-		max-width: 32rem;
+		max-width: 34rem;
 		margin: 0;
 	}
 
 	.inquiry-note {
 		font-size: 0.88rem;
 		line-height: 1.7;
-		color: var(--ink-3, var(--ink-soft));
-		max-width: 32rem;
+		color: var(--ink-3);
+		max-width: 34rem;
 		margin: 0;
-		padding: 0.85rem 1rem;
+		padding: 0.9rem 1rem;
 		border-left: 2px solid var(--line);
-	}
-
-	.eyebrow-label {
-		font-size: 0.82rem;
-		font-weight: 500;
-		color: var(--brand);
-		margin: 0;
-	}
-
-	/* Contact methods card */
-	.contact-methods-card {
 		background: var(--bg-soft);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
-		padding: 1.5rem;
-		display: grid;
-		gap: 1.5rem;
-		align-self: start;
+		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 	}
 
 	.contact-links {
 		display: grid;
 		gap: 0;
-		margin-top: 0.75rem;
+		margin-top: 0.5rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
 	}
 
 	.contact-link {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
-		padding: 0.7rem 0;
-		border-top: 0.5px solid var(--line);
+		gap: 1rem;
+		padding: 0.9rem 1.25rem;
+		border-bottom: 1px solid var(--line);
 		text-decoration: none;
-		transition: color var(--transition-fast);
+		color: inherit;
+		background: var(--bg);
+		transition: background var(--transition-fast);
 	}
 
 	.contact-link:last-child {
-		border-bottom: 0.5px solid var(--line);
+		border-bottom: none;
+	}
+
+	.contact-link:hover {
+		background: var(--bg-soft);
 	}
 
 	.contact-link:hover .contact-link-value {
@@ -293,47 +256,89 @@ const contactStructuredData = {
 
 	.contact-link-label {
 		font-size: 0.78rem;
-		font-weight: 500;
-		color: var(--ink-3, var(--ink-soft));
-		min-width: 4rem;
+		font-weight: 600;
+		color: var(--ink-3);
+		min-width: 4.5rem;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
 	}
 
 	.contact-link-value {
-		font-size: 0.9rem;
+		font-size: 0.95rem;
 		color: var(--ink);
 		transition: color var(--transition-fast);
 	}
 
-	/* Session meta block */
-	.mapping-info {
+	/* ── Right column — booking card ───────────────────────────── */
+	.booking-card {
+		background: var(--bg);
+		border: 1px solid var(--line);
+		border-top: 3px solid var(--brand);
+		border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+		padding: clamp(1.75rem, 3vw, 2.5rem);
 		display: grid;
-		gap: 1rem;
+		gap: 1.25rem;
+		align-content: start;
+		box-shadow: var(--shadow-card);
+	}
+
+	.booking-kicker {
+		font-size: 0.78rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--brand);
+	}
+
+	.booking-card h2 {
+		font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+		letter-spacing: -0.015em;
+		margin: 0;
+	}
+
+	.booking-lede {
+		font-size: 0.98rem;
+		line-height: 1.7;
+		color: var(--ink-2);
+		margin: 0;
 	}
 
 	.session-meta {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.75rem 1.25rem;
-		margin: 0.5rem 0 0;
-		padding: 1rem;
-		background: #ffffff;
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-lg);
+		gap: 0;
+		margin: 0;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		overflow: hidden;
 	}
 
 	.session-meta div {
 		display: grid;
-		gap: 0.15rem;
+		gap: 0.2rem;
+		padding: 0.85rem 1rem;
+		border-right: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.session-meta div:nth-child(2n) {
+		border-right: none;
+	}
+
+	.session-meta div:nth-last-child(-n+2) {
+		border-bottom: none;
 	}
 
 	.session-meta dt {
 		font-size: 0.72rem;
-		color: var(--ink-3, var(--ink-soft));
-		font-weight: 500;
+		font-weight: 600;
+		color: var(--ink-3);
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
 	}
 
 	.session-meta dd {
-		font-size: 0.9rem;
+		font-size: 0.95rem;
 		color: var(--ink);
 		font-weight: 500;
 		margin: 0;
@@ -342,85 +347,42 @@ const contactStructuredData = {
 	.book-btn {
 		width: 100%;
 		justify-content: center;
-	}
-
-	/* Booking section */
-	.booking-section {
-		background: var(--bg);
-	}
-
-	.booking-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-		gap: clamp(2rem, 4vw, 4rem);
-		align-items: start;
-	}
-
-	.booking-side {
-		display: grid;
-		gap: 1.25rem;
-		align-content: start;
-	}
-
-	.booking-side h2 {
-		margin: 0;
-	}
-
-	.booking-lede {
+		cursor: pointer;
 		font-size: 1rem;
-		line-height: 1.75;
+	}
+
+	.book-alt {
+		text-align: center;
+		font-size: 0.85rem;
+		color: var(--ink-3);
+		margin: 0;
+	}
+
+	.book-alt-link {
 		color: var(--ink-2);
-		max-width: 32rem;
-		margin: 0;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		transition: color var(--transition-fast);
 	}
 
-	.other-options {
-		display: grid;
-		gap: 0.5rem;
-		padding-top: 0.5rem;
-		border-top: 0.5px solid var(--line);
+	.book-alt-link:hover {
+		color: var(--brand);
 	}
 
-	.booking-frame {
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.booking-top {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-	}
-
-	.booking-top p {
-		font-size: 0.88rem;
-		color: var(--ink-3, var(--ink-soft));
-		margin: 0;
-	}
-
-	.booking-shell {
-		background: #ffffff;
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
-		box-shadow: var(--shadow-card);
-		padding: 0.75rem;
-		min-height: 600px;
-	}
-
-	.booking-inline {
-		width: 100%;
-		min-height: 580px;
-	}
-
+	/* ── Responsive ────────────────────────────────────────────── */
 	@media (max-width: 880px) {
-		.hero-grid,
-		.booking-grid {
+		.contact-grid {
 			grid-template-columns: 1fr;
 		}
 
+		.booking-card {
+			order: -1;
+		}
+	}
+
+	@media (max-width: 640px) {
 		.session-meta {
-			grid-template-columns: 1fr;
+			grid-template-columns: 1fr 1fr;
 		}
 	}
 </style>
