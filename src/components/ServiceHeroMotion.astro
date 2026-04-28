@@ -9,94 +9,65 @@ const { stripe } = Astro.props;
 
   {stripe === 'diagnosis-stripe' && (
     <svg class="motif motif-diagnosis" viewBox="0 0 480 520" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <!-- Crosshair axes -->
       <line x1="40" y1="260" x2="440" y2="260" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.5" />
       <line x1="240" y1="40" x2="240" y2="480" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.5" />
-      <!-- Connection lines: center to outer nodes -->
       <line x1="240" y1="260" x2="240" y2="107" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
       <line x1="240" y1="260" x2="383" y2="260" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
       <line x1="240" y1="260" x2="240" y2="413" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
       <line x1="240" y1="260" x2="97" y2="260" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" />
-      <!-- Outer nodes -->
       <circle cx="240" cy="100" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
       <circle cx="390" cy="260" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
       <circle cx="240" cy="420" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
       <circle cx="90" cy="260" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <!-- Center node -->
       <circle class="center-node" cx="240" cy="260" r="10" fill="currentColor" />
-      <!-- Scan line (sweeps top → bottom) -->
-      <line class="scan-line" x1="40" y1="0" x2="440" y2="0" stroke="currentColor" stroke-width="1.5" />
     </svg>
   )}
 
   {stripe === 'transformation-stripe' && (
     <svg class="motif motif-transformation" viewBox="0 0 460 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <!-- Vertical alignment guide -->
       <line x1="60" y1="60" x2="60" y2="360" stroke="currentColor" stroke-width="1" stroke-dasharray="6 4" opacity="0.6" />
-      <!-- Org layer bars (each in a <g> for translateX animation) -->
-      <g class="bar bar-1">
-        <rect x="80" y="80" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-      </g>
-      <g class="bar bar-2">
-        <rect x="30" y="150" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-      </g>
-      <g class="bar bar-3">
-        <rect x="100" y="220" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-      </g>
-      <g class="bar bar-4">
-        <rect x="50" y="290" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-      </g>
+      <g class="bar bar-1"><rect x="80" y="80" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" /></g>
+      <g class="bar bar-2"><rect x="30" y="150" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" /></g>
+      <g class="bar bar-3"><rect x="100" y="220" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" /></g>
+      <g class="bar bar-4"><rect x="50" y="290" width="240" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" /></g>
     </svg>
   )}
 
   {stripe === 'automation-stripe' && (
     <svg class="motif motif-automation" viewBox="0 0 520 280" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <!-- Workflow modules -->
       <rect x="20" y="110" width="80" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" />
       <rect x="160" y="110" width="80" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" />
       <rect x="300" y="110" width="80" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" />
       <rect x="440" y="110" width="80" height="48" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <!-- Connector lines -->
       <line x1="100" y1="134" x2="160" y2="134" stroke="currentColor" stroke-width="1" />
       <line x1="240" y1="134" x2="300" y2="134" stroke="currentColor" stroke-width="1" />
       <line x1="380" y1="134" x2="440" y2="134" stroke="currentColor" stroke-width="1" />
-      <!-- Signal dot -->
-      <circle class="signal-dot" cx="60" cy="134" r="5" fill="currentColor" />
     </svg>
   )}
 
   {stripe === 'performance-stripe' && (
     <svg class="motif motif-performance" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <!-- Governance loop ellipse -->
       <ellipse cx="240" cy="240" rx="160" ry="110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 3" />
-      <!-- Cardinal diamond markers -->
-      <polygon points="240,118 248,130 240,142 232,130" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-n" />
-      <polygon points="392,232 404,240 392,248 380,240" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-e" />
-      <polygon points="240,338 248,350 240,362 232,350" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-s" />
-      <polygon points="88,232 100,240 88,248 76,240" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-w" />
-      <!-- Orbit dot wrapper (for fallback rotation) -->
-      <g class="orbit-wrap">
-        <circle class="orbit-dot" cx="240" cy="130" r="5" fill="currentColor" />
-      </g>
+      <polygon points="240,118 248,130 240,142 232,130" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <polygon points="392,232 404,240 392,248 380,240" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <polygon points="240,338 248,350 240,362 232,350" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <polygon points="88,232 100,240 88,248 76,240" fill="none" stroke="currentColor" stroke-width="1.5" />
+      <circle cx="240" cy="130" r="5" fill="currentColor" />
     </svg>
   )}
 
   {stripe === 'intervention-stripe' && (
     <svg class="motif motif-intervention" viewBox="0 0 480 400" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
-      <!-- Converging flow lines: outer pair -->
       <g class="outer-lines">
         <path d="M 20,60 Q 240,200 460,60" fill="none" stroke="currentColor" stroke-width="1.5" />
         <path d="M 20,340 Q 240,200 460,340" fill="none" stroke="currentColor" stroke-width="1.5" />
       </g>
-      <!-- Inner pair -->
       <g class="inner-lines">
         <path d="M 20,110 Q 240,200 460,110" fill="none" stroke="currentColor" stroke-width="1.5" />
         <path d="M 20,290 Q 240,200 460,290" fill="none" stroke="currentColor" stroke-width="1.5" />
       </g>
-      <!-- Center axis -->
       <line x1="20" y1="200" x2="460" y2="200" stroke="currentColor" stroke-width="1.5" />
-      <!-- Pressure dot at constriction point -->
-      <circle class="pressure-dot" cx="240" cy="200" r="8" fill="currentColor" />
+      <circle cx="240" cy="200" r="7" fill="currentColor" opacity="0.4" />
     </svg>
   )}
 
@@ -117,127 +88,6 @@ const { stripe } = Astro.props;
     height: 100%;
     width: auto;
     color: var(--service-accent, #666);
-    opacity: 0.22;
-  }
-
-  /* ── Diagnosis: scan line sweeps top → bottom ── */
-  @keyframes scan-sweep {
-    0%   { transform: translateY(60px); opacity: 0; }
-    8%   { opacity: 1; }
-    92%  { opacity: 1; }
-    100% { transform: translateY(460px); opacity: 0; }
-  }
-  @keyframes node-pulse {
-    0%, 100% { transform: scale(1);   opacity: 1; }
-    50%       { transform: scale(1.3); opacity: 0.6; }
-  }
-  .motif-diagnosis .scan-line {
-    animation: scan-sweep 5s linear infinite;
-  }
-  .motif-diagnosis .center-node {
-    transform-origin: 240px 260px;
-    animation: node-pulse 3s ease-in-out infinite;
-  }
-
-  /* ── Transformation: bars slide to align ── */
-  @keyframes bar1-align {
-    0%, 20%  { transform: translateX(0); }
-    60%, 100% { transform: translateX(-20px); }
-  }
-  @keyframes bar2-align {
-    0%, 20%  { transform: translateX(0); }
-    60%, 100% { transform: translateX(30px); }
-  }
-  @keyframes bar3-align {
-    0%, 20%  { transform: translateX(0); }
-    60%, 100% { transform: translateX(-40px); }
-  }
-  @keyframes bar4-align {
-    0%, 20%  { transform: translateX(0); }
-    60%, 100% { transform: translateX(10px); }
-  }
-  .motif-transformation .bar-1 { animation: bar1-align 6s ease-in-out infinite 0s; }
-  .motif-transformation .bar-2 { animation: bar2-align 6s ease-in-out infinite 0.5s; }
-  .motif-transformation .bar-3 { animation: bar3-align 6s ease-in-out infinite 1s; }
-  .motif-transformation .bar-4 { animation: bar4-align 6s ease-in-out infinite 1.5s; }
-
-  /* ── Automation: signal dot travels module to module ── */
-  @keyframes signal-travel {
-    0%   { transform: translateX(0);     opacity: 0; }
-    5%   { opacity: 1; }
-    15%  { transform: translateX(0); }
-    30%  { transform: translateX(140px); }
-    40%  { transform: translateX(140px); }
-    55%  { transform: translateX(280px); }
-    65%  { transform: translateX(280px); }
-    80%  { transform: translateX(420px); }
-    90%  { transform: translateX(420px); opacity: 1; }
-    100% { transform: translateX(420px); opacity: 0; }
-  }
-  .motif-automation .signal-dot {
-    animation: signal-travel 4s ease-in-out infinite;
-  }
-
-  /* ── Performance: dot orbits governance loop ── */
-  @keyframes orbit-travel {
-    from { offset-distance: 0%; }
-    to   { offset-distance: 100%; }
-  }
-  @keyframes orbit-rotate {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
-  }
-  @keyframes diamond-light {
-    0%, 15%, 100% { fill: none; }
-    5%, 10%       { fill: currentColor; opacity: 0.25; }
-  }
-  .motif-performance .orbit-dot {
-    offset-path: ellipse(160px 110px at 240px 240px);
-    offset-distance: 0%;
-    animation: orbit-travel 8s linear infinite;
-  }
-  /* Fallback for environments without offset-path */
-  @supports not (offset-path: ellipse(1px 1px at 0 0)) {
-    .motif-performance .orbit-wrap {
-      transform-origin: 240px 240px;
-      animation: orbit-rotate 8s linear infinite;
-    }
-    .motif-performance .orbit-dot {
-      animation: none;
-    }
-  }
-  .motif-performance .diamond-n { animation: diamond-light 8s linear infinite 0s; }
-  .motif-performance .diamond-e { animation: diamond-light 8s linear infinite 2s; }
-  .motif-performance .diamond-s { animation: diamond-light 8s linear infinite 4s; }
-  .motif-performance .diamond-w { animation: diamond-light 8s linear infinite 6s; }
-
-  /* ── Intervention: lines compress toward blockage ── */
-  @keyframes constrict {
-    0%, 100% { transform: scaleY(1); }
-    45%, 55% { transform: scaleY(0.8); }
-  }
-  @keyframes pressure-pulse {
-    0%, 100% { opacity: 0.15; transform: scale(1); }
-    50%       { opacity: 0.5;  transform: scale(1.5); }
-  }
-  .motif-intervention .outer-lines {
-    transform-origin: 240px 200px;
-    animation: constrict 4s ease-in-out infinite;
-  }
-  .motif-intervention .inner-lines {
-    transform-origin: 240px 200px;
-    animation: constrict 4s ease-in-out infinite 0.4s;
-  }
-  .motif-intervention .pressure-dot {
-    transform-origin: 240px 200px;
-    animation: pressure-pulse 4s ease-in-out infinite;
-  }
-
-  /* ── Reduced motion: keep static SVG, remove all animation ── */
-  @media (prefers-reduced-motion: reduce) {
-    .motif * {
-      animation: none !important;
-      transition: none !important;
-    }
+    opacity: 0.18;
   }
 </style>
