@@ -2,7 +2,6 @@
 	import Base from "../layouts/Base.astro";
 	import { servicesBySlug, type ServiceDetail } from "../data/services";
 	import { SITE_NAME, absoluteUrl } from "../lib/site";
-	import ServiceHeroMotion from "./ServiceHeroMotion.astro";
 
 interface Props {
 	service: ServiceDetail;
@@ -91,9 +90,9 @@ const serviceStructuredData = [
 	structuredData={serviceStructuredData}
 >
   <div class="service-page" style={styleAccent}>
-  <section class="service-hero section">
+  <!-- ── Hero (no SVG overlay) ──────────────────────────────── -->
+	<section class="service-hero section">
 		<div class="container service-hero-grid">
-			<ServiceHeroMotion stripe={service.heroStripe} />
 			<div class="service-copy">
 				<p class="eyebrow">{service.kicker}</p>
 				<h1>{isTh && service.th?.title ? service.th.title : service.title}</h1>
@@ -127,26 +126,38 @@ const serviceStructuredData = [
 		</div>
 	</section>
 
+	<!-- ── Workflow flow diagram ───────────────────────────────── -->
 	<section class="section service-logic">
 		<div class="container">
 			<div class="section-heading">
 				<p class="eyebrow">{isTh && service.th?.diagramTitle ? service.th.diagramTitle : service.diagramTitle}</p>
-				<h2>{isTh ? "โครงสร้างการทำงานของบริการ" : "Structural logic at a glance."}</h2>
+				<h2>{isTh ? "ขั้นตอนการทำงาน" : "How we work through this."}</h2>
 				<p>{isTh && service.th?.diagramIntro ? service.th.diagramIntro : service.diagramIntro}</p>
 			</div>
-			<div class="logic-board panel">
-				<div class="logic-steps">
-					{service.diagramNodes.map((node, index) => (
-						<article class:list={["logic-node", `logic-${node.tone || "neutral"}`]}>
-							<p class="logic-index">{String(index + 1).padStart(2, "0")}</p>
-							<h3>{isTh && node.thLabel ? node.thLabel : node.label}</h3>
-						</article>
-					))}
+
+			<!-- Horizontal animated step flow -->
+			<div class="logic-flow">
+				<div class="flow-track" aria-hidden="true">
+					<span class="flow-progress"></span>
 				</div>
-				<div class="logic-note">
-					<p>{isTh ? "แต่ละบริการสามารถเริ่มเป็นการมีส่วนร่วมเต็มรูปแบบหรือเป็นบริการย่อยที่แคบกว่าได้ เมื่อต้องการทำงานเฉพาะจุดของปัญหา" : "Each service can begin as a full engagement or as a narrower sub-service when one layer of the problem needs focused work."}</p>
-				</div>
+				{service.diagramNodes.map((node, index) => (
+					<div class:list={["flow-step", `step-${node.tone || "neutral"}`]}>
+						<div class="step-node-wrap" aria-hidden="true">
+							<span class="step-dot"></span>
+						</div>
+						<div class="step-body">
+							<p class="step-num">{String(index + 1).padStart(2, "0")}</p>
+							<h3 class="step-label">{isTh && node.thLabel ? node.thLabel : node.label}</h3>
+						</div>
+					</div>
+				))}
 			</div>
+
+			<p class="flow-note">
+				{isTh
+					? "แต่ละบริการสามารถเริ่มเป็นการมีส่วนร่วมเต็มรูปแบบหรือเป็นบริการย่อยที่แคบกว่าได้ เมื่อต้องการทำงานเฉพาะจุดของปัญหา"
+					: "Each service can begin as a full engagement or as a narrower sub-service when one layer of the problem needs focused work."}
+			</p>
 		</div>
 	</section>
 
@@ -184,18 +195,22 @@ const serviceStructuredData = [
 			</div>
 			<div class="subservice-grid">
 				{(isTh && service.th?.subservices ? service.th.subservices : service.subservices).map((item, index) => (
-					<article class="subservice-card card">
-						<p class="subservice-index">{String(index + 1).padStart(2, "0")}</p>
-						<h3>{item.title}</h3>
-						<p class="subservice-description">{item.description}</p>
-						<p class="subservice-use-case">
-							<span>{isTh ? "เหมาะที่สุดเมื่อ" : "Best suited when"}</span>
-							{item.useCase}
-						</p>
-						<p class="subservice-deliverable">
-							<span>{isTh ? "ผลลัพธ์ทั่วไป" : "Typical output"}</span>
-							{item.deliverable}
-						</p>
+					<article class="subservice-card">
+						<div class="subservice-head">
+							<span class="subservice-idx">{String(index + 1).padStart(2, "0")}</span>
+							<h3 class="subservice-name">{item.title}</h3>
+						</div>
+						<p class="subservice-desc">{item.description}</p>
+						<div class="subservice-meta">
+							<div class="meta-block">
+								<p class="meta-label">{isTh ? "เหมาะที่สุดเมื่อ" : "Best suited when"}</p>
+								<p class="meta-value">{item.useCase}</p>
+							</div>
+							<div class="meta-block">
+								<p class="meta-label">{isTh ? "ผลลัพธ์ที่ได้" : "Typical output"}</p>
+								<p class="meta-value">{item.deliverable}</p>
+							</div>
+						</div>
 					</article>
 				))}
 			</div>
@@ -279,7 +294,6 @@ const serviceStructuredData = [
 
 	.service-hero-grid {
 		position: relative;
-		overflow: hidden;
 	}
 
 	.service-copy {
@@ -339,9 +353,7 @@ const serviceStructuredData = [
 	}
 
 	.service-anchor,
-	.logic-board,
 	.content-card,
-	.subservice-card,
 	.signal-card,
 	.final-cta-shell {
 		padding: 1.75rem;
@@ -409,55 +421,140 @@ const serviceStructuredData = [
 		padding-top: 0;
 	}
 
-	.logic-board {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.logic-steps {
+	/* ── Horizontal workflow flow ─────────────────────────────── */
+	.logic-flow {
+		position: relative;
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: 1rem;
+		padding-top: 2.25rem;
+		margin-top: 1.5rem;
 	}
 
-	.logic-node {
-		padding: 1.15rem;
-		border-radius: var(--radius);
-		background: rgba(255, 250, 243, 0.78);
-		border: 1px solid rgba(67, 77, 89, 0.08);
-		min-height: 8rem;
-	}
-
-	.logic-node h3 {
-		margin-top: 0.8rem;
-		font-size: var(--font-size-xl);
-	}
-
-	.logic-primary {
-		background: linear-gradient(180deg, rgba(24, 52, 77, 0.1), rgba(24, 52, 77, 0.03));
-	}
-
-	.logic-accent {
-		background: rgba(255, 250, 243, 0.78);
-		position: relative;
+	/* Timeline track behind dots */
+	.flow-track {
+		position: absolute;
+		top: 2.25rem;
+		left: calc(12.5% - 0px);
+		right: calc(12.5% - 0px);
+		height: 1.5px;
+		background: var(--line);
 		overflow: hidden;
 	}
 
-	.logic-accent::before {
-		content: "";
+	/* Animated progress sweep */
+	.flow-progress {
 		position: absolute;
-		inset: 0;
-		background: var(--service-accent, #7A5A32);
-		opacity: 0.10;
-		border-radius: inherit;
-		pointer-events: none;
+		top: 0;
+		left: -35%;
+		width: 35%;
+		height: 100%;
+		background: var(--service-accent, var(--brand));
+		animation: flow-sweep 4s ease-in-out infinite;
+		opacity: 0.7;
 	}
 
-	.logic-note {
-		padding: 1rem 1.15rem;
+	@keyframes flow-sweep {
+		0%   { left: -35%; opacity: 0; }
+		5%   { opacity: 0.7; }
+		85%  { left: 100%; opacity: 0.7; }
+		86%, 100% { left: 100%; opacity: 0; }
+	}
+
+	.flow-step {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		padding: 0 0.75rem;
+	}
+
+	.step-node-wrap {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 1.25rem;
+		z-index: 1;
+	}
+
+	.step-dot {
+		display: block;
+		width: 13px;
+		height: 13px;
+		border-radius: 50%;
+		background: var(--line);
+		border: 2px solid var(--bg, #fff);
+		box-shadow: 0 0 0 1.5px var(--line);
+	}
+
+	/* Sequential dot activation — travels left to right (5s cycle) */
+	.flow-step:nth-child(2) .step-dot { animation: dot-activate 4s ease-in-out 0s infinite; }
+	.flow-step:nth-child(3) .step-dot { animation: dot-activate 4s ease-in-out 1s infinite; }
+	.flow-step:nth-child(4) .step-dot { animation: dot-activate 4s ease-in-out 2s infinite; }
+	.flow-step:nth-child(5) .step-dot { animation: dot-activate 4s ease-in-out 3s infinite; }
+
+	@keyframes dot-activate {
+		0%, 100%  { background: var(--line); box-shadow: 0 0 0 1.5px var(--line); transform: scale(1); }
+		18%        { background: var(--service-accent, var(--brand)); box-shadow: 0 0 0 3px rgba(99,91,255,0.15); transform: scale(1.35); }
+		32%        { background: var(--ink-3); box-shadow: 0 0 0 1.5px var(--ink-3); transform: scale(1.1); }
+	}
+
+	/* Primary step — filled ink dot */
+	.step-primary .step-dot {
+		background: var(--ink);
+		box-shadow: 0 0 0 1.5px var(--ink);
+	}
+
+	/* Accent step — service-accent dot, continuous breathe */
+	.step-accent .step-dot {
+		background: var(--service-accent, var(--brand));
+		box-shadow: 0 0 0 1.5px var(--service-accent, var(--brand));
+		animation: accent-dot-breathe 3s ease-in-out infinite !important;
+	}
+
+	@keyframes accent-dot-breathe {
+		0%, 100% { transform: scale(1);    box-shadow: 0 0 0 1.5px var(--service-accent, var(--brand)); }
+		50%       { transform: scale(1.3);  box-shadow: 0 0 0 4px rgba(99,91,255,0.15); }
+	}
+
+	.step-body {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.step-num {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.15em;
+		color: var(--service-accent, var(--ink-3));
+		margin: 0;
+	}
+
+	.step-label {
+		font-size: 1rem;
+		font-weight: 600;
+		color: var(--ink);
+		margin: 0;
+		line-height: 1.3;
+	}
+
+	.step-accent .step-num,
+	.step-accent .step-label {
+		color: var(--service-accent, var(--brand));
+	}
+
+	.flow-note {
+		margin-top: 2rem;
+		padding: 0.9rem 1.1rem;
 		border-radius: var(--radius);
-		background: rgba(24, 52, 77, 0.05);
+		background: rgba(24, 52, 77, 0.04);
 		color: var(--color-muted);
+		font-size: var(--font-size-sm);
+		border-left: 2px solid var(--line);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.flow-progress,
+		.step-dot,
+		.step-accent .step-dot { animation: none !important; }
 	}
 
 	.content-list {
@@ -488,23 +585,98 @@ const serviceStructuredData = [
 		border-left: 2px solid var(--service-accent, var(--brand));
 	}
 
-	.subservice-grid,
+	.subservice-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	/* ── Subservice cards — cleaner, visual hierarchy ───────── */
+	.subservice-card {
+		background: var(--bg);
+		border: 1px solid var(--line);
+		border-top: 3px solid var(--service-accent, var(--brand));
+		border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+	}
+
+	.subservice-card:hover {
+		box-shadow: var(--shadow-card-hover);
+		transform: translateY(-2px);
+	}
+
+	.subservice-head {
+		padding: 1.5rem 1.5rem 1rem;
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.subservice-idx {
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		color: var(--service-accent, var(--brand));
+	}
+
+	.subservice-name {
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--ink);
+		margin: 0;
+		line-height: 1.3;
+	}
+
+	.subservice-desc {
+		padding: 0 1.5rem 1.25rem;
+		font-size: 0.92rem;
+		color: var(--color-muted);
+		line-height: 1.7;
+		margin: 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.subservice-meta {
+		padding: 1.1rem 1.5rem 1.5rem;
+		display: grid;
+		gap: 1rem;
+		flex: 1;
+	}
+
+	.meta-block {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.meta-label {
+		font-size: 0.7rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--service-accent, var(--ink-3));
+		margin: 0;
+	}
+
+	.meta-value {
+		font-size: 0.88rem;
+		color: var(--color-muted);
+		line-height: 1.65;
+		margin: 0;
+	}
+
 	.signal-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1rem;
 	}
 
-	.subservice-description,
-	.subservice-use-case,
-	.subservice-deliverable,
 	.signal-card p:last-child {
 		margin-top: 0.8rem;
 		color: var(--color-muted);
 	}
 
-	.subservice-use-case span,
-	.subservice-deliverable span,
 	.related-link {
 		display: block;
 		margin-bottom: 0.3rem;

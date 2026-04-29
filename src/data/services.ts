@@ -289,7 +289,7 @@ export const services: ServiceDetail[] = [
 			"Transformation moves from structural diagnosis into redesigned authority, execution, and governance layers.",
 		diagramNodes: [
 			{ label: "Current State", thLabel: "สถานะปัจจุบัน", tone: "neutral" },
-			{ label: "Authority Reset", thLabel: "รีเซ็ตอำนาจ", tone: "primary" },
+			{ label: "Authority Reset", thLabel: "ปรับอำนาจตัดสินใจ", tone: "primary" },
 			{ label: "Execution Design", thLabel: "ออกแบบการดำเนินงาน", tone: "neutral" },
 			{ label: "Governance", thLabel: "การกำกับดูแล", tone: "accent" },
 		],
@@ -719,7 +719,7 @@ export const services: ServiceDetail[] = [
 		diagramNodes: [
 			{ label: "Breakdown", thLabel: "ความล้มเหลว", tone: "accent" },
 			{ label: "Triage", thLabel: "Triage", tone: "primary" },
-			{ label: "Authority Reset", thLabel: "รีเซ็ตอำนาจ", tone: "neutral" },
+			{ label: "Authority Reset", thLabel: "ปรับอำนาจตัดสินใจ", tone: "neutral" },
 			{ label: "Stabilisation", thLabel: "การสร้างเสถียรภาพ", tone: "neutral" },
 		],
 		relatedServiceSlugs: ["diagnosis", "transformation", "performance"],

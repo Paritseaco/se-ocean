@@ -140,102 +140,83 @@
     height: 100%;
   }
 
-  /* ── Nodes ─────────────────────────────────────────────────── */
+  /* ── Nodes — visible scale+opacity pulse, 3s cycle ──────── */
 
-  /* Tier 1 — Goal (nav): breathes at leading phase */
   .node-t1 {
-    animation: node-breathe-1 5s ease-in-out infinite;
+    transform-origin: 180px 48px;
+    animation: node-pulse-1 3s ease-in-out infinite;
   }
-
-  /* Tier 2 — Workflow: breathes slightly after */
   .node-t2 {
-    animation: node-breathe-2 5s ease-in-out 0.6s infinite;
+    transform-origin: 180px 140px;
+    animation: node-pulse-2 3s ease-in-out 0.5s infinite;
   }
-
-  /* Tier 3 — Pillars: subtle fill breathing, staggered */
-  .node-p1 { animation: pillar-breathe 6s ease-in-out 0s infinite; }
-  .node-p2 { animation: pillar-breathe 6s ease-in-out 0.8s infinite; }
-  .node-p3 { animation: pillar-breathe 6s ease-in-out 1.6s infinite; }
-
-  /* Tier 4 — Outcome: breathes last */
+  .node-p1 { transform-origin: 80px 250px; animation: pillar-pulse 4s ease-in-out 0s infinite; }
+  .node-p2 { transform-origin: 180px 250px; animation: pillar-pulse 4s ease-in-out 0.7s infinite; }
+  .node-p3 { transform-origin: 280px 250px; animation: pillar-pulse 4s ease-in-out 1.4s infinite; }
   .node-t4 {
-    animation: outcome-breathe 5s ease-in-out 1.4s infinite;
+    transform-origin: 180px 356px;
+    animation: node-pulse-4 3.5s ease-in-out 1.2s infinite;
   }
 
-  @keyframes node-breathe-1 {
-    0%, 100% { opacity: 0.85; }
-    50%       { opacity: 1; }
+  @keyframes node-pulse-1 {
+    0%, 100% { transform: scale(1);    opacity: 0.88; }
+    50%       { transform: scale(1.03); opacity: 1; }
   }
-  @keyframes node-breathe-2 {
-    0%, 100% { opacity: 0.80; }
-    50%       { opacity: 0.95; }
+  @keyframes node-pulse-2 {
+    0%, 100% { transform: scale(1);    opacity: 0.82; }
+    50%       { transform: scale(1.03); opacity: 1; }
   }
-  @keyframes pillar-breathe {
-    0%, 100% { opacity: 0.7; }
-    50%       { opacity: 0.95; }
+  @keyframes pillar-pulse {
+    0%, 100% { opacity: 0.65; }
+    50%       { opacity: 1.0; }
   }
-  @keyframes outcome-breathe {
-    0%, 100% { opacity: 0.6; }
+  @keyframes node-pulse-4 {
+    0%, 100% { transform: scale(1);    opacity: 0.55; }
+    50%       { transform: scale(1.04); opacity: 0.92; }
+  }
+
+  /* ── Connection lines — 3s pulse ─────────────────────────── */
+  .conn { animation: conn-pulse 3s ease-in-out infinite; }
+  .conn-main     { animation-delay: 0.1s; }
+  .conn-branch-l { animation-delay: 0.6s; }
+  .conn-branch-c { animation-delay: 0.4s; }
+  .conn-branch-r { animation-delay: 0.8s; }
+  .conn-sub      { animation: conn-pulse 4s ease-in-out 1.0s infinite; }
+
+  @keyframes conn-pulse {
+    0%, 100% { opacity: 0.35; }
     50%       { opacity: 0.9; }
   }
 
-  /* ── Connection lines ─────────────────────────────────────── */
-  .conn {
-    animation: conn-pulse 5s ease-in-out infinite;
-  }
-  .conn-main  { animation-delay: 0.2s; }
-  .conn-branch-l { animation-delay: 0.8s; }
-  .conn-branch-c { animation-delay: 0.6s; }
-  .conn-branch-r { animation-delay: 1.0s; }
-  .conn-sub   { animation: conn-pulse 7s ease-in-out 1.2s infinite; }
-
-  @keyframes conn-pulse {
-    0%, 100% { opacity: 0.45; }
-    50%       { opacity: 0.85; }
-  }
-
-  /* ── Signal dot ───────────────────────────────────────────── */
-  /* Travels: Goal center (cy=48) → Workflow center (cy=140) → Outcome center (cy=356) */
-  /* translateY values relative to starting position (cx=180, cy=48) */
+  /* ── Signal dot — 5s cycle, visible cyan ─────────────────── */
   .signal-dot {
     transform-origin: 180px 48px;
-    animation: signal-flow 8s ease-in-out infinite;
+    animation: signal-flow 5s ease-in-out infinite;
   }
 
   @keyframes signal-flow {
     0%   { transform: translateY(0);    opacity: 0; }
-    4%   { opacity: 1; }
-    18%  { transform: translateY(0); }          /* pause at Goal */
-    35%  { transform: translateY(92px); }        /* arrive at Workflow (cy=140) */
-    50%  { transform: translateY(92px); }        /* pause at Workflow */
-    68%  { transform: translateY(308px); }       /* arrive at Outcome (cy=356) */
-    80%  { transform: translateY(308px); opacity: 1; }
-    90%  { opacity: 0; }
+    5%   { opacity: 1; }
+    15%  { transform: translateY(0); }
+    30%  { transform: translateY(92px); }
+    45%  { transform: translateY(92px); }
+    65%  { transform: translateY(308px); }
+    78%  { transform: translateY(308px); opacity: 1; }
+    88%  { opacity: 0; }
     100% { transform: translateY(308px); opacity: 0; }
   }
 
-  /* ── Node flash rings (triggered when signal passes through) ── */
+  /* ── Node flash rings ─────────────────────────────────────── */
   .node-flash { opacity: 0; }
-
-  .node-flash-t1 {
-    transform-origin: 180px 48px;
-    animation: flash-ring 8s ease-out infinite 0s;
-  }
-  .node-flash-t2 {
-    transform-origin: 180px 140px;
-    animation: flash-ring 8s ease-out infinite 1.2s;
-  }
-  .node-flash-t4 {
-    transform-origin: 180px 356px;
-    animation: flash-ring 8s ease-out infinite 4.2s;
-  }
+  .node-flash-t1 { transform-origin: 180px 48px;  animation: flash-ring 5s ease-out infinite 0s; }
+  .node-flash-t2 { transform-origin: 180px 140px; animation: flash-ring 5s ease-out infinite 0.8s; }
+  .node-flash-t4 { transform-origin: 180px 356px; animation: flash-ring 5s ease-out infinite 2.8s; }
 
   @keyframes flash-ring {
-    0%, 100%     { opacity: 0;    transform: scale(1); }
-    0%, 5%        { opacity: 0; }
-    8%, 18%      { opacity: 0.9;  transform: scale(1); }
-    28%           { opacity: 0;   transform: scale(1.08); }
-    29%, 100%    { opacity: 0; }
+    0%, 6%  { opacity: 0; transform: scale(1); }
+    10%, 20% { opacity: 0.7; transform: scale(1); }
+    30%      { opacity: 0; transform: scale(1.06); }
+    31%, 100% { opacity: 0; }
   }
 
   /* ── Fade the edges of the whole component ─────────────────── */
