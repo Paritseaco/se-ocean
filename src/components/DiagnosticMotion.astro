@@ -1,42 +1,124 @@
 ---
 ---
 
+<!--
+  DiagnosticMotion — "Workflow Architecture & System Structure"
+  Represents SE Ocean's core service: taking a chaotic system and
+  revealing a clear, organized hierarchy that enables decision-making.
+
+  Hierarchy (top → bottom):
+  1. เป้าหมายธุรกิจ (Goal)
+  2. Workflow ที่ชัดเจน (Structured Workflow)
+  3. System Structure | People Structure | Process & Rules  (3 Pillars)
+  4. ตัดสินใจได้คมขึ้น (Outcome)
+
+  Motion: a signal pulse continuously travels the central path Goal→Workflow→Outcome,
+  while all nodes breathe gently. Subtle, looping, alive.
+-->
+
 <div class="diagnostic-motion" role="img" aria-hidden="true">
-  <div class="xray-composition">
-    <!-- Back layer — core structure -->
-    <div class="plate plate-back">
-      <span class="plate-surface"></span>
-      <span class="struct-line hl-back"></span>
-      <span class="struct-line vl-back"></span>
-      <div class="core-assembly">
-        <span class="core-point"></span>
-        <span class="core-ring"></span>
-        <span class="locator-bracket lb-tl"></span>
-        <span class="locator-bracket lb-tr"></span>
-        <span class="locator-bracket lb-bl"></span>
-        <span class="locator-bracket lb-br"></span>
-      </div>
-    </div>
+  <svg
+    class="workflow-svg"
+    viewBox="0 0 360 460"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
 
-    <!-- Middle layer — structural grid -->
-    <div class="plate plate-mid">
-      <span class="plate-surface"></span>
-      <span class="struct-line hl-mid-1"></span>
-      <span class="struct-line hl-mid-2"></span>
-      <span class="struct-line vl-mid"></span>
-      <span class="struct-node sn-1"></span>
-      <span class="struct-node sn-2"></span>
-    </div>
+    <!-- ── Background structural grid (very faint) ── -->
+    <defs>
+      <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+        <circle cx="12" cy="12" r="0.8" fill="rgba(10,37,64,0.06)" />
+      </pattern>
+    </defs>
+    <rect width="360" height="460" fill="url(#grid)" />
 
-    <!-- Front layer — surface -->
-    <div class="plate plate-front">
-      <span class="plate-surface"></span>
-      <span class="surface-marker sm-1"></span>
-      <span class="surface-marker sm-2"></span>
-      <span class="surface-marker sm-3"></span>
-      <span class="surface-marker sm-4"></span>
-    </div>
-  </div>
+    <!-- ── Tier 1 → 2 connection ── -->
+    <line class="conn conn-main" x1="180" y1="72" x2="180" y2="118"
+      stroke="var(--ink-2)" stroke-width="1.5" />
+
+    <!-- ── Tier 2 → 3 connections (3 branches) ── -->
+    <path class="conn conn-branch conn-branch-l"
+      d="M 180 162 C 180 195, 80 195, 80 228"
+      stroke="var(--ink-3)" stroke-width="1.5" />
+    <line class="conn conn-branch conn-branch-c"
+      x1="180" y1="162" x2="180" y2="228"
+      stroke="var(--ink-3)" stroke-width="1.5" />
+    <path class="conn conn-branch conn-branch-r"
+      d="M 180 162 C 180 195, 280 195, 280 228"
+      stroke="var(--ink-3)" stroke-width="1.5" />
+
+    <!-- ── Tier 3 → 4 connections ── -->
+    <path class="conn conn-sub"
+      d="M 80 272 C 80 310, 180 310, 180 332"
+      stroke="var(--line)" stroke-width="1.2" />
+    <line class="conn conn-sub"
+      x1="180" y1="272" x2="180" y2="332"
+      stroke="var(--line)" stroke-width="1.2" />
+    <path class="conn conn-sub"
+      d="M 280 272 C 280 310, 180 310, 180 332"
+      stroke="var(--line)" stroke-width="1.2" />
+
+    <!-- ═══════════════════════════════════════════════════ NODES ══ -->
+
+    <!-- ── Tier 1: Goal ── filled navy, most prominent -->
+    <rect class="node node-t1" x="132" y="24" width="96" height="48" rx="10"
+      fill="var(--ink)" />
+    <!-- Abstract content lines inside Goal node -->
+    <line x1="152" y1="43" x2="210" y2="43" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" class="node-detail" />
+    <line x1="152" y1="53" x2="194" y2="53" stroke="rgba(255,255,255,0.28)" stroke-width="1" class="node-detail" />
+    <!-- Small icon dots -->
+    <circle cx="152" cy="43" r="2.5" fill="rgba(255,255,255,0.4)" class="node-detail" />
+
+    <!-- ── Tier 2: Workflow ── filled brand purple -->
+    <rect class="node node-t2" x="120" y="118" width="120" height="44" rx="8"
+      fill="var(--brand)" />
+    <line x1="140" y1="136" x2="220" y2="136" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" class="node-detail" />
+    <line x1="140" y1="147" x2="200" y2="147" stroke="rgba(255,255,255,0.25)" stroke-width="1" class="node-detail" />
+
+    <!-- ── Tier 3: Three pillars ── outlined -->
+    <!-- Left: System Structure -->
+    <rect class="node node-t3 node-p1" x="34" y="228" width="92" height="44" rx="8"
+      fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
+    <rect x="50" y="244" width="18" height="14" rx="2" fill="none" stroke="var(--ink-3)" stroke-width="1" opacity="0.5" class="node-detail" />
+    <line x1="74" y1="246" x2="112" y2="246" stroke="var(--ink-3)" stroke-width="1" opacity="0.35" class="node-detail" />
+    <line x1="74" y1="253" x2="104" y2="253" stroke="var(--ink-3)" stroke-width="1" opacity="0.2" class="node-detail" />
+
+    <!-- Center: People Structure -->
+    <rect class="node node-t3 node-p2" x="134" y="228" width="92" height="44" rx="8"
+      fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
+    <!-- people icon abstraction -->
+    <circle cx="162" cy="244" r="5" fill="none" stroke="var(--ink-3)" stroke-width="1" opacity="0.45" class="node-detail" />
+    <circle cx="176" cy="242" r="4" fill="none" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="node-detail" />
+    <line x1="188" y1="246" x2="214" y2="246" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="node-detail" />
+    <line x1="188" y1="254" x2="208" y2="254" stroke="var(--ink-3)" stroke-width="1" opacity="0.2" class="node-detail" />
+
+    <!-- Right: Process & Rules -->
+    <rect class="node node-t3 node-p3" x="234" y="228" width="92" height="44" rx="8"
+      fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
+    <!-- gear abstraction: small squares/circles -->
+    <circle cx="260" cy="250" r="7" fill="none" stroke="var(--ink-3)" stroke-width="1.2" opacity="0.4" class="node-detail" />
+    <line x1="272" y1="244" x2="312" y2="244" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="node-detail" />
+    <line x1="272" y1="253" x2="304" y2="253" stroke="var(--ink-3)" stroke-width="1" opacity="0.2" class="node-detail" />
+
+    <!-- ── Tier 4: Outcome ── dashed, brand colored -->
+    <rect class="node node-t4" x="132" y="332" width="96" height="48" rx="10"
+      fill="var(--brand-tint, rgba(99,91,255,0.06))"
+      stroke="var(--brand)" stroke-width="1.5" stroke-dasharray="6 3" />
+    <line x1="152" y1="351" x2="210" y2="351" stroke="rgba(99,91,255,0.5)" stroke-width="1.5" class="node-detail" />
+    <line x1="152" y1="362" x2="192" y2="362" stroke="rgba(99,91,255,0.3)" stroke-width="1" class="node-detail" />
+
+    <!-- ── Signal pulse dot ── travels Goal → Workflow → Outcome on loop -->
+    <circle class="signal-dot" cx="180" cy="48" r="5" fill="var(--brand-2, #00d4ff)" />
+
+    <!-- ── Node highlight rings (appear when signal passes through) ── -->
+    <rect class="node-flash node-flash-t1" x="132" y="24" width="96" height="48" rx="10"
+      fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+    <rect class="node-flash node-flash-t2" x="120" y="118" width="120" height="44" rx="8"
+      fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
+    <rect class="node-flash node-flash-t4" x="132" y="332" width="96" height="48" rx="10"
+      fill="none" stroke="rgba(99,91,255,0.6)" stroke-width="2" />
+
+  </svg>
 </div>
 
 <style>
@@ -46,389 +128,147 @@
     min-height: clamp(26rem, 40vw, 36rem);
     overflow: hidden;
     isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .xray-composition {
+  .workflow-svg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
   }
 
-  /* Plates — structural diagnostic layers */
-  .plate {
-    position: absolute;
-    left: 8%;
-    top: 17%;
-    width: 84%;
-    height: 66%;
+  /* ── Nodes ─────────────────────────────────────────────────── */
+
+  /* Tier 1 — Goal (nav): breathes at leading phase */
+  .node-t1 {
+    animation: node-breathe-1 5s ease-in-out infinite;
   }
 
-  .plate-surface {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-lg);
-    animation: surface-reveal 1.8s ease-out 1 forwards;
+  /* Tier 2 — Workflow: breathes slightly after */
+  .node-t2 {
+    animation: node-breathe-2 5s ease-in-out 0.6s infinite;
   }
 
-  .plate-front .plate-surface {
-    border: 1.5px solid rgba(10, 37, 64, 0.20);
-    background: rgba(246, 249, 252, 0.60);
-    box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  /* Tier 3 — Pillars: subtle fill breathing, staggered */
+  .node-p1 { animation: pillar-breathe 6s ease-in-out 0s infinite; }
+  .node-p2 { animation: pillar-breathe 6s ease-in-out 0.8s infinite; }
+  .node-p3 { animation: pillar-breathe 6s ease-in-out 1.6s infinite; }
+
+  /* Tier 4 — Outcome: breathes last */
+  .node-t4 {
+    animation: outcome-breathe 5s ease-in-out 1.4s infinite;
   }
 
-  .plate-mid .plate-surface {
-    border: 1.5px solid rgba(10, 37, 64, 0.16);
-    background: rgba(246, 249, 252, 0.50);
-    box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  @keyframes node-breathe-1 {
+    0%, 100% { opacity: 0.85; }
+    50%       { opacity: 1; }
+  }
+  @keyframes node-breathe-2 {
+    0%, 100% { opacity: 0.80; }
+    50%       { opacity: 0.95; }
+  }
+  @keyframes pillar-breathe {
+    0%, 100% { opacity: 0.7; }
+    50%       { opacity: 0.95; }
+  }
+  @keyframes outcome-breathe {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 0.9; }
   }
 
-  .plate-back .plate-surface {
-    border: 1.5px solid rgba(10, 37, 64, 0.13);
-    background: rgba(246, 249, 252, 0.42);
-    box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+  /* ── Connection lines ─────────────────────────────────────── */
+  .conn {
+    animation: conn-pulse 5s ease-in-out infinite;
+  }
+  .conn-main  { animation-delay: 0.2s; }
+  .conn-branch-l { animation-delay: 0.8s; }
+  .conn-branch-c { animation-delay: 0.6s; }
+  .conn-branch-r { animation-delay: 1.0s; }
+  .conn-sub   { animation: conn-pulse 7s ease-in-out 1.2s infinite; }
+
+  @keyframes conn-pulse {
+    0%, 100% { opacity: 0.45; }
+    50%       { opacity: 0.85; }
   }
 
-  /* Structural lines inside plates */
-  .struct-line {
-    position: absolute;
-    background: rgba(10, 37, 64, 0.13);
-    animation: geometry-reveal 1.8s ease-out 1 forwards;
+  /* ── Signal dot ───────────────────────────────────────────── */
+  /* Travels: Goal center (cy=48) → Workflow center (cy=140) → Outcome center (cy=356) */
+  /* translateY values relative to starting position (cx=180, cy=48) */
+  .signal-dot {
+    transform-origin: 180px 48px;
+    animation: signal-flow 8s ease-in-out infinite;
   }
 
-  .hl-back {
-    left: 10%;
-    right: 10%;
-    height: 1.5px;
-    top: 50%;
+  @keyframes signal-flow {
+    0%   { transform: translateY(0);    opacity: 0; }
+    4%   { opacity: 1; }
+    18%  { transform: translateY(0); }          /* pause at Goal */
+    35%  { transform: translateY(92px); }        /* arrive at Workflow (cy=140) */
+    50%  { transform: translateY(92px); }        /* pause at Workflow */
+    68%  { transform: translateY(308px); }       /* arrive at Outcome (cy=356) */
+    80%  { transform: translateY(308px); opacity: 1; }
+    90%  { opacity: 0; }
+    100% { transform: translateY(308px); opacity: 0; }
   }
 
-  .vl-back {
-    top: 10%;
-    bottom: 10%;
-    width: 1.5px;
-    left: 50%;
+  /* ── Node flash rings (triggered when signal passes through) ── */
+  .node-flash { opacity: 0; }
+
+  .node-flash-t1 {
+    transform-origin: 180px 48px;
+    animation: flash-ring 8s ease-out infinite 0s;
+  }
+  .node-flash-t2 {
+    transform-origin: 180px 140px;
+    animation: flash-ring 8s ease-out infinite 1.2s;
+  }
+  .node-flash-t4 {
+    transform-origin: 180px 356px;
+    animation: flash-ring 8s ease-out infinite 4.2s;
   }
 
-  .hl-mid-1 {
-    left: 8%;
-    right: 8%;
-    height: 1.5px;
-    top: 36%;
+  @keyframes flash-ring {
+    0%, 100%     { opacity: 0;    transform: scale(1); }
+    0%, 5%        { opacity: 0; }
+    8%, 18%      { opacity: 0.9;  transform: scale(1); }
+    28%           { opacity: 0;   transform: scale(1.08); }
+    29%, 100%    { opacity: 0; }
   }
 
-  .hl-mid-2 {
-    left: 8%;
-    right: 8%;
-    height: 1.5px;
-    top: 64%;
+  /* ── Fade the edges of the whole component ─────────────────── */
+  .diagnostic-motion {
+    -webkit-mask-image: radial-gradient(
+      ellipse at center,
+      #000 55%,
+      rgba(0, 0, 0, 0.75) 80%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: radial-gradient(
+      ellipse at center,
+      #000 55%,
+      rgba(0, 0, 0, 0.75) 80%,
+      rgba(0, 0, 0, 0) 100%
+    );
   }
 
-  .vl-mid {
-    top: 8%;
-    bottom: 8%;
-    width: 1.5px;
-    left: 50%;
+  /* ── Reduced motion ─────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .node-t1, .node-t2, .node-p1, .node-p2, .node-p3, .node-t4,
+    .conn, .conn-sub, .signal-dot, .node-flash { animation: none; }
+    .node-t1, .node-t2 { opacity: 1; }
+    .node-p1, .node-p2, .node-p3 { opacity: 0.85; }
+    .node-t4 { opacity: 0.8; }
+    .conn { opacity: 0.6; }
+    .signal-dot { opacity: 0; }
   }
 
-  /* Structural nodes */
-  .struct-node {
-    position: absolute;
-    width: 6px;
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(10, 37, 64, 0.24);
-    animation: geometry-reveal 1.8s ease-out 1 forwards;
-  }
-
-  .sn-1 {
-    left: calc(50% - 3px);
-    top: calc(36% - 3px);
-  }
-
-  .sn-2 {
-    left: calc(50% - 3px);
-    top: calc(64% - 3px);
-  }
-
-  /* Surface markers */
-  .surface-marker {
-    position: absolute;
-    width: 5px;
-    height: 5px;
-    border-radius: 999px;
-    background: var(--ink-3);
-    animation: geometry-reveal 1.8s ease-out 1 forwards;
-  }
-
-  .sm-1 { left: 16%; top: 20%; }
-  .sm-2 { left: 80%; top: 18%; }
-  .sm-3 { left: 14%; top: 76%; }
-  .sm-4 { left: 82%; top: 74%; }
-
-  /* Core assembly — identified structural issue */
-  .core-assembly {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 0;
-    height: 0;
-  }
-
-  .core-point {
-    position: absolute;
-    left: -7px;
-    top: -7px;
-    width: 15px;
-    height: 15px;
-    border-radius: 999px;
-    background: var(--ink);
-    animation: core-point-reveal 1.8s ease-out 1 forwards;
-  }
-
-  .core-ring {
-    position: absolute;
-    left: -28px;
-    top: -28px;
-    width: 56px;
-    height: 56px;
-    border-radius: 999px;
-    border: 1.5px solid rgba(99, 91, 255, 0.24);
-    animation: core-ring-reveal 1.8s ease-out 1 forwards;
-  }
-
-  /* Locator brackets — precision focus frame */
-  .locator-bracket {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    animation: locator-reveal 1.8s ease-out 1 forwards;
-  }
-
-  .lb-tl {
-    left: -19px;
-    top: -19px;
-    border-top: 1.5px solid var(--ink-2);
-    border-left: 1.5px solid var(--ink-2);
-  }
-
-  .lb-tr {
-    left: 9px;
-    top: -19px;
-    border-top: 1.5px solid var(--ink-2);
-    border-right: 1.5px solid var(--ink-2);
-  }
-
-  .lb-bl {
-    left: -19px;
-    top: 9px;
-    border-bottom: 1.5px solid var(--ink-2);
-    border-left: 1.5px solid var(--ink-2);
-  }
-
-  .lb-br {
-    left: 9px;
-    top: 9px;
-    border-bottom: 1.5px solid var(--ink-2);
-    border-right: 1.5px solid var(--ink-2);
-  }
-
-  /* Plate position animations */
-  .plate-front {
-    animation: plate-front-shift 1.8s ease-out 1 forwards;
-  }
-
-  .plate-back {
-    animation: plate-back-shift 1.8s ease-out 1 forwards;
-  }
-
-  /* Keyframes */
-  @keyframes plate-front-shift {
-    from { transform: translateY(0); }
-    to   { transform: translateY(-1.6rem); }
-  }
-
-  @keyframes plate-back-shift {
-    from { transform: translateY(0); }
-    to   { transform: translateY(1.6rem); }
-  }
-
-  @keyframes surface-reveal {
-    from { opacity: 0.25; }
-    to   { opacity: 0.80; }
-  }
-
-  @keyframes geometry-reveal {
-    from { opacity: 0; }
-    to   { opacity: 0.55; }
-  }
-
-  @keyframes core-point-reveal {
-    from { opacity: 0; transform: scale(0.6); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  @keyframes core-ring-reveal {
-    from { opacity: 0; transform: scale(0.7); }
-    to   { opacity: 0.32; transform: scale(1); }
-  }
-
-  @keyframes locator-reveal {
-    from { opacity: 0; transform: scale(0.85); }
-    to   { opacity: 0.48; transform: scale(1); }
-  }
-
-  /* Mobile */
+  /* ── Mobile ─────────────────────────────────────────────────── */
   @media (max-width: 720px) {
     .diagnostic-motion {
       min-height: 20rem;
-    }
-
-    .plate {
-      left: 6%;
-      top: 16%;
-      width: 88%;
-      height: 68%;
-    }
-
-    .plate-front {
-      animation: plate-front-shift-mobile 1.8s ease-out 1 forwards;
-    }
-
-    .plate-back {
-      animation: plate-back-shift-mobile 1.8s ease-out 1 forwards;
-    }
-
-    .surface-marker {
-      width: 4px;
-      height: 4px;
-    }
-
-    .struct-node {
-      width: 5px;
-      height: 5px;
-    }
-
-    .sn-1 {
-      left: calc(50% - 2.5px);
-      top: calc(36% - 2.5px);
-    }
-
-    .sn-2 {
-      left: calc(50% - 2.5px);
-      top: calc(64% - 2.5px);
-    }
-
-    .core-point {
-      left: -6px;
-      top: -6px;
-      width: 13px;
-      height: 13px;
-    }
-
-    .core-ring {
-      left: -24px;
-      top: -24px;
-      width: 48px;
-      height: 48px;
-    }
-
-    .locator-bracket {
-      width: 8px;
-      height: 8px;
-    }
-
-    .lb-tl {
-      left: -16px;
-      top: -16px;
-    }
-
-    .lb-tr {
-      left: 8px;
-      top: -16px;
-    }
-
-    .lb-bl {
-      left: -16px;
-      top: 8px;
-    }
-
-    .lb-br {
-      left: 8px;
-      top: 8px;
-    }
-
-    @keyframes plate-front-shift-mobile {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-0.9rem); }
-    }
-
-    @keyframes plate-back-shift-mobile {
-      from { transform: translateY(0); }
-      to   { transform: translateY(0.9rem); }
-    }
-  }
-
-  /* Reduced motion — static layered x-ray composition */
-  @media (prefers-reduced-motion: reduce) {
-    .plate-front,
-    .plate-back {
-      animation: none;
-    }
-
-    .plate-front {
-      transform: translateY(-1.6rem);
-    }
-
-    .plate-back {
-      transform: translateY(1.6rem);
-    }
-
-    .plate-surface,
-    .struct-line,
-    .struct-node,
-    .surface-marker {
-      animation: none;
-    }
-
-    .plate-surface {
-      opacity: 0.80;
-    }
-
-    .struct-line,
-    .struct-node,
-    .surface-marker {
-      opacity: 0.55;
-    }
-
-    .core-point,
-    .core-ring,
-    .locator-bracket {
-      animation: none;
-    }
-
-    .core-point {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .core-ring {
-      opacity: 0.32;
-      transform: scale(1);
-    }
-
-    .locator-bracket {
-      opacity: 0.48;
-      transform: scale(1);
-    }
-  }
-
-  /* Mobile reduced motion */
-  @media (prefers-reduced-motion: reduce) and (max-width: 720px) {
-    .plate-front {
-      transform: translateY(-0.9rem);
-    }
-
-    .plate-back {
-      transform: translateY(0.9rem);
     }
   }
 </style>

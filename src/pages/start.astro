@@ -332,7 +332,16 @@ const startStructuredData = {
 	.line-branch-right { animation: draw-line 0.35s ease-out 0.45s 1 forwards; }
 	.line-continue   { animation: draw-line 0.3s ease-out 1.1s 1 forwards; }
 
-	.node-start      { animation: node-pop 0.3s ease-out 0s 1 both; }
+	/* draw-in once, then gentle breathe loop after diagram finishes */
+	.node-start      {
+		animation:
+			node-pop 0.3s ease-out 0s 1 both,
+			start-breathe 4s ease-in-out 1.8s infinite;
+	}
+	@keyframes start-breathe {
+		0%, 100% { transform: scale(1);    opacity: 1; }
+		50%       { transform: scale(1.15); opacity: 0.75; }
+	}
 	.node-start-ring { animation: ring-expand 0.4s ease-out 0.1s 1 both; }
 	.node-junction   { animation: node-pop 0.2s ease-out 0.42s 1 both; }
 	.node-left       { animation: node-pop 0.25s ease-out 0.78s 1 both; }

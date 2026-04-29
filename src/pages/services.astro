@@ -295,6 +295,12 @@ const decisionGuide = [
   /* SVG element styles */
   .node-start {
     fill: var(--brand);
+    transform-origin: 160px 22px;
+    animation: map-node-pulse 4s ease-in-out infinite;
+  }
+  @keyframes map-node-pulse {
+    0%, 100% { transform: scale(1);    opacity: 1; }
+    50%       { transform: scale(1.2); opacity: 0.75; }
   }
 
   .line-primary {
@@ -347,7 +353,22 @@ const decisionGuide = [
 
   .signal-dot {
     fill: var(--brand);
-    opacity: 0.6;
+    transform-origin: 160px 22px;
+    animation: map-signal 9s ease-in-out infinite;
+  }
+  @keyframes map-signal {
+    0%   { transform: translateY(0);    opacity: 0; }
+    5%   { opacity: 1; }
+    22%  { transform: translateY(0); }
+    40%  { transform: translateY(69px); }
+    55%  { transform: translateY(69px); }
+    72%  { transform: translateY(126px); }
+    83%  { transform: translateY(166px); }
+    92%  { transform: translateY(166px); opacity: 1; }
+    100% { transform: translateY(166px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .node-start, .signal-dot { animation: none; opacity: 0.7; }
   }
 
   /* ── Section headers ─────────────────────────────────── */

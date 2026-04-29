@@ -20,6 +20,7 @@ const { stripe } = Astro.props;
       <circle cx="240" cy="420" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
       <circle cx="90" cy="260" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
       <circle class="center-node" cx="240" cy="260" r="10" fill="currentColor" />
+      <line class="scan-line" x1="40" y1="0" x2="440" y2="0" stroke="currentColor" stroke-width="1.5" />
     </svg>
   )}
 
@@ -42,17 +43,20 @@ const { stripe } = Astro.props;
       <line x1="100" y1="134" x2="160" y2="134" stroke="currentColor" stroke-width="1" />
       <line x1="240" y1="134" x2="300" y2="134" stroke="currentColor" stroke-width="1" />
       <line x1="380" y1="134" x2="440" y2="134" stroke="currentColor" stroke-width="1" />
+      <circle class="signal-dot" cx="60" cy="134" r="5" fill="currentColor" />
     </svg>
   )}
 
   {stripe === 'performance-stripe' && (
     <svg class="motif motif-performance" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="240" cy="240" rx="160" ry="110" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 3" />
-      <polygon points="240,118 248,130 240,142 232,130" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <polygon points="392,232 404,240 392,248 380,240" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <polygon points="240,338 248,350 240,362 232,350" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <polygon points="88,232 100,240 88,248 76,240" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <circle cx="240" cy="130" r="5" fill="currentColor" />
+      <polygon points="240,118 248,130 240,142 232,130" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-n" />
+      <polygon points="392,232 404,240 392,248 380,240" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-e" />
+      <polygon points="240,338 248,350 240,362 232,350" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-s" />
+      <polygon points="88,232 100,240 88,248 76,240" fill="none" stroke="currentColor" stroke-width="1.5" class="diamond diamond-w" />
+      <g class="orbit-wrap">
+        <circle class="orbit-dot" cx="240" cy="130" r="5" fill="currentColor" />
+      </g>
     </svg>
   )}
 
@@ -67,7 +71,7 @@ const { stripe } = Astro.props;
         <path d="M 20,290 Q 240,200 460,290" fill="none" stroke="currentColor" stroke-width="1.5" />
       </g>
       <line x1="20" y1="200" x2="460" y2="200" stroke="currentColor" stroke-width="1.5" />
-      <circle cx="240" cy="200" r="7" fill="currentColor" opacity="0.4" />
+      <circle class="pressure-dot" cx="240" cy="200" r="7" fill="currentColor" />
     </svg>
   )}
 
@@ -89,5 +93,123 @@ const { stripe } = Astro.props;
     width: auto;
     color: var(--service-accent, #666);
     opacity: 0.18;
+  }
+
+  /* ── Diagnosis: scan line sweeps top → bottom, slow loop ── */
+  @keyframes scan-sweep {
+    0%   { transform: translateY(40px); opacity: 0; }
+    6%   { opacity: 1; }
+    88%  { opacity: 1; }
+    96%  { transform: translateY(480px); opacity: 0; }
+    100% { transform: translateY(480px); opacity: 0; }
+  }
+  @keyframes center-pulse {
+    0%, 100% { transform: scale(1);   opacity: 1; }
+    50%       { transform: scale(1.2); opacity: 0.7; }
+  }
+  .motif-diagnosis .scan-line {
+    animation: scan-sweep 10s linear infinite;
+  }
+  .motif-diagnosis .center-node {
+    transform-origin: 240px 260px;
+    animation: center-pulse 5s ease-in-out infinite;
+  }
+
+  /* ── Transformation: bars gently shift toward alignment, slow ── */
+  @keyframes bar1-shift {
+    0%, 30%   { transform: translateX(0); }
+    60%, 100% { transform: translateX(-16px); }
+  }
+  @keyframes bar2-shift {
+    0%, 30%   { transform: translateX(0); }
+    60%, 100% { transform: translateX(22px); }
+  }
+  @keyframes bar3-shift {
+    0%, 30%   { transform: translateX(0); }
+    60%, 100% { transform: translateX(-28px); }
+  }
+  @keyframes bar4-shift {
+    0%, 30%   { transform: translateX(0); }
+    60%, 100% { transform: translateX(10px); }
+  }
+  .motif-transformation .bar-1 { animation: bar1-shift 9s ease-in-out infinite 0s; }
+  .motif-transformation .bar-2 { animation: bar2-shift 9s ease-in-out infinite 0.6s; }
+  .motif-transformation .bar-3 { animation: bar3-shift 9s ease-in-out infinite 1.2s; }
+  .motif-transformation .bar-4 { animation: bar4-shift 9s ease-in-out infinite 1.8s; }
+
+  /* ── Automation: signal dot travels modules, loops ── */
+  @keyframes signal-travel {
+    0%   { transform: translateX(0); opacity: 0; }
+    5%   { opacity: 1; }
+    18%  { transform: translateX(0); }
+    33%  { transform: translateX(140px); }
+    42%  { transform: translateX(140px); }
+    57%  { transform: translateX(280px); }
+    66%  { transform: translateX(280px); }
+    80%  { transform: translateX(420px); }
+    90%  { transform: translateX(420px); opacity: 1; }
+    100% { transform: translateX(420px); opacity: 0; }
+  }
+  .motif-automation .signal-dot {
+    animation: signal-travel 7s ease-in-out infinite;
+  }
+
+  /* ── Performance: dot orbits governance loop ── */
+  @keyframes orbit-travel {
+    from { offset-distance: 0%; }
+    to   { offset-distance: 100%; }
+  }
+  @keyframes orbit-rotate {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes diamond-pulse {
+    0%, 100% { opacity: 0; fill: none; }
+    50%       { opacity: 1; fill: currentColor; }
+  }
+  .motif-performance .orbit-dot {
+    offset-path: ellipse(160px 110px at 240px 240px);
+    offset-distance: 0%;
+    animation: orbit-travel 12s linear infinite;
+  }
+  @supports not (offset-path: ellipse(1px 1px at 0 0)) {
+    .motif-performance .orbit-wrap {
+      transform-origin: 240px 240px;
+      animation: orbit-rotate 12s linear infinite;
+    }
+    .motif-performance .orbit-dot { animation: none; }
+  }
+  .motif-performance .diamond-n { animation: diamond-pulse 12s linear infinite 0s; }
+  .motif-performance .diamond-e { animation: diamond-pulse 12s linear infinite 3s; }
+  .motif-performance .diamond-s { animation: diamond-pulse 12s linear infinite 6s; }
+  .motif-performance .diamond-w { animation: diamond-pulse 12s linear infinite 9s; }
+
+  /* ── Intervention: lines breathe (constrict/release loop) ── */
+  @keyframes constrict {
+    0%, 100% { transform: scaleY(1); }
+    45%, 55% { transform: scaleY(0.82); }
+  }
+  @keyframes pressure-pulse {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50%       { opacity: 0.55; transform: scale(1.4); }
+  }
+  .motif-intervention .outer-lines {
+    transform-origin: 240px 200px;
+    animation: constrict 7s ease-in-out infinite;
+  }
+  .motif-intervention .inner-lines {
+    transform-origin: 240px 200px;
+    animation: constrict 7s ease-in-out infinite 0.5s;
+  }
+  .motif-intervention .pressure-dot {
+    transform-origin: 240px 200px;
+    animation: pressure-pulse 7s ease-in-out infinite;
+  }
+
+  /* ── Reduced motion: remove all loops, show static ── */
+  @media (prefers-reduced-motion: reduce) {
+    .motif * { animation: none !important; transition: none !important; }
+    .signal-dot { opacity: 0.5; }
+    .pressure-dot { opacity: 0.25; }
   }
 </style>
