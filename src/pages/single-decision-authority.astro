@@ -1,166 +1,538 @@
 ---
 import Base from "../layouts/Base.astro";
 
-Astro.cache.set({
-  maxAge: 86400,
-});
+Astro.cache.set({ maxAge: 86400 });
 ---
 
 <Base
-  title="Single-Decision Authority | SE Ocean"
-  description="หลักการทำงานของ SE Ocean ที่ใช้จุดตัดสินใจหลักเดียว เพื่อรักษาความชัดเจนของการวินิจฉัย ทิศทางของโครงสร้าง และวินัยในการลงมือ"
+  title="หลักการทำงาน — Single-Decision Authority | SE Ocean"
+  description="SE Ocean ใช้หลัก Single-Decision Authority เพื่อให้การวินิจฉัยโครงสร้างไม่กระจายออกเป็นหลายทิศ ต่อยอดจากกรอบคิดของ Paritsea"
   lang="th"
 >
-  <div class="section">
-    <div class="container-prose">
-      <p class="eyebrow-marker">
-        <span>Operating Principle</span>
-      </p>
 
-      <h1 class="h1" style="margin-top: 1.2rem; margin-bottom: 2.4rem;">
-        Single-Decision Authority
-      </h1>
-
-      <h2 style="font-size: clamp(26px, 3.8vw, 34px); margin-bottom: 1.8rem;">
-        จุดตัดสินใจหลักเดียว เพื่อรักษาความชัดเจนของโครงสร้าง
-      </h2>
-
-      <p class="text-lg" style="color: var(--ink-soft); line-height: 1.8;">
-        SE Ocean ใช้หลัก Single-Decision Authority เพื่อให้การวินิจฉัย การออกแบบโครงสร้าง และการตัดสินใจสำคัญไม่กระจายออกเป็นหลายทิศทาง หลักนี้ทำให้งานยังคงมีแกนกลางที่ชัด ตั้งแต่การแยกอาการออกจากสาเหตุ ไปจนถึงการกำหนดสิ่งที่ควรลงมือก่อนหลัง
-      </p>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="container-prose">
-      <h2>Single-Decision Authority คืออะไร</h2>
-      <div style="margin-top: 1rem;">
-        <p>Single-Decision Authority คือหลักการทำงานที่มีจุดตัดสินใจหลักเพียงหนึ่งเดียวในเรื่องสำคัญของโครงสร้าง</p>
-        <p style="margin-top: 1rem;">หลักนี้ไม่ได้หมายถึงการปิดรับข้อมูล หรือการทำงานโดยไม่ฟังคนอื่น แต่หมายถึงการรวมข้อมูล ข้อจำกัด ความเห็น และบริบทจริงทั้งหมดเข้าสู่จุดตัดสินใจที่รับผิดชอบทิศทางสุดท้ายอย่างชัดเจน</p>
-        <p style="margin-top: 1rem;">เมื่อมีจุดตัดสินใจหลักเดียว ข้อสรุปจะไม่ถูกดึงไปคนละทาง และการออกแบบโครงสร้างจะไม่กลายเป็นผลรวมของความเห็นหลายชุดที่ไม่เชื่อมกัน</p>
+  <!-- ── Hero ──────────────────────────────────────────────── -->
+  <section class="sda-hero section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          หลักการทำงาน
+        </span>
+        <h1>Single-Decision<br />Authority</h1>
+        <p class="hero-lede">
+          SE Ocean ใช้จุดตัดสินใจหลักเดียวในการวินิจฉัยโครงสร้าง — ไม่เพราะขาดความเห็น
+          แต่เพราะความชัดเจนต้องการจุดรับผิดชอบที่ไม่กระจาย
+        </p>
+        <div class="hero-actions">
+          <a href="/contact" class="btn btn-primary">คุยกับ SE Ocean →</a>
+          <a href="/services" class="btn btn-secondary">ดูบริการทั้งหมด</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <!-- Authority flow diagram -->
+        <svg class="authority-svg" viewBox="0 0 280 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Input nodes (many sources) -->
+          <circle cx="40" cy="50" r="6" stroke="var(--line)" stroke-width="1.5" class="input-node" />
+          <circle cx="40" cy="90" r="6" stroke="var(--line)" stroke-width="1.5" class="input-node" />
+          <circle cx="40" cy="130" r="6" stroke="var(--line)" stroke-width="1.5" class="input-node" />
+          <circle cx="40" cy="170" r="6" stroke="var(--line)" stroke-width="1.5" class="input-node" />
+          <!-- Input labels -->
+          <text x="54" y="54" font-size="8" fill="var(--ink-3)" font-family="inherit" class="node-text">ข้อมูลลูกค้า</text>
+          <text x="54" y="94" font-size="8" fill="var(--ink-3)" font-family="inherit" class="node-text">บริบทองค์กร</text>
+          <text x="54" y="134" font-size="8" fill="var(--ink-3)" font-family="inherit" class="node-text">ระบบงานจริง</text>
+          <text x="54" y="174" font-size="8" fill="var(--ink-3)" font-family="inherit" class="node-text">ข้อจำกัด</text>
+          <!-- Converging lines -->
+          <path class="conv-line conv-1" d="M 46 50 Q 140 50 154 110" stroke="var(--line)" stroke-width="1" fill="none" />
+          <path class="conv-line conv-2" d="M 46 90 Q 140 90 154 110" stroke="var(--line)" stroke-width="1" fill="none" />
+          <path class="conv-line conv-3" d="M 46 130 Q 140 130 154 110" stroke="var(--line)" stroke-width="1.2" fill="none" />
+          <path class="conv-line conv-4" d="M 46 170 Q 140 170 154 110" stroke="var(--line)" stroke-width="1" fill="none" />
+          <!-- Central decision node -->
+          <circle cx="160" cy="110" r="22" fill="var(--brand)" class="center-node" />
+          <circle cx="160" cy="110" r="30" stroke="var(--brand)" stroke-width="1" fill="none" opacity="0.2" class="center-ring" />
+          <!-- Output line -->
+          <line class="out-line" x1="182" y1="110" x2="230" y2="110" stroke="var(--ink-2)" stroke-width="1.5" />
+          <!-- Output node -->
+          <rect class="output-node" x="230" y="94" width="44" height="32" rx="6" fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
+          <text x="252" y="108" font-size="7" fill="var(--ink)" font-family="inherit" text-anchor="middle" class="node-text">โครงสร้าง</text>
+          <text x="252" y="118" font-size="7" fill="var(--ink)" font-family="inherit" text-anchor="middle" class="node-text">ที่ชัดเจน</text>
+        </svg>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="container-prose">
-      <h2>ใครคือจุดตัดสินใจหลักของ SE Ocean</h2>
-      <div style="margin-top: 1rem;">
-        <p>ใน SE Ocean จุดตัดสินใจหลักอยู่ที่ Parit Ritchai ผู้รับผิดชอบการวินิจฉัยเชิงโครงสร้าง การจัดลำดับปัญหา และทิศทางสุดท้ายของข้อเสนอ</p>
-        <p style="margin-top: 1rem;">บทบาทนี้ไม่ได้ถูกวางไว้เพื่อทำให้การทำงานขึ้นอยู่กับตัวบุคคลแบบไร้ระบบ แต่เพื่อให้มีผู้รับผิดชอบชัดเจนต่อการอ่านโครงสร้าง การตัดสินใจ และผลลัพธ์ที่เสนอออกไป</p>
-        <p style="margin-top: 1rem;">ข้อมูลจากลูกค้า ทีมงาน ผู้เกี่ยวข้อง และบริบทจริงยังคงเป็นส่วนสำคัญของการวินิจฉัย แต่การสรุปเชิงโครงสร้างต้องผ่านจุดตัดสินใจเดียว เพื่อรักษาความชัดเจน ความต่อเนื่อง และวินัยในการนำไปปฏิบัติ</p>
+  <!-- ── What it is ────────────────────────────────────────── -->
+  <section class="section">
+    <div class="container content-grid">
+      <div class="section-heading heading-left">
+        <p class="eyebrow">— Single-Decision Authority คืออะไร</p>
+        <h2>จุดตัดสินใจหลักเดียว<br />เพื่อรักษาความชัดของโครงสร้าง</h2>
+      </div>
+      <div class="prose-block">
+        <p>
+          Single-Decision Authority คือหลักการทำงานที่มีจุดตัดสินใจหลักเพียงหนึ่งเดียวในเรื่องสำคัญของโครงสร้าง
+          หลักนี้ไม่ได้หมายถึงการปิดรับข้อมูล แต่หมายถึงการรวมข้อมูล ข้อจำกัด และบริบทจริงทั้งหมดเข้าสู่จุดตัดสินใจที่รับผิดชอบทิศทางสุดท้ายอย่างชัดเจน
+        </p>
+        <p>
+          เมื่อมีจุดตัดสินใจหลักเดียว ข้อสรุปจะไม่ถูกดึงไปคนละทาง การออกแบบโครงสร้างจะไม่กลายเป็นผลรวมของความเห็นหลายชุดที่ไม่เชื่อมกัน
+        </p>
+        <p>
+          SE Ocean ไม่วางตัวเป็นทีมที่ปรึกษาแบบทั่วไปที่กระจายบทบาทการตัดสินใจออกเป็นหลายเสียง แต่ใช้จุดตัดสินใจหลักเดียวเพื่อรักษาแกนของการวินิจฉัยให้คม ชัด และต่อเนื่อง
+        </p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="container-prose">
-      <h2>ทำไม SE Ocean ไม่ใช้โมเดลทีมที่ปรึกษาแบบทั่วไป</h2>
-      <div style="margin-top: 1rem;">
-        <p>งานตรวจวิเคราะห์โครงสร้างไม่เหมาะกับการรวมความเห็นจำนวนมากแล้วเฉลี่ยออกมาเป็นคำตอบกลาง ๆ</p>
-        <p style="margin-top: 1rem;">หลายองค์กรมีปัญหาไม่ใช่เพราะขาดความเห็น แต่เพราะมีหลายความเห็น หลายเป้าหมาย และหลายทิศทางที่ไม่ได้ถูกจัดลำดับอย่างเป็นระบบ</p>
-        <p style="margin-top: 1rem;">SE Ocean จึงไม่วางตัวเป็นทีมที่ปรึกษาแบบทั่วไปที่กระจายบทบาทการตัดสินใจออกเป็นหลายเสียง แต่ใช้จุดตัดสินใจหลักเดียวเพื่อรักษาแกนของการวินิจฉัยให้คม ชัด และต่อเนื่อง</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="container-prose">
-      <h2>ข้อมูลจากลูกค้าและคนในองค์กรยังสำคัญอย่างไร</h2>
-      <div style="margin-top: 1rem;">
-        <p>Single-Decision Authority ไม่ได้ลดความสำคัญของข้อมูลจากคนในองค์กร ตรงกันข้าม ข้อมูลเหล่านั้นคือวัตถุดิบสำคัญของการวินิจฉัย</p>
-        <p style="margin-top: 1rem;">สิ่งที่ SE Ocean แยกออกจากกันคือ “ข้อมูล” กับ “อำนาจในการสรุปโครงสร้าง”</p>
-        <p style="margin-top: 1rem;">ลูกค้าและผู้เกี่ยวข้องช่วยให้เห็นข้อเท็จจริง ข้อจำกัด พฤติกรรม ระบบงาน และแรงต้านที่เกิดขึ้นจริง ส่วนจุดตัดสินใจหลักทำหน้าที่จัดข้อมูลเหล่านั้นให้เป็นโครงสร้างที่อ่านออก ตัดสิ่งรบกวนออก และสรุปว่าอะไรคือปัญหาจริงที่ควรแก้</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
+  <!-- ── 4 outcomes ──────────────────────────────────────── -->
+  <section class="section outcomes-section">
     <div class="container">
-      <div class="container-prose" style="margin-bottom: 3rem;">
-        <h2>ผลลัพธ์ของการมีจุดตัดสินใจหลักเดียว</h2>
+      <div class="section-heading">
+        <p class="eyebrow">— ผลลัพธ์</p>
+        <h2>สิ่งที่หลักนี้ทำให้เกิดขึ้น</h2>
       </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: var(--wide-width);">
-        <div class="panel" style="padding: 1.75rem;">
-          <h3 style="margin-bottom: 0.75rem;">เห็นปัญหาโดยไม่หลงกับอาการ</h3>
-          <p style="color: var(--ink-soft);">
-            แยกสัญญาณรบกวนออกจากสาเหตุเชิงโครงสร้าง เพื่อไม่ให้การแก้ปัญหาถูกนำโดยความเร่งด่วนเฉพาะหน้า
-          </p>
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <div class="outcome-num">01</div>
+          <h3>เห็นปัญหาโดยไม่หลงกับอาการ</h3>
+          <p>แยกสัญญาณรบกวนออกจากสาเหตุเชิงโครงสร้าง เพื่อไม่ให้การแก้ปัญหาถูกนำโดยความเร่งด่วนเฉพาะหน้า</p>
         </div>
-
-        <div class="panel" style="padding: 1.75rem;">
-          <h3 style="margin-bottom: 0.75rem;">รักษาทิศทางของโครงสร้าง</h3>
-          <p style="color: var(--ink-soft);">
-            ทำให้ข้อเสนอ การตัดสินใจ และลำดับการลงมือไม่ขัดกันเอง
-          </p>
+        <div class="outcome-card">
+          <div class="outcome-num">02</div>
+          <h3>รักษาทิศทางของโครงสร้าง</h3>
+          <p>ทำให้ข้อเสนอ การตัดสินใจ และลำดับการลงมือไม่ขัดกันเอง</p>
         </div>
-
-        <div class="panel" style="padding: 1.75rem;">
-          <h3 style="margin-bottom: 0.75rem;">ลดความคลุมเครือในการตัดสินใจ</h3>
-          <p style="color: var(--ink-soft);">
-            ทุกข้อสรุปมีจุดรับผิดชอบชัดเจน ไม่ปล่อยให้การตัดสินใจสำคัญกระจายอยู่ในหลายมุมมองที่ไม่เชื่อมกัน
-          </p>
+        <div class="outcome-card">
+          <div class="outcome-num">03</div>
+          <h3>ลดความคลุมเครือในการตัดสินใจ</h3>
+          <p>ทุกข้อสรุปมีจุดรับผิดชอบชัดเจน ไม่ปล่อยให้การตัดสินใจสำคัญกระจายอยู่ในหลายมุมมองที่ไม่เชื่อมกัน</p>
         </div>
-
-        <div class="panel" style="padding: 1.75rem;">
-          <h3 style="margin-bottom: 0.75rem;">เพิ่มวินัยในการนำไปปฏิบัติ</h3>
-          <p style="color: var(--ink-soft);">
-            เมื่อตัดสินใจจากโครงสร้างเดียวกัน การลงมือจึงไม่แตกเป็นหลายทิศ และตรวจสอบผลได้ง่ายขึ้น
-          </p>
+        <div class="outcome-card">
+          <div class="outcome-num">04</div>
+          <h3>เพิ่มวินัยในการนำไปปฏิบัติ</h3>
+          <p>เมื่อตัดสินใจจากโครงสร้างเดียวกัน การลงมือจึงไม่แตกเป็นหลายทิศ และตรวจสอบผลได้ง่ายขึ้น</p>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="container-prose">
-      <h2>ความเชื่อมโยงกับ <a href="https://paritsea.co" target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px; color: inherit;">Paritsea</a></h2>
-      <div style="margin-top: 1rem;">
-        <p>แนวทางของ SE Ocean ต่อยอดจากกรอบคิดเชิงโครงสร้างของ Paritsea ซึ่งพัฒนาโดย Parit Ritchai และถูกนำมาประยุกต์ใช้กับงานวินิจฉัยระบบ องค์กร การตัดสินใจ และการออกแบบการทำงานในบริบทธุรกิจ</p>
-        <p style="margin-top: 1rem;">Paritsea เป็นชั้นหลักคิด ส่วน SE Ocean คือชั้นปฏิบัติการที่นำหลักคิดนั้นมาใช้กับปัญหาจริงขององค์กร</p>
+  <!-- ── Paritsea connection ─────────────────────────────── -->
+  <section class="section paritsea-section">
+    <div class="container content-grid">
+      <div class="section-heading heading-left">
+        <p class="eyebrow">— รากฐานความคิด</p>
+        <h2>ต่อยอดจาก<br />Paritsea</h2>
+      </div>
+      <div class="prose-block">
+        <p>
+          แนวทางของ SE Ocean ต่อยอดจากกรอบคิดเชิงโครงสร้างของ
+          <a href="https://paritsea.co" target="_blank" rel="noopener" class="inline-link">Paritsea</a>
+          ซึ่งพัฒนาโดย Parit Ritchai — กรอบคิดที่ตั้งคำถามว่าระบบ "ทำงานได้" แต่ "มีบางอย่างผิดอยู่" เป็นสัญญาณของอะไร
+        </p>
+        <p>
+          Paritsea คือชั้นหลักคิด ส่วน SE Ocean คือชั้นปฏิบัติการที่นำหลักคิดนั้นมาใช้กับปัญหาจริงขององค์กร
+          ตั้งแต่การวินิจฉัยโครงสร้าง ไปจนถึงการออกแบบระบบการตัดสินใจ
+        </p>
+        <div class="principle-quote">
+          <p>"The problem is not that things are broken.<br />The problem is that they work — and something is still wrong."</p>
+          <span>— Paritsea Doctrine</span>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="container-prose">
-      <h2>หลักนี้เหมาะกับงานแบบไหน</h2>
-      <ul style="margin-top: 1.5rem; list-style: none; display: grid; gap: 0.9rem;">
-        <li style="display: flex; gap: 1rem; padding-left: 0.5rem;">
-          <span style="color: var(--accent); flex-shrink: 0;">▸</span>
-          <span>งานที่ปัญหาซับซ้อนและมีหลายฝ่ายเกี่ยวข้อง</span>
-        </li>
-        <li style="display: flex; gap: 1rem; padding-left: 0.5rem;">
-          <span style="color: var(--accent); flex-shrink: 0;">▸</span>
-          <span>งานที่องค์กรแก้ซ้ำหลายครั้งแต่ยังไม่เจอสาเหตุจริง</span>
-        </li>
-        <li style="display: flex; gap: 1rem; padding-left: 0.5rem;">
-          <span style="color: var(--accent); flex-shrink: 0;">▸</span>
-          <span>งานที่การตัดสินใจล่าช้าเพราะไม่มีจุดสรุปที่ชัดเจน</span>
-        </li>
-        <li style="display: flex; gap: 1rem; padding-left: 0.5rem;">
-          <span style="color: var(--accent); flex-shrink: 0;">▸</span>
-          <span>งานที่ต้องจัดโครงสร้างใหม่โดยไม่เพิ่มความยุ่งเหยิง</span>
-        </li>
-        <li style="display: flex; gap: 1rem; padding-left: 0.5rem;">
-          <span style="color: var(--accent); flex-shrink: 0;">▸</span>
-          <span>งานที่ต้องการวินัยในการเปลี่ยนจากข้อวิเคราะห์ไปสู่การลงมือ</span>
-        </li>
-      </ul>
+  <!-- ── When it applies ────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">— เหมาะกับงานแบบไหน</p>
+        <h2>งานที่ต้องการความชัดเจนมากกว่าจำนวนความเห็น</h2>
+      </div>
+      <div class="applies-list">
+        <div class="applies-item">
+          <span class="applies-dot" aria-hidden="true"></span>
+          <p>งานที่ปัญหาซับซ้อนและมีหลายฝ่ายเกี่ยวข้อง</p>
+        </div>
+        <div class="applies-item">
+          <span class="applies-dot" aria-hidden="true"></span>
+          <p>งานที่องค์กรแก้ซ้ำหลายครั้งแต่ยังไม่เจอสาเหตุจริง</p>
+        </div>
+        <div class="applies-item">
+          <span class="applies-dot" aria-hidden="true"></span>
+          <p>งานที่การตัดสินใจล่าช้าเพราะไม่มีจุดสรุปที่ชัดเจน</p>
+        </div>
+        <div class="applies-item">
+          <span class="applies-dot" aria-hidden="true"></span>
+          <p>งานที่ต้องจัดโครงสร้างใหม่โดยไม่เพิ่มความยุ่งเหยิง</p>
+        </div>
+        <div class="applies-item">
+          <span class="applies-dot" aria-hidden="true"></span>
+          <p>งานที่ต้องการวินัยในการเปลี่ยนจากข้อวิเคราะห์ไปสู่การลงมือ</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="section">
-    <div class="container-prose" style="text-align: center;">
-      <h2 style="margin-bottom: 2rem;">เมื่อความชัดเจนสำคัญกว่าจำนวนความเห็น</h2>
-      <p class="text-lg" style="margin-bottom: 3rem;">
-        SE Ocean ไม่ได้เพิ่มเสียงให้ระบบ แต่จัดโครงสร้างให้เห็นว่าสิ่งใดคือปัญหาจริง สิ่งใดควรถูกตัดออก และสิ่งใดต้องตัดสินใจให้ชัดก่อนลงมือ
-      </p>
-
-      <a href="/" class="link-arrow">
-        กลับไปดูบริการหลัก
-      </a>
+  <!-- ── Final CTA ──────────────────────────────────────── -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="cta-text">
+          <h2>เมื่อความชัดเจนสำคัญกว่าจำนวนความเห็น</h2>
+          <p>SE Ocean ไม่ได้เพิ่มเสียงให้ระบบ แต่จัดโครงสร้างให้เห็นว่าสิ่งใดคือปัญหาจริง และสิ่งใดต้องตัดสินใจให้ชัดก่อนลงมือ</p>
+        </div>
+        <a href="/contact" class="btn btn-primary btn-lg">คุยกับ SE Ocean →</a>
+      </div>
     </div>
-  </div>
+  </section>
+
 </Base>
+
+<style>
+  /* ── Hero ──────────────────────────────────────────────── */
+  .sda-hero {
+    padding-top: clamp(3rem, 6vw, 5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--brand-soft);
+    color: var(--brand);
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    width: fit-content;
+  }
+
+  .eyebrow-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--brand);
+    flex-shrink: 0;
+  }
+
+  .sda-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3rem);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .hero-lede {
+    font-size: clamp(1rem, 1.5vw, 1.1rem);
+    line-height: 1.8;
+    color: var(--ink-2);
+    max-width: 36rem;
+    margin: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Authority flow SVG */
+  .hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .authority-svg {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .input-node {
+    animation: node-breathe 4s ease-in-out infinite;
+  }
+  .input-node:nth-of-type(2) { animation-delay: 0.6s; }
+  .input-node:nth-of-type(3) { animation-delay: 1.2s; }
+  .input-node:nth-of-type(4) { animation-delay: 1.8s; }
+
+  @keyframes node-breathe {
+    0%, 100% { opacity: 0.4; }
+    50%       { opacity: 1.0; }
+  }
+
+  .conv-line {
+    animation: line-pulse 4s ease-in-out infinite;
+  }
+  .conv-1 { animation-delay: 0.1s; }
+  .conv-2 { animation-delay: 0.7s; }
+  .conv-3 { animation-delay: 1.3s; }
+  .conv-4 { animation-delay: 1.9s; }
+
+  @keyframes line-pulse {
+    0%, 100% { opacity: 0.2; }
+    50%       { opacity: 0.7; }
+  }
+
+  .center-node {
+    transform-origin: 160px 110px;
+    animation: center-breathe 3s ease-in-out infinite;
+  }
+  .center-ring {
+    transform-origin: 160px 110px;
+    animation: ring-breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes center-breathe {
+    0%, 100% { transform: scale(1);    opacity: 0.9; }
+    50%       { transform: scale(1.06); opacity: 1; }
+  }
+  @keyframes ring-breathe {
+    0%, 100% { transform: scale(1);   opacity: 0.15; }
+    50%       { transform: scale(1.2); opacity: 0.35; }
+  }
+
+  .output-node {
+    animation: output-breathe 3s ease-in-out 1.5s infinite;
+  }
+  @keyframes output-breathe {
+    0%, 100% { opacity: 0.7; }
+    50%       { opacity: 1.0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .input-node, .conv-line, .center-node, .center-ring, .output-node {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  /* ── Content layout ─────────────────────────────────────── */
+  .content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .heading-left {
+    text-align: left;
+    margin: 0;
+    max-width: none;
+  }
+
+  .section-heading {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .section-heading h2 {
+    font-size: clamp(1.5rem, 3vw, 1.9rem);
+    letter-spacing: -0.015em;
+    margin: 0 0 0 0;
+    line-height: 1.25;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--brand);
+    letter-spacing: 0.05em;
+    margin: 0 0 0.75rem;
+  }
+
+  .prose-block {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .prose-block p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-2);
+    margin: 0;
+  }
+
+  /* ── Outcomes ──────────────────────────────────────────── */
+  .outcomes-section {
+    background: var(--bg-soft);
+  }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .outcome-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brand);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    padding: 1.75rem;
+    display: grid;
+    gap: 0.6rem;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .outcome-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  .outcome-num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--brand);
+  }
+
+  .outcome-card h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .outcome-card p {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* ── Paritsea section ──────────────────────────────────── */
+  .principle-quote {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: var(--bg-soft);
+    border-left: 3px solid var(--brand);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .principle-quote p {
+    font-size: 1rem;
+    color: var(--ink) !important;
+    font-style: italic;
+    line-height: 1.65;
+    margin: 0 0 0.5rem;
+  }
+
+  .principle-quote span {
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    font-style: normal;
+  }
+
+  .inline-link {
+    color: var(--brand);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition-fast);
+  }
+
+  .inline-link:hover {
+    border-color: var(--brand);
+  }
+
+  /* ── Applies list ──────────────────────────────────────── */
+  .applies-list {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    max-width: 52rem;
+  }
+
+  .applies-item {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    transition: background var(--transition-fast);
+  }
+
+  .applies-item:last-child {
+    border-bottom: none;
+  }
+
+  .applies-item:hover {
+    background: var(--bg-soft);
+  }
+
+  .applies-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--brand);
+    flex-shrink: 0;
+  }
+
+  .applies-item p {
+    font-size: 1rem;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── Final CTA ─────────────────────────────────────────── */
+  .cta-section {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--line);
+  }
+
+  .cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .cta-text h2 {
+    font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+    letter-spacing: -0.015em;
+    margin: 0 0 0.6rem;
+  }
+
+  .cta-text p {
+    font-size: 1rem;
+    color: var(--ink-2);
+    margin: 0;
+    max-width: 36rem;
+    line-height: 1.7;
+  }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  @media (max-width: 960px) {
+    .hero-grid, .content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-visual { display: none; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .cta-inner { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (max-width: 640px) {
+    .outcomes-grid { grid-template-columns: 1fr; }
+  }
+</style>

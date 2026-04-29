@@ -135,8 +135,8 @@ const serviceStructuredData = [
 				<p>{isTh && service.th?.diagramIntro ? service.th.diagramIntro : service.diagramIntro}</p>
 			</div>
 
-			<!-- Horizontal animated step flow -->
-			<div class="logic-flow">
+			<!-- Horizontal animated step flow — per-service animation variant -->
+			<div class="logic-flow" data-service={service.slug}>
 				<div class="flow-track" aria-hidden="true">
 					<span class="flow-progress"></span>
 				</div>
@@ -549,6 +549,71 @@ const serviceStructuredData = [
 		color: var(--color-muted);
 		font-size: var(--font-size-sm);
 		border-left: 2px solid var(--line);
+	}
+
+	/* ── Per-service flow animation variants ─────────────────── */
+
+	/* Diagnosis: steady linear scan — like reading a system methodically */
+	.logic-flow[data-service="diagnosis"] .flow-progress {
+		animation: flow-sweep-scan 6s linear infinite;
+		width: 20%;
+		background: var(--service-accent, var(--brand));
+	}
+	@keyframes flow-sweep-scan {
+		0%   { left: -20%; opacity: 0.9; }
+		95%  { left: 100%; opacity: 0.9; }
+		100% { left: 100%; opacity: 0; }
+	}
+
+	/* Transformation: rhythmic pulse — layers realigning in waves */
+	.logic-flow[data-service="transformation"] .flow-progress {
+		animation: flow-sweep-pulse 5s ease-in-out infinite;
+		width: 40%;
+	}
+	@keyframes flow-sweep-pulse {
+		0%   { left: -40%; opacity: 0; }
+		10%  { opacity: 0.8; }
+		45%  { left: 50%; opacity: 0.8; }
+		55%  { left: 50%; opacity: 0.3; }
+		65%  { left: 100%; opacity: 0; }
+		100% { left: 100%; opacity: 0; }
+	}
+
+	/* Automation: fast signal burst — discrete signal packets */
+	.logic-flow[data-service="automation"] .flow-progress {
+		animation: flow-sweep-signal 3s ease-out infinite;
+		width: 15%;
+	}
+	@keyframes flow-sweep-signal {
+		0%   { left: -15%; opacity: 0; }
+		3%   { opacity: 1; }
+		80%  { left: 100%; opacity: 1; }
+		81%, 100% { left: 100%; opacity: 0; }
+	}
+
+	/* Performance: slow orbital sweep — metrics cycling continuously */
+	.logic-flow[data-service="performance"] .flow-progress {
+		animation: flow-sweep-orbit 9s ease-in-out infinite;
+		width: 50%;
+	}
+	@keyframes flow-sweep-orbit {
+		0%   { left: -50%; opacity: 0.3; }
+		20%  { opacity: 0.6; }
+		60%  { left: 100%; opacity: 0.6; }
+		80%  { opacity: 0; }
+		100% { left: 100%; opacity: 0; }
+	}
+
+	/* Intervention: rapid urgent — crisis resolution, fast and decisive */
+	.logic-flow[data-service="intervention"] .flow-progress {
+		animation: flow-sweep-urgent 2s ease-in infinite;
+		width: 25%;
+	}
+	@keyframes flow-sweep-urgent {
+		0%   { left: -25%; opacity: 0; }
+		5%   { opacity: 1; }
+		70%  { left: 100%; opacity: 1; }
+		72%, 100% { left: 100%; opacity: 0; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -730,8 +730,8 @@ export const services: ServiceDetail[] = [
 		metaDescription:
 			"Structural intervention services for unstable organisations that require urgent authority clarification, triage, and stabilisation.",
 		th: {
-			title: "Structural Intervention and Chaos Resolution",
-			summary: "แทรกแซงโครงสร้างและคลี่คลายภาวะติดขัด",
+			title: "คลี่คลายโครงสร้างและฟื้นฟูระบบ",
+			summary: "คลี่คลายโครงสร้างที่ติดขัดและฟื้นฟูระบบให้เดินต่อได้",
 			intro: "บางปัญหาไม่สามารถแก้ได้ด้วยการประชุมเพิ่ม คนเพิ่ม หรือเครื่องมือเพิ่ม เพราะปัญหาอยู่ที่โครงสร้างการตัดสินใจ การส่งต่องาน และอำนาจที่ไม่สัมพันธ์กับความรับผิดชอบ",
 			metaTitle: "Structural Intervention and Chaos Resolution | SE Ocean",
 			metaDescription: "ตรวจประเมินภาวะติดขัดเชิงโครงสร้าง ความขัดแย้งของ decision flow และคอขวดที่ทำให้องค์กรเดินต่อไม่ได้อย่างเป็นระบบ",
