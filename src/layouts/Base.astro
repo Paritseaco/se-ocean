@@ -261,8 +261,12 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
 		/>
 		<meta name="format-detection" content="telephone=no,address=no,email=no" />
-		<meta name="theme-color" content="#F5F1EA" />
-		<meta property="og:locale" content={ogLocale} />
+        <meta name="theme-color" content="#F5F1EA" />
+        <meta property="og:locale" content={ogLocale} />
+        <!-- Geo tags for SEO targeting -->
+        <meta name="geo.region" content="TH" />
+        <meta name="geo.placename" content="Bangkok" />
+        <meta name="geo.position" content="13.7563;100.5018" />
 		<meta
 			property="og:locale:alternate"
 			content={isThai ? "en_US" : "th_TH"}
