@@ -1,3 +1,4 @@
+/diagnosis  /diagnosis 200
 # Trailing-slash normalisation for Thai service pages
 /diagnosis/                   /diagnosis                   301
 /automation/                  /automation                  301
