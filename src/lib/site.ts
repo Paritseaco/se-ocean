@@ -96,6 +96,7 @@ export type SeoPage = {
 };
 
 export const SEO_PAGES: SeoPage[] = [
+	// ── Thai pages ──────────────────────────────────────────────────────────
 	{
 		path: "/",
 		lang: "th",
@@ -113,7 +114,77 @@ export const SEO_PAGES: SeoPage[] = [
 			"เห็นจุดที่ธุรกิจติด ก่อนลงทุนแก้ผิดจุด ด้วย Sprint 7-14 วัน เริ่ม ฿25,000 พร้อมลำดับสิ่งที่ควรแก้ก่อน",
 		priority: 0.95,
 		changefreq: "weekly",
+		alternate: "/en/problem-clarity-sprint",
+	},
+	{
+		path: "/diagnosis",
+		lang: "th",
+		title: "วินิจฉัยระบบและโครงสร้าง",
+		description:
+			"SE Ocean ตรวจวินิจฉัยระบบ อำนาจ ความรับผิดชอบ และ workflow ขององค์กร ก่อนลงทุนกับการเปลี่ยนแปลง",
+		priority: 0.88,
+		changefreq: "weekly",
 		alternate: "/en/diagnosis",
+	},
+	{
+		path: "/transformation",
+		lang: "th",
+		title: "เปลี่ยนแปลงองค์กร",
+		description:
+			"ประเมินความพร้อมเชิงโครงสร้างขององค์กรก่อนเริ่ม transformation programme",
+		priority: 0.75,
+		changefreq: "monthly",
+		alternate: "/en/transformation",
+	},
+	{
+		path: "/automation",
+		lang: "th",
+		title: "AI และระบบอัตโนมัติ",
+		description:
+			"จัดวาง workflow และ decision logic ให้ชัดก่อนเพิ่ม automation, AI tooling หรือ system integrations",
+		priority: 0.75,
+		changefreq: "monthly",
+		alternate: "/en/automation",
+	},
+	{
+		path: "/performance",
+		lang: "th",
+		title: "ระบบวัดผลและการตัดสินใจ",
+		description:
+			"ออกแบบ operating rhythm, accountability และ measurement loop ให้ performance มองเห็นได้และลงมือได้จริง",
+		priority: 0.75,
+		changefreq: "monthly",
+		alternate: "/en/performance",
+	},
+	{
+		path: "/intervention",
+		lang: "th",
+		title: "คลี่คลายโครงสร้าง",
+		description:
+			"การแทรกแซงเชิงโครงสร้างสำหรับองค์กรที่ความรับผิดชอบ อำนาจ workflow หรือคุณภาพการตัดสินใจไม่ชัดเจน",
+		priority: 0.75,
+		changefreq: "monthly",
+		alternate: "/en/intervention",
+	},
+	{
+		path: "/single-decision-authority",
+		lang: "th",
+		title: "Single-Decision Authority",
+		description:
+			"หลักการตัดสินใจจุดเดียวของ SE Ocean — รักษาทิศทาง ความชัดเจน และวินัยในการลงมือ",
+		priority: 0.8,
+		changefreq: "monthly",
+		alternate: "/en/single-decision-authority",
+	},
+	{
+		path: "/services",
+		lang: "th",
+		title: "บริการทั้งหมดของ SE Ocean",
+		description:
+			"บริการเชิงโครงสร้างของ SE Ocean ครอบคลุมการวินิจฉัย การเปลี่ยนแปลงองค์กร AI automation ระบบวัดผล และการคลี่คลายโครงสร้าง",
+		priority: 0.7,
+		changefreq: "monthly",
+		// No EN services index page
 	},
 	{
 		path: "/start",
@@ -123,6 +194,7 @@ export const SEO_PAGES: SeoPage[] = [
 			"เลือกวิธีเริ่มต้นทำงานกับ SE Ocean ที่เหมาะกับปัญหาของคุณ — Problem Mapping Session, Problem Clarity Sprint หรือ Custom Engagement",
 		priority: 0.92,
 		changefreq: "weekly",
+		alternate: "/en/approach",
 	},
 	{
 		path: "/contact",
@@ -168,16 +240,37 @@ export const SEO_PAGES: SeoPage[] = [
 			"SE Ocean examines authority, responsibility, workflow, and decision logic before organisations invest in the wrong fix.",
 		priority: 0.6,
 		changefreq: "monthly",
-		alternate: "/problem-clarity-sprint",
+		alternate: "/diagnosis",
 	},
 	{
 		path: "/en/approach",
 		lang: "en",
 		title: "How We Work",
 		description:
-			"How SE Ocean turns operational friction into a clear map of causes, priorities, and next steps.",
+			"How SE Ocean structures engagements across structural diagnosis, redesign, automation readiness, governance, and intervention.",
 		priority: 0.5,
 		changefreq: "monthly",
+		alternate: "/start",
+	},
+	{
+		path: "/en/problem-clarity-sprint",
+		lang: "en",
+		title: "Problem Clarity Sprint",
+		description:
+			"A 7–14 day structured engagement to map the problem, identify root cause hypotheses, and set a clear direction for the first 30 days. Starting at ฿25,000.",
+		priority: 0.6,
+		changefreq: "monthly",
+		alternate: "/problem-clarity-sprint",
+	},
+	{
+		path: "/en/single-decision-authority",
+		lang: "en",
+		title: "Single-Decision Authority",
+		description:
+			"SE Ocean's core working principle: one authoritative decision point in structural diagnosis. Not because other views are excluded — because clarity requires a point that holds.",
+		priority: 0.55,
+		changefreq: "monthly",
+		alternate: "/single-decision-authority",
 	},
 	{
 		path: "/en/contact",
@@ -197,6 +290,7 @@ export const SEO_PAGES: SeoPage[] = [
 			"Assess whether the organisation is structurally ready for change before committing to a transformation programme.",
 		priority: 0.35,
 		changefreq: "monthly",
+		alternate: "/transformation",
 	},
 	{
 		path: "/en/automation",
@@ -206,6 +300,7 @@ export const SEO_PAGES: SeoPage[] = [
 			"Clarify workflow and decision logic before adding automation, AI tooling, or system integrations.",
 		priority: 0.35,
 		changefreq: "monthly",
+		alternate: "/automation",
 	},
 	{
 		path: "/en/performance",
@@ -215,6 +310,7 @@ export const SEO_PAGES: SeoPage[] = [
 			"Design operating rhythms, accountability, and measurement loops that make performance visible and actionable.",
 		priority: 0.35,
 		changefreq: "monthly",
+		alternate: "/performance",
 	},
 	{
 		path: "/en/intervention",
@@ -224,6 +320,7 @@ export const SEO_PAGES: SeoPage[] = [
 			"Focused intervention for organisations where responsibility, authority, workflow, or decision quality has become unclear.",
 		priority: 0.35,
 		changefreq: "monthly",
+		alternate: "/intervention",
 	},
 ];
 

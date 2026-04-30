@@ -1,0 +1,735 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
+
+const deliverables = [
+	{
+		label: "Problem Map",
+		description:
+			"A structured map grouping symptoms, hypotheses about underlying causes, and the connections between dimensions — not a list of complaints.",
+	},
+	{
+		label: "Root Cause Summary",
+		description:
+			"A prioritised account of the hypotheses most likely driving the problem, separated from surface symptoms that may be drawing attention away.",
+	},
+	{
+		label: "Priority List",
+		description:
+			"What to address first, what to hold, and what is not yet worth investing in — sequenced by structural leverage, not urgency.",
+	},
+	{
+		label: "30-Day Action Direction",
+		description:
+			"A directional frame for the first period of action. Not a full implementation blueprint — a clear enough map to make the next decision from.",
+	},
+];
+
+const timeline = [
+	{
+		marker: "Days 1–3",
+		title: "Receive context and cluster symptoms",
+		description:
+			"Take in real operating context, interview relevant parties, and separate recurring structural symptoms from one-off surface events.",
+	},
+	{
+		marker: "Days 3–7",
+		title: "Build the Problem Map and form hypotheses",
+		description:
+			"Lay out the problem map, trace connections, and form hypotheses about whether the root cause sits in workflow, authority, responsibility, or another structural dimension.",
+	},
+	{
+		marker: "Days 7–12",
+		title: "Sequence priorities and test against reality",
+		description:
+			"Separate what should move first from what should wait. Test hypotheses against available evidence and adjust the Priority List to match real operating conditions.",
+	},
+	{
+		marker: "Days 12–14",
+		title: "Finalise direction and Action Direction",
+		description:
+			"Deliver the Root Cause Summary, Priority List, and 30-Day Action Direction — with a clear indication of which SE Ocean dimension the path forward requires.",
+	},
+];
+
+const steps = [
+	{
+		num: "01",
+		title: "Read context and cluster the problem",
+		description:
+			"Start from real operating conditions, not a polished brief. Cluster recurring symptoms and separate them from one-off surface events.",
+	},
+	{
+		num: "02",
+		title: "Form root cause hypotheses and sequence",
+		description:
+			"Identify the most likely structural causes, sequence what should be addressed first, and separate what is not yet worth acting on.",
+	},
+	{
+		num: "03",
+		title: "Set the direction for the first period",
+		description:
+			"Produce a 30-Day Action Direction and indicate which SE Ocean dimension should be pursued if deeper structural work is needed.",
+	},
+];
+
+const nextServices = [
+	{
+		label: "Structural Diagnosis",
+		href: "/en/diagnosis",
+		description: "When workflow, authority, responsibility, and decision flow need deeper examination.",
+	},
+	{
+		label: "Transformation",
+		href: "/en/transformation",
+		description: "When roles, decision authority, and the operating model need redesigning.",
+	},
+	{
+		label: "Automation Architecture",
+		href: "/en/automation",
+		description: "When the workflow is structurally clear enough to add automation or AI tooling safely.",
+	},
+	{
+		label: "Performance Systems",
+		href: "/en/performance",
+		description: "When KPIs, governance, and decision infrastructure need connecting into one system.",
+	},
+	{
+		label: "Structural Intervention",
+		href: "/en/intervention",
+		description: "When the structure is blocked enough to require temporary triage of decision flow.",
+	},
+];
+
+const faqs = [
+	{
+		question: "How is the Problem Clarity Sprint different from a Problem Mapping Session?",
+		answer:
+			"A Problem Mapping Session is a 90-minute first-read conversation (฿3,500) to establish rough problem orientation. The Problem Clarity Sprint is a 7–14 day structured engagement (from ฿25,000) that produces a documented Problem Map, Root Cause Summary, Priority List, and 30-Day Action Direction. The Sprint is appropriate once the rough scope of the problem is visible.",
+	},
+	{
+		question: "Does the Sprint replace a full Diagnosis engagement?",
+		answer:
+			"Not always. Some organisations get enough directional clarity from the Sprint to sequence next steps. If the Sprint reveals structural root causes that require deeper examination — workflow, authority, or responsibility — the next stage is a full Structural Diagnosis engagement.",
+	},
+	{
+		question: "Does SE Ocean deliver a full implementation plan?",
+		answer:
+			"No. The Sprint delivers a 30-Day Action Direction and a sequenced Priority List, not a full implementation blueprint or a system-wide redesign plan.",
+	},
+	{
+		question: "Who is this for?",
+		answer:
+			"Founders and leadership teams in organisations of 10–150 people who already have a rough sense of where friction is and need the problem structured clearly enough to make the next investment decision.",
+	},
+	{
+		question: "What if we don't know where the problem is yet?",
+		answer:
+			"Start with a Problem Mapping Session first (90 minutes · ฿3,500) to establish rough problem orientation. The Sprint is appropriate once the boundary of the problem is visible.",
+	},
+];
+
+const structuredData = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Service",
+		name: "Problem Clarity Sprint",
+		provider: { "@type": "Organization", name: SITE_NAME },
+		description: "A 7–14 day structured problem mapping engagement that produces a Problem Map, Root Cause Summary, Priority List, and 30-Day Action Direction.",
+		url: absoluteUrl("/en/problem-clarity-sprint"),
+		serviceType: "Structured problem mapping and action direction",
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "SE Ocean", item: absoluteUrl("/en/") },
+			{ "@type": "ListItem", position: 2, name: "Problem Clarity Sprint", item: absoluteUrl("/en/problem-clarity-sprint") },
+		],
+	},
+];
+---
+
+<Base
+	title="Problem Clarity Sprint — Structured Problem Mapping | SE Ocean"
+	description="A 7–14 day structured engagement to map the problem, identify root cause hypotheses, and set a clear direction for the first 30 days. Starting at ฿25,000."
+	structuredData={structuredData}
+>
+	<section class="sprint-hero section">
+		<div class="container hero-shell">
+			<div class="hero-eyebrow">
+				<span class="eyebrow-dot" aria-hidden="true"></span>
+				<span>After the scope is visible</span>
+			</div>
+			<h1>Problem Clarity Sprint</h1>
+			<p class="hero-lede">
+				A 7–14 day structured engagement to map the problem, identify root cause hypotheses, prioritise what should move first, and set a direction for the first 30 days.
+			</p>
+
+			<div class="scope-bar">
+				<div class="scope-block">
+					<span class="scope-label">Duration</span>
+					<span class="scope-value">7–14 days</span>
+				</div>
+				<div class="scope-divider" aria-hidden="true"></div>
+				<div class="scope-block">
+					<span class="scope-label">Starting at</span>
+					<span class="scope-value">฿25,000</span>
+				</div>
+				<div class="scope-divider" aria-hidden="true"></div>
+				<div class="scope-block">
+					<span class="scope-label">Use when</span>
+					<span class="scope-value">Rough scope is already visible</span>
+				</div>
+			</div>
+
+			<div class="hero-actions">
+				<a href="/en/contact" class="btn btn-primary btn-lg">Discuss scope →</a>
+				<a href="/en/contact" class="btn btn-secondary btn-lg">Start with a Mapping Session</a>
+			</div>
+
+			<p class="hero-note">
+				<span aria-hidden="true">·</span>
+				If the problem boundary is not yet clear, start with a
+				<a href="/en/contact">Problem Mapping Session</a> (90 min · ฿3,500)
+			</p>
+		</div>
+	</section>
+
+	<section class="deliverables-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Deliverables</p>
+				<h2>What the Sprint produces</h2>
+			</div>
+			<div class="deliverables-grid">
+				{deliverables.map((d) => (
+					<article class="deliverable-card card">
+						<span class="deliverable-check" aria-hidden="true">
+							<svg viewBox="0 0 16 16" fill="none">
+								<path d="M3.5 8.5l3 3 6-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</span>
+						<h3>{d.label}</h3>
+						<p>{d.description}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="timeline-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Process</p>
+				<h2>How the 7–14 days are structured</h2>
+			</div>
+			<ol class="timeline">
+				{timeline.map((step) => (
+					<li class="timeline-item">
+						<div class="timeline-marker">{step.marker}</div>
+						<div class="timeline-body">
+							<h3>{step.title}</h3>
+							<p>{step.description}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="steps-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Logic</p>
+				<h2>Three moves from symptom cluster to action direction</h2>
+			</div>
+			<div class="steps-grid">
+				{steps.map((step) => (
+					<div class="step-card card">
+						<p class="step-num">{step.num}</p>
+						<h3>{step.title}</h3>
+						<p class="step-desc">{step.description}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="next-section section">
+		<div class="container next-shell">
+			<div class="next-heading">
+				<p class="eyebrow">After the Sprint</p>
+				<h2>From clarity to the right structural move</h2>
+				<p>
+					Once the problem is structured clearly, deeper work follows the dimension the Sprint identifies.
+				</p>
+			</div>
+			<ul class="next-list">
+				{nextServices.map((s) => (
+					<li>
+						<a href={s.href}>
+							<span class="next-label">{s.label}</span>
+							<span class="next-sub">{s.description}</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section id="faq" class="faq-section section">
+		<div class="container faq-shell">
+			<div class="faq-heading">
+				<p class="eyebrow">FAQ</p>
+				<h3>Common questions before starting</h3>
+			</div>
+			<div class="faq-list">
+				{faqs.map((faq) => (
+					<details class="faq-item">
+						<summary>
+							<span>{faq.question}</span>
+							<span class="faq-toggle" aria-hidden="true">+</span>
+						</summary>
+						<div class="faq-answer">
+							<p>{faq.answer}</p>
+						</div>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="final-cta section">
+		<div class="container">
+			<div class="final-cta-shell panel">
+				<div>
+					<p class="eyebrow">Next Step</p>
+					<h2>Ready to structure the problem?</h2>
+					<p>Discuss scope directly, or start with a Problem Mapping Session if the boundary is not yet clear.</p>
+				</div>
+				<a href="/en/contact" class="btn btn-primary btn-lg">Discuss Sprint Scope</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.sprint-hero {
+		padding-top: clamp(3.25rem, 6vw, 5.25rem);
+		padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+	}
+
+	.hero-shell {
+		display: grid;
+		gap: 1.25rem;
+		justify-items: center;
+		max-width: 50rem;
+		text-align: center;
+	}
+
+	.hero-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		padding: 0.4rem 0.85rem;
+		background: var(--paper-deep);
+		color: var(--ink-soft);
+		border: 0.5px solid var(--line);
+		border-radius: 999px;
+		font-size: 0.78rem;
+		font-weight: 500;
+	}
+
+	.eyebrow-dot {
+		width: 0.35rem;
+		height: 0.35rem;
+		border-radius: 999px;
+		background: var(--accent);
+	}
+
+	.hero-shell h1 {
+		font-size: clamp(34px, 5vw, 52px);
+		line-height: 1.08;
+		margin: 0;
+	}
+
+	.hero-lede {
+		font-size: 1.08rem;
+		line-height: 1.8;
+		color: var(--ink-soft);
+		max-width: 40rem;
+		margin: 0;
+	}
+
+	.scope-bar {
+		display: inline-flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: center;
+		gap: 1.25rem;
+		padding: 0.85rem 1.5rem;
+		background: var(--paper-deep);
+		border: 0.5px solid var(--line);
+		border-radius: var(--radius-xl);
+	}
+
+	.scope-block {
+		display: grid;
+		gap: 0.15rem;
+		text-align: center;
+	}
+
+	.scope-label {
+		font-size: 0.72rem;
+		color: var(--ink-soft);
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+	}
+
+	.scope-value {
+		font-size: 1rem;
+		color: var(--ink);
+		font-weight: 500;
+	}
+
+	.scope-divider {
+		width: 1px;
+		height: 2rem;
+		background: var(--line);
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		justify-content: center;
+	}
+
+	.hero-note {
+		font-size: 0.84rem;
+		color: var(--ink-soft);
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	.hero-note a {
+		color: var(--accent);
+		font-weight: 500;
+	}
+
+	.section-heading {
+		max-width: 38rem;
+		margin: 0 auto clamp(2rem, 4vw, 3rem);
+		text-align: center;
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.eyebrow {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent);
+		margin: 0;
+	}
+
+	.deliverables-section {
+		background: var(--paper-deep);
+	}
+
+	.deliverables-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.deliverable-card {
+		padding: 1.6rem;
+		display: grid;
+		gap: 0.65rem;
+		align-content: start;
+	}
+
+	.deliverable-check {
+		width: 1.5rem;
+		height: 1.5rem;
+		border-radius: 999px;
+		background: var(--ink);
+		color: #fff;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.deliverable-check svg {
+		width: 0.9rem;
+		height: 0.9rem;
+	}
+
+	.deliverable-card h3 {
+		font-size: 1rem;
+		margin: 0;
+	}
+
+	.deliverable-card p {
+		font-size: 0.92rem;
+		color: var(--ink-soft);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.timeline {
+		list-style: none;
+		padding: 0;
+		margin: 0 auto;
+		max-width: 44rem;
+	}
+
+	.timeline-item {
+		display: grid;
+		grid-template-columns: 8rem 1fr;
+		gap: 2rem;
+		padding: 1.4rem 0;
+		border-top: 0.5px solid var(--line);
+	}
+
+	.timeline-item:last-child {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.timeline-marker {
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--accent);
+		letter-spacing: 0.03em;
+		padding-top: 0.15rem;
+	}
+
+	.timeline-body h3 {
+		font-size: 1rem;
+		margin: 0 0 0.35rem;
+	}
+
+	.timeline-body p {
+		font-size: 0.92rem;
+		color: var(--ink-soft);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.steps-section {
+		background: var(--paper-deep);
+	}
+
+	.steps-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.step-card {
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.6rem;
+		align-content: start;
+	}
+
+	.step-num {
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: var(--accent);
+		margin: 0;
+	}
+
+	.step-card h3 {
+		font-size: 1rem;
+		margin: 0;
+	}
+
+	.step-desc {
+		font-size: 0.9rem;
+		color: var(--ink-soft);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.next-section {
+		background: var(--paper);
+	}
+
+	.next-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.next-heading {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.next-heading h2 { margin: 0; }
+
+	.next-heading p:last-child {
+		font-size: 0.92rem;
+		color: var(--ink-soft);
+		line-height: 1.8;
+		margin: 0;
+	}
+
+	.next-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.next-list li {
+		border-top: 0.5px solid var(--line);
+	}
+
+	.next-list li:last-child {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.next-list a {
+		display: grid;
+		grid-template-rows: auto auto;
+		gap: 0.2rem;
+		padding: 0.9rem 0;
+		color: inherit;
+		transition: color var(--transition-fast);
+		position: relative;
+		padding-right: 1.5rem;
+	}
+
+	.next-list a::after {
+		content: "→";
+		position: absolute;
+		right: 0;
+		top: 50%;
+		transform: translateY(-50%);
+		color: var(--ink-soft);
+		transition: transform var(--transition-fast);
+	}
+
+	.next-list a:hover::after { transform: translateY(-50%) translateX(4px); }
+
+	.next-label {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--ink);
+	}
+
+	.next-sub {
+		font-size: 0.84rem;
+		color: var(--ink-soft);
+		line-height: 1.55;
+	}
+
+	.faq-section {
+		padding: clamp(2rem, 4vw, 3.5rem) 0;
+		border-top: 0.5px solid var(--line);
+	}
+
+	.faq-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+		gap: clamp(1.25rem, 2.5vw, 2rem);
+		max-width: 52rem;
+		margin: 0 auto;
+		align-items: start;
+	}
+
+	.faq-heading {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.faq-heading h3 {
+		font-size: 0.96rem;
+		font-weight: 500;
+		color: var(--ink-soft);
+		margin: 0;
+	}
+
+	.faq-list { display: grid; gap: 0; }
+
+	.faq-item {
+		border-top: 0.5px solid var(--line);
+	}
+
+	.faq-list .faq-item:last-child {
+		border-bottom: 0.5px solid var(--line);
+	}
+
+	.faq-item summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 0.75rem 0;
+		cursor: pointer;
+		list-style: none;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--ink-soft);
+	}
+
+	.faq-item summary:hover { color: var(--ink); }
+	.faq-item summary::-webkit-details-marker { display: none; }
+
+	.faq-toggle {
+		font-size: 1.1rem;
+		font-weight: 400;
+		color: var(--ink-soft);
+		flex-shrink: 0;
+		transition: transform var(--transition-fast);
+	}
+
+	.faq-item[open] .faq-toggle { transform: rotate(45deg); }
+
+	.faq-answer { padding: 0 0 0.75rem; }
+
+	.faq-answer p {
+		font-size: 0.86rem;
+		line-height: 1.72;
+		color: var(--ink-soft);
+		margin: 0;
+	}
+
+	.final-cta { padding-bottom: clamp(4rem, 8vw, 6rem); }
+
+	.final-cta-shell {
+		display: flex;
+		justify-content: space-between;
+		align-items: end;
+		gap: 2rem;
+		padding: 2rem;
+	}
+
+	.final-cta-shell h2 { margin: 0 0 0.5rem; }
+
+	.final-cta-shell p {
+		font-size: 0.92rem;
+		color: var(--ink-soft);
+		margin: 0;
+		max-width: 36rem;
+	}
+
+	@media (max-width: 880px) {
+		.hero-shell { text-align: left; justify-items: start; }
+		.hero-actions, .scope-bar { justify-content: flex-start; }
+		.section-heading { text-align: left; }
+		.deliverables-grid, .steps-grid { grid-template-columns: 1fr; }
+		.timeline-item { grid-template-columns: 1fr; gap: 0.35rem; }
+		.next-shell { grid-template-columns: 1fr; }
+		.faq-shell { grid-template-columns: 1fr; }
+		.final-cta-shell { flex-direction: column; align-items: flex-start; }
+	}
+</style>

@@ -77,9 +77,14 @@ const alternateLinks = [
 const navLinksTH = [
 	{ href: "/", label: "หน้าแรก" },
 	{ href: "/start", label: "เริ่มต้น" },
-	{ href: "/services", label: "บริการทั้งหมด" },
 	{ href: "/single-decision-authority", label: "หลักการทำงาน" },
-	{ href: "/contact", label: "ติดต่อ" },
+];
+const navServicesTH = [
+	{ href: "/diagnosis", label: "วินิจฉัยระบบ" },
+	{ href: "/transformation", label: "เปลี่ยนแปลงองค์กร" },
+	{ href: "/automation", label: "AI และระบบอัตโนมัติ" },
+	{ href: "/performance", label: "ระบบวัดผลและการตัดสินใจ" },
+	{ href: "/intervention", label: "คลี่คลายโครงสร้าง" },
 ];
 const navLinksEN = [
 	{ href: "/en/diagnosis", label: "Services" },
@@ -88,25 +93,12 @@ const navLinksEN = [
 ];
 const navLinks = isThai ? navLinksTH : navLinksEN;
 const navCta = isThai
-	? { href: "/contact#booking", label: "จอง Session" }
+	? { href: "/contact", label: "นัด Session" }
 	: { href: "/en/contact", label: "Book Diagnostic" };
 
-// Footer groups for the Thai layout. The `wide` flag is for the long
-// structural-services column so it spans two columns on desktop and absorbs
-// the long Thai labels without wrapping awkwardly.
 const footerGroupsTH = [
 	{
-		title: "เริ่มต้น",
-		wide: false,
-		links: [
-			{ href: "/start", label: "เริ่มต้นทำงานกับ SE Ocean" },
-			{ href: "/contact#booking", label: "Problem Mapping Session" },
-			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
-		],
-	},
-	{
-		title: "บริการเชิงโครงสร้าง",
-		wide: true,
+		title: "บริการ",
 		links: [
 			{ href: "/diagnosis", label: "วินิจฉัยระบบและโครงสร้าง" },
 			{ href: "/transformation", label: "เปลี่ยนแปลงองค์กร" },
@@ -116,26 +108,19 @@ const footerGroupsTH = [
 		],
 	},
 	{
-		title: "หลักการทำงาน",
-		wide: false,
+		title: "จุดเริ่มต้น",
+		links: [
+			{ href: "/start", label: "เริ่มต้นทำงานกับ SE Ocean" },
+			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
+			{ href: "/contact", label: "ติดต่อและนัด Session" },
+		],
+	},
+	{
+		title: "หลักการ",
 		links: [
 			{ href: "/single-decision-authority", label: "Single-Decision Authority" },
-		],
-	},
-	{
-		title: "เนื้อหา",
-		wide: false,
-		links: [
 			{ href: "/blog", label: "บทความ" },
 			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
-		],
-	},
-	{
-		title: "ติดต่อ",
-		wide: false,
-		links: [
-			{ href: "/contact", label: "ติดต่อ SE Ocean" },
-			{ href: "/contact#booking", label: "จอง Problem Mapping Session" },
 		],
 	},
 ];
@@ -176,7 +161,7 @@ const footerTagline = isThai
 	? "SE Ocean ตรวจวิเคราะห์และจัดวางโครงสร้างการทำงานขององค์กร เพื่อให้เห็นปัญหาจริง ตัดสินใจชัด และปรับระบบได้อย่างมีวินัย"
 	: "SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before change begins.";
 const footerCta = isThai
-	? { href: "/contact#booking", label: "จอง Problem Mapping Session" }
+	? { href: "/contact", label: "นัด Session กับ SE Ocean" }
 	: { href: "/en/contact", label: "Request Structural Diagnostic" };
 const footerNote = isThai
 	? "ยึดจุดตัดสินใจหลักเดียว เพื่อรักษาทิศทาง ความชัดเจน และวินัยในการลงมือ"
@@ -324,19 +309,70 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					aria-label={isThai ? "เมนูหลัก" : "Primary"}
 					data-nav-panel
 				>
-					{navLinks.map((link) => (
-						<a
-							href={link.href}
-							class:list={[
-								"nav-link",
-								pathname === link.href || pathname.startsWith(`${link.href}/`)
-									? "is-active"
-									: "",
-							]}
-						>
-							{link.label}
-						</a>
-					))}
+					{isThai ? (
+						<>
+							<a
+								href="/"
+								class:list={["nav-link", pathname === "/" ? "is-active" : ""]}
+							>
+								หน้าแรก
+							</a>
+							<a
+								href="/start"
+								class:list={["nav-link", pathname === "/start" || pathname.startsWith("/start/") ? "is-active" : ""]}
+							>
+								เริ่มต้น
+							</a>
+							<div class="nav-dropdown" data-dropdown>
+								<button
+									class:list={[
+										"nav-link",
+										"nav-dropdown-trigger",
+										navServicesTH.some((s) => pathname === s.href || pathname.startsWith(`${s.href}/`)) ? "is-active" : "",
+									]}
+									aria-expanded="false"
+									aria-haspopup="true"
+									type="button"
+								>
+									บริการทั้งหมด <span class="dropdown-caret" aria-hidden="true">▾</span>
+								</button>
+								<div class="nav-dropdown-panel" role="menu">
+									{navServicesTH.map((link) => (
+										<a
+											href={link.href}
+											role="menuitem"
+											class:list={[
+												"nav-dropdown-item",
+												pathname === link.href ? "is-active" : "",
+											]}
+										>
+											{link.label}
+										</a>
+									))}
+								</div>
+							</div>
+							<a
+								href="/single-decision-authority"
+								class:list={["nav-link", pathname === "/single-decision-authority" || pathname.startsWith("/single-decision-authority/") ? "is-active" : ""]}
+							>
+								หลักการทำงาน
+							</a>
+						</>
+					) : (
+						navLinks.map((link) => (
+							<a
+								href={link.href}
+								class:list={[
+									"nav-link",
+									pathname === link.href || pathname.startsWith(`${link.href}/`)
+										? "is-active"
+										: "",
+								]}
+							>
+								{link.label}
+							</a>
+						))
+					)}
 					<div class="nav-actions nav-actions-mobile">
 						<a
 							href={safeLangSwitchHref}
@@ -368,7 +404,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				const toggle = document.querySelector("[data-nav-toggle]");
 				const panel = document.querySelector("[data-nav-panel]");
 				if (!toggle || !panel) return;
-				const close = () => {
+				const closeNav = () => {
 					toggle.setAttribute("aria-expanded", "false");
 					panel.classList.remove("is-open");
 					document.body.classList.remove("nav-open");
@@ -376,7 +412,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				toggle.addEventListener("click", () => {
 					const open = toggle.getAttribute("aria-expanded") === "true";
 					if (open) {
-						close();
+						closeNav();
 					} else {
 						toggle.setAttribute("aria-expanded", "true");
 						panel.classList.add("is-open");
@@ -384,13 +420,43 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					}
 				});
 				panel.querySelectorAll("a").forEach((a) =>
-					a.addEventListener("click", close),
+					a.addEventListener("click", closeNav),
 				);
 				document.addEventListener("keydown", (e) => {
-					if (e.key === "Escape") close();
+					if (e.key === "Escape") closeNav();
 				});
 				window.matchMedia("(min-width: 881px)").addEventListener("change", (e) => {
-					if (e.matches) close();
+					if (e.matches) closeNav();
+				});
+
+				// Services dropdown
+				document.querySelectorAll("[data-dropdown]").forEach((dropdown) => {
+					const trigger = dropdown.querySelector(".nav-dropdown-trigger");
+					const dropPanel = dropdown.querySelector(".nav-dropdown-panel");
+					if (!trigger || !dropPanel) return;
+					const closeDropdown = () => {
+						trigger.setAttribute("aria-expanded", "false");
+						dropPanel.classList.remove("is-open");
+					};
+					trigger.addEventListener("click", (e) => {
+						e.stopPropagation();
+						const open = trigger.getAttribute("aria-expanded") === "true";
+						if (open) {
+							closeDropdown();
+						} else {
+							trigger.setAttribute("aria-expanded", "true");
+							dropPanel.classList.add("is-open");
+						}
+					});
+					document.addEventListener("click", (e) => {
+						if (!dropdown.contains(e.target)) closeDropdown();
+					});
+					document.addEventListener("keydown", (e) => {
+						if (e.key === "Escape") closeDropdown();
+					});
+					dropPanel.querySelectorAll("a").forEach((a) =>
+						a.addEventListener("click", closeDropdown),
+					);
 				});
 			})();
 		</script>
@@ -410,7 +476,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				<div class="footer-links">
 					{footerGroups.map((group) => (
-						<div class={group.wide ? "footer-col is-wide" : "footer-col"}>
+						<div class="footer-col">
 							<h4>{group.title}</h4>
 							<div class="footer-col-links">
 								{group.links.map((link) => (
@@ -1012,126 +1078,176 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				transform: translateY(0);
 			}
 
+			.nav-dropdown {
+				position: relative;
+			}
+
+			.nav-dropdown-trigger {
+				background: transparent;
+				border: none;
+				cursor: pointer;
+				display: inline-flex;
+				align-items: center;
+				gap: 0.25rem;
+				font-family: inherit;
+			}
+
+			.dropdown-caret {
+				font-size: 0.7rem;
+				transition: transform var(--transition-fast);
+				display: inline-block;
+			}
+
+			.nav-dropdown-trigger[aria-expanded="true"] .dropdown-caret {
+				transform: rotate(180deg);
+			}
+
+			.nav-dropdown-panel {
+				position: absolute;
+				top: calc(100% + 0.5rem);
+				left: 50%;
+				transform: translateX(-50%) translateY(-4px);
+				min-width: 13rem;
+				background: var(--paper);
+				border: 0.5px solid var(--line);
+				border-radius: var(--radius-lg);
+				padding: 0.4rem;
+				display: flex;
+				flex-direction: column;
+				opacity: 0;
+				visibility: hidden;
+				transition:
+					opacity var(--transition-fast),
+					transform var(--transition-fast),
+					visibility var(--transition-fast);
+				z-index: 60;
+				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+			}
+
+			.nav-dropdown-panel.is-open {
+				opacity: 1;
+				visibility: visible;
+				transform: translateX(-50%) translateY(0);
+			}
+
+			.nav-dropdown-item {
+				display: block;
+				padding: 0.55rem 0.85rem;
+				font-size: 0.88rem;
+				color: var(--ink-soft);
+				border-radius: calc(var(--radius-lg) - 4px);
+				transition: background var(--transition-fast), color var(--transition-fast);
+				white-space: nowrap;
+			}
+
+			.nav-dropdown-item:hover,
+			.nav-dropdown-item.is-active {
+				background: var(--paper-deep);
+				color: var(--ink);
+			}
+
 			.site-main {
 				min-height: calc(100vh - 280px);
 			}
 
 			.site-footer {
 				margin-top: clamp(4rem, 8vw, 7rem);
-				border-top: 0.5px solid var(--line);
-				background: var(--bg-soft);
+				border-top: 1px solid var(--line);
+				background: var(--paper-deep);
 			}
 
 			.footer-shell {
 				max-width: var(--wide-width);
 				margin: 0 auto;
-				padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2rem, 4vw, 3rem);
+				padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 4vw, 4rem);
 				display: grid;
-				/* Brand stays narrow; link area gets the room it needs to hold long Thai labels. */
-				grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.1fr);
-				gap: clamp(2.5rem, 5vw, 4rem);
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+				gap: clamp(3rem, 6vw, 5rem);
 				align-items: start;
 			}
 
 			.footer-kicker {
-				font-size: 0.78rem;
+				font-size: 0.72rem;
 				font-weight: 500;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
 				color: var(--brand);
 			}
 
 			.footer-logo-lockup {
-				height: 2.4rem;
-				margin-top: 1.25rem;
+				height: 2.2rem;
+				margin-top: 1.4rem;
 			}
 
 			.footer-tagline {
-				margin-top: 1.2rem;
-				max-width: 28rem;
+				margin-top: 1.25rem;
 				color: var(--ink-soft);
-				line-height: 1.85;
+				font-size: 0.9rem;
+				line-height: 1.75;
 			}
 
 			body.lang-th .footer-tagline {
-				line-height: 1.95;
+				line-height: 1.9;
 			}
 
 			.footer-cta {
-				margin-top: 1.75rem;
+				margin-top: 2rem;
+				font-size: 0.88rem;
 			}
 
-			/*
-			 * Footer link grid.
-			 * 6-column track: each normal column is 1fr, the structural-services
-			 * column (`.is-wide`) spans 2 columns and lays its 5 long Thai labels
-			 * out in a 2-up internal grid so heights balance and the contact group
-			 * never floats into a second row by accident.
-			 *
-			 * Layout (desktop):
-			 *   [ เริ่มต้น ][   บริการเชิงโครงสร้าง (span 2)   ][ หลักการทำงาน ][ เนื้อหา ][ ติดต่อ ]
-			 */
 			.footer-links {
 				display: grid;
-				grid-template-columns: repeat(6, minmax(0, 1fr));
-				gap: clamp(1.5rem, 2.5vw, 2.25rem) clamp(1.25rem, 2vw, 1.75rem);
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				gap: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem);
 			}
 
 			.footer-col {
 				min-width: 0;
 			}
 
-			.footer-col.is-wide {
-				grid-column: span 2;
-			}
-
 			.footer-col h4 {
-				margin-bottom: 1rem;
-				font-size: 0.85rem;
-				font-weight: 500;
+				margin-bottom: 1.25rem;
+				font-size: 0.78rem;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
 				color: var(--ink);
-				padding-bottom: 0.7rem;
-				border-bottom: 0.5px solid var(--line);
 			}
 
 			.footer-col-links {
-				display: grid;
-				gap: 0.1rem;
-			}
-
-			/* Wide structural-services column splits its links into a 2-col inner
-			   grid so labels keep readable line lengths without shrinking text. */
-			.footer-col.is-wide .footer-col-links {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: 0.1rem clamp(0.75rem, 1.5vw, 1.25rem);
+				display: flex;
+				flex-direction: column;
+				gap: 0;
 			}
 
 			.footer-col a {
 				display: block;
-				padding: 0.4rem 0;
+				padding: 0.6rem 0;
 				color: var(--ink-soft);
-				font-size: 0.9rem;
-				line-height: 1.55;
-				transition: color var(--transition-fast);
+				font-size: 0.88rem;
+				line-height: 1.5;
+				border-bottom: 0.5px solid var(--line);
+				transition: color var(--transition-fast), padding-left var(--transition-fast);
+			}
+
+			.footer-col a:first-child {
+				border-top: 0.5px solid var(--line);
 			}
 
 			.footer-col a:hover {
 				color: var(--ink);
-			}
-
-			/* Tablet: drop to 4 columns, wide still spans 2; principles/content/contact
-			   wrap onto the next row but as a clean 4-up row rather than a stagger. */
-			@media (max-width: 1080px) {
-				.footer-links {
-					grid-template-columns: repeat(4, minmax(0, 1fr));
-				}
+				padding-left: 0.35rem;
 			}
 
 			@media (max-width: 880px) {
 				.footer-links {
 					grid-template-columns: repeat(2, minmax(0, 1fr));
 				}
+			}
 
-				.footer-col.is-wide {
-					grid-column: span 2;
+			@media (max-width: 600px) {
+				.footer-links {
+					grid-template-columns: 1fr;
 				}
 			}
 
@@ -1225,6 +1341,46 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					font-weight: 500;
 				}
 
+				.nav-dropdown {
+					width: 100%;
+				}
+
+				.nav-dropdown-trigger {
+					width: 100%;
+					justify-content: space-between;
+					padding: 0.85rem 0;
+					border-bottom: 1px solid var(--rule);
+				}
+
+				.nav-dropdown-panel {
+					position: static;
+					transform: none;
+					opacity: 1;
+					visibility: visible;
+					box-shadow: none;
+					border: none;
+					border-radius: 0;
+					padding: 0;
+					display: none;
+					background: transparent;
+					transition: none;
+				}
+
+				.nav-dropdown-panel.is-open {
+					display: flex;
+					transform: none;
+					opacity: 1;
+					visibility: visible;
+				}
+
+				.nav-dropdown-item {
+					padding: 0.7rem 1rem;
+					border-bottom: 1px solid var(--rule);
+					border-radius: 0;
+					font-size: 0.95rem;
+					color: var(--ink-soft);
+				}
+
 				.footer-shell {
 					grid-template-columns: 1fr;
 				}
@@ -1235,18 +1391,6 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			@media (max-width: 600px) {
-				.footer-links {
-					grid-template-columns: 1fr;
-				}
-
-				.footer-col.is-wide {
-					grid-column: auto;
-				}
-
-				.footer-col.is-wide .footer-col-links {
-					grid-template-columns: 1fr;
-				}
-
 				.footer-bottom {
 					flex-direction: column;
 					text-align: left;
