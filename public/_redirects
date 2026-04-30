@@ -1,15 +1,3 @@
-# Thai pages — 200 pass-through prevents stale edge/browser redirect cache
-/diagnosis                    /diagnosis                    200
-/transformation               /transformation               200
-/automation                   /automation                   200
-/performance                  /performance                  200
-/intervention                 /intervention                 200
-/single-decision-authority    /single-decision-authority    200
-/start                        /start                        200
-/services                     /services                     200
-/contact                      /contact                      200
-/problem-clarity-sprint       /problem-clarity-sprint       200
-
 # Trailing-slash normalisation
 /diagnosis/                   /diagnosis                    301
 /automation/                  /automation                   301
