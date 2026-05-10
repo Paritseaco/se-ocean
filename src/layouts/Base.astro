@@ -280,7 +280,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap"
 			rel="stylesheet"
 		/>
 	</head>
@@ -513,36 +513,17 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				:root {
-					/* fallbacks — theme.css is authoritative */
-					--paper: var(--cream);
-					--paper-deep: var(--cream-2);
-					--paper-soft: #fffaf3;
-					--paper-tint: #f8f4ed;
-					--ink-inverse: #fffaf3;
-					--rule: var(--line);
-					--rule-strong: rgba(26, 23, 20, 0.42);
-					--rule-cool: var(--line);
-					--accent-deep: #642812;
-					--accent-soft: var(--accent-2);
-					--accent-link: var(--accent);
+					/* layout aliases */
+					--max-width: 38rem;
+					--wide-width: 72rem;
+					--radius: var(--radius-md);
 
-					--color-bg: var(--paper);
-					--color-text: var(--ink);
-					--color-muted: var(--ink-soft);
-					--color-border: var(--rule);
-					--color-surface: var(--paper-deep);
-					--color-surface-strong: var(--paper-deep);
-					--color-primary: var(--ink);
-					--color-primary-dark: #080604;
-					--color-primary-light: var(--ink-soft);
-					--color-accent: var(--accent);
-					--color-accent-light: var(--accent-soft);
-					--color-success: #1a4f6c;
+					/* font aliases */
+					--font-sans: var(--font-en);
+					--font-thai: var(--font-th);
+					--font-display: var(--font-en);
 
-					--font-sans: var(--font-body);
-					--font-thai: var(--font-body);
-					--font-display: var(--font-heading);
-
+					/* font scale */
 					--font-size-xs: 0.72rem;
 					--font-size-sm: 0.875rem;
 					--font-size-base: 1.0625rem;
@@ -552,22 +533,6 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					--font-size-3xl: 2.4rem;
 					--font-size-4xl: 3.4rem;
 					--font-size-5xl: 4.6rem;
-
-					--max-width: 38rem;
-					--wide-width: 72rem;
-					--radius-sm: 8px;
-					--radius: 8px;
-					--radius-lg: 12px;
-					--radius-xl: 12px;
-					--radius-full: 999px;
-
-					--transition-fast: 140ms ease;
-					--transition-base: 200ms ease;
-					--transition-slow: 320ms ease;
-
-					--shadow-sm: none;
-					--shadow: none;
-					--shadow-lg: none;
 				}
 
 				html {
@@ -575,20 +540,21 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				body {
-					font-family: var(--font-sans);
+					font-family: var(--font-en);
 					font-size: var(--font-size-base);
-					line-height: 1.7;
-					color: var(--ink);
+					line-height: 1.65;
+					color: var(--ink-1);
 					background: var(--paper);
 					-webkit-font-smoothing: antialiased;
 					-moz-osx-font-smoothing: grayscale;
-					font-feature-settings: "ss01", "cv11";
+					font-feature-settings: "tnum" 1, "ss01" 1, "cv11" 1;
+					font-variant-numeric: tabular-nums;
 					min-height: 100vh;
 					position: relative;
 				}
 
 				body.lang-th {
-					font-family: var(--font-body);
+					font-family: var(--font-th);
 					font-size: 1rem;
 					line-height: 1.75;
 				}
@@ -599,7 +565,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				body.lang-th h4,
 				body.lang-th h5,
 				body.lang-th h6 {
-					font-family: var(--font-heading);
+					font-family: var(--font-th);
 					letter-spacing: 0;
 					font-weight: 600;
 					line-height: 1.25;
@@ -618,7 +584,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				a:focus-visible,
 				button:focus-visible,
 				[role="button"]:focus-visible {
-					outline: 1.5px solid var(--accent);
+					outline: 1.5px solid var(--cyan);
 					outline-offset: 4px;
 					border-radius: 0;
 				}
