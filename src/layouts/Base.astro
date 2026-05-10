@@ -25,6 +25,7 @@ interface Props {
 	image?: string;
 	structuredData?: Record<string, any> | Record<string, any>[];
 	lang?: SiteLang;
+	robots?: string;
 }
 
 const pathname = Astro.url.pathname;
@@ -35,6 +36,7 @@ const {
 	image,
 	structuredData,
 	lang = inferLangFromPath(pathname),
+	robots,
 } = Astro.props;
 const isThai = lang === "th";
 
@@ -65,6 +67,9 @@ const canonicalUrl = absoluteUrl(pathname);
 const metaDescription = description || siteDescription;
 const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
 const socialImageAlt = `${siteTitle} structural clarity preview`;
+const robotsMeta =
+	robots ||
+	"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 const currentSeoPage = findSeoPage(normalizedPathname);
 const thEquivalentPath = isThai ? pathname : currentSeoPage?.alternate;
 const enEquivalentPath = isThai ? currentSeoPage?.alternate : pathname;
@@ -187,7 +192,7 @@ const pageCtx = createPublicPageContext({
 		ogTitle: fullTitle,
 		ogDescription: metaDescription,
 		ogImage: socialImageUrl,
-		robots: "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+		robots: robotsMeta,
 	},
 });
 
@@ -244,8 +249,9 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 	<meta name="description" content={metaDescription} />
 		<meta
 			name="googlebot"
-			content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+			content={robotsMeta}
 		/>
+		<meta name="robots" content={robotsMeta} />
 		<meta name="format-detection" content="telephone=no,address=no,email=no" />
         <meta name="theme-color" content="#F5F1EA" />
         <meta property="og:locale" content={ogLocale} />
