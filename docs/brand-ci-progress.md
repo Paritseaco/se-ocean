@@ -11,7 +11,7 @@
 
 | Phase | Title | Model Tier | Status | Commit | Date |
 |------:|-------|:----------:|:------:|--------|------|
-| **0** | Bootstrap progress log | Low | ⏳ in-progress | — | 2026-05-11 |
+| **0** | Bootstrap progress log | Low | ✅ done | `37f324f4` | 2026-05-11 |
 | **1** | Typography scale + gradient H1 + body weight 300 | Mid | ⏸ pending | — | — |
 | **2** | Live status dot + mono labels | Low | ⏸ pending | — | — |
 | **3** | Footer dark redesign | Mid | ⏸ pending | — | — |
