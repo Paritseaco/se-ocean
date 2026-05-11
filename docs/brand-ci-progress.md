@@ -1,0 +1,128 @@
+# Brand CI Implementation — Progress Log
+
+> ใช้สำหรับติดตามงาน implement Brand CI ข้าม session  
+> Source plan: `~/.claude/plans/th-en-fetch-this-twinkly-unicorn.md`  
+> Reference spec: `docs/brand-ci.md`  
+> Last updated: 2026-05-11
+
+---
+
+## Status Overview
+
+| Phase | Title | Model Tier | Status | Commit | Date |
+|------:|-------|:----------:|:------:|--------|------|
+| **0** | Bootstrap progress log | Low | ⏳ in-progress | — | 2026-05-11 |
+| **1** | Typography scale + gradient H1 + body weight 300 | Mid | ⏸ pending | — | — |
+| **2** | Live status dot + mono labels | Low | ⏸ pending | — | — |
+| **3** | Footer dark redesign | Mid | ⏸ pending | — | — |
+| **4** | Logo wave lockup SVG | High | ⏸ pending | — | — |
+| **5** | Hero visual panel (diagnostic motion) | High | ⏸ pending | — | — |
+| **6** | Card / panel / button visual tuning | Mid | ⏸ pending | — | — |
+| **7** | Service page template restructure | Mid | ⏸ pending | — | — |
+| **8** | TH/EN parity sweep | Mid | ⏸ pending | — | — |
+| **9** | Final QA + deploy | Low | ⏸ pending | — | — |
+
+**Legend:** ✅ done · ⏳ in-progress · ⏸ pending · ❌ blocked
+
+---
+
+## Pre-existing context (already done)
+
+These were committed before this implementation plan started:
+
+| Commit | What | Date |
+|--------|------|------|
+| `87720b0c` | Per-page robots meta + 404 noindex | 2026-05-10 |
+| `fd859d09` | Brand CI: tokens.css + theme.css + fonts (IBM Plex Sans, Noto Sans Thai) + `docs/brand-ci.md` reference | 2026-05-10 |
+| `cf99d9d1` | Migrate legacy tokens across Base.astro / pages / ServicePage | 2026-05-10 |
+| `5ac1a38b` | Fix: restore page null guard on TH homepage (500 regression) | 2026-05-11 |
+
+---
+
+## Phase Log Entries
+
+### Phase 0 — Bootstrap (in-progress)
+- **Started:** 2026-05-11
+- **Files touched:** `docs/brand-ci-progress.md` (this file)
+- **Notes:** No deploy needed. Will commit alongside Phase 1 to save commit churn.
+
+### Phase 1 — Typography (pending)
+- **Spec source:** `docs/brand-ci.md` § 2 + slide 6 + slide 18 of Brand CI
+- **Key decisions:**
+  - Display 54px on TH homepage hero
+  - H1 48px on service pages
+  - Body weight 300 on long-form prose
+  - Gradient text utility class `.grad-accent` using `--gradient-brand` clip
+- **Pre-edit reads needed:**
+  - `src/layouts/Base.astro` lines 596-635 (current h1/h2/h3)
+  - `src/pages/index.astro` lines 45-53 (hero block)
+  - `src/pages/en/index.astro` hero section
+- **Done-when:** TH+EN homepage hero matches slide 18 typography proportions
+
+### Phase 2 — Status dot + mono labels (pending)
+- **Spec source:** slides 6, 16, 19
+- **Decisions:**
+  - "RECEIVING NEW PROJECTS" (TH) / "ACCEPTING ENGAGEMENTS" (EN)
+  - `.live-dot` with pulse keyframe
+  - Mono labels on every page eyebrow
+
+### Phase 3 — Footer dark (pending)
+- **Spec source:** slide 16
+- **Decisions:**
+  - 5-col grid on desktop, collapses to 2 then 1
+  - Brand statement under logo (TH/EN variants)
+  - Border separators rgba(255,255,255,.12)
+
+### Phase 4 — Logo (pending)
+- **Spec source:** slide 4
+- **Decisions:**
+  - Inline SVG component (so we can color it per theme)
+  - Two variants: light bg (ink-1 + cyan) / dark bg (white + cyan)
+- **Risk:** Need to keep OG image / favicon coherent
+
+### Phase 5 — Hero panel (pending)
+- **Spec source:** slides 9, 10, 18, 19
+- **Risk:** Animation perf on mobile; respect prefers-reduced-motion
+- **Tech:** SVG with `<animate>` or CSS keyframes; cyan stroke fades
+
+### Phase 6 — Component tuning (pending)
+- **Spec source:** slides 13, 14, 15
+- **Decisions:** Update shadow-card-hover token first, then audit pages
+
+### Phase 7 — Service template (pending)
+- **Affects:** 10 pages (5 services × 2 langs)
+- **Risk:** ServicePage.astro is shared — one change = mass deploy. Test on diagnosis first.
+
+### Phase 8 — Parity (pending)
+- **Affects:** index, contact, SDA, PCS, services
+
+### Phase 9 — Final QA (pending)
+- **Checklist:** astro check / build / deploy / curl spot-check / screenshot review
+
+---
+
+## Session Resume Protocol
+
+If you (Claude) are entering this codebase fresh:
+
+1. **Read this file first** — find the row marked `⏳ in-progress` or the first `⏸ pending` after the last `✅ done`
+2. **Read `docs/brand-ci.md`** for the design spec
+3. **Read `~/.claude/plans/th-en-fetch-this-twinkly-unicorn.md`** for model-tier guidance + file paths
+4. **Check `git log --oneline -10`** to see latest state
+5. **Resume that phase**
+
+### Token-saving tips
+- Don't re-explore the codebase if this file says it's been done — trust the prior session
+- Low-tier phases (0, 2, 9) can run on Haiku / Sonnet 4.5
+- High-tier phases (4, 5) need creative judgement — keep on Opus / Sonnet 4.7
+- Mid-tier (1, 3, 6, 7, 8) — Sonnet 4.6 is enough
+
+### Update template
+When finishing a phase, replace the row with:
+```
+| **N** | Title | Tier | ✅ done | <commit-hash> | YYYY-MM-DD |
+```
+And add a `### Phase N — Title (done)` entry under "Phase Log Entries" with:
+- Commit hash
+- What changed (1-3 bullets)
+- Any blockers / things to remember for next phase
