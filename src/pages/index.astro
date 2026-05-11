@@ -12,8 +12,19 @@ const { entry: page, cacheHint: pageCache } = await getEmDashEntry(
 	"pages",
 	"home",
 );
-if (!page) return Astro.redirect("/404");
-Astro.cache.set(pageCache);
+if (pageCache) Astro.cache.set(pageCache);
+
+const pageData = page?.data ?? {
+	title: "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
+	hero: {},
+	final_cta: {
+		headline: "ยังไม่ต้องรู้ชัดว่าปัญหาคืออะไร",
+		body: "ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน — เราเริ่มจากสภาพจริงของธุรกิจคุณ",
+		cta_label: "จอง Problem Mapping Session",
+		cta_url: "/contact",
+		meta: "90 นาที · ฿3,500 · ตรงไปตรงมา",
+	},
+};
 
 const { entries: signals, cacheHint: signalsCache } = await getEmDashCollection(
 	"signals",
@@ -32,7 +43,7 @@ const { entries: steps, cacheHint: stepsCache } = await getEmDashCollection(
 Astro.cache.set(stepsCache);
 
 const hero = {
-	...asHeroBlock(page.data.hero),
+	...asHeroBlock(pageData.hero),
 	h1_lines: ["เห็นปัญหาจริง", "ก่อนลงลึกเป็น {{accent}}"],
 	h1_accent: "งานเชิงโครงสร้าง",
 	lede:
@@ -44,7 +55,7 @@ const hero = {
 const seoDescription =
   "SE Ocean provides a clear diagnosis of business problems, identifying causes across people, processes, and systems to guide effective solutions before investing in misaligned tools.";
 
-const finalCta = asFinalCtaBlock(page.data.final_cta);
+const finalCta = asFinalCtaBlock(pageData.final_cta);
 const heroLines = hero.h1_lines ?? [];
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -136,7 +147,7 @@ const pillars: { label: string; href: string; description: string }[] = [
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
-	name: `${SITE_NAME} — ${page.data.title}`,
+	name: `${SITE_NAME} — ${pageData.title}`,
 	url: absoluteUrl("/"),
 	inLanguage: "th",
 	description: seoDescription,
@@ -145,7 +156,7 @@ const structuredData = {
 
 <Base
 	lang="th"
-	title={page.data.title}
+	title={pageData.title}
 	description={seoDescription}
 	structuredData={structuredData}
 >
@@ -396,8 +407,8 @@ const structuredData = {
 		align-items: center;
 		gap: 0.55rem;
 		padding: 0.4rem 0.85rem;
-		background: var(--brand-soft);
-		color: var(--brand);
+		background: var(--cyan-soft);
+		color: var(--cyan);
 		border-radius: 999px;
 		font-size: 0.78rem;
 		font-weight: 500;
@@ -408,7 +419,7 @@ const structuredData = {
 		width: 0.4rem;
 		height: 0.4rem;
 		border-radius: 999px;
-		background: var(--brand);
+		background: var(--cyan);
 	}
 
 	.hero-h1 {
@@ -491,7 +502,7 @@ const structuredData = {
 	.eyebrow-label {
 		font-size: 0.82rem;
 		font-weight: 500;
-		color: var(--brand);
+		color: var(--cyan);
 		margin: 0;
 	}
 
@@ -509,7 +520,7 @@ const structuredData = {
 
 	/* Sprint card — entry session offer, isolated and visually anchored. */
 	.sprint-card {
-		background: #ffffff;
+		background: var(--paper);
 		border: 0.5px solid var(--line);
 		border-radius: var(--radius-xl);
 		box-shadow: var(--shadow-card);
@@ -528,8 +539,8 @@ const structuredData = {
 	.offer-badge {
 		display: inline-block;
 		padding: 0.3rem 0.7rem;
-		background: var(--brand-soft);
-		color: var(--brand);
+		background: var(--cyan-soft);
+		color: var(--cyan);
 		border-radius: 999px;
 		font-size: 0.74rem;
 		font-weight: 500;
@@ -582,7 +593,7 @@ const structuredData = {
 		height: 1.5rem;
 		border-radius: 999px;
 		background: var(--gradient-brand);
-		color: #ffffff;
+		color: var(--paper);
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
@@ -600,7 +611,7 @@ const structuredData = {
 	}
 
 	.offer-deliverable-text strong {
-		color: var(--ink);
+		color: var(--ink-1);
 		font-weight: 500;
 	}
 
@@ -625,14 +636,14 @@ const structuredData = {
 
 	.sprint-caveat-mark {
 		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-		color: var(--brand);
+		color: var(--cyan);
 		opacity: 0.85;
 		line-height: 1.75;
 	}
 
 	/* Services section — five deeper service pillars as a "next step" list. */
 	.services-section {
-		background: var(--bg-soft);
+		background: var(--paper-2);
 		scroll-margin-top: 5rem;
 	}
 
@@ -645,7 +656,7 @@ const structuredData = {
 		margin: 0 auto;
 		display: grid;
 		gap: 0;
-		background: #ffffff;
+		background: var(--paper);
 		border: 0.5px solid var(--line);
 		border-radius: var(--radius-xl);
 		overflow: hidden;
@@ -667,7 +678,7 @@ const structuredData = {
 	}
 
 	.pillar-item:hover {
-		background: var(--bg-soft);
+		background: var(--paper-2);
 	}
 
 	.pillar-rail {
@@ -681,7 +692,7 @@ const structuredData = {
 	}
 
 	.pillar-item:hover .pillar-rail {
-		background: var(--brand);
+		background: var(--cyan);
 	}
 
 	.pillar-index {
@@ -702,7 +713,7 @@ const structuredData = {
 		grid-row: 1;
 		font-size: 1rem;
 		font-weight: 500;
-		color: var(--ink);
+		color: var(--ink-1);
 		line-height: 1.4;
 		transition: color var(--transition-fast);
 	}
@@ -729,16 +740,16 @@ const structuredData = {
 
 	.pillar-item:hover .pillar-label,
 	.pillar-item:hover .pillar-index {
-		color: var(--brand);
+		color: var(--cyan);
 	}
 
 	.pillar-item:hover .pillar-arrow {
 		transform: translateX(3px);
-		color: var(--ink);
+		color: var(--ink-1);
 	}
 
 	.pillar-item:focus-visible {
-		outline: 2px solid var(--brand);
+		outline: 2px solid var(--cyan);
 		outline-offset: -2px;
 	}
 
@@ -773,7 +784,7 @@ const structuredData = {
 
 	.services-note-mark {
 		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-		color: var(--brand);
+		color: var(--cyan);
 		opacity: 0.85;
 		line-height: 1;
 	}
@@ -786,7 +797,7 @@ const structuredData = {
 		padding: 0.35rem 0;
 		font-size: 0.86rem;
 		font-weight: 500;
-		color: var(--ink);
+		color: var(--ink-1);
 		border-bottom: 1px solid var(--line);
 		transition:
 			color var(--transition-fast),
@@ -795,8 +806,8 @@ const structuredData = {
 	}
 
 	.services-note-link:hover {
-		color: var(--brand);
-		border-color: var(--brand);
+		color: var(--cyan);
+		border-color: var(--cyan);
 		gap: 0.55rem;
 	}
 
@@ -813,7 +824,7 @@ const structuredData = {
 	}
 
 	.persona-card {
-		background: #ffffff;
+		background: var(--paper);
 		border: 0.5px solid var(--line);
 		border-radius: var(--radius-lg);
 		padding: 1.4rem 1.4rem 1.5rem;
@@ -826,7 +837,7 @@ const structuredData = {
 	}
 
 	.persona-card:hover {
-		border-color: var(--brand);
+		border-color: var(--cyan);
 		box-shadow: var(--shadow-card-hover);
 		transform: translateY(-2px);
 	}
@@ -887,12 +898,12 @@ const structuredData = {
 
 	.signals-section,
 	.fit-section {
-		background: var(--bg-soft);
+		background: var(--paper-2);
 	}
 
 	.process-section,
 	.offer-section {
-		background: var(--bg);
+		background: var(--paper);
 	}
 
 	.final-cta-wrap {

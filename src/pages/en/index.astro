@@ -258,14 +258,14 @@ const homepageStructuredData = {
 		margin-top: 1.6rem;
 		font-size: clamp(1.2rem, 2vw, 1.45rem);
 		line-height: 1.7;
-		color: var(--color-text);
+		color: var(--ink-1);
 		max-width: 42rem;
 	}
 
 	.hero-support {
 		margin-top: 1rem;
 		max-width: 36rem;
-		color: var(--color-muted);
+		color: var(--ink-3);
 		font-size: var(--font-size-lg);
 	}
 
@@ -299,7 +299,7 @@ const homepageStructuredData = {
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.16em;
-		color: var(--color-muted);
+		color: var(--ink-3);
 	}
 
 	.hero-brief ul {
@@ -311,19 +311,19 @@ const homepageStructuredData = {
 
 	.hero-brief li {
 		padding-bottom: 0.75rem;
-		border-bottom: 1px solid rgba(67, 77, 89, 0.1);
+		border-bottom: 1px solid var(--line);
 	}
 
 	.hero-manifesto {
-		background: linear-gradient(180deg, rgba(16, 31, 48, 0.98), rgba(24, 41, 58, 0.98));
-		color: rgba(248, 245, 239, 0.92);
-		box-shadow: var(--shadow-lg);
+		background: var(--gradient-dark);
+		color: var(--ink-on-dark-soft);
+		box-shadow: var(--shadow-card-hover);
 	}
 
 	.hero-manifesto-index {
 		font-family: var(--font-mono);
 		font-size: var(--font-size-sm);
-		color: rgba(207, 178, 138, 0.92);
+		color: var(--cyan-bright);
 	}
 
 	.hero-manifesto h2 {
@@ -333,7 +333,7 @@ const homepageStructuredData = {
 
 	.hero-manifesto p:last-child {
 		margin-top: 1rem;
-		color: rgba(248, 245, 239, 0.72);
+		color: var(--ink-on-dark-mute);
 	}
 
 	.service-index {
@@ -353,8 +353,8 @@ const homepageStructuredData = {
 
 	.service-tile:hover {
 		transform: translateY(-2px);
-		box-shadow: var(--shadow);
-		border-color: rgba(24, 52, 77, 0.18);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--cyan-soft);
 	}
 
 	.service-tile-top {
@@ -368,11 +368,11 @@ const homepageStructuredData = {
 		font-size: var(--font-size-xs);
 		letter-spacing: 0.14em;
 		text-transform: uppercase;
-		color: var(--color-accent);
+		color: var(--cyan);
 	}
 
 	.service-tile-summary {
-		color: var(--color-muted);
+		color: var(--ink-3);
 	}
 
 	.service-tile-subservices {
@@ -380,17 +380,17 @@ const homepageStructuredData = {
 		display: grid;
 		gap: 0.55rem;
 		font-size: var(--font-size-sm);
-		color: var(--color-text);
+		color: var(--ink-1);
 	}
 
 	.service-tile-subservices li {
 		padding-top: 0.55rem;
-		border-top: 1px solid rgba(67, 77, 89, 0.08);
+		border-top: 1px solid var(--line-soft);
 	}
 
 	.service-tile-meta {
 		font-size: var(--font-size-sm);
-		color: var(--color-accent);
+		color: var(--cyan);
 	}
 
 	.process-section {
@@ -428,8 +428,8 @@ const homepageStructuredData = {
 
 	.pathway-card:hover {
 		transform: translateY(-2px);
-		box-shadow: var(--shadow);
-		border-color: rgba(24, 52, 77, 0.18);
+		box-shadow: var(--shadow-card-hover);
+		border-color: var(--cyan-soft);
 	}
 
 	.pathway-index {
@@ -437,11 +437,11 @@ const homepageStructuredData = {
 		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.16em;
-		color: var(--color-accent);
+		color: var(--cyan);
 	}
 
 	.pathway-card p:last-child {
-		color: var(--color-muted);
+		color: var(--ink-3);
 	}
 
 	.process-heading {
@@ -494,7 +494,7 @@ const homepageStructuredData = {
 
 	.principle-card p {
 		margin-top: 0.8rem;
-		color: var(--color-muted);
+		color: var(--ink-3);
 		font-size: clamp(1rem, 1.5vw, 1.1rem);
 		line-height: 1.75;
 	}
@@ -513,7 +513,7 @@ const homepageStructuredData = {
 	.final-cta-shell p:last-of-type {
 		margin-top: 1rem;
 		max-width: 38rem;
-		color: var(--color-muted);
+		color: var(--ink-3);
 		font-size: var(--font-size-lg);
 	}
 

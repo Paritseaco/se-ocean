@@ -605,7 +605,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					font-weight: 600;
 					line-height: 1.2;
 					letter-spacing: 0;
-					color: var(--ink);
+					color: var(--ink-1);
 				}
 
 				h1 {
@@ -635,7 +635,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				strong {
 					font-weight: 600;
-					color: var(--ink);
+					color: var(--ink-1);
 				}
 
 				em {
@@ -643,8 +643,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				::selection {
-					background: var(--accent);
-					color: var(--paper-soft);
+					background: var(--cyan-soft);
+					color: var(--ink-1);
 				}
 
 				.container {
@@ -665,7 +665,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				.section + .section {
 					position: relative;
-					border-top: 0.5px solid var(--rule);
+					border-top: 0.5px solid var(--line);
 				}
 
 				.section + .section::before {
@@ -679,7 +679,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					font-weight: 500;
 					letter-spacing: 0.22em;
 					text-transform: uppercase;
-					color: var(--ink-soft);
+					color: var(--ink-3);
 					font-variant-numeric: tabular-nums;
 				}
 
@@ -693,7 +693,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					font-weight: 500;
 					letter-spacing: 0.2em;
 					text-transform: uppercase;
-					color: var(--ink);
+					color: var(--ink-1);
 				}
 
 				.eyebrow-marker::before {
@@ -701,23 +701,23 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					display: inline-block;
 					width: 0.45rem;
 					height: 0.45rem;
-					background: var(--accent);
+					background: var(--cyan);
 					flex-shrink: 0;
 				}
 
 				.eyebrow-marker .em-pos {
-					color: var(--ink-mute);
+					color: var(--ink-3);
 					font-weight: 400;
 				}
 
 				.eyebrow-marker .em-sep {
-					color: var(--ink-mute);
+					color: var(--ink-3);
 					margin: 0 0.1rem;
 				}
 
 				.tick-rule {
 					height: 12px;
-					border-top: 1px solid var(--rule-strong);
+					border-top: 1px solid var(--line);
 					border-bottom: none;
 					margin: 0;
 				}
@@ -727,7 +727,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					font-variant-numeric: tabular-nums;
 					font-size: 0.7rem;
 					letter-spacing: 0.1em;
-					color: var(--ink-mute);
+					color: var(--ink-3);
 				}
 
 				.section-heading {
@@ -739,7 +739,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				.section-heading p {
 					font-size: var(--font-size-lg);
-					color: var(--ink-soft);
+					color: var(--ink-2);
 					line-height: 1.7;
 					max-width: 38rem;
 				}
@@ -751,21 +751,21 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				.panel,
 				.card {
 					background: transparent;
-					border: 1px solid var(--rule);
+					border: 1px solid var(--line);
 					border-radius: var(--radius-md);
 					box-shadow: none;
 					backdrop-filter: none;
 				}
 
 				.panel-deep {
-					background: var(--paper-deep);
+					background: var(--paper-2);
 				}
 
 				hr,
 				.rule {
 					border: 0;
 					height: 1px;
-					background: var(--rule);
+					background: var(--line);
 					margin: 0;
 				}
 
@@ -789,14 +789,14 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				.btn-primary {
-					color: #ffffff;
-					background: var(--ink);
-					border-color: var(--ink);
+					color: var(--paper);
+					background: var(--ink-1);
+					border-color: var(--ink-1);
 					box-shadow: var(--shadow-button);
 				}
 
 				.btn-primary:hover {
-					background: #082039;
+					background: var(--paper-dark);
 					transform: translateY(-1px);
 					box-shadow: var(--shadow-button-hover);
 				}
@@ -806,13 +806,13 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				.btn-secondary {
-					color: var(--ink);
-					background: #ffffff;
+					color: var(--ink-1);
+					background: var(--paper);
 					border-color: var(--line);
 				}
 
 				.btn-secondary:hover {
-					border-color: var(--ink);
+					border-color: var(--ink-1);
 					transform: translateY(-1px);
 					box-shadow: var(--shadow-button-hover);
 				}
@@ -832,8 +832,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					gap: 0.45rem;
 					padding-bottom: 0.18rem;
 					font-weight: 500;
-					color: var(--ink);
-					border-bottom: 1px solid var(--ink);
+					color: var(--ink-1);
+					border-bottom: 1px solid var(--ink-1);
 					transition:
 						color var(--transition-fast),
 						border-color var(--transition-fast);
@@ -845,8 +845,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				.link-arrow:hover {
-					color: var(--accent-link);
-					border-color: var(--accent-link);
+					color: var(--cyan);
+					border-color: var(--cyan);
 				}
 
 				.link-arrow:hover::after {
@@ -858,7 +858,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					top: 0.5rem;
 					left: 0.5rem;
 					padding: 0.6rem 1rem;
-					background: var(--ink);
+					background: var(--ink-1);
 					color: var(--paper);
 					font-weight: 500;
 					border-radius: 0;
@@ -893,9 +893,9 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				position: sticky;
 				top: 0;
 				z-index: 50;
-				background: rgba(255, 255, 255, 0.92);
-				backdrop-filter: blur(10px);
-				-webkit-backdrop-filter: blur(10px);
+				background: rgba(255, 255, 255, 0.93);
+				backdrop-filter: blur(12px);
+				-webkit-backdrop-filter: blur(12px);
 				border-bottom: 0.5px solid var(--line);
 			}
 
@@ -915,7 +915,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				margin-left: auto;
 				padding: 0;
 				background: transparent;
-				border: 1px solid var(--rule);
+				border: 1px solid var(--line);
 				border-radius: var(--radius-md);
 				cursor: pointer;
 				flex-direction: column;
@@ -926,14 +926,14 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			.nav-toggle:hover {
-				border-color: var(--ink);
+				border-color: var(--ink-1);
 			}
 
 			.nav-toggle-bar {
 				display: block;
 				width: 18px;
 				height: 1.5px;
-				background: var(--ink);
+				background: var(--ink-1);
 				transition: transform var(--transition-fast), opacity var(--transition-fast);
 			}
 
@@ -980,17 +980,17 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				padding: 0.5rem 0.85rem;
 				font-size: 0.88rem;
 				font-weight: 400;
-				color: var(--ink-soft);
+				color: var(--ink-2);
 				transition: color var(--transition-fast);
 				position: relative;
 			}
 
 			.nav-link:hover {
-				color: var(--ink);
+				color: var(--ink-1);
 			}
 
 			.nav-link.is-active {
-				color: var(--ink);
+				color: var(--ink-1);
 			}
 
 			.nav-link.is-active::after {
@@ -1000,7 +1000,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				right: 0.85rem;
 				bottom: -0.15rem;
 				height: 1px;
-				background: var(--ink);
+				background: var(--cyan);
 			}
 
 			.nav-actions {
@@ -1022,16 +1022,16 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 			.lang-switch:hover,
 			.lang-switch:focus-visible {
-				color: var(--ink);
+				color: var(--ink-1);
 			}
 
 			.nav-cta {
 				padding: 0.6rem 1.05rem;
 				font-size: 0.88rem;
 				font-weight: 500;
-				color: #ffffff;
-				background: var(--ink);
-				border: 1px solid var(--ink);
+				color: var(--paper);
+				background: var(--ink-1);
+				border: 1px solid var(--ink-1);
 				border-radius: var(--radius-md);
 				box-shadow: var(--shadow-button);
 				transition:
@@ -1041,7 +1041,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			.nav-cta:hover {
-				background: #082039;
+				background: var(--paper-dark);
 				transform: translateY(-1px);
 				box-shadow: var(--shadow-button-hover);
 			}
@@ -1106,7 +1106,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				display: block;
 				padding: 0.55rem 0.85rem;
 				font-size: 0.88rem;
-				color: var(--ink-soft);
+				color: var(--ink-2);
 				border-radius: calc(var(--radius-lg) - 4px);
 				transition: background var(--transition-fast), color var(--transition-fast);
 				white-space: nowrap;
@@ -1114,8 +1114,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 			.nav-dropdown-item:hover,
 			.nav-dropdown-item.is-active {
-				background: var(--paper-deep);
-				color: var(--ink);
+				background: var(--paper-2);
+				color: var(--ink-1);
 			}
 
 			.site-main {
@@ -1125,7 +1125,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			.site-footer {
 				margin-top: clamp(4rem, 8vw, 7rem);
 				border-top: 1px solid var(--line);
-				background: var(--paper-deep);
+				background: var(--paper-2);
 			}
 
 			.footer-shell {
@@ -1143,7 +1143,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				font-weight: 500;
 				letter-spacing: 0.06em;
 				text-transform: uppercase;
-				color: var(--brand);
+				color: var(--cyan);
 			}
 
 			.footer-logo-lockup {
@@ -1153,7 +1153,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 			.footer-tagline {
 				margin-top: 1.25rem;
-				color: var(--ink-soft);
+				color: var(--ink-2);
 				font-size: 0.9rem;
 				line-height: 1.75;
 			}
@@ -1183,7 +1183,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				font-weight: 600;
 				letter-spacing: 0.08em;
 				text-transform: uppercase;
-				color: var(--ink);
+				color: var(--ink-1);
 			}
 
 			.footer-col-links {
@@ -1195,7 +1195,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			.footer-col a {
 				display: block;
 				padding: 0.6rem 0;
-				color: var(--ink-soft);
+				color: var(--ink-2);
 				font-size: 0.88rem;
 				line-height: 1.5;
 				border-bottom: 0.5px solid var(--line);
@@ -1207,7 +1207,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			.footer-col a:hover {
-				color: var(--ink);
+				color: var(--ink-1);
 				padding-left: 0.35rem;
 			}
 
@@ -1231,8 +1231,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				justify-content: space-between;
 				gap: 1rem;
 				font-size: 0.82rem;
-				color: var(--ink-soft);
-				border-top: 1px solid var(--rule);
+				color: var(--ink-2);
+				border-top: 1px solid var(--line);
 			}
 
 			.footer-note {
@@ -1263,7 +1263,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					gap: 0.75rem;
 					margin-top: 1rem;
 					padding-top: 1rem;
-					border-top: 1px solid var(--rule);
+					border-top: 1px solid var(--line);
 					width: 100%;
 				}
 
@@ -1280,7 +1280,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					margin: 0;
 					padding: 5rem 1.5rem 2rem;
 					background: var(--paper);
-					border-bottom: 1px solid var(--rule);
+					border-bottom: 1px solid var(--line);
 					flex-direction: column;
 					align-items: stretch;
 					gap: 0;
@@ -1302,7 +1302,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				.nav-link {
 					padding: 0.85rem 0;
 					font-size: 1rem;
-					border-bottom: 1px solid var(--rule);
+					border-bottom: 1px solid var(--line);
 				}
 
 				.nav-link.is-active::after {
@@ -1321,7 +1321,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					width: 100%;
 					justify-content: space-between;
 					padding: 0.85rem 0;
-					border-bottom: 1px solid var(--rule);
+					border-bottom: 1px solid var(--line);
 				}
 
 				.nav-dropdown-panel {
@@ -1347,10 +1347,10 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				.nav-dropdown-item {
 					padding: 0.7rem 1rem;
-					border-bottom: 1px solid var(--rule);
+					border-bottom: 1px solid var(--line);
 					border-radius: 0;
 					font-size: 0.95rem;
-					color: var(--ink-soft);
+					color: var(--ink-2);
 				}
 
 				.footer-shell {
