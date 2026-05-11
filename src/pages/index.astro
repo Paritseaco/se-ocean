@@ -12,19 +12,10 @@ const { entry: page, cacheHint: pageCache } = await getEmDashEntry(
 	"pages",
 	"home",
 );
-if (pageCache) Astro.cache.set(pageCache);
+if (!page) return Astro.redirect("/404");
+Astro.cache.set(pageCache);
 
-const pageData = page?.data ?? {
-	title: "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
-	hero: {},
-	final_cta: {
-		headline: "ยังไม่ต้องรู้ชัดว่าปัญหาคืออะไร",
-		body: "ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน — เราเริ่มจากสภาพจริงของธุรกิจคุณ",
-		cta_label: "จอง Problem Mapping Session",
-		cta_url: "/contact",
-		meta: "90 นาที · ฿3,500 · ตรงไปตรงมา",
-	},
-};
+const pageData = page.data;
 
 const { entries: signals, cacheHint: signalsCache } = await getEmDashCollection(
 	"signals",
