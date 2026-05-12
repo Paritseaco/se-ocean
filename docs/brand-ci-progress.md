@@ -13,8 +13,8 @@
 |------:|-------|:----------:|:------:|--------|------|
 | **0** | Bootstrap progress log | Low | ✅ done | `37f324f4` | 2026-05-11 |
 | **1** | Typography scale + gradient H1 + body weight 300 | Mid | ✅ done | `a93ff1bd` | 2026-05-12 |
-| **2** | Live status dot + mono labels | Low | ⏳ in-progress | — | 2026-05-12 |
-| **3** | Footer dark redesign | Mid | ⏸ pending | — | — |
+| **2** | Live status dot + mono labels | Low | ✅ done | `a8d907d9` | 2026-05-12 |
+| **3** | Footer dark redesign | Mid | ✅ done | `307022f9` | 2026-05-12 |
 | **4** | Logo wave lockup SVG | High | ⏸ pending | — | — |
 | **5** | Hero visual panel (diagnostic motion) | High | ⏸ pending | — | — |
 | **6** | Card / panel / button visual tuning | Mid | ⏸ pending | — | — |
