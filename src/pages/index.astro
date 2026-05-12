@@ -414,9 +414,10 @@ const structuredData = {
 	}
 
 	.hero-h1 {
-		font-size: clamp(36px, 5vw, 54px);
-		line-height: 1.08;
-		letter-spacing: 0;
+		font-size: clamp(2.25rem, 5vw, 3.375rem); /* 36–54px */
+		line-height: 1.05;
+		letter-spacing: -0.018em;
+		font-weight: 500;
 		margin: 0;
 	}
 
@@ -434,8 +435,9 @@ const structuredData = {
 	}
 
 	.hero-lede {
-		font-size: 1.05rem;
-		line-height: 1.82;
+		font-size: var(--text-body-lg);
+		font-weight: 300;
+		line-height: 1.70;
 		color: var(--ink-2);
 		max-width: 32rem;
 		margin: 0;

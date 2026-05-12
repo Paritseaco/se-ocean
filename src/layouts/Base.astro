@@ -541,7 +541,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				body {
 					font-family: var(--font-en);
-					font-size: var(--font-size-base);
+					font-size: var(--text-body);
+					font-weight: 300;
 					line-height: 1.65;
 					color: var(--ink-1);
 					background: var(--paper);
@@ -556,6 +557,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				body.lang-th {
 					font-family: var(--font-th);
 					font-size: 1rem;
+					font-weight: 300;
 					line-height: 1.75;
 				}
 
@@ -567,13 +569,14 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				body.lang-th h6 {
 					font-family: var(--font-th);
 					letter-spacing: 0;
-					font-weight: 600;
-					line-height: 1.25;
+					font-weight: 500;
+					line-height: 1.20;
 				}
 
 				body.lang-th p,
 				body.lang-th li {
 					line-height: 1.75;
+					font-weight: 300;
 				}
 
 				a {
@@ -602,30 +605,37 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				h5,
 				h6 {
 					font-family: var(--font-sans);
-					font-weight: 600;
+					font-weight: 500;
 					line-height: 1.2;
 					letter-spacing: 0;
 					color: var(--ink-1);
 				}
 
 				h1 {
-					font-size: clamp(2.2rem, 5vw, 2.8rem);
-					font-weight: 600;
-					line-height: 1.15;
+					font-size: var(--text-h1);
+					font-weight: 500;
+					line-height: 1.05;
 					letter-spacing: -0.02em;
 				}
 
 				h2 {
-					font-size: clamp(1.4rem, 3vw, 1.65rem);
-					font-weight: 600;
-					line-height: 1.3;
-					letter-spacing: -0.01em;
+					font-size: var(--text-h2);
+					font-weight: 500;
+					line-height: 1.15;
+					letter-spacing: -0.012em;
 				}
 
 				h3 {
-					font-size: 1.1rem;
-					font-weight: 600;
-					line-height: 1.4;
+					font-size: var(--text-h3);
+					font-weight: 500;
+					line-height: 1.10;
+					letter-spacing: -0.018em;
+				}
+
+				h4 {
+					font-size: 1.25rem;
+					font-weight: 500;
+					line-height: 1.2;
 					letter-spacing: 0;
 				}
 
@@ -738,10 +748,20 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				}
 
 				.section-heading p {
-					font-size: var(--font-size-lg);
+					font-size: var(--text-body-lg);
+					font-weight: 300;
 					color: var(--ink-2);
-					line-height: 1.7;
+					line-height: 1.65;
 					max-width: 38rem;
+				}
+
+				/* ── Gradient accent utility ──────────────────── */
+				.grad-accent {
+					background: var(--gradient-brand);
+					-webkit-background-clip: text;
+					background-clip: text;
+					color: transparent;
+					white-space: nowrap;
 				}
 
 				body.lang-th .section-heading p {

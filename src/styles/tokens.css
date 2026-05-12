@@ -37,7 +37,7 @@
 	--orange: #f2994a;
 
 	/* ── Gradients ───────────────────────────────────────── */
-	--gradient-brand: linear-gradient(135deg, #0d7c8c 0%, #27d4f0 100%);
+	--gradient-brand: linear-gradient(110deg, #0d7c8c 0%, #27d4f0 100%);
 	--gradient-dark: linear-gradient(135deg, #0a1628 0%, #0f2340 100%);
 
 	/* ── Typography ──────────────────────────────────────── */
@@ -48,6 +48,16 @@
 	--font-mono: "IBM Plex Mono", "Fira Code", ui-monospace, monospace;
 	--font-body: var(--font-en);
 	--font-heading: var(--font-en);
+
+	/* ── Type Scale (CI spec) ───────────────────────────── */
+	--text-display: clamp(2.8rem, 5vw, 3.5rem);   /* 45–56px */
+	--text-h1:      clamp(2.4rem, 4vw, 3rem);      /* 38–48px */
+	--text-h2:      clamp(1.6rem, 3vw, 2.25rem);   /* 26–36px */
+	--text-h3:      clamp(1.35rem, 2.5vw, 2rem);   /* 22–32px */
+	--text-body-lg: 1.125rem;                       /* 18px */
+	--text-body:    1.0625rem;                      /* 17px */
+	--text-label:   0.875rem;                       /* 14px */
+	--text-caption: 0.75rem;                        /* 12px */
 
 	/* ── Radii ───────────────────────────────────────────── */
 	--radius-sm: 6px;

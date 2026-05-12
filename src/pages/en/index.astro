@@ -51,7 +51,7 @@ const homepageStructuredData = {
 		<div class="container hero-grid">
 			<div class="hero-copy">
 				<p class="eyebrow">Structural Examination Ocean</p>
-				<h1>Structural clarity for organisations under pressure.</h1>
+				<h1>Structural <span class="grad-accent">clarity</span> for organisations under pressure.</h1>
 				<p class="hero-lead">
 					SE Ocean examines whether authority, responsibility, workflow, and operating
 					logic are coherent enough to support change before transformation, automation,
@@ -256,9 +256,10 @@ const homepageStructuredData = {
 
 	.hero-lead {
 		margin-top: 1.6rem;
-		font-size: clamp(1.2rem, 2vw, 1.45rem);
-		line-height: 1.7;
-		color: var(--ink-1);
+		font-size: var(--text-body-lg);
+		font-weight: 300;
+		line-height: 1.70;
+		color: var(--ink-2);
 		max-width: 42rem;
 	}
 
@@ -266,7 +267,8 @@ const homepageStructuredData = {
 		margin-top: 1rem;
 		max-width: 36rem;
 		color: var(--ink-3);
-		font-size: var(--font-size-lg);
+		font-size: var(--text-body);
+		font-weight: 300;
 	}
 
 	.hero-actions {
