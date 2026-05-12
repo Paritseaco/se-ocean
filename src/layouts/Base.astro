@@ -392,6 +392,9 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					</div>
 				</nav>
 				<div class="nav-actions nav-actions-desktop">
+					<span class="nav-live-dot">
+						{isThai ? "รับ engagement ใหม่" : "Accepting engagements"}
+					</span>
 					<a
 						href={safeLangSwitchHref}
 						class="lang-switch"
@@ -400,7 +403,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					>
 						{langSwitchLabel}
 					</a>
-					<a href={navCta.href} class="nav-cta">{navCta.label}</a>
+					<a href={navCta.href} class="nav-cta">{navCta.label} →</a>
 				</div>
 			</div>
 		</header>
@@ -1070,6 +1073,37 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				transform: translateY(0);
 			}
 
+			.nav-live-dot {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				font-family: var(--font-mono);
+				font-size: 0.65rem;
+				font-weight: 500;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--ink-3);
+				white-space: nowrap;
+			}
+
+			.nav-live-dot::before {
+				content: "";
+				display: inline-block;
+				width: 6px;
+				height: 6px;
+				border-radius: 50%;
+				background: var(--cyan);
+				box-shadow: 0 0 0 0 rgba(0, 184, 217, 0.4);
+				animation: live-pulse 2.4s ease-out infinite;
+				flex-shrink: 0;
+			}
+
+			@keyframes live-pulse {
+				0%   { box-shadow: 0 0 0 0 rgba(0, 184, 217, 0.5); }
+				60%  { box-shadow: 0 0 0 6px rgba(0, 184, 217, 0); }
+				100% { box-shadow: 0 0 0 0 rgba(0, 184, 217, 0); }
+			}
+
 			.nav-dropdown {
 				position: relative;
 			}
@@ -1260,6 +1294,10 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			@media (max-width: 880px) {
+				.nav-live-dot {
+					display: none;
+				}
+
 				.nav-shell {
 					gap: 0.75rem;
 					padding: 0.75rem 1.25rem;
