@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import DiagnosticMotion from "../../components/DiagnosticMotion.astro";
 import { services } from "../../data/services";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
@@ -48,43 +49,26 @@ const homepageStructuredData = {
 	structuredData={homepageStructuredData}
 >
 	<section class="home-hero section">
-		<div class="container hero-grid">
+		<div class="container hero-shell">
 			<div class="hero-copy">
-				<p class="eyebrow">Structural Examination Ocean</p>
-				<h1>Structural <span class="grad-accent">clarity</span> for organisations under pressure.</h1>
-				<p class="hero-lead">
+				<div class="hero-eyebrow">
+					<span class="hero-eyebrow-dot" aria-hidden="true"></span>
+					<span>Structural Examination Ocean</span>
+				</div>
+				<h1 class="hero-h1">Structural <span class="hero-h1-accent">clarity</span><br>for organisations<br>under pressure.</h1>
+				<p class="hero-lede">
 					SE Ocean examines whether authority, responsibility, workflow, and operating
 					logic are coherent enough to support change before transformation, automation,
 					or scale begins.
 				</p>
-				<p class="hero-support">
-					This is not process polishing. It is structural examination for organisations
-					that need to know whether the system itself can hold.
-				</p>
 				<div class="hero-actions">
-					<a href="/en/contact" class="btn btn-primary btn-lg">Book Structural Diagnostic</a>
-					<a href="/en/approach" class="btn btn-secondary btn-lg">See How SE Ocean Works</a>
+					<a href="/en/contact" class="btn btn-primary btn-lg">Book Structural Diagnostic →</a>
+					<a href="/en/approach" class="btn btn-secondary btn-lg">How SE Ocean Works</a>
 				</div>
 			</div>
 
-			<div class="hero-rail">
-				<div class="hero-brief card">
-					<p class="hero-brief-label">What SE Ocean looks at</p>
-					<ul>
-						<li>Decision authority and escalation</li>
-						<li>Responsibility design and overlap</li>
-						<li>Workflow coherence across teams</li>
-						<li>Automation readiness and governance</li>
-					</ul>
-				</div>
-				<div class="hero-manifesto panel">
-					<p class="hero-manifesto-index">01</p>
-					<h2>Before transformation, determine whether the structure is sound.</h2>
-					<p>
-						Where structural integrity is absent, new tools, more meetings, and larger
-						teams usually increase complexity rather than resolve it.
-					</p>
-				</div>
+			<div class="hero-visual">
+				<DiagnosticMotion />
 			</div>
 		</div>
 	</section>
@@ -105,7 +89,7 @@ const homepageStructuredData = {
 					<a href={`/en/${service.slug}`} class="service-tile card">
 						<div class="service-tile-top">
 							<p class="service-tile-kicker">{service.kicker}</p>
-							<p class="service-tile-arrow">Open</p>
+							<p class="service-tile-arrow">→</p>
 						</div>
 						<h3>{service.title}</h3>
 						<p class="service-tile-summary">{service.summary}</p>
@@ -229,14 +213,21 @@ const homepageStructuredData = {
 						there.
 					</p>
 				</div>
-				<a href="/en/contact" class="btn btn-primary btn-lg">Request Structural Diagnostic</a>
+				<a href="/en/contact" class="btn btn-primary btn-lg">Request Structural Diagnostic →</a>
 			</div>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.hero-grid,
+	/* ── Hero — same pattern as TH homepage ──────────────── */
+	.hero-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(2.5rem, 5vw, 5rem);
+		align-items: center;
+	}
+
 	.process-grid,
 	.diagnosis-grid,
 	.framework-grid {
@@ -254,21 +245,53 @@ const homepageStructuredData = {
 		max-width: 49rem;
 	}
 
-	.hero-lead {
-		margin-top: 1.6rem;
+	/* Eyebrow badge — matches TH */
+	.hero-eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--ink-3);
+		margin-bottom: 1.2rem;
+	}
+
+	.hero-eyebrow-dot {
+		display: inline-block;
+		width: 0.45rem;
+		height: 0.45rem;
+		border-radius: 50%;
+		background: var(--cyan);
+		flex-shrink: 0;
+	}
+
+	/* H1 — same size/weight/tracking as TH hero */
+	.hero-h1 {
+		font-size: clamp(2.25rem, 5vw, 3.375rem);
+		line-height: 1.05;
+		letter-spacing: -0.018em;
+		font-weight: 500;
+		margin: 0;
+	}
+
+	.hero-h1-accent {
+		background: var(--gradient-brand);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		white-space: nowrap;
+	}
+
+	.hero-lede {
+		margin-top: 1.5rem;
 		font-size: var(--text-body-lg);
 		font-weight: 300;
 		line-height: 1.70;
 		color: var(--ink-2);
-		max-width: 42rem;
-	}
-
-	.hero-support {
-		margin-top: 1rem;
-		max-width: 36rem;
-		color: var(--ink-3);
-		font-size: var(--text-body);
-		font-weight: 300;
+		max-width: 38rem;
 	}
 
 	.hero-actions {
@@ -278,13 +301,11 @@ const homepageStructuredData = {
 		margin-top: 2rem;
 	}
 
-	.hero-rail {
-		display: grid;
-		gap: 1rem;
+	.hero-visual {
+		min-width: 0;
 	}
 
-	.hero-brief,
-	.hero-manifesto,
+	/* Card padding — shared */
 	.service-tile,
 	.process-card,
 	.signal-row,
@@ -293,49 +314,18 @@ const homepageStructuredData = {
 		padding: 1.4rem;
 	}
 
-	.hero-brief-label,
+	/* Index labels — mono + cyan, same as TH */
 	.service-tile-kicker,
 	.process-index,
-	.signal-number {
-		font-size: var(--font-size-xs);
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.16em;
-		color: var(--ink-3);
-	}
-
-	.hero-brief ul {
-		margin-top: 1rem;
-		list-style: none;
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.hero-brief li {
-		padding-bottom: 0.75rem;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.hero-manifesto {
-		background: var(--gradient-dark);
-		color: var(--ink-on-dark-soft);
-		box-shadow: var(--shadow-card-hover);
-	}
-
-	.hero-manifesto-index {
+	.signal-number,
+	.pathway-index,
+	.principle-index {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-sm);
-		color: var(--cyan-bright);
-	}
-
-	.hero-manifesto h2 {
-		margin-top: 1rem;
-		font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-	}
-
-	.hero-manifesto p:last-child {
-		margin-top: 1rem;
-		color: var(--ink-on-dark-mute);
+		font-size: 0.65rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.10em;
+		color: var(--cyan);
 	}
 
 	.service-index {
@@ -516,11 +506,12 @@ const homepageStructuredData = {
 		margin-top: 1rem;
 		max-width: 38rem;
 		color: var(--ink-3);
-		font-size: var(--font-size-lg);
+		font-size: var(--text-body-lg);
+		font-weight: 300;
 	}
 
 	@media (max-width: 980px) {
-		.hero-grid,
+		.hero-shell,
 		.pathway-grid,
 		.process-grid,
 		.diagnosis-grid,
