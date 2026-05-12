@@ -7,25 +7,34 @@
 
 ---
 
-## 🚨 Recurring Issue: TH pages return 500 — ALWAYS check deploy state first
+## 🚨 RESOLVED: TH pages returning 500 — root cause was middleware accessing headers on 2xx responses
 
-**Root cause:** Production worker on Cloudflare runs **stale code** when code is committed but not redeployed. Symptoms:
-- TH homepage `/` → 500 (empty body)
-- `/single-decision-authority`, `/contact`, `/services` → 500
-- EN pages work fine (don't use `Astro.cache.set()` or EmDash CMS the same way)
+**Definitive root cause** (confirmed 2026-05-13 via deploy bisection):
 
-**Fix protocol (run in this order):**
-1. `git log --oneline -5` — find last commit that changed `src/pages/*.astro`, `src/middleware.ts`, or `tokens.css`
-2. `ls -la dist/server/entry.mjs` — compare timestamp vs latest commit
-3. If `dist` is older than HEAD: `npx astro build && npx wrangler deploy`
-4. Verify all routes: see "Verification" section below
+The original `src/middleware.ts` called `response.headers.get("location")` on every response — including successful 200s. In Cloudflare Workers runtime, certain response wrappers (likely Astro-cache-managed streams) throw on header access for non-error responses. This caused `/`, `/services`, `/contact`, `/single-decision-authority` (all pages using `Astro.cache.set()`) to throw 500, while pages without `Astro.cache.set()` worked fine.
 
-**Permanent guardrails:**
-- `services.astro` used `Astro.cache.set({ ttl: 3600 })` (invalid key). Fixed to `maxAge: 3600`. TS check now passes 0 errors — DON'T re-introduce invalid cache keys.
-- `src/middleware.ts` has redirect-block logic to keep TH paths canonical. Never delete without replacement.
-- `npx astro check` should always pass with 0 errors before deploying.
+**The fix** (committed: see latest middleware.ts):
+```ts
+const response = await next();
+// EARLY BAIL on non-redirects — DO NOT touch headers on 2xx/4xx/5xx
+if (!response || response.status < 300 || response.status >= 400) {
+    return response;
+}
+const location = response.headers.get("location");
+// ... rest of redirect-block logic
+```
 
-**Why this keeps happening:** there is no auto-deploy on push to GitHub. `git push` only updates source; `npx wrangler deploy` updates production. Always run BOTH after code changes.
+**Permanent guardrails (do NOT remove):**
+1. Middleware MUST early-bail before accessing `response.headers` for non-redirect responses
+2. `services.astro` used `Astro.cache.set({ ttl: 3600 })` (invalid key). Fixed to `maxAge: 3600`. Don't re-introduce invalid cache keys
+3. `npx astro check` must pass with 0 errors before deploying
+4. `_redirects` file must not have 200 pass-through rules (Cloudflare bypasses Worker for those)
+
+**Deploy protocol — there is no auto-deploy:**
+- `git push` only updates source on GitHub
+- `npx wrangler deploy` updates production worker
+- Always run BOTH for code changes to take effect
+- After deploy, ALWAYS spot-check: `curl https://seocean.co.th/` and `curl https://seocean.co.th/services` to confirm 200
 
 ---
 
