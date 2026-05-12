@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 const metaTitle = "บริการทั้งหมด | SE Ocean";
 const metaDescription = "ภาพรวมบริการของ SE Ocean ตั้งแต่ Problem Mapping Session, Problem Clarity Sprint ไปจนถึงบริการเชิงโครงสร้างด้านระบบ องค์กร AI การวัดผล และการคลี่คลายโครงสร้าง";
 
-Astro.cache.set({ ttl: 3600 });
+Astro.cache.set({ maxAge: 3600 });
 
 const entryServices = [
   {

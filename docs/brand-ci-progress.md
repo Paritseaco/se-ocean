@@ -3,7 +3,29 @@
 > ใช้สำหรับติดตามงาน implement Brand CI ข้าม session  
 > Source plan: `~/.claude/plans/th-en-fetch-this-twinkly-unicorn.md`  
 > Reference spec: `docs/brand-ci.md`  
-> Last updated: 2026-05-11
+> Last updated: 2026-05-12
+
+---
+
+## 🚨 Recurring Issue: TH pages return 500 — ALWAYS check deploy state first
+
+**Root cause:** Production worker on Cloudflare runs **stale code** when code is committed but not redeployed. Symptoms:
+- TH homepage `/` → 500 (empty body)
+- `/single-decision-authority`, `/contact`, `/services` → 500
+- EN pages work fine (don't use `Astro.cache.set()` or EmDash CMS the same way)
+
+**Fix protocol (run in this order):**
+1. `git log --oneline -5` — find last commit that changed `src/pages/*.astro`, `src/middleware.ts`, or `tokens.css`
+2. `ls -la dist/server/entry.mjs` — compare timestamp vs latest commit
+3. If `dist` is older than HEAD: `npx astro build && npx wrangler deploy`
+4. Verify all routes: see "Verification" section below
+
+**Permanent guardrails:**
+- `services.astro` used `Astro.cache.set({ ttl: 3600 })` (invalid key). Fixed to `maxAge: 3600`. TS check now passes 0 errors — DON'T re-introduce invalid cache keys.
+- `src/middleware.ts` has redirect-block logic to keep TH paths canonical. Never delete without replacement.
+- `npx astro check` should always pass with 0 errors before deploying.
+
+**Why this keeps happening:** there is no auto-deploy on push to GitHub. `git push` only updates source; `npx wrangler deploy` updates production. Always run BOTH after code changes.
 
 ---
 
