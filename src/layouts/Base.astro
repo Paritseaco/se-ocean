@@ -1176,10 +1176,11 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				min-height: calc(100vh - 280px);
 			}
 
+			/* ── Footer — dark theme ──────────────────────────── */
 			.site-footer {
 				margin-top: clamp(4rem, 8vw, 7rem);
-				border-top: 1px solid var(--line);
-				background: var(--paper-2);
+				background: var(--paper-dark);
+				color: #fff;
 			}
 
 			.footer-shell {
@@ -1187,28 +1188,31 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				margin: 0 auto;
 				padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 4vw, 4rem);
 				display: grid;
-				grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
-				gap: clamp(3rem, 6vw, 5rem);
+				grid-template-columns: 2fr 1fr 1fr 1fr;
+				gap: clamp(2rem, 4vw, 4rem);
 				align-items: start;
 			}
 
 			.footer-kicker {
-				font-size: 0.72rem;
+				font-family: var(--font-mono);
+				font-size: 0.65rem;
 				font-weight: 500;
-				letter-spacing: 0.06em;
+				letter-spacing: 0.08em;
 				text-transform: uppercase;
 				color: var(--cyan);
 			}
 
 			.footer-logo-lockup {
-				height: 2.2rem;
-				margin-top: 1.4rem;
+				height: 2rem;
+				margin-top: 1.2rem;
+				filter: brightness(0) invert(1);
 			}
 
 			.footer-tagline {
-				margin-top: 1.25rem;
-				color: var(--ink-2);
-				font-size: 0.9rem;
+				margin-top: 1.1rem;
+				color: rgba(255, 255, 255, 0.55);
+				font-size: 0.875rem;
+				font-weight: 300;
 				line-height: 1.75;
 			}
 
@@ -1217,14 +1221,23 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			.footer-cta {
-				margin-top: 2rem;
-				font-size: 0.88rem;
+				margin-top: 1.75rem;
+				font-size: 0.875rem;
+				background: transparent;
+				border-color: var(--line-on-dark);
+				color: #fff;
 			}
 
+			.footer-cta:hover {
+				background: rgba(255,255,255,0.08);
+				border-color: rgba(255,255,255,0.35);
+				transform: translateY(-1px);
+				box-shadow: none;
+			}
+
+			/* link columns live inside .footer-links but now direct children of .footer-shell grid */
 			.footer-links {
-				display: grid;
-				grid-template-columns: repeat(3, minmax(0, 1fr));
-				gap: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem);
+				display: contents; /* flatten into parent grid */
 			}
 
 			.footer-col {
@@ -1232,12 +1245,13 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			.footer-col h4 {
-				margin-bottom: 1.25rem;
-				font-size: 0.78rem;
-				font-weight: 600;
-				letter-spacing: 0.08em;
+				margin-bottom: 1.1rem;
+				font-family: var(--font-mono);
+				font-size: 0.65rem;
+				font-weight: 500;
+				letter-spacing: 0.1em;
 				text-transform: uppercase;
-				color: var(--ink-1);
+				color: rgba(255, 255, 255, 0.45);
 			}
 
 			.footer-col-links {
@@ -1248,45 +1262,55 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 			.footer-col a {
 				display: block;
-				padding: 0.6rem 0;
-				color: var(--ink-2);
-				font-size: 0.88rem;
+				padding: 0.55rem 0;
+				color: rgba(255, 255, 255, 0.65);
+				font-size: 0.875rem;
+				font-weight: 300;
 				line-height: 1.5;
-				border-bottom: 0.5px solid var(--line);
+				border-bottom: 0.5px solid var(--line-on-dark);
 				transition: color var(--transition-fast), padding-left var(--transition-fast);
 			}
 
 			.footer-col a:first-child {
-				border-top: 0.5px solid var(--line);
+				border-top: 0.5px solid var(--line-on-dark);
 			}
 
 			.footer-col a:hover {
-				color: var(--ink-1);
+				color: #fff;
 				padding-left: 0.35rem;
 			}
 
-			@media (max-width: 880px) {
+			@media (max-width: 1024px) {
+				.footer-shell {
+					grid-template-columns: 1.5fr 1fr 1fr;
+				}
 				.footer-links {
-					grid-template-columns: repeat(2, minmax(0, 1fr));
+					display: grid;
+					grid-template-columns: repeat(3, 1fr);
+					gap: 1.5rem;
+					grid-column: 1 / -1;
 				}
 			}
 
-			@media (max-width: 600px) {
-				.footer-links {
+			@media (max-width: 640px) {
+				.footer-shell {
 					grid-template-columns: 1fr;
+				}
+				.footer-links {
+					grid-template-columns: 1fr 1fr;
 				}
 			}
 
 			.footer-bottom {
 				max-width: var(--wide-width);
 				margin: 0 auto;
-				padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 2rem;
+				padding: 1.25rem clamp(1.25rem, 4vw, 2.5rem) 1.75rem;
 				display: flex;
 				justify-content: space-between;
 				gap: 1rem;
-				font-size: 0.82rem;
-				color: var(--ink-2);
-				border-top: 1px solid var(--line);
+				font-size: 0.78rem;
+				color: rgba(255, 255, 255, 0.3);
+				border-top: 0.5px solid var(--line-on-dark);
 			}
 
 			.footer-note {
