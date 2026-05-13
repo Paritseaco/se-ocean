@@ -80,8 +80,8 @@ This is not fixable from code. Document who/when decides AI crawl policy; until 
 | **2** | Live status dot + mono labels | Low | ✅ done | `a8d907d9` | 2026-05-12 |
 | **3** | Footer dark redesign | Mid | ✅ done | `307022f9` | 2026-05-12 |
 | **4** | Logo wave lockup SVG (inline component) | High | ✅ done | `657a5381` | 2026-05-13 |
-| **5** | Hero visual panel (CI dark + waves) | High | ✅ done | pending commit | 2026-05-14 |
-| **SEO** | Sitemap/hreflang fixes + EN priority parity | Low | ✅ done | pending commit | 2026-05-14 |
+| **5** | Hero visual panel (CI dark + waves) | High | ✅ done | `df3bf2e1` | 2026-05-14 |
+| **SEO** | Sitemap/hreflang fixes + EN priority parity | Low | ✅ done | `df3bf2e1` | 2026-05-14 |
 | **6** | Card / panel / button visual tuning | Mid | ✅ done | `fe097b3a` | 2026-05-13 |
 | **7** | Service page template restructure | Mid | ⏸ pending | — | — |
 | **8** | TH/EN parity sweep (homepage) | Mid | ✅ done | `de02a310` | 2026-05-13 |
