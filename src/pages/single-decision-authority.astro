@@ -1,7 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 
-Astro.cache.set({ maxAge: 86400 });
+// NOTE: Astro.cache.set removed — caused 500s on Cloudflare Workers when
+// experimental.cache provider isn't configured. See docs/brand-ci-progress.md.
 ---
 
 <Base

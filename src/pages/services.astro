@@ -4,7 +4,8 @@ import Base from "../layouts/Base.astro";
 const metaTitle = "บริการทั้งหมด | SE Ocean";
 const metaDescription = "ภาพรวมบริการของ SE Ocean ตั้งแต่ Problem Mapping Session, Problem Clarity Sprint ไปจนถึงบริการเชิงโครงสร้างด้านระบบ องค์กร AI การวัดผล และการคลี่คลายโครงสร้าง";
 
-Astro.cache.set({ maxAge: 3600 });
+// NOTE: Astro.cache.set removed — experimental cache feature not configured.
+// Calling it on Cloudflare Workers caused 500s. See docs/brand-ci-progress.md.
 
 const entryServices = [
   {

@@ -13,25 +13,26 @@ const { entry: page, cacheHint: pageCache } = await getEmDashEntry(
 	"home",
 );
 if (!page) return Astro.redirect("/404");
-Astro.cache.set(pageCache);
+// NOTE: Astro.cache.set(*) removed — experimental cache feature is not
+// configured in astro.config.mjs (no experimental.cache.provider), so the
+// DisabledAstroCache.set() is a no-op anyway. Calling it on Cloudflare
+// Workers runtime caused 500s on production. See docs/brand-ci-progress.md
+// for the full root-cause analysis.
 
 const pageData = page.data;
 
-const { entries: signals, cacheHint: signalsCache } = await getEmDashCollection(
+const { entries: signals } = await getEmDashCollection(
 	"signals",
 	{ orderBy: { order: "asc" }, where: { page: "home" } },
 );
-Astro.cache.set(signalsCache);
 
-const { entries: personas, cacheHint: personasCache } =
+const { entries: personas } =
 	await getEmDashCollection("personas", { orderBy: { order: "asc" } });
-Astro.cache.set(personasCache);
 
-const { entries: steps, cacheHint: stepsCache } = await getEmDashCollection(
+const { entries: steps } = await getEmDashCollection(
 	"process_steps",
 	{ orderBy: { step_number: "asc" } },
 );
-Astro.cache.set(stepsCache);
 
 const hero = {
 	...asHeroBlock(pageData.hero),

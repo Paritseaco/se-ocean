@@ -5,8 +5,9 @@ import { BOOKING_URL, SITE_NAME, CONTACT_EMAIL, absoluteUrl } from "../lib/site"
 
 const calcomUrl = BOOKING_URL;
 
-const { entry: page, cacheHint } = await getEmDashEntry("pages", "contact");
-if (page) Astro.cache.set(cacheHint);
+const { entry: page } = await getEmDashEntry("pages", "contact");
+// NOTE: Astro.cache.set removed — caused 500s on Cloudflare Workers when
+// experimental.cache provider isn't configured. See docs/brand-ci-progress.md.
 
 const contactEmailHref = `mailto:${CONTACT_EMAIL}`;
 const whatsappHref = "https://wa.me/66991524594";
