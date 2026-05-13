@@ -16,6 +16,7 @@ import {
 	normalizePathname,
 	type SiteLang,
 } from "../lib/site";
+import Logo from "../components/Logo.astro";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -295,7 +296,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 		<header class="site-header">
 			<div class="nav-shell">
 				<a href={isThai ? "/" : "/en/"} class="site-logo" aria-label={siteTitle}>
-					<img src={siteLogo.url} alt={siteLogo.alt} class="site-logo-img" />
+					<Logo variant="light" markSize={24} />
 				</a>
 				<button
 					class="nav-toggle"
@@ -478,7 +479,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			<div class="footer-shell">
 				<div class="footer-intro">
 					<p class="footer-kicker">{footerKicker}</p>
-					<img src={siteLogo.url} alt={siteLogo.alt} class="footer-logo-img footer-logo-lockup" />
+					<Logo variant="dark" markSize={28} class="footer-logo-lockup" />
 					<p class="footer-tagline">{footerTagline}</p>
 					<a href={footerCta.href} class="btn btn-primary footer-cta">{footerCta.label}</a>
 				</div>
@@ -984,12 +985,12 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				display: inline-flex;
 				align-items: center;
 				flex-shrink: 0;
+				font-size: 1rem;
+				color: var(--ink-1);
 			}
 
-			.site-logo-img {
-				height: 28px;
-				width: auto;
-				display: block;
+			.site-logo:hover {
+				opacity: 0.85;
 			}
 
 			.nav-links {
@@ -1203,9 +1204,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			}
 
 			.footer-logo-lockup {
-				height: 2rem;
 				margin-top: 1.2rem;
-				filter: brightness(0) invert(1);
+				font-size: 1.2rem;
 			}
 
 			.footer-tagline {
@@ -1327,8 +1327,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					padding: 0.75rem 1.25rem;
 				}
 
-				.site-logo-img {
-					height: 24px;
+				.site-logo {
+					font-size: 0.9rem;
 				}
 
 				.nav-toggle {

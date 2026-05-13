@@ -1,0 +1,101 @@
+---
+/**
+ * SE Ocean wordmark + wave mark lockup.
+ *
+ * Matches Brand CI slide 4 / slide 16 lockup-wave pattern:
+ *   [ wave mark ]  SE Ocean
+ *
+ * Inline SVG so wave colour follows currentColor / brand tokens
+ * and the mark scales without a separate image request.
+ *
+ * Variants:
+ *   - "auto" (default): inherits colour from parent (light=ink-1, dark=#fff).
+ *     Use this in places that already set a colour via parent class
+ *     (e.g. .footer-logo with color:#fff on dark footer).
+ *   - "light": forces dark text on light backgrounds (header default).
+ *   - "dark":  forces white text on dark backgrounds (mobile nav drawer, etc.)
+ *
+ * Sizes:
+ *   - mark scales with --logo-mark-size (default 22px)
+ *   - wordmark inherits font-size from class:list parent
+ */
+interface Props {
+	variant?: "auto" | "light" | "dark";
+	markSize?: number;
+	showWordmark?: boolean;
+	class?: string;
+}
+
+const {
+	variant = "auto",
+	markSize = 22,
+	showWordmark = true,
+	class: className,
+} = Astro.props;
+
+const wordmarkColor =
+	variant === "dark"
+		? "var(--paper)"
+		: variant === "light"
+			? "var(--ink-1)"
+			: "currentColor";
+---
+
+<span class:list={["seo-logo", `seo-logo--${variant}`, className]}>
+	<svg
+		class="seo-logo-mark"
+		viewBox="0 0 32 32"
+		fill="none"
+		xmlns="http://www.w3.org/2000/svg"
+		role="img"
+		aria-hidden="true"
+		style={`width:${markSize}px;height:${markSize}px;`}
+	>
+		<defs>
+			<linearGradient id="seo-logo-grad" x1="0" y1="0" x2="1" y2="0">
+				<stop offset="0" stop-color="var(--indigo)"></stop>
+				<stop offset="1" stop-color="var(--cyan-bright)"></stop>
+			</linearGradient>
+		</defs>
+		<g
+			fill="none"
+			stroke="url(#seo-logo-grad)"
+			stroke-width="1.6"
+			stroke-linecap="round"
+		>
+			<path d="M3 12 Q9 7 16 12 T29 12" opacity="1"></path>
+			<path d="M3 17 Q9 12 16 17 T29 17" opacity="0.7"></path>
+			<path d="M3 22 Q9 17 16 22 T29 22" opacity="0.4"></path>
+		</g>
+	</svg>
+	{
+		showWordmark && (
+			<span class="seo-logo-text" style={`color:${wordmarkColor};`}>
+				SE Ocean
+			</span>
+		)
+	}
+</span>
+
+<style>
+	.seo-logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		line-height: 1;
+		font-family: var(--font-en);
+		font-weight: 500;
+		letter-spacing: -0.005em;
+		text-decoration: none;
+	}
+
+	.seo-logo-mark {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	.seo-logo-text {
+		font-size: inherit;
+		white-space: nowrap;
+	}
+</style>
