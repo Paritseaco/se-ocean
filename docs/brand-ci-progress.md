@@ -50,7 +50,7 @@ const location = response.headers.get("location");
 | **5** | Hero visual panel (diagnostic motion) | High | ⏸ pending | — | — |
 | **6** | Card / panel / button visual tuning | Mid | ⏸ pending | — | — |
 | **7** | Service page template restructure | Mid | ⏸ pending | — | — |
-| **8** | TH/EN parity sweep (homepage) | Mid | ✅ done | pending commit | 2026-05-13 |
+| **8** | TH/EN parity sweep (homepage) | Mid | ✅ done | `de02a310` | 2026-05-13 |
 | **9** | Final QA + deploy | Low | ⏸ pending | — | — |
 
 **Legend:** ✅ done · ⏳ in-progress · ⏸ pending · ❌ blocked
