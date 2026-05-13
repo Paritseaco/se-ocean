@@ -44,6 +44,33 @@ The earlier middleware "fix" (`be0b79b7`) was a misdiagnosis — it appeared to 
 
 ---
 
+## 🤖 Robots.txt has a Cloudflare-managed conflict — requires dashboard action
+
+Production `/robots.txt` currently shows **two contradictory rule sets** for AI crawlers (GPTBot, ClaudeBot, CCBot, Google-Extended, Applebot-Extended):
+
+1. **Cloudflare auto-injected** (top of file, comes first): `Disallow: /`
+2. **Our `public/robots.txt`** (bottom): `Allow: /`
+
+Most crawlers honour the LAST matching rule (= our Allow), but behaviour is undefined and some crawlers will refuse to crawl entirely.
+
+**To resolve (manual, Cloudflare Dashboard only):**
+- Cloudflare Dashboard → seocean.co.th zone → Security → Bots → AI Audit / Content Signals
+- Either DISABLE the managed block (we already explicit-allow in our file), OR
+- Remove the explicit `Allow: /` entries for those crawlers in `public/robots.txt` to align with Cloudflare's choice
+
+This is not fixable from code. Document who/when decides AI crawl policy; until then bots see contradictory rules.
+
+---
+
+## hreflang / sitemap rules (DO NOT regress)
+
+- `/start` (TH "เริ่มต้นทำงานกับ SE Ocean" entry-routing) is NOT the same content as `/en/approach` (EN "How We Work" methodology). They must NOT be paired as hreflang siblings. If a true `/th/approach` is added later, pair `/en/approach` ↔ that page.
+- EN page priorities must be within 0.15 of their TH equivalent (CI says TH/EN parity). Don't drop EN below 0.7 for service pages.
+- `/services` is TH-only (no `/en/services`). Don't add a wrong alternate.
+- `/blog` is TH-only. Don't add a wrong alternate.
+
+---
+
 ## Status Overview
 
 | Phase | Title | Model Tier | Status | Commit | Date |
@@ -53,8 +80,9 @@ The earlier middleware "fix" (`be0b79b7`) was a misdiagnosis — it appeared to 
 | **2** | Live status dot + mono labels | Low | ✅ done | `a8d907d9` | 2026-05-12 |
 | **3** | Footer dark redesign | Mid | ✅ done | `307022f9` | 2026-05-12 |
 | **4** | Logo wave lockup SVG (inline component) | High | ✅ done | `657a5381` | 2026-05-13 |
-| **5** | Hero visual panel (diagnostic motion) | High | ⏸ pending | — | — |
-| **6** | Card / panel / button visual tuning | Mid | ✅ done | pending commit | 2026-05-13 |
+| **5** | Hero visual panel (CI dark + waves) | High | ✅ done | pending commit | 2026-05-14 |
+| **SEO** | Sitemap/hreflang fixes + EN priority parity | Low | ✅ done | pending commit | 2026-05-14 |
+| **6** | Card / panel / button visual tuning | Mid | ✅ done | `fe097b3a` | 2026-05-13 |
 | **7** | Service page template restructure | Mid | ⏸ pending | — | — |
 | **8** | TH/EN parity sweep (homepage) | Mid | ✅ done | `de02a310` | 2026-05-13 |
 | **9** | Final QA + deploy | Low | ⏸ pending | — | — |

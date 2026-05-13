@@ -1,255 +1,255 @@
 ---
+/**
+ * DiagnosticMotion — Hero visual panel.
+ *
+ * Matches Brand CI slide 18 / 19 hero panel pattern:
+ *   - Dark gradient background (--paper-dark → --ink-1)
+ *   - 16px radius, subtle border
+ *   - Top row: mono "DIAGNOSTIC · LIVE" label + "SCANNING · 7 SYSTEMS"
+ *     status with pulsing cyan dot
+ *   - Center: 4 stacked cyan wave paths with staggered animation
+ *   - Bottom: minimal structural read (Goal → Flow → Outcome) so the
+ *     image still says what SE Ocean does, not just decoration
+ *
+ * Used in hero of:
+ *   - src/pages/index.astro       (TH home)
+ *   - src/pages/en/index.astro    (EN home)
+ *
+ * Respects prefers-reduced-motion: animation stops, content stays.
+ */
 ---
 
-<!--
-  DiagnosticMotion — "Workflow Architecture & System Structure"
-  Represents SE Ocean's core service: taking a chaotic system and
-  revealing a clear, organized hierarchy that enables decision-making.
+<div class="dx-panel" role="img" aria-hidden="true">
+	<div class="dx-grid"></div>
 
-  Hierarchy (top → bottom):
-  1. เป้าหมายธุรกิจ (Goal)
-  2. Workflow ที่ชัดเจน (Structured Workflow)
-  3. System Structure | People Structure | Process & Rules  (3 Pillars)
-  4. ตัดสินใจได้คมขึ้น (Outcome)
+	<!-- Top row: readout / status -->
+	<div class="dx-head">
+		<span class="dx-mono">Diagnostic · Live</span>
+		<span class="dx-status">
+			<span class="dx-dot"></span>
+			Scanning · 7 systems
+		</span>
+	</div>
 
-  Motion: a signal pulse continuously travels the central path Goal→Workflow→Outcome,
-  while all nodes breathe gently. Subtle, looping, alive.
--->
+	<!-- Ambient wave layer -->
+	<svg
+		class="dx-waves"
+		viewBox="0 0 600 380"
+		preserveAspectRatio="none"
+		xmlns="http://www.w3.org/2000/svg"
+	>
+		<defs>
+			<linearGradient id="dx-grad" x1="0" x2="1" y1="0" y2="0">
+				<stop offset="0" stop-color="#27D4F0" stop-opacity="0"></stop>
+				<stop offset=".5" stop-color="#27D4F0" stop-opacity=".95"></stop>
+				<stop offset="1" stop-color="#27D4F0" stop-opacity="0"></stop>
+			</linearGradient>
+			<linearGradient id="dx-grad-soft" x1="0" x2="1" y1="0" y2="0">
+				<stop offset="0" stop-color="#0D7C8C" stop-opacity="0"></stop>
+				<stop offset=".5" stop-color="#27D4F0" stop-opacity=".55"></stop>
+				<stop offset="1" stop-color="#0D7C8C" stop-opacity="0"></stop>
+			</linearGradient>
+		</defs>
 
-<div class="diagnostic-motion" role="img" aria-hidden="true">
-  <svg
-    class="workflow-svg"
-    viewBox="0 0 360 460"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-  >
+		<g fill="none" stroke-width="1.5">
+			<path
+				class="dx-wave w1"
+				stroke="url(#dx-grad)"
+				d="M0,140 Q150,80 300,140 T600,140"
+			></path>
+			<path
+				class="dx-wave w2"
+				stroke="url(#dx-grad-soft)"
+				stroke-opacity=".75"
+				d="M0,180 Q150,120 300,180 T600,180"
+			></path>
+			<path
+				class="dx-wave w3"
+				stroke="url(#dx-grad)"
+				stroke-opacity=".55"
+				d="M0,220 Q150,160 300,220 T600,220"
+			></path>
+			<path
+				class="dx-wave w4"
+				stroke="url(#dx-grad-soft)"
+				stroke-opacity=".35"
+				d="M0,260 Q150,200 300,260 T600,260"
+			></path>
+		</g>
 
-    <!-- ── Background structural grid (very faint) ── -->
-    <defs>
-      <pattern id="grid" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-        <circle cx="12" cy="12" r="0.8" fill="rgba(10,37,64,0.06)" />
-      </pattern>
-    </defs>
-    <rect width="360" height="460" fill="url(#grid)" />
+		<!-- Tiny diagnostic markers along the central wave -->
+		<g class="dx-markers">
+			<circle class="dx-marker m1" cx="120" cy="180" r="3" fill="#27D4F0"></circle>
+			<circle class="dx-marker m2" cx="300" cy="180" r="4" fill="#27D4F0"></circle>
+			<circle class="dx-marker m3" cx="480" cy="180" r="3" fill="#27D4F0"></circle>
+		</g>
+	</svg>
 
-    <!-- ── Tier 1 → 2 connection ── -->
-    <line class="conn conn-main" x1="180" y1="72" x2="180" y2="118"
-      stroke="var(--ink-2)" stroke-width="1.5" />
-
-    <!-- ── Tier 2 → 3 connections (3 branches) ── -->
-    <path class="conn conn-branch conn-branch-l"
-      d="M 180 162 C 180 195, 80 195, 80 228"
-      stroke="var(--ink-3)" stroke-width="1.5" />
-    <line class="conn conn-branch conn-branch-c"
-      x1="180" y1="162" x2="180" y2="228"
-      stroke="var(--ink-3)" stroke-width="1.5" />
-    <path class="conn conn-branch conn-branch-r"
-      d="M 180 162 C 180 195, 280 195, 280 228"
-      stroke="var(--ink-3)" stroke-width="1.5" />
-
-    <!-- ── Tier 3 → 4 connections ── -->
-    <path class="conn conn-sub"
-      d="M 80 272 C 80 310, 180 310, 180 332"
-      stroke="var(--line)" stroke-width="1.2" />
-    <line class="conn conn-sub"
-      x1="180" y1="272" x2="180" y2="332"
-      stroke="var(--line)" stroke-width="1.2" />
-    <path class="conn conn-sub"
-      d="M 280 272 C 280 310, 180 310, 180 332"
-      stroke="var(--line)" stroke-width="1.2" />
-
-    <!-- ═══════════════════════════════════════════════════ NODES ══ -->
-
-    <!-- ── Tier 1: Goal ── filled navy, most prominent -->
-    <rect class="node node-t1" x="132" y="24" width="96" height="48" rx="10"
-      fill="var(--ink)" />
-    <!-- Abstract content lines inside Goal node -->
-    <line x1="152" y1="43" x2="210" y2="43" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" class="node-detail" />
-    <line x1="152" y1="53" x2="194" y2="53" stroke="rgba(255,255,255,0.28)" stroke-width="1" class="node-detail" />
-    <!-- Small icon dots -->
-    <circle cx="152" cy="43" r="2.5" fill="rgba(255,255,255,0.4)" class="node-detail" />
-
-    <!-- ── Tier 2: Workflow ── filled brand purple -->
-    <rect class="node node-t2" x="120" y="118" width="120" height="44" rx="8"
-      fill="var(--brand)" />
-    <line x1="140" y1="136" x2="220" y2="136" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" class="node-detail" />
-    <line x1="140" y1="147" x2="200" y2="147" stroke="rgba(255,255,255,0.25)" stroke-width="1" class="node-detail" />
-
-    <!-- ── Tier 3: Three pillars ── outlined -->
-    <!-- Left: System Structure -->
-    <rect class="node node-t3 node-p1" x="34" y="228" width="92" height="44" rx="8"
-      fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
-    <rect x="50" y="244" width="18" height="14" rx="2" fill="none" stroke="var(--ink-3)" stroke-width="1" opacity="0.5" class="node-detail" />
-    <line x1="74" y1="246" x2="112" y2="246" stroke="var(--ink-3)" stroke-width="1" opacity="0.35" class="node-detail" />
-    <line x1="74" y1="253" x2="104" y2="253" stroke="var(--ink-3)" stroke-width="1" opacity="0.2" class="node-detail" />
-
-    <!-- Center: People Structure -->
-    <rect class="node node-t3 node-p2" x="134" y="228" width="92" height="44" rx="8"
-      fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
-    <!-- people icon abstraction -->
-    <circle cx="162" cy="244" r="5" fill="none" stroke="var(--ink-3)" stroke-width="1" opacity="0.45" class="node-detail" />
-    <circle cx="176" cy="242" r="4" fill="none" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="node-detail" />
-    <line x1="188" y1="246" x2="214" y2="246" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="node-detail" />
-    <line x1="188" y1="254" x2="208" y2="254" stroke="var(--ink-3)" stroke-width="1" opacity="0.2" class="node-detail" />
-
-    <!-- Right: Process & Rules -->
-    <rect class="node node-t3 node-p3" x="234" y="228" width="92" height="44" rx="8"
-      fill="var(--bg-soft)" stroke="var(--ink-2)" stroke-width="1.5" />
-    <!-- gear abstraction: small squares/circles -->
-    <circle cx="260" cy="250" r="7" fill="none" stroke="var(--ink-3)" stroke-width="1.2" opacity="0.4" class="node-detail" />
-    <line x1="272" y1="244" x2="312" y2="244" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="node-detail" />
-    <line x1="272" y1="253" x2="304" y2="253" stroke="var(--ink-3)" stroke-width="1" opacity="0.2" class="node-detail" />
-
-    <!-- ── Tier 4: Outcome ── dashed, brand colored -->
-    <rect class="node node-t4" x="132" y="332" width="96" height="48" rx="10"
-      fill="var(--brand-tint, rgba(99,91,255,0.06))"
-      stroke="var(--brand)" stroke-width="1.5" stroke-dasharray="6 3" />
-    <line x1="152" y1="351" x2="210" y2="351" stroke="rgba(99,91,255,0.5)" stroke-width="1.5" class="node-detail" />
-    <line x1="152" y1="362" x2="192" y2="362" stroke="rgba(99,91,255,0.3)" stroke-width="1" class="node-detail" />
-
-    <!-- ── Signal pulse dot ── travels Goal → Workflow → Outcome on loop -->
-    <circle class="signal-dot" cx="180" cy="48" r="5" fill="var(--brand-2, #00d4ff)" />
-
-    <!-- ── Node highlight rings (appear when signal passes through) ── -->
-    <rect class="node-flash node-flash-t1" x="132" y="24" width="96" height="48" rx="10"
-      fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
-    <rect class="node-flash node-flash-t2" x="120" y="118" width="120" height="44" rx="8"
-      fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" />
-    <rect class="node-flash node-flash-t4" x="132" y="332" width="96" height="48" rx="10"
-      fill="none" stroke="rgba(99,91,255,0.6)" stroke-width="2" />
-
-  </svg>
+	<!-- Bottom row: minimal structural read -->
+	<div class="dx-foot">
+		<span class="dx-mono">Goal</span>
+		<span class="dx-arrow">→</span>
+		<span class="dx-mono">Flow</span>
+		<span class="dx-arrow">→</span>
+		<span class="dx-mono">Outcome</span>
+	</div>
 </div>
 
 <style>
-  .diagnostic-motion {
-    position: relative;
-    width: 100%;
-    min-height: clamp(26rem, 40vw, 36rem);
-    overflow: hidden;
-    isolation: isolate;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+	.dx-panel {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 1.1 / 1;
+		min-height: 22rem;
+		background: linear-gradient(180deg, var(--paper-dark) 0%, var(--ink-1) 100%);
+		border: 1px solid rgba(255, 255, 255, 0.06);
+		border-radius: var(--radius-xl);
+		overflow: hidden;
+		isolation: isolate;
+		padding: 1.5rem 1.75rem;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		gap: 1rem;
+	}
 
-  .workflow-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
+	/* Subtle grid backdrop */
+	.dx-grid {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+		background-size: 60px 60px;
+		pointer-events: none;
+		z-index: 0;
+	}
 
-  /* ── Nodes — visible scale+opacity pulse, 3s cycle ──────── */
+	.dx-head {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+	}
 
-  .node-t1 {
-    transform-origin: 180px 48px;
-    animation: node-pulse-1 3s ease-in-out infinite;
-  }
-  .node-t2 {
-    transform-origin: 180px 140px;
-    animation: node-pulse-2 3s ease-in-out 0.5s infinite;
-  }
-  .node-p1 { transform-origin: 80px 250px; animation: pillar-pulse 4s ease-in-out 0s infinite; }
-  .node-p2 { transform-origin: 180px 250px; animation: pillar-pulse 4s ease-in-out 0.7s infinite; }
-  .node-p3 { transform-origin: 280px 250px; animation: pillar-pulse 4s ease-in-out 1.4s infinite; }
-  .node-t4 {
-    transform-origin: 180px 356px;
-    animation: node-pulse-4 3.5s ease-in-out 1.2s infinite;
-  }
+	.dx-mono {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgba(124, 138, 163, 1);
+	}
 
-  @keyframes node-pulse-1 {
-    0%, 100% { transform: scale(1);    opacity: 0.88; }
-    50%       { transform: scale(1.03); opacity: 1; }
-  }
-  @keyframes node-pulse-2 {
-    0%, 100% { transform: scale(1);    opacity: 0.82; }
-    50%       { transform: scale(1.03); opacity: 1; }
-  }
-  @keyframes pillar-pulse {
-    0%, 100% { opacity: 0.65; }
-    50%       { opacity: 1.0; }
-  }
-  @keyframes node-pulse-4 {
-    0%, 100% { transform: scale(1);    opacity: 0.55; }
-    50%       { transform: scale(1.04); opacity: 0.92; }
-  }
+	.dx-status {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--cyan-bright);
+	}
 
-  /* ── Connection lines — 3s pulse ─────────────────────────── */
-  .conn { animation: conn-pulse 3s ease-in-out infinite; }
-  .conn-main     { animation-delay: 0.1s; }
-  .conn-branch-l { animation-delay: 0.6s; }
-  .conn-branch-c { animation-delay: 0.4s; }
-  .conn-branch-r { animation-delay: 0.8s; }
-  .conn-sub      { animation: conn-pulse 4s ease-in-out 1.0s infinite; }
+	.dx-dot {
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 999px;
+		background: var(--cyan-bright);
+		box-shadow: 0 0 0 4px rgba(39, 212, 240, 0.15);
+		animation: dx-pulse 2s var(--ease-spring) infinite;
+	}
 
-  @keyframes conn-pulse {
-    0%, 100% { opacity: 0.35; }
-    50%       { opacity: 0.9; }
-  }
+	@keyframes dx-pulse {
+		0%, 100% {
+			box-shadow: 0 0 0 3px rgba(39, 212, 240, 0.12);
+			opacity: 0.85;
+		}
+		50% {
+			box-shadow: 0 0 0 7px rgba(39, 212, 240, 0.02);
+			opacity: 1;
+		}
+	}
 
-  /* ── Signal dot — 5s cycle, visible cyan ─────────────────── */
-  .signal-dot {
-    transform-origin: 180px 48px;
-    animation: signal-flow 5s ease-in-out infinite;
-  }
+	.dx-waves {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 1;
+		pointer-events: none;
+	}
 
-  @keyframes signal-flow {
-    0%   { transform: translateY(0);    opacity: 0; }
-    5%   { opacity: 1; }
-    15%  { transform: translateY(0); }
-    30%  { transform: translateY(92px); }
-    45%  { transform: translateY(92px); }
-    65%  { transform: translateY(308px); }
-    78%  { transform: translateY(308px); opacity: 1; }
-    88%  { opacity: 0; }
-    100% { transform: translateY(308px); opacity: 0; }
-  }
+	.dx-wave {
+		stroke-dasharray: 1200;
+		stroke-dashoffset: 0;
+		animation: dx-wave-drift 12s linear infinite;
+	}
 
-  /* ── Node flash rings ─────────────────────────────────────── */
-  .node-flash { opacity: 0; }
-  .node-flash-t1 { transform-origin: 180px 48px;  animation: flash-ring 5s ease-out infinite 0s; }
-  .node-flash-t2 { transform-origin: 180px 140px; animation: flash-ring 5s ease-out infinite 0.8s; }
-  .node-flash-t4 { transform-origin: 180px 356px; animation: flash-ring 5s ease-out infinite 2.8s; }
+	.dx-wave.w2 { animation-duration: 14s; animation-direction: reverse; }
+	.dx-wave.w3 { animation-duration: 16s; }
+	.dx-wave.w4 { animation-duration: 18s; animation-direction: reverse; }
 
-  @keyframes flash-ring {
-    0%, 6%  { opacity: 0; transform: scale(1); }
-    10%, 20% { opacity: 0.7; transform: scale(1); }
-    30%      { opacity: 0; transform: scale(1.06); }
-    31%, 100% { opacity: 0; }
-  }
+	@keyframes dx-wave-drift {
+		from { stroke-dashoffset: 0; }
+		to   { stroke-dashoffset: -1200; }
+	}
 
-  /* ── Fade the edges of the whole component ─────────────────── */
-  .diagnostic-motion {
-    -webkit-mask-image: radial-gradient(
-      ellipse at center,
-      #000 55%,
-      rgba(0, 0, 0, 0.75) 80%,
-      rgba(0, 0, 0, 0) 100%
-    );
-    mask-image: radial-gradient(
-      ellipse at center,
-      #000 55%,
-      rgba(0, 0, 0, 0.75) 80%,
-      rgba(0, 0, 0, 0) 100%
-    );
-  }
+	.dx-marker {
+		animation: dx-marker-pulse 3s var(--ease-spring) infinite;
+		filter: drop-shadow(0 0 4px rgba(39, 212, 240, 0.6));
+	}
 
-  /* ── Reduced motion ─────────────────────────────────────────── */
-  @media (prefers-reduced-motion: reduce) {
-    .node-t1, .node-t2, .node-p1, .node-p2, .node-p3, .node-t4,
-    .conn, .conn-sub, .signal-dot, .node-flash { animation: none; }
-    .node-t1, .node-t2 { opacity: 1; }
-    .node-p1, .node-p2, .node-p3 { opacity: 0.85; }
-    .node-t4 { opacity: 0.8; }
-    .conn { opacity: 0.6; }
-    .signal-dot { opacity: 0; }
-  }
+	.dx-marker.m1 { animation-delay: 0s; }
+	.dx-marker.m2 { animation-delay: 1s; }
+	.dx-marker.m3 { animation-delay: 2s; }
 
-  /* ── Mobile ─────────────────────────────────────────────────── */
-  @media (max-width: 720px) {
-    .diagnostic-motion {
-      min-height: 20rem;
-    }
-  }
+	@keyframes dx-marker-pulse {
+		0%, 100% { opacity: 0.4; transform: scale(0.9); transform-origin: center; }
+		50%      { opacity: 1;   transform: scale(1.15); }
+	}
+
+	.dx-foot {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		padding-top: 0.5rem;
+		border-top: 1px solid rgba(255, 255, 255, 0.06);
+	}
+
+	.dx-foot .dx-mono {
+		color: rgba(255, 255, 255, 0.7);
+	}
+
+	.dx-arrow {
+		font-family: var(--font-mono);
+		color: var(--cyan-bright);
+		font-size: 0.75rem;
+		opacity: 0.7;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dx-wave,
+		.dx-dot,
+		.dx-marker {
+			animation: none;
+		}
+		.dx-dot {
+			box-shadow: 0 0 0 4px rgba(39, 212, 240, 0.12);
+		}
+	}
+
+	@media (max-width: 720px) {
+		.dx-panel {
+			min-height: 18rem;
+			padding: 1.25rem 1.4rem;
+		}
+	}
 </style>

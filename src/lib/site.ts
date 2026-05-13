@@ -194,7 +194,9 @@ export const SEO_PAGES: SeoPage[] = [
 			"เลือกวิธีเริ่มต้นทำงานกับ SE Ocean ที่เหมาะกับปัญหาของคุณ — Problem Mapping Session, Problem Clarity Sprint หรือ Custom Engagement",
 		priority: 0.92,
 		changefreq: "weekly",
-		alternate: "/en/approach",
+		// NOTE: no EN alternate. /en/approach is a different page (working-logic
+		// methodology), not the TH /start entry-routing page. Pairing them as
+		// hreflang siblings would mislead Google. Add a true /en/start if needed.
 	},
 	{
 		path: "/contact",
@@ -228,8 +230,8 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "en",
 		title: "SE Ocean",
 		description: SITE_DESCRIPTION_EN,
-		priority: 0.65,
-		changefreq: "monthly",
+		priority: 0.95,
+		changefreq: "weekly",
 		alternate: "/",
 	},
 	{
@@ -238,8 +240,8 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Structural Diagnosis",
 		description:
 			"SE Ocean examines authority, responsibility, workflow, and decision logic before organisations invest in the wrong fix.",
-		priority: 0.6,
-		changefreq: "monthly",
+		priority: 0.85,
+		changefreq: "weekly",
 		alternate: "/diagnosis",
 	},
 	{
@@ -248,9 +250,10 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "How We Work",
 		description:
 			"How SE Ocean structures engagements across structural diagnosis, redesign, automation readiness, governance, and intervention.",
-		priority: 0.5,
+		priority: 0.75,
 		changefreq: "monthly",
-		alternate: "/start",
+		// NOTE: no TH alternate. /start is TH entry-routing page (different
+		// purpose). Pair only when a true /th/approach equivalent exists.
 	},
 	{
 		path: "/en/problem-clarity-sprint",
@@ -258,8 +261,8 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Problem Clarity Sprint",
 		description:
 			"A 7–14 day structured engagement to map the problem, identify root cause hypotheses, and set a clear direction for the first 30 days. Starting at ฿25,000.",
-		priority: 0.6,
-		changefreq: "monthly",
+		priority: 0.9,
+		changefreq: "weekly",
 		alternate: "/problem-clarity-sprint",
 	},
 	{
@@ -268,7 +271,7 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Single-Decision Authority",
 		description:
 			"SE Ocean's core working principle: one authoritative decision point in structural diagnosis. Not because other views are excluded — because clarity requires a point that holds.",
-		priority: 0.55,
+		priority: 0.78,
 		changefreq: "monthly",
 		alternate: "/single-decision-authority",
 	},
@@ -278,8 +281,8 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Contact SE Ocean",
 		description:
 			"Book a diagnostic session with SE Ocean to clarify what is blocking the business before committing to a larger engagement.",
-		priority: 0.5,
-		changefreq: "monthly",
+		priority: 0.85,
+		changefreq: "weekly",
 		alternate: "/contact",
 	},
 	{
@@ -288,7 +291,7 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Transformation Readiness",
 		description:
 			"Assess whether the organisation is structurally ready for change before committing to a transformation programme.",
-		priority: 0.35,
+		priority: 0.72,
 		changefreq: "monthly",
 		alternate: "/transformation",
 	},
@@ -298,7 +301,7 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Automation Architecture",
 		description:
 			"Clarify workflow and decision logic before adding automation, AI tooling, or system integrations.",
-		priority: 0.35,
+		priority: 0.72,
 		changefreq: "monthly",
 		alternate: "/automation",
 	},
@@ -308,7 +311,7 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Performance Systems",
 		description:
 			"Design operating rhythms, accountability, and measurement loops that make performance visible and actionable.",
-		priority: 0.35,
+		priority: 0.72,
 		changefreq: "monthly",
 		alternate: "/performance",
 	},
@@ -318,7 +321,7 @@ export const SEO_PAGES: SeoPage[] = [
 		title: "Structural Intervention",
 		description:
 			"Focused intervention for organisations where responsibility, authority, workflow, or decision quality has become unclear.",
-		priority: 0.35,
+		priority: 0.72,
 		changefreq: "monthly",
 		alternate: "/intervention",
 	},
