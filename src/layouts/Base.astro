@@ -774,11 +774,22 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 				.panel,
 				.card {
-					background: transparent;
+					background: var(--paper);
 					border: 1px solid var(--line);
-					border-radius: var(--radius-md);
+					border-radius: var(--radius-lg);
 					box-shadow: none;
 					backdrop-filter: none;
+					transition:
+						transform var(--transition-fast),
+						box-shadow var(--transition-fast),
+						border-color var(--transition-fast);
+				}
+
+				a.card:hover,
+				button.card:hover {
+					transform: translateY(-2px);
+					box-shadow: var(--shadow-card-hover);
+					border-color: var(--cyan-soft);
 				}
 
 				.panel-deep {
