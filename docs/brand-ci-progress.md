@@ -7,34 +7,40 @@
 
 ---
 
-## 🚨 RESOLVED: TH pages returning 500 — root cause was middleware accessing headers on 2xx responses
+## 🚨 RESOLVED (final): TH pages 500 — Astro.cache.set() on Cloudflare Workers without experimental.cache provider
 
-**Definitive root cause** (confirmed 2026-05-13 via deploy bisection):
+**Definitive root cause** (confirmed 2026-05-13, commit `bf654684`):
 
-The original `src/middleware.ts` called `response.headers.get("location")` on every response — including successful 200s. In Cloudflare Workers runtime, certain response wrappers (likely Astro-cache-managed streams) throw on header access for non-error responses. This caused `/`, `/services`, `/contact`, `/single-decision-authority` (all pages using `Astro.cache.set()`) to throw 500, while pages without `Astro.cache.set()` worked fine.
+`astro.config.mjs` does NOT configure `experimental.cache.provider`. Without one, Astro instantiates `DisabledAstroCache`. The class docs say `.set()` is a no-op warning — but on Cloudflare Workers runtime this combination **throws an unhandled exception**, returning 500 with empty body. Every page that calls `Astro.cache.set()` died:
 
-**The fix** (committed: see latest middleware.ts):
-```ts
-const response = await next();
-// EARLY BAIL on non-redirects — DO NOT touch headers on 2xx/4xx/5xx
-if (!response || response.status < 300 || response.status >= 400) {
-    return response;
-}
-const location = response.headers.get("location");
-// ... rest of redirect-block logic
-```
+| 500 (before fix) | 200 (no cache.set) |
+|------------------|--------------------|
+| `/` | `/diagnosis`, `/transformation`, `/automation`, `/performance`, `/intervention` |
+| `/services` | `/problem-clarity-sprint`, `/start` |
+| `/contact` | all `/en/*` pages |
+| `/single-decision-authority` | |
 
-**Permanent guardrails (do NOT remove):**
-1. Middleware MUST early-bail before accessing `response.headers` for non-redirect responses
-2. `services.astro` used `Astro.cache.set({ ttl: 3600 })` (invalid key). Fixed to `maxAge: 3600`. Don't re-introduce invalid cache keys
+**The fix:** removed every `Astro.cache.set()` call from `src/pages/`. EmDash CMS queries still work fine; only the cache-hint collection is skipped (was a no-op anyway under DisabledAstroCache).
+
+The earlier middleware "fix" (`be0b79b7`) was a misdiagnosis — it appeared to work because Cloudflare worker cold-start vs warm behavior varies, and the test window caught the worker in a good state. The real bug was `Astro.cache.set()` itself.
+
+**Permanent guardrails (do NOT undo):**
+1. **DO NOT call `Astro.cache.set()`** anywhere in `src/pages/` or `src/components/` until `experimental.cache.provider` is intentionally configured in `astro.config.mjs`
+2. `services.astro` was also `{ ttl: 3600 }` (invalid TS) — separately fixed to `{ maxAge: 3600 }` before removal
 3. `npx astro check` must pass with 0 errors before deploying
 4. `_redirects` file must not have 200 pass-through rules (Cloudflare bypasses Worker for those)
+5. Middleware still early-bails on non-redirect — keep that as defence-in-depth
 
 **Deploy protocol — there is no auto-deploy:**
 - `git push` only updates source on GitHub
 - `npx wrangler deploy` updates production worker
 - Always run BOTH for code changes to take effect
-- After deploy, ALWAYS spot-check: `curl https://seocean.co.th/` and `curl https://seocean.co.th/services` to confirm 200
+- After deploy, ALWAYS spot-check: `curl https://seocean.co.th/` AND `curl https://seocean.co.th/services` to confirm 200
+
+**Re-enabling caching later (when needed):**
+1. Add `experimental: { cache: { provider: memoryCache() } }` to `astro.config.mjs`
+2. Verify on dev server that `Astro.cache.set()` works
+3. Deploy and spot-check production before adding back any `cache.set()` calls
 
 ---
 
