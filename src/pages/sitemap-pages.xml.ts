@@ -2,6 +2,11 @@ import type { APIRoute } from "astro";
 import { SEO_PAGES, SITE_URL, absoluteUrl } from "../lib/site";
 import { articles } from "../data/articles";
 
+// Build-time constant injected by Vite (astro.config.mjs → vite.define).
+// See src/pages/sitemap.xml.ts for canonical implementation and rules.
+declare const __BUILD_TIME_ISO__: string;
+const BUILD_TIME_ISO = __BUILD_TIME_ISO__;
+
 const escapeXml = (value: string) =>
 	value
 		.replace(/&/g, "&amp;")
@@ -11,15 +16,13 @@ const escapeXml = (value: string) =>
 		.replace(/'/g, "&apos;");
 
 export const GET: APIRoute = () => {
-	const today = new Date().toISOString().split("T")[0];
-
 	const articleUpdatedAt = new Map(
 		articles.map((a) => [`/blog/${a.slug}`, a.updatedAt || a.publishedAt]),
 	);
 
 	const urls = SEO_PAGES.map((page) => {
 		const loc = absoluteUrl(page.path);
-		const lastmod = articleUpdatedAt.get(page.path) || today;
+		const lastmod = articleUpdatedAt.get(page.path) || BUILD_TIME_ISO;
 		const altPath = page.alternate;
 
 		const altLinks = altPath

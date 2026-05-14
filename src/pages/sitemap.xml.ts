@@ -5,14 +5,31 @@ import { articles } from "../data/articles";
 /**
  * /sitemap.xml — primary sitemap with ALL URLs inline.
  *
- * This route deliberately overrides the EmDash-generated sitemap-index
- * (which only nested into sitemap-pages.xml). Search Console + curl
- * users now see the actual URL list directly at the canonical location.
+ * Auto-update behaviour (read before changing):
+ *   1. Sitemap renders fresh on every request (SSR APIRoute) and is
+ *      edge-cached for 1 hour (Cache-Control max-age=3600).
+ *   2. Page list comes from SEO_PAGES in src/lib/site.ts — add a new
+ *      .astro page → add an SEO_PAGES entry → it appears in sitemap.
+ *      There is NO auto file-system scan; this is intentional so that
+ *      not every internal page lands in Google's index.
+ *   3. Blog articles come from src/data/articles.ts — add an entry →
+ *      next deploy publishes it. (No EmDash collection for articles
+ *      yet; if one is added later, query getEmDashCollection here.)
+ *   4. lastmod uses article.updatedAt for blog posts, BUILD_TIME
+ *      otherwise. BUILD_TIME = the moment this bundle was built, so
+ *      lastmod reliably advances on each deploy without falsely
+ *      changing on every request.
  *
  * /sitemap-pages.xml continues to serve the same content for backward
- * compatibility with previously submitted index entries (see
- * src/pages/sitemap-pages.xml.ts — both routes share output).
+ * compatibility with previously submitted index entries.
  */
+
+// Injected as a string literal by Vite at build time (see
+// astro.config.mjs → vite.define). This means lastmod reflects the
+// actual last deploy date, not "today" on every request — Google
+// trusts the sitemap more when lastmod is stable.
+declare const __BUILD_TIME_ISO__: string;
+const BUILD_TIME_ISO = __BUILD_TIME_ISO__;
 
 const escapeXml = (value: string) =>
 	value
@@ -23,15 +40,13 @@ const escapeXml = (value: string) =>
 		.replace(/'/g, "&apos;");
 
 export const GET: APIRoute = () => {
-	const today = new Date().toISOString().split("T")[0];
-
 	const articleUpdatedAt = new Map(
 		articles.map((a) => [`/blog/${a.slug}`, a.updatedAt || a.publishedAt]),
 	);
 
 	const urls = SEO_PAGES.map((page) => {
 		const loc = absoluteUrl(page.path);
-		const lastmod = articleUpdatedAt.get(page.path) || today;
+		const lastmod = articleUpdatedAt.get(page.path) || BUILD_TIME_ISO;
 		const altPath = page.alternate;
 
 		const altLinks = altPath
