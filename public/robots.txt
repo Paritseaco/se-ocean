@@ -42,4 +42,3 @@ User-agent: AhrefsBot
 Crawl-delay: 10
 
 Sitemap: https://seocean.co.th/sitemap.xml
-Sitemap: https://seocean.co.th/sitemap-pages.xml
