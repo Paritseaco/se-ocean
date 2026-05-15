@@ -84,6 +84,27 @@
 				{ "slug": "answer", "label": "Answer", "type": "text" },
 				{ "slug": "order", "label": "Order", "type": "integer" }
 			]
+		},
+		{
+			"slug": "articles",
+			"label": "Blog Articles",
+			"labelSingular": "Article",
+			"supports": ["drafts", "revisions", "seo"],
+			"fields": [
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "seo_title", "label": "SEO Title (≤60 chars)", "type": "string" },
+				{ "slug": "description", "label": "Meta Description (≤160 chars)", "type": "text", "required": true },
+				{ "slug": "excerpt", "label": "Card Excerpt", "type": "text" },
+				{ "slug": "kicker", "label": "Section kicker", "type": "string" },
+				{ "slug": "target_keyword", "label": "Target keyword", "type": "string" },
+				{ "slug": "reading_time", "label": "Reading time (e.g. 6 นาที)", "type": "string" },
+				{ "slug": "image", "label": "Cover image path", "type": "string" },
+				{ "slug": "image_alt", "label": "Cover image alt text", "type": "string" },
+				{ "slug": "published_at", "label": "Published date (ISO 8601)", "type": "string", "required": true },
+				{ "slug": "updated_at", "label": "Updated date (ISO 8601)", "type": "string" },
+				{ "slug": "summary", "label": "TL;DR bullets (markdown — one per line)", "type": "text" },
+				{ "slug": "body", "label": "Article body (markdown)", "type": "text", "required": true }
+			]
 		}
 	],
 	"menus": [

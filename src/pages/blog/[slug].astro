@@ -1,11 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { articles, articlesBySlug } from "../../data/articles";
+import { getAllArticles, getArticleBySlug } from "../../lib/articles";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const { slug } = Astro.params;
-const article = slug ? articlesBySlug[slug] : undefined;
+const article = slug ? await getArticleBySlug(slug) : null;
 if (!article) return Astro.redirect("/404");
+
+// For related-articles list. CMS posts merge with static.
+const articles = await getAllArticles();
 
 const articleUrl = absoluteUrl(`/blog/${article.slug}`);
 const articleImageUrl = absoluteUrl(article.image);

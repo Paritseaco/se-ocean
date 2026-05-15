@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { SEO_PAGES, SITE_URL, absoluteUrl } from "../lib/site";
-import { articles } from "../data/articles";
+import { getAllArticles } from "../lib/articles";
 
 /**
  * /sitemap.xml — primary sitemap with ALL URLs inline.
@@ -10,11 +10,11 @@ import { articles } from "../data/articles";
  *      edge-cached for 1 hour (Cache-Control max-age=3600).
  *   2. Page list comes from SEO_PAGES in src/lib/site.ts — add a new
  *      .astro page → add an SEO_PAGES entry → it appears in sitemap.
- *      There is NO auto file-system scan; this is intentional so that
- *      not every internal page lands in Google's index.
- *   3. Blog articles come from src/data/articles.ts — add an entry →
- *      next deploy publishes it. (No EmDash collection for articles
- *      yet; if one is added later, query getEmDashCollection here.)
+ *   3. Blog articles come from getAllArticles() which merges:
+ *        - EmDash CMS collection "articles" (admin UI)  ← primary
+ *        - src/data/articles.ts static array            ← fallback
+ *      CMS posts created via /admin appear on next request, no deploy
+ *      required.
  *   4. lastmod uses article.updatedAt for blog posts, BUILD_TIME
  *      otherwise. BUILD_TIME = the moment this bundle was built, so
  *      lastmod reliably advances on each deploy without falsely
@@ -25,9 +25,7 @@ import { articles } from "../data/articles";
  */
 
 // Injected as a string literal by Vite at build time (see
-// astro.config.mjs → vite.define). This means lastmod reflects the
-// actual last deploy date, not "today" on every request — Google
-// trusts the sitemap more when lastmod is stable.
+// astro.config.mjs → vite.define).
 declare const __BUILD_TIME_ISO__: string;
 const BUILD_TIME_ISO = __BUILD_TIME_ISO__;
 
@@ -39,42 +37,70 @@ const escapeXml = (value: string) =>
 		.replace(/"/g, "&quot;")
 		.replace(/'/g, "&apos;");
 
-export const GET: APIRoute = () => {
-	const articleUpdatedAt = new Map(
-		articles.map((a) => [`/blog/${a.slug}`, a.updatedAt || a.publishedAt]),
-	);
-
-	const urls = SEO_PAGES.map((page) => {
-		const loc = absoluteUrl(page.path);
-		const lastmod = articleUpdatedAt.get(page.path) || BUILD_TIME_ISO;
-		const altPath = page.alternate;
-
-		const altLinks = altPath
+function renderPageEntry(opts: {
+	loc: string;
+	lastmod: string;
+	changefreq: string;
+	priority: number;
+	altLang?: string;
+	altHref?: string;
+	selfLang?: string;
+}) {
+	const altLinks =
+		opts.altLang && opts.altHref && opts.selfLang
 			? [
-					`    <xhtml:link rel="alternate" hreflang="${page.lang === "th" ? "en" : "th"}" href="${escapeXml(absoluteUrl(altPath))}" />`,
-					`    <xhtml:link rel="alternate" hreflang="${page.lang}" href="${escapeXml(loc)}" />`,
+					`    <xhtml:link rel="alternate" hreflang="${opts.altLang}" href="${escapeXml(opts.altHref)}" />`,
+					`    <xhtml:link rel="alternate" hreflang="${opts.selfLang}" href="${escapeXml(opts.loc)}" />`,
 					`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absoluteUrl("/"))}" />`,
 				].join("\n")
 			: "";
 
-		return [
-			"  <url>",
-			`    <loc>${escapeXml(loc)}</loc>`,
-			`    <lastmod>${lastmod}</lastmod>`,
-			`    <changefreq>${page.changefreq}</changefreq>`,
-			`    <priority>${page.priority.toFixed(2)}</priority>`,
-			altLinks,
-			"  </url>",
-		]
-			.filter(Boolean)
-			.join("\n");
-	}).join("\n");
+	return [
+		"  <url>",
+		`    <loc>${escapeXml(opts.loc)}</loc>`,
+		`    <lastmod>${opts.lastmod}</lastmod>`,
+		`    <changefreq>${opts.changefreq}</changefreq>`,
+		`    <priority>${opts.priority.toFixed(2)}</priority>`,
+		altLinks,
+		"  </url>",
+	]
+		.filter(Boolean)
+		.join("\n");
+}
+
+export const GET: APIRoute = async () => {
+	// Static pages from SEO_PAGES.
+	const pageUrls = SEO_PAGES.map((page) =>
+		renderPageEntry({
+			loc: absoluteUrl(page.path),
+			lastmod: BUILD_TIME_ISO,
+			changefreq: page.changefreq,
+			priority: page.priority,
+			altLang: page.alternate ? (page.lang === "th" ? "en" : "th") : undefined,
+			altHref: page.alternate ? absoluteUrl(page.alternate) : undefined,
+			selfLang: page.alternate ? page.lang : undefined,
+		}),
+	).join("\n");
+
+	// Blog articles from CMS + static, deduped & sorted.
+	const articles = await getAllArticles();
+	const articleUrls = articles
+		.map((article) =>
+			renderPageEntry({
+				loc: absoluteUrl(`/blog/${article.slug}`),
+				lastmod: (article.updatedAt || article.publishedAt).split("T")[0],
+				changefreq: "monthly",
+				priority: 0.65,
+			}),
+		)
+		.join("\n");
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls}
+${pageUrls}
+${articleUrls}
 </urlset>
 `;
 

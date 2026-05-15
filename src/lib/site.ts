@@ -1,4 +1,8 @@
-import { articles } from "../data/articles";
+// NOTE: Articles list is no longer pulled into SEO_PAGES at module load.
+// The sitemap route (src/pages/sitemap.xml.ts) merges CMS + static
+// articles dynamically via getAllArticles(). Keeping articles out of
+// SEO_PAGES means the sitemap can include CMS posts that don't exist
+// in src/data/articles.ts.
 
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
@@ -217,14 +221,8 @@ export const SEO_PAGES: SeoPage[] = [
 		priority: 0.8,
 		changefreq: "weekly",
 	},
-	...articles.map((article) => ({
-		path: `/blog/${article.slug}`,
-		lang: "th" as const,
-		title: article.seoTitle,
-		description: article.description,
-		priority: 0.65,
-		changefreq: "monthly" as const,
-	})),
+	// (Blog article entries are added at sitemap render time — see
+	//  src/pages/sitemap.xml.ts → getAllArticles())
 	{
 		path: "/en/",
 		lang: "en",

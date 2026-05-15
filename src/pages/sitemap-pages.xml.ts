@@ -1,64 +1,15 @@
 import type { APIRoute } from "astro";
-import { SEO_PAGES, SITE_URL, absoluteUrl } from "../lib/site";
-import { articles } from "../data/articles";
+import { GET as canonicalSitemap } from "./sitemap.xml";
 
-// Build-time constant injected by Vite (astro.config.mjs → vite.define).
-// See src/pages/sitemap.xml.ts for canonical implementation and rules.
-declare const __BUILD_TIME_ISO__: string;
-const BUILD_TIME_ISO = __BUILD_TIME_ISO__;
-
-const escapeXml = (value: string) =>
-	value
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/"/g, "&quot;")
-		.replace(/'/g, "&apos;");
-
-export const GET: APIRoute = () => {
-	const articleUpdatedAt = new Map(
-		articles.map((a) => [`/blog/${a.slug}`, a.updatedAt || a.publishedAt]),
-	);
-
-	const urls = SEO_PAGES.map((page) => {
-		const loc = absoluteUrl(page.path);
-		const lastmod = articleUpdatedAt.get(page.path) || BUILD_TIME_ISO;
-		const altPath = page.alternate;
-
-		const altLinks = altPath
-			? [
-					`    <xhtml:link rel="alternate" hreflang="${page.lang === "th" ? "en" : "th"}" href="${escapeXml(absoluteUrl(altPath))}" />`,
-					`    <xhtml:link rel="alternate" hreflang="${page.lang}" href="${escapeXml(loc)}" />`,
-					`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absoluteUrl("/"))}" />`,
-				].join("\n")
-			: "";
-
-		return [
-			"  <url>",
-			`    <loc>${escapeXml(loc)}</loc>`,
-			`    <lastmod>${lastmod}</lastmod>`,
-			`    <changefreq>${page.changefreq}</changefreq>`,
-			`    <priority>${page.priority.toFixed(2)}</priority>`,
-			altLinks,
-			"  </url>",
-		]
-			.filter(Boolean)
-			.join("\n");
-	}).join("\n");
-
-	const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${urls}
-</urlset>
-`;
-
-	return new Response(body, {
-		headers: {
-			"Content-Type": "application/xml; charset=utf-8",
-			"Cache-Control": "public, max-age=3600",
-			"X-Canonical-Domain": SITE_URL,
-		},
-	});
-};
+/**
+ * Backward-compatibility alias for the canonical /sitemap.xml.
+ *
+ * History: an earlier deploy exposed /sitemap-pages.xml as the URL list
+ * file and /sitemap.xml as a sitemap-index pointing to it. Search
+ * engines that already indexed /sitemap-pages.xml continue to fetch it,
+ * so we keep it serving the same merged content as /sitemap.xml.
+ *
+ * Submit /sitemap.xml going forward — this file exists only to avoid
+ * 404s on previously-known sitemap references.
+ */
+export const GET: APIRoute = (ctx) => canonicalSitemap(ctx);

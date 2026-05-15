@@ -1,7 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { articles } from "../../data/articles";
+import { getAllArticles } from "../../lib/articles";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
+
+// CMS + static merged. New posts added via /admin appear here without
+// a deploy. See src/lib/articles.ts for the merge rules.
+const articles = await getAllArticles();
 
 const title = "บทความวิเคราะห์ปัญหาธุรกิจ";
 const description =
