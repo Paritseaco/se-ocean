@@ -83,9 +83,19 @@ This is not fixable from code. Document who/when decides AI crawl policy; until 
 | **5** | Hero visual panel (CI dark + waves) | High | ✅ done | `df3bf2e1` | 2026-05-14 |
 | **SEO** | Sitemap/hreflang fixes + EN priority parity | Low | ✅ done | `df3bf2e1` | 2026-05-14 |
 | **6** | Card / panel / button visual tuning | Mid | ✅ done | `fe097b3a` | 2026-05-13 |
-| **7** | Service page template restructure | Mid | ⏸ pending | — | — |
+| **7** | Service page template restructure (CI slide 19) | Mid | ✅ done | `b880eddf` | 2026-05-15 |
 | **8** | TH/EN parity sweep (homepage) | Mid | ✅ done | `de02a310` | 2026-05-13 |
-| **9** | Final QA + deploy | Low | ⏸ pending | — | — |
+| **9** | Final QA + deploy | Low | ✅ done | `b880eddf` | 2026-05-15 |
+
+### Bonus phases (out-of-plan SEO + CMS work)
+
+| What | Commit | Notes |
+|------|--------|-------|
+| Sitemap hreflang reciprocity + EN priority parity | `df3bf2e1` | 27 URLs, 54 hreflang refs, x-default canonical |
+| Consolidate `/sitemap.xml` into single sitemap (was just an index) | `69732798` | Single source; old `/sitemap-pages.xml` kept for back-compat |
+| `BUILD_TIME_ISO` injection — stable lastmod per deploy | `76f7c1fc` | Captures build machine time, injected via Vite define |
+| Meta descriptions rewrite to 80–165 chars across 22 pages | `7344c187` | TH `/` home was English by mistake — now native TH |
+| CMS `articles` collection → admin UI publishes blog without redeploy | `3fbb0c70` | Hybrid: CMS-first, static fallback for legacy posts |
 
 **Legend:** ✅ done · ⏳ in-progress · ⏸ pending · ❌ blocked
 
