@@ -11,6 +11,20 @@ export interface ServiceDiagramNode {
 	tone?: "primary" | "accent" | "neutral";
 }
 
+/**
+ * 3-row "spec sheet" displayed at the top of the service hero, matching
+ * Brand CI slide 19. Optional — services without this just don't render
+ * the meta block. Keep each value ≤ ~30 chars so the row stays single-line.
+ */
+export interface ServiceHeroMeta {
+	scope: string;
+	unit: string;
+	next: string;
+	thScope?: string;
+	thUnit?: string;
+	thNext?: string;
+}
+
 export interface ServiceDetail {
 	slug: string;
 	title: string;
@@ -18,6 +32,8 @@ export interface ServiceDetail {
 	kicker: string;
 	summary: string;
 	intro: string;
+	/** Optional meta rows shown in hero (CI slide 19 pattern). */
+	heroMeta?: ServiceHeroMeta;
 	problemTitle: string;
 	problem: string;
 	entryPointsTitle: string;
@@ -83,6 +99,14 @@ export const services: ServiceDetail[] = [
 		kicker: "Service 01",
 		summary:
 			"Structural examination of authority, responsibility, workflow, and decision logic.",
+		heroMeta: {
+			scope: "Org-wide · cross-functional",
+			unit: "2–6 weeks · depends on scope",
+			next: "Transformation or Intervention",
+			thScope: "ระดับองค์กร · cross-functional",
+			thUnit: "2–6 สัปดาห์ · ขึ้นกับ scope",
+			thNext: "Transformation หรือ Intervention",
+		},
 		intro:
 			"Diagnosis is the right starting point when an organisation can no longer tell whether its operating difficulty is behavioural, procedural, or structural. SE Ocean examines the operating structure itself before recommending redesign, automation, or intervention.",
 		problemTitle: "When diagnosis becomes necessary",
@@ -224,6 +248,14 @@ export const services: ServiceDetail[] = [
 		title: "Transformation",
 		navLabel: "Transformation",
 		kicker: "Service 02",
+		heroMeta: {
+			scope: "Org-wide · operating model",
+			unit: "8–16 weeks · phased",
+			next: "Performance or Automation",
+			thScope: "ระดับองค์กร · operating model",
+			thUnit: "8–16 สัปดาห์ · แบ่งเป็นระยะ",
+			thNext: "Performance หรือ Automation",
+		},
 		summary:
 			"Redesigning organisational structure so authority, execution, and accountability align.",
 		intro:
@@ -367,6 +399,14 @@ export const services: ServiceDetail[] = [
 		title: "Automation",
 		navLabel: "Automation",
 		kicker: "Service 03",
+		heroMeta: {
+			scope: "Workflow · AI / system layer",
+			unit: "4–10 weeks · per workflow",
+			next: "Performance or Diagnosis",
+			thScope: "Workflow · AI / system layer",
+			thUnit: "4–10 สัปดาห์ · ต่อ workflow",
+			thNext: "Performance หรือ Diagnosis",
+		},
 		summary:
 			"Automation architecture built on validated structural logic rather than unresolved organisational confusion.",
 		intro:
@@ -510,6 +550,14 @@ export const services: ServiceDetail[] = [
 		title: "Performance",
 		navLabel: "Performance",
 		kicker: "Service 04",
+		heroMeta: {
+			scope: "Operating rhythm · governance",
+			unit: "6–12 weeks · ongoing review",
+			next: "Intervention or Diagnosis",
+			thScope: "Operating rhythm · กำกับดูแล",
+			thUnit: "6–12 สัปดาห์ · ติดตามต่อเนื่อง",
+			thNext: "Intervention หรือ Diagnosis",
+		},
 		summary:
 			"Governance and performance systems that preserve structural alignment over time.",
 		intro:
@@ -653,6 +701,14 @@ export const services: ServiceDetail[] = [
 		title: "Intervention",
 		navLabel: "Intervention",
 		kicker: "Service 05",
+		heroMeta: {
+			scope: "Stress points · acute friction",
+			unit: "1–4 weeks · time-boxed",
+			next: "Diagnosis or Transformation",
+			thScope: "จุดติดขัด · ภาวะวิกฤต",
+			thUnit: "1–4 สัปดาห์ · timeboxed",
+			thNext: "Diagnosis หรือ Transformation",
+		},
 		summary:
 			"Rapid structural entry for organisations in instability, exception state, or active breakdown.",
 		intro:
