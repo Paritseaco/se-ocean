@@ -1,0 +1,645 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
+
+const aboutStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "AboutPage",
+	name: `เกี่ยวกับ ${SITE_NAME}`,
+	url: absoluteUrl("/about"),
+	inLanguage: "th",
+	description:
+		"SE Ocean คือเครื่องมือคลี่คลายความสับสน — ทำงานแบบ Intuition × Analysis × Strategy เพื่อจับสัญญาณที่ยังไม่มีภาษา แยก pattern และแปลงเป็นทิศทางที่ตัดสินใจได้",
+	mainEntity: {
+		"@type": "Organization",
+		name: SITE_NAME,
+		url: absoluteUrl("/"),
+		founder: {
+			"@type": "Person",
+			name: "Parit Ritchai",
+			jobTitle: "Authority Director",
+		},
+	},
+};
+---
+
+<Base
+	lang="th"
+	title="เกี่ยวกับ SE Ocean"
+	description="SE Ocean คือเครื่องมือคลี่คลายความสับสน — Intuition × Analysis × Strategy ที่จับสัญญาณ แยก pattern และแปลงเป็นทิศทางที่ตัดสินใจได้"
+	structuredData={aboutStructuredData}
+>
+	<!-- ─── HERO ─────────────────────────────────────────── -->
+	<section class="about-hero section">
+		<div class="container">
+			<p class="eyebrow">เกี่ยวกับ SE Ocean</p>
+			<h1 class="about-hero-h1">
+				เครื่องมือคลี่คลายความสับสน<br />
+				ที่ใช้ <span class="hl-accent">ญาณ ร่วมกับ การวิเคราะห์</span>
+			</h1>
+			<p class="about-hero-lede">
+				SE Ocean คือสตูดิโอที่ช่วยคนซึ่งกำลังสับสน — ทั้งคนที่นิยามปัญหาไม่ได้
+				คนที่เจอปัญหารุมเร้าผสมผสานทั้งงาน ชีวิต ความสัมพันธ์ การเงิน
+				และคนที่กำลังวนอยู่ใน pattern เดิม ๆ ที่ตอบไม่ได้ว่าเพราะอะไร
+			</p>
+			<p class="about-hero-lede about-hero-lede-2">
+				เราจับสัญญาณที่ยังไม่มีภาษา → แยกโครงสร้างและ pattern →
+				แปลงเป็นคำแนะนำและทิศทางที่ตัดสินใจได้
+			</p>
+		</div>
+	</section>
+
+	<!-- ─── THESIS BLOCK ─────────────────────────────────── -->
+	<section class="thesis-section section">
+		<div class="container thesis-grid">
+			<div class="thesis-meta">
+				<p class="eyebrow">วิธีคิดหลัก</p>
+				<h2 class="thesis-h">Intuition × Analysis × Strategy</h2>
+			</div>
+			<div class="thesis-steps">
+				<article class="thesis-step">
+					<span class="thesis-step-num">01</span>
+					<h3>Intuition — จับสัญญาณ</h3>
+					<p>
+						อ่านสิ่งที่ยังไม่มีภาษา — pattern ของพฤติกรรม โครงสร้างที่ทำงานอยู่จริง
+						ความสัมพันธ์ที่ติดขัด หรือสิ่งที่หัวใจรับรู้แต่ยังพูดออกมาไม่ได้
+					</p>
+				</article>
+				<article class="thesis-step">
+					<span class="thesis-step-num">02</span>
+					<h3>Analysis — แยกโครงสร้าง</h3>
+					<p>
+						มองทะลุอาการลงไปถึงโครงสร้างจริง แยก pattern แยกเหตุ
+						แยกสิ่งที่ทนอยู่จนชินออกจากสิ่งที่ควรเปลี่ยน
+					</p>
+				</article>
+				<article class="thesis-step">
+					<span class="thesis-step-num">03</span>
+					<h3>Strategy — แปลงเป็นทิศทาง</h3>
+					<p>
+						ทำให้ insight กลายเป็นคำแนะนำที่นำไปใช้ได้จริง
+						ไม่ใช่แค่ความเข้าใจเชิงนามธรรม
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── PARITSEA CONNECTION (cream surface) ─────────── -->
+	<section class="paritsea-section section">
+		<div class="container paritsea-grid">
+			<div class="paritsea-copy">
+				<p class="eyebrow">รากฐานความคิด</p>
+				<h2>SE Ocean ถูกออกแบบบนหลักคิดจาก Paritsea</h2>
+				<p>
+					Paritsea คือแก่นแนวคิดที่ไม่มีผลประโยชน์ทับซ้อน ไม่ monetize โดยตรง
+					จึงไม่สามารถแทรกแซงให้แนวคิดบิดเบี้ยวได้ — มันเป็นกระจกที่ส่องความจริง
+					ไม่ใช่เครื่องมือขายของ
+				</p>
+				<p>
+					SE Ocean คือนิติบุคคลที่นำหลักคิดเดียวกันนั้นมาออกแบบเป็นบริการที่
+					จับต้องได้ มีราคา มีขอบเขตชัด และมีสิ่งที่ผู้รับบริการจะได้รับอย่างเป็นรูปธรรม
+					— เพื่อให้คนที่ต้องการทางออกจริง สามารถซื้อเวลาและความเชี่ยวชาญได้
+					โดยไม่ต้องเสียเวลาตีความเอง
+				</p>
+				<p class="paritsea-pivot">
+					<strong>Paritsea</strong> รักษาความบริสุทธิ์ของแนวคิด ·
+					<strong>SE Ocean</strong> ทำให้แนวคิดนั้นใช้งานได้จริง
+				</p>
+			</div>
+			<aside class="paritsea-card">
+				<p class="paritsea-card-kicker">โครงสร้างความสัมพันธ์</p>
+				<dl class="paritsea-dl">
+					<div>
+						<dt>Paritsea</dt>
+						<dd>แก่นแนวคิด · ไม่ monetize · ป้องกันการบิดเบี้ยว</dd>
+					</div>
+					<div>
+						<dt>SE Ocean</dt>
+						<dd>นิติบุคคล · packaging · บริการที่ซื้อได้</dd>
+					</div>
+					<div>
+						<dt>Parit Ritchai</dt>
+						<dd>Philosophy Architecture ของ Paritsea · Authority Director ของ SE Ocean</dd>
+					</div>
+				</dl>
+			</aside>
+		</div>
+	</section>
+
+	<!-- ─── 4 SERVICE FAMILIES ────────────────────────────── -->
+	<section class="levels-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">ขอบเขตงาน</p>
+				<h2>งานครอบคลุมทั้งคน ระบบ และการตัดสินใจ</h2>
+				<p>
+					เราไม่ได้แยกชัดว่าเป็นงานส่วนตัวหรืองานธุรกิจ
+					เพราะปัญหาจริงของคนมักไม่แยก — งาน ชีวิต ครอบครัว การเงิน ความสัมพันธ์
+					ล้วนกระทบกัน เราจึงทำงาน 4 กลุ่มบริการที่ต่อกัน
+				</p>
+			</div>
+
+			<div class="levels-grid">
+				<article class="level-card">
+					<header class="level-head">
+						<h3>Soul Pattern Reading</h3>
+					</header>
+					<p class="level-desc">อ่าน pattern ในชีวิต ความสัมพันธ์ งาน หรือระบบที่กำลังทำงานอยู่</p>
+					<ul class="level-items">
+						<li>อ่านชีวิตคนและระบบคน</li>
+						<li>วิเคราะห์ระบบส่วนตัว/ธุรกิจ</li>
+						<li>มองโครงสร้างที่ติดขัดหรือบิดเบี้ยว</li>
+					</ul>
+					<div class="level-services">
+						<a href="/reading" class="level-link">Soul Pattern Reading →</a>
+						<a href="/contact" class="level-link">Problem Mapping Session →</a>
+					</div>
+				</article>
+
+				<article class="level-card">
+					<header class="level-head">
+						<h3>Life-Business Hybrid Coaching</h3>
+					</header>
+					<p class="level-desc">Coaching ที่เชื่อมชีวิตส่วนตัวและการตัดสินใจธุรกิจในแบบที่ไม่แยกกัน</p>
+					<ul class="level-items">
+						<li>ชีวิตและธุรกิจที่กระทบกันอย่างแยกไม่ออก</li>
+						<li>ผู้ก่อตั้งหรือนักธุรกิจที่ต้องการ coaching แบบ hybrid</li>
+						<li>ทำงานกับทั้งสองระนาบพร้อมกัน</li>
+					</ul>
+					<div class="level-services">
+						<a href="/hybrid-coaching" class="level-link">Hybrid Coaching →</a>
+					</div>
+				</article>
+
+				<article class="level-card">
+					<header class="level-head">
+						<h3>Problem Mapping</h3>
+					</header>
+					<p class="level-desc">แผนที่สถานการณ์ที่ยังไม่ชัด — ระบุต้นเหตุจริงก่อนลงมือแก้</p>
+					<ul class="level-items">
+						<li>แยกอาการออกจากสาเหตุที่ควรตรวจ</li>
+						<li>ลำดับสิ่งที่ควรแตะก่อน-หลัง</li>
+						<li>ส่งมอบเป็นเอกสารหรือ session สรุป</li>
+					</ul>
+					<div class="level-services">
+						<a href="/problem-clarity-sprint" class="level-link">Problem Clarity Sprint →</a>
+						<a href="/diagnosis" class="level-link">วินิจฉัยระบบและโครงสร้าง →</a>
+					</div>
+				</article>
+
+				<article class="level-card">
+					<header class="level-head">
+						<h3>Structural Engagement</h3>
+					</header>
+					<p class="level-desc">ลงมือเปลี่ยนโครงสร้างจริง — บทบาท อำนาจ workflow หรือ healing แบบมีโครงสร้าง</p>
+					<ul class="level-items">
+						<li>เปลี่ยนแปลงองค์กร (Transformation)</li>
+						<li>AI และระบบอัตโนมัติ (Automation)</li>
+						<li>คลี่คลายโครงสร้าง (Intervention)</li>
+						<li>ระบบวัดผลและการตัดสินใจ (Performance)</li>
+					</ul>
+					<div class="level-services">
+						<a href="/services" class="level-link">ดูบริการทั้งหมด →</a>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── FOUNDER (secondary, on cream) ─────────────────── -->
+	<section class="founder-section section">
+		<div class="container founder-grid">
+			<div class="founder-meta">
+				<p class="eyebrow">ผู้อ่านและผู้รับผิดชอบงานทั้งหมด</p>
+				<h2>Parit Ritchai</h2>
+				<p class="founder-title">Authority Director, SE Ocean<br />Philosophy Architecture, Paritsea</p>
+			</div>
+			<div class="founder-body">
+				<p>
+					Parit ทำงานแบบผสานญาณ การวิเคราะห์ และการออกแบบทิศทาง
+					ขึ้นอยู่กับแต่ละเคส บางเคสเริ่มจากการอ่านไพ่ บางเคสเริ่มจากการดูระบบงาน
+					และบางเคสเริ่มจากการฟังว่า "หัวใจ" ของคนนั้นกำลังพูดอะไรที่ปากยังไม่ได้พูดออกมา
+				</p>
+				<p>
+					ตำแหน่ง <em>Authority Director</em> มาจากหลักการทำงานของ SE Ocean —
+					งานวินิจฉัยต้องการจุดตัดสินใจหลักเดียวเพื่อรักษาทิศทาง
+					ไม่ใช่เพราะปิดกั้นความเห็นอื่น แต่เพราะความชัดเจนต้องการคนที่
+					รับผิดชอบสุดท้ายต่อทิศทางที่ส่งมอบ
+				</p>
+				<p>
+					<a href="/single-decision-authority" class="link-arrow">อ่านหลักการ Single-Decision Authority</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── CTA ──────────────────────────────────────────── -->
+	<section class="about-cta-section section">
+		<div class="container">
+			<div class="about-cta">
+				<h2>ไม่แน่ใจว่าตัวเองอยู่ระดับไหน?</h2>
+				<p>เริ่มจาก session แรกที่เหมาะกับสถานการณ์ของคุณ</p>
+				<div class="about-cta-actions">
+					<a href="/reading" class="btn btn-primary btn-lg">Soul Pattern Reading →</a>
+					<a href="/contact" class="btn btn-secondary btn-lg">Problem Mapping Session</a>
+				</div>
+				<p class="about-cta-note">
+					ถ้ายังลังเล ส่งบริบทมาทาง <a href="/contact">/contact</a> ได้ก่อน
+				</p>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.about-hero {
+		padding-top: clamp(3rem, 6vw, 5rem);
+		padding-bottom: clamp(2.5rem, 5vw, 4rem);
+	}
+
+	.about-hero-h1 {
+		font-size: clamp(2.1rem, 4.5vw, 3rem);
+		line-height: 1.18;
+		letter-spacing: -0.015em;
+		font-weight: 500;
+		max-width: 38rem;
+		margin: 1rem 0 1.5rem;
+	}
+
+	.hl-accent {
+		background: linear-gradient(110deg, var(--accent-warm) 0%, var(--cyan) 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.about-hero-lede {
+		font-size: var(--text-body-lg);
+		line-height: 1.8;
+		color: var(--ink-2);
+		max-width: 38rem;
+		margin: 0 0 1rem;
+		font-weight: 300;
+	}
+
+	.about-hero-lede-2 {
+		color: var(--ink-1);
+		font-weight: 400;
+		border-left: 2px solid var(--cyan);
+		padding-left: 1rem;
+		margin-top: 1.5rem;
+	}
+
+	/* ── Thesis section ─────────────────────────────── */
+	.thesis-section {
+		background: var(--paper-2);
+	}
+
+	.thesis-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.thesis-meta {
+		position: sticky;
+		top: calc(var(--header-height) + 1.5rem);
+	}
+
+	.thesis-h {
+		font-size: clamp(1.6rem, 3vw, 2.1rem);
+		line-height: 1.2;
+		margin-top: 0.75rem;
+	}
+
+	.thesis-steps {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.thesis-step {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 1.5rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.thesis-step:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+
+	.thesis-step-num {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		color: var(--cyan);
+		grid-row: 1 / 3;
+		padding-top: 0.3rem;
+	}
+
+	.thesis-step h3 {
+		font-size: 1.15rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.thesis-step p {
+		color: var(--ink-2);
+		line-height: 1.8;
+		margin: 0;
+		max-width: 32rem;
+	}
+
+	/* ── Paritsea section — cream surface ─────────────── */
+	.paritsea-section {
+		background: var(--paper-cream);
+		color: var(--ink-warm);
+	}
+
+	.paritsea-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.paritsea-copy h2 {
+		font-size: clamp(1.65rem, 3vw, 2.3rem);
+		margin: 0.75rem 0 1.25rem;
+		color: var(--ink-warm);
+		max-width: 28rem;
+	}
+
+	.paritsea-copy p {
+		color: var(--ink-warm);
+		line-height: 1.85;
+		margin: 0 0 1rem;
+		max-width: 34rem;
+	}
+
+	.paritsea-pivot {
+		margin-top: 1.5rem !important;
+		padding: 1rem 1.2rem;
+		background: var(--paper-cream-soft);
+		border-left: 2px solid var(--accent-warm);
+		font-size: 0.96rem;
+	}
+
+	.paritsea-pivot strong {
+		color: var(--accent-warm);
+		font-weight: 500;
+	}
+
+	.paritsea-card {
+		background: var(--paper-cream-soft);
+		border: 1px solid var(--paper-cream-deep);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem 1.5rem;
+	}
+
+	.paritsea-card-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-warm);
+		margin: 0 0 1.25rem;
+	}
+
+	.paritsea-dl {
+		display: grid;
+		gap: 1.25rem;
+		margin: 0;
+	}
+
+	.paritsea-dl div {
+		display: grid;
+		gap: 0.25rem;
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid var(--paper-cream-deep);
+	}
+
+	.paritsea-dl div:last-child {
+		border-bottom: none;
+		padding-bottom: 0;
+	}
+
+	.paritsea-dl dt {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--ink-warm);
+	}
+
+	.paritsea-dl dd {
+		font-size: 0.88rem;
+		line-height: 1.65;
+		color: var(--ink-warm-soft);
+		margin: 0;
+	}
+
+	/* ── 3 levels ───────────────────────────────────────── */
+	.levels-section {
+		background: var(--paper);
+	}
+
+	.levels-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	.level-card {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 1rem;
+		align-content: start;
+		transition:
+			border-color var(--transition-fast),
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.level-card:hover {
+		border-color: var(--cyan);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.level-head {
+		display: flex;
+		align-items: baseline;
+		gap: 0.75rem;
+		border-bottom: 1px solid var(--line);
+		padding-bottom: 0.85rem;
+	}
+
+	.level-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--cyan);
+	}
+
+	.level-card h3 {
+		font-size: 1.2rem;
+		margin: 0;
+	}
+
+	.level-desc {
+		font-size: 0.95rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	.level-items {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.4rem;
+	}
+
+	.level-items li {
+		font-size: 0.88rem;
+		color: var(--ink-2);
+		padding-left: 0.85rem;
+		position: relative;
+		line-height: 1.6;
+	}
+
+	.level-items li::before {
+		content: "—";
+		position: absolute;
+		left: 0;
+		color: var(--ink-3);
+	}
+
+	.level-services {
+		display: grid;
+		gap: 0.4rem;
+		margin-top: 0.5rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.level-link {
+		font-size: 0.88rem;
+		color: var(--ink-1);
+		font-weight: 500;
+	}
+
+	.level-link:hover {
+		color: var(--cyan);
+	}
+
+	/* ── Founder — secondary, cream surface ─────────────── */
+	.founder-section {
+		background: var(--paper-cream-soft);
+		color: var(--ink-warm);
+	}
+
+	.founder-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.founder-meta h2 {
+		font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+		margin: 0.75rem 0 0.5rem;
+		color: var(--ink-warm);
+	}
+
+	.founder-title {
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+		letter-spacing: 0.06em;
+		color: var(--accent-warm);
+		line-height: 1.7;
+		margin: 0;
+	}
+
+	.founder-body p {
+		color: var(--ink-warm);
+		line-height: 1.85;
+		margin: 0 0 1rem;
+		max-width: 34rem;
+	}
+
+	.founder-body em {
+		color: var(--accent-warm);
+		font-style: normal;
+		font-weight: 500;
+	}
+
+	/* ── CTA ────────────────────────────────────────────── */
+	.about-cta-section {
+		background: var(--paper);
+	}
+
+	.about-cta {
+		max-width: 36rem;
+		margin: 0 auto;
+		text-align: center;
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.about-cta h2 {
+		font-size: clamp(1.5rem, 2.8vw, 2rem);
+		margin: 0;
+	}
+
+	.about-cta > p {
+		color: var(--ink-2);
+		margin: 0;
+	}
+
+	.about-cta-actions {
+		display: flex;
+		gap: 0.75rem;
+		justify-content: center;
+		flex-wrap: wrap;
+		margin-top: 0.5rem;
+	}
+
+	.about-cta-note {
+		font-size: 0.85rem;
+		color: var(--ink-3);
+		margin: 0.5rem 0 0;
+	}
+
+	.about-cta-note a {
+		color: var(--cyan);
+		border-bottom: 1px solid var(--cyan-soft);
+	}
+
+	/* ── Responsive ─────────────────────────────────────── */
+	@media (max-width: 880px) {
+		.thesis-grid,
+		.paritsea-grid,
+		.founder-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.thesis-meta {
+			position: static;
+		}
+
+		.levels-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

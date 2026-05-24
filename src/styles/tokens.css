@@ -4,20 +4,63 @@
    ========================================================== */
 
 :root {
-	/* ── Ink (Text) ─────────────────────────────────────── */
-	--ink-1: #0f2340;
-	--ink-2: #3d4a63;
-	--ink-3: #6b7891;
-	--ink-4: #a4adbd;
-	--ink-5: #d8dde5;
+	/* ── Ink (Text) — v2 Quiet-Depth ──────────────────────
+	   Shifted from blue-ink (#0f2340) toward warm deep brown-black,
+	   which sits more naturally on the off-white paper. The old blue
+	   values are kept aliased below for any component that still
+	   reads them while we sweep through pages. */
+	--ink-1: #1a1410;     /* deep brown-black (replaces #0f2340) */
+	--ink-2: #5b4e42;     /* secondary text on paper */
+	--ink-3: #8a7e70;     /* tertiary text / muted captions */
+	--ink-4: #b5ab9e;     /* very muted / disabled */
+	--ink-5: #e2dccf;     /* hairline / very light dividers */
+	/* Back-compat: legacy CI cyan-ink kept for service-page accents */
+	--ink-cool-1: #0f2340;
 
-	/* ── Paper (Background) ─────────────────────────────── */
-	--paper: #ffffff;
-	--paper-2: #f7f9fc;
-	--paper-3: #eef2f8;
-	--paper-dark: #0a1628;
+	/* ── Paper (Background) — v2 Quiet-Depth ───────────────
+	   Default surface shifted from pure white to a warm off-white.
+	   Pure #ffffff is reserved for inline card surfaces against
+	   --paper-2 sections to create gentle layering. */
+	--paper: #faf8f3;     /* off-white, warm undertone */
+	--paper-2: #f1ebe0;   /* section variation (used to be #f7f9fc) */
+	--paper-3: #e4dccc;   /* divider / edge */
+	--paper-pure: #ffffff; /* explicit white when needed inside cards */
+	--paper-dark: #0a1628; /* preserved for footer + button :hover */
 
-	/* ── Brand — Cyan / Teal ────────────────────────────── */
+	/* ── Paritsea cream surface (Soul Pattern Reading only) ──
+	   Demoted from primary brand surface to a per-context register
+	   that signals the intuitive/reading work. Used on /reading hero
+	   and Soul Pattern call-outs on homepage. */
+	--paper-cream: #f5efe4;
+	--paper-cream-soft: #faf6ec;
+	--paper-cream-deep: #ebe2cf;
+
+	/* Warm ink (used on cream surfaces only) */
+	--ink-warm: #3a3128;
+	--ink-warm-soft: #7a6f5f;
+
+	/* Editorial accent — terracotta-adjacent. Used inside the
+	   Soul Pattern Reading register only (was previously the brand
+	   accent; now demoted to a per-section accent). */
+	--accent-warm: #b56a4f;
+	--accent-warm-soft: #f0d9cf;
+
+	/* ── v2 Primary accent — Quiet-Depth indigo ───────────
+	   The new structural-advisor accent. Used for primary CTAs,
+	   eyebrow markers, link borders, and hero typographic accents. */
+	--accent-indigo: #2e3a6b;
+	--accent-indigo-soft: #dee2ee;
+	--accent-indigo-deep: #1f2848;
+
+	/* v2 Detail accent — amber (used sparingly: pull-quotes,
+	   call-outs, and the founder credit line) */
+	--accent-amber: #c99845;
+	--accent-amber-soft: #f4e7cc;
+
+	/* ── Legacy brand — Cyan / Teal ──────────────────────
+	   Kept for per-service-page accents (Diagnosis, Automation, etc.)
+	   so the existing accentColor field in services.ts still resolves.
+	   NOT used as a brand color anymore. */
 	--cyan: #00b8d9;
 	--cyan-bright: #27d4f0;
 	--cyan-soft: #e3f8fc;
@@ -25,10 +68,12 @@
 	--indigo-deep: #075968;
 	--indigo-soft: #e0f4f7;
 
-	/* ── Lines & Borders ─────────────────────────────────── */
-	--line: #e3e8f0;
-	--line-soft: #eef2f8;
+	/* ── Lines & Borders — v2 warm hairlines ───────────── */
+	--line: #e0d8c8;       /* warm hairline on paper */
+	--line-soft: #ebe4d6;  /* softer divider */
 	--line-on-dark: rgba(255, 255, 255, 0.12);
+	/* Back-compat: legacy cool line for any v1 component still using it */
+	--line-cool: #e3e8f0;
 
 	/* ── Semantic ────────────────────────────────────────── */
 	--crit: #e25c5c;
@@ -37,13 +82,17 @@
 	--orange: #f2994a;
 
 	/* ── Gradients ───────────────────────────────────────── */
-	--gradient-brand: linear-gradient(110deg, #0d7c8c 0%, #27d4f0 100%);
+	--gradient-brand: linear-gradient(110deg, var(--accent-indigo) 0%, var(--accent-amber) 100%);
+	--gradient-brand-cool: linear-gradient(110deg, #0d7c8c 0%, #27d4f0 100%); /* legacy */
 	--gradient-dark: linear-gradient(135deg, #0a1628 0%, #0f2340 100%);
 
 	/* ── Typography ──────────────────────────────────────── */
 	--font-en: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
 	--font-th: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
 	--font-serif: "IBM Plex Serif", Georgia, serif;
+	/* v2 display serif for hero H1 + section openers (EN only).
+	   Thai stays on Noto Sans Thai weight 500 to avoid serif risk. */
+	--font-serif-display: "Cormorant Garamond", "IBM Plex Serif", Georgia, serif;
 	--font-num: "IBM Plex Sans", system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", "Fira Code", ui-monospace, monospace;
 	--font-body: var(--font-en);

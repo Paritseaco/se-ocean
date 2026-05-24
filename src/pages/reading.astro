@@ -1,0 +1,645 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingButton from "../components/BookingButton.astro";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
+
+const tiers = [
+	{
+		id: "quick",
+		name: "Quick Read",
+		price: "฿200",
+		duration: "1–3 คำถาม",
+		format: "เปิดไพ่ + อัดเสียงส่งให้",
+		fit: "เหมาะกับคนที่มีคำถามชัด อยากได้คำตอบเฉพาะจุด",
+		details: [
+			"ส่งคำถาม 1–3 ข้อมาก่อน",
+			"ฉันเปิดไพ่และอัดเสียงตอบส่งกลับ",
+			"ตอบกลับภายใน 24–48 ชั่วโมง",
+		],
+		calLink: "parit/soul-pattern-quick",
+		calNamespace: "soul-quick",
+		accent: "var(--cyan)",
+	},
+	{
+		id: "session",
+		name: "60-min Session",
+		price: "฿590",
+		duration: "60 นาที",
+		format: "โทรหรือวิดีโอคอล",
+		fit: "เหมาะกับการปรึกษาชีวิตทั่วไป เรื่องที่ติดอยู่ หรือสิ่งที่อยากค่อย ๆ คลี่ให้ชัด",
+		details: [
+			"คุยกันสด ๆ 60 นาทีเต็ม",
+			"ใช้ไพ่ ใช้ญาณ ใช้การวิเคราะห์ ผสานตามที่เคสต้องการ",
+			"รับ 3–4 เคสต่อวันเท่านั้น",
+		],
+		calLink: "parit/soul-pattern-session",
+		calNamespace: "soul-session",
+		accent: "var(--accent-warm)",
+	},
+	{
+		id: "deep",
+		name: "Deep Soul Pattern Session",
+		price: "฿700",
+		duration: "Video call + เอกสารสรุป",
+		format: "วิดีโอคอลเชิงลึก",
+		fit: "เหมาะกับเรื่องเจาะลึก สถานการณ์ซับซ้อน การตัดสินใจสำคัญ หรือ pattern ชีวิตที่อยากเข้าใจให้ลึกขึ้น",
+		details: [
+			"คุยแบบวิดีโอคอลเชิงลึก",
+			"อ่านสถานการณ์ซับซ้อน · การตัดสินใจสำคัญ · pattern ชีวิตที่วน",
+			"พร้อมไฟล์ doc สรุปสำหรับนำไปทบทวนหรือใช้ต่อ",
+			"จำกัดวันละ 1 เคสเท่านั้น",
+		],
+		calLink: "parit/soul-pattern-deep",
+		calNamespace: "soul-deep",
+		accent: "var(--indigo)",
+	},
+];
+
+const readingStructuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	serviceType: "Soul Pattern Reading",
+	provider: {
+		"@type": "Organization",
+		name: SITE_NAME,
+		url: absoluteUrl("/"),
+	},
+	url: absoluteUrl("/reading"),
+	inLanguage: "th",
+	description:
+		"Soul Pattern Reading โดย Parit Ritchai — อ่านชีวิตลึกละเอียดผ่านไพ่และญาณ 3 รูปแบบ: Quick Read ฿200, 60-min Session ฿590, Deep Soul Pattern ฿700",
+	offers: tiers.map((t) => ({
+		"@type": "Offer",
+		name: t.name,
+		price: t.price.replace(/[^\d]/g, ""),
+		priceCurrency: "THB",
+		availability: "https://schema.org/InStock",
+	})),
+};
+---
+
+<Base
+	lang="th"
+	title="Soul Pattern Reading — อ่านชีวิตลึกผ่านไพ่และญาณ"
+	description="Soul Pattern Reading — อ่านชีวิตลึกละเอียดผ่านไพ่และญาณ โดย Parit Ritchai · 3 รูปแบบเริ่ม ฿200 · จองคิวออนไลน์ ชำระเงินผ่าน Stripe"
+	structuredData={readingStructuredData}
+>
+	<!-- ─── HERO ─────────────────────────────────────────── -->
+	<section class="reading-hero section">
+		<div class="container">
+			<p class="eyebrow">
+				<span class="eyebrow-dot" aria-hidden="true"></span>
+				Soul Pattern Reading
+			</p>
+			<h1 class="reading-hero-h1">
+				ไม่ใช่แค่การดูดวง<br />
+				แต่เป็นการ <span class="hl">อ่านชีวิตลึกละเอียดผ่านไพ่และญาณ</span>
+			</h1>
+			<p class="reading-hero-lede">
+				การอ่านเชิงลึกที่ไม่ได้แค่ทำนายอนาคตลอย ๆ แต่จะช่วยอ่านสิ่งที่กำลังเกิดขึ้นในชีวิต
+				ตัวตน พลังงาน สถานการณ์ที่ซับซ้อน แพทเทิร์นที่อาจมองไม่เห็น
+				และสิ่งที่ควรรู้เพื่อคลี่ทางออกจากม่านหมอกของชีวิต
+			</p>
+			<p class="reading-hero-note">
+				ใช้ไพ่ เซนส์ และการเชื่อมโยงพลังงาน/จิตวิญญาณ — เพื่อช่วยให้ผู้ดูดวงเห็นภาพชีวิตชัดขึ้น
+				เหมือนเป็นกระจกและไฟฉายส่องทางให้ <strong>ไม่ใช่การฟันธงอนาคตแบบตัดสินใจแทนผู้ดูดวง</strong>
+			</p>
+		</div>
+	</section>
+
+	<!-- ─── TIERS ───────────────────────────────────────── -->
+	<section class="tiers-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">แพ็กเกจที่เปิดในรอบนี้</p>
+				<h2>เลือกรูปแบบที่เหมาะกับสถานการณ์ของคุณ</h2>
+				<p>
+					ทั้ง 3 แพ็กเกจใช้หลักการเดียวกัน คือ Intuition × Analysis × Strategy
+					ต่างกันที่ระดับความลึก เวลาที่ใช้ และของที่ส่งมอบ
+				</p>
+			</div>
+
+			<div class="tiers-grid">
+				{tiers.map((tier, i) => (
+					<article class="tier-card" data-tier={tier.id}>
+						<header class="tier-head">
+							<span class="tier-index">0{i + 1}</span>
+							<h3 class="tier-name">{tier.name}</h3>
+							<p class="tier-fit">{tier.fit}</p>
+						</header>
+
+						<dl class="tier-meta">
+							<div>
+								<dt>ราคา</dt>
+								<dd class="tier-price">{tier.price}</dd>
+							</div>
+							<div>
+								<dt>ความยาว</dt>
+								<dd>{tier.duration}</dd>
+							</div>
+							<div>
+								<dt>รูปแบบ</dt>
+								<dd>{tier.format}</dd>
+							</div>
+						</dl>
+
+						<ul class="tier-details">
+							{tier.details.map((d) => (
+								<li>{d}</li>
+							))}
+						</ul>
+
+						<div class="tier-cta">
+							<BookingButton
+								calLink={tier.calLink}
+								calNamespace={tier.calNamespace}
+								label={`จอง ${tier.name} →`}
+								meta={`${tier.price} · ชำระผ่านบัตรเครดิต`}
+								variant={i === 1 ? "primary" : "secondary"}
+							/>
+						</div>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── HOW IT WORKS ─────────────────────────────────── -->
+	<section class="how-section section">
+		<div class="container how-grid">
+			<div class="how-meta">
+				<p class="eyebrow">วิธีการทำงาน</p>
+				<h2>กระจกและไฟฉาย<br />ไม่ใช่การฟันธงแทนคุณ</h2>
+			</div>
+			<div class="how-steps">
+				<article class="how-step">
+					<span class="how-num">01</span>
+					<div>
+						<h3>ฟังก่อน — ไม่รีบเปิดไพ่</h3>
+						<p>เราเริ่มจากฟังบริบทคุณก่อน เพื่อให้สัญญาณที่อ่านได้ตรงกับชีวิตจริง ไม่ใช่ pattern ทั่วไป</p>
+					</div>
+				</article>
+				<article class="how-step">
+					<span class="how-num">02</span>
+					<div>
+						<h3>เปิดไพ่ + ใช้ญาณ</h3>
+						<p>ใช้ไพ่เป็นจุดอ้างอิงร่วมกับเซนส์ที่ Parit รับรู้ได้ — เพื่อจับสัญญาณที่ยังไม่มีภาษา</p>
+					</div>
+				</article>
+				<article class="how-step">
+					<span class="how-num">03</span>
+					<div>
+						<h3>แปลงเป็นคำแนะนำที่ตัดสินใจได้</h3>
+						<p>ไม่จบที่ "เห็นแล้ว" — เรา reframe ให้กลายเป็นทิศทางที่คุณตัดสินใจต่อได้จริง</p>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── BOUNDARIES ──────────────────────────────────── -->
+	<section class="boundaries-section section">
+		<div class="container">
+			<div class="boundaries-card">
+				<p class="eyebrow">ขอบเขตที่ตรงไปตรงมา</p>
+				<h2>สิ่งที่บริการนี้ไม่ใช่</h2>
+				<ul class="boundaries-list">
+					<li>
+						<strong>ไม่ใช่การฟันธงอนาคต</strong> — เราไม่ตัดสินใจแทนคุณว่าจะเกิดอะไร
+						แต่จะช่วยให้คุณเห็นทางเลือกชัดขึ้น
+					</li>
+					<li>
+						<strong>ไม่ใช่การรักษาทางการแพทย์</strong> — ถ้ามีอาการทางจิตเวชหรือสุขภาพจิต
+						โปรดปรึกษาจิตแพทย์ควบคู่กัน
+					</li>
+					<li>
+						<strong>ไม่รับเคสที่ขอ "เลขเด็ด" หรือคำตอบเรื่องการพนัน</strong> —
+						เราอ่าน pattern ชีวิต ไม่ใช่ตัวเลข
+					</li>
+					<li>
+						<strong>ไม่รับเคสที่บังคับคนอื่น</strong> — ถ้าคำถามคือ "ทำยังไงให้เขากลับมา"
+						เราจะ reframe เป็น "ทำยังไงให้คุณเข้าใจตัวเองและสถานการณ์ก่อน"
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── FINAL CTA ───────────────────────────────────── -->
+	<section class="reading-cta section">
+		<div class="container">
+			<div class="reading-cta-inner">
+				<h2>พร้อมเริ่มอ่านสิ่งที่ยังไม่มีภาษาแล้วใช่ไหม</h2>
+				<p>เลือกแพ็กเกจที่เหมาะกับคุณ — ชำระเงินยืนยันคิวผ่าน Cal × Stripe ในขั้นตอนเดียว</p>
+				<div class="reading-cta-actions">
+					<BookingButton
+						calLink="parit/soul-pattern-session"
+						calNamespace="soul-session"
+						label="จอง 60-min Session ฿590"
+						variant="primary"
+					/>
+					<a href="#tiers" class="link-arrow">ดูแพ็กเกจทั้งหมดอีกครั้ง</a>
+				</div>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	/* ── HERO ───────────────────────────────────────────── */
+	.reading-hero {
+		background: var(--paper-cream);
+		color: var(--ink-warm);
+		padding-top: clamp(3rem, 6vw, 5rem);
+		padding-bottom: clamp(3rem, 5vw, 4.5rem);
+	}
+
+	.reading-hero .eyebrow {
+		color: var(--accent-warm);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow-dot {
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 999px;
+		background: var(--accent-warm);
+		box-shadow: 0 0 0 3px var(--accent-warm-soft);
+		flex-shrink: 0;
+		animation: soft-pulse 2.4s var(--ease-spring) infinite;
+	}
+
+	@keyframes soft-pulse {
+		0%, 100% { box-shadow: 0 0 0 3px var(--accent-warm-soft); opacity: 0.85; }
+		50% { box-shadow: 0 0 0 7px transparent; opacity: 1; }
+	}
+
+	.reading-hero-h1 {
+		font-size: clamp(2rem, 4vw, 2.85rem);
+		line-height: 1.2;
+		letter-spacing: -0.012em;
+		font-weight: 500;
+		max-width: 38rem;
+		margin: 1.25rem 0 1.5rem;
+		color: var(--ink-warm);
+	}
+
+	.hl {
+		background: linear-gradient(110deg, var(--accent-warm) 0%, #d99774 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.reading-hero-lede {
+		font-size: var(--text-body-lg);
+		line-height: 1.85;
+		color: var(--ink-warm);
+		max-width: 38rem;
+		margin: 0 0 1.25rem;
+		font-weight: 300;
+	}
+
+	.reading-hero-note {
+		font-size: 0.95rem;
+		line-height: 1.8;
+		color: var(--ink-warm-soft);
+		max-width: 38rem;
+		margin: 0;
+		padding: 1rem 1.2rem;
+		background: var(--paper-cream-soft);
+		border-left: 2px solid var(--accent-warm);
+	}
+
+	.reading-hero-note strong {
+		color: var(--accent-warm);
+		font-weight: 500;
+	}
+
+	/* ── TIERS ──────────────────────────────────────────── */
+	.tiers-section {
+		background: var(--paper);
+	}
+
+	.tiers-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin-top: 2.5rem;
+	}
+
+	.tier-card {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem 1.5rem;
+		display: grid;
+		gap: 1.25rem;
+		align-content: start;
+		position: relative;
+		transition:
+			border-color var(--transition-fast),
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.tier-card:hover {
+		border-color: var(--accent-warm);
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.tier-card[data-tier="session"] {
+		border-top: 3px solid var(--accent-warm);
+	}
+
+	.tier-card[data-tier="quick"] {
+		border-top: 3px solid var(--cyan);
+	}
+
+	.tier-card[data-tier="deep"] {
+		border-top: 3px solid var(--indigo);
+	}
+
+	.tier-head {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.tier-index {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		color: var(--ink-3);
+	}
+
+	.tier-name {
+		font-size: 1.3rem;
+		font-weight: 500;
+		margin: 0;
+		letter-spacing: -0.01em;
+	}
+
+	.tier-fit {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.tier-meta {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+
+	.tier-meta div {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		gap: 0.75rem;
+		padding: 0.7rem 0.85rem;
+		border-bottom: 1px solid var(--line);
+		align-items: center;
+	}
+
+	.tier-meta div:last-child {
+		border-bottom: none;
+	}
+
+	.tier-meta dt {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-3);
+	}
+
+	.tier-meta dd {
+		font-size: 0.9rem;
+		color: var(--ink-1);
+		margin: 0;
+	}
+
+	.tier-price {
+		font-size: 1.1rem !important;
+		font-weight: 500;
+		color: var(--ink-1) !important;
+	}
+
+	.tier-details {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.tier-details li {
+		font-size: 0.88rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+		padding-left: 1.1rem;
+		position: relative;
+	}
+
+	.tier-details li::before {
+		content: "→";
+		position: absolute;
+		left: 0;
+		color: var(--accent-warm);
+		font-family: var(--font-mono);
+	}
+
+	.tier-cta {
+		margin-top: 0.5rem;
+	}
+
+	.tier-cta :global(.booking-shell),
+	.tier-cta :global(.booking-btn) {
+		width: 100%;
+	}
+
+	/* ── HOW IT WORKS ───────────────────────────────────── */
+	.how-section {
+		background: var(--paper-2);
+	}
+
+	.how-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.how-meta {
+		position: sticky;
+		top: calc(var(--header-height) + 1.5rem);
+	}
+
+	.how-meta h2 {
+		font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+		margin-top: 0.75rem;
+		line-height: 1.25;
+	}
+
+	.how-steps {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.how-step {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 1.5rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.how-step:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+
+	.how-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--accent-warm);
+		padding-top: 0.3rem;
+	}
+
+	.how-step h3 {
+		font-size: 1.1rem;
+		margin: 0 0 0.4rem;
+	}
+
+	.how-step p {
+		color: var(--ink-2);
+		line-height: 1.8;
+		margin: 0;
+		max-width: 32rem;
+	}
+
+	/* ── BOUNDARIES ─────────────────────────────────────── */
+	.boundaries-section {
+		background: var(--paper);
+	}
+
+	.boundaries-card {
+		max-width: 48rem;
+		margin: 0 auto;
+		padding: 2rem clamp(1.5rem, 3vw, 2.5rem);
+		background: var(--paper-cream-soft);
+		border: 1px solid var(--paper-cream-deep);
+		border-radius: var(--radius-lg);
+	}
+
+	.boundaries-card h2 {
+		font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+		margin: 0.5rem 0 1.5rem;
+		color: var(--ink-warm);
+	}
+
+	.boundaries-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.boundaries-list li {
+		font-size: 0.96rem;
+		color: var(--ink-warm);
+		line-height: 1.85;
+		padding-left: 1.25rem;
+		position: relative;
+	}
+
+	.boundaries-list li::before {
+		content: "·";
+		position: absolute;
+		left: 0;
+		color: var(--accent-warm);
+		font-weight: 700;
+	}
+
+	.boundaries-list strong {
+		color: var(--accent-warm);
+		font-weight: 500;
+	}
+
+	/* ── Final CTA ──────────────────────────────────────── */
+	.reading-cta {
+		background: var(--paper-cream);
+		padding-top: clamp(3rem, 5vw, 4rem);
+		padding-bottom: clamp(3.5rem, 6vw, 5rem);
+	}
+
+	.reading-cta-inner {
+		max-width: 36rem;
+		margin: 0 auto;
+		text-align: center;
+		display: grid;
+		gap: 1.25rem;
+		color: var(--ink-warm);
+	}
+
+	.reading-cta-inner h2 {
+		font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+		margin: 0;
+		color: var(--ink-warm);
+		line-height: 1.35;
+	}
+
+	.reading-cta-inner > p {
+		color: var(--ink-warm-soft);
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	.reading-cta-actions {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+		justify-content: center;
+		margin-top: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.reading-cta-actions :global(.link-arrow) {
+		color: var(--accent-warm);
+		border-color: var(--accent-warm-soft);
+	}
+
+	.reading-cta-actions :global(.link-arrow:hover) {
+		color: var(--accent-warm);
+		border-color: var(--accent-warm);
+	}
+
+	/* ── Responsive ─────────────────────────────────────── */
+	@media (max-width: 880px) {
+		.tiers-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.how-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.how-meta {
+			position: static;
+		}
+	}
+</style>

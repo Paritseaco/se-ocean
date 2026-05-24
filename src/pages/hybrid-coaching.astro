@@ -1,0 +1,486 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingButton from "../components/BookingButton.astro";
+import { absoluteUrl, SITE_NAME } from "../lib/site";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	serviceType: "Life-Business Hybrid Coaching",
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/hybrid-coaching"),
+	inLanguage: "th",
+	description:
+		"งานที่ปรึกษาแบบผสานชีวิตและธุรกิจ สำหรับเจ้าของธุรกิจ ผู้นำ และคนที่กำลังเผชิญจุดเปลี่ยนที่เรื่องงานและชีวิตแยกจากกันไม่ออก",
+	offers: {
+		"@type": "Offer",
+		name: "Intake Session 60 นาที",
+		priceCurrency: "THB",
+		availability: "https://schema.org/InStock",
+	},
+};
+
+const examples = [
+	{
+		context: "เจ้าของธุรกิจกำลังตัดสินใจขายกิจการ",
+		subtext: "ขณะเดียวกันโครงสร้างครอบครัวกำลังเปลี่ยน — ทั้งสองเรื่องมีผลต่อกัน",
+	},
+	{
+		context: "Head of Operations หมดไฟ ทีมกำลังลาออก",
+		subtext: "ไม่รู้ว่าปัญหาอยู่ที่ระบบ ที่คน หรือที่ตัวเองที่หมดแรงไปแล้ว",
+	},
+	{
+		context: "Founder ปรับ partnership สำคัญ ขณะชีวิตส่วนตัวกำลังเปลี่ยน",
+		subtext: "ทั้งสองเรื่องต้องการ clarity แต่ดึงพลังงานในทิศตรงกันข้าม",
+	},
+	{
+		context: "ผู้บริหารที่ต้องตัดสินใจใหญ่เรื่องธุรกิจ",
+		subtext: "แต่ข้างในกำลังถามว่า 'นี่ใช่สิ่งที่อยากทำจริงๆ ไหม'",
+	},
+];
+---
+
+<Base
+	lang="th"
+	title="Life-Business Hybrid Coaching — SE Ocean"
+	description="งานที่ปรึกษาแบบผสานชีวิตและธุรกิจ — สำหรับเจ้าของธุรกิจ ผู้นำ และคนที่กำลังเจอจุดเปลี่ยนที่เรื่องงานกับชีวิตแยกจากกันไม่ขาด เริ่มจาก intake 60 นาที"
+	structuredData={structuredData}
+>
+	<!-- ─── HERO ──────────────────────────────────────────── -->
+	<section class="hc-hero section">
+		<div class="container">
+			<div class="hero-anatomy">
+				<p class="eyebrow eyebrow-indigo">
+					<span class="eyebrow-sq" aria-hidden="true"></span>
+					Life-Business Hybrid Coaching
+				</p>
+				<h1 class="hero-h1">
+					เมื่อชีวิตและงาน<br />
+					<em>แยกจากกันไม่ออก</em>
+				</h1>
+				<p class="hero-lede">
+					งานที่ปรึกษารูปแบบนี้สำหรับคนที่กำลังเผชิญจุดเปลี่ยน
+					ที่เรื่องส่วนตัวและเรื่องธุรกิจผสมกันจนเอาออกไม่ได้ —
+					และทั้งสองเรื่องต้องการ clarity ในเวลาเดียวกัน
+				</p>
+				<div class="hero-cta-cluster">
+					<BookingButton
+						calLink="parit/hybrid-intake"
+						calNamespace="hybrid-intake"
+						label="จอง Intake Session"
+						meta="60 นาที · ฿4,500 · โอนผ่านบัญชีบริษัท"
+						variant="primary"
+					/>
+					<a href="/reading" class="btn btn-secondary">Soul Pattern Reading ก่อน</a>
+				</div>
+				<p class="hero-foot">
+					<span class="hero-foot-mark">—</span>
+					Parit Ritchai · Authority Director ที่รับผิดชอบทุก session
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── WHY IT EXISTS ────────────────────────────────── -->
+	<section class="hc-why section">
+		<div class="container hc-why-grid">
+			<div class="hc-why-meta">
+				<p class="eyebrow">ทำไมถึงต้องมีงานแบบนี้</p>
+				<h2 class="section-serif">ที่ปรึกษาส่วนใหญ่แยกสองเรื่องนี้ออกจากกัน</h2>
+			</div>
+			<div class="hc-why-body">
+				<p>
+					ที่ปรึกษาธุรกิจมองที่ตัวเลขและระบบ — นักจิตวิทยามองที่ตัวคนและความรู้สึก
+					แต่ในชีวิตจริง เจ้าของธุรกิจที่ต้องตัดสินใจขายกิจการ พร้อมๆ กับที่ครอบครัวกำลังเปลี่ยน
+					ไม่สามารถแยกสองเรื่องนี้ออกจากกันได้อย่างเด็ดขาด
+				</p>
+				<p>
+					งานของ Parit คือ <strong>มองเห็นทั้งสองมิติพร้อมกัน</strong> — อ่าน pattern ของคน
+					อ่านโครงสร้างของระบบ และเห็นว่าสองส่วนนี้ส่งผลต่อกันยังไง
+					แล้วจัดวางให้ clarity ออกมาในรูปที่ตัดสินใจและลงมือได้จริง
+				</p>
+				<p>
+					นี่ไม่ใช่ therapy ไม่ใช่การโค้ช motivation — เป็นงานวินิจฉัยและจัดวางโครงสร้าง
+					ที่เข้าใจว่าคนคนหนึ่งมีทั้งมิติชีวิตและมิติธุรกิจ และทั้งสองต้องรับผิดชอบพร้อมกัน
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── EXAMPLES ─────────────────────────────────────── -->
+	<section class="hc-examples section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">ตัวอย่างสถานการณ์ที่งานนี้เหมาะ</p>
+				<h2 class="section-serif">เคสที่คล้ายกัน (ไม่มีชื่อจริง)</h2>
+				<p>สถานการณ์เหล่านี้ไม่ใช่เรื่องส่วนตัวหรือธุรกิจล้วนๆ — แต่เป็นจุดที่ทั้งสองบรรจบกัน</p>
+			</div>
+			<ul class="hc-examples-grid">
+				{examples.map((ex) => (
+					<li class="hc-example-card">
+						<p class="hc-example-context">{ex.context}</p>
+						<p class="hc-example-subtext">{ex.subtext}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<!-- ─── HOW IT WORKS ─────────────────────────────────── -->
+	<section class="hc-flow section">
+		<div class="container hc-flow-grid">
+			<div class="hc-flow-meta">
+				<p class="eyebrow">วิธีทำงาน</p>
+				<h2 class="section-serif">เริ่มจาก Intake ก่อน</h2>
+				<p>
+					ไม่มีรูปแบบ engagement ที่ตายตัว — ขนาดและความลึกของงานออกแบบหลัง intake
+					เมื่อเห็นสภาพจริงแล้ว
+				</p>
+			</div>
+			<ol class="hc-flow-steps">
+				<li class="hc-flow-step">
+					<span class="hc-step-num">01</span>
+					<div>
+						<h3>Intake Session 60 นาที</h3>
+						<p>
+							อ่านสถานการณ์จริง — ทั้งมิติชีวิตและธุรกิจ — เพื่อเข้าใจว่าอะไรกำลังเกิดขึ้นจริงๆ
+							และจุดที่สองส่วนนี้ตัดกันอยู่ตรงไหน
+						</p>
+					</div>
+				</li>
+				<li class="hc-flow-step">
+					<span class="hc-step-num">02</span>
+					<div>
+						<h3>ออกแบบ engagement ร่วมกัน</h3>
+						<p>
+							หลัง intake เราจะเห็นร่วมกันว่า scope ที่เหมาะคืออะไร — session เดียวก็พอ
+							หรือต้องการ engagement ต่อเนื่อง เสนอราคาตาม scope จริง
+						</p>
+					</div>
+				</li>
+				<li class="hc-flow-step">
+					<span class="hc-step-num">03</span>
+					<div>
+						<h3>ทำงานจนได้ทิศทางที่ตัดสินใจได้</h3>
+						<p>
+							ไม่ได้แค่ฟัง แต่ออกแบบ — ทิศทาง ลำดับ และบางครั้งระบบและโครงสร้างจริง
+							ขึ้นอยู่กับว่า engagement ต้องการอะไร
+						</p>
+					</div>
+				</li>
+			</ol>
+		</div>
+	</section>
+
+	<!-- ─── PRICING + BOOKING ────────────────────────────── -->
+	<section class="hc-pricing section">
+		<div class="container">
+			<div class="hc-pricing-card">
+				<div class="hc-pricing-info">
+					<p class="eyebrow eyebrow-indigo">เริ่มต้นที่นี่</p>
+					<h2 class="section-serif">Intake Session</h2>
+					<p class="hc-price-tag">฿4,500 · 60 นาที</p>
+					<p>
+						Session แรกที่อ่านสถานการณ์จริงร่วมกัน ชำระผ่านการโอนเข้าบัญชีบริษัทก่อนเซสชัน
+						พร้อมส่ง slip เพื่อยืนยันคิว
+					</p>
+					<ul class="hc-pricing-includes">
+						<li>อ่านสถานการณ์ทั้งมิติชีวิตและธุรกิจ</li>
+						<li>ระบุว่าสองมิตินี้ตัดกันยังไงและส่งผลอะไรต่อกัน</li>
+						<li>ทิศทางเบื้องต้นและ recommendation ขั้นถัดไป</li>
+						<li>ถ้าต้องการ engagement ต่อ — เสนอ scope + ราคาหลัง session</li>
+					</ul>
+					<BookingButton
+						calLink="parit/hybrid-intake"
+						calNamespace="hybrid-intake"
+						label="จอง Intake Session"
+						meta="฿4,500 · โอนบัญชี KBank บจก. เอสอีโอเชี่ยน"
+						variant="primary"
+					/>
+				</div>
+				<aside class="hc-pricing-note">
+					<p class="hc-note-kicker">หมายเหตุ</p>
+					<p>
+						Hybrid Coaching ไม่มีรูปแบบ package ตายตัว เพราะสถานการณ์แต่ละคน
+						ต้องการ scope ต่างกัน intake คือจุดที่เราออกแบบ engagement ร่วมกัน
+					</p>
+					<hr class="hc-note-rule" />
+					<p class="hc-note-also">
+						ถ้ายังไม่แน่ใจว่าต้องการงานในระดับนี้ —
+						<a href="/reading" class="link-arrow-inline">Soul Pattern Reading ฿590</a>
+						เป็นจุดเริ่มต้นที่เบากว่า
+					</p>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── CTA ──────────────────────────────────────────── -->
+	<section class="hc-cta section">
+		<div class="container">
+			<div class="hc-cta-inner">
+				<h2 class="section-serif">พร้อมที่จะเห็นทั้งสองมิติชัดขึ้น?</h2>
+				<p>จอง Intake Session — เราจะอ่านสถานการณ์ร่วมกันก่อน แล้วค่อยตัดสินใจขั้นถัดไป</p>
+				<BookingButton
+					calLink="parit/hybrid-intake"
+					calNamespace="hybrid-intake"
+					label="จอง Intake Session ฿4,500"
+					variant="primary"
+				/>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.hc-hero {
+		background: var(--paper);
+		padding-top: clamp(3.5rem, 7vw, 6rem);
+		padding-bottom: clamp(3rem, 6vw, 5rem);
+	}
+
+	.eyebrow-indigo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--accent-indigo);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+	}
+
+	.eyebrow-sq {
+		display: inline-block;
+		width: 0.45rem;
+		height: 0.45rem;
+		background: var(--accent-indigo);
+		opacity: 0.8;
+		flex-shrink: 0;
+	}
+
+	/* ── Why ──────────────────────────────────────────── */
+	.hc-why { background: var(--paper-2); }
+
+	.hc-why-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.hc-why-meta h2 {
+		margin: 0.75rem 0 0;
+		font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+	}
+
+	.hc-why-body p {
+		color: var(--ink-2);
+		line-height: 1.85;
+		margin: 0 0 1rem;
+	}
+
+	.hc-why-body strong { color: var(--ink-1); font-weight: 500; }
+
+	/* ── Examples ─────────────────────────────────────── */
+	.hc-examples { background: var(--paper); }
+
+	.hc-examples-grid {
+		list-style: none;
+		padding: 0;
+		margin: 2rem 0 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	.hc-example-card {
+		background: var(--paper-2);
+		border: 1px solid var(--line);
+		border-left: 3px solid var(--accent-indigo);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.5rem;
+		transition: border-color var(--transition-fast), transform var(--transition-fast);
+	}
+
+	.hc-example-card:hover {
+		border-color: var(--accent-indigo);
+		transform: translateY(-2px);
+	}
+
+	.hc-example-context {
+		font-weight: 500;
+		font-size: 1rem;
+		color: var(--ink-1);
+		margin: 0;
+	}
+
+	.hc-example-subtext {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	/* ── Flow ─────────────────────────────────────────── */
+	.hc-flow { background: var(--paper-2); }
+
+	.hc-flow-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.hc-flow-meta h2 { margin: 0.75rem 0 0; font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+	.hc-flow-meta p { color: var(--ink-2); line-height: 1.8; margin: 0.75rem 0 0; }
+
+	.hc-flow-steps {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0;
+	}
+
+	.hc-flow-step {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 1.5rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.hc-flow-step:first-child { border-top: none; padding-top: 0; }
+
+	.hc-step-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--accent-indigo);
+		padding-top: 0.25rem;
+	}
+
+	.hc-flow-step h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+	.hc-flow-step p { color: var(--ink-2); line-height: 1.8; margin: 0; font-size: 0.95rem; }
+
+	/* ── Pricing ──────────────────────────────────────── */
+	.hc-pricing { background: var(--paper); }
+
+	.hc-pricing-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+		gap: clamp(2rem, 4vw, 3.5rem);
+		background: var(--paper-2);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-xl);
+		padding: clamp(1.75rem, 4vw, 3rem);
+		max-width: 56rem;
+		margin: 0 auto;
+	}
+
+	.hc-pricing-info { display: grid; gap: 1rem; align-content: start; }
+	.hc-pricing-info h2 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem); }
+	.hc-price-tag {
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		color: var(--accent-indigo);
+		font-weight: 500;
+		margin: 0;
+	}
+	.hc-pricing-info > p { color: var(--ink-2); line-height: 1.8; margin: 0; }
+
+	.hc-pricing-includes {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.hc-pricing-includes li {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		padding-left: 1rem;
+		position: relative;
+		line-height: 1.65;
+	}
+
+	.hc-pricing-includes li::before {
+		content: "→";
+		position: absolute;
+		left: 0;
+		color: var(--accent-indigo);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
+	}
+
+	.hc-pricing-note {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
+	}
+
+	.hc-note-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-indigo);
+		margin: 0;
+	}
+
+	.hc-pricing-note p {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	.hc-note-rule {
+		border: none;
+		height: 1px;
+		background: var(--line);
+		margin: 0;
+	}
+
+	.hc-note-also { color: var(--ink-3) !important; font-size: 0.85rem !important; }
+
+	.link-arrow-inline {
+		color: var(--accent-indigo);
+		border-bottom: 1px solid var(--accent-indigo-soft);
+		transition: border-color var(--transition-fast);
+	}
+
+	.link-arrow-inline:hover { border-color: var(--accent-indigo); }
+
+	/* ── CTA ──────────────────────────────────────────── */
+	.hc-cta {
+		background: var(--paper-2);
+		border-top: 1px solid var(--line);
+	}
+
+	.hc-cta-inner {
+		max-width: 36rem;
+		margin: 0 auto;
+		text-align: center;
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.hc-cta-inner h2 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
+	.hc-cta-inner > p { color: var(--ink-2); margin: 0; line-height: 1.8; }
+
+	@media (max-width: 880px) {
+		.hc-why-grid, .hc-flow-grid { grid-template-columns: 1fr; }
+		.hc-examples-grid { grid-template-columns: 1fr; }
+		.hc-pricing-card { grid-template-columns: 1fr; }
+	}
+</style>

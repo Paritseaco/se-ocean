@@ -1,21 +1,11 @@
 ---
 /**
- * DiagnosticMotion — Hero visual panel.
+ * DiagnosticMotion — inline section motif.
  *
- * Matches Brand CI slide 18 / 19 hero panel pattern:
- *   - Dark gradient background (--paper-dark → --ink-1)
- *   - 16px radius, subtle border
- *   - Top row: mono "DIAGNOSTIC · LIVE" label + "SCANNING · 7 SYSTEMS"
- *     status with pulsing cyan dot
- *   - Center: 4 stacked cyan wave paths with staggered animation
- *   - Bottom: minimal structural read (Goal → Flow → Outcome) so the
- *     image still says what SE Ocean does, not just decoration
- *
- * Used in hero of:
- *   - src/pages/index.astro       (TH home)
- *   - src/pages/en/index.astro    (EN home)
- *
- * Respects prefers-reduced-motion: animation stops, content stays.
+ * Quiet-Depth v2: indigo waves on cream surface, no marker pulses.
+ * Two slow drifting waves only — single-direction primary, reverse secondary.
+ * Status dot kept (status-indicator context) but converted to indigo ring.
+ * Respects prefers-reduced-motion: animations stop, content stays readable.
  */
 ---
 
@@ -31,7 +21,7 @@
 		</span>
 	</div>
 
-	<!-- Ambient wave layer -->
+	<!-- Ambient wave layer — 2 waves, slow indigo drift -->
 	<svg
 		class="dx-waves"
 		viewBox="0 0 600 380"
@@ -39,49 +29,29 @@
 		xmlns="http://www.w3.org/2000/svg"
 	>
 		<defs>
-			<linearGradient id="dx-grad" x1="0" x2="1" y1="0" y2="0">
-				<stop offset="0" stop-color="#27D4F0" stop-opacity="0"></stop>
-				<stop offset=".5" stop-color="#27D4F0" stop-opacity=".95"></stop>
-				<stop offset="1" stop-color="#27D4F0" stop-opacity="0"></stop>
+			<linearGradient id="dx-grad-primary" x1="0" x2="1" y1="0" y2="0">
+				<stop offset="0"   stop-color="#2E3A6B" stop-opacity="0"></stop>
+				<stop offset=".5"  stop-color="#2E3A6B" stop-opacity=".45"></stop>
+				<stop offset="1"   stop-color="#2E3A6B" stop-opacity="0"></stop>
 			</linearGradient>
 			<linearGradient id="dx-grad-soft" x1="0" x2="1" y1="0" y2="0">
-				<stop offset="0" stop-color="#0D7C8C" stop-opacity="0"></stop>
-				<stop offset=".5" stop-color="#27D4F0" stop-opacity=".55"></stop>
-				<stop offset="1" stop-color="#0D7C8C" stop-opacity="0"></stop>
+				<stop offset="0"   stop-color="#2E3A6B" stop-opacity="0"></stop>
+				<stop offset=".5"  stop-color="#2E3A6B" stop-opacity=".22"></stop>
+				<stop offset="1"   stop-color="#2E3A6B" stop-opacity="0"></stop>
 			</linearGradient>
 		</defs>
 
 		<g fill="none" stroke-width="1.5">
 			<path
 				class="dx-wave w1"
-				stroke="url(#dx-grad)"
-				d="M0,140 Q150,80 300,140 T600,140"
+				stroke="url(#dx-grad-primary)"
+				d="M0,190 Q150,130 300,190 T600,190"
 			></path>
 			<path
 				class="dx-wave w2"
 				stroke="url(#dx-grad-soft)"
-				stroke-opacity=".75"
-				d="M0,180 Q150,120 300,180 T600,180"
+				d="M0,230 Q150,170 300,230 T600,230"
 			></path>
-			<path
-				class="dx-wave w3"
-				stroke="url(#dx-grad)"
-				stroke-opacity=".55"
-				d="M0,220 Q150,160 300,220 T600,220"
-			></path>
-			<path
-				class="dx-wave w4"
-				stroke="url(#dx-grad-soft)"
-				stroke-opacity=".35"
-				d="M0,260 Q150,200 300,260 T600,260"
-			></path>
-		</g>
-
-		<!-- Tiny diagnostic markers along the central wave -->
-		<g class="dx-markers">
-			<circle class="dx-marker m1" cx="120" cy="180" r="3" fill="#27D4F0"></circle>
-			<circle class="dx-marker m2" cx="300" cy="180" r="4" fill="#27D4F0"></circle>
-			<circle class="dx-marker m3" cx="480" cy="180" r="3" fill="#27D4F0"></circle>
 		</g>
 	</svg>
 
@@ -101,8 +71,8 @@
 		width: 100%;
 		aspect-ratio: 1.1 / 1;
 		min-height: 22rem;
-		background: linear-gradient(180deg, var(--paper-dark) 0%, var(--ink-1) 100%);
-		border: 1px solid rgba(255, 255, 255, 0.06);
+		background: linear-gradient(180deg, var(--paper-cream-soft) 0%, var(--paper-cream) 100%);
+		border: 1px solid var(--paper-cream-deep);
 		border-radius: var(--radius-xl);
 		overflow: hidden;
 		isolation: isolate;
@@ -112,13 +82,13 @@
 		gap: 1rem;
 	}
 
-	/* Subtle grid backdrop */
+	/* Subtle warm grid backdrop */
 	.dx-grid {
 		position: absolute;
 		inset: 0;
 		background-image:
-			linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+			linear-gradient(to right,  rgba(122, 111, 95, 0.05) 1px, transparent 1px),
+			linear-gradient(to bottom, rgba(122, 111, 95, 0.05) 1px, transparent 1px);
 		background-size: 60px 60px;
 		pointer-events: none;
 		z-index: 0;
@@ -139,7 +109,7 @@
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: rgba(124, 138, 163, 1);
+		color: var(--ink-warm-soft);
 	}
 
 	.dx-status {
@@ -151,27 +121,21 @@
 		font-weight: 500;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
-		color: var(--cyan-bright);
+		color: var(--accent-indigo);
 	}
 
 	.dx-dot {
 		width: 0.4rem;
 		height: 0.4rem;
 		border-radius: 999px;
-		background: var(--cyan-bright);
-		box-shadow: 0 0 0 4px rgba(39, 212, 240, 0.15);
-		animation: dx-pulse 2s var(--ease-spring) infinite;
+		background: var(--accent-indigo);
+		box-shadow: 0 0 0 4px var(--accent-indigo-soft);
+		animation: dx-dot-breathe 3s ease-in-out infinite;
 	}
 
-	@keyframes dx-pulse {
-		0%, 100% {
-			box-shadow: 0 0 0 3px rgba(39, 212, 240, 0.12);
-			opacity: 0.85;
-		}
-		50% {
-			box-shadow: 0 0 0 7px rgba(39, 212, 240, 0.02);
-			opacity: 1;
-		}
+	@keyframes dx-dot-breathe {
+		0%, 100% { box-shadow: 0 0 0 3px var(--accent-indigo-soft); opacity: 0.7; }
+		50%       { box-shadow: 0 0 0 6px rgba(46, 58, 107, 0.08);   opacity: 1;   }
 	}
 
 	.dx-waves {
@@ -186,30 +150,17 @@
 	.dx-wave {
 		stroke-dasharray: 1200;
 		stroke-dashoffset: 0;
-		animation: dx-wave-drift 12s linear infinite;
+		animation: dx-wave-drift 22s linear infinite;
 	}
 
-	.dx-wave.w2 { animation-duration: 14s; animation-direction: reverse; }
-	.dx-wave.w3 { animation-duration: 16s; }
-	.dx-wave.w4 { animation-duration: 18s; animation-direction: reverse; }
+	.dx-wave.w2 {
+		animation-duration: 28s;
+		animation-direction: reverse;
+	}
 
 	@keyframes dx-wave-drift {
 		from { stroke-dashoffset: 0; }
 		to   { stroke-dashoffset: -1200; }
-	}
-
-	.dx-marker {
-		animation: dx-marker-pulse 3s var(--ease-spring) infinite;
-		filter: drop-shadow(0 0 4px rgba(39, 212, 240, 0.6));
-	}
-
-	.dx-marker.m1 { animation-delay: 0s; }
-	.dx-marker.m2 { animation-delay: 1s; }
-	.dx-marker.m3 { animation-delay: 2s; }
-
-	@keyframes dx-marker-pulse {
-		0%, 100% { opacity: 0.4; transform: scale(0.9); transform-origin: center; }
-		50%      { opacity: 1;   transform: scale(1.15); }
 	}
 
 	.dx-foot {
@@ -221,28 +172,27 @@
 		justify-content: flex-start;
 		flex-wrap: wrap;
 		padding-top: 0.5rem;
-		border-top: 1px solid rgba(255, 255, 255, 0.06);
+		border-top: 1px solid var(--paper-cream-deep);
 	}
 
 	.dx-foot .dx-mono {
-		color: rgba(255, 255, 255, 0.7);
+		color: var(--ink-warm);
 	}
 
 	.dx-arrow {
 		font-family: var(--font-mono);
-		color: var(--cyan-bright);
+		color: var(--accent-indigo);
 		font-size: 0.75rem;
 		opacity: 0.7;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
 		.dx-wave,
-		.dx-dot,
-		.dx-marker {
+		.dx-dot {
 			animation: none;
 		}
 		.dx-dot {
-			box-shadow: 0 0 0 4px rgba(39, 212, 240, 0.12);
+			box-shadow: 0 0 0 4px var(--accent-indigo-soft);
 		}
 	}
 

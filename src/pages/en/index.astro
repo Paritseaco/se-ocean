@@ -1,853 +1,251 @@
 ---
 import Base from "../../layouts/Base.astro";
-import DiagnosticMotion from "../../components/DiagnosticMotion.astro";
-import SignalCard from "../../components/SignalCard.astro";
-import StepCard from "../../components/StepCard.astro";
-import CtaSection from "../../components/CtaSection.astro";
-import { services } from "../../data/services";
-import { SITE_NAME, absoluteUrl } from "../../lib/site";
+import { absoluteUrl } from "../../lib/site";
 
-// ─────────────────────────────────────────────────────────────────────────
-// EN homepage — mirrors TH structure (src/pages/index.astro) section by
-// section. Same component patterns, same class names, same visual rhythm.
-// Only the content language differs.
-// ─────────────────────────────────────────────────────────────────────────
-
+// EN homepage mirrors TH structure. Signals/personas/steps are inline
+// (no CMS dependency on EN side — keeps copy in one place for now).
 const signals = [
-	{
-		title: "Leaders carrying decisions",
-		description:
-			"Operational decisions that should be structurally distributed keep coming back to the leadership team.",
-		icon: "team",
-	},
-	{
-		title: "Manual cross-team correction",
-		description:
-			"Execution depends on repeated meetings, follow-ups, and ad-hoc patching across teams.",
-		icon: "owner",
-	},
-	{
-		title: "Automation before structure",
-		description:
-			"AI or workflow tooling is being scoped before authority, ownership, and decision logic are stable.",
-		icon: "tool",
-	},
-	{
-		title: "Complexity outpacing structure",
-		description:
-			"Growth is adding complexity faster than the current operating structure can absorb it.",
-		icon: "loop",
-	},
+	{ title: "You can't quite name what's wrong", desc: "Something is off across work, life, money, relationships — but you can't put it into one sentence." },
+	{ title: "Work and life keep bleeding into each other", desc: "A business decision affects the family. A personal shift derails the operation. They refuse to stay separate." },
+	{ title: "You keep looping the same pattern", desc: "The same kind of conflict. The same role you end up playing. You don't know why it keeps returning." },
+	{ title: "The system runs — but something is wrong", desc: "Authority, workflow, and decisions look fine on paper. In practice, things keep stalling." },
+	{ title: "You need to decide soon but can't see clearly", desc: "A major move is coming and you need to read the actual situation, not the story you're telling about it." },
+	{ title: "Your body keeps going, but something is gone", desc: "You've tolerated something so long it became invisible. You still function, but the aliveness has thinned out." },
 ];
-
-const sprint = {
-	kicker: "Where to start",
-	title: "Problem Mapping Session",
-	subtitle:
-		"A short session to read the actual situation, separate symptoms from causes, and identify whether to proceed with Sprint, deeper diagnosis, or a specialised engagement.",
-	badge: "Entry session",
-	cardTitle: "Problem Mapping Session",
-	meta: "90 minutes · THB 3,500 · no package upsell",
-	description:
-		"A short session to read the actual situation, separate symptoms from causes, and identify which direction is actually appropriate next.",
-	deliverables: [
-		{
-			label: "Problem Map",
-			description:
-				"A visual of what's actually causing friction, separated from surface symptoms.",
-		},
-		{
-			label: "Direction Reading",
-			description:
-				"Which service line, sub-service, or no engagement is appropriate next.",
-		},
-		{
-			label: "Honest Caveat",
-			description:
-				"If structural work isn't the right move yet, we'll say so directly.",
-		},
-	],
-	primaryCta: { url: "/en/contact", label: "Book Problem Mapping Session" },
-	secondaryCta: { url: "/en/diagnosis", label: "Browse services" },
-	caveat:
-		"This is the entry session. Deeper structural diagnosis happens separately, scoped to the operating condition uncovered here.",
-};
-
-const pillars = services.map((s) => ({
-	label: s.title,
-	href: `/en/${s.slug}`,
-	description: s.summary,
-}));
 
 const personas = [
-	{
-		title: "Founders & CEOs",
-		description:
-			"Leading the company but stuck holding decisions that should be distributed structurally.",
-	},
-	{
-		title: "Operators & COOs",
-		description:
-			"Running the system but constantly correcting it manually across teams.",
-	},
-	{
-		title: "Heads of Strategy",
-		description:
-			"Asked to choose between automation, restructuring, or another transformation programme.",
-	},
-	{
-		title: "Investors & Boards",
-		description:
-			"Reading whether a portfolio company's structure can hold under the next stage of scale.",
-	},
+	{ title: "Founders & operators", desc: "Carrying decisions that should be structural, not personal." },
+	{ title: "People in life transitions", desc: "Career, relationship, or identity shifts that resist easy naming." },
+	{ title: "Leaders facing recurring problems", desc: "Same friction, different names. The structure underneath hasn't moved." },
+	{ title: "Anyone reading a stuck pattern", desc: "Personal or professional — you want to see clearly before deciding what to change." },
 ];
 
-const steps = [
-	{
-		step_number: 1,
-		title: "Read the situation",
-		description:
-			"Surface what's actually happening across authority, workflow, and decision flow — not just the reported symptoms.",
-	},
-	{
-		step_number: 2,
-		title: "Choose the direction",
-		description:
-			"Decide whether the right next move is Sprint, deeper diagnosis, intervention, or no engagement at all.",
-	},
-	{
-		step_number: 3,
-		title: "Execute structurally",
-		description:
-			"Redesign, automate, govern, or intervene — only once the structural condition is clear enough to support it.",
-	},
+const families = [
+	{ num: "01", tag: "Gateway",   name: "Soul Pattern Reading",         desc: "Reading life patterns through cards and intuition — catching what doesn't yet have language.", price: "฿200–700",     href: "/en/reading" },
+	{ num: "02", tag: "Signature", name: "Life-Business Hybrid Coaching", desc: "For when life and work refuse to separate — and both need clarity at the same time.",          price: "฿4,500 intake", href: "/en/hybrid-coaching" },
+	{ num: "03", tag: "Diagnosis", name: "Problem Mapping / Diagnosis",   desc: "Reading the actual business situation — separating symptoms from causes and routing next steps.", price: "฿3,500 entry",  href: "/en/contact" },
+	{ num: "04", tag: "Action",    name: "Structural Engagement",          desc: "Helping you see and organise work more clearly — workflow, people systems, and decisions.",       price: "Quoted",        href: "/en/diagnosis" },
 ];
 
-const finalCta = {
-	headline: "Start with the present structural condition.",
-	body: "Bring the current friction, authority problem, or transformation pressure into a diagnostic conversation. We can determine the right entry point from there.",
-	cta_label: "Request Structural Diagnostic",
-	cta_url: "/en/contact",
-	meta: "90 minutes · THB 3,500 · honest read",
-};
-
-const homepageStructuredData = {
+const structuredData = {
 	"@context": "https://schema.org",
-	"@type": "ItemList",
-	name: `${SITE_NAME} services`,
-	itemListElement: services.map((service, index) => ({
-		"@type": "ListItem",
-		position: index + 1,
-		url: absoluteUrl(`/en/${service.slug}`),
-		name: service.title,
-		description: service.summary,
-	})),
+	"@type": "WebPage",
+	name: "SE Ocean",
+	url: absoluteUrl("/en/"),
+	inLanguage: "en",
 };
 ---
 
 <Base
-	title="Structural Design, Automation Readiness and Governance"
-	description="SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before transformation, automation, or scale."
-	structuredData={homepageStructuredData}
+	lang="en"
+	title="SE Ocean — Structural advisor for life, systems, and decisions"
+	description="SE Ocean helps you see structure clearly — workflow, people systems, decisions, and the problems not yet named — arranged into something you can actually act on."
+	structuredData={structuredData}
 >
-	{/* Section 1: Hero — same shell + DiagnosticMotion as TH. */}
 	<section class="home-hero section">
-		<div class="container hero-shell">
-			<div class="hero-copy">
-				<div class="hero-eyebrow">
-					<span class="hero-eyebrow-dot" aria-hidden="true"></span>
-					<span>Structural Examination Ocean</span>
-				</div>
+		<div class="container">
+			<div class="hero-anatomy">
+				<p class="eyebrow eyebrow-indigo">
+					<span class="eyebrow-sq" aria-hidden="true"></span>
+					Structural advisor
+				</p>
 				<h1 class="hero-h1">
-					<span class="hero-h1-line">See the real problem</span>
-					<span class="hero-h1-line">before committing to{" "}
-						<span class="hero-h1-accent">structural work</span>
-					</span>
+					Reading structure across<br />
+					<em>life, systems, and decisions</em>
 				</h1>
 				<p class="hero-lede">
-					SE Ocean separates symptoms from causes, reads the direction of the
-					problem, then decides whether to start with a short session, a Sprint,
-					or a deeper structural engagement.
+					SE Ocean helps you see more clearly — workflow, people systems, decisions,
+					and the problems not yet named — and arranges clarity into something you
+					can actually act on. Working with intuition, analysis, and structural design.
 				</p>
-				<div class="hero-actions">
-					<a href="/en/contact" class="btn btn-primary btn-lg">Book Problem Mapping Session →</a>
-					<a href="#services" class="btn btn-secondary btn-lg">See all services</a>
+				<div class="hero-cta-cluster">
+					<a href="/en/hybrid-coaching" class="btn btn-primary btn-lg">Hybrid Coaching →</a>
+					<a href="/en/reading" class="btn btn-secondary btn-lg">Soul Pattern Reading</a>
 				</div>
-			</div>
-			<div class="hero-visual">
-				<DiagnosticMotion />
+				<p class="hero-foot">
+					<span class="hero-foot-mark">—</span>
+					Parit Ritchai · Authority Director · Built on the Paritsea framework
+				</p>
 			</div>
 		</div>
 	</section>
 
-	{/* Section 2: Signals — same pattern as TH. */}
+	<section class="families-section section" id="services">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Services</p>
+				<h2>Four forms of work, one approach</h2>
+				<p>All four use Intuition × Analysis × Strategy — they differ in scope, depth, and what's delivered.</p>
+			</div>
+			<div class="families-grid">
+				{families.map((f) => (
+					<a href={f.href} class="family-card">
+						<div class="family-head">
+							<span class="family-num">{f.num}</span>
+							<span class="family-tag">{f.tag}</span>
+						</div>
+						<h3 class="family-name">{f.name}</h3>
+						<p class="family-desc">{f.desc}</p>
+						<div class="family-foot">
+							<span class="family-price">{f.price}</span>
+							<span class="family-arrow" aria-hidden="true">→</span>
+						</div>
+					</a>
+				))}
+			</div>
+			<div class="families-payment-note">
+				<p>
+					<strong>Payment:</strong> Book via Cal.com, then transfer to the company KBank account 179-1-34399-9 (SE Ocean Co., Ltd.) and upload your slip to confirm. ·
+					<a href="/booking/confirm?lang=en">Go to payment page →</a>
+				</p>
+			</div>
+		</div>
+	</section>
+
 	<section class="signals-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow-label">Signals</p>
-				<h2>Does this match what you're seeing right now?</h2>
-				<p>
-					If even one of these is true, the question may not be "what to add"
-					but "what to see more clearly."
-				</p>
+				<p class="eyebrow">Signals</p>
+				<h2>If any of these are in your head — this is what SE Ocean works on</h2>
 			</div>
 			<div class="signals-grid">
-				{signals.map((signal) => (
-					<SignalCard
-						title={signal.title}
-						description={signal.description}
-						icon={signal.icon}
-					/>
-				))}
-			</div>
-		</div>
-	</section>
-
-	{/* Section 3: Problem Mapping Session — entry offer card. */}
-	<section class="offer-section section" aria-labelledby="sprint-section-heading">
-		<div class="container">
-			<div class="section-heading">
-				<p class="eyebrow-label">{sprint.kicker}</p>
-				<h2 id="sprint-section-heading">{sprint.title}</h2>
-				<p>{sprint.subtitle}</p>
-			</div>
-
-			<article class="sprint-card" aria-labelledby="sprint-card-heading">
-				<div class="sprint-info">
-					<span class="offer-badge">{sprint.badge}</span>
-					<h3 id="sprint-card-heading" class="offer-name">
-						{sprint.cardTitle}
-					</h3>
-					<p class="offer-meta">{sprint.meta}</p>
-					<p class="offer-desc">{sprint.description}</p>
-					<div class="sprint-actions">
-						<a href={sprint.primaryCta.url} class="btn btn-primary">
-							{sprint.primaryCta.label} →
-						</a>
-						<a href={sprint.secondaryCta.url} class="btn btn-secondary">
-							{sprint.secondaryCta.label}
-						</a>
+				{signals.map((s) => (
+					<div class="signal-card">
+						<p class="signal-title">{s.title}</p>
+						<p class="signal-desc">{s.desc}</p>
 					</div>
-				</div>
-				<ul class="offer-deliverables">
-					{sprint.deliverables.map((d) => (
-						<li class="offer-deliverable">
-							<span class="offer-check" aria-hidden="true">
-								<svg viewBox="0 0 16 16" fill="none">
-									<path
-										d="M3.5 8.5l3 3 6-7"
-										stroke="currentColor"
-										stroke-width="1.6"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-									/>
-								</svg>
-							</span>
-							<span class="offer-deliverable-text">
-								<strong>{d.label}</strong>
-								<span>{d.description}</span>
-							</span>
-						</li>
-					))}
-				</ul>
-			</article>
-
-			<p class="sprint-caveat">
-				<span class="sprint-caveat-mark" aria-hidden="true">·</span>
-				{sprint.caveat}
-			</p>
-		</div>
-	</section>
-
-	{/* Section 4: Service pillars — 5 services as a vertical pillar list. */}
-	<section id="services" class="services-section section" aria-labelledby="services-heading">
-		<div class="container">
-			<div class="section-heading services-heading">
-				<p class="eyebrow-label">Possible next directions</p>
-				<h2 id="services-heading">After the first session, where the work goes next</h2>
-				<p>
-					Once the first read is in place, the work may become a Sprint with
-					tighter scope, a deeper structural diagnosis, or a specialised
-					engagement that fits the operating reality.
-				</p>
-			</div>
-
-			<nav class="pillar-list" aria-labelledby="services-heading">
-				{pillars.map((pillar, i) => (
-					<a href={pillar.href} class="pillar-item">
-						<span class="pillar-rail" aria-hidden="true"></span>
-						<span class="pillar-index" aria-hidden="true">
-							{String(i + 1).padStart(2, "0")}
-						</span>
-						<span class="pillar-label">{pillar.label}</span>
-						<span class="pillar-sub">{pillar.description}</span>
-						<span class="pillar-arrow" aria-hidden="true">→</span>
-					</a>
 				))}
-			</nav>
-
-			<aside class="services-note" aria-label="How to start">
-				<p class="services-note-text">
-					<span class="services-note-mark" aria-hidden="true">·</span>
-					Not sure which one is right? Start with a Problem Mapping Session and
-					we'll read the situation before recommending a direction.
-				</p>
-				<a href="/en/contact" class="services-note-link">
-					Book Mapping Session
-					<span aria-hidden="true">→</span>
-				</a>
-			</aside>
+			</div>
 		</div>
 	</section>
 
-	{/* Section 5: Fit — who this is for. */}
-	<section id="fit" class="fit-section section">
+	<section class="personas-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow-label">Who this is for</p>
-				<h2>People who want to see clearly before committing to a big move</h2>
+				<p class="eyebrow">Who this is for</p>
+				<h2>People who need both an accurate read and direction they can act on</h2>
 			</div>
 			<div class="personas-grid">
-				{personas.map((persona) => (
-					<article class="persona-card">
-						<h3>{persona.title}</h3>
-						<p>{persona.description}</p>
-					</article>
+				{personas.map((p) => (
+					<div class="persona-card">
+						<h3>{p.title}</h3>
+						<p>{p.desc}</p>
+					</div>
 				))}
 			</div>
 		</div>
 	</section>
 
-	{/* Section 6: Process — 3 steps from first call to executable plan. */}
-	<section id="process" class="process-section section">
-		<div class="container">
-			<div class="section-heading">
-				<p class="eyebrow-label">Process</p>
-				<h2>Three steps,<br />from first conversation to actionable plan</h2>
+	<section class="about-strip section">
+		<div class="container about-strip-grid">
+			<div class="about-strip-copy">
+				<p class="eyebrow eyebrow-indigo">Behind SE Ocean</p>
+				<h2>SE Ocean is built on the Paritsea framework</h2>
+				<p>
+					<strong>Paritsea</strong> is the philosophy core — non-monetised, so it cannot be bent by commercial pressure. ·
+					<strong>SE Ocean</strong> turns the same framework into purchasable services with clear scope, price, and deliverables —
+					held by <em>Parit Ritchai · Authority Director</em>.
+				</p>
+				<a href="/en/about" class="link-arrow">Read more about SE Ocean</a>
 			</div>
-			<div class="steps-grid">
-				{steps.map((step) => (
-					<StepCard
-						stepNumber={step.step_number}
-						title={step.title}
-						description={step.description}
-					/>
-				))}
+			<div class="about-strip-links">
+				<a href="/en/reading" class="strip-link">
+					<span class="strip-link-tag">Gateway</span>
+					Soul Pattern Reading
+					<span class="strip-link-price">฿200–700</span>
+				</a>
+				<a href="/en/hybrid-coaching" class="strip-link strip-link-featured">
+					<span class="strip-link-tag">Signature</span>
+					Hybrid Coaching
+					<span class="strip-link-price">฿4,500 intake</span>
+				</a>
+				<a href="/en/contact" class="strip-link">
+					<span class="strip-link-tag">Business</span>
+					Problem Mapping
+					<span class="strip-link-price">฿3,500</span>
+				</a>
+				<a href="/en/diagnosis" class="strip-link">
+					<span class="strip-link-tag">Deep</span>
+					Structural Engagement
+					<span class="strip-link-price">Quoted</span>
+				</a>
 			</div>
 		</div>
 	</section>
 
-	{/* Section 7: Final CTA. */}
-	<section class="final-cta-wrap section">
+	<section class="home-cta section">
 		<div class="container">
-			<CtaSection
-				headline={finalCta.headline}
-				body={finalCta.body}
-				ctaLabel={finalCta.cta_label}
-				ctaUrl={finalCta.cta_url}
-				meta={finalCta.meta}
-			/>
+			<div class="home-cta-inner">
+				<h2>Not sure where to start?</h2>
+				<p>Begin with the entry that matches your actual situation — then we'll see where to go from there.</p>
+				<div class="home-cta-actions">
+					<a href="/en/reading" class="btn btn-primary btn-lg">Soul Pattern Reading ฿200 →</a>
+					<a href="/en/about" class="btn btn-secondary btn-lg">Learn about SE Ocean</a>
+				</div>
+			</div>
 		</div>
 	</section>
 </Base>
 
 <style>
-	/* ─────────────────────────────────────────────────────────────────────
-	   Styles mirror src/pages/index.astro (TH homepage). When updating one
-	   page's section visual style, update the other to keep parity.
-	   ───────────────────────────────────────────────────────────────────── */
-
-	.home-hero {
-		padding-top: clamp(3.25rem, 7vw, 5.75rem);
-		padding-bottom: clamp(3.25rem, 7vw, 5.75rem);
-	}
-
-	.hero-shell {
-		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-		gap: clamp(2.5rem, 5vw, 4.5rem);
-		align-items: center;
-	}
-
-	.hero-copy {
-		display: grid;
-		gap: 1.25rem;
-		align-content: start;
-	}
-
-	.hero-eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
-		padding: 0.4rem 0.85rem;
-		background: var(--cyan-soft);
-		color: var(--cyan);
-		border-radius: 999px;
-		font-size: 0.78rem;
-		font-weight: 500;
-		width: fit-content;
-	}
-
-	.hero-eyebrow-dot {
-		width: 0.4rem;
-		height: 0.4rem;
-		border-radius: 999px;
-		background: var(--cyan);
-	}
-
-	.hero-h1 {
-		font-size: clamp(2.25rem, 5vw, 3.375rem);
-		line-height: 1.05;
-		letter-spacing: -0.018em;
-		font-weight: 500;
-		margin: 0;
-	}
-
-	.hero-h1-line {
-		display: block;
-		margin-block: 0;
-	}
-
-	.hero-h1-accent {
-		background: var(--gradient-brand);
-		-webkit-background-clip: text;
-		background-clip: text;
-		color: transparent;
-		white-space: nowrap;
-	}
-
-	.hero-lede {
-		font-size: var(--text-body-lg);
-		font-weight: 300;
-		line-height: 1.70;
-		color: var(--ink-2);
-		max-width: 32rem;
-		margin: 0;
-	}
-
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 0.4rem;
-	}
-
-	.hero-visual {
-		min-width: 0;
-		position: relative;
-		-webkit-mask-image: radial-gradient(
-			ellipse at center,
-			#000 62%,
-			rgba(0, 0, 0, 0.85) 82%,
-			rgba(0, 0, 0, 0) 100%
-		);
-		mask-image: radial-gradient(
-			ellipse at center,
-			#000 62%,
-			rgba(0, 0, 0, 0.85) 82%,
-			rgba(0, 0, 0, 0) 100%
-		);
-	}
-
-	.section-heading {
-		max-width: 38rem;
-		margin: 0 auto clamp(2rem, 4vw, 3rem);
-		text-align: center;
-		display: grid;
-		gap: 0.85rem;
-	}
-
-	.section-heading h2 {
-		margin: 0;
-	}
-
-	.section-heading p:last-child {
-		color: var(--ink-2);
-		font-size: 1rem;
-		line-height: 1.7;
-		margin: 0;
-	}
-
-	.eyebrow-label {
-		font-size: 0.82rem;
-		font-weight: 500;
-		color: var(--cyan);
-		margin: 0;
-	}
-
-	.signals-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-		gap: 1rem;
-	}
-
-	@media (min-width: 760px) {
-		.signals-grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
-
-	/* Sprint card — entry session offer. */
-	.sprint-card {
-		background: var(--paper);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
-		box-shadow: var(--shadow-card);
-		padding: clamp(1.75rem, 4vw, 3rem);
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: clamp(2rem, 4vw, 3rem);
-	}
-
-	.sprint-info {
-		display: grid;
-		gap: 0.85rem;
-		align-content: start;
-	}
-
-	.offer-badge {
-		display: inline-block;
-		padding: 0.3rem 0.7rem;
-		background: var(--cyan-soft);
-		color: var(--cyan);
-		border-radius: 999px;
-		font-size: 0.74rem;
-		font-weight: 500;
-		width: fit-content;
-	}
-
-	.offer-name {
-		font-size: 1.5rem;
-		line-height: 1.3;
-		margin: 0;
-	}
-
-	.offer-meta {
-		font-size: 0.92rem;
-		color: var(--ink-3);
-		margin: 0;
-	}
-
-	.offer-desc {
-		font-size: 0.98rem;
-		color: var(--ink-2);
-		line-height: 1.7;
-		margin: 0;
-	}
-
-	.sprint-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin-top: 0.5rem;
-	}
-
-	.offer-deliverables {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 1rem;
-	}
-
-	.offer-deliverable {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.85rem;
-		align-items: start;
-	}
-
-	.offer-check {
-		width: 1.5rem;
-		height: 1.5rem;
-		border-radius: 999px;
-		background: var(--gradient-brand);
-		color: var(--paper);
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-	}
-
-	.offer-check svg {
-		width: 0.9rem;
-		height: 0.9rem;
-	}
-
-	.offer-deliverable-text {
-		display: grid;
-		gap: 0.2rem;
-	}
-
-	.offer-deliverable-text strong {
-		color: var(--ink-1);
-		font-weight: 500;
-	}
-
-	.offer-deliverable-text span {
-		color: var(--ink-2);
-		font-size: 0.92rem;
-		line-height: 1.6;
-	}
-
-	.sprint-caveat {
-		max-width: 56rem;
-		margin: clamp(1.25rem, 2vw, 1.75rem) auto 0;
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.5rem;
-		padding: 0 clamp(0.25rem, 1vw, 0.5rem);
-		font-size: 0.85rem;
-		color: var(--ink-3);
-		line-height: 1.75;
-	}
-
-	.sprint-caveat-mark {
-		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-		color: var(--cyan);
-		opacity: 0.85;
-		line-height: 1.75;
-	}
-
-	/* Services section — 5 pillars as a vertical list. */
-	.services-section {
-		background: var(--paper-2);
-		scroll-margin-top: 5rem;
-	}
-
-	.services-heading {
-		max-width: 42rem;
-	}
-
-	.pillar-list {
-		max-width: 56rem;
-		margin: 0 auto;
-		display: grid;
-		gap: 0;
-		background: var(--paper);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
-		overflow: hidden;
-	}
-
-	.pillar-item {
-		position: relative;
-		display: grid;
-		grid-template-columns: auto 1fr auto;
-		grid-template-rows: auto auto;
-		column-gap: clamp(1rem, 2.5vw, 1.5rem);
-		padding: 1.05rem clamp(1.25rem, 3vw, 1.75rem);
-		text-decoration: none;
-		transition: background-color var(--transition-fast);
-	}
-
-	.pillar-item + .pillar-item {
-		border-top: 0.5px solid var(--line);
-	}
-
-	.pillar-item:hover {
-		background: var(--paper-2);
-	}
-
-	.pillar-rail {
-		position: absolute;
-		left: 0;
-		top: 0;
-		bottom: 0;
-		width: 2px;
-		background: transparent;
-		transition: background-color var(--transition-fast);
-	}
-
-	.pillar-item:hover .pillar-rail {
-		background: var(--cyan);
-	}
-
-	.pillar-index {
-		grid-column: 1;
-		grid-row: 1 / 3;
-		align-self: center;
-		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-		font-size: 0.72rem;
-		font-weight: 500;
-		letter-spacing: 0.04em;
-		color: var(--ink-3);
-		min-width: 1.6rem;
-		transition: color var(--transition-fast);
-	}
-
-	.pillar-label {
-		grid-column: 2;
-		grid-row: 1;
-		font-size: 1rem;
-		font-weight: 500;
-		color: var(--ink-1);
-		line-height: 1.4;
-		transition: color var(--transition-fast);
-	}
-
-	.pillar-sub {
-		grid-column: 2;
-		grid-row: 2;
-		font-size: 0.83rem;
-		color: var(--ink-3);
-		margin-top: 0.25rem;
-		line-height: 1.6;
-	}
-
-	.pillar-arrow {
-		grid-column: 3;
-		grid-row: 1 / 3;
-		align-self: center;
-		font-size: 0.95rem;
-		color: var(--ink-3);
-		transition:
-			transform var(--transition-fast),
-			color var(--transition-fast);
-	}
-
-	.pillar-item:hover .pillar-label,
-	.pillar-item:hover .pillar-index {
-		color: var(--cyan);
-	}
-
-	.pillar-item:hover .pillar-arrow {
-		transform: translateX(3px);
-		color: var(--ink-1);
-	}
-
-	.pillar-item:focus-visible {
-		outline: 2px solid var(--cyan);
-		outline-offset: -2px;
-	}
-
-	.services-note {
-		max-width: 56rem;
-		margin: clamp(1rem, 2vw, 1.5rem) auto 0;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 0.85rem 1.25rem;
-		padding: 0.85rem clamp(1rem, 2.5vw, 1.4rem);
-		background: rgba(0, 0, 0, 0.02);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-md);
-	}
-
-	.services-note-text {
-		flex: 1 1 22rem;
-		min-width: 0;
-		margin: 0;
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.55rem;
-		align-items: baseline;
-		font-size: 0.86rem;
-		color: var(--ink-2);
-		line-height: 1.7;
-	}
-
-	.services-note-mark {
-		font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace);
-		color: var(--cyan);
-		opacity: 0.85;
-		line-height: 1;
-	}
-
-	.services-note-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.4rem;
-		flex-shrink: 0;
-		padding: 0.35rem 0;
-		font-size: 0.86rem;
-		font-weight: 500;
-		color: var(--ink-1);
-		border-bottom: 1px solid var(--line);
-		transition:
-			color var(--transition-fast),
-			border-color var(--transition-fast),
-			gap var(--transition-fast);
-	}
-
-	.services-note-link:hover {
-		color: var(--cyan);
-		border-color: var(--cyan);
-		gap: 0.55rem;
-	}
-
-	/* Personas grid. */
-	.personas-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 1rem;
-	}
-
-	@media (min-width: 880px) {
-		.personas-grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-	}
-
-	.persona-card {
-		background: var(--paper);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-lg);
-		padding: 1.4rem 1.4rem 1.5rem;
-		display: grid;
-		gap: 0.6rem;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast),
-			transform var(--transition-fast);
-	}
-
-	.persona-card:hover {
-		border-color: var(--cyan);
-		box-shadow: var(--shadow-card-hover);
-		transform: translateY(-2px);
-	}
-
-	.persona-card h3 {
-		font-size: 0.98rem;
-		line-height: 1.4;
-		margin: 0;
-	}
-
-	.persona-card p {
-		font-size: 0.9rem;
-		color: var(--ink-2);
-		line-height: 1.6;
-		margin: 0;
-	}
-
-	/* Process steps. */
-	.steps-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-		gap: 1rem;
-	}
-
-	@media (min-width: 760px) {
-		.steps-grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
-	}
-
-	/* Responsive. */
+	.home-hero { padding-top: clamp(4rem, 8vw, 7rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); background: var(--paper); }
+	.eyebrow-indigo { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--accent-indigo); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; }
+	.eyebrow-sq { display: inline-block; width: 0.45rem; height: 0.45rem; background: var(--accent-indigo); opacity: 0.8; flex-shrink: 0; }
+	.families-section { background: var(--paper-2); }
+	.families-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+	.family-card { display: grid; gap: 0.85rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; text-decoration: none; color: inherit; align-content: start; transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast); }
+	.family-card:hover { border-color: var(--accent-indigo); transform: translateY(-3px); box-shadow: var(--shadow-card-hover); }
+	.family-head { display: flex; align-items: center; gap: 0.75rem; }
+	.family-num { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; color: var(--accent-indigo); }
+	.family-tag { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding: 0.2rem 0.5rem; border: 1px solid var(--line); border-radius: 999px; }
+	.family-name { font-size: 1.2rem; font-weight: 500; margin: 0; line-height: 1.3; color: var(--ink-1); }
+	.family-desc { font-size: 0.92rem; color: var(--ink-2); line-height: 1.7; margin: 0; }
+	.family-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 0.75rem; border-top: 1px solid var(--line); margin-top: 0.25rem; }
+	.family-price { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-indigo); font-weight: 500; }
+	.family-arrow { color: var(--ink-3); transition: transform var(--transition-fast), color var(--transition-fast); }
+	.family-card:hover .family-arrow { transform: translateX(4px); color: var(--accent-indigo); }
+	.families-payment-note { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent-indigo); border-radius: var(--radius-md); font-size: 0.88rem; color: var(--ink-2); line-height: 1.8; }
+	.families-payment-note p { margin: 0; }
+	.families-payment-note strong { color: var(--ink-1); font-weight: 500; }
+	.families-payment-note a { color: var(--accent-indigo); border-bottom: 1px solid var(--accent-indigo-soft); }
+	.families-payment-note a:hover { border-color: var(--accent-indigo); }
+	.signals-section { background: var(--paper); }
+	.signals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+	@media (min-width: 880px) { .signals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	.signal-card { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.4rem; display: grid; gap: 0.5rem; transition: border-color var(--transition-fast), transform var(--transition-fast); }
+	.signal-card:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
+	.signal-title { font-size: 0.98rem; font-weight: 500; color: var(--ink-1); margin: 0; }
+	.signal-desc  { font-size: 0.88rem; color: var(--ink-2); line-height: 1.65; margin: 0; }
+	.personas-section { background: var(--paper-2); }
+	.personas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+	@media (min-width: 880px) { .personas-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+	.persona-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.4rem; display: grid; gap: 0.5rem; transition: border-color var(--transition-fast), transform var(--transition-fast); }
+	.persona-card:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
+	.persona-card h3 { font-size: 0.98rem; margin: 0; }
+	.persona-card p  { font-size: 0.88rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
+	.about-strip { background: var(--paper); border-top: 1px solid var(--line); }
+	.about-strip-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+	.about-strip-copy h2 { font-size: clamp(1.4rem, 2.8vw, 2rem); margin: 0.75rem 0 1rem; }
+	.about-strip-copy p { color: var(--ink-2); line-height: 1.75; margin: 0 0 1rem; }
+	.about-strip-copy strong { color: var(--accent-indigo); font-weight: 500; }
+	.about-strip-copy em { color: var(--accent-indigo); font-style: normal; font-weight: 500; }
+	.about-strip-links { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+	.strip-link { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); color: var(--ink-1); font-size: 0.92rem; font-weight: 500; transition: background var(--transition-fast), color var(--transition-fast), padding-left var(--transition-fast); }
+	.strip-link:last-child { border-bottom: none; }
+	.strip-link:hover { background: var(--paper-2); padding-left: 1.35rem; color: var(--accent-indigo); }
+	.strip-link-featured { background: var(--accent-indigo-soft); border-left: 3px solid var(--accent-indigo); }
+	.strip-link-featured:hover { background: var(--accent-indigo-soft); }
+	.strip-link-tag { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); padding: 0.15rem 0.4rem; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+	.strip-link-featured .strip-link-tag { border-color: var(--accent-indigo); color: var(--accent-indigo); }
+	.strip-link-price { font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-3); white-space: nowrap; }
+	.strip-link-featured .strip-link-price { color: var(--accent-indigo); }
+	.home-cta { background: var(--paper-2); }
+	.home-cta-inner { max-width: 36rem; margin: 0 auto; text-align: center; display: grid; gap: 1.25rem; }
+	.home-cta-inner h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 0; }
+	.home-cta-inner > p { color: var(--ink-2); margin: 0; line-height: 1.75; }
+	.home-cta-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
 	@media (max-width: 880px) {
-		.hero-shell {
-			grid-template-columns: 1fr;
-		}
-
-		.hero-visual {
-			max-width: 32rem;
-			margin: 0 auto;
-		}
-
-		.sprint-card {
-			grid-template-columns: 1fr;
-		}
+		.families-grid { grid-template-columns: 1fr; }
+		.about-strip-grid { grid-template-columns: 1fr; }
 	}
 </style>

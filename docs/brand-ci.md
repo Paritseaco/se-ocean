@@ -1,8 +1,23 @@
 # SE Ocean — Brand CI Reference
 
 > Source of truth for all design decisions on seocean.co.th.  
-> Generated from the 25-slide Brand CI document (May 2026).  
+> **Active palette: Quiet-Depth v2 (adopted May 2026)** — see §1 below.  
+> Original cyan/teal system is SUPERSEDED — do not use.  
 > **When designing or coding any page — TH or EN — follow this file.**
+
+---
+
+## ⚠️ Palette Migration Note (May 2026)
+
+The original Brand CI used a cyan/teal accent system (`--cyan: #00B8D9`, `--cyan-bright: #27D4F0`, `--indigo: #0D7C8C`). This has been **replaced** with the **Quiet-Depth v2** palette below. Any reference to the old cyan tokens in legacy code should be migrated.
+
+**Old tokens (DEPRECATED — do not use):**
+- `--cyan`, `--cyan-bright`, `--cyan-soft` → replaced by `--accent-indigo`, `--accent-indigo-soft`
+- `--indigo`, `--indigo-deep`, `--indigo-soft` → replaced by new indigo tokens
+- `--paper-dark: #0A1628` → replaced by `--paper-dark: #1A1410` (warm dark)
+- `--ink-1: #0F2340` (cold blue-black) → replaced by `--ink-1: #1A1410` (warm brown-black)
+
+**Service architecture (v2):** 4 families — Soul Pattern Reading · Life-Business Hybrid Coaching · Problem Mapping · Structural Engagement. The old 3-level L1/L2/L3 (Reading → Translating Insight → Action) is retired.
 
 ---
 
@@ -27,23 +42,34 @@
 | `--paper-3` | `#EEF2F8` | Card tint, table rows |
 | `--paper-dark` | `#0A1628` | Dark section background |
 
-### Brand Accent — Cyan / Teal
+### Brand Accent — Quiet-Depth v2 (CURRENT)
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--cyan` | `#00B8D9` | Links, interactive, badges |
-| `--cyan-bright` | `#27D4F0` | Hero highlights, logo mark |
-| `--cyan-soft` | `#E3F8FC` | Tinted background, tag chips |
-| `--indigo` | `#0D7C8C` | Depth accent, icons |
-| `--indigo-deep` | `#075968` | Darkest teal, borders on dark |
-| `--indigo-soft` | `#E0F4F7` | Soft teal background |
+| `--accent-indigo` | `#2E3A6B` | Primary accent — links, interactive, logo mark |
+| `--accent-indigo-deep` | `#1E2A55` | Darkest indigo — hover states, borders on dark |
+| `--accent-indigo-soft` | `#E8EBF5` | Soft indigo background, tag chips |
+| `--accent-amber` | `#C99845` | Detail accent — price badges, highlights, logo mark |
+| `--accent-amber-soft` | `#F7F0DC` | Soft amber background |
+| `--accent-warm` | `#8B6A3E` | Warm brown accent, secondary labels |
+
+### ~~Brand Accent — Cyan / Teal (SUPERSEDED — do not use)~~
+
+| ~~Token~~ | ~~Hex~~ | ~~Replaced by~~ |
+|-------|-----|-------|
+| ~~`--cyan`~~ | ~~`#00B8D9`~~ | `--accent-indigo` |
+| ~~`--cyan-bright`~~ | ~~`#27D4F0`~~ | `--accent-indigo` |
+| ~~`--cyan-soft`~~ | ~~`#E3F8FC`~~ | `--accent-indigo-soft` |
+| ~~`--indigo`~~ | ~~`#0D7C8C`~~ | `--accent-indigo` |
+| ~~`--indigo-deep`~~ | ~~`#075968`~~ | `--accent-indigo-deep` |
+| ~~`--indigo-soft`~~ | ~~`#E0F4F7`~~ | `--accent-indigo-soft` |
 
 ### Lines & Borders
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--line` | `#E3E8F0` | Default border |
-| `--line-soft` | `#EEF2F8` | Subtle divider |
+| `--line` | `#E8E2D9` | Default border (warm) |
+| `--line-soft` | `#F0EBE3` | Subtle divider |
 | `--line-on-dark` | `rgba(255,255,255,0.12)` | Border on dark background |
 
 ### Semantic
@@ -58,17 +84,20 @@
 ### Gradients
 
 ```css
-/* Brand signature — teal to cyan */
---gradient-brand: linear-gradient(135deg, #0D7C8C 0%, #27D4F0 100%);
+/* Brand signature — indigo to amber (Quiet-Depth v2) */
+--gradient-brand: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-amber) 100%);
 /* Dark section */
---gradient-dark: linear-gradient(135deg, #0A1628 0%, #0F2340 100%);
+--gradient-dark: linear-gradient(135deg, #1A1410 0%, #2A2018 100%);
 ```
 
 ### Do / Don't
-- **Do:** Use `--cyan-bright` (#27D4F0) as the primary hero accent
-- **Do:** Use `--indigo` (#0D7C8C) as the depth/supporting teal
-- **Don't:** Use purple (#635bff) — removed from brand
-- **Don't:** Mix cyan with unrelated colors — keep the teal-cyan family cohesive
+- **Do:** Use `--accent-indigo` (#2E3A6B) as the primary interactive accent
+- **Do:** Use `--accent-amber` (#C99845) as the detail/warm accent (pricing, highlights)
+- **Do:** Use `--paper: #FAF8F3` (warm off-white) as the base background
+- **Do:** Use `--ink-1: #1A1410` (warm brown-black) for primary text
+- **Don't:** Use cyan (#00B8D9, #27D4F0) — superseded palette
+- **Don't:** Use cold blue-black (#0F2340) for text — use warm `--ink-1` instead
+- **Don't:** Use pure white (#FFFFFF) as page background — use `--paper` instead
 
 ---
 
@@ -80,12 +109,14 @@
 |-----|------|------|
 | `--font-th` | `Noto Sans Thai` | Thai body + headings |
 | `--font-en` | `IBM Plex Sans` | EN body + headings |
-| `--font-serif` | `IBM Plex Serif` | Editorial / pull quotes only |
+| `--font-serif` | `Cormorant Garamond` | Hero display, section openers (Quiet-Depth v2) |
 | `--font-num` | `IBM Plex Sans` (tabular) | Numbers, pricing, metrics |
 
-**Google Fonts URL:**
+> **Note:** `Cormorant Garamond` replaced `IBM Plex Serif` as the serif display font in Quiet-Depth v2. Use for hero headlines and editorial section headers only — not body copy.
+
+**Google Fonts URL (current):**
 ```
-https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap
+https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap
 ```
 
 **Font features for IBM Plex Sans:**

@@ -5,673 +5,468 @@ import { SITE_NAME, absoluteUrl } from "../lib/site";
 const startStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
-	name: `เริ่มต้นทำงานกับ ${SITE_NAME}`,
+	name: `เริ่มต้นกับ ${SITE_NAME}`,
 	url: absoluteUrl("/start"),
 	inLanguage: "th",
 	description:
-		"จุดเริ่มต้นสำหรับทุกคนที่อยากเห็นปัญหาชัดขึ้น — Problem Mapping Session หรือ Problem Clarity Sprint",
+		"จุดเริ่มต้นกับ SE Ocean — สำหรับเรื่องส่วนตัว/ชีวิต เริ่มที่ Soul Pattern Reading · สำหรับเรื่องธุรกิจ เริ่มที่ Problem Mapping Session · ทำงานต่อได้ใน 3 ระดับ Reading→Insight→Action",
 };
 ---
 
 <Base
 	lang="th"
-	title="เริ่มต้นทำงานกับ SE Ocean"
-	description="จุดเริ่มต้นทำงานกับ SE Ocean — Problem Mapping Session 90 นาที ฿3,500 หรือ Problem Clarity Sprint 7–14 วัน เริ่ม ฿25,000 เลือกได้ตามขอบเขตปัญหา"
+	title="เริ่มต้นกับ SE Ocean"
+	description="เลือกจุดเริ่มต้นที่เหมาะกับสภาพจริง — เรื่องส่วนตัวเริ่มที่ Soul Pattern Reading ฿200 · เรื่องธุรกิจเริ่มที่ Problem Mapping ฿3,500 · ทำงานต่อใน Reading → Insight → Action"
 	structuredData={startStructuredData}
 >
-
-	<!-- ── Hero: text + branch diagram ─────────────────────────── -->
+	<!-- ─── HERO ──────────────────────────────────────────── -->
 	<section class="start-hero section">
-		<div class="container hero-grid">
-
-			<div class="hero-copy">
-				<span class="hero-eyebrow">
-					<span class="eyebrow-dot" aria-hidden="true"></span>
-					จุดเริ่มต้น
-				</span>
-				<h1 class="start-h1">เริ่มจากการ<br />อ่านปัญหา</h1>
-				<p class="hero-lede">
-					ไม่ต้องมีคำตอบก่อนมาคุย SE Ocean จะช่วยอ่านสถานการณ์ร่วมกัน
-					แยกอาการออกจากสาเหตุ และระบุว่าควรไปต่อทางไหน
-				</p>
-				<p class="hero-principle">
-					<span class="principle-label">หลักการ</span>
-					อ่านสภาพจริงก่อนเลือกวิธีทำงาน
-				</p>
-			</div>
-
-			<!-- Branch diagram: communicates "one start → two paths" -->
-			<div class="hero-diagram" aria-hidden="true">
-				<svg
-					class="branch-svg"
-					viewBox="0 0 280 340"
-					fill="none"
-					xmlns="http://www.w3.org/2000/svg"
-				>
-					<!-- Start node (you are here) -->
-					<circle class="node-start" cx="140" cy="24" r="7" fill="var(--brand)" />
-					<circle class="node-start-ring" cx="140" cy="24" r="14" stroke="var(--brand)" stroke-width="1" opacity="0.25" />
-
-					<!-- Vertical stem -->
-					<line
-						class="line-stem"
-						x1="140" y1="32"
-						x2="140" y2="110"
-						stroke="var(--ink-2)"
-						stroke-width="1.5"
-						pathLength="1"
-					/>
-
-					<!-- Branch junction dot -->
-					<circle class="node-junction" cx="140" cy="110" r="4" fill="var(--ink-3)" />
-
-					<!-- Left branch line -->
-					<path
-						class="line-branch-left"
-						d="M 140 114 L 60 190"
-						stroke="var(--ink-3)"
-						stroke-width="1.5"
-						pathLength="1"
-					/>
-					<!-- Right branch line -->
-					<path
-						class="line-branch-right"
-						d="M 140 114 L 220 190"
-						stroke="var(--ink-3)"
-						stroke-width="1.5"
-						pathLength="1"
-					/>
-
-					<!-- Left card (Mapping Session) -->
-					<rect class="card-left" x="14" y="194" width="92" height="68" rx="8"
-						fill="var(--bg-soft)" stroke="var(--ink)" stroke-width="1.5" />
-					<!-- Left card label lines -->
-					<line x1="28" y1="218" x2="92" y2="218" stroke="var(--ink-2)" stroke-width="1" opacity="0.5" class="card-detail" />
-					<line x1="28" y1="230" x2="80" y2="230" stroke="var(--ink-3)" stroke-width="1" opacity="0.35" class="card-detail" />
-					<line x1="28" y1="242" x2="86" y2="242" stroke="var(--ink-3)" stroke-width="1" opacity="0.35" class="card-detail" />
-					<!-- Left node -->
-					<circle class="node-left" cx="60" cy="194" r="5" fill="var(--ink)" />
-
-					<!-- Right card (Clarity Sprint) -->
-					<rect class="card-right" x="174" y="194" width="92" height="68" rx="8"
-						fill="white" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="5 3" />
-					<!-- Right card label lines -->
-					<line x1="188" y1="218" x2="252" y2="218" stroke="var(--ink-3)" stroke-width="1" opacity="0.4" class="card-detail" />
-					<line x1="188" y1="230" x2="240" y2="230" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="card-detail" />
-					<line x1="188" y1="242" x2="246" y2="242" stroke="var(--ink-3)" stroke-width="1" opacity="0.3" class="card-detail" />
-					<!-- Right node -->
-					<circle class="node-right" cx="220" cy="194" r="5" fill="none" stroke="var(--ink-3)" stroke-width="1.5" />
-
-					<!-- Label tags below cards -->
-					<text class="card-label" x="60" y="284" text-anchor="middle" font-size="10" fill="var(--ink-2)" font-family="inherit">Session</text>
-					<text class="card-label" x="220" y="284" text-anchor="middle" font-size="10" fill="var(--ink-3)" font-family="inherit">Sprint</text>
-
-					<!-- Continuation arrow -->
-					<line class="line-continue" x1="140" y1="296" x2="140" y2="320" stroke="var(--line)" stroke-width="1.5" pathLength="1" />
-					<text class="continue-label" x="140" y="336" text-anchor="middle" font-size="9" fill="var(--ink-3)" font-family="inherit">บริการต่อยอด</text>
-				</svg>
-			</div>
-
+		<div class="container">
+			<p class="eyebrow">จุดเริ่มต้น</p>
+			<h1 class="start-h1">
+				เริ่มจาก<br />
+				<span class="grad">การอ่านสถานการณ์จริง</span>
+			</h1>
+			<p class="start-lede">
+				ไม่ต้องมีคำตอบมาก่อน ไม่ต้องเขียน brief ที่สมบูรณ์
+				เริ่มจากการอ่านสภาพที่เป็นอยู่จริง แล้วเราจะตกลงร่วมกันว่าควรไปต่อทางไหน
+			</p>
 		</div>
 	</section>
 
-	<!-- ── Two entry option cards ───────────────────────────────── -->
-	<section class="options-section">
+	<!-- ─── TWO PATHS ─────────────────────────────────────── -->
+	<section class="paths-section section">
 		<div class="container">
-			<div class="options-grid">
+			<div class="section-heading">
+				<p class="eyebrow">เลือกตามสภาพจริง</p>
+				<h2>คุณกำลังจะอ่านเรื่องอะไรเป็นหลัก</h2>
+				<p>
+					เรื่องชีวิต/ส่วนตัว และเรื่องธุรกิจมีจุดเริ่มต้นต่างกัน
+					แต่ทั้งคู่อยู่ภายใต้กรอบเดียวกัน: Intuition × Analysis × Strategy
+				</p>
+			</div>
 
-				<!-- 01 Problem Mapping Session -->
-				<article class="option-card is-primary">
-					<header class="card-header">
-						<div class="card-header-top">
-							<span class="option-index">01</span>
-							<span class="option-badge">แนะนำสำหรับจุดเริ่มต้น</span>
-						</div>
-						<h2 class="option-title">Problem Mapping Session</h2>
-						<p class="option-price">90 นาที · ฿3,500</p>
+			<div class="paths-grid">
+				<!-- Personal track -->
+				<article class="path-card path-personal">
+					<header class="path-head">
+						<span class="path-track">Personal track</span>
+						<h3>เรื่องชีวิต ความสัมพันธ์<br />pattern ที่วนซ้ำ</h3>
 					</header>
-
-					<div class="card-body">
-						<p class="option-desc">
-							อ่านสถานการณ์ปัญหาระดับแรกร่วมกัน แยกอาการออกจากสาเหตุที่ควรตรวจต่อ
-							และระบุว่าควรไปต่อด้วย Sprint วินิจฉัยเชิงลึก หรือ engagement เฉพาะทาง
-						</p>
-
-						<div class="outcomes-block">
-							<p class="outcomes-label">สิ่งที่จะได้รับ</p>
-							<ul class="outcomes-list">
-								<li>
-									<strong>Problem Map</strong>
-									แผนที่ปัญหาระดับแรก แยกอาการออกจากสาเหตุที่ควรตรวจต่อ
-								</li>
-								<li>
-									<strong>Root Cause Hypothesis</strong>
-									สมมติฐานสาเหตุหลัก ไม่ใช่ข้อสรุปสุดท้าย
-								</li>
-								<li>
-									<strong>Recommended Next Step</strong>
-									ข้อเสนอว่าควรไปต่อทางไหนจากสิ่งที่พบ
-								</li>
-							</ul>
+					<p class="path-desc">
+						คุณรู้สึกบางอย่าง — แต่ยังพูดออกมาไม่ได้ · เจอ pattern เดิม ๆ ในชีวิต ·
+						อยากเข้าใจสถานการณ์ก่อนตัดสินใจครั้งสำคัญ
+					</p>
+					<dl class="path-meta">
+						<div>
+							<dt>เริ่มที่</dt>
+							<dd>Soul Pattern Reading</dd>
 						</div>
-					</div>
-
-					<footer class="card-footer">
-						<a href="/contact" class="btn btn-primary option-btn">
-							จอง Mapping Session →
-						</a>
-					</footer>
+						<div>
+							<dt>เริ่มต้น</dt>
+							<dd>฿200</dd>
+						</div>
+						<div>
+							<dt>รูปแบบ</dt>
+							<dd>Quick Read · Session · Deep</dd>
+						</div>
+					</dl>
+					<a href="/reading" class="path-cta">ไปหน้า Soul Pattern Reading →</a>
 				</article>
 
-				<!-- 02 Problem Clarity Sprint -->
-				<article class="option-card">
-					<header class="card-header">
-						<div class="card-header-top">
-							<span class="option-index">02</span>
-						</div>
-						<h2 class="option-title">Problem Clarity Sprint</h2>
-						<p class="option-price">7–14 วัน · เริ่มต้น ฿25,000</p>
+				<!-- Business track -->
+				<article class="path-card path-business">
+					<header class="path-head">
+						<span class="path-track">Business track</span>
+						<h3>เรื่องธุรกิจ ระบบ<br />การตัดสินใจที่ติดขัด</h3>
 					</header>
-
-					<div class="card-body">
-						<p class="option-desc">
-							งานเต็มสำหรับจัดระบบปัญหา ลำดับสิ่งที่ควรแก้ และกำหนดทิศทางการลงมือต่อ
-							เหมาะเมื่อ session แรกไม่เพียงพอและต้องการงานที่จัดระบบกว่า
-						</p>
-
-						<div class="when-block">
-							<p class="when-label">เหมาะเมื่อ</p>
-							<p class="when-body">
-								เห็นทิศทางของปัญหาแล้ว แต่ต้องการงานที่จัดโครงสร้างให้ชัดขึ้น
-								มีหลายประเด็นที่ต้องลำดับความสำคัญ หรือต้องการ output ที่ใช้งานได้จริง
-							</p>
+					<p class="path-desc">
+						ระบบทำงานได้ แต่มีบางอย่างผิดอยู่ · authority/responsibility ไม่ชัด ·
+						แก้ซ้ำเดิม ไม่เจอสาเหตุจริง · กำลังจะลงทุนใหญ่ก่อนเห็นชัด
+					</p>
+					<dl class="path-meta">
+						<div>
+							<dt>เริ่มที่</dt>
+							<dd>Problem Mapping Session</dd>
 						</div>
-
-						<a href="/problem-clarity-sprint" class="sprint-link">
-							ดูรายละเอียด Sprint เต็ม →
-						</a>
-					</div>
-
-					<footer class="card-footer">
-						<a href="/problem-clarity-sprint" class="btn btn-secondary option-btn">
-							ดูรายละเอียด Sprint
-						</a>
-					</footer>
+						<div>
+							<dt>เริ่มต้น</dt>
+							<dd>฿3,500</dd>
+						</div>
+						<div>
+							<dt>รูปแบบ</dt>
+							<dd>90 นาที · วิดีโอคอล</dd>
+						</div>
+					</dl>
+					<a href="/contact" class="path-cta">ไปหน้า Problem Mapping →</a>
 				</article>
-
 			</div>
 		</div>
 	</section>
 
-	<!-- ── Continuation ─────────────────────────────────────────── -->
-	<section class="continuation-section">
+	<!-- ─── 4 SERVICE FAMILIES ────────────────────────────── -->
+	<section class="progression-section section">
 		<div class="container">
-			<div class="continuation-inner">
-				<p class="continuation-text">
-					เมื่อเห็นทิศทางของปัญหาชัดขึ้นแล้ว SE Ocean มีบริการเชิงโครงสร้าง 5 ด้าน
-					สำหรับขั้นตอนถัดไป — วินิจฉัยระบบ เปลี่ยนแปลงองค์กร AI การวัดผล และการแทรกแซงเชิงโครงสร้าง
+			<div class="section-heading">
+				<p class="eyebrow">4 กลุ่มบริการ</p>
+				<h2>ทิศทางต่อจาก session แรก</h2>
+				<p>
+					ไม่จำเป็นต้องเริ่มตามลำดับ — ขึ้นอยู่กับว่าสภาพจริงของคุณอยู่ตรงไหน
 				</p>
-				<a href="/services" class="continuation-link">
-					ดูบริการทั้งหมด →
-				</a>
 			</div>
+
+			<ol class="progression-list">
+				<li class="progression-item">
+					<header class="progression-head">
+						<span class="progression-num">01</span>
+						<h3>Soul Pattern Reading</h3>
+					</header>
+					<p>
+						เริ่มจาก <a href="/reading">Soul Pattern Reading</a> (ชีวิต/ส่วนตัว) หรือ <a href="/contact">Problem Mapping Session</a> (ธุรกิจ)
+						เพื่ออ่านสถานการณ์ก่อน ไม่รีบสรุปทางออก
+					</p>
+				</li>
+				<li class="progression-item">
+					<header class="progression-head">
+						<span class="progression-num">02</span>
+						<h3>Life-Business Hybrid Coaching</h3>
+					</header>
+					<p>
+						<a href="/hybrid-coaching">Hybrid Coaching</a> สำหรับเคสที่ชีวิตส่วนตัวและการตัดสินใจธุรกิจกระทบกันอย่างแยกไม่ออก
+					</p>
+				</li>
+				<li class="progression-item">
+					<header class="progression-head">
+						<span class="progression-num">03</span>
+						<h3>Problem Mapping</h3>
+					</header>
+					<p>
+						<a href="/problem-clarity-sprint">Problem Clarity Sprint 7–14 วัน</a>
+						หรืองาน <a href="/diagnosis">วินิจฉัยระบบและโครงสร้าง</a> —
+						สำหรับเคสที่ต้องการแผนที่และทิศทางที่ลงรายละเอียดมากขึ้น
+					</p>
+				</li>
+				<li class="progression-item">
+					<header class="progression-head">
+						<span class="progression-num">04</span>
+						<h3>Structural Engagement</h3>
+					</header>
+					<p>
+						สำหรับเคสที่พร้อมลงมือจริง — <a href="/transformation">เปลี่ยนแปลงองค์กร</a> ·
+						<a href="/automation">AI และระบบอัตโนมัติ</a> ·
+						<a href="/intervention">คลี่คลายโครงสร้าง</a> ·
+						<a href="/performance">ระบบวัดผลและการตัดสินใจ</a>
+					</p>
+				</li>
+			</ol>
 		</div>
 	</section>
 
+	<!-- ─── REASSURANCE ───────────────────────────────────── -->
+	<section class="reassure-section section">
+		<div class="container">
+			<aside class="reassure-card">
+				<p class="reassure-kicker">หากยังไม่แน่ใจว่าควรเริ่มทางไหน</p>
+				<p class="reassure-body">
+					ถ้าคำถามของคุณผสมระหว่างชีวิตและธุรกิจ
+					(เช่น "การตัดสินใจเรื่องธุรกิจกระทบครอบครัว" หรือ
+					"ภาวะหมดไฟส่งผลต่อทีม") เริ่มจาก
+					<a href="/reading"><strong>Soul Pattern Reading 60-min Session ฿590</strong></a>
+					ก็เหมาะ เพราะจะอ่านทั้งโครงสร้างชีวิตและจุดที่กระทบงานพร้อมกัน
+				</p>
+				<p class="reassure-alt">
+					หรือ <a href="/contact" class="link-arrow">ส่งบริบทมาก่อนทาง /contact</a>
+				</p>
+			</aside>
+		</div>
+	</section>
 </Base>
 
 <style>
-	section {
-		padding-left: 0;
-		padding-right: 0;
-	}
-
-	/* ── Hero ──────────────────────────────────────────────────── */
 	.start-hero {
+		background: var(--paper-cream);
+		color: var(--ink-warm);
 		padding-top: clamp(3rem, 6vw, 5rem);
-		padding-bottom: clamp(2rem, 4vw, 3rem);
-	}
-
-	.hero-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-		gap: clamp(3rem, 6vw, 5rem);
-		align-items: center;
-	}
-
-	.hero-copy {
-		display: grid;
-		gap: 1.1rem;
-		align-content: start;
-	}
-
-	.hero-eyebrow {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
-		padding: 0.4rem 0.9rem;
-		background: var(--brand-soft);
-		color: var(--brand);
-		border-radius: 999px;
-		font-size: 0.82rem;
-		font-weight: 500;
-		width: fit-content;
-	}
-
-	.eyebrow-dot {
-		width: 0.4rem;
-		height: 0.4rem;
-		border-radius: 999px;
-		background: var(--brand);
-		flex-shrink: 0;
-	}
-
-	.start-h1 {
-		font-size: clamp(2.4rem, 5.5vw, 3.4rem);
-		font-weight: 600;
-		color: var(--ink);
-		line-height: 1.1;
-		letter-spacing: -0.025em;
-		margin: 0;
-	}
-
-	.hero-lede {
-		font-size: clamp(1rem, 1.5vw, 1.1rem);
-		line-height: 1.8;
-		color: var(--ink-2);
-		max-width: 38rem;
-		margin: 0;
-	}
-
-	.hero-principle {
-		display: inline-flex;
-		align-items: baseline;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0.6rem 1rem;
-		background: var(--bg-soft);
-		border-left: 2px solid var(--ink-3);
-		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-		font-size: 0.9rem;
-		color: var(--ink-2);
-	}
-
-	.principle-label {
-		font-size: 0.7rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.12em;
-		color: var(--ink-3);
-		white-space: nowrap;
-	}
-
-	/* ── Branch SVG diagram ────────────────────────────────────── */
-	.hero-diagram {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-	}
-
-	.branch-svg {
-		width: 100%;
-		max-width: 280px;
-		height: auto;
-	}
-
-	/* Draw-in animation: plays once on load, communicates branching path */
-	.line-stem,
-	.line-branch-left,
-	.line-branch-right,
-	.line-continue {
-		stroke-dasharray: 1;
-		stroke-dashoffset: 1;
-	}
-
-	.line-stem       { animation: draw-line 0.4s ease-out 0.1s 1 forwards; }
-	.line-branch-left  { animation: draw-line 0.35s ease-out 0.45s 1 forwards; }
-	.line-branch-right { animation: draw-line 0.35s ease-out 0.45s 1 forwards; }
-	.line-continue   { animation: draw-line 0.3s ease-out 1.1s 1 forwards; }
-
-	/* draw-in once, then gentle breathe loop after diagram finishes */
-	.node-start      {
-		animation:
-			node-pop 0.3s ease-out 0s 1 both,
-			start-breathe 4s ease-in-out 1.8s infinite;
-	}
-	@keyframes start-breathe {
-		0%, 100% { transform: scale(1);    opacity: 1; }
-		50%       { transform: scale(1.15); opacity: 0.75; }
-	}
-	.node-start-ring { animation: ring-expand 0.4s ease-out 0.1s 1 both; }
-	.node-junction   { animation: node-pop 0.2s ease-out 0.42s 1 both; }
-	.node-left       { animation: node-pop 0.25s ease-out 0.78s 1 both; }
-	.node-right      { animation: node-pop 0.25s ease-out 0.78s 1 both; }
-	.card-left       { animation: card-appear 0.3s ease-out 0.82s 1 both; }
-	.card-right      { animation: card-appear 0.3s ease-out 0.9s 1 both; }
-	.card-detail     { animation: fade-in 0.25s ease-out 1.0s 1 both; }
-	.card-label      { animation: fade-in 0.25s ease-out 1.05s 1 both; }
-	.continue-label  { animation: fade-in 0.3s ease-out 1.35s 1 both; }
-
-	@keyframes draw-line {
-		to { stroke-dashoffset: 0; }
-	}
-	@keyframes node-pop {
-		from { opacity: 0; transform: scale(0.4); }
-		to   { opacity: 1; transform: scale(1); }
-	}
-	@keyframes ring-expand {
-		from { opacity: 0; transform: scale(0.5); }
-		to   { opacity: 0.25; transform: scale(1); }
-	}
-	@keyframes card-appear {
-		from { opacity: 0; transform: translateY(4px); }
-		to   { opacity: 1; transform: translateY(0); }
-	}
-	@keyframes fade-in {
-		from { opacity: 0; }
-		to   { opacity: 1; }
-	}
-
-	/* All SVG transform origins need to be set for node-pop to work correctly */
-	.node-start      { transform-origin: 140px 24px; }
-	.node-start-ring { transform-origin: 140px 24px; }
-	.node-junction   { transform-origin: 140px 110px; }
-	.node-left       { transform-origin: 60px 194px; }
-	.node-right      { transform-origin: 220px 194px; }
-
-	@media (prefers-reduced-motion: reduce) {
-		.line-stem, .line-branch-left, .line-branch-right, .line-continue,
-		.node-start, .node-start-ring, .node-junction,
-		.node-left, .node-right, .card-left, .card-right,
-		.card-detail, .card-label, .continue-label {
-			animation: none;
-			stroke-dashoffset: 0;
-			opacity: 1;
-		}
-	}
-
-	/* ── Option cards ──────────────────────────────────────────── */
-	.options-section {
 		padding-bottom: clamp(2.5rem, 5vw, 4rem);
 	}
 
-	.options-grid {
+	.start-hero .eyebrow {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--accent-warm);
+	}
+
+	.start-h1 {
+		font-size: clamp(2.2rem, 5vw, 3.4rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		font-weight: 500;
+		margin: 1rem 0 1.5rem;
+		color: var(--ink-warm);
+		max-width: 32rem;
+	}
+
+	.grad {
+		background: linear-gradient(110deg, var(--accent-warm) 0%, var(--cyan) 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	.start-lede {
+		font-size: var(--text-body-lg);
+		line-height: 1.85;
+		color: var(--ink-warm);
+		max-width: 38rem;
+		margin: 0;
+		font-weight: 300;
+	}
+
+	/* ── Two paths ──────────────────────────────────────── */
+	.paths-section { background: var(--paper); }
+
+	.paths-grid {
 		display: grid;
-		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.25rem;
-		align-items: start;
+		margin-top: 2.5rem;
 	}
 
-	/* Cards stagger in after diagram finishes */
-	.options-grid .option-card:nth-child(1) {
-		animation: card-slide 0.4s ease-out 1.1s 1 both;
-	}
-	.options-grid .option-card:nth-child(2) {
-		animation: card-slide 0.4s ease-out 1.25s 1 both;
-	}
-
-	@keyframes card-slide {
-		from { opacity: 0; transform: translateY(8px); }
-		to   { opacity: 1; transform: translateY(0); }
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.options-grid .option-card { animation: none; opacity: 1; transform: none; }
-	}
-
-	.option-card {
-		display: flex;
-		flex-direction: column;
-		background: #ffffff;
+	.path-card {
+		background: var(--paper);
 		border: 1px solid var(--line);
-		border-radius: var(--radius-xl);
-		overflow: hidden;
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+		display: grid;
+		gap: 1.25rem;
+		align-content: start;
 		transition:
-			box-shadow var(--transition-fast),
+			border-color var(--transition-fast),
 			transform var(--transition-fast),
-			border-color var(--transition-fast);
+			box-shadow var(--transition-fast);
 	}
 
-	.option-card:hover {
+	.path-card:hover {
+		transform: translateY(-3px);
 		box-shadow: var(--shadow-card-hover);
-		transform: translateY(-2px);
 	}
 
-	/* Primary card: brand top accent + shadow */
-	.option-card.is-primary {
-		border-top: 3px solid var(--brand);
-		box-shadow: var(--shadow-card);
+	.path-personal {
+		border-top: 3px solid var(--accent-warm);
 	}
 
-	.option-card.is-primary:hover {
-		border-top-color: var(--brand);
+	.path-personal:hover {
+		border-color: var(--accent-warm);
 	}
 
-	.card-header {
-		padding: 1.75rem 1.75rem 1.25rem;
-		border-bottom: 1px solid var(--line-soft, var(--line));
+	.path-business {
+		border-top: 3px solid var(--cyan);
+	}
+
+	.path-business:hover {
+		border-color: var(--cyan);
+	}
+
+	.path-head {
 		display: grid;
 		gap: 0.5rem;
+		border-bottom: 1px solid var(--line);
+		padding-bottom: 0.85rem;
 	}
 
-	.card-header-top {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		margin-bottom: 0.25rem;
-	}
-
-	.option-index {
+	.path-track {
+		font-family: var(--font-mono);
 		font-size: 0.72rem;
-		font-weight: 600;
-		color: var(--ink-3);
-		letter-spacing: 0.16em;
+		font-weight: 500;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
 	}
 
-	.option-badge {
+	.path-personal .path-track { color: var(--accent-warm); }
+	.path-business .path-track { color: var(--cyan); }
+
+	.path-card h3 {
+		font-size: 1.25rem;
+		margin: 0;
+		line-height: 1.3;
+	}
+
+	.path-desc {
+		font-size: 0.95rem;
+		color: var(--ink-2);
+		line-height: 1.8;
+		margin: 0;
+	}
+
+	.path-meta {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+
+	.path-meta div {
+		display: grid;
+		grid-template-columns: 6rem 1fr;
+		gap: 0.75rem;
+		padding: 0.65rem 0.85rem;
+		border-bottom: 1px solid var(--line);
+		align-items: center;
+	}
+
+	.path-meta div:last-child { border-bottom: none; }
+
+	.path-meta dt {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-3);
+	}
+
+	.path-meta dd {
+		font-size: 0.9rem;
+		color: var(--ink-1);
+		margin: 0;
+	}
+
+	.path-cta {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.25rem 0.7rem;
-		background: var(--brand-soft);
-		color: var(--brand);
-		border-radius: 999px;
-		font-size: 0.74rem;
+		gap: 0.5rem;
+		padding: 0.85rem 1.25rem;
+		background: var(--ink-1);
+		color: var(--paper);
+		border-radius: var(--radius-md);
 		font-weight: 500;
+		justify-content: center;
+		transition:
+			background var(--transition-fast),
+			transform var(--transition-fast);
 	}
 
-	.option-title {
-		font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-		font-weight: 600;
-		color: var(--ink);
-		margin: 0;
-		line-height: 1.25;
-		letter-spacing: -0.01em;
+	.path-cta:hover {
+		background: var(--accent-indigo-deep);
+		transform: translateY(-1px);
 	}
 
-	.option-price {
-		font-size: 0.85rem;
-		font-weight: 500;
-		color: var(--brand);
-		margin: 0;
-	}
+	.path-personal .path-cta { background: var(--accent-warm); }
+	.path-personal .path-cta:hover { background: #9c5640; }
 
-	.card-body {
-		padding: 1.5rem 1.75rem;
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
-		flex: 1;
-	}
+	/* ── Progression ────────────────────────────────────── */
+	.progression-section { background: var(--paper-2); }
 
-	.option-desc {
-		font-size: 0.97rem;
-		line-height: 1.75;
-		color: var(--ink-2);
-		margin: 0;
-	}
-
-	/* Outcomes block — primary card only */
-	.outcomes-block {
-		display: grid;
-		gap: 0.6rem;
-	}
-
-	.outcomes-label {
-		font-size: 0.72rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--ink-3);
-		margin: 0;
-	}
-
-	.outcomes-list {
+	.progression-list {
 		list-style: none;
 		padding: 0;
-		margin: 0;
+		margin: 2rem 0 0;
+		display: grid;
+		gap: 1rem;
+		max-width: 48rem;
+	}
+
+	.progression-item {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem 1.75rem;
 		display: grid;
 		gap: 0.75rem;
 	}
 
-	.outcomes-list li {
-		font-size: 0.88rem;
-		color: var(--ink-2);
-		line-height: 1.6;
-		padding-left: 1rem;
-		position: relative;
+	.progression-head {
+		display: flex;
+		align-items: baseline;
+		gap: 0.85rem;
 	}
 
-	.outcomes-list li::before {
-		content: "";
-		position: absolute;
-		left: 0;
-		top: 0.55em;
-		width: 0.28rem;
-		height: 0.28rem;
-		background: var(--brand);
-		border-radius: 0;
-	}
-
-	.outcomes-list li strong {
-		display: block;
-		color: var(--ink);
-		font-weight: 600;
-		font-size: 0.84rem;
-		margin-bottom: 0.1rem;
-	}
-
-	/* When block — Sprint card */
-	.when-block {
-		padding: 0.9rem 1rem;
-		background: var(--bg-soft);
-		border-radius: var(--radius-sm);
-		display: grid;
-		gap: 0.35rem;
-	}
-
-	.when-label {
-		font-size: 0.7rem;
-		font-weight: 600;
-		text-transform: uppercase;
-		letter-spacing: 0.1em;
-		color: var(--ink-3);
-		margin: 0;
-	}
-
-	.when-body {
-		font-size: 0.88rem;
-		color: var(--ink-2);
-		line-height: 1.65;
-		margin: 0;
-	}
-
-	.sprint-link {
-		font-size: 0.86rem;
+	.progression-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
 		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--cyan);
+	}
+
+	.progression-head h3 {
+		font-size: 1.1rem;
+		margin: 0;
+	}
+
+	.progression-item p {
 		color: var(--ink-2);
-		border-bottom: 1px solid var(--line);
-		padding-bottom: 1px;
-		width: fit-content;
-		transition: color var(--transition-fast), border-color var(--transition-fast);
-	}
-
-	.sprint-link:hover {
-		color: var(--brand);
-		border-color: var(--brand);
-	}
-
-	.card-footer {
-		padding: 0 1.75rem 1.75rem;
-		margin-top: auto;
-	}
-
-	.option-btn {
-		width: 100%;
-		text-align: center;
-		justify-content: center;
+		line-height: 1.8;
+		margin: 0;
 		font-size: 0.95rem;
 	}
 
-	/* ── Continuation ──────────────────────────────────────────── */
-	.continuation-section {
-		padding-bottom: clamp(3rem, 5vw, 4.5rem);
+	.progression-item a {
+		color: var(--cyan);
+		border-bottom: 1px solid var(--cyan-soft);
 	}
 
-	.continuation-inner {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
-		padding: 1.1rem 1.5rem;
-		border: 1px solid var(--line);
+	.progression-item a:hover {
+		border-color: var(--cyan);
+	}
+
+	/* ── Reassure ──────────────────────────────────────── */
+	.reassure-section { background: var(--paper); }
+
+	.reassure-card {
+		max-width: 44rem;
+		margin: 0 auto;
+		padding: 1.75rem 2rem;
+		background: var(--paper-cream-soft);
+		border: 1px solid var(--paper-cream-deep);
 		border-radius: var(--radius-lg);
-		background: var(--bg-soft);
 	}
 
-	.continuation-text {
-		font-size: 0.88rem;
-		color: var(--ink-3);
-		line-height: 1.65;
-		margin: 0;
-		max-width: 52rem;
+	.reassure-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-warm);
+		margin: 0 0 1rem;
 	}
 
-	.continuation-link {
-		font-size: 0.88rem;
+	.reassure-body {
+		color: var(--ink-warm);
+		line-height: 1.85;
+		margin: 0 0 1rem;
+	}
+
+	.reassure-body strong {
+		color: var(--accent-warm);
 		font-weight: 500;
-		color: var(--ink);
-		white-space: nowrap;
-		flex-shrink: 0;
-		border-bottom: 1px solid var(--line);
-		padding-bottom: 1px;
-		transition: color var(--transition-fast), border-color var(--transition-fast);
 	}
 
-	.continuation-link:hover {
-		color: var(--brand);
-		border-color: var(--brand);
+	.reassure-body a {
+		border-bottom: 1px solid var(--accent-warm-soft);
 	}
 
-	/* ── Responsive ────────────────────────────────────────────── */
-	@media (max-width: 960px) {
-		.hero-grid {
+	.reassure-body a:hover {
+		border-color: var(--accent-warm);
+	}
+
+	.reassure-alt {
+		margin: 0;
+		font-size: 0.9rem;
+		color: var(--ink-warm-soft);
+	}
+
+	.reassure-alt :global(.link-arrow) {
+		color: var(--accent-warm);
+		border-color: var(--accent-warm-soft);
+	}
+
+	@media (max-width: 880px) {
+		.paths-grid {
 			grid-template-columns: 1fr;
-		}
-
-		.hero-diagram {
-			display: none; /* hide diagram on narrow — cards below speak for themselves */
-		}
-	}
-
-	@media (max-width: 720px) {
-		.options-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.continuation-inner {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 0.85rem;
 		}
 	}
 </style>

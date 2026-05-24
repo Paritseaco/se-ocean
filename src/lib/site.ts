@@ -8,14 +8,14 @@ export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
 
 export const SITE_DESCRIPTION_TH =
-	"SE Ocean ช่วยเจ้าของธุรกิจและทีมบริหารเห็นปัญหาจริงของคน งาน ระบบ และการตัดสินใจ ก่อนเสียเงินกับทางแก้ที่ผิดจุด";
+	"SE Ocean ที่ปรึกษาจัดวางโครงสร้างชีวิต ระบบ และการตัดสินใจ — ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน และปัญหาที่ยังไม่ชัดให้ค่อยๆเป็นรูปร่างที่จัดการต่อได้";
 export const SITE_DESCRIPTION_EN =
-	"SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before transformation, automation, or scale.";
+	"SE Ocean is a structural advisor for life, systems, and decisions — reading what isn't yet clear and translating it into direction you can act on. Workflow, people systems, and the underlying problems that don't yet have language.";
 
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_TH;
 
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
-export const SITE_SOCIAL_IMAGE_PATH = "/hero-visual.svg";
+export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
 export const BOOKING_URL = "https://cal.com/parit/diagnostic";
 export const CONTACT_EMAIL = "parit.ritchai@gmail.com";
 
@@ -47,23 +47,24 @@ export const ORGANIZATION_SCHEMA = {
 	url: SITE_URL,
 	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
 	description: SITE_DESCRIPTION_TH,
-	slogan: "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
+	slogan: "ที่ปรึกษาจัดวางโครงสร้างชีวิต ระบบ และการตัดสินใจ",
+	founder: {
+		"@type": "Person",
+		name: "Parit Ritchai",
+		jobTitle: "Authority Director",
+	},
 	areaServed: [
-		{
-			"@type": "Country",
-			name: "Thailand",
-		},
-		{
-			"@type": "Place",
-			name: "Global",
-		},
+		{ "@type": "Country", name: "Thailand" },
+		{ "@type": "Place", name: "Global" },
 	],
 	knowsAbout: [
+		"Intuitive pattern reading",
+		"Soul Pattern Reading",
+		"Personal and business system analysis",
 		"Problem diagnosis",
-		"Business workflow clarity",
 		"Decision authority mapping",
-		"Root cause analysis",
-		"Operational system design",
+		"Structural intervention",
+		"Workflow clarity",
 		"AI and digital readiness",
 	],
 	contactPoint: {
@@ -213,6 +214,36 @@ export const SEO_PAGES: SeoPage[] = [
 		alternate: "/en/contact",
 	},
 	{
+		path: "/about",
+		lang: "th",
+		title: "เกี่ยวกับ SE Ocean",
+		description:
+			"SE Ocean คือสตูดิโอที่ทำงานแบบ Intuition × Analysis × Strategy — จับสัญญาณที่ยังไม่มีภาษา แยก pattern แปลงเป็นทิศทาง · ก่อตั้งโดย Parit Ritchai",
+		priority: 0.85,
+		changefreq: "monthly",
+		alternate: "/en/about",
+	},
+	{
+		path: "/reading",
+		lang: "th",
+		title: "Soul Pattern Reading — อ่านชีวิตผ่านไพ่และญาณ",
+		description:
+			"Soul Pattern Reading โดย Parit Ritchai — 3 แพ็กเกจ: Quick Read ฿200, Session 60 นาที ฿590, Deep Soul Pattern ฿700 · จองคิว + โอนเข้าบัญชี + อัปโหลด slip",
+		priority: 0.92,
+		changefreq: "weekly",
+		alternate: "/en/reading",
+	},
+	{
+		path: "/hybrid-coaching",
+		lang: "th",
+		title: "Life-Business Hybrid Coaching",
+		description:
+			"งานที่ปรึกษาแบบผสานชีวิตและธุรกิจ — สำหรับเจ้าของธุรกิจ ผู้นำ และคนที่กำลังเจอจุดเปลี่ยนที่เรื่องงานกับชีวิตแยกจากกันไม่ขาด เริ่มจาก intake 60 นาที",
+		priority: 0.9,
+		changefreq: "monthly",
+		alternate: "/en/hybrid-coaching",
+	},
+	{
 		path: "/blog",
 		lang: "th",
 		title: "บทความวิเคราะห์ปัญหาธุรกิจ",
@@ -282,6 +313,36 @@ export const SEO_PAGES: SeoPage[] = [
 		priority: 0.85,
 		changefreq: "weekly",
 		alternate: "/contact",
+	},
+	{
+		path: "/en/about",
+		lang: "en",
+		title: "About SE Ocean",
+		description:
+			"SE Ocean is a studio working with Intuition × Analysis × Strategy — catching signals, separating patterns, translating into direction. Founded by Parit Ritchai.",
+		priority: 0.8,
+		changefreq: "monthly",
+		alternate: "/about",
+	},
+	{
+		path: "/en/reading",
+		lang: "en",
+		title: "Soul Pattern Reading — reading life through cards and intuition",
+		description:
+			"Soul Pattern Reading by Parit Ritchai — three packages: Quick Read ฿200, 60-min Session ฿590, Deep Soul Pattern ฿700. Book slot + Thai bank transfer with slip upload.",
+		priority: 0.88,
+		changefreq: "weekly",
+		alternate: "/reading",
+	},
+	{
+		path: "/en/hybrid-coaching",
+		lang: "en",
+		title: "Life-Business Hybrid Coaching",
+		description:
+			"Advisory engagements that hold life and business together — for founders, leaders, and operators at junctions where the two refuse to separate. Begins with a 60-min intake.",
+		priority: 0.85,
+		changefreq: "monthly",
+		alternate: "/hybrid-coaching",
 	},
 	{
 		path: "/en/transformation",

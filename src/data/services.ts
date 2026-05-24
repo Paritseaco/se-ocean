@@ -96,9 +96,9 @@ export const services: ServiceDetail[] = [
 		slug: "diagnosis",
 		title: "Diagnosis",
 		navLabel: "Diagnosis",
-		kicker: "Service 01",
+		kicker: "Problem Mapping",
 		summary:
-			"Structural examination of authority, responsibility, workflow, and decision logic.",
+			"Structural diagnosis of authority, responsibility, workflow, and decision logic — mapping the real source of friction before any action begins.",
 		heroMeta: {
 			scope: "Org-wide · cross-functional",
 			unit: "2–6 weeks · depends on scope",
@@ -108,7 +108,7 @@ export const services: ServiceDetail[] = [
 			thNext: "Transformation หรือ Intervention",
 		},
 		intro:
-			"Diagnosis is the right starting point when an organisation can no longer tell whether its operating difficulty is behavioural, procedural, or structural. SE Ocean examines the operating structure itself before recommending redesign, automation, or intervention.",
+			"Structural diagnosis is how SE Ocean maps what is actually happening before recommending any action. We examine authority, responsibility, workflow, and decision flow as one connected system — not separately — so the next step starts from a clear read, not a guess.",
 		problemTitle: "When diagnosis becomes necessary",
 		problem:
 			"Leadership absorbs decisions that should be structurally distributed, teams rely on repeated coordination meetings to maintain flow, and execution becomes stable only when someone keeps correcting the system manually.",
@@ -182,9 +182,9 @@ export const services: ServiceDetail[] = [
 		metaDescription:
 			"Structural diagnosis services for organisations needing clarity on authority, responsibility, workflow, and decision architecture before change begins.",
 		th: {
-			title: "Systems Diagnosis and Architecture",
-			summary: "วินิจฉัยระบบและออกแบบโครงสร้างการทำงาน",
-			intro: "Systems Diagnosis and Architecture ใช้เมื่อต้องตรวจโครงสร้างจริงหลังจากเห็นทิศทางปัญหาแล้ว ไม่ใช่แค่รู้ว่าอาการอยู่ตรงไหน แต่ต้องเห็นว่า workflow, authority, responsibility และ decision flow ทำให้ปัญหานั้นเกิดซ้ำอย่างไร",
+			title: "วินิจฉัยระบบและโครงสร้าง",
+			summary: "วินิจฉัยเชิงโครงสร้างของอำนาจ ความรับผิดชอบ workflow และ decision logic — ระบุต้นตอของความติดขัดก่อนลงมือแก้",
+			intro: "การวินิจฉัยระบบและโครงสร้างคือวิธีที่ SE Ocean ระบุว่าเกิดอะไรขึ้นจริงก่อนแนะนำการลงมือใดๆ เราตรวจ authority, responsibility, workflow และ decision flow เป็นระบบเดียวกัน เพื่อให้ก้าวต่อไป (Transformation, Automation หรือ Intervention) เริ่มจากภาพที่ชัด ไม่ใช่การเดา",
 			metaTitle: "Systems Diagnosis and Architecture | SE Ocean",
 			metaDescription: "ตรวจวิเคราะห์ระบบงาน โครงสร้างความรับผิดชอบ อำนาจตัดสินใจ และจุดติดขัด เพื่อให้เห็นสาเหตุเชิงโครงสร้างก่อนลงมือแก้",
 			problemTitle: "เมื่อควรใช้บริการนี้",
@@ -247,7 +247,7 @@ export const services: ServiceDetail[] = [
 		slug: "transformation",
 		title: "Transformation",
 		navLabel: "Transformation",
-		kicker: "Service 02",
+		kicker: "Structural Engagement",
 		heroMeta: {
 			scope: "Org-wide · operating model",
 			unit: "8–16 weeks · phased",
@@ -257,9 +257,9 @@ export const services: ServiceDetail[] = [
 			thNext: "Performance หรือ Automation",
 		},
 		summary:
-			"Redesigning organisational structure so authority, execution, and accountability align.",
+			"Acting on what diagnosis revealed — redesigning structure so authority, execution, and accountability align.",
 		intro:
-			"Transformation follows diagnosis. It is not a cosmetic rebranding of process improvement. It is structural redesign intended to produce a more coherent and stable operating model.",
+			"Transformation is where structural redesign happens — after diagnosis has surfaced what needs to change. Not a rebranding of process improvement: a deliberate redesign of authority, execution, and accountability into a more coherent and stable operating model, scoped to what diagnosis has revealed.",
 		problemTitle: "When transformation is required",
 		problem:
 			"The organisation understands its current defects, yet the structure still distributes authority poorly, creates decision bottlenecks, or leaves execution dependent on informal workarounds.",
@@ -333,9 +333,9 @@ export const services: ServiceDetail[] = [
 		metaDescription:
 			"Organisational transformation services for redesigning authority, execution, and accountability into a more coherent operating model.",
 		th: {
-			title: "Organisational Transformation",
-			summary: "ออกแบบการเปลี่ยนแปลงองค์กรให้มีโครงสร้างรองรับ",
-			intro: "การเปลี่ยนแปลงองค์กรไม่ควรเริ่มจากการปรับตำแหน่งหรือประกาศนโยบายใหม่โดยไม่มีโครงสร้างรองรับ ปัญหาสำคัญมักอยู่ที่บทบาท อำนาจตัดสินใจ ระบบงาน และลำดับความรับผิดชอบที่ยังไม่ชัด",
+			title: "เปลี่ยนแปลงองค์กร",
+			summary: "ลงมือเปลี่ยนโครงสร้าง บทบาท และอำนาจตัดสินใจ ตามที่ Diagnosis ระบุไว้",
+			intro: "การเปลี่ยนแปลงองค์กรคือจุดที่ SE Ocean ลงมือออกแบบโครงสร้างใหม่ — หลังจาก Diagnosis ระบุแล้วว่าต้องเปลี่ยนอะไร · ไม่ใช่การปรับตำแหน่งหรือประกาศนโยบายใหม่โดยไม่มีโครงสร้างรองรับ แต่คือการออกแบบ operating model ใหม่ที่อำนาจ การดำเนินงาน และความรับผิดชอบสอดคล้องกัน",
 			metaTitle: "Organisational Transformation | SE Ocean",
 			metaDescription: "ออกแบบการเปลี่ยนแปลงองค์กร โครงสร้างบทบาท อำนาจตัดสินใจ และ operating model ให้การเปลี่ยนแปลงไม่เพิ่มความสับสนให้ระบบ",
 			problemTitle: "เมื่อควรใช้บริการนี้",
@@ -398,7 +398,7 @@ export const services: ServiceDetail[] = [
 		slug: "automation",
 		title: "Automation",
 		navLabel: "Automation",
-		kicker: "Service 03",
+		kicker: "Structural Engagement",
 		heroMeta: {
 			scope: "Workflow · AI / system layer",
 			unit: "4–10 weeks · per workflow",
@@ -408,9 +408,9 @@ export const services: ServiceDetail[] = [
 			thNext: "Performance หรือ Diagnosis",
 		},
 		summary:
-			"Automation architecture built on validated structural logic rather than unresolved organisational confusion.",
+			"Automation built on validated structural logic — not on top of unresolved confusion.",
 		intro:
-			"Automation should follow structural clarity. Otherwise it accelerates the wrong logic, hardens defects into systems, and increases operational complexity instead of reducing it.",
+			"Automation is a structural decision, not a technology one. It only works when the logic underneath is sound — when authority, workflow, and ownership are clear enough to automate safely. Otherwise it accelerates the wrong logic, hardens defects into systems, and increases operational complexity instead of reducing it.",
 		problemTitle: "When automation architecture is required",
 		problem:
 			"The organisation wants to implement automation or AI, yet its current workflow, authority model, or decision logic is too unstable to automate safely.",
@@ -484,9 +484,9 @@ export const services: ServiceDetail[] = [
 		metaDescription:
 			"Automation readiness and AI governance services for organisations that need structural clarity before implementing workflow automation.",
 		th: {
-			title: "AI Automation and System Implementation",
-			summary: "ออกแบบ AI และระบบอัตโนมัติบน workflow ที่ตรวจแล้ว",
-			intro: "AI และระบบอัตโนมัติไม่ควรถูกนำเข้าไปแก้ปัญหาแทนโครงสร้างที่ยังไม่ชัด หาก workflow ยังสับสน อำนาจตัดสินใจยังไม่ชัด หรือข้อมูลยังไม่พร้อม ระบบอัตโนมัติจะขยายความยุ่งเหยิงเดิมให้เร็วขึ้น",
+			title: "AI และระบบอัตโนมัติ",
+			summary: "ออกแบบ AI/automation บน workflow ที่ผ่านการตรวจสอบแล้ว — ไม่ใช่ทับโครงสร้างที่ยังไม่ชัด",
+			intro: "ระบบอัตโนมัติเป็นการตัดสินใจเชิงโครงสร้าง ไม่ใช่เชิงเทคโนโลยี · มันทำงานได้ก็ต่อเมื่อ logic ข้างใต้มีความชัดเจน — อำนาจ workflow และความเป็นเจ้าของชัดพอที่จะทำให้เป็นอัตโนมัติได้อย่างปลอดภัย · หาก workflow ยังสับสน อำนาจตัดสินใจยังไม่ชัด ระบบอัตโนมัติจะขยายความยุ่งเหยิงเดิมให้เร็วขึ้น ไม่ใช่ลดมันลง",
 			metaTitle: "AI Automation and System Implementation | SE Ocean",
 			metaDescription: "ออกแบบ AI และระบบอัตโนมัติจาก workflow ที่ผ่านการตรวจสอบแล้ว เพื่อไม่ให้เทคโนโลยีถูกนำไปวางบนระบบงานที่ยังไม่ชัด",
 			problemTitle: "เมื่อควรใช้บริการนี้",
@@ -549,7 +549,7 @@ export const services: ServiceDetail[] = [
 		slug: "performance",
 		title: "Performance",
 		navLabel: "Performance",
-		kicker: "Service 04",
+		kicker: "Structural Engagement",
 		heroMeta: {
 			scope: "Operating rhythm · governance",
 			unit: "6–12 weeks · ongoing review",
@@ -559,9 +559,9 @@ export const services: ServiceDetail[] = [
 			thNext: "Intervention หรือ Diagnosis",
 		},
 		summary:
-			"Governance and performance systems that preserve structural alignment over time.",
+			"Governance and measurement systems that keep the structure honest after redesign begins.",
 		intro:
-			"Performance work begins once the operating structure is coherent enough to measure properly. It establishes governance, review, and accountability systems that reinforce the structure rather than distort it.",
+			"Performance work begins once the operating structure is coherent enough to measure properly — after diagnosis has clarified authority and redesign has started. It establishes governance, review, and accountability systems that reinforce the structure instead of quietly distorting it.",
 		problemTitle: "When performance work is required",
 		problem:
 			"The organisation has begun to stabilise its structure, but it lacks reliable ways to maintain alignment, monitor execution quality, or stop governance from drifting back into informal control.",
@@ -635,9 +635,9 @@ export const services: ServiceDetail[] = [
 		metaDescription:
 			"Performance governance services for maintaining structural alignment after organisational redesign, automation, or growth.",
 		th: {
-			title: "Performance, Governance, and Decision Systems",
-			summary: "ออกแบบระบบวัดผล การกำกับดูแล และการตัดสินใจ",
-			intro: "ตัวชี้วัดที่ดีไม่ใช่แค่ตัวเลขที่รายงานได้ แต่ต้องเชื่อมกับความรับผิดชอบ อำนาจตัดสินใจ และการลงมือจริง หากระบบวัดผลไม่สัมพันธ์กับโครงสร้างงาน องค์กรจะเห็นข้อมูลมากขึ้นแต่ตัดสินใจได้ไม่ชัดขึ้น",
+			title: "ระบบวัดผลและการตัดสินใจ",
+			summary: "ระบบ governance ที่รักษาโครงสร้างให้ซื่อสัตย์หลังจากการออกแบบใหม่เริ่มต้น",
+			intro: "งานระบบวัดผลและการตัดสินใจเริ่มต้นเมื่อโครงสร้างการดำเนินงานชัดพอที่จะวัดผลได้อย่างถูกต้อง — หลังจาก Diagnosis ระบุอำนาจแล้วและการออกแบบใหม่เริ่มดำเนินการ · ตัวชี้วัดที่ดีไม่ใช่แค่ตัวเลขที่รายงานได้ แต่ต้องเชื่อมกับความรับผิดชอบ อำนาจตัดสินใจ และการลงมือจริง หากระบบวัดผลไม่สัมพันธ์กับโครงสร้างงาน องค์กรจะเห็นข้อมูลมากขึ้นแต่ตัดสินใจได้ไม่ชัดขึ้น",
 			metaTitle: "Performance, Governance, and Decision Systems | SE Ocean",
 			metaDescription: "ออกแบบระบบวัดผล กำกับดูแล และติดตามคุณภาพการตัดสินใจ — ตัวชี้วัดเชื่อมกับความรับผิดชอบและการลงมือจริง ไม่ใช่แค่รายงานตัวเลขที่ดูดี",
 			problemTitle: "เมื่อควรใช้บริการนี้",
@@ -700,7 +700,7 @@ export const services: ServiceDetail[] = [
 		slug: "intervention",
 		title: "Intervention",
 		navLabel: "Intervention",
-		kicker: "Service 05",
+		kicker: "Structural Engagement",
 		heroMeta: {
 			scope: "Stress points · acute friction",
 			unit: "1–4 weeks · time-boxed",
@@ -710,9 +710,9 @@ export const services: ServiceDetail[] = [
 			thNext: "Diagnosis หรือ Transformation",
 		},
 		summary:
-			"Rapid structural entry for organisations in instability, exception state, or active breakdown.",
+			"Structured healing for organisations in acute friction — stabilise first, then re-pattern what broke.",
 		intro:
-			"Intervention is used when the organisation is no longer operating in a normal corrective mode. The priority is stabilisation, structural triage, and immediate clarity on critical authority conditions.",
+			"Intervention is for systems that have moved past 'corrective mode' — where authority is contested, decisions are blocked, or operating reality has outrun the structure. We stabilise, triage the structure, and re-pattern the critical points — structured healing rather than emergency consulting.",
 		problemTitle: "When intervention is required",
 		problem:
 			"The organisation is already unstable. Decisions are blocked, authority is contested, operations are breaking down, or transformation pressure has exceeded the structure's capacity to hold together.",
@@ -786,9 +786,9 @@ export const services: ServiceDetail[] = [
 		metaDescription:
 			"Structural intervention services for unstable organisations that require urgent authority clarification, triage, and stabilisation.",
 		th: {
-			title: "คลี่คลายโครงสร้างและฟื้นฟูระบบ",
-			summary: "คลี่คลายโครงสร้างที่ติดขัดและฟื้นฟูระบบให้เดินต่อได้",
-			intro: "บางปัญหาไม่สามารถแก้ได้ด้วยการประชุมเพิ่ม คนเพิ่ม หรือเครื่องมือเพิ่ม เพราะปัญหาอยู่ที่โครงสร้างการตัดสินใจ การส่งต่องาน และอำนาจที่ไม่สัมพันธ์กับความรับผิดชอบ",
+			title: "คลี่คลายโครงสร้าง · healing แบบมีโครงสร้าง",
+			summary: "งาน healing เชิงโครงสร้างสำหรับระบบที่ติดขัดจนเดินต่อไม่ได้ — stabilise แล้วค่อย re-pattern",
+			intro: "การคลี่คลายโครงสร้างเหมาะสำหรับเคสที่ระบบเลย 'โหมดแก้ปกติ' มาแล้ว — อำนาจถูกโต้แย้ง การตัดสินใจถูกบล็อก หรือสภาพจริงเดินเร็วกว่าที่โครงสร้างจะรองรับ · เราตั้งหลัก triage โครงสร้าง และ re-pattern จุดวิกฤต — เป็น healing ที่มีโครงสร้าง ไม่ใช่ emergency consulting",
 			metaTitle: "Structural Intervention and Chaos Resolution | SE Ocean",
 			metaDescription: "ตรวจประเมินภาวะติดขัดเชิงโครงสร้าง ความขัดแย้งของ decision flow และคอขวดที่ทำให้องค์กรเดินต่อไม่ได้อย่างเป็นระบบ",
 			problemTitle: "เมื่อควรใช้บริการนี้",

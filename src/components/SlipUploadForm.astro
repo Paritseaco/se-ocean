@@ -1,0 +1,202 @@
+---
+export interface Props {
+	tier: string;
+	amount: number;
+	lang?: "th" | "en";
+}
+const { tier, amount, lang = "th" } = Astro.props;
+const isThai = lang === "th";
+---
+
+<form class="suf-form" id="slip-upload-form" method="post" enctype="multipart/form-data" novalidate>
+	<input type="hidden" name="tier" value={tier} />
+	<input type="hidden" name="amount" value={String(amount)} />
+
+	<div class="suf-field">
+		<label class="suf-label" for="suf-name">
+			{isThai ? "ชื่อ-นามสกุล" : "Full name"} <span aria-hidden="true">*</span>
+		</label>
+		<input class="suf-input" id="suf-name" name="name" type="text" autocomplete="name" required
+			placeholder={isThai ? "ชื่อที่ใช้จองคิวใน Cal.com" : "Name used when booking on Cal.com"} />
+	</div>
+
+	<div class="suf-field">
+		<label class="suf-label" for="suf-email">
+			{isThai ? "อีเมล" : "Email"} <span aria-hidden="true">*</span>
+		</label>
+		<input class="suf-input" id="suf-email" name="email" type="email" autocomplete="email" required
+			placeholder={isThai ? "อีเมลที่ใช้จองคิว" : "Email used when booking"} />
+	</div>
+
+	<div class="suf-field">
+		<label class="suf-label" for="suf-contact">
+			{isThai ? "เบอร์โทร / LINE / WhatsApp" : "Phone / LINE / WhatsApp"} <span aria-hidden="true">*</span>
+		</label>
+		<input class="suf-input" id="suf-contact" name="contact" type="text" autocomplete="tel" required
+			placeholder={isThai ? "เช่น 089-xxx-xxxx หรือ LINE ID" : "e.g. +66 89-xxx-xxxx or LINE ID"} />
+	</div>
+
+	<div class="suf-field">
+		<label class="suf-label" for="suf-slip">
+			{isThai ? "อัปโหลด slip โอนเงิน" : "Upload transfer slip"} <span aria-hidden="true">*</span>
+		</label>
+		<div class="suf-drop" id="suf-drop">
+			<input class="suf-file-input" id="suf-slip" name="slip" type="file"
+				accept="image/jpeg,image/png,image/webp" required />
+			<div class="suf-drop-inner" id="suf-drop-inner">
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+					<polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+				</svg>
+				<span>{isThai ? "คลิกหรือลาก slip มาวางที่นี่" : "Click or drag slip here"}</span>
+				<small>{isThai ? "JPG, PNG, WEBP · ไม่เกิน 5 MB" : "JPG, PNG, WEBP · max 5 MB"}</small>
+			</div>
+			<img id="suf-preview" class="suf-preview" alt={isThai ? "ตัวอย่าง slip" : "Slip preview"} style="display:none" />
+		</div>
+		<p class="suf-file-name" id="suf-file-name" aria-live="polite"></p>
+	</div>
+
+	<div class="suf-field">
+		<label class="suf-label" for="suf-note">
+			{isThai ? "หมายเหตุ (ถ้ามี)" : "Note (optional)"}
+		</label>
+		<textarea class="suf-input suf-textarea" id="suf-note" name="note" rows="2"
+			placeholder={isThai ? "เช่น โอนจากบัญชีชื่ออื่น" : "e.g. transferred from different account name"}></textarea>
+	</div>
+
+	<p class="suf-error" id="suf-error" role="alert" aria-live="assertive"></p>
+
+	<button class="suf-submit btn btn-primary btn-lg" type="submit" id="suf-submit">
+		<span id="suf-submit-label">{isThai ? "ยืนยันการชำระเงิน →" : "Confirm payment →"}</span>
+		<span id="suf-submit-loading" style="display:none">
+			<svg class="suf-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+				<path d="M21 12a9 9 0 1 1-6.22-8.56"/>
+			</svg>
+			{isThai ? "กำลังส่ง..." : "Sending..."}
+		</span>
+	</button>
+
+	<div id="suf-success" class="suf-success" style="display:none">
+		<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+			<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
+		</svg>
+		<div>
+			<p class="suf-success-title">{isThai ? "ได้รับ slip แล้ว" : "Slip received"}</p>
+			<p class="suf-success-body">
+				{isThai
+					? "เราจะตรวจสอบและยืนยันคิวให้ภายใน 24 ชม. ทาง email ที่ใช้จอง"
+					: "We'll verify and confirm your booking within 24 hours via the email you used to book."}
+			</p>
+		</div>
+	</div>
+</form>
+
+<script>
+	const form = document.getElementById("slip-upload-form") as HTMLFormElement | null;
+	if (!form) throw new Error("slip form not found");
+
+	const fileInput  = form.querySelector<HTMLInputElement>("#suf-slip");
+	const contactInput = form.querySelector<HTMLInputElement>("#suf-contact");
+	const preview    = form.querySelector<HTMLImageElement>("#suf-preview");
+	const dropInner  = form.querySelector<HTMLElement>("#suf-drop-inner");
+	const fileName   = form.querySelector<HTMLElement>("#suf-file-name");
+	const errorEl    = form.querySelector<HTMLElement>("#suf-error");
+	const submitBtn  = form.querySelector<HTMLButtonElement>("#suf-submit");
+	const lblEl      = form.querySelector<HTMLElement>("#suf-submit-label");
+	const loadEl     = form.querySelector<HTMLElement>("#suf-submit-loading");
+	const successEl  = form.querySelector<HTMLElement>("#suf-success");
+
+	// Show image preview using object URL (no innerHTML, no data URIs inline)
+	fileInput?.addEventListener("change", () => {
+		const file = fileInput.files?.[0];
+		if (!file || !preview) return;
+		if (preview.src) URL.revokeObjectURL(preview.src);
+		preview.src = URL.createObjectURL(file);
+		preview.style.display = "block";
+		if (dropInner) dropInner.style.display = "none";
+		if (fileName) {
+			// Build text node — never innerHTML
+			while (fileName.firstChild) fileName.removeChild(fileName.firstChild);
+			fileName.appendChild(document.createTextNode(file.name));
+		}
+	});
+
+	form.addEventListener("submit", async (e) => {
+		e.preventDefault();
+		if (!errorEl || !submitBtn || !lblEl || !loadEl) return;
+
+		// Clear previous error using textContent (not innerHTML)
+		errorEl.textContent = "";
+
+		const file = fileInput?.files?.[0];
+		if (!file) { errorEl.textContent = "กรุณาเลือกไฟล์ slip"; return; }
+		if (file.size > 5 * 1024 * 1024) { errorEl.textContent = "ไฟล์ต้องไม่เกิน 5 MB"; return; }
+
+		lblEl.style.display = "none";
+		loadEl.style.display = "inline-flex";
+		submitBtn.disabled = true;
+
+		try {
+			const fd = new FormData(form);
+			const res = await fetch("/api/slip-upload", { method: "POST", body: fd });
+			if (res.ok) {
+				form.style.display = "none";
+				if (successEl) successEl.style.display = "flex";
+			} else {
+				const body = await res.json().catch(() => ({})) as Record<string, unknown>;
+				const msg = typeof body.error === "string" ? body.error : "เกิดข้อผิดพลาด โปรดลองอีกครั้ง";
+				errorEl.textContent = msg;
+			}
+		} catch {
+			errorEl.textContent = "ไม่สามารถเชื่อมต่อได้ โปรดลองอีกครั้ง";
+		} finally {
+			lblEl.style.display = "";
+			loadEl.style.display = "none";
+			submitBtn.disabled = false;
+		}
+	});
+</script>
+
+<style>
+	.suf-form { display: grid; gap: 1.25rem; }
+	.suf-field { display: grid; gap: 0.45rem; }
+	.suf-label { font-size: 0.88rem; font-weight: 500; color: var(--ink-1); }
+	.suf-label span { color: var(--accent-indigo); margin-left: 0.15rem; }
+	.suf-input {
+		padding: 0.75rem 0.9rem; border: 1.5px solid var(--line);
+		border-radius: var(--radius-md); font-family: inherit; font-size: 0.95rem;
+		color: var(--ink-1); background: var(--paper); width: 100%;
+		transition: border-color var(--transition-fast);
+	}
+	.suf-input:focus { outline: none; border-color: var(--accent-indigo); }
+	.suf-textarea { resize: vertical; min-height: 4rem; }
+	.suf-drop {
+		position: relative; border: 1.5px dashed var(--line); border-radius: var(--radius-md);
+		min-height: 7rem; display: flex; align-items: center; justify-content: center;
+		overflow: hidden; background: var(--paper-2);
+		transition: border-color var(--transition-fast);
+	}
+	.suf-drop:focus-within { border-color: var(--accent-indigo); }
+	.suf-file-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+	.suf-drop-inner {
+		display: grid; place-items: center; gap: 0.35rem; text-align: center;
+		pointer-events: none; padding: 1.5rem; color: var(--ink-3); font-size: 0.88rem; line-height: 1.6;
+	}
+	.suf-drop-inner small { color: var(--ink-4); font-size: 0.78rem; }
+	.suf-preview { max-width: 100%; max-height: 180px; object-fit: contain; display: block; margin: auto; }
+	.suf-file-name { font-size: 0.82rem; color: var(--ink-3); margin: 0; }
+	.suf-error { font-size: 0.88rem; color: #b44c4c; margin: 0; min-height: 1.2em; }
+	.suf-submit { width: 100%; justify-content: center; }
+	.suf-submit-loading { display: inline-flex; align-items: center; gap: 0.5rem; }
+	@keyframes suf-rotate { to { transform: rotate(360deg); } }
+	.suf-spin { animation: suf-rotate 0.9s linear infinite; }
+	.suf-success {
+		display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem 1.5rem;
+		background: var(--accent-indigo-soft); border: 1.5px solid var(--accent-indigo);
+		border-radius: var(--radius-lg); color: var(--accent-indigo);
+	}
+	.suf-success svg { flex-shrink: 0; margin-top: 0.1rem; }
+	.suf-success-title { font-weight: 500; font-size: 1rem; margin: 0 0 0.3rem; }
+	.suf-success-body { font-size: 0.88rem; line-height: 1.7; margin: 0; color: var(--ink-2); }
+	@media (prefers-reduced-motion: reduce) { .suf-spin { animation: none; } }
+</style>

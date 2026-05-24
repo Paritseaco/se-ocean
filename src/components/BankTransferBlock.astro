@@ -1,0 +1,127 @@
+---
+export interface Props {
+	amount: number;
+	tier?: string;
+	lang?: "th" | "en";
+}
+const { amount, tier = "", lang = "th" } = Astro.props;
+const isThai = lang === "th";
+---
+
+<div class="btb-wrap">
+	<p class="btb-heading">
+		{isThai ? "โอนเงินเข้าบัญชีบริษัท" : "Transfer to company account"}
+	</p>
+	<div class="btb-card">
+		<div class="btb-amount-row">
+			<span class="btb-amount-label">
+				{isThai ? `ยอดชำระ${tier ? ` (${tier})` : ""}` : `Amount due${tier ? ` — ${tier}` : ""}`}
+			</span>
+			<span class="btb-amount">฿{amount.toLocaleString()}</span>
+		</div>
+		<hr class="btb-rule" />
+		<dl class="btb-dl">
+			<div class="btb-row">
+				<dt>{isThai ? "ชื่อบัญชี" : "Account name"}</dt>
+				<dd>
+					<span data-copy-value={isThai ? "บจก. เอสอีโอเชี่ยน" : "SE Ocean Co., Ltd."}>
+						{isThai ? "บจก. เอสอีโอเชี่ยน" : "SE Ocean Co., Ltd."}
+					</span>
+					<button class="btb-copy" type="button" data-copy-label={isThai ? "คัดลอกชื่อบัญชี" : "Copy name"}>
+						<span class="sr-only">{isThai ? "คัดลอก" : "Copy"}</span>
+						<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+						<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="display:none"><polyline points="20 6 9 17 4 12"/></svg>
+					</button>
+				</dd>
+			</div>
+			<div class="btb-row">
+				<dt>{isThai ? "เลขบัญชี" : "Account no."}</dt>
+				<dd>
+					<span class="btb-acct" data-copy-value="179-1-34399-9">179-1-34399-9</span>
+					<button class="btb-copy" type="button" data-copy-label={isThai ? "คัดลอกเลขบัญชี" : "Copy number"}>
+						<span class="sr-only">{isThai ? "คัดลอก" : "Copy"}</span>
+						<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+						<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="display:none"><polyline points="20 6 9 17 4 12"/></svg>
+					</button>
+				</dd>
+			</div>
+			<div class="btb-row">
+				<dt>{isThai ? "ธนาคาร" : "Bank"}</dt>
+				<dd><span>{isThai ? "ธนาคารกสิกรไทย (KBank)" : "KBank (Kasikorn Bank)"}</span></dd>
+			</div>
+			<div class="btb-row">
+				<dt>{isThai ? "สาขา" : "Branch"}</dt>
+				<dd><span>{isThai ? "เซ็นทรัล พระราม 9" : "Central Rama 9"}</span></dd>
+			</div>
+		</dl>
+	</div>
+	<p class="btb-note">
+		{isThai
+			? "หลังโอนเงินแล้ว อัปโหลด slip ด้านล่างเพื่อยืนยันคิว — จะยืนยันภายใน 24 ชม."
+			: "After transferring, upload your slip below to confirm — we'll confirm within 24 hours."}
+	</p>
+</div>
+
+<script>
+	// Copy-to-clipboard using textContent of sibling [data-copy-value] span.
+	// No innerHTML writes anywhere — safe against XSS.
+	document.querySelectorAll<HTMLButtonElement>(".btb-copy").forEach((btn) => {
+		btn.addEventListener("click", async () => {
+			const row = btn.closest(".btb-row");
+			const val = row?.querySelector<HTMLElement>("[data-copy-value]")?.dataset.copyValue;
+			if (!val) return;
+			try {
+				await navigator.clipboard.writeText(val);
+			} catch {
+				return;
+			}
+			const copyIcon = btn.querySelector<SVGElement>(".icon-copy");
+			const checkIcon = btn.querySelector<SVGElement>(".icon-check");
+			if (copyIcon) copyIcon.style.display = "none";
+			if (checkIcon) checkIcon.style.display = "";
+			setTimeout(() => {
+				if (copyIcon) copyIcon.style.display = "";
+				if (checkIcon) checkIcon.style.display = "none";
+			}, 1800);
+		});
+	});
+</script>
+
+<style>
+	.btb-wrap { display: grid; gap: 0.85rem; }
+	.btb-heading {
+		font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+		letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-indigo); margin: 0;
+	}
+	.btb-card {
+		background: var(--paper); border: 1.5px solid var(--accent-indigo-soft);
+		border-top: 3px solid var(--accent-indigo); border-radius: var(--radius-lg); overflow: hidden;
+	}
+	.btb-amount-row {
+		display: flex; justify-content: space-between; align-items: baseline;
+		padding: 0.9rem 1.2rem; background: var(--accent-indigo-soft);
+	}
+	.btb-amount-label { font-size: 0.85rem; color: var(--accent-indigo); }
+	.btb-amount { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 500; color: var(--accent-indigo); }
+	.btb-rule { border: none; height: 1px; background: var(--accent-indigo-soft); margin: 0; }
+	.btb-dl { display: grid; gap: 0; padding: 0.15rem 0; margin: 0; }
+	.btb-row {
+		display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem;
+		padding: 0.65rem 1.2rem; border-bottom: 1px solid var(--line); align-items: center;
+	}
+	.btb-row:last-child { border-bottom: none; }
+	.btb-row dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+	.btb-row dd { display: flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 0.95rem; color: var(--ink-1); }
+	.btb-acct { font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0.04em; }
+	.btb-copy {
+		display: inline-flex; align-items: center; justify-content: center;
+		width: 1.5rem; height: 1.5rem; background: transparent;
+		border: 1px solid var(--line); border-radius: var(--radius-sm);
+		color: var(--ink-3); cursor: pointer; flex-shrink: 0;
+		transition: color var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+	}
+	.btb-copy:hover { color: var(--accent-indigo); border-color: var(--accent-indigo); background: var(--accent-indigo-soft); }
+	.btb-copy:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
+	.btb-note { font-size: 0.86rem; color: var(--ink-3); line-height: 1.7; margin: 0; }
+	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+</style>

@@ -44,7 +44,9 @@ const isThai = lang === "th";
 const settings = await getSiteSettings();
 const siteTitle =
 	settings?.title && settings.title !== "Acme" ? settings.title : SITE_NAME;
-const fullTitle = title ? `${title} — ${siteTitle}` : siteTitle;
+const fullTitle = title
+	? (title.includes(siteTitle) ? title : `${title} — ${siteTitle}`)
+	: siteTitle;
 
 const defaultDescription = isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN;
 const legacyTaglineTerms = ["auto" + "nomous", "infra" + "structure"];
@@ -82,31 +84,49 @@ const alternateLinks = [
 
 const navLinksTH = [
 	{ href: "/", label: "หน้าแรก" },
-	{ href: "/start", label: "เริ่มต้น" },
-	{ href: "/single-decision-authority", label: "หลักการทำงาน" },
+	{ href: "/hybrid-coaching", label: "Hybrid Coaching" },
+	{ href: "/about", label: "เกี่ยวกับ SE Ocean" },
 ];
 const navServicesTH = [
-	{ href: "/diagnosis", label: "วินิจฉัยระบบ" },
-	{ href: "/transformation", label: "เปลี่ยนแปลงองค์กร" },
-	{ href: "/automation", label: "AI และระบบอัตโนมัติ" },
-	{ href: "/performance", label: "ระบบวัดผลและการตัดสินใจ" },
-	{ href: "/intervention", label: "คลี่คลายโครงสร้าง" },
+	{ href: "/reading",           label: "Soul Pattern Reading",    group: "Soul Pattern Reading" },
+	{ href: "/contact",           label: "Problem Mapping Session", group: "Soul Pattern Reading" },
+	{ href: "/hybrid-coaching",   label: "Hybrid Coaching",         group: "Soul Pattern Reading" },
+	{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint", group: "Problem Mapping" },
+	{ href: "/diagnosis",         label: "วินิจฉัยระบบและโครงสร้าง", group: "Problem Mapping" },
+	{ href: "/transformation",    label: "เปลี่ยนแปลงองค์กร",       group: "Structural Engagement" },
+	{ href: "/automation",        label: "AI และระบบอัตโนมัติ",     group: "Structural Engagement" },
+	{ href: "/performance",       label: "ระบบวัดผลและการตัดสินใจ", group: "Structural Engagement" },
+	{ href: "/intervention",      label: "คลี่คลายโครงสร้าง",       group: "Structural Engagement" },
 ];
 const navLinksEN = [
-	{ href: "/en/diagnosis", label: "Services" },
-	{ href: "/en/approach", label: "Approach" },
-	{ href: "/en/contact", label: "Contact" },
+	{ href: "/en/", label: "Home" },
+	{ href: "/en/hybrid-coaching", label: "Hybrid Coaching" },
+	{ href: "/en/about", label: "About SE Ocean" },
 ];
 const navLinks = isThai ? navLinksTH : navLinksEN;
 const navCta = isThai
-	? { href: "/contact", label: "นัด Session" }
-	: { href: "/en/contact", label: "Book Diagnostic" };
+	? { href: "/booking/confirm", label: "ชำระเงิน / ยืนยันคิว" }
+	: { href: "/en/contact", label: "Book a session" };
 
 const footerGroupsTH = [
 	{
-		title: "บริการ",
+		title: "Soul Pattern Reading",
 		links: [
+			{ href: "/reading",         label: "Soul Pattern Reading" },
+			{ href: "/hybrid-coaching", label: "Hybrid Coaching" },
+			{ href: "/contact",         label: "Problem Mapping Session" },
+		],
+	},
+	{
+		title: "Problem Mapping",
+		links: [
+			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
 			{ href: "/diagnosis", label: "วินิจฉัยระบบและโครงสร้าง" },
+		],
+	},
+	{
+		title: "Structural Engagement",
+		links: [
 			{ href: "/transformation", label: "เปลี่ยนแปลงองค์กร" },
 			{ href: "/automation", label: "AI และระบบอัตโนมัติ" },
 			{ href: "/performance", label: "ระบบวัดผลและการตัดสินใจ" },
@@ -114,27 +134,34 @@ const footerGroupsTH = [
 		],
 	},
 	{
-		title: "จุดเริ่มต้น",
+		title: "เกี่ยวกับ",
 		links: [
-			{ href: "/start", label: "เริ่มต้นทำงานกับ SE Ocean" },
-			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
-			{ href: "/contact", label: "ติดต่อและนัด Session" },
-		],
-	},
-	{
-		title: "หลักการ",
-		links: [
-			{ href: "/single-decision-authority", label: "Single-Decision Authority" },
+			{ href: "/about", label: "เกี่ยวกับ SE Ocean" },
+			{ href: "/single-decision-authority", label: "หลักการทำงาน" },
 			{ href: "/blog", label: "บทความ" },
-			{ href: "/problem-clarity-sprint#faq", label: "คำถามที่พบบ่อย" },
+			{ href: "/start", label: "ไม่รู้จะเริ่มยังไง?" },
 		],
 	},
 ];
 const footerGroupsEN = [
 	{
-		title: "Services",
+		title: "Soul Pattern Reading",
 		links: [
-			{ href: "/en/diagnosis", label: "Diagnosis" },
+			{ href: "/en/reading",         label: "Soul Pattern Reading" },
+			{ href: "/en/hybrid-coaching", label: "Hybrid Coaching" },
+			{ href: "/en/contact",         label: "Problem Mapping Session" },
+		],
+	},
+	{
+		title: "Problem Mapping",
+		links: [
+			{ href: "/en/problem-clarity-sprint", label: "Problem Clarity Sprint" },
+			{ href: "/en/diagnosis", label: "Structural Diagnosis" },
+		],
+	},
+	{
+		title: "Structural Engagement",
+		links: [
 			{ href: "/en/transformation", label: "Transformation" },
 			{ href: "/en/automation", label: "Automation" },
 			{ href: "/en/performance", label: "Performance" },
@@ -142,36 +169,26 @@ const footerGroupsEN = [
 		],
 	},
 	{
-		title: "Entry points",
+		title: "About",
 		links: [
+			{ href: "/en/about", label: "About SE Ocean" },
+			{ href: "/en/single-decision-authority", label: "Operating principle" },
 			{ href: "/en/approach", label: "How we work" },
-			{ href: "/en/contact", label: "Book a diagnostic" },
-			{ href: "/en/#service-index", label: "Service overview" },
-		],
-	},
-	{
-		title: "Principles",
-		links: [
-			{ href: "/en/", label: "Structure before tooling" },
-			{ href: "/en/", label: "Authority before scale" },
-			{ href: "/en/", label: "Clarity before redesign" },
 		],
 	},
 ];
 const footerGroups = isThai ? footerGroupsTH : footerGroupsEN;
 
-const footerKicker = isThai
-	? "Structural Examination Ocean"
-	: "Structural Examination Ocean";
+const footerKicker = isThai ? "ที่ปรึกษาจัดวางโครงสร้าง" : "Structural advisory";
 const footerTagline = isThai
-	? "SE Ocean ตรวจวิเคราะห์และจัดวางโครงสร้างการทำงานขององค์กร เพื่อให้เห็นปัญหาจริง ตัดสินใจชัด และปรับระบบได้อย่างมีวินัย"
-	: "SE Ocean examines whether authority, responsibility, workflow, and system logic are structurally capable of holding before change begins.";
+	? "ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน หรือแม้แต่ช่วยชี้ให้เห็นปัญหาที่ยังไม่ชัด ให้ค่อย ๆ เป็นรูปร่างที่จัดการต่อได้"
+	: "Helping you see structure clearly across workflow, people systems, and decisions — making what isn't yet visible into something you can actually manage.";
 const footerCta = isThai
-	? { href: "/contact", label: "นัด Session กับ SE Ocean" }
-	: { href: "/en/contact", label: "Request Structural Diagnostic" };
+	? { href: "/hybrid-coaching", label: "Life-Business Hybrid Coaching" }
+	: { href: "/en/hybrid-coaching", label: "Hybrid Coaching" };
 const footerNote = isThai
-	? "ยึดจุดตัดสินใจหลักเดียว เพื่อรักษาทิศทาง ความชัดเจน และวินัยในการลงมือ"
-	: "Designed around structural clarity, not consulting theatre.";
+	? "ออกแบบบนหลักคิดจาก Paritsea · โดย Parit Ritchai, Authority Director"
+	: "Built on the Paritsea framework · by Parit Ritchai, Authority Director";
 
 const langSwitchHref = isThai ? enEquivalentPath : thEquivalentPath;
 const safeLangSwitchHref = langSwitchHref ?? (isThai ? "/en/" : "/");
@@ -247,7 +264,6 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
-	<meta name="description" content={metaDescription} />
 		<meta
 			name="googlebot"
 			content={robotsMeta}
@@ -281,7 +297,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
-			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap"
+			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap"
 			rel="stylesheet"
 		/>
 	</head>
@@ -325,10 +341,10 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 								หน้าแรก
 							</a>
 							<a
-								href="/start"
-								class:list={["nav-link", pathname === "/start" || pathname.startsWith("/start/") ? "is-active" : ""]}
+								href="/reading"
+								class:list={["nav-link", pathname === "/reading" || pathname.startsWith("/reading/") ? "is-active" : ""]}
 							>
-								เริ่มต้น
+								Soul Pattern Reading
 							</a>
 							<div class="nav-dropdown" data-dropdown>
 								<button
@@ -343,26 +359,37 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 								>
 									บริการทั้งหมด <span class="dropdown-caret" aria-hidden="true">▾</span>
 								</button>
-								<div class="nav-dropdown-panel" role="menu">
-									{navServicesTH.map((link) => (
-										<a
-											href={link.href}
-											role="menuitem"
-											class:list={[
-												"nav-dropdown-item",
-												pathname === link.href ? "is-active" : "",
-											]}
-										>
-											{link.label}
-										</a>
+								<div class="nav-dropdown-panel nav-dropdown-panel-grouped" role="menu">
+									{["Soul Pattern Reading", "Problem Mapping", "Structural Engagement"].map((groupName) => (
+										<div class="nav-dropdown-group" role="group" aria-label={groupName}>
+											<p class="nav-dropdown-group-label">{groupName}</p>
+											{navServicesTH.filter((s) => s.group === groupName).map((link) => (
+												<a
+													href={link.href}
+													role="menuitem"
+													class:list={[
+														"nav-dropdown-item",
+														pathname === link.href ? "is-active" : "",
+													]}
+												>
+													{link.label}
+												</a>
+											))}
+										</div>
 									))}
 								</div>
 							</div>
 							<a
-								href="/single-decision-authority"
-								class:list={["nav-link", pathname === "/single-decision-authority" || pathname.startsWith("/single-decision-authority/") ? "is-active" : ""]}
+								href="/about"
+								class:list={["nav-link", pathname === "/about" || pathname.startsWith("/about/") ? "is-active" : ""]}
 							>
-								หลักการทำงาน
+								เกี่ยวกับเรา
+							</a>
+							<a
+								href="/single-decision-authority"
+								class:list={["nav-link", pathname === "/single-decision-authority" ? "is-active" : ""]}
+							>
+								หลักการ
 							</a>
 						</>
 					) : (
@@ -475,6 +502,91 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			<slot />
 		</main>
 
+		<!--
+		  Cal.com booking bootstrap — promoted from /contact to Base so any page
+		  can render <BookingButton> without redeclaring the loader. Each event
+		  type gets its own namespace (initialised here at load time, so popups
+		  fire instantly on first click instead of after a delayed lazy init).
+		  Payment is handled by Cal's Stripe app — no Stripe keys live in this
+		  repo; the popup transitions to Stripe Checkout in-flow.
+		-->
+		<script is:inline type="text/javascript">
+			(function (C, A, L) {
+				let p = function (a, ar) { a.q.push(ar); };
+				let d = C.document;
+				C.Cal = C.Cal || function () {
+					let cal = C.Cal;
+					let ar = arguments;
+					if (!cal.loaded) {
+						cal.ns = {};
+						cal.q = cal.q || [];
+						d.head.appendChild(d.createElement("script")).src = A;
+						cal.loaded = true;
+					}
+					if (ar[0] === L) {
+						const api = function () { p(api, arguments); };
+						const namespace = ar[1];
+						api.q = api.q || [];
+						if (typeof namespace === "string") {
+							cal.ns[namespace] = cal.ns[namespace] || api;
+							p(cal.ns[namespace], ar);
+							p(cal, ["initNamespace", namespace]);
+						} else p(cal, ar);
+						return;
+					}
+					p(cal, ar);
+				};
+			})(window, "https://app.cal.com/embed/embed.js", "init");
+
+			// Initialise every booking namespace we ship. Adding a new event
+			// type? Add its namespace here and create a Cal.com event with the
+			// matching slug, then set successRedirectUrl on that Cal event type to
+			// https://seocean.co.th/booking/confirm?tier=<slug>&amount=<thb>
+			const calNamespaces = [
+				"diagnostic",       // parit/diagnostic        — Problem Mapping ฿3,500
+				"soul-quick",       // parit/soul-pattern-quick — Quick Read ฿200
+				"soul-session",     // parit/soul-pattern-session — 60-min ฿590
+				"soul-deep",        // parit/soul-pattern-deep  — Deep ฿700
+				"hybrid-intake",    // parit/hybrid-intake      — Hybrid Intake ฿4,500
+			];
+			calNamespaces.forEach((ns) => {
+				Cal("init", ns, { origin: "https://app.cal.com" });
+				Cal.ns[ns]("ui", {
+					hideEventTypeDetails: false,
+					layout: "month_view",
+				});
+			});
+
+			// ── Auto-redirect to /booking/confirm after successful booking ──
+			// Uses Cal embed's free "bookingSuccessful" event — no Teams plan required.
+			// Maps each event type slug → tier param + amount for the payment page.
+			const calTierMap = {
+				"soul-pattern-quick":   { tier: "soul-quick",   amount: 200  },
+				"soul-pattern-session": { tier: "soul-session",  amount: 590  },
+				"soul-pattern-deep":    { tier: "soul-deep",     amount: 700  },
+				"diagnostic":           { tier: "diagnostic",    amount: 3500 },
+				"hybrid-intake":        { tier: "hybrid-intake", amount: 4500 },
+			};
+
+			Cal("on", {
+				action: "bookingSuccessful",
+				callback: function(e) {
+					try {
+						var slug = (e && e.data && e.data.eventType && e.data.eventType.slug) || "";
+						var mapped = calTierMap[slug] || null;
+						var lang = document.documentElement.lang === "en" ? "&lang=en" : "";
+						if (mapped) {
+							window.location.href = "/booking/confirm?tier=" + mapped.tier + "&amount=" + mapped.amount + lang;
+						} else {
+							window.location.href = "/booking/confirm" + (lang ? "?" + lang.slice(1) : "");
+						}
+					} catch (_) {
+						window.location.href = "/booking/confirm";
+					}
+				}
+			});
+		</script>
+
 		<footer class="site-footer">
 			<div class="footer-shell">
 				<div class="footer-intro">
@@ -556,6 +668,121 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					font-variant-numeric: tabular-nums;
 					min-height: 100vh;
 					position: relative;
+				}
+
+				/* ─── v2 Hero anatomy utility classes ───────────
+				   Shared across every page so the brand reads as one
+				   design language. Anatomy: eyebrow → hero-h1 (serif
+				   on EN, weighted sans on TH) → hero-lede → CTA cluster
+				   → hero-foot. */
+
+				.hero-anatomy {
+					display: grid;
+					gap: 1.5rem;
+					max-width: 42rem;
+				}
+
+				.hero-anatomy .eyebrow,
+				.hero-anatomy > .eyebrow {
+					margin: 0;
+				}
+
+				.hero-h1 {
+					font-family: var(--font-serif-display);
+					font-size: clamp(2.4rem, 5vw, 3.6rem);
+					font-weight: 500;
+					line-height: 1.08;
+					letter-spacing: -0.015em;
+					color: var(--ink-1);
+					margin: 0;
+					text-wrap: balance;
+				}
+
+				.hero-h1 em {
+					font-style: italic;
+					color: var(--accent-indigo);
+				}
+
+				/* Thai pages keep weighted sans; serif Cormorant doesn't
+				   include Thai glyphs and would fall back ugly. */
+				body.lang-th .hero-h1 {
+					font-family: var(--font-th);
+					font-weight: 500;
+					line-height: 1.18;
+					letter-spacing: -0.005em;
+				}
+
+				body.lang-th .hero-h1 em {
+					font-style: normal;
+					font-weight: 600;
+				}
+
+				.hero-lede {
+					font-size: 1.18rem;
+					line-height: 1.7;
+					color: var(--ink-2);
+					font-weight: 300;
+					margin: 0;
+					max-width: 38rem;
+					text-wrap: pretty;
+				}
+
+				body.lang-th .hero-lede {
+					line-height: 1.85;
+				}
+
+				.hero-cta-cluster {
+					display: flex;
+					flex-wrap: wrap;
+					gap: 0.75rem;
+					margin-top: 0.25rem;
+				}
+
+				.hero-foot {
+					font-family: var(--font-mono);
+					font-size: 0.74rem;
+					letter-spacing: 0.04em;
+					color: var(--ink-3);
+					margin: 0;
+					display: flex;
+					align-items: baseline;
+					gap: 0.4rem;
+				}
+
+				.hero-foot-mark {
+					color: var(--accent-indigo);
+					font-weight: 700;
+				}
+
+				/* Display serif H2 for section openers (EN only) */
+				.section-serif {
+					font-family: var(--font-serif-display);
+					font-weight: 500;
+					line-height: 1.15;
+					letter-spacing: -0.012em;
+				}
+
+				body.lang-th .section-serif {
+					font-family: var(--font-th);
+					font-weight: 500;
+				}
+
+				/* Asymmetric editorial grid utility (12-col) */
+				.grid-12 {
+					display: grid;
+					grid-template-columns: repeat(12, minmax(0, 1fr));
+					gap: clamp(1.25rem, 2.5vw, 2rem);
+				}
+
+				.col-1-7 { grid-column: 1 / 8; }
+				.col-1-8 { grid-column: 1 / 9; }
+				.col-6-12 { grid-column: 6 / -1; }
+				.col-8-12 { grid-column: 8 / -1; }
+
+				@media (max-width: 880px) {
+					.col-1-7, .col-1-8, .col-6-12, .col-8-12 {
+						grid-column: 1 / -1;
+					}
 				}
 
 				body.lang-th {
@@ -1162,6 +1389,34 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 			}
 
+			.nav-dropdown-panel-grouped {
+				min-width: 17rem;
+				padding: 0.65rem;
+			}
+
+			.nav-dropdown-group {
+				display: flex;
+				flex-direction: column;
+				padding: 0.4rem 0;
+			}
+
+			.nav-dropdown-group + .nav-dropdown-group {
+				border-top: 1px solid var(--line);
+				margin-top: 0.4rem;
+				padding-top: 0.6rem;
+			}
+
+			.nav-dropdown-group-label {
+				font-family: var(--font-mono);
+				font-size: 0.62rem;
+				font-weight: 500;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+				color: var(--ink-3);
+				padding: 0.25rem 0.85rem 0.45rem;
+				margin: 0;
+			}
+
 			.nav-dropdown-panel.is-open {
 				opacity: 1;
 				visibility: visible;
@@ -1200,8 +1455,8 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 				margin: 0 auto;
 				padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 4vw, 4rem);
 				display: grid;
-				grid-template-columns: 2fr 1fr 1fr 1fr;
-				gap: clamp(2rem, 4vw, 4rem);
+				grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+				gap: clamp(1.5rem, 3vw, 3rem);
 				align-items: start;
 			}
 
@@ -1293,22 +1548,29 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 
 			@media (max-width: 1024px) {
 				.footer-shell {
-					grid-template-columns: 1.5fr 1fr 1fr;
+					grid-template-columns: 1.4fr 1fr 1fr;
 				}
 				.footer-links {
 					display: grid;
-					grid-template-columns: repeat(3, 1fr);
+					grid-template-columns: repeat(4, 1fr);
 					gap: 1.5rem;
 					grid-column: 1 / -1;
+					margin-top: 1rem;
 				}
 			}
 
-			@media (max-width: 640px) {
+			@media (max-width: 880px) {
 				.footer-shell {
 					grid-template-columns: 1fr;
 				}
 				.footer-links {
-					grid-template-columns: 1fr 1fr;
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+
+			@media (max-width: 480px) {
+				.footer-links {
+					grid-template-columns: 1fr;
 				}
 			}
 

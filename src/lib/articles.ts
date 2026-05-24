@@ -78,7 +78,7 @@ function adaptCmsArticle(
 		readingTime: data.reading_time || "5 นาที",
 		targetKeyword: data.target_keyword || "",
 		secondaryKeywords: [],
-		image: data.image || "/hero-visual.svg",
+		image: data.image || "/og-image.png",
 		imageAlt: data.image_alt || data.title,
 		summary: summaryBullets.length > 0 ? summaryBullets : [data.description],
 		sections: [
