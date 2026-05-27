@@ -1,17 +1,10 @@
-// NOTE: Articles list is no longer pulled into SEO_PAGES at module load.
-// The sitemap route (src/pages/sitemap.xml.ts) merges CMS + static
-// articles dynamically via getAllArticles(). Keeping articles out of
-// SEO_PAGES means the sitemap can include CMS posts that don't exist
-// in src/data/articles.ts.
-
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
 
 export const SITE_DESCRIPTION_TH =
-	"SE Ocean ที่ปรึกษาจัดวางโครงสร้างชีวิต ระบบ และการตัดสินใจ — ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน และปัญหาที่ยังไม่ชัดให้ค่อยๆเป็นรูปร่างที่จัดการต่อได้";
+	"SE Ocean ช่วยคนและธุรกิจที่กำลังสับสน หรือตัดสินใจในเรื่องสำคัญไม่ได้ — อ่านสถานการณ์จริง แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้";
 export const SITE_DESCRIPTION_EN =
-	"SE Ocean is a structural advisor for life, systems, and decisions — reading what isn't yet clear and translating it into direction you can act on. Workflow, people systems, and the underlying problems that don't yet have language.";
-
+	"SE Ocean helps people and businesses in complex situations gain clarity — reading the real situation, separating symptoms from root causes, and translating into actionable direction.";
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_TH;
 
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
@@ -20,7 +13,6 @@ export const BOOKING_URL = "https://cal.com/parit/diagnostic";
 export const CONTACT_EMAIL = "parit.ritchai@gmail.com";
 
 export type SiteLang = "th" | "en";
-
 export const DEFAULT_LANG: SiteLang = "th";
 
 export function localePath(lang: SiteLang, path: string) {
@@ -47,25 +39,25 @@ export const ORGANIZATION_SCHEMA = {
 	url: SITE_URL,
 	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
 	description: SITE_DESCRIPTION_TH,
-	slogan: "ที่ปรึกษาจัดวางโครงสร้างชีวิต ระบบ และการตัดสินใจ",
+	slogan: "ที่ปรึกษาเพื่อความชัดเจน สำหรับคนที่กำลังอยู่ในสถานการณ์ซับซ้อน",
 	founder: {
 		"@type": "Person",
 		name: "Parit Ritchai",
-		jobTitle: "Authority Director",
+		jobTitle: "Clarity Advisor",
 	},
 	areaServed: [
 		{ "@type": "Country", name: "Thailand" },
 		{ "@type": "Place", name: "Global" },
 	],
 	knowsAbout: [
-		"Intuitive pattern reading",
-		"Soul Pattern Reading",
-		"Personal and business system analysis",
+		"Life Decision Reading",
+		"Business Clarity Session",
+		"Complex Navigation",
+		"Crisis and transition advisory",
 		"Problem diagnosis",
-		"Decision authority mapping",
-		"Structural intervention",
-		"Workflow clarity",
-		"AI and digital readiness",
+		"Decision clarity",
+		"Strategic intuition",
+		"Workflow and structure analysis",
 	],
 	contactPoint: {
 		"@type": "ContactPoint",
@@ -105,38 +97,108 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/",
 		lang: "th",
-		title: "เห็นปัญหาจริง ก่อนเสียเงินกับทางแก้ที่ผิด",
+		title: "SE Ocean — ที่ปรึกษาเพื่อความชัดเจน สำหรับคนที่กำลังอยู่ในสถานการณ์ซับซ้อน",
 		description: SITE_DESCRIPTION_TH,
 		priority: 1,
 		changefreq: "weekly",
 		alternate: "/en/",
 	},
 	{
+		path: "/services",
+		lang: "th",
+		title: "บริการ — เลือกตามสถานการณ์ ไม่ใช่ชื่อบริการ | SE Ocean",
+		description:
+			"3 จุดเริ่มต้นกับ SE Ocean: Life Decisions · Business Clarity · Complex Navigation — plus Problem Clarity Sprint, Systems Diagnosis, Transformation, AI & Automation, Performance & Governance, Structural Intervention",
+		priority: 0.95,
+		changefreq: "weekly",
+		alternate: "/en/services",
+	},
+	{
+		path: "/services/life-decision",
+		lang: "th",
+		title: "Strategic Life Navigation — ช่วยตัดสินใจเรื่องใหญ่ในชีวิต | SE Ocean",
+		description:
+			"Strategic Life Navigation — ช่วยให้เห็น phase ที่คุณอยู่ จุดเสี่ยงจริง pattern ที่วนซ้ำ และจังหวะที่ควรเดิน/รอ/แก้ เริ่ม Quick Read ฿200",
+		priority: 0.9,
+		changefreq: "weekly",
+		alternate: "/en/services/life-decision",
+	},
+	{
+		path: "/services/business-clarity",
+		lang: "th",
+		title: "Business Clarity — แยกอาการออกจากต้นเหตุ ก่อนเสียเงินแก้ผิดจุด | SE Ocean",
+		description:
+			"สำหรับเจ้าของธุรกิจและฟรีแลนซ์ที่ติด แต่ไม่รู้ root cause — Business Clarity Session 90 นาที ฿4,900 หรือ Problem Clarity Sprint 7-14 วัน เริ่ม ฿25,000",
+		priority: 0.9,
+		changefreq: "weekly",
+		alternate: "/en/services/business-clarity",
+	},
+	{
+		path: "/services/complex-navigation",
+		lang: "th",
+		title: "Complex Navigation — นำทางสถานการณ์ซับซ้อนหรือวิกฤต | SE Ocean",
+		description:
+			"สำหรับคนที่ติดในระบบซับซ้อน หลายฝ่าย หนี้ คดี เอกสาร หรือเจอจุดเปลี่ยนที่ชีวิตกับธุรกิจแยกกันไม่ออก — Hybrid Intake ฿4,500 · Crisis Navigation · Systems Diagnosis",
+		priority: 0.9,
+		changefreq: "weekly",
+		alternate: "/en/services/complex-navigation",
+	},
+	{
+		path: "/reading",
+		lang: "th",
+		title: "Life Decision — Soul Pattern Reading | SE Ocean",
+		description:
+			"อ่านสถานการณ์ส่วนตัวเพื่อการตัดสินใจ โดย Parit Ritchai — Quick Read ฿200, Life Decision Session 60-min ฿990, Deep Session ฿1,500 · จองคิว + โอนเข้าบัญชี + อัปโหลด slip",
+		priority: 0.92,
+		changefreq: "weekly",
+		alternate: "/en/reading",
+	},
+	{
+		path: "/contact",
+		lang: "th",
+		title: "Business Clarity Session — จอง Session | SE Ocean",
+		description:
+			"Business Clarity Session 90 นาที ฿4,900 เพื่ออ่านสถานการณ์ธุรกิจ แยกอาการออกจากสาเหตุ และระบุทิศทางต่อไป ก่อนเสียเงินแก้ผิดจุด",
+		priority: 0.92,
+		changefreq: "weekly",
+		alternate: "/en/contact",
+	},
+	{
+		path: "/hybrid-coaching",
+		lang: "th",
+		title: "Life-Business Hybrid Coaching — Complex Navigation | SE Ocean",
+		description:
+			"สำหรับเจ้าของธุรกิจและคนที่ชีวิตกับธุรกิจแยกกันไม่ออก — Hybrid Intake Session ฿4,500 · Crisis Navigation · Strategic Advisory",
+		priority: 0.9,
+		changefreq: "monthly",
+		alternate: "/en/hybrid-coaching",
+	},
+	{
 		path: "/problem-clarity-sprint",
 		lang: "th",
-		title: "Problem Clarity Sprint",
+		title: "Problem Clarity Sprint — 7-14 วัน root cause + แผน | SE Ocean",
 		description:
-			"เห็นจุดที่ธุรกิจติด ก่อนลงทุนแก้ผิดจุด ด้วย Sprint 7-14 วัน เริ่ม ฿25,000 พร้อมลำดับสิ่งที่ควรแก้ก่อน",
-		priority: 0.95,
+			"Sprint 7-14 วันเริ่ม ฿25,000 พร้อม Problem Map, Root Cause Summary, Priority List และ 30-Day Action Plan — สำหรับธุรกิจที่ต้องการ root cause และแผน",
+		priority: 0.88,
 		changefreq: "weekly",
 		alternate: "/en/problem-clarity-sprint",
 	},
 	{
 		path: "/diagnosis",
 		lang: "th",
-		title: "วินิจฉัยระบบและโครงสร้าง",
+		title: "Systems Diagnosis — วินิจฉัยระบบ โครงสร้างและการตัดสินใจ | SE Ocean",
 		description:
-			"SE Ocean ตรวจวินิจฉัยระบบ อำนาจ ความรับผิดชอบ และ workflow ขององค์กร ก่อนลงทุนกับการเปลี่ยนแปลง",
-		priority: 0.88,
+			"SE Ocean ตรวจวินิจฉัยระบบ อำนาจ ความรับผิดชอบ workflow และ decision flow ขององค์กร ก่อนลงทุนกับการเปลี่ยนแปลง",
+		priority: 0.82,
 		changefreq: "weekly",
 		alternate: "/en/diagnosis",
 	},
 	{
 		path: "/transformation",
 		lang: "th",
-		title: "เปลี่ยนแปลงองค์กร",
+		title: "Transformation — เปลี่ยนระบบและโครงสร้างองค์กร | SE Ocean",
 		description:
-			"ประเมินความพร้อมเชิงโครงสร้างขององค์กรก่อนเริ่ม transformation programme",
+			"ปรับ operating model, บทบาท, อำนาจตัดสินใจ และโครงสร้างองค์กร ตามที่ diagnosis ระบุไว้",
 		priority: 0.75,
 		changefreq: "monthly",
 		alternate: "/en/transformation",
@@ -144,9 +206,9 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/automation",
 		lang: "th",
-		title: "AI และระบบอัตโนมัติ",
+		title: "AI & Automation Readiness — ออกแบบระบบบนโครงสร้างที่พร้อม | SE Ocean",
 		description:
-			"จัดวาง workflow และ decision logic ให้ชัดก่อนเพิ่ม automation, AI tooling หรือ system integrations",
+			"จัดวาง workflow และ decision logic ให้ชัดก่อนเพิ่ม automation, AI tooling หรือ system integrations — automation บนโครงสร้างที่ผ่าน diagnosis แล้ว",
 		priority: 0.75,
 		changefreq: "monthly",
 		alternate: "/en/automation",
@@ -154,7 +216,7 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/performance",
 		lang: "th",
-		title: "ระบบวัดผลและการตัดสินใจ",
+		title: "Performance & Governance — วัดผลและกำกับดูแลอย่างมีโครงสร้าง | SE Ocean",
 		description:
 			"ออกแบบ operating rhythm, accountability และ measurement loop ให้ performance มองเห็นได้และลงมือได้จริง",
 		priority: 0.75,
@@ -164,192 +226,140 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/intervention",
 		lang: "th",
-		title: "คลี่คลายโครงสร้าง",
+		title: "Structural Intervention — คลี่คลายโครงสร้าง Crisis Navigation | SE Ocean",
 		description:
-			"การแทรกแซงเชิงโครงสร้างสำหรับองค์กรที่ความรับผิดชอบ อำนาจ workflow หรือคุณภาพการตัดสินใจไม่ชัดเจน",
+			"การแทรกแซงเชิงโครงสร้างสำหรับองค์กรที่ระบบไม่เสถียร Decision ถูก Block Authority โต้แย้ง — Triage และ Stabilise ก่อน redesign",
 		priority: 0.75,
 		changefreq: "monthly",
 		alternate: "/en/intervention",
 	},
 	{
-		path: "/single-decision-authority",
-		lang: "th",
-		title: "Single-Decision Authority",
-		description:
-			"หลักการตัดสินใจจุดเดียวของ SE Ocean — รักษาทิศทาง ความชัดเจน และวินัยในการลงมือ",
-		priority: 0.8,
-		changefreq: "monthly",
-		alternate: "/en/single-decision-authority",
-	},
-	{
-		path: "/services",
-		lang: "th",
-		title: "บริการทั้งหมดของ SE Ocean",
-		description:
-			"บริการเชิงโครงสร้างของ SE Ocean ครอบคลุมการวินิจฉัย การเปลี่ยนแปลงองค์กร AI automation ระบบวัดผล และการคลี่คลายโครงสร้าง",
-		priority: 0.7,
-		changefreq: "monthly",
-		// No EN services index page
-	},
-	{
-		path: "/start",
-		lang: "th",
-		title: "เริ่มต้นทำงานกับ SE Ocean",
-		description:
-			"เลือกวิธีเริ่มต้นทำงานกับ SE Ocean ที่เหมาะกับปัญหาของคุณ — Problem Mapping Session, Problem Clarity Sprint หรือ Custom Engagement",
-		priority: 0.92,
-		changefreq: "weekly",
-		// NOTE: no EN alternate. /en/approach is a different page (working-logic
-		// methodology), not the TH /start entry-routing page. Pairing them as
-		// hreflang siblings would mislead Google. Add a true /en/start if needed.
-	},
-	{
-		path: "/contact",
-		lang: "th",
-		title: "ติดต่อ SE Ocean",
-		description:
-			"ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน",
-		priority: 0.88,
-		changefreq: "weekly",
-		alternate: "/en/contact",
-	},
-	{
 		path: "/about",
 		lang: "th",
-		title: "เกี่ยวกับ SE Ocean",
+		title: "เกี่ยวกับ SE Ocean — ที่ปรึกษาเพื่อความชัดเจน",
 		description:
-			"SE Ocean คือสตูดิโอที่ทำงานแบบ Intuition × Analysis × Strategy — จับสัญญาณที่ยังไม่มีภาษา แยก pattern แปลงเป็นทิศทาง · ก่อตั้งโดย Parit Ritchai",
+			"SE Ocean ช่วยคนและธุรกิจที่กำลังสับสน หรือตัดสินใจในเรื่องสำคัญไม่ได้ — อ่านสถานการณ์จริง แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้",
 		priority: 0.85,
 		changefreq: "monthly",
 		alternate: "/en/about",
 	},
 	{
-		path: "/reading",
-		lang: "th",
-		title: "Soul Pattern Reading — อ่านชีวิตผ่านไพ่และญาณ",
-		description:
-			"Soul Pattern Reading โดย Parit Ritchai — 3 แพ็กเกจ: Quick Read ฿200, Session 60 นาที ฿590, Deep Soul Pattern ฿700 · จองคิว + โอนเข้าบัญชี + อัปโหลด slip",
-		priority: 0.92,
-		changefreq: "weekly",
-		alternate: "/en/reading",
-	},
-	{
-		path: "/hybrid-coaching",
-		lang: "th",
-		title: "Life-Business Hybrid Coaching",
-		description:
-			"งานที่ปรึกษาแบบผสานชีวิตและธุรกิจ — สำหรับเจ้าของธุรกิจ ผู้นำ และคนที่กำลังเจอจุดเปลี่ยนที่เรื่องงานกับชีวิตแยกจากกันไม่ขาด เริ่มจาก intake 60 นาที",
-		priority: 0.9,
-		changefreq: "monthly",
-		alternate: "/en/hybrid-coaching",
-	},
-	{
 		path: "/blog",
 		lang: "th",
-		title: "บทความวิเคราะห์ปัญหาธุรกิจ",
+		title: "บทความ — SE Ocean",
 		description:
-			"บทความจาก SE Ocean สำหรับเจ้าของธุรกิจที่อยากเห็นปัญหาจริงก่อนลงทุนกับคน ระบบ software automation หรือการเปลี่ยนแปลงองค์กร",
+			"บทความจาก SE Ocean — แนวคิดเรื่องการตัดสินใจ โครงสร้างระบบ การอ่านสถานการณ์ และวิธีคิดที่อยู่เบื้องหลังบริการ",
 		priority: 0.8,
 		changefreq: "weekly",
 	},
-	// (Blog article entries are added at sitemap render time — see
-	//  src/pages/sitemap.xml.ts → getAllArticles())
+	// Legacy /start and /single-decision-authority redirect to /services and
+	// /about via public/_redirects.
+	// ── EN pages ────────────────────────────────────────────────────────────
 	{
 		path: "/en/",
 		lang: "en",
-		title: "SE Ocean",
+		title: "SE Ocean — Clarity advisor for people in complex situations",
 		description: SITE_DESCRIPTION_EN,
 		priority: 0.95,
 		changefreq: "weekly",
 		alternate: "/",
 	},
 	{
-		path: "/en/diagnosis",
+		path: "/en/services",
 		lang: "en",
-		title: "Structural Diagnosis",
+		title: "Services — Choose by situation | SE Ocean",
 		description:
-			"SE Ocean examines authority, responsibility, workflow, and decision logic before organisations invest in the wrong fix.",
-		priority: 0.85,
+			"3 entry points: Life Decisions · Business Clarity · Complex Navigation — plus Problem Clarity Sprint, Systems Diagnosis, Transformation, AI & Automation, Performance & Governance, Structural Intervention",
+		priority: 0.92,
 		changefreq: "weekly",
-		alternate: "/diagnosis",
+		alternate: "/services",
 	},
 	{
-		path: "/en/approach",
+		path: "/en/services/life-decision",
 		lang: "en",
-		title: "How We Work",
+		title: "Life Decisions — Read your situation before deciding | SE Ocean",
 		description:
-			"How SE Ocean structures engagements across structural diagnosis, redesign, automation readiness, governance, and intervention.",
-		priority: 0.75,
-		changefreq: "monthly",
-		// NOTE: no TH alternate. /start is TH entry-routing page (different
-		// purpose). Pair only when a true /th/approach equivalent exists.
-	},
-	{
-		path: "/en/problem-clarity-sprint",
-		lang: "en",
-		title: "Problem Clarity Sprint",
-		description:
-			"A 7–14 day structured engagement to map the problem, identify root cause hypotheses, and set a clear direction for the first 30 days. Starting at ฿25,000.",
-		priority: 0.9,
+			"For people facing important personal decisions — career, money, relationships, relocation, new beginnings. Combining intuition, pattern analysis, and lived experience. Quick Read from ฿200.",
+		priority: 0.88,
 		changefreq: "weekly",
-		alternate: "/problem-clarity-sprint",
+		alternate: "/services/life-decision",
 	},
 	{
-		path: "/en/single-decision-authority",
+		path: "/en/services/business-clarity",
 		lang: "en",
-		title: "Single-Decision Authority",
+		title: "Business Clarity — Separate symptoms from root cause | SE Ocean",
 		description:
-			"SE Ocean's core working principle: one authoritative decision point in structural diagnosis. Not because other views are excluded — because clarity requires a point that holds.",
-		priority: 0.78,
-		changefreq: "monthly",
-		alternate: "/single-decision-authority",
-	},
-	{
-		path: "/en/contact",
-		lang: "en",
-		title: "Contact SE Ocean",
-		description:
-			"Book a diagnostic session with SE Ocean to clarify what is blocking the business before committing to a larger engagement.",
-		priority: 0.85,
+			"For founders and freelancers stuck without root cause clarity — Business Clarity Session 90-min ฿4,900 or Problem Clarity Sprint 7-14 days from ฿25,000.",
+		priority: 0.88,
 		changefreq: "weekly",
-		alternate: "/contact",
+		alternate: "/services/business-clarity",
 	},
 	{
-		path: "/en/about",
+		path: "/en/services/complex-navigation",
 		lang: "en",
-		title: "About SE Ocean",
+		title: "Complex Navigation — Navigate complex or crisis situations | SE Ocean",
 		description:
-			"SE Ocean is a studio working with Intuition × Analysis × Strategy — catching signals, separating patterns, translating into direction. Founded by Parit Ritchai.",
-		priority: 0.8,
-		changefreq: "monthly",
-		alternate: "/about",
+			"For people stuck in complex systems, multiple stakeholders, debt, legal, paperwork — or facing transitions where life and business won't separate. Hybrid Intake ฿4,500 · Crisis Navigation · Systems Diagnosis.",
+		priority: 0.88,
+		changefreq: "weekly",
+		alternate: "/services/complex-navigation",
 	},
 	{
 		path: "/en/reading",
 		lang: "en",
-		title: "Soul Pattern Reading — reading life through cards and intuition",
+		title: "Life Decision Reading — Soul Pattern Reading | SE Ocean",
 		description:
-			"Soul Pattern Reading by Parit Ritchai — three packages: Quick Read ฿200, 60-min Session ฿590, Deep Soul Pattern ฿700. Book slot + Thai bank transfer with slip upload.",
-		priority: 0.88,
+			"Life Decision Reading by Parit Ritchai — Quick Read ฿200, 60-min Session ฿990, Deep Session ฿1,500. Book + Thai bank transfer + slip upload.",
+		priority: 0.9,
 		changefreq: "weekly",
 		alternate: "/reading",
 	},
 	{
+		path: "/en/contact",
+		lang: "en",
+		title: "Business Clarity Session — Book now | SE Ocean",
+		description:
+			"90-min Business Clarity Session ฿4,900 — read the business situation, separate symptoms from root causes, and get a clear next step before wasting money on the wrong fix.",
+		priority: 0.9,
+		changefreq: "weekly",
+		alternate: "/contact",
+	},
+	{
 		path: "/en/hybrid-coaching",
 		lang: "en",
-		title: "Life-Business Hybrid Coaching",
+		title: "Life-Business Hybrid Coaching — Complex Navigation | SE Ocean",
 		description:
-			"Advisory engagements that hold life and business together — for founders, leaders, and operators at junctions where the two refuse to separate. Begins with a 60-min intake.",
+			"For founders and people whose life and business won't separate — Hybrid Intake Session ฿4,500 · Crisis Navigation · Strategic Advisory",
 		priority: 0.85,
 		changefreq: "monthly",
 		alternate: "/hybrid-coaching",
 	},
 	{
+		path: "/en/problem-clarity-sprint",
+		lang: "en",
+		title: "Problem Clarity Sprint — 7–14 day root cause + plan | SE Ocean",
+		description:
+			"A 7–14 day structured engagement to map the problem, identify root cause, and set a clear direction for the first 30 days. Starting at ฿25,000.",
+		priority: 0.85,
+		changefreq: "weekly",
+		alternate: "/problem-clarity-sprint",
+	},
+	{
+		path: "/en/diagnosis",
+		lang: "en",
+		title: "Systems Diagnosis — authority, responsibility, workflow | SE Ocean",
+		description:
+			"SE Ocean examines authority, responsibility, workflow, and decision logic before organisations invest in the wrong fix.",
+		priority: 0.8,
+		changefreq: "weekly",
+		alternate: "/diagnosis",
+	},
+	{
 		path: "/en/transformation",
 		lang: "en",
-		title: "Transformation Readiness",
+		title: "Transformation — operating model redesign | SE Ocean",
 		description:
-			"Assess whether the organisation is structurally ready for change before committing to a transformation programme.",
+			"Redesign authority, roles, decision structures and operating model based on diagnosis findings.",
 		priority: 0.72,
 		changefreq: "monthly",
 		alternate: "/transformation",
@@ -357,7 +367,7 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/en/automation",
 		lang: "en",
-		title: "Automation Architecture",
+		title: "AI & Automation Readiness — automate on validated logic | SE Ocean",
 		description:
 			"Clarify workflow and decision logic before adding automation, AI tooling, or system integrations.",
 		priority: 0.72,
@@ -367,7 +377,7 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/en/performance",
 		lang: "en",
-		title: "Performance Systems",
+		title: "Performance & Governance — measurement with accountability | SE Ocean",
 		description:
 			"Design operating rhythms, accountability, and measurement loops that make performance visible and actionable.",
 		priority: 0.72,
@@ -377,12 +387,31 @@ export const SEO_PAGES: SeoPage[] = [
 	{
 		path: "/en/intervention",
 		lang: "en",
-		title: "Structural Intervention",
+		title: "Structural Intervention — crisis navigation & stabilisation | SE Ocean",
 		description:
-			"Focused intervention for organisations where responsibility, authority, workflow, or decision quality has become unclear.",
+			"Focused structural intervention for unstable organisations — triage, stabilise, then redesign.",
 		priority: 0.72,
 		changefreq: "monthly",
 		alternate: "/intervention",
+	},
+	{
+		path: "/en/about",
+		lang: "en",
+		title: "About SE Ocean — Clarity advisor for complex situations",
+		description:
+			"SE Ocean helps people and businesses in complex situations gain clarity — reading the real situation, separating symptoms from root causes, and translating into actionable direction.",
+		priority: 0.8,
+		changefreq: "monthly",
+		alternate: "/about",
+	},
+	{
+		path: "/en/approach",
+		lang: "en",
+		title: "How We Work | SE Ocean",
+		description:
+			"SE Ocean works with intuition, analysis, and system reading to help people and businesses gain clarity in complex situations.",
+		priority: 0.65,
+		changefreq: "monthly",
 	},
 ];
 

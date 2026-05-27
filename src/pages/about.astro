@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SITE_NAME, absoluteUrl } from "../lib/site";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../lib/site";
 
 const aboutStructuredData = {
 	"@context": "https://schema.org",
@@ -9,7 +9,7 @@ const aboutStructuredData = {
 	url: absoluteUrl("/about"),
 	inLanguage: "th",
 	description:
-		"SE Ocean คือเครื่องมือคลี่คลายความสับสน — ทำงานแบบ Intuition × Analysis × Strategy เพื่อจับสัญญาณที่ยังไม่มีภาษา แยก pattern และแปลงเป็นทิศทางที่ตัดสินใจได้",
+		"SE Ocean ช่วยคนและธุรกิจที่กำลังสับสน หรือตัดสินใจในเรื่องสำคัญไม่ได้ — อ่านสถานการณ์จริง แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้",
 	mainEntity: {
 		"@type": "Organization",
 		name: SITE_NAME,
@@ -17,7 +17,7 @@ const aboutStructuredData = {
 		founder: {
 			"@type": "Person",
 			name: "Parit Ritchai",
-			jobTitle: "Authority Director",
+			jobTitle: "Founder & Clarity Advisor",
 		},
 	},
 };
@@ -25,8 +25,8 @@ const aboutStructuredData = {
 
 <Base
 	lang="th"
-	title="เกี่ยวกับ SE Ocean"
-	description="SE Ocean คือเครื่องมือคลี่คลายความสับสน — Intuition × Analysis × Strategy ที่จับสัญญาณ แยก pattern และแปลงเป็นทิศทางที่ตัดสินใจได้"
+	title="เกี่ยวกับ SE Ocean — ที่ปรึกษาเพื่อความชัดเจน"
+	description="SE Ocean ช่วยคนและธุรกิจที่กำลังสับสน หรือตัดสินใจในเรื่องสำคัญไม่ได้ — อ่านสถานการณ์จริง แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้"
 	structuredData={aboutStructuredData}
 >
 	<!-- ─── HERO ─────────────────────────────────────────── -->
@@ -34,58 +34,79 @@ const aboutStructuredData = {
 		<div class="container">
 			<p class="eyebrow">เกี่ยวกับ SE Ocean</p>
 			<h1 class="about-hero-h1">
-				เครื่องมือคลี่คลายความสับสน<br />
-				ที่ใช้ <span class="hl-accent">ญาณ ร่วมกับ การวิเคราะห์</span>
+				ที่ปรึกษาเพื่อความชัดเจน<br />
+				สำหรับคนที่อยู่ใน<span class="hl-accent">สถานการณ์ซับซ้อน</span>
 			</h1>
 			<p class="about-hero-lede">
-				SE Ocean คือสตูดิโอที่ช่วยคนซึ่งกำลังสับสน — ทั้งคนที่นิยามปัญหาไม่ได้
-				คนที่เจอปัญหารุมเร้าผสมผสานทั้งงาน ชีวิต ความสัมพันธ์ การเงิน
-				และคนที่กำลังวนอยู่ใน pattern เดิม ๆ ที่ตอบไม่ได้ว่าเพราะอะไร
+				SE Ocean คือที่ปรึกษาเชิงยุทธศาสตร์ที่ช่วยคนและธุรกิจที่กำลังสับสน
+				หรือตัดสินใจในเรื่องสำคัญไม่ได้
 			</p>
 			<p class="about-hero-lede about-hero-lede-2">
-				เราจับสัญญาณที่ยังไม่มีภาษา → แยกโครงสร้างและ pattern →
-				แปลงเป็นคำแนะนำและทิศทางที่ตัดสินใจได้
+				เราใช้ทั้งสัญชาตญาณ การวิเคราะห์ และการอ่านระบบเพื่ออ่านสถานการณ์จริง
+				แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้
+				— โดยไม่ต้องเริ่มจากการมีคำตอบครบก่อน
 			</p>
-		</div>
-	</section>
-
-	<!-- ─── THESIS BLOCK ─────────────────────────────────── -->
-	<section class="thesis-section section">
-		<div class="container thesis-grid">
-			<div class="thesis-meta">
-				<p class="eyebrow">วิธีคิดหลัก</p>
-				<h2 class="thesis-h">Intuition × Analysis × Strategy</h2>
-			</div>
-			<div class="thesis-steps">
-				<article class="thesis-step">
-					<span class="thesis-step-num">01</span>
-					<h3>Intuition — จับสัญญาณ</h3>
-					<p>
-						อ่านสิ่งที่ยังไม่มีภาษา — pattern ของพฤติกรรม โครงสร้างที่ทำงานอยู่จริง
-						ความสัมพันธ์ที่ติดขัด หรือสิ่งที่หัวใจรับรู้แต่ยังพูดออกมาไม่ได้
-					</p>
-				</article>
-				<article class="thesis-step">
-					<span class="thesis-step-num">02</span>
-					<h3>Analysis — แยกโครงสร้าง</h3>
-					<p>
-						มองทะลุอาการลงไปถึงโครงสร้างจริง แยก pattern แยกเหตุ
-						แยกสิ่งที่ทนอยู่จนชินออกจากสิ่งที่ควรเปลี่ยน
-					</p>
-				</article>
-				<article class="thesis-step">
-					<span class="thesis-step-num">03</span>
-					<h3>Strategy — แปลงเป็นทิศทาง</h3>
-					<p>
-						ทำให้ insight กลายเป็นคำแนะนำที่นำไปใช้ได้จริง
-						ไม่ใช่แค่ความเข้าใจเชิงนามธรรม
-					</p>
-				</article>
+			<div class="about-hero-actions">
+				<a href="/services" class="btn btn-primary btn-lg">เลือกจากสถานการณ์ →</a>
+				<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── PARITSEA CONNECTION (cream surface) ─────────── -->
+	<!-- ─── WHAT MAKES SE OCEAN DIFFERENT ────────────────── -->
+	<section class="different-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">ความแตกต่าง</p>
+				<h2>SE Ocean ไม่ใช่ที่ปรึกษาทั่วไป</h2>
+			</div>
+			<div class="different-grid">
+				<div class="different-item">
+					<h3>ไม่ใช่ดูดวงอย่างเดียว</h3>
+					<p>เราใช้สัญชาตญาณเป็นเครื่องมืออ่าน แต่แปลผลเป็นทิศทางที่จับต้องได้และใช้ต่อได้จริง ไม่ใช่แค่คำทำนาย</p>
+				</div>
+				<div class="different-item">
+					<h3>ไม่ใช่ corporate consulting</h3>
+					<p>เราไม่ได้เพิ่มเสียงหรือ committee แต่เน้นจุดตัดสินใจที่ชัดเจนและตรงประเด็น ไม่มียืดเยื้อหรือสร้างงานที่ไม่จำเป็น</p>
+				</div>
+				<div class="different-item">
+					<h3>ไม่ใช่ therapy</h3>
+					<p>เราไม่ได้รักษาบาดแผล แต่ช่วยอ่านสถานการณ์ให้ชัด เพื่อให้คุณตัดสินใจต่อได้เองโดยไม่ต้องพึ่งพาเราไปตลอด</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── WORKING PRINCIPLES ───────────────────────────── -->
+	<section class="principle-section section">
+		<div class="container content-grid">
+			<div class="section-heading heading-left">
+				<p class="eyebrow">หลักการทำงาน</p>
+				<h2>ข้อมูลหลายด้านได้<br />แต่จุดสรุปต้องชัด</h2>
+			</div>
+			<div class="prose-block">
+				<p>
+					ทุกเคสได้รับการดูจริง ไม่ใช่ template —
+					เพราะสถานการณ์ของแต่ละคนต่างกัน และต้องการมุมมองที่ตรงกับบริบทนั้นจริง ๆ
+				</p>
+				<p>
+					งานวินิจฉัยต้องการมุมมองหลายชั้นพร้อมกัน — การอ่านบริบทเชิงลึก การวิเคราะห์โครงสร้าง
+					ประสบการณ์ธุรกิจ และมุมมองที่ผ่านขีดจำกัดของที่ปรึกษาแบบเดียว —
+					และต้องการคนคนเดียวที่รับผิดชอบทิศทางสุดท้าย เพื่อไม่ให้ข้อสรุปถูกดึงไปคนละทาง
+				</p>
+
+				<h3>สิ่งที่หลักนี้ทำให้เกิดขึ้น</h3>
+				<ul>
+					<li><strong>เห็นปัญหาโดยไม่หลงกับอาการ</strong> — แยกสัญญาณรบกวนออกจากต้นเหตุ</li>
+					<li><strong>รักษาทิศทาง</strong> — ข้อเสนอ การตัดสินใจ และลำดับการลงมือไม่ขัดกันเอง</li>
+					<li><strong>ลดความคลุมเครือ</strong> — ทุกข้อสรุปมีจุดรับผิดชอบชัดเจน</li>
+					<li><strong>เพิ่มวินัยในการปฏิบัติ</strong> — ตัดสินใจจากภาพเดียวกัน ลงมือไปทิศเดียวกัน</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── PARITSEA CONNECTION ─────────────────────────── -->
 	<section class="paritsea-section section">
 		<div class="container paritsea-grid">
 			<div class="paritsea-copy">
@@ -93,14 +114,11 @@ const aboutStructuredData = {
 				<h2>SE Ocean ถูกออกแบบบนหลักคิดจาก Paritsea</h2>
 				<p>
 					Paritsea คือแก่นแนวคิดที่ไม่มีผลประโยชน์ทับซ้อน ไม่ monetize โดยตรง
-					จึงไม่สามารถแทรกแซงให้แนวคิดบิดเบี้ยวได้ — มันเป็นกระจกที่ส่องความจริง
-					ไม่ใช่เครื่องมือขายของ
+					จึงไม่สามารถแทรกแซงให้แนวคิดบิดเบี้ยวได้
 				</p>
 				<p>
-					SE Ocean คือนิติบุคคลที่นำหลักคิดเดียวกันนั้นมาออกแบบเป็นบริการที่
-					จับต้องได้ มีราคา มีขอบเขตชัด และมีสิ่งที่ผู้รับบริการจะได้รับอย่างเป็นรูปธรรม
-					— เพื่อให้คนที่ต้องการทางออกจริง สามารถซื้อเวลาและความเชี่ยวชาญได้
-					โดยไม่ต้องเสียเวลาตีความเอง
+					SE Ocean คือนิติบุคคลที่นำหลักคิดเดียวกันนั้นมาออกแบบเป็นบริการที่จับต้องได้
+					มีราคา มีขอบเขตชัด และมีสิ่งที่ผู้รับบริการจะได้รับอย่างเป็นรูปธรรม
 				</p>
 				<p class="paritsea-pivot">
 					<strong>Paritsea</strong> รักษาความบริสุทธิ์ของแนวคิด ·
@@ -120,116 +138,35 @@ const aboutStructuredData = {
 					</div>
 					<div>
 						<dt>Parit Ritchai</dt>
-						<dd>Philosophy Architecture ของ Paritsea · Authority Director ของ SE Ocean</dd>
+						<dd>ผู้ก่อตั้งและที่ปรึกษาหลัก · ออกแบบหลักคิด Paritsea และดำเนินบริการ SE Ocean</dd>
 					</div>
 				</dl>
 			</aside>
 		</div>
 	</section>
 
-	<!-- ─── 4 SERVICE FAMILIES ────────────────────────────── -->
-	<section class="levels-section section">
-		<div class="container">
-			<div class="section-heading">
-				<p class="eyebrow">ขอบเขตงาน</p>
-				<h2>งานครอบคลุมทั้งคน ระบบ และการตัดสินใจ</h2>
-				<p>
-					เราไม่ได้แยกชัดว่าเป็นงานส่วนตัวหรืองานธุรกิจ
-					เพราะปัญหาจริงของคนมักไม่แยก — งาน ชีวิต ครอบครัว การเงิน ความสัมพันธ์
-					ล้วนกระทบกัน เราจึงทำงาน 4 กลุ่มบริการที่ต่อกัน
-				</p>
-			</div>
-
-			<div class="levels-grid">
-				<article class="level-card">
-					<header class="level-head">
-						<h3>Soul Pattern Reading</h3>
-					</header>
-					<p class="level-desc">อ่าน pattern ในชีวิต ความสัมพันธ์ งาน หรือระบบที่กำลังทำงานอยู่</p>
-					<ul class="level-items">
-						<li>อ่านชีวิตคนและระบบคน</li>
-						<li>วิเคราะห์ระบบส่วนตัว/ธุรกิจ</li>
-						<li>มองโครงสร้างที่ติดขัดหรือบิดเบี้ยว</li>
-					</ul>
-					<div class="level-services">
-						<a href="/reading" class="level-link">Soul Pattern Reading →</a>
-						<a href="/contact" class="level-link">Problem Mapping Session →</a>
-					</div>
-				</article>
-
-				<article class="level-card">
-					<header class="level-head">
-						<h3>Life-Business Hybrid Coaching</h3>
-					</header>
-					<p class="level-desc">Coaching ที่เชื่อมชีวิตส่วนตัวและการตัดสินใจธุรกิจในแบบที่ไม่แยกกัน</p>
-					<ul class="level-items">
-						<li>ชีวิตและธุรกิจที่กระทบกันอย่างแยกไม่ออก</li>
-						<li>ผู้ก่อตั้งหรือนักธุรกิจที่ต้องการ coaching แบบ hybrid</li>
-						<li>ทำงานกับทั้งสองระนาบพร้อมกัน</li>
-					</ul>
-					<div class="level-services">
-						<a href="/hybrid-coaching" class="level-link">Hybrid Coaching →</a>
-					</div>
-				</article>
-
-				<article class="level-card">
-					<header class="level-head">
-						<h3>Problem Mapping</h3>
-					</header>
-					<p class="level-desc">แผนที่สถานการณ์ที่ยังไม่ชัด — ระบุต้นเหตุจริงก่อนลงมือแก้</p>
-					<ul class="level-items">
-						<li>แยกอาการออกจากสาเหตุที่ควรตรวจ</li>
-						<li>ลำดับสิ่งที่ควรแตะก่อน-หลัง</li>
-						<li>ส่งมอบเป็นเอกสารหรือ session สรุป</li>
-					</ul>
-					<div class="level-services">
-						<a href="/problem-clarity-sprint" class="level-link">Problem Clarity Sprint →</a>
-						<a href="/diagnosis" class="level-link">วินิจฉัยระบบและโครงสร้าง →</a>
-					</div>
-				</article>
-
-				<article class="level-card">
-					<header class="level-head">
-						<h3>Structural Engagement</h3>
-					</header>
-					<p class="level-desc">ลงมือเปลี่ยนโครงสร้างจริง — บทบาท อำนาจ workflow หรือ healing แบบมีโครงสร้าง</p>
-					<ul class="level-items">
-						<li>เปลี่ยนแปลงองค์กร (Transformation)</li>
-						<li>AI และระบบอัตโนมัติ (Automation)</li>
-						<li>คลี่คลายโครงสร้าง (Intervention)</li>
-						<li>ระบบวัดผลและการตัดสินใจ (Performance)</li>
-					</ul>
-					<div class="level-services">
-						<a href="/services" class="level-link">ดูบริการทั้งหมด →</a>
-					</div>
-				</article>
-			</div>
-		</div>
-	</section>
-
-	<!-- ─── FOUNDER (secondary, on cream) ─────────────────── -->
+	<!-- ─── FOUNDER ─────────────────────────────────────── -->
 	<section class="founder-section section">
 		<div class="container founder-grid">
 			<div class="founder-meta">
 				<p class="eyebrow">ผู้อ่านและผู้รับผิดชอบงานทั้งหมด</p>
 				<h2>Parit Ritchai</h2>
-				<p class="founder-title">Authority Director, SE Ocean<br />Philosophy Architecture, Paritsea</p>
+				<p class="founder-title">ผู้ก่อตั้ง & ที่ปรึกษาหลัก · SE Ocean<br />ออกแบบหลักคิด · Paritsea</p>
 			</div>
 			<div class="founder-body">
 				<p>
-					Parit ทำงานแบบผสานญาณ การวิเคราะห์ และการออกแบบทิศทาง
-					ขึ้นอยู่กับแต่ละเคส บางเคสเริ่มจากการอ่านไพ่ บางเคสเริ่มจากการดูระบบงาน
+					Parit ทำงานแบบผสานการอ่านบริบทเชิงลึก การวิเคราะห์ และการออกแบบทิศทาง
+					ขึ้นอยู่กับแต่ละเคส บางเคสเริ่มจากการตั้งคำถามเดียวที่ถูกต้อง บางเคสเริ่มจากการดูระบบงาน
 					และบางเคสเริ่มจากการฟังว่า "หัวใจ" ของคนนั้นกำลังพูดอะไรที่ปากยังไม่ได้พูดออกมา
 				</p>
 				<p>
-					ตำแหน่ง <em>Authority Director</em> มาจากหลักการทำงานของ SE Ocean —
-					งานวินิจฉัยต้องการจุดตัดสินใจหลักเดียวเพื่อรักษาทิศทาง
-					ไม่ใช่เพราะปิดกั้นความเห็นอื่น แต่เพราะความชัดเจนต้องการคนที่
-					รับผิดชอบสุดท้ายต่อทิศทางที่ส่งมอบ
+					ปาริศ อ่านทุกเคสด้วยตนเอง แต่อาจไม่ได้รับทุกเคสเสมอไป
+					ขึ้นอยู่กับการประเมินว่าบริบทของคุณตรงกับสิ่งที่ SE Ocean ทำได้จริง
 				</p>
-				<p>
-					<a href="/single-decision-authority" class="link-arrow">อ่านหลักการ Single-Decision Authority</a>
-				</p>
+				<div class="principle-quote">
+					<p>"The problem is not that things are broken.<br />The problem is that they work — and something is still wrong."</p>
+					<span>— Paritsea Doctrine</span>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -238,15 +175,12 @@ const aboutStructuredData = {
 	<section class="about-cta-section section">
 		<div class="container">
 			<div class="about-cta">
-				<h2>ไม่แน่ใจว่าตัวเองอยู่ระดับไหน?</h2>
-				<p>เริ่มจาก session แรกที่เหมาะกับสถานการณ์ของคุณ</p>
+				<h2>ไม่แน่ใจว่าจะเริ่มตรงไหน?</h2>
+				<p>เริ่มจาก session แรกที่ตรงกับสถานการณ์ของคุณ</p>
 				<div class="about-cta-actions">
-					<a href="/reading" class="btn btn-primary btn-lg">Soul Pattern Reading →</a>
-					<a href="/contact" class="btn btn-secondary btn-lg">Problem Mapping Session</a>
+					<a href="/services" class="btn btn-primary btn-lg">เลือกจากสถานการณ์ →</a>
+					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
 				</div>
-				<p class="about-cta-note">
-					ถ้ายังลังเล ส่งบริบทมาทาง <a href="/contact">/contact</a> ได้ก่อน
-				</p>
 			</div>
 		</div>
 	</section>
@@ -291,70 +225,98 @@ const aboutStructuredData = {
 		margin-top: 1.5rem;
 	}
 
-	/* ── Thesis section ─────────────────────────────── */
-	.thesis-section {
-		background: var(--paper-2);
+	.about-hero-actions {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+		margin-top: 1.5rem;
 	}
 
-	.thesis-grid {
+	/* ── Different ──────────────────────────────────────── */
+	.different-section { background: var(--paper-2); }
+
+	.different-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	.different-item {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.75rem;
+		transition: border-color var(--transition-fast);
+	}
+
+	.different-item:hover { border-color: var(--cyan); }
+
+	.different-item h3 {
+		font-size: 1.05rem;
+		margin: 0;
+	}
+
+	.different-item p {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	/* ── Principle ──────────────────────────────────────── */
+	.principle-section { background: var(--paper); }
+
+	.content-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
 		gap: clamp(2rem, 5vw, 4rem);
 		align-items: start;
 	}
 
-	.thesis-meta {
-		position: sticky;
-		top: calc(var(--header-height) + 1.5rem);
-	}
+	.heading-left .section-heading { margin-bottom: 0; }
+	.heading-left h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
 
-	.thesis-h {
-		font-size: clamp(1.6rem, 3vw, 2.1rem);
-		line-height: 1.2;
-		margin-top: 0.75rem;
-	}
-
-	.thesis-steps {
-		display: grid;
-		gap: 1.5rem;
-	}
-
-	.thesis-step {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		column-gap: 1.5rem;
-		padding: 1.5rem 0;
-		border-top: 1px solid var(--line);
-	}
-
-	.thesis-step:first-child {
-		border-top: none;
-		padding-top: 0;
-	}
-
-	.thesis-step-num {
-		font-family: var(--font-mono);
-		font-size: 0.75rem;
-		font-weight: 500;
-		letter-spacing: 0.1em;
-		color: var(--cyan);
-		grid-row: 1 / 3;
-		padding-top: 0.3rem;
-	}
-
-	.thesis-step h3 {
-		font-size: 1.15rem;
-		margin: 0 0 0.5rem;
-	}
-
-	.thesis-step p {
+	.prose-block p {
 		color: var(--ink-2);
-		line-height: 1.8;
-		margin: 0;
-		max-width: 32rem;
+		line-height: 1.85;
+		margin: 0 0 1rem;
+		max-width: 36rem;
 	}
 
-	/* ── Paritsea section — cream surface ─────────────── */
+	.prose-block h3 {
+		font-size: 1.1rem;
+		margin: 1.5rem 0 0.75rem;
+	}
+
+	.prose-block ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.6rem;
+	}
+
+	.prose-block ul li {
+		font-size: 0.92rem;
+		color: var(--ink-2);
+		line-height: 1.7;
+		padding-left: 1rem;
+		position: relative;
+	}
+
+	.prose-block ul li::before {
+		content: "·";
+		position: absolute;
+		left: 0.15rem;
+		color: var(--cyan);
+	}
+
+	.prose-block strong { color: var(--ink-1); font-weight: 500; }
+
+	/* ── Paritsea ───────────────────────────────────────── */
 	.paritsea-section {
 		background: var(--paper-cream);
 		color: var(--ink-warm);
@@ -389,10 +351,7 @@ const aboutStructuredData = {
 		font-size: 0.96rem;
 	}
 
-	.paritsea-pivot strong {
-		color: var(--accent-warm);
-		font-weight: 500;
-	}
+	.paritsea-pivot strong { color: var(--accent-warm); font-weight: 500; }
 
 	.paritsea-card {
 		background: var(--paper-cream-soft);
@@ -424,130 +383,13 @@ const aboutStructuredData = {
 		border-bottom: 1px solid var(--paper-cream-deep);
 	}
 
-	.paritsea-dl div:last-child {
-		border-bottom: none;
-		padding-bottom: 0;
-	}
+	.paritsea-dl div:last-child { border-bottom: none; padding-bottom: 0; }
 
-	.paritsea-dl dt {
-		font-size: 0.95rem;
-		font-weight: 500;
-		color: var(--ink-warm);
-	}
+	.paritsea-dl dt { font-size: 0.95rem; font-weight: 500; color: var(--ink-warm); }
+	.paritsea-dl dd { font-size: 0.88rem; line-height: 1.65; color: var(--ink-warm-soft); margin: 0; }
 
-	.paritsea-dl dd {
-		font-size: 0.88rem;
-		line-height: 1.65;
-		color: var(--ink-warm-soft);
-		margin: 0;
-	}
-
-	/* ── 3 levels ───────────────────────────────────────── */
-	.levels-section {
-		background: var(--paper);
-	}
-
-	.levels-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem;
-		margin-top: 2.5rem;
-	}
-
-	.level-card {
-		background: var(--paper);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-		padding: 1.5rem;
-		display: grid;
-		gap: 1rem;
-		align-content: start;
-		transition:
-			border-color var(--transition-fast),
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
-	}
-
-	.level-card:hover {
-		border-color: var(--cyan);
-		transform: translateY(-2px);
-		box-shadow: var(--shadow-card-hover);
-	}
-
-	.level-head {
-		display: flex;
-		align-items: baseline;
-		gap: 0.75rem;
-		border-bottom: 1px solid var(--line);
-		padding-bottom: 0.85rem;
-	}
-
-	.level-num {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		font-weight: 500;
-		letter-spacing: 0.08em;
-		color: var(--cyan);
-	}
-
-	.level-card h3 {
-		font-size: 1.2rem;
-		margin: 0;
-	}
-
-	.level-desc {
-		font-size: 0.95rem;
-		color: var(--ink-2);
-		line-height: 1.75;
-		margin: 0;
-	}
-
-	.level-items {
-		list-style: none;
-		padding: 0;
-		margin: 0;
-		display: grid;
-		gap: 0.4rem;
-	}
-
-	.level-items li {
-		font-size: 0.88rem;
-		color: var(--ink-2);
-		padding-left: 0.85rem;
-		position: relative;
-		line-height: 1.6;
-	}
-
-	.level-items li::before {
-		content: "—";
-		position: absolute;
-		left: 0;
-		color: var(--ink-3);
-	}
-
-	.level-services {
-		display: grid;
-		gap: 0.4rem;
-		margin-top: 0.5rem;
-		padding-top: 0.85rem;
-		border-top: 1px solid var(--line);
-	}
-
-	.level-link {
-		font-size: 0.88rem;
-		color: var(--ink-1);
-		font-weight: 500;
-	}
-
-	.level-link:hover {
-		color: var(--cyan);
-	}
-
-	/* ── Founder — secondary, cream surface ─────────────── */
-	.founder-section {
-		background: var(--paper-cream-soft);
-		color: var(--ink-warm);
-	}
+	/* ── Founder ────────────────────────────────────────── */
+	.founder-section { background: var(--paper-2); }
 
 	.founder-grid {
 		display: grid;
@@ -556,56 +398,61 @@ const aboutStructuredData = {
 		align-items: start;
 	}
 
-	.founder-meta h2 {
-		font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-		margin: 0.75rem 0 0.5rem;
-		color: var(--ink-warm);
-	}
+	.founder-meta { position: sticky; top: calc(var(--header-height) + 1.5rem); }
 
-	.founder-title {
-		font-family: var(--font-mono);
-		font-size: 0.82rem;
-		letter-spacing: 0.06em;
-		color: var(--accent-warm);
-		line-height: 1.7;
-		margin: 0;
-	}
+	.founder-title { color: var(--ink-2); font-size: 0.9rem; margin: 0.5rem 0 0; line-height: 1.5; }
 
 	.founder-body p {
-		color: var(--ink-warm);
+		color: var(--ink-2);
 		line-height: 1.85;
 		margin: 0 0 1rem;
 		max-width: 34rem;
 	}
 
-	.founder-body em {
-		color: var(--accent-warm);
+	.founder-body em { color: var(--accent-indigo); font-style: normal; font-weight: 500; }
+
+	.principle-quote {
+		margin-top: 1.5rem;
+		padding: 1.25rem 1.5rem;
+		background: var(--paper);
+		border-left: 2px solid var(--accent-indigo);
+		border-radius: var(--radius-md);
+	}
+
+	.principle-quote p {
+		font-family: var(--font-serif-display);
+		font-size: 0.95rem;
+		font-style: italic;
+		margin: 0 0 0.5rem;
+		line-height: 1.6;
+		color: var(--ink-1);
+	}
+
+	.principle-quote span {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--ink-3);
+		letter-spacing: 0.06em;
+	}
+
+	body.lang-th .principle-quote p {
+		font-family: var(--font-th);
 		font-style: normal;
-		font-weight: 500;
 	}
 
 	/* ── CTA ────────────────────────────────────────────── */
-	.about-cta-section {
-		background: var(--paper);
-	}
+	.about-cta-section { background: var(--paper); }
 
 	.about-cta {
 		max-width: 36rem;
 		margin: 0 auto;
 		text-align: center;
 		display: grid;
-		gap: 1.25rem;
+		gap: 1rem;
 	}
 
-	.about-cta h2 {
-		font-size: clamp(1.5rem, 2.8vw, 2rem);
-		margin: 0;
-	}
-
-	.about-cta > p {
-		color: var(--ink-2);
-		margin: 0;
-	}
+	.about-cta h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 0; }
+	.about-cta p { color: var(--ink-2); margin: 0; }
 
 	.about-cta-actions {
 		display: flex;
@@ -615,31 +462,9 @@ const aboutStructuredData = {
 		margin-top: 0.5rem;
 	}
 
-	.about-cta-note {
-		font-size: 0.85rem;
-		color: var(--ink-3);
-		margin: 0.5rem 0 0;
-	}
-
-	.about-cta-note a {
-		color: var(--cyan);
-		border-bottom: 1px solid var(--cyan-soft);
-	}
-
-	/* ── Responsive ─────────────────────────────────────── */
 	@media (max-width: 880px) {
-		.thesis-grid,
-		.paritsea-grid,
-		.founder-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.thesis-meta {
-			position: static;
-		}
-
-		.levels-grid {
-			grid-template-columns: 1fr;
-		}
+		.different-grid { grid-template-columns: 1fr; }
+		.content-grid, .paritsea-grid, .founder-grid { grid-template-columns: 1fr; }
+		.founder-meta { position: static; }
 	}
 </style>

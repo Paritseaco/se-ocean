@@ -1,7 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import BookingButton from "../components/BookingButton.astro";
-import { absoluteUrl, SITE_NAME } from "../lib/site";
+import { BOOKING_URL, absoluteUrl, SITE_NAME } from "../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -64,18 +63,15 @@ const examples = [
 					และทั้งสองเรื่องต้องการ clarity ในเวลาเดียวกัน
 				</p>
 				<div class="hero-cta-cluster">
-					<BookingButton
-						calLink="parit/hybrid-intake"
-						calNamespace="hybrid-intake"
-						label="จอง Intake Session"
-						meta="60 นาที · ฿4,500 · โอนผ่านบัญชีบริษัท"
-						variant="primary"
-					/>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+						จอง Intake Session →
+					</a>
+					<p class="hero-cta-meta">60 นาที · ฿4,500 · โอนผ่านบัญชีบริษัท</p>
 					<a href="/reading" class="btn btn-secondary">Soul Pattern Reading ก่อน</a>
 				</div>
 				<p class="hero-foot">
 					<span class="hero-foot-mark">—</span>
-					Parit Ritchai · Authority Director ที่รับผิดชอบทุก session
+					โดย Parit Ritchai · ผู้อ่านและรับผิดชอบทุก session
 				</p>
 			</div>
 		</div>
@@ -190,13 +186,10 @@ const examples = [
 						<li>ทิศทางเบื้องต้นและ recommendation ขั้นถัดไป</li>
 						<li>ถ้าต้องการ engagement ต่อ — เสนอ scope + ราคาหลัง session</li>
 					</ul>
-					<BookingButton
-						calLink="parit/hybrid-intake"
-						calNamespace="hybrid-intake"
-						label="จอง Intake Session"
-						meta="฿4,500 · โอนบัญชี KBank บจก. เอสอีโอเชี่ยน"
-						variant="primary"
-					/>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+						จอง Intake Session →
+					</a>
+					<p class="hero-cta-meta">฿4,500 · โอนบัญชี KBank บจก. เอสอีโอเชี่ยน</p>
 				</div>
 				<aside class="hc-pricing-note">
 					<p class="hc-note-kicker">หมายเหตุ</p>
@@ -207,7 +200,7 @@ const examples = [
 					<hr class="hc-note-rule" />
 					<p class="hc-note-also">
 						ถ้ายังไม่แน่ใจว่าต้องการงานในระดับนี้ —
-						<a href="/reading" class="link-arrow-inline">Soul Pattern Reading ฿590</a>
+						<a href="/reading" class="link-arrow-inline">Life Decision Session ฿990</a>
 						เป็นจุดเริ่มต้นที่เบากว่า
 					</p>
 				</aside>
@@ -221,12 +214,9 @@ const examples = [
 			<div class="hc-cta-inner">
 				<h2 class="section-serif">พร้อมที่จะเห็นทั้งสองมิติชัดขึ้น?</h2>
 				<p>จอง Intake Session — เราจะอ่านสถานการณ์ร่วมกันก่อน แล้วค่อยตัดสินใจขั้นถัดไป</p>
-				<BookingButton
-					calLink="parit/hybrid-intake"
-					calNamespace="hybrid-intake"
-					label="จอง Intake Session ฿4,500"
-					variant="primary"
-				/>
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					จอง Intake Session ฿4,500 →
+				</a>
 			</div>
 		</div>
 	</section>

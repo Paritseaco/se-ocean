@@ -1,0 +1,162 @@
+---
+import Base from "../../layouts/Base.astro";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "CollectionPage",
+	name: `Services — ${SITE_NAME}`,
+	url: absoluteUrl("/en/services"),
+	inLanguage: "en",
+	description:
+		"Choose by situation, not by service name — 3 entry points for life decisions, business clarity, and complex navigation",
+};
+---
+
+<Base
+	lang="en"
+	title="Services — SE Ocean"
+	description="Choose by situation, not by service name — 3 entry points for life decisions, business clarity, and complex navigation"
+	structuredData={structuredData}
+>
+	<section class="sh section">
+		<div class="container">
+			<p class="eyebrow">Services</p>
+			<h1 class="sh-h">Choose by <span class="grad">situation</span>,<br />not by service name</h1>
+			<p class="sh-lede">Three entry points, not eight service names. From personal decisions to complex system navigation — pick the door that matches what you're actually facing.</p>
+			<div class="sh-actions">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">Book a session →</a>
+				<a href="/en/about" class="btn btn-secondary btn-lg">About SE Ocean</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="guide section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Decision Guide</p>
+				<h2>If you're facing this → start here</h2>
+			</div>
+			<div class="gt">
+				<div class="gr gr-h">
+					<span class="gc sit">Situation</span>
+					<span class="gc st">Start here</span>
+					<span class="gc pr">Price</span>
+				</div>
+				<div class="gr"><span class="gc sit">A personal decision that won't come</span><span class="gc st"><a href="/en/services/life-decision">Life Decisions →</a></span><span class="gc pr">฿200–1,500</span></div>
+				<div class="gr"><span class="gc sit">Business stuck, root cause unclear</span><span class="gc st"><a href="/en/services/business-clarity">Business Clarity →</a></span><span class="gc pr">฿4,900–25,000+</span></div>
+				<div class="gr"><span class="gc sit">Life and business won't separate</span><span class="gc st"><a href="/en/services/complex-navigation">Complex Navigation →</a></span><span class="gc pr">฿4,500+</span></div>
+				<div class="gr"><span class="gc sit">Debt / legal / multiple stakeholders</span><span class="gc st"><a href="/en/services/complex-navigation">Complex Navigation →</a></span><span class="gc pr">Custom</span></div>
+				<div class="gr"><span class="gc sit">Unstable org / blocked decisions</span><span class="gc st"><a href="/en/intervention">Crisis Navigation →</a></span><span class="gc pr">Custom</span></div>
+			</div>
+		</div>
+	</section>
+
+	<section class="doors section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">3 doors</p>
+				<h2>Pick the one that matches you</h2>
+			</div>
+			<div class="doors-grid">
+				<a href="/en/services/life-decision" class="door">
+					<p class="door-tag">01 · Life Decisions</p>
+					<h3>A decision that won't come</h3>
+					<p>Career, money, relationships, relocation, starting over.</p>
+					<p class="door-price">From ฿200 →</p>
+				</a>
+				<a href="/en/services/business-clarity" class="door door-featured">
+					<p class="door-tag">02 · Business Clarity</p>
+					<h3>Stuck — without root cause</h3>
+					<p>Separate symptoms from root cause before spending money on the wrong fix.</p>
+					<p class="door-price">From ฿4,900 →</p>
+				</a>
+				<a href="/en/services/complex-navigation" class="door">
+					<p class="door-tag">03 · Complex Navigation</p>
+					<h3>Situations without templates</h3>
+					<p>Crisis, multi-stakeholder, or life-business tangle.</p>
+					<p class="door-price">From ฿4,500 →</p>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="deeper section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Deeper engagements</p>
+				<h2>After the first session — when the problem is clear</h2>
+			</div>
+			<div class="deeper-grid">
+				<div>
+					<h3>Diagnosis</h3>
+					<ul>
+						<li><a href="/en/problem-clarity-sprint">Problem Clarity Sprint</a> — 7–14 days, root cause + plan</li>
+						<li><a href="/en/diagnosis">Systems Diagnosis</a> — examine systems and stuck points</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Action</h3>
+					<ul>
+						<li><a href="/en/transformation">Transformation</a> — operating model change</li>
+						<li><a href="/en/automation">AI & Automation Readiness</a> — automate on validated logic</li>
+						<li><a href="/en/performance">Performance & Governance</a> — KPIs, review cadence</li>
+						<li><a href="/en/intervention">Crisis Navigation</a> — triage for unstable systems</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="cta section">
+		<div class="container cta-inner">
+			<h2>Not sure where to start?</h2>
+			<p>Start with the session that fits your situation — we'll guide the next step together.</p>
+			<div class="cta-actions">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">Book a session →</a>
+				<a href="/en/about" class="btn btn-secondary btn-lg">About SE Ocean</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.sh { background: var(--paper-cream); color: var(--ink-warm); padding-top: clamp(3rem,6vw,5rem); padding-bottom: clamp(2.5rem,5vw,4rem); }
+	.sh .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-warm); }
+	.sh-h { font-size: clamp(2.2rem,5vw,3.4rem); line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; margin: 1rem 0 1.5rem; color: var(--ink-warm); max-width: 30rem; }
+	.grad { background: linear-gradient(110deg,var(--accent-warm) 0%,var(--cyan) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+	.sh-lede { font-size: var(--text-body-lg); line-height: 1.85; color: var(--ink-warm); max-width: 42rem; margin: 0 0 1.75rem; font-weight: 300; }
+	.sh-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+	.guide { background: var(--paper); }
+	.gt { border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin-top: 2.5rem; max-width: 56rem; margin-left: auto; margin-right: auto; }
+	.gr { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) minmax(0,0.6fr); gap: 1rem; padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--line); align-items: baseline; transition: background var(--transition-fast); }
+	.gr:last-child { border-bottom: none; }
+	.gr:hover { background: var(--paper-2); }
+	.gr-h { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); background: var(--paper-2); }
+	.gc { font-size: 0.9rem; line-height: 1.6; }
+	.sit { color: var(--ink-1); }
+	.st a { color: var(--accent-indigo); font-weight: 500; }
+	.st a:hover { border-bottom: 1px solid var(--accent-indigo); }
+	.pr { font-family: var(--font-mono); font-size: 0.82rem; color: var(--ink-3); }
+	.doors { background: var(--paper-2); }
+	.doors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+	.door { display: grid; gap: 0.6rem; padding: 1.75rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); text-decoration: none; color: inherit; transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast); }
+	.door:hover { transform: translateY(-3px); box-shadow: var(--shadow-card-hover); border-color: var(--accent-indigo); }
+	.door-featured { border-color: var(--accent-indigo); }
+	.door-tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-indigo); margin: 0; }
+	.door h3 { font-size: 1.2rem; margin: 0; }
+	.door p { font-size: 0.95rem; color: var(--ink-2); line-height: 1.65; margin: 0; }
+	.door-price { font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent-indigo); padding-top: 0.5rem; border-top: 1px solid var(--line); }
+	.deeper { background: var(--paper); }
+	.deeper-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+	.deeper-grid h3 { font-size: 1.1rem; margin: 0 0 0.75rem; }
+	.deeper-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+	.deeper-grid li { font-size: 0.95rem; line-height: 1.7; color: var(--ink-2); }
+	.deeper-grid a { color: var(--accent-indigo); }
+	.cta { background: var(--paper-2); }
+	.cta-inner { max-width: 36rem; text-align: center; display: grid; gap: 1.25rem; margin: 0 auto; }
+	.cta-inner h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); margin: 0; }
+	.cta-inner p { color: var(--ink-2); margin: 0; line-height: 1.8; }
+	.cta-actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+	@media (max-width: 880px) { .gr { grid-template-columns: 1fr; gap: 0.25rem; } .gr-h { display: none; } }
+</style>

@@ -1,0 +1,271 @@
+---
+import Base from "../../layouts/Base.astro";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	serviceType: "Strategic Life Navigation",
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/life-decision"),
+	inLanguage: "th",
+	description:
+		"Strategic Life Navigation — ช่วยคนที่กำลังตัดสินใจเรื่องใหญ่ในชีวิต ให้เห็น pattern ชัดขึ้น และเดินต่อได้จริง เริ่ม Quick Read ฿200",
+	offers: {
+		"@type": "AggregateOffer",
+		priceCurrency: "THB",
+		lowPrice: "200",
+		highPrice: "1500",
+	},
+};
+
+const symptoms = [
+	"คิดวนเรื่องเดิมซ้ำ ๆ",
+	"ตัดสินใจไม่ได้ว่าจะไปต่อหรือพอ",
+	"เห็นสัญญาณบางอย่าง แต่ไม่มั่นใจว่าตัวเองคิดไปเองไหม",
+	"รู้ว่าชีวิตต้องเปลี่ยน แต่จับประตูแรกไม่เจอ",
+	"เหนื่อยกับการเข้าใจคนอื่น แต่ไม่มีใครช่วยสะท้อนตัวเองกลับมา",
+	"มีเรื่องซับซ้อนที่เล่าให้คนทั่วไปฟังแล้วเขาเข้าไม่ถึง",
+	"กำลังอยู่ในช่วงเปลี่ยนผ่าน — งาน เงิน ความสัมพันธ์ ย้ายประเทศ คดี หนี้ ครอบครัว เรียนต่อ ธุรกิจ",
+	"ต้องการคนช่วยสะท้อนทางเลือกตรงหน้า ไม่ใช่แค่คำปลอบ",
+	"พร้อมฟังสิ่งที่จริง แม้มันไม่หวาน",
+];
+
+const answers = [
+	"ตอนนี้คุณอยู่ใน phase อะไร",
+	"จุดเสี่ยงจริงอยู่ตรงไหน",
+	"คุณควรตัดสินใจจากอะไร",
+	"pattern อะไรที่วนซ้ำในชีวิตคุณ",
+	"จังหวะไหนควรเดิน / รอ / แก้ / เปิดตัว",
+	"คุณควรจัดลำดับชีวิตอย่างไรในช่วงนี้",
+];
+
+const tiers = [
+	{
+		name: "Quick Read",
+		price: "฿200",
+		duration: "ตอบภายใน 24–48 ชม.",
+		detail: "ส่งสถานการณ์/คำถาม รับการวิเคราะห์ pattern กลับภายใน 24–48 ชม.",
+	},
+	{
+		name: "Life Decision Session",
+		price: "฿990",
+		duration: "60 นาที",
+		detail: "คุยสด 60 นาที อ่านสถานการณ์ ผสาน intuition + การวิเคราะห์โครงสร้าง",
+		featured: true,
+	},
+	{
+		name: "Deep Session",
+		price: "฿1,500",
+		duration: "วิดีโอคอล + เอกสารสรุป",
+		detail: "วิดีโอคอลเชิงลึก + เอกสารสรุปทิศทาง สำหรับเรื่องซับซ้อน",
+	},
+];
+
+const notFor = [
+	{
+		title: "คนที่ต้องการให้ตัดสินใจแทน",
+		detail: "SE Ocean คืนการตัดสินใจให้คุณ ไม่แย่ง agency",
+	},
+	{
+		title: "คนที่ต้องการระบาย แต่ไม่พร้อมลงมือ",
+		detail: "session นี้มีทิศทางถ้าคุณพร้อมเดินต่อ",
+	},
+	{
+		title: "คนที่ต้องการการรักษาเชิงจิตเวช",
+		detail: "เกินขอบเขตงาน SE Ocean ซื่อสัตย์เรื่องนี้",
+	},
+];
+---
+
+<Base
+	lang="th"
+	title="Strategic Life Navigation — ช่วยตัดสินใจเรื่องใหญ่ในชีวิต"
+	description="ไม่ใช่แค่ดูดวง — ช่วยให้เห็น phase ที่คุณอยู่ จุดเสี่ยงจริง pattern ที่วนซ้ำ และจังหวะที่ควรเดิน/รอ/แก้ เริ่ม Quick Read ฿200"
+	structuredData={structuredData}
+>
+	<section class="hub-hero section">
+		<div class="container">
+			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Strategic Life Navigation</p>
+			<h1 class="hero-h1">
+				ช่วยคนที่กำลังตัดสินใจเรื่องใหญ่ในชีวิต<br />
+				<em>ให้เห็น pattern ชัดขึ้น และเดินต่อได้จริง</em>
+			</h1>
+			<p class="hero-lede">
+				ไม่ใช่แค่ดูดวงว่า "จะเกิดอะไร" — แต่ช่วยตอบว่า
+				ตอนนี้คุณอยู่ใน phase อะไร จุดเสี่ยงจริงอยู่ตรงไหน
+				pattern อะไรที่วนซ้ำ และจังหวะไหนควรเดิน / รอ / แก้
+			</p>
+			<div class="hero-cta-cluster">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					จอง Session →
+				</a>
+				<a href="/reading" class="btn btn-secondary">ดูรายละเอียดทุก tier</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">ถ้าคุณกำลังเจอสิ่งเหล่านี้</p>
+				<h2>อาการที่เคสนี้เหมาะ</h2>
+			</div>
+			<ul class="situation-list">
+				{symptoms.map((s) => <li>{s}</li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="hub-answers section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">สิ่งที่เซสชั่นนี้ช่วยตอบ</p>
+				<h2>6 คำถามที่คุณจะได้คำตอบ</h2>
+			</div>
+			<div class="answers-grid">
+				{answers.map((a, i) => (
+					<div class="answer-item">
+						<span class="answer-num">0{i + 1}</span>
+						<p>{a}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-tiers section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">เลือกแบบที่เหมาะกับคุณ</p>
+				<h2>3 ระดับความลึก</h2>
+			</div>
+			<div class="tier-grid">
+				{tiers.map((t) => (
+					<article class:list={["tier-card", t.featured && "tier-card-featured"]}>
+						<h3>{t.name}</h3>
+						<p class="tier-price">{t.price} <span>· {t.duration}</span></p>
+						<p>{t.detail}</p>
+					</article>
+				))}
+			</div>
+			<div class="hub-foot-cta">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					จอง Session →
+				</a>
+				<a href="/reading" class="link-arrow">ดูหน้าเต็ม Strategic Life Navigation →</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-not-for section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">ความซื่อสัตย์ที่สร้างความไว้วางใจ</p>
+				<h2>ลูกค้าที่เราไม่รับ</h2>
+			</div>
+			<div class="not-for-grid">
+				{notFor.map((item) => (
+					<div class="not-for-item">
+						<h3>{item.title}</h3>
+						<p>{item.detail}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-bridge section">
+		<div class="container hub-bridge-grid">
+			<div>
+				<p class="eyebrow">ถ้าเรื่องเกี่ยวกับธุรกิจด้วย</p>
+				<h3><a href="/services/business-clarity">Business Clarity →</a></h3>
+				<p>เมื่อสิ่งที่ติดเป็นเรื่องงาน-ธุรกิจ-โครงสร้างการตัดสินใจ</p>
+			</div>
+			<div>
+				<p class="eyebrow">ถ้าทั้งสองเรื่องพันกัน</p>
+				<h3><a href="/services/complex-navigation">Complex Navigation →</a></h3>
+				<p>เมื่อชีวิตและธุรกิจแยกจากกันไม่ออก หรือเจอวิกฤตหลายชั้น</p>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+.hub-hero { padding-top: 6rem; }
+.hero-h1 { font-family: var(--font-serif); font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.hero-h1 em { font-style: italic; color: var(--accent-warm); }
+.hero-lede { font-size: 1.125rem; line-height: 1.7; max-width: 38rem; margin-bottom: 2rem; color: var(--text-muted); }
+.hero-cta-cluster { display: flex; gap: 1rem; flex-wrap: wrap; }
+.situation-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 42rem; }
+.situation-list li { padding: 1rem 1.25rem; border-left: 2px solid var(--accent-warm); background: var(--surface-soft); border-radius: 0 4px 4px 0; }
+.tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.tier-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.tier-card-featured { border-color: var(--accent-warm); border-width: 2px; }
+.tier-card h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; }
+.tier-price { font-weight: 600; font-size: 1.25rem; margin-bottom: 0.75rem; }
+.tier-price span { font-weight: 400; color: var(--text-muted); font-size: 1rem; }
+.hub-foot-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.hub-bridge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+.hub-bridge h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: 0.5rem 0; }
+.hub-bridge h3 a { text-decoration: none; color: inherit; border-bottom: 2px solid var(--accent-warm); }
+
+/* Answers grid */
+.answers-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1.25rem;
+	max-width: 52rem;
+}
+.answer-item {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	padding: 1.25rem;
+	background: var(--surface-soft);
+	border-radius: 8px;
+}
+.answer-num {
+	font-family: var(--font-serif);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--accent-warm);
+	opacity: 0.5;
+	line-height: 1;
+	flex-shrink: 0;
+}
+.answer-item p {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+/* Not-for section */
+.hub-not-for {
+	background: var(--surface-soft);
+}
+.not-for-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1.5rem;
+	max-width: 52rem;
+}
+.not-for-item {
+	padding: 1.5rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface);
+}
+.not-for-item h3 {
+	font-family: var(--font-serif);
+	font-size: 1.1rem;
+	margin-bottom: 0.5rem;
+	color: var(--text);
+}
+.not-for-item p {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+	margin: 0;
+	line-height: 1.6;
+}
+</style>

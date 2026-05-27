@@ -1,0 +1,144 @@
+---
+import Base from "../../layouts/Base.astro";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	serviceType: "Complex Navigation",
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/complex-navigation"),
+	inLanguage: "th",
+	description:
+		"นำทางสถานการณ์ซับซ้อน วิกฤต หรือจุดที่ชีวิตกับธุรกิจแยกจากกันไม่ออก",
+};
+
+const situations = [
+	"ชีวิตส่วนตัวและธุรกิจกำลังเปลี่ยนพร้อมกัน และทั้งสองดึงพลังไปคนละทาง",
+	"ติดอยู่ในระบบซับซ้อน หลายฝ่าย เอกสาร คดี หนี้ — ไม่รู้จะเริ่มเรียงลำดับยังไง",
+	"องค์กรอยู่ในจุดวิกฤต ระบบไม่เสถียร decision ถูก block",
+	"ต้องการมุมมองที่ไม่ใช่ที่ปรึกษาธุรกิจล้วน ๆ ไม่ใช่นักจิตวิทยาล้วน ๆ",
+];
+
+const tiers = [
+	{
+		name: "Hybrid Intake Session",
+		price: "฿4,500",
+		duration: "60 นาที",
+		detail: "เริ่มต้นเมื่อชีวิตและธุรกิจแยกกันไม่ออก — มองทั้งสองมิติพร้อมกัน",
+		featured: true,
+		link: "/hybrid-coaching",
+		linkLabel: "ดู Hybrid Coaching →",
+	},
+	{
+		name: "Crisis & Transition Advisory",
+		price: "custom",
+		duration: "หลายสัปดาห์",
+		detail: "ที่ปรึกษาต่อเนื่องสำหรับช่วงเปลี่ยนผ่านสำคัญ — ส่วนตัวหรือธุรกิจ",
+		link: "/intervention",
+		linkLabel: "ดู Crisis Navigation →",
+	},
+	{
+		name: "Systems Diagnosis",
+		price: "custom",
+		duration: "ขึ้นกับ scope",
+		detail: "วินิจฉัยระบบ workflow อำนาจตัดสินใจสำหรับองค์กรที่กำลังติด",
+		link: "/diagnosis",
+		linkLabel: "ดู Systems Diagnosis →",
+	},
+];
+---
+
+<Base
+	lang="th"
+	title="Complex Navigation — นำทางสถานการณ์ซับซ้อนหรือวิกฤต"
+	description="สำหรับเคสที่ชีวิตและธุรกิจแยกกันไม่ออก หรือติดในระบบซับซ้อนหลายชั้น — Hybrid Intake ฿4,500"
+	structuredData={structuredData}
+>
+	<section class="hub-hero section">
+		<div class="container">
+			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Complex Navigation</p>
+			<h1 class="hero-h1">เรื่องที่<em>ไม่ง่าย</em><br />และไม่มีคำตอบสำเร็จรูป</h1>
+			<p class="hero-lede">
+				บริการรอบนี้สำหรับเคสที่ต้องการมุมมองหลายชั้น — มองทั้งคน ระบบ ความสัมพันธ์ และโครงสร้างพร้อมกัน
+				ไม่ใช่ที่ปรึกษาธุรกิจล้วน ไม่ใช่ therapy ไม่ใช่ legal — เป็นการช่วยจัดเรียง
+				ลำดับการตัดสินใจในสถานการณ์ที่ไม่มีใครเคยทำให้คุณดู
+			</p>
+			<div class="hero-cta-cluster">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					จอง Session →
+				</a>
+				<a href="/hybrid-coaching" class="btn btn-secondary">อ่านวิธีทำงาน</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">เหมาะกับสถานการณ์แบบนี้</p>
+				<h2>ถ้าคุณกำลังเจอเรื่องเหล่านี้</h2>
+			</div>
+			<ul class="situation-list">
+				{situations.map((s) => <li>{s}</li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="hub-tiers section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">3 แบบของงาน</p>
+				<h2>เริ่มที่ Intake แล้วค่อยตัดสินใจว่าไปต่อแบบไหน</h2>
+			</div>
+			<div class="tier-grid">
+				{tiers.map((t) => (
+					<article class:list={["tier-card", t.featured && "tier-card-featured"]}>
+						<h3>{t.name}</h3>
+						<p class="tier-price">{t.price} <span>· {t.duration}</span></p>
+						<p>{t.detail}</p>
+						<p><a href={t.link} class="link-arrow">{t.linkLabel}</a></p>
+					</article>
+				))}
+			</div>
+			<div class="hub-foot-cta">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					จอง Intake →
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-bridge section">
+		<div class="container hub-bridge-grid">
+			<div>
+				<p class="eyebrow">ถ้าเป็นเรื่องส่วนตัวอย่างเดียว</p>
+				<h3><a href="/services/life-decision">Life Decisions →</a></h3>
+			</div>
+			<div>
+				<p class="eyebrow">ถ้าเป็นเรื่องธุรกิจอย่างเดียว</p>
+				<h3><a href="/services/business-clarity">Business Clarity →</a></h3>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+.hub-hero { padding-top: 6rem; }
+.hero-h1 { font-family: var(--font-serif); font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.hero-h1 em { font-style: italic; color: var(--accent-warm); }
+.hero-lede { font-size: 1.125rem; line-height: 1.7; max-width: 38rem; margin-bottom: 2rem; color: var(--text-muted); }
+.hero-cta-cluster { display: flex; gap: 1rem; flex-wrap: wrap; }
+.situation-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 42rem; }
+.situation-list li { padding: 1rem 1.25rem; border-left: 2px solid var(--accent-warm); background: var(--surface-soft); border-radius: 0 4px 4px 0; }
+.tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.tier-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.tier-card-featured { border-color: var(--accent-warm); border-width: 2px; }
+.tier-card h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; }
+.tier-price { font-weight: 600; font-size: 1.25rem; margin-bottom: 0.75rem; }
+.tier-price span { font-weight: 400; color: var(--text-muted); font-size: 1rem; }
+.hub-foot-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.hub-bridge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+.hub-bridge h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: 0.5rem 0; }
+.hub-bridge h3 a { text-decoration: none; color: inherit; border-bottom: 2px solid var(--accent-warm); }
+</style>

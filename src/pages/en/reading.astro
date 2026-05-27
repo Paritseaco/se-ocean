@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import BookingButton from "../../components/BookingButton.astro";
-import { SITE_NAME, absoluteUrl } from "../../lib/site";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const tiers = [
 	{
@@ -9,11 +8,11 @@ const tiers = [
 		name: "Quick Read",
 		price: "฿200",
 		duration: "1–3 questions",
-		format: "Card draw + audio reply",
+		format: "Pattern analysis + audio reply",
 		fit: "For people with a focused question who want a specific answer",
 		details: [
 			"Send 1–3 questions in advance",
-			"Parit draws the cards and sends an audio reply",
+			"Parit reads your situation and sends an audio reply",
 			"Reply within 24–48 hours",
 		],
 		calLink: "parit/soul-pattern-quick",
@@ -21,14 +20,14 @@ const tiers = [
 	},
 	{
 		id: "session",
-		name: "60-min Session",
-		price: "฿590",
+		name: "Life Decision Session",
+		price: "฿990",
 		duration: "60 minutes",
 		format: "Phone or video call",
 		fit: "For general life consultation — things you're stuck on, or anything you want to slowly clarify",
 		details: [
 			"Full 60 minutes of live conversation",
-			"Cards, intuition, and analysis — blended to fit the case",
+			"Intuition, pattern analysis, and structure — blended to fit the case",
 			"Only 3–4 cases accepted per day",
 		],
 		calLink: "parit/soul-pattern-session",
@@ -36,8 +35,8 @@ const tiers = [
 	},
 	{
 		id: "deep",
-		name: "Deep Soul Pattern Session",
-		price: "฿700",
+		name: "Deep Session",
+		price: "฿1,500",
 		duration: "Video call + written summary",
 		format: "Deep video session",
 		fit: "For complex situations, major decisions, or recurring life patterns you want to understand at depth",
@@ -55,12 +54,12 @@ const tiers = [
 const readingStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Soul Pattern Reading",
+	serviceType: "Strategic Life Navigation",
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
 	url: absoluteUrl("/en/reading"),
 	inLanguage: "en",
 	description:
-		"Soul Pattern Reading by Parit Ritchai — reading life patterns through cards and intuition. Three tiers: Quick Read ฿200, 60-min Session ฿590, Deep Soul Pattern ฿700.",
+		"Strategic Life Navigation by Parit Ritchai — deep situation reading through intuition, pattern analysis, and strategy. Three tiers: Quick Read ฿200, Life Decision Session 60-min ฿990, Deep Session ฿1,500.",
 	offers: tiers.map((t) => ({
 		"@type": "Offer",
 		name: t.name,
@@ -73,30 +72,29 @@ const readingStructuredData = {
 
 <Base
 	lang="en"
-	title="Soul Pattern Reading — reading life through cards and intuition"
-	description="Soul Pattern Reading by Parit Ritchai — reading life patterns through cards and intuition. Three tiers from ฿200. Online booking + Stripe payment."
+	title="Strategic Life Navigation — deep situation reading by Parit Ritchai"
+	description="Strategic Life Navigation by Parit Ritchai — reads your actual situation through intuition, pattern analysis, and strategy. Three tiers from ฿200."
 	structuredData={readingStructuredData}
 >
 	<section class="reading-hero section">
 		<div class="container">
 			<p class="eyebrow">
 				<span class="eyebrow-dot" aria-hidden="true"></span>
-				Soul Pattern Reading
+				Strategic Life Navigation
 			</p>
 			<h1 class="reading-hero-h1">
-				Not just fortune-telling —<br />
-				<span class="hl">reading life through cards and intuition</span>
+				Not what will happen —<br />
+				<span class="hl">reading your situation · pattern · timing · strategy</span>
 			</h1>
 			<p class="reading-hero-lede">
-				A deep reading that doesn't just float predictions about the future, but
-				helps read what's actually happening in your life — your present self,
-				the energy around you, complex situations, patterns you may not see,
-				and what you need to know to find a way through the fog.
+				A deep reading that helps you see what's actually going on — what phase you're in,
+				where the real risk points are, what patterns keep repeating,
+				and what timing signals suggest about when to move, wait, or fix.
 			</p>
 			<p class="reading-hero-note">
-				This blends cards, intuitive sensing, and energetic/spiritual connection
-				— a mirror and a flashlight to help you see your life more clearly.
-				<strong>It is not future-prediction made for you — you stay the decision-maker.</strong>
+				This blends intuition, contextual reading, and structural analysis
+				— cards used as a tool where helpful.
+				<strong>Not prediction made for you — you stay the decision-maker.</strong>
 			</p>
 		</div>
 	</section>
@@ -141,13 +139,15 @@ const readingStructuredData = {
 						</ul>
 
 						<div class="tier-cta">
-							<BookingButton
-								calLink={tier.calLink}
-								calNamespace={tier.calNamespace}
-								label={`Book ${tier.name} →`}
-								meta={`${tier.price} · card payment`}
-								variant={i === 1 ? "primary" : "secondary"}
-							/>
+							<a
+								href={BOOKING_URL}
+								class:list={["btn", i === 1 ? "btn-primary" : "btn-secondary", "btn-lg"]}
+								target="_blank"
+								rel="noopener"
+							>
+								Book {tier.name} →
+							</a>
+							<p class="tier-cta-meta">{tier.price} · card payment</p>
 						</div>
 					</article>
 				))}
@@ -172,8 +172,8 @@ const readingStructuredData = {
 				<article class="how-step">
 					<span class="how-num">02</span>
 					<div>
-						<h3>Cards + intuition</h3>
-						<p>Cards serve as shared reference points alongside Parit's intuitive sensing — to catch signals that don't yet have language.</p>
+						<h3>Read signals + cards as a tool</h3>
+						<p>Cards serve as one reference point alongside intuitive sensing — to catch signals that don't yet have language.</p>
 					</div>
 				</article>
 				<article class="how-step">
@@ -220,12 +220,9 @@ const readingStructuredData = {
 				<h2>Ready to read what doesn't yet have language?</h2>
 				<p>Pick a package — pay and lock your slot in one Cal × Stripe step.</p>
 				<div class="reading-cta-actions">
-					<BookingButton
-						calLink="parit/soul-pattern-session"
-						calNamespace="soul-session"
-						label="Book 60-min Session ฿590"
-						variant="primary"
-					/>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+						Book a session →
+					</a>
 					<a href="#tiers" class="link-arrow">See all packages</a>
 				</div>
 			</div>

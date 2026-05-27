@@ -1,195 +1,201 @@
 ---
 import Base from "../layouts/Base.astro";
-import { SITE_NAME, absoluteUrl } from "../lib/site";
-
-// 4-family service architecture (v2 brand repositioning, May 2026).
-const groups = [
-	{
-		id: "spr",
-		title: "Soul Pattern Reading",
-		subtitle: "อ่าน · ตีความ · ให้ทิศทาง",
-		intro:
-			"งานอ่านชีวิต ระบบ และ pattern ที่กำลังทำงานอยู่ — เริ่มจากการเห็นสิ่งที่ยังมองไม่ออก ก่อนที่จะรีบหาทางออก",
-		services: [
-			{
-				slug: "/reading",
-				name: "Soul Pattern Reading",
-				tag: "ส่วนตัว",
-				price: "เริ่ม ฿200",
-				summary:
-					"อ่านชีวิตลึกละเอียดผ่านไพ่และญาณ · 3 แพ็กเกจ Quick Read · 60-min Session · Deep Soul Pattern",
-			},
-			{
-				slug: "/contact",
-				name: "Problem Mapping Session",
-				tag: "ธุรกิจ",
-				price: "฿3,500 · 90 นาที",
-				summary:
-					"Session สั้นเพื่ออ่านสถานการณ์ธุรกิจจริง แยกอาการออกจากสาเหตุ และระบุทิศทางต่อไป",
-			},
-		],
-	},
-	{
-		id: "coaching",
-		title: "Life-Business Hybrid Coaching",
-		subtitle: "เชื่อมชีวิตและธุรกิจในแบบที่ไม่แยกกัน",
-		intro:
-			"สำหรับเคสที่ชีวิตส่วนตัวและการตัดสินใจธุรกิจกระทบกันอย่างแยกไม่ออก — coaching ที่ทำงานกับทั้งสองระนาบพร้อมกัน ไม่ใช่สลับรับมือทีละด้าน",
-		services: [
-			{
-				slug: "/hybrid-coaching",
-				name: "Life-Business Hybrid Coaching",
-				tag: "Coaching",
-				price: "฿4,500 · ต่อ session",
-				summary:
-					"Coaching แบบ hybrid สำหรับผู้ก่อตั้ง นักธุรกิจ หรือทุกคนที่ชีวิตและงานเชื่อมกันจนแยกไม่ได้",
-			},
-		],
-	},
-	{
-		id: "mapping",
-		title: "Problem Mapping",
-		subtitle: "แผนที่สถานการณ์ที่ยังไม่ชัด",
-		intro:
-			"สำหรับเคสที่ต้องการแผนที่ที่ลงรายละเอียดมากขึ้น — ระบุต้นเหตุจริงและลำดับสิ่งที่ควรแก้ก่อน ก่อนจะลงมือเปลี่ยน",
-		services: [
-			{
-				slug: "/problem-clarity-sprint",
-				name: "Problem Clarity Sprint",
-				tag: "Sprint",
-				price: "เริ่ม ฿25,000 · 7–14 วัน",
-				summary:
-					"งานเชิงโครงสร้างที่ลงรายละเอียดต่อจาก Mapping Session — ลำดับสิ่งที่ควรแก้และทิศทางสำหรับ 30 วันแรก",
-			},
-			{
-				slug: "/diagnosis",
-				name: "วินิจฉัยระบบและโครงสร้าง",
-				tag: "Diagnosis",
-				price: "ใบเสนอราคาตามขอบเขต",
-				summary:
-					"ตรวจ workflow, authority, responsibility และ decision flow ขององค์กรอย่างละเอียด — เพื่อระบุจุดต้นเหตุเชิงโครงสร้าง",
-			},
-		],
-	},
-	{
-		id: "engagement",
-		title: "Structural Engagement",
-		subtitle: "ลงมือเปลี่ยนโครงสร้าง · บทบาท · ระบบ",
-		intro:
-			"งานที่ต้องการการเปลี่ยนแปลงจริงในระดับโครงสร้าง — ลงมือหลังจาก Problem Mapping ระบุแล้วว่าต้องเปลี่ยนอะไร",
-		services: [
-			{
-				slug: "/transformation",
-				name: "เปลี่ยนแปลงองค์กร",
-				tag: "Transformation",
-				price: "ใบเสนอราคา",
-				summary:
-					"จัดบทบาท อำนาจตัดสินใจ และ operating model ใหม่ ให้รองรับทิศทางที่องค์กรกำลังจะไป",
-			},
-			{
-				slug: "/automation",
-				name: "AI และระบบอัตโนมัติ",
-				tag: "Automation",
-				price: "ใบเสนอราคา",
-				summary:
-					"ออกแบบ AI หรือ automation อย่างปลอดภัย — หลังจาก workflow และ decision logic ชัดพอ",
-			},
-			{
-				slug: "/intervention",
-				name: "คลี่คลายโครงสร้าง",
-				tag: "Intervention",
-				price: "ใบเสนอราคา",
-				summary:
-					"การแทรกแซงเชิงโครงสร้างสำหรับองค์กรที่ความรับผิดชอบ อำนาจ workflow หรือคุณภาพการตัดสินใจไม่ชัดเจน",
-			},
-			{
-				slug: "/performance",
-				name: "ระบบวัดผลและการตัดสินใจ",
-				tag: "Performance",
-				price: "ใบเสนอราคา",
-				summary:
-					"ออกแบบ operating rhythm, accountability และ measurement loop ให้ performance มองเห็นได้และลงมือได้จริง",
-			},
-		],
-	},
-];
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "CollectionPage",
-	name: `บริการทั้งหมดของ ${SITE_NAME}`,
+	name: `จุดเริ่มต้นของ ${SITE_NAME}`,
 	url: absoluteUrl("/services"),
 	inLanguage: "th",
 	description:
-		"บริการทั้งหมดของ SE Ocean — 4 กลุ่มงาน: Soul Pattern Reading · Life-Business Hybrid Coaching · Problem Mapping · Structural Engagement ครอบคลุมงานคน ระบบ และการตัดสินใจ",
+		"เลือกจุดเริ่มต้นกับ SE Ocean จากสถานการณ์ของคุณ — Life Decisions · Business Clarity · Complex Navigation และบริการเชิงลึกต่อเนื่อง",
 };
 ---
 
 <Base
 	lang="th"
-	title="บริการทั้งหมด — SE Ocean"
-	description="4 กลุ่มบริการของ SE Ocean: Soul Pattern Reading · Life-Business Hybrid Coaching · Problem Mapping · Structural Engagement — ครอบคลุมงานคน ระบบ และการตัดสินใจ"
+	title="บริการ — SE Ocean"
+	description="เลือกตามสถานการณ์ ไม่ใช่ชื่อบริการ — 3 จุดเริ่มต้นของ SE Ocean สำหรับชีวิต ธุรกิจ และสถานการณ์ซับซ้อน"
 	structuredData={structuredData}
 >
+	<!-- ─── HERO ──────────────────────────────────────────── -->
 	<section class="services-hero section">
 		<div class="container">
-			<p class="eyebrow">บริการทั้งหมด</p>
+			<p class="eyebrow">บริการ</p>
 			<h1 class="services-h1">
-				4 กลุ่มบริการ<br />
-				<span class="grad">ครอบคลุมทั้งคน ระบบ และการตัดสินใจ</span>
+				เลือกตาม<span class="grad">สถานการณ์</span><br />ไม่ใช่ชื่อบริการ
 			</h1>
 			<p class="services-lede">
-				ทุกบริการอยู่ภายใต้กรอบเดียวกัน — Intuition × Analysis × Structural Thinking —
-				ต่างกันที่ขอบเขตงานและของที่ส่งมอบ
-				ไม่จำเป็นต้องเริ่มตามลำดับ ขึ้นอยู่กับสภาพจริงของคุณ
+				เราไม่ได้แยกบริการเป็น 8 ชื่อให้คุณสับสน แต่มี 3 จุดเริ่มต้นที่ครอบคลุม
+				ตั้งแต่เรื่องชีวิตส่วนตัวไปจนถึงการนำทางระบบซับซ้อน
 			</p>
 			<div class="services-hero-actions">
-				<a href="/start" class="btn btn-secondary btn-lg">ไม่รู้จะเริ่มตรงไหน?</a>
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">จอง Session →</a>
 				<a href="/about" class="btn btn-secondary btn-lg">รู้จัก SE Ocean</a>
 			</div>
 		</div>
 	</section>
 
-	{groups.map((group) => (
-		<section class="group-section section" data-group={group.id}>
-			<div class="container">
-				<header class="group-head">
-					<div class="group-meta">
-						<h2 class="group-title">{group.title}</h2>
-					</div>
-					<p class="group-subtitle">{group.subtitle}</p>
-					<p class="group-intro">{group.intro}</p>
-				</header>
-
-				<div class="services-list">
-					{group.services.map((s) => (
-						<article class="service-row">
-							<div class="service-row-meta">
-								<span class="service-tag">{s.tag}</span>
-								<h3><a href={s.slug}>{s.name}</a></h3>
-								<p class="service-price">{s.price}</p>
-							</div>
-							<div class="service-row-body">
-								<p>{s.summary}</p>
-								<a href={s.slug} class="service-row-link">
-									ดูรายละเอียด <span aria-hidden="true">→</span>
-								</a>
-							</div>
-						</article>
-					))}
+	<!-- ─── DECISION GUIDE ────────────────────────────────── -->
+	<section class="decision-guide-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Decision Guide</p>
+				<h2>ถ้าคุณกำลังเจอสิ่งนี้ → เริ่มที่นี่</h2>
+			</div>
+			<div class="decision-table">
+				<div class="decision-row decision-row-header">
+					<span class="decision-col situation">สถานการณ์</span>
+					<span class="decision-col start">เริ่มที่</span>
+					<span class="decision-col price">ราคา</span>
+				</div>
+				<div class="decision-row">
+					<span class="decision-col situation">มีคำถามชีวิตเฉพาะจุด / อยากอ่านสถานการณ์ส่วนตัว</span>
+					<span class="decision-col start"><a href="/services/life-decision">Life Decisions →</a></span>
+					<span class="decision-col price">฿200–1,500</span>
+				</div>
+				<div class="decision-row">
+					<span class="decision-col situation">ธุรกิจ/งานติด แต่ไม่รู้ว่าต้นเหตุคืออะไร</span>
+					<span class="decision-col start"><a href="/services/business-clarity">Business Clarity →</a></span>
+					<span class="decision-col price">฿4,900–25,000+</span>
+				</div>
+				<div class="decision-row">
+					<span class="decision-col situation">ชีวิตกับธุรกิจพันกันจนแยกออกไม่ได้</span>
+					<span class="decision-col start"><a href="/services/complex-navigation">Complex Navigation →</a></span>
+					<span class="decision-col price">฿4,500+</span>
+				</div>
+				<div class="decision-row">
+					<span class="decision-col situation">มีหนี้ / คดี / เอกสาร / ต้องเรียงลำดับก่อนเดินต่อ</span>
+					<span class="decision-col start"><a href="/services/complex-navigation">Complex Navigation →</a></span>
+					<span class="decision-col price">ตาม scope</span>
+				</div>
+				<div class="decision-row">
+					<span class="decision-col situation">องค์กรติดขัด / decision ถูก block / ระบบไม่เสถียร</span>
+					<span class="decision-col start"><a href="/intervention">Crisis Navigation →</a></span>
+					<span class="decision-col price">ตาม scope</span>
 				</div>
 			</div>
-		</section>
-	))}
+		</div>
+	</section>
 
+	<!-- ─── 3 DOORS DETAIL ────────────────────────────────── -->
+	<section class="doors-detail-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">3 จุดเริ่มต้นหลัก</p>
+				<h2>จำง่าย ๆ แค่ 3 ประตู</h2>
+			</div>
+
+			<!-- Door 1: Life Decisions -->
+			<article class="door-detail" id="life">
+				<header class="door-detail-head">
+					<span class="door-detail-num">01</span>
+					<div>
+						<p class="door-detail-tag">Life Decisions</p>
+						<h3>เรื่องชีวิตที่ตัดสินใจไม่ได้สักที</h3>
+					</div>
+				</header>
+				<div class="door-detail-body">
+					<div class="door-detail-copy">
+						<p>งาน เงิน ความสัมพันธ์ ครอบครัว ย้ายประเทศ หรือจุดเปลี่ยนที่ต้องการเห็นภาพชัดก่อนเลือก</p>
+						<h4>บริการในกลุ่มนี้:</h4>
+						<ul>
+							<li><a href="/reading">Quick Read ฿200</a> — คำถามสั้น เฉพาะจุด</li>
+							<li><a href="/reading">Life Decision Session 60-min ฿990</a> — อ่านสด ผสานการอ่านบริบทและการวิเคราะห์</li>
+							<li><a href="/reading">Deep Session ฿1,500</a> — อ่านเชิงลึก พร้อม doc สรุป</li>
+						</ul>
+						<a href="/services/life-decision" class="btn btn-primary">ไปหน้า Life Decisions →</a>
+					</div>
+				</div>
+			</article>
+
+			<!-- Door 2: Business Clarity -->
+			<article class="door-detail" id="business">
+				<header class="door-detail-head">
+					<span class="door-detail-num">02</span>
+					<div>
+						<p class="door-detail-tag">Business Clarity</p>
+						<h3>ติด — แต่ไม่รู้ว่าปัญหาจริงอยู่ที่ไหน</h3>
+					</div>
+				</header>
+				<div class="door-detail-body">
+					<div class="door-detail-copy">
+						<p>แยกอาการออกจากต้นเหตุ ก่อนคุณจ้างคน ซื้อ tool หรือลงทุนกับระบบใหม่</p>
+						<h4>บริการในกลุ่มนี้:</h4>
+						<ul>
+							<li><a href="/contact">Business Clarity Session ฿4,900</a> — 90 นาทีเพื่อแยกโจทย์จริง</li>
+							<li><a href="/problem-clarity-sprint">Problem Clarity Sprint เริ่ม ฿25,000</a> — 7–14 วัน ได้ Problem Map + Root Cause + 30-Day Plan</li>
+						</ul>
+						<a href="/services/business-clarity" class="btn btn-primary">ไปหน้า Business Clarity →</a>
+					</div>
+				</div>
+			</article>
+
+			<!-- Door 3: Complex Navigation -->
+			<article class="door-detail" id="navigation">
+				<header class="door-detail-head">
+					<span class="door-detail-num">03</span>
+					<div>
+						<p class="door-detail-tag">Complex Navigation</p>
+						<h3>สถานการณ์ที่ไม่มีคำตอบสำเร็จรูป</h3>
+					</div>
+				</header>
+				<div class="door-detail-body">
+					<div class="door-detail-copy">
+						<p>เมื่อชีวิตกับธุรกิจพันกัน หรือคุณต้องเรียงลำดับท่ามกลางหลายฝ่าย หลายระบบ ความเสี่ยงสูง</p>
+						<h4>บริการในกลุ่มนี้:</h4>
+						<ul>
+							<li><a href="/hybrid-coaching">Hybrid Intake Session ฿4,500</a> — เมื่อชีวิตกับธุรกิจพันกัน</li>
+							<li><a href="/diagnosis">Systems Diagnosis</a> — ตรวจระบบและจุดที่ติด</li>
+							<li><a href="/intervention">Crisis Navigation</a> — สำหรับเคสที่ระบบไม่เสถียร</li>
+						</ul>
+						<a href="/services/complex-navigation" class="btn btn-primary">ไปหน้า Complex Navigation →</a>
+					</div>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<!-- ─── DEEPER SERVICES ─────────────────────────────── -->
+	<section class="deeper-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">บริการเชิงลึก</p>
+				<h2>ต่อจาก session แรก — เมื่อเห็นโจทย์ชัดแล้ว</h2>
+				<p>สำหรับเคสที่ผ่านการอ่านสถานการณ์มาแล้ว และต้องการงานเชิงลึกต่อ</p>
+			</div>
+
+			<div class="deeper-grid">
+				<div class="deeper-group">
+					<h3>Diagnosis</h3>
+					<ul class="deeper-list">
+						<li><a href="/problem-clarity-sprint">Problem Clarity Sprint</a> — 7–14 วัน root cause + plan</li>
+						<li><a href="/diagnosis">Systems Diagnosis</a> — ตรวจระบบและจุดที่ติด</li>
+					</ul>
+				</div>
+				<div class="deeper-group">
+					<h3>Action</h3>
+					<ul class="deeper-list">
+						<li><a href="/transformation">Transformation</a> — เปลี่ยน operating model</li>
+						<li><a href="/automation">AI & Automation Readiness</a> — automation บน workflow ที่พร้อม</li>
+						<li><a href="/performance">Performance & Governance</a> — KPI, review cadence</li>
+						<li><a href="/intervention">Crisis Navigation</a> — triage สำหรับระบบไม่เสถียร</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── CTA ───────────────────────────────────────────── -->
 	<section class="services-cta section">
 		<div class="container">
 			<div class="services-cta-inner">
-				<h2>ไม่แน่ใจว่าควรเริ่มระดับไหน?</h2>
-				<p>เริ่มจาก session แรกที่ตรงกับสภาพจริง — เราจะแนะนำขั้นต่อไปร่วมกัน</p>
+				<h2>ยังไม่แน่ใจว่าควรเริ่มตรงไหน?</h2>
+				<p>เริ่มจาก session แรกที่ตรงกับสถานการณ์ — เราจะช่วยแนะนำขั้นต่อไปร่วมกัน</p>
 				<div class="services-cta-actions">
-					<a href="/reading" class="btn btn-primary btn-lg">Soul Pattern Reading</a>
-					<a href="/contact" class="btn btn-secondary btn-lg">Problem Mapping (ธุรกิจ)</a>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">จอง Session →</a>
+					<a href="/about" class="btn btn-secondary btn-lg">รู้จัก SE Ocean</a>
 				</div>
 			</div>
 		</div>
@@ -244,160 +250,206 @@ const structuredData = {
 		flex-wrap: wrap;
 	}
 
-	.group-section[data-group="spr"]        { background: var(--paper); }
-	.group-section[data-group="coaching"]   { background: var(--paper-2); }
-	.group-section[data-group="mapping"]    { background: var(--paper); }
-	.group-section[data-group="engagement"] { background: var(--paper-2); }
+	/* ── Decision Guide ────────────────────────────────── */
+	.decision-guide-section { background: var(--paper); }
 
-	.group-head {
-		max-width: 44rem;
-		margin: 0 auto 2.5rem;
-		text-align: center;
-		display: grid;
-		gap: 0.6rem;
-	}
-
-	.group-meta {
-		display: flex;
-		align-items: baseline;
-		justify-content: center;
-		gap: 0.85rem;
-	}
-
-	.group-num {
-		font-family: var(--font-mono);
-		font-size: 0.8rem;
-		font-weight: 500;
-		letter-spacing: 0.1em;
-		color: var(--cyan);
-	}
-
-	.group-title {
-		font-size: clamp(1.5rem, 3vw, 2.1rem);
-		margin: 0;
-	}
-
-	.group-subtitle {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--ink-3);
-		margin: 0;
-	}
-
-	.group-intro {
-		font-size: 1rem;
-		color: var(--ink-2);
-		line-height: 1.8;
-		margin: 0;
-	}
-
-	.services-list {
-		max-width: 60rem;
-		margin: 0 auto;
-		display: grid;
-		gap: 0;
+	.decision-table {
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
-		background: var(--paper);
 		overflow: hidden;
+		margin-top: 2.5rem;
+		max-width: 56rem;
+		margin-left: auto;
+		margin-right: auto;
 	}
 
-	.service-row {
+	.decision-row {
 		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-		gap: 1.5rem;
-		padding: 1.5rem 1.75rem;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.6fr);
+		gap: 1rem;
+		padding: 0.85rem 1.25rem;
 		border-bottom: 1px solid var(--line);
+		align-items: baseline;
 		transition: background var(--transition-fast);
 	}
 
-	.service-row:last-child {
-		border-bottom: none;
-	}
+	.decision-row:last-child { border-bottom: none; }
+	.decision-row:hover { background: var(--paper-2); }
 
-	.service-row:hover {
+	.decision-row-header {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--ink-3);
 		background: var(--paper-2);
 	}
 
-	.service-row-meta {
-		display: grid;
-		gap: 0.4rem;
-		align-content: start;
+	.decision-col { font-size: 0.9rem; line-height: 1.6; }
+
+	.decision-col.situation { color: var(--ink-1); }
+	.decision-col.start a { color: var(--accent-indigo); font-weight: 500; }
+	.decision-col.start a:hover { border-bottom: 1px solid var(--accent-indigo); }
+	.decision-col.price {
+		font-family: var(--font-mono);
+		font-size: 0.82rem;
+		color: var(--ink-3);
 	}
 
-	.service-tag {
+	/* ── 3 Doors Detail ───────────────────────────────── */
+	.doors-detail-section { background: var(--paper-2); }
+
+	.door-detail {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+		margin-top: 1.25rem;
+		max-width: 44rem;
+		margin-left: auto;
+		margin-right: auto;
+		transition: border-color var(--transition-fast);
+	}
+
+	.door-detail:hover { border-color: var(--accent-indigo); }
+
+	.door-detail-head {
+		display: flex;
+		gap: 1rem;
+		align-items: flex-start;
+		padding-bottom: 1rem;
+		border-bottom: 1px solid var(--line);
+		margin-bottom: 1rem;
+	}
+
+	.door-detail-num {
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		font-weight: 500;
+		color: var(--accent-indigo);
+		flex-shrink: 0;
+		padding-top: 0.1rem;
+	}
+
+	.door-detail-tag {
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
-		font-weight: 500;
 		letter-spacing: 0.1em;
 		text-transform: uppercase;
-		color: var(--cyan);
-		width: fit-content;
-	}
-
-	.service-row-meta h3 {
-		font-size: 1.15rem;
-		margin: 0;
-		line-height: 1.35;
-	}
-
-	.service-row-meta h3 a {
-		color: var(--ink-1);
-		border-bottom: 1px solid transparent;
-		transition:
-			border-color var(--transition-fast),
-			color var(--transition-fast);
-	}
-
-	.service-row-meta h3 a:hover {
-		color: var(--cyan);
-		border-color: var(--cyan);
-	}
-
-	.service-price {
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
 		color: var(--ink-3);
+		margin: 0 0 0.25rem;
+		display: block;
+	}
+
+	.door-detail-head h3 {
+		font-size: 1.2rem;
 		margin: 0;
 	}
 
-	.service-row-body {
+	.door-detail-body {
 		display: grid;
-		gap: 0.85rem;
-		align-content: start;
+		gap: 1rem;
 	}
 
-	.service-row-body p {
+	.door-detail-copy p {
 		color: var(--ink-2);
 		line-height: 1.8;
-		margin: 0;
-		font-size: 0.95rem;
+		margin: 0 0 1rem;
 	}
 
-	.service-row-link {
-		font-size: 0.88rem;
-		color: var(--ink-1);
+	.door-detail-copy h4 {
+		font-size: 0.95rem;
 		font-weight: 500;
-		border-bottom: 1px solid var(--line);
-		padding-bottom: 0.18rem;
-		width: fit-content;
-		transition:
-			color var(--transition-fast),
-			border-color var(--transition-fast),
-			gap var(--transition-fast);
-		display: inline-flex;
-		align-items: baseline;
+		margin: 0 0 0.5rem;
+		color: var(--ink-1);
+	}
+
+	.door-detail-copy ul {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.25rem;
+		display: grid;
 		gap: 0.4rem;
 	}
 
-	.service-row-link:hover {
-		color: var(--cyan);
-		border-color: var(--cyan);
-		gap: 0.6rem;
+	.door-detail-copy ul li {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.6;
+		padding-left: 1rem;
+		position: relative;
 	}
 
+	.door-detail-copy ul li::before {
+		content: "·";
+		position: absolute;
+		left: 0.2rem;
+		color: var(--accent-indigo);
+	}
+
+	.door-detail-copy ul li a {
+		color: var(--accent-indigo);
+		font-weight: 500;
+	}
+
+	/* ── Deeper Services ───────────────────────────────── */
+	.deeper-section { background: var(--paper); }
+
+	.deeper-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		margin-top: 2.5rem;
+		max-width: 44rem;
+		margin-left: auto;
+		margin-right: auto;
+	}
+
+	.deeper-group {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+	}
+
+	.deeper-group h3 {
+		font-size: 1rem;
+		font-weight: 500;
+		margin: 0 0 0.75rem;
+		color: var(--accent-indigo);
+	}
+
+	.deeper-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.deeper-list li {
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+
+	.deeper-list li a {
+		color: var(--ink-1);
+		border-bottom: 1px solid var(--line);
+		transition: color var(--transition-fast), border-color var(--transition-fast);
+	}
+
+	.deeper-list li a:hover {
+		color: var(--accent-indigo);
+		border-color: var(--accent-indigo);
+	}
+
+	.deeper-list li span {
+		font-size: 0.82rem;
+		color: var(--ink-3);
+		display: block;
+	}
+
+	/* ── CTA ───────────────────────────────────────────── */
 	.services-cta {
 		background: var(--paper-cream-soft);
 	}
@@ -416,10 +468,7 @@ const structuredData = {
 		color: var(--ink-warm);
 	}
 
-	.services-cta-inner > p {
-		color: var(--ink-warm-soft);
-		margin: 0;
-	}
+	.services-cta-inner > p { color: var(--ink-warm-soft); margin: 0; }
 
 	.services-cta-actions {
 		display: flex;
@@ -430,8 +479,8 @@ const structuredData = {
 	}
 
 	@media (max-width: 880px) {
-		.service-row {
-			grid-template-columns: 1fr;
-		}
+		.decision-row { grid-template-columns: 1fr; gap: 0.25rem; }
+		.decision-row-header { display: none; }
+		.deeper-grid { grid-template-columns: 1fr; }
 	}
 </style>

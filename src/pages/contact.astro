@@ -19,7 +19,7 @@ const contactStructuredData = {
 	url: absoluteUrl("/contact"),
 	inLanguage: "th",
 	description:
-		"ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน",
+		"ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Business Clarity Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน",
 	mainEntity: {
 		"@type": "Organization",
 		name: SITE_NAME,
@@ -32,7 +32,7 @@ const contactStructuredData = {
 <Base
 	lang="th"
 	title="ติดต่อ SE Ocean"
-	description="ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Problem Mapping Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน"
+	description="ติดต่อ SE Ocean ทางอีเมล WhatsApp หรือจอง Business Clarity Session 90 นาที เพื่ออ่านสถานการณ์ปัญหาร่วมกัน"
 	structuredData={contactStructuredData}
 >
 	<section class="contact-section section">
@@ -47,7 +47,7 @@ const contactStructuredData = {
 				<h1>ส่งบริบทปัญหา<br />หรือจอง session แรก</h1>
 				<p class="hero-lede">
 					ถ้ายังไม่แน่ใจว่าควรเริ่มอย่างไร สามารถส่งรายละเอียดเบื้องต้น
-					หรือจอง Problem Mapping Session เพื่ออ่านสถานการณ์ร่วมกันก่อน
+					หรือจอง Business Clarity Session เพื่ออ่านสถานการณ์ร่วมกันก่อน
 				</p>
 				<p class="inquiry-note">
 					ส่งข้อมูลเบื้องต้นเกี่ยวกับอาการที่เห็น จุดที่ติดขัด และสิ่งที่ลองแก้มาแล้ว
@@ -68,7 +68,7 @@ const contactStructuredData = {
 
 			<!-- ── Right: booking card ───────────────────────────── -->
 			<aside class="booking-card" aria-labelledby="booking-heading">
-				<div class="booking-kicker">Problem Mapping Session</div>
+				<div class="booking-kicker">Business Clarity Session</div>
 				<h2 id="booking-heading">เลือกเวลาที่สะดวก</h2>
 				<p class="booking-lede">
 					Session แรกเพื่ออ่านสถานการณ์ แยกอาการออกจากสาเหตุ และระบุทิศทางต่อไป
@@ -81,7 +81,7 @@ const contactStructuredData = {
 					</div>
 					<div>
 						<dt>ค่าใช้จ่าย</dt>
-						<dd>฿3,500</dd>
+						<dd>฿4,900</dd>
 					</div>
 					<div>
 						<dt>ภาษา</dt>
@@ -93,14 +93,14 @@ const contactStructuredData = {
 					</div>
 				</dl>
 
-				<button
+				<a
+					href={BOOKING_URL}
 					class="btn btn-primary btn-lg book-btn"
-					data-cal-link="parit/diagnostic"
-					data-cal-namespace="diagnostic"
-					data-cal-config='{"layout":"month_view"}'
+					target="_blank"
+					rel="noopener"
 				>
-					จองเวลา Problem Mapping Session →
-				</button>
+					จอง Business Clarity Session →
+				</a>
 
 				<p class="book-alt">
 					หรือ

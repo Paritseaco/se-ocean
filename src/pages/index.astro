@@ -1,70 +1,27 @@
 ---
-import { getEmDashCollection } from "emdash";
 import Base from "../layouts/Base.astro";
-import BookingButton from "../components/BookingButton.astro";
-import { absoluteUrl } from "../lib/site";
+import { BOOKING_URL, absoluteUrl } from "../lib/site";
+import { articles as allArticles } from "../data/articles";
+import { testimonials } from "../data/testimonials";
 
-// CMS-driven content (signals/personas/steps remain CMS-managed from v1).
-// Hero, service families, and positioning copy are inline — they're the brand spine.
-const { entries: signals } = await getEmDashCollection("signals", {
-	orderBy: { order: "asc" },
-	where: { page: "home" },
-});
-const { entries: personas } = await getEmDashCollection("personas", {
-	orderBy: { order: "asc" },
-});
-// No Astro.cache.set() — causes 500 on Cloudflare Workers without cache provider configured.
-
-const families = [
-	{
-		num: "01",
-		tag: "Gateway",
-		name: "Soul Pattern Reading",
-		desc: "อ่านชีวิตลึกละเอียดผ่านไพ่และญาณ — จับ pattern ที่ยังพูดออกมาไม่ได้",
-		price: "฿200 – 700",
-		href: "/reading",
-	},
-	{
-		num: "02",
-		tag: "Signature",
-		name: "Life-Business Hybrid Coaching",
-		desc: "สำหรับเมื่อเรื่องงานและชีวิตแยกออกจากกันไม่ได้ และทั้งคู่ต้องการ clarity พร้อมกัน",
-		price: "฿4,500 (intake)",
-		href: "/hybrid-coaching",
-	},
-	{
-		num: "03",
-		tag: "Diagnosis",
-		name: "Problem Mapping / Diagnosis",
-		desc: "อ่านระบบธุรกิจจริง แยกอาการออกจากสาเหตุ และระบุทิศทางต่อไป",
-		price: "฿3,500 entry",
-		href: "/contact",
-	},
-	{
-		num: "04",
-		tag: "Action",
-		name: "Structural Engagement",
-		desc: "ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน และระบบคน",
-		price: "ใบเสนอราคา",
-		href: "/services",
-	},
-];
+// Show latest 3 articles on home
+const articles = allArticles.slice(0, 3);
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
-	name: "SE Ocean",
+	name: "SE Ocean — ที่ปรึกษาเพื่อความชัดเจน",
 	url: absoluteUrl("/"),
 	inLanguage: "th",
 	description:
-		"SE Ocean ที่ปรึกษาจัดวางโครงสร้างชีวิต ระบบ และการตัดสินใจ — ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน และปัญหาที่ยังไม่ชัด",
+		"SE Ocean ช่วยคนและธุรกิจที่กำลังสับสน หรือตัดสินใจในเรื่องสำคัญไม่ได้ — อ่านสถานการณ์จริง แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้",
 };
 ---
 
 <Base
 	lang="th"
-	title="SE Ocean — ที่ปรึกษาจัดวางโครงสร้างชีวิต ระบบ และการตัดสินใจ"
-	description="SE Ocean ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน หรือแม้แต่ปัญหาที่ยังไม่ชัด ให้ค่อยๆ เป็นรูปร่างที่จัดการต่อได้"
+	title="SE Ocean — ที่ปรึกษาเพื่อความชัดเจน สำหรับคนที่กำลังอยู่ในสถานการณ์ซับซ้อน"
+	description="SE Ocean ช่วยคนและธุรกิจที่กำลังสับสน หรือตัดสินใจในเรื่องสำคัญไม่ได้ — อ่านสถานการณ์จริง แยกอาการออกจากต้นเหตุ และแปลงเป็นทิศทางที่ตัดสินใจได้"
 	structuredData={structuredData}
 >
 
@@ -72,155 +29,270 @@ const structuredData = {
 	<section class="home-hero section">
 		<div class="container">
 			<div class="hero-anatomy">
-				<p class="eyebrow eyebrow-indigo">
-					<span class="eyebrow-sq" aria-hidden="true"></span>
-					ที่ปรึกษาจัดวางโครงสร้าง
-				</p>
+				<p class="eyebrow">SE Ocean</p>
 				<h1 class="hero-h1">
-					ช่วยดูและจัดโครงสร้างงาน<br />ระบบ และการตัดสินใจ
+					เรื่องที่<span class="hero-em">ตัดสินใจไม่ได้สักที</span><br />
+					<span class="hero-sub">บางครั้งคำตอบไม่ได้อยู่ในที่<br />ที่คนทั่วไปบอกให้คุณหา</span>
 				</h1>
 				<p class="hero-lede">
-					SE Ocean ช่วยให้เห็นภาพชัดขึ้น — ทั้ง workflow ระบบการทำงาน ระบบคน
-					และปัญหาที่ยังไม่ชัด ให้ค่อยๆ เป็นรูปร่างที่จัดการต่อได้
-					ทำงานโดยใช้ทั้งการวิเคราะห์ ญาณ และการจัดวางโครงสร้างจริง
+					SE Ocean ช่วยคนและธุรกิจที่กำลังติดในเรื่องที่ไม่มีคำตอบสำเร็จรูป —
+					เล่าบริบทของคุณมาก่อน แล้วเราจะช่วยประเมินว่าควรเริ่มที่จุดไหน
+					และก้าวแรกที่ใช้ได้จริงคืออะไร
 				</p>
 				<div class="hero-cta-cluster">
-					<a href="/hybrid-coaching" class="btn btn-primary btn-lg">Life-Business Hybrid Coaching →</a>
-					<a href="/reading" class="btn btn-secondary btn-lg">Soul Pattern Reading</a>
+					<a href="/services" class="btn btn-primary btn-lg">เลือกตามสถานการณ์ →</a>
+					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
 				</div>
-				<p class="hero-foot">
-					<span class="hero-foot-mark">—</span>
-					Parit Ritchai · Authority Director · ทำงานบนหลักคิดจาก Paritsea
-				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── 4 SERVICE FAMILIES ─────────────────────────────── -->
-	<section class="families-section section" id="services">
+	<!-- ─── WHY DIFFERENT (3 pillars) ──────────────────────── -->
+	<section class="why-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">บริการ</p>
-				<h2>4 รูปแบบงาน ภายใต้แนวทางเดียวกัน</h2>
-				<p>
-					ทุกรูปแบบใช้ Intuition × Analysis × Strategy เป็นเครื่องมือ —
-					ต่างกันที่ขอบเขต ลำดับความลึก และของที่ส่งมอบ
-				</p>
+				<p class="eyebrow">ทำไม SE Ocean ต่าง</p>
+				<h2>ลึก ละเอียด และดูจริง — เพราะทุกสถานการณ์ไม่เหมือนกัน</h2>
 			</div>
-
-			<div class="families-grid">
-				{families.map((f) => (
-					<a href={f.href} class="family-card">
-						<div class="family-head">
-							<span class="family-num">{f.num}</span>
-							<span class="family-tag">{f.tag}</span>
-						</div>
-						<h3 class="family-name">{f.name}</h3>
-						<p class="family-desc">{f.desc}</p>
-						<div class="family-foot">
-							<span class="family-price">{f.price}</span>
-							<span class="family-arrow" aria-hidden="true">→</span>
-						</div>
-					</a>
-				))}
+			<div class="why-grid">
+				<div class="why-card">
+					<p class="why-num">01</p>
+					<h3>ดูจริงทุกเคส</h3>
+					<p>ทุกเคสได้รับการดูจริง ไม่ใช่ template ที่ส่งหาทุกคน — เพราะสถานการณ์ของแต่ละคนต่างกัน</p>
+				</div>
+				<div class="why-card">
+					<p class="why-num">02</p>
+					<h3>ผสมหลายมุมมองพร้อมกัน</h3>
+					<p>การอ่านบริบทเชิงลึก · การวิเคราะห์โครงสร้าง · ประสบการณ์ธุรกิจ · มุมมองข้ามกล่อง — ในเคสเดียว</p>
+				</div>
+				<div class="why-card">
+					<p class="why-num">03</p>
+					<h3>ปัญหาที่ไม่ง่าย</h3>
+					<p>เคสที่ที่ปรึกษาธุรกิจล้วน ๆ ตอบไม่ได้ ที่ดูดวงล้วน ๆ ก็ไม่พอ — ต้องการมุมมองที่ครอบหลายชั้น</p>
+				</div>
 			</div>
+		</div>
+	</section>
 
-			<div class="families-payment-note">
+	<!-- ─── AUDIENCE: เหมาะกับใคร ────────────────────────── -->
+	<section class="audience-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">คุณกำลังเจออะไร</p>
+				<h2>SE Ocean มีไว้สำหรับคนที่...</h2>
+			</div>
+			<div class="audience-grid">
+				<article class="audience-card">
+					<div class="audience-icon" aria-hidden="true">?</div>
+					<h3>มีเรื่องสำคัญในชีวิตที่ต้องตัดสินใจ</h3>
+					<p>งาน เงิน ความสัมพันธ์ ครอบครัว การย้ายประเทศ หรือจุดเปลี่ยนชีวิตที่ยังไม่เห็นภาพรวมพอจะเลือกทาง</p>
+				</article>
+				<article class="audience-card">
+					<div class="audience-icon" aria-hidden="true">◆</div>
+					<h3>ธุรกิจหรืองานที่ติด แต่ไม่รู้ root cause</h3>
+					<p>เจ้าของธุรกิจ ฟรีแลนซ์ หรือคนสร้างแบรนด์ที่รู้สึกว่ามีบางอย่างผิด แต่ยังไม่แน่ใจว่าควรแก้ที่คน ระบบ ราคา timing หรือทิศทาง</p>
+				</article>
+				<article class="audience-card">
+					<div class="audience-icon" aria-hidden="true">◈</div>
+					<h3>กำลังอยู่ในระบบซับซ้อน หรือช่วงเปลี่ยนผ่าน</h3>
+					<p>หนี้ คดี เอกสาร หลายฝ่าย ภาวะวิกฤต หรือการเริ่มต้นใหม่ที่ต้องเรียงลำดับก่อนเดิน — ไม่ใช่แค่ตัดสินใจ แต่ต้องนำทางระบบใหญ่</p>
+				</article>
+			</div>
+			<div class="audience-footnote">
 				<p>
-					<strong>การชำระเงิน:</strong> จองคิวผ่าน Cal.com แล้วโอนเงินเข้าบัญชีบริษัท KBank 179-1-34399-9 (บจก. เอสอีโอเชี่ยน) — อัปโหลด slip เพื่อยืนยันคิว ·
-					<a href="/booking/confirm">ไปหน้าชำระเงิน →</a>
+					ถ้าคำที่อ่านมาจนถึงตอนนี้ตรงกับคุณ แสดงว่าคุณกำลังอยู่ในจุดที่เริ่มต้นถูกแล้ว —
+					การหยุดสักครั้งเพื่ออ่านสถานการณ์ให้ชัดก่อนลงมือ คือก้าวแรกที่ฉลาดที่สุด
 				</p>
 			</div>
 		</div>
 	</section>
 
-	<!-- ─── SIGNALS ────────────────────────────────────────── -->
-	{signals.length > 0 && (
-		<section class="signals-section section">
+	<!-- ─── 3 SERVICE DOORS ────────────────────────────────── -->
+	<section class="doors-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">แนวทางของ SE Ocean</p>
+				<h2>เลือกตามสถานการณ์ ไม่ใช่ชื่อบริการ</h2>
+				<p>
+					3 จุดเริ่มต้น ที่แต่ละอันออกแบบมาเพื่ออ่านสถานการณ์จริง หา pattern ที่ซ่อนอยู่
+					และช่วยคุณตัดสินใจจากทิศทางที่ชัด — ไม่ใช่แค่ความรู้สึก
+				</p>
+			</div>
+
+			<div class="doors-grid">
+				<a href="/services/life-decision" class="door-card">
+					<div class="door-head">
+						<span class="door-num">01</span>
+						<span class="door-tag">Life Decisions</span>
+					</div>
+					<h3 class="door-name">เรื่องชีวิตที่ตัดสินใจไม่ได้</h3>
+					<p class="door-desc">
+						งาน เงิน ความสัมพันธ์ ย้ายประเทศ เริ่มใหม่ — เห็นภาพชัดพอจะเลือก
+					</p>
+					<ul class="door-questions">
+						<li>จะไปต่อหรือพอแค่นี้</li>
+						<li>ควรเปลี่ยนงาน / ย้ายประเทศ / เริ่มใหม่ไหม</li>
+						<li>ความสัมพันธ์นี้มี pattern อะไรซ่อนอยู่</li>
+						<li>รู้สึกติด แต่อธิบายไม่ได้ว่าติดอะไร</li>
+					</ul>
+					<span class="door-price">เริ่ม ฿200</span>
+					<span class="door-arrow" aria-hidden="true">→</span>
+				</a>
+
+				<a href="/services/business-clarity" class="door-card door-card-featured">
+					<div class="door-head">
+						<span class="door-num">02</span>
+						<span class="door-tag">Business Clarity</span>
+					</div>
+					<h3 class="door-name">ธุรกิจติด — แต่ไม่รู้ root cause</h3>
+					<p class="door-desc">
+						แยกอาการออกจากต้นเหตุก่อนเสียเงินแก้ผิดจุด
+					</p>
+					<ul class="door-questions">
+						<li>ทำงานหนักแต่ผลลัพธ์ไม่ขยับ — ติดที่ตรงไหน</li>
+						<li>ถึงเวลาพับ หรือไปต่อ — วัดจากอะไร</li>
+						<li>ควรปรับ positioning, pricing หรือ timing</li>
+						<li>ก่อนจ้างคน ซื้อ tool ทำ AI — ปัญหาจริงคืออะไร</li>
+					</ul>
+					<span class="door-price">เริ่ม ฿4,900</span>
+					<span class="door-arrow" aria-hidden="true">→</span>
+				</a>
+
+				<a href="/services/complex-navigation" class="door-card">
+					<div class="door-head">
+						<span class="door-num">03</span>
+						<span class="door-tag">Complex Navigation</span>
+					</div>
+					<h3 class="door-name">สถานการณ์ที่ไม่มีคำตอบสำเร็จรูป</h3>
+					<p class="door-desc">
+						วิกฤต หลายฝ่าย หรือเคสที่ชีวิตกับธุรกิจแยกกันไม่ออก
+					</p>
+					<ul class="door-questions">
+						<li>ชีวิตกับธุรกิจพันกันจนแยกไม่ออก</li>
+						<li>ติดหนี้ คดี เอกสารหลายหน่วยงาน</li>
+						<li>ต้องเริ่มใหม่จากศูนย์ ไม่รู้แตะอะไรก่อน</li>
+						<li>องค์กรมีหลาย stakeholder การตัดสินใจไม่ชัด</li>
+					</ul>
+					<span class="door-price">เริ่ม ฿4,500</span>
+					<span class="door-arrow" aria-hidden="true">→</span>
+				</a>
+			</div>
+
+			<aside class="doors-deeper">
+				<p>
+					ยังไม่แน่ใจว่าควรเริ่มประตูไหน?
+					<a href="/services" class="link-arrow">ไปที่ Decision Guide</a>
+				</p>
+			</aside>
+		</div>
+	</section>
+
+	<!-- ─── HOW IT WORKS ────────────────────────────────────── -->
+	<section class="principle-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">วิธีทำงาน</p>
+				<h2>3 ขั้นตอน ไม่ซับซ้อน</h2>
+			</div>
+			<div class="principle-grid">
+				<div class="principle-copy">
+					<p>
+						SE Ocean ไม่ได้มาเพิ่มเสียงในระบบที่เสียงดังอยู่แล้ว — แต่ช่วยให้คุณเห็นว่า
+						อะไรคือปัญหาจริง และอะไรต้องตัดสินใจให้ชัดก่อนลงมือ
+					</p>
+					<p>
+						ทุกเคสได้ดูจริง ไม่ใช่ template — เพราะเราฟังก่อนเสมอ และผสานมุมมองหลายด้านในเวลาเดียวกัน
+					</p>
+					<a href="/about" class="link-arrow">อ่านวิธีคิดเบื้องหลัง</a>
+				</div>
+				<div class="principle-steps">
+					<div class="principle-step">
+						<span class="principle-step-num">01</span>
+						<span>ฟังบริบทจริง — ทั้งคน สถานการณ์ และระบบ</span>
+					</div>
+					<div class="principle-step">
+						<span class="principle-step-num">02</span>
+						<span>แยกสิ่งที่รู้สึก สิ่งที่เกิดขึ้น และสิ่งที่ต้องตัดสินใจ</span>
+					</div>
+					<div class="principle-step">
+						<span class="principle-step-num">03</span>
+						<span>สรุปเป็นทิศทางเดียวที่นำไปใช้ได้จริง</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ─── TESTIMONIALS ──────────────────────────────────── -->
+	{testimonials.length > 0 && (
+		<section class="testimonials-section section">
 			<div class="container">
 				<div class="section-heading">
-					<p class="eyebrow">สัญญาณที่คุณอาจกำลังรู้สึก</p>
-					<h2>ถ้าคำเหล่านี้ตรงกับสิ่งที่อยู่ในหัว — SE Ocean ทำงานตรงนี้</h2>
+					<p class="eyebrow">รีวิวจากผู้รับบริการ</p>
+					<h2>ก่อนและหลังปรึกษา SE Ocean</h2>
+					<p class="testimonials-note">รีวิวจากเคสจริง — สงวนตัวตนผู้รับบริการ</p>
 				</div>
-				<div class="signals-grid">
-					{signals.map((s) => (
-						<div class="signal-card">
-							<p class="signal-title">{s.data.title}</p>
-							<p class="signal-desc">{s.data.description ?? ""}</p>
-						</div>
+				<div class="testimonials-grid">
+					{testimonials.map((t) => (
+						<blockquote class="testimonial-card">
+							<div class="t-before">
+								<span class="t-label">ก่อนปรึกษา</span>
+								<p>{t.before}</p>
+							</div>
+							<div class="t-divider" aria-hidden="true">↓</div>
+							<div class="t-after">
+								<span class="t-label t-label-after">หลังปรึกษา</span>
+								<p>{t.after}</p>
+							</div>
+							{t.advice && (
+								<div class="t-advice">
+									<span class="t-advice-kicker">สิ่งที่ช่วยได้มากที่สุด</span>
+									<p>"{t.advice}"</p>
+								</div>
+							)}
+							<footer class="testimonial-context">{t.context}</footer>
+						</blockquote>
 					))}
 				</div>
 			</div>
 		</section>
 	)}
 
-	<!-- ─── PERSONAS ───────────────────────────────────────── -->
-	{personas.length > 0 && (
-		<section class="personas-section section">
+	<!-- ─── ARTICLES ───────────────────────────────────────── -->
+	{articles.length > 0 && (
+		<section class="articles-section section">
 			<div class="container">
 				<div class="section-heading">
-					<p class="eyebrow">ใครที่ทำงานด้วย</p>
-					<h2>คนที่ต้องการทั้งการอ่านที่ตรงและทิศทางที่จัดการต่อได้</h2>
+					<p class="eyebrow">แนวคิดและมุมมอง</p>
+					<h2>อ่านบทความของ SE Ocean</h2>
+					<p>ทำความเข้าใจวิธีคิดที่อยู่เบื้องหลังบริการของเรา</p>
 				</div>
-				<div class="personas-grid">
-					{personas.map((p) => (
-						<div class="persona-card">
-							<h3>{p.data.title}</h3>
-							<p>{p.data.description ?? ""}</p>
-						</div>
+				<div class="articles-grid">
+					{articles.map((a) => (
+						<article class="article-card">
+							<p class="article-kicker">{a.kicker}</p>
+							<h3><a href={`/blog/${a.slug}`}>{a.title}</a></h3>
+							<p class="article-excerpt">{a.excerpt}</p>
+							<a href={`/blog/${a.slug}`} class="article-link">อ่านต่อ <span aria-hidden="true">→</span></a>
+						</article>
 					))}
+				</div>
+				<div class="articles-cta">
+					<a href="/blog" class="link-arrow">ดูบทความทั้งหมด</a>
 				</div>
 			</div>
 		</section>
 	)}
-
-	<!-- ─── ABOUT STRIP ─────────────────────────────────────── -->
-	<section class="about-strip section">
-		<div class="container about-strip-grid">
-			<div class="about-strip-copy">
-				<p class="eyebrow eyebrow-indigo">เบื้องหลัง SE Ocean</p>
-				<h2>SE Ocean สร้างบนหลักคิดจาก Paritsea</h2>
-				<p>
-					<strong>Paritsea</strong> คือแก่นแนวคิดที่ไม่ monetize โดยตรง รักษาความบริสุทธิ์ไว้ ·
-					<strong>SE Ocean</strong> นำหลักคิดนั้นมาออกแบบเป็นบริการที่ซื้อได้ มีราคา มีขอบเขตชัด —
-					รับผิดชอบทั้งหมดโดย <em>Parit Ritchai · Authority Director</em>
-				</p>
-				<a href="/about" class="link-arrow">รู้จัก SE Ocean เพิ่มเติม</a>
-			</div>
-			<div class="about-strip-links">
-				<a href="/reading" class="strip-link">
-					<span class="strip-link-tag">Gateway</span>
-					Soul Pattern Reading
-					<span class="strip-link-price">฿200–700</span>
-				</a>
-				<a href="/hybrid-coaching" class="strip-link strip-link-featured">
-					<span class="strip-link-tag">Signature</span>
-					Hybrid Coaching
-					<span class="strip-link-price">฿4,500 intake</span>
-				</a>
-				<a href="/contact" class="strip-link">
-					<span class="strip-link-tag">Business</span>
-					Problem Mapping
-					<span class="strip-link-price">฿3,500</span>
-				</a>
-				<a href="/services" class="strip-link">
-					<span class="strip-link-tag">Deep</span>
-					Structural Engagement
-					<span class="strip-link-price">ใบเสนอราคา</span>
-				</a>
-			</div>
-		</div>
-	</section>
 
 	<!-- ─── FINAL CTA ──────────────────────────────────────── -->
 	<section class="home-cta section">
 		<div class="container">
 			<div class="home-cta-inner">
-				<h2>ยังไม่รู้ว่าจะเริ่มจากตรงไหน?</h2>
-				<p>เริ่มจาก session เล็กๆ ที่ตรงกับสภาพจริง — แล้วจะเห็นเองว่าควรไปต่อทางไหน</p>
+				<h2>ไม่ต้องมีคำตอบครบก่อน</h2>
+				<p>เริ่มจากการเล่าสถานการณ์แบบสั้น — แล้วเราจะช่วยอ่านให้เห็นว่าที่แท้จริงคืออะไร และควรเดินต่อทางไหน</p>
 				<div class="home-cta-actions">
-					<a href="/reading" class="btn btn-primary btn-lg">Soul Pattern Reading ฿200 →</a>
-					<a href="/start" class="btn btn-secondary btn-lg">ไม่รู้จะเริ่มยังไง</a>
+					<a href="/services" class="btn btn-primary btn-lg">เลือกจากสถานการณ์ →</a>
+					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
 				</div>
 			</div>
 		</div>
@@ -229,72 +301,195 @@ const structuredData = {
 </Base>
 
 <style>
-	/* ── HERO ───────────────────────────────────────────── */
+	/* ── HERO ──────────────────────────────────────────────── */
 	.home-hero {
 		padding-top: clamp(4rem, 8vw, 7rem);
 		padding-bottom: clamp(3.5rem, 7vw, 6rem);
 		background: var(--paper);
 	}
 
-	.eyebrow-indigo {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.6rem;
-		color: var(--accent-indigo);
+	.eyebrow {
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
 		letter-spacing: 0.18em;
 		text-transform: uppercase;
+		color: var(--accent-indigo);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
 	}
 
-	.eyebrow-sq {
-		display: inline-block;
-		width: 0.45rem;
-		height: 0.45rem;
-		background: var(--accent-indigo);
-		opacity: 0.8;
-		flex-shrink: 0;
+	.hero-anatomy {
+		max-width: 38rem;
 	}
 
-	/* ── 4 Families ─────────────────────────────────────── */
-	.families-section { background: var(--paper-2); }
+	.hero-h1 {
+		font-size: clamp(2.6rem, 6vw, 4rem);
+		letter-spacing: -0.02em;
+		line-height: 1.05;
+		font-weight: 500;
+		margin: 1.25rem 0;
+		color: var(--ink-1);
+	}
 
-	.families-grid {
+	.hero-sub {
+		display: block;
+		font-size: clamp(1.4rem, 3vw, 2.2rem);
+		color: var(--accent-indigo);
+		font-weight: 400;
+		margin-top: 0.5rem;
+	}
+
+	.hero-lede {
+		font-size: var(--text-body-lg);
+		line-height: 1.85;
+		color: var(--ink-2);
+		max-width: 36rem;
+		margin: 1.5rem 0 1.75rem;
+		font-weight: 300;
+	}
+
+	.hero-cta-cluster {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
+
+	/* ── Audience ───────────────────────────────────────── */
+	.hero-em { color: var(--accent-warm, var(--accent-indigo)); font-style: italic; font-weight: 500; }
+
+	/* ── Why different (3 pillars) ─────────────────────── */
+	.why-section { background: var(--paper); border-top: 1px solid var(--line); }
+	.why-grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+		gap: 1.25rem;
+		margin-top: 2rem;
+	}
+	.why-card {
+		padding: 1.75rem;
+		background: var(--paper-2);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		display: grid;
+		gap: 0.6rem;
+		align-content: start;
+	}
+	.why-num {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.18em;
+		color: var(--accent-indigo);
+		margin: 0;
+	}
+	.why-card h3 { font-size: 1.15rem; margin: 0; color: var(--ink-1); }
+	.why-card p { font-size: 0.95rem; line-height: 1.7; color: var(--ink-2); margin: 0; }
+
+	.audience-section { background: var(--paper-2); }
+
+	.audience-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1rem;
 		margin-top: 2.5rem;
 	}
 
-	.family-card {
+	.audience-card {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem;
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
+		transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+	}
+
+	.audience-card:hover {
+		border-color: var(--accent-indigo);
+		transform: translateY(-2px);
+		box-shadow: var(--shadow-card-hover);
+	}
+
+	.audience-icon {
+		font-size: 1.2rem;
+		color: var(--accent-indigo);
+		font-weight: 500;
+		width: fit-content;
+		padding: 0.2rem 0.7rem;
+		border: 1px solid var(--accent-indigo-soft);
+		border-radius: 999px;
+	}
+
+	.audience-card h3 {
+		font-size: 1.1rem;
+		margin: 0;
+		line-height: 1.35;
+	}
+
+	.audience-card p {
+		font-size: 0.92rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	.audience-footnote {
+		margin-top: 1.5rem;
+		padding: 1rem 1.25rem;
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-left: 3px solid var(--accent-indigo);
+		border-radius: var(--radius-md);
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.8;
+	}
+
+	.audience-footnote p { margin: 0; }
+
+	/* ── 3 Doors ────────────────────────────────────────── */
+	.doors-section { background: var(--paper); }
+
+	.doors-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	.door-card {
 		display: grid;
 		gap: 0.85rem;
 		background: var(--paper);
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
-		padding: 1.5rem 1.75rem;
+		padding: 1.75rem;
 		text-decoration: none;
 		color: inherit;
 		align-content: start;
-		transition:
-			border-color var(--transition-fast),
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
+		transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
 	}
 
-	.family-card:hover {
-		border-color: var(--accent-indigo);
+	.door-card:hover {
 		transform: translateY(-3px);
 		box-shadow: var(--shadow-card-hover);
 	}
 
-	.family-head {
+	.door-card-featured {
+		border-color: var(--accent-indigo);
+		background: var(--paper-2);
+	}
+
+	.door-card-featured:hover { border-color: var(--accent-indigo); }
+
+	.door-head {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 	}
 
-	.family-num {
+	.door-num {
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
 		font-weight: 500;
@@ -302,7 +497,7 @@ const structuredData = {
 		color: var(--accent-indigo);
 	}
 
-	.family-tag {
+	.door-tag {
 		font-family: var(--font-mono);
 		font-size: 0.68rem;
 		letter-spacing: 0.12em;
@@ -313,210 +508,305 @@ const structuredData = {
 		border-radius: 999px;
 	}
 
-	.family-name {
-		font-size: 1.2rem;
+	.door-card-featured .door-tag {
+		border-color: var(--accent-indigo);
+		color: var(--accent-indigo);
+	}
+
+	.door-name {
+		font-size: 1.15rem;
 		font-weight: 500;
 		margin: 0;
 		line-height: 1.3;
-		color: var(--ink-1);
 	}
 
-	.family-desc {
+	.door-desc {
 		font-size: 0.92rem;
 		color: var(--ink-2);
 		line-height: 1.75;
 		margin: 0;
 	}
 
-	.family-foot {
-		display: flex;
-		justify-content: space-between;
-		align-items: baseline;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--line);
-		margin-top: 0.25rem;
+	.door-questions {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.4rem;
 	}
 
-	.family-price {
+	.door-questions li {
+		font-size: 0.85rem;
+		color: var(--ink-2);
+		line-height: 1.6;
+		padding-left: 1rem;
+		position: relative;
+	}
+
+	.door-questions li::before {
+		content: "·";
+		position: absolute;
+		left: 0.2rem;
+		color: var(--accent-indigo);
+	}
+
+	.door-price {
 		font-family: var(--font-mono);
 		font-size: 0.85rem;
-		color: var(--accent-indigo);
 		font-weight: 500;
+		color: var(--accent-indigo);
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--line);
+		display: block;
 	}
 
-	.family-arrow {
+	.door-arrow {
 		color: var(--ink-3);
+		text-align: right;
 		transition: transform var(--transition-fast), color var(--transition-fast);
 	}
 
-	.family-card:hover .family-arrow {
+	.door-card:hover .door-arrow {
 		transform: translateX(4px);
 		color: var(--accent-indigo);
 	}
 
-	.families-payment-note {
+	.doors-deeper {
 		margin-top: 1.5rem;
 		padding: 1rem 1.25rem;
-		background: var(--paper);
+		background: var(--paper-2);
 		border: 1px solid var(--line);
-		border-left: 3px solid var(--accent-indigo);
 		border-radius: var(--radius-md);
 		font-size: 0.88rem;
 		color: var(--ink-2);
 		line-height: 1.8;
 	}
 
-	.families-payment-note p { margin: 0; }
-	.families-payment-note strong { color: var(--ink-1); font-weight: 500; }
-	.families-payment-note a { color: var(--accent-indigo); border-bottom: 1px solid var(--accent-indigo-soft); }
-	.families-payment-note a:hover { border-color: var(--accent-indigo); }
+	.doors-deeper p { margin: 0; }
+	.doors-deeper strong { color: var(--ink-1); font-weight: 500; }
 
-	/* ── Signals ────────────────────────────────────────── */
-	.signals-section { background: var(--paper); }
+	/* ── Principle ──────────────────────────────────────── */
+	.principle-section { background: var(--paper-2); }
 
-	.signals-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 1rem;
-	}
-
-	@media (min-width: 880px) {
-		.signals-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	}
-
-	.signal-card {
-		background: var(--paper-2);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-		padding: 1.4rem;
-		display: grid;
-		gap: 0.5rem;
-		transition: border-color var(--transition-fast), transform var(--transition-fast);
-	}
-
-	.signal-card:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
-
-	.signal-title { font-size: 0.98rem; font-weight: 500; color: var(--ink-1); margin: 0; }
-	.signal-desc  { font-size: 0.88rem; color: var(--ink-2); line-height: 1.65; margin: 0; }
-
-	/* ── Personas ────────────────────────────────────────── */
-	.personas-section { background: var(--paper-2); }
-
-	.personas-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-		gap: 1rem;
-	}
-
-	@media (min-width: 880px) {
-		.personas-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-	}
-
-	.persona-card {
-		background: var(--paper);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-		padding: 1.4rem;
-		display: grid;
-		gap: 0.5rem;
-		transition: border-color var(--transition-fast), transform var(--transition-fast);
-	}
-
-	.persona-card:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
-	.persona-card h3 { font-size: 0.98rem; margin: 0; }
-	.persona-card p  { font-size: 0.88rem; color: var(--ink-2); line-height: 1.65; margin: 0; }
-
-	/* ── About strip ─────────────────────────────────────── */
-	.about-strip {
-		background: var(--paper);
-		border-top: 1px solid var(--line);
-	}
-
-	.about-strip-grid {
+	.principle-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-		gap: clamp(2rem, 5vw, 4rem);
+		gap: clamp(2rem, 4vw, 3rem);
 		align-items: start;
+		margin-top: 2.5rem;
 	}
 
-	.about-strip-copy h2 {
-		font-size: clamp(1.4rem, 2.8vw, 2rem);
-		margin: 0.75rem 0 1rem;
-	}
-
-	.about-strip-copy p {
+	.principle-copy p {
 		color: var(--ink-2);
 		line-height: 1.85;
 		margin: 0 0 1rem;
 	}
 
-	.about-strip-copy strong { color: var(--accent-indigo); font-weight: 500; }
-	.about-strip-copy em     { color: var(--accent-indigo); font-style: normal; font-weight: 500; }
+	.principle-copy strong { color: var(--ink-1); font-weight: 500; }
 
-	.about-strip-links {
+	.principle-steps {
 		display: grid;
-		gap: 0;
+		gap: 1rem;
+	}
+
+	.principle-step {
+		display: flex;
+		gap: 1rem;
+		align-items: baseline;
+		padding: 1rem 1.15rem;
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		font-size: 0.92rem;
+		color: var(--ink-1);
+		line-height: 1.65;
+	}
+
+	.principle-step-num {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		color: var(--accent-indigo);
+		flex-shrink: 0;
+		padding-top: 0.15rem;
+	}
+
+	/* ── Testimonials ──────────────────────────────────── */
+	.testimonials-section { background: var(--paper); }
+
+	.testimonials-note {
+		font-size: 0.82rem;
+		color: var(--ink-3);
+		margin: 0.5rem 0 0;
+		font-style: italic;
+	}
+
+	.testimonials-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	.testimonial-card {
+		background: var(--paper-2);
 		border: 1px solid var(--line);
 		border-radius: var(--radius-lg);
-		overflow: hidden;
-	}
-
-	.strip-link {
+		padding: 1.5rem;
+		margin: 0;
 		display: grid;
-		grid-template-columns: auto 1fr auto;
 		gap: 0.75rem;
-		align-items: center;
-		padding: 0.9rem 1.1rem;
-		border-bottom: 1px solid var(--line);
-		color: var(--ink-1);
+		align-content: start;
+		transition: border-color var(--transition-fast);
+	}
+
+	.testimonial-card:hover { border-color: var(--accent-indigo); }
+
+	.t-before, .t-after {
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.t-before p, .t-after p {
 		font-size: 0.92rem;
-		font-weight: 500;
-		transition: background var(--transition-fast), color var(--transition-fast), padding-left var(--transition-fast);
+		line-height: 1.7;
+		color: var(--ink-1);
+		margin: 0;
 	}
 
-	.strip-link:last-child { border-bottom: none; }
-
-	.strip-link:hover {
-		background: var(--paper-2);
-		padding-left: 1.35rem;
-		color: var(--accent-indigo);
-	}
-
-	.strip-link-featured {
-		background: var(--accent-indigo-soft);
-		border-left: 3px solid var(--accent-indigo);
-	}
-
-	.strip-link-featured:hover { background: var(--accent-indigo-soft); }
-
-	.strip-link-tag {
+	.t-label {
 		font-family: var(--font-mono);
-		font-size: 0.65rem;
+		font-size: 0.68rem;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
 		color: var(--ink-3);
-		padding: 0.15rem 0.4rem;
-		border: 1px solid var(--line);
-		border-radius: 999px;
-		white-space: nowrap;
 	}
 
-	.strip-link-featured .strip-link-tag {
-		border-color: var(--accent-indigo);
+	.t-label-after { color: var(--accent-indigo); }
+
+	.t-divider {
+		font-size: 0.9rem;
 		color: var(--accent-indigo);
+		line-height: 1;
+		padding: 0 0 0.1rem;
 	}
 
-	.strip-link-price {
+	.t-advice {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-left: 2px solid var(--accent-indigo);
+		border-radius: var(--radius-md);
+		padding: 0.75rem 0.9rem;
+		display: grid;
+		gap: 0.3rem;
+	}
+
+	.t-advice-kicker {
 		font-family: var(--font-mono);
-		font-size: 0.78rem;
+		font-size: 0.66rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
 		color: var(--ink-3);
-		white-space: nowrap;
 	}
 
-	.strip-link-featured .strip-link-price { color: var(--accent-indigo); }
+	.t-advice p {
+		font-size: 0.88rem;
+		line-height: 1.65;
+		color: var(--ink-2);
+		font-style: italic;
+		margin: 0;
+	}
+
+	.testimonial-context {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--ink-3);
+		letter-spacing: 0.06em;
+	}
+
+	/* ── Articles ───────────────────────────────────────── */
+	.articles-section { background: var(--paper-2); }
+
+	.articles-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin-top: 2.5rem;
+	}
+
+	.article-card {
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.6rem;
+		align-content: start;
+		transition: border-color var(--transition-fast), transform var(--transition-fast);
+	}
+
+	.article-card:hover {
+		border-color: var(--accent-indigo);
+		transform: translateY(-2px);
+	}
+
+	.article-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent-indigo);
+		margin: 0;
+	}
+
+	.article-card h3 {
+		font-size: 1.05rem;
+		margin: 0;
+		line-height: 1.35;
+	}
+
+	.article-card h3 a {
+		color: var(--ink-1);
+		border-bottom: 1px solid transparent;
+		transition: border-color var(--transition-fast), color var(--transition-fast);
+	}
+
+	.article-card h3 a:hover {
+		color: var(--accent-indigo);
+		border-color: var(--accent-indigo);
+	}
+
+	.article-excerpt {
+		font-size: 0.88rem;
+		color: var(--ink-2);
+		line-height: 1.7;
+		margin: 0;
+	}
+
+	.article-link {
+		font-size: 0.88rem;
+		font-weight: 500;
+		color: var(--ink-1);
+		border-bottom: 1px solid var(--line);
+		width: fit-content;
+		transition: color var(--transition-fast), border-color var(--transition-fast);
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.3rem;
+	}
+
+	.article-link:hover {
+		color: var(--accent-indigo);
+		border-color: var(--accent-indigo);
+	}
+
+	.articles-cta {
+		margin-top: 1.5rem;
+		text-align: center;
+	}
 
 	/* ── Final CTA ──────────────────────────────────────── */
-	.home-cta { background: var(--paper-2); }
+	.home-cta { background: var(--paper); }
 
 	.home-cta-inner {
 		max-width: 36rem;
@@ -538,7 +828,9 @@ const structuredData = {
 
 	/* ── Responsive ─────────────────────────────────────── */
 	@media (max-width: 880px) {
-		.families-grid { grid-template-columns: 1fr; }
-		.about-strip-grid { grid-template-columns: 1fr; }
+		.audience-grid { grid-template-columns: 1fr; }
+		.doors-grid { grid-template-columns: 1fr; }
+		.articles-grid { grid-template-columns: 1fr; }
+		.principle-grid { grid-template-columns: 1fr; }
 	}
 </style>

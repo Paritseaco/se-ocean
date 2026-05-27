@@ -3,6 +3,7 @@ import { getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import {
+	BOOKING_URL,
 	ORGANIZATION_SCHEMA,
 	SITE_DESCRIPTION_EN,
 	SITE_DESCRIPTION_TH,
@@ -69,7 +70,7 @@ const siteLogo = {
 const canonicalUrl = absoluteUrl(pathname);
 const metaDescription = description || siteDescription;
 const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
-const socialImageAlt = `${siteTitle} structural clarity preview`;
+const socialImageAlt = `${siteTitle} — clarity advisor`;
 const robotsMeta =
 	robots ||
 	"index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
@@ -83,112 +84,107 @@ const alternateLinks = [
 ].filter(Boolean) as { lang: string; href: string }[];
 
 const navLinksTH = [
-	{ href: "/", label: "หน้าแรก" },
-	{ href: "/hybrid-coaching", label: "Hybrid Coaching" },
-	{ href: "/about", label: "เกี่ยวกับ SE Ocean" },
+	{ href: "/services", label: "เริ่มจากตรงนี้" },
+	{ href: "/about", label: "เกี่ยวกับ" },
 ];
-const navServicesTH = [
-	{ href: "/reading",           label: "Soul Pattern Reading",    group: "Soul Pattern Reading" },
-	{ href: "/contact",           label: "Problem Mapping Session", group: "Soul Pattern Reading" },
-	{ href: "/hybrid-coaching",   label: "Hybrid Coaching",         group: "Soul Pattern Reading" },
-	{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint", group: "Problem Mapping" },
-	{ href: "/diagnosis",         label: "วินิจฉัยระบบและโครงสร้าง", group: "Problem Mapping" },
-	{ href: "/transformation",    label: "เปลี่ยนแปลงองค์กร",       group: "Structural Engagement" },
-	{ href: "/automation",        label: "AI และระบบอัตโนมัติ",     group: "Structural Engagement" },
-	{ href: "/performance",       label: "ระบบวัดผลและการตัดสินใจ", group: "Structural Engagement" },
-	{ href: "/intervention",      label: "คลี่คลายโครงสร้าง",       group: "Structural Engagement" },
+const servicesDropdownTH = [
+	{ href: "/services/life-decision", label: "Strategic Life Navigation" },
+	{ href: "/services/business-clarity", label: "Business Clarity" },
+	{ href: "/services/complex-navigation", label: "Complex Navigation" },
 ];
 const navLinksEN = [
-	{ href: "/en/", label: "Home" },
-	{ href: "/en/hybrid-coaching", label: "Hybrid Coaching" },
-	{ href: "/en/about", label: "About SE Ocean" },
+	{ href: "/en/services", label: "Start Here" },
+	{ href: "/en/about", label: "About" },
+];
+const servicesDropdownEN = [
+	{ href: "/en/services/life-decision", label: "Life Decisions" },
+	{ href: "/en/services/business-clarity", label: "Business Clarity" },
+	{ href: "/en/services/complex-navigation", label: "Complex Navigation" },
 ];
 const navLinks = isThai ? navLinksTH : navLinksEN;
 const navCta = isThai
-	? { href: "/booking/confirm", label: "ชำระเงิน / ยืนยันคิว" }
-	: { href: "/en/contact", label: "Book a session" };
+	? { href: BOOKING_URL, label: "จอง" }
+	: { href: BOOKING_URL, label: "Book" };
 
 const footerGroupsTH = [
 	{
-		title: "Soul Pattern Reading",
+		title: "Life Decisions",
 		links: [
-			{ href: "/reading",         label: "Soul Pattern Reading" },
-			{ href: "/hybrid-coaching", label: "Hybrid Coaching" },
-			{ href: "/contact",         label: "Problem Mapping Session" },
+			{ href: "/services/life-decision", label: "ภาพรวม" },
+			{ href: "/reading", label: "Quick Read · Session · Deep" },
 		],
 	},
 	{
-		title: "Problem Mapping",
+		title: "Business Clarity",
 		links: [
+			{ href: "/services/business-clarity", label: "ภาพรวม" },
+			{ href: "/contact", label: "Business Clarity Session" },
 			{ href: "/problem-clarity-sprint", label: "Problem Clarity Sprint" },
-			{ href: "/diagnosis", label: "วินิจฉัยระบบและโครงสร้าง" },
 		],
 	},
 	{
-		title: "Structural Engagement",
+		title: "Complex Navigation",
 		links: [
-			{ href: "/transformation", label: "เปลี่ยนแปลงองค์กร" },
-			{ href: "/automation", label: "AI และระบบอัตโนมัติ" },
-			{ href: "/performance", label: "ระบบวัดผลและการตัดสินใจ" },
-			{ href: "/intervention", label: "คลี่คลายโครงสร้าง" },
+			{ href: "/services/complex-navigation", label: "ภาพรวม" },
+			{ href: "/hybrid-coaching", label: "Hybrid Coaching" },
+			{ href: "/intervention", label: "Crisis Navigation" },
+			{ href: "/diagnosis", label: "Systems Diagnosis" },
 		],
 	},
 	{
 		title: "เกี่ยวกับ",
 		links: [
 			{ href: "/about", label: "เกี่ยวกับ SE Ocean" },
-			{ href: "/single-decision-authority", label: "หลักการทำงาน" },
 			{ href: "/blog", label: "บทความ" },
-			{ href: "/start", label: "ไม่รู้จะเริ่มยังไง?" },
+			{ href: BOOKING_URL, label: "จอง Session" },
 		],
 	},
 ];
 const footerGroupsEN = [
 	{
-		title: "Soul Pattern Reading",
+		title: "Life Decisions",
 		links: [
-			{ href: "/en/reading",         label: "Soul Pattern Reading" },
-			{ href: "/en/hybrid-coaching", label: "Hybrid Coaching" },
-			{ href: "/en/contact",         label: "Problem Mapping Session" },
+			{ href: "/en/services/life-decision", label: "Overview" },
+			{ href: "/en/reading", label: "Quick Read · Session · Deep" },
 		],
 	},
 	{
-		title: "Problem Mapping",
+		title: "Business Clarity",
 		links: [
+			{ href: "/en/services/business-clarity", label: "Overview" },
+			{ href: "/en/contact", label: "Business Clarity Session" },
 			{ href: "/en/problem-clarity-sprint", label: "Problem Clarity Sprint" },
-			{ href: "/en/diagnosis", label: "Structural Diagnosis" },
 		],
 	},
 	{
-		title: "Structural Engagement",
+		title: "Complex Navigation",
 		links: [
-			{ href: "/en/transformation", label: "Transformation" },
-			{ href: "/en/automation", label: "Automation" },
-			{ href: "/en/performance", label: "Performance" },
-			{ href: "/en/intervention", label: "Intervention" },
+			{ href: "/en/services/complex-navigation", label: "Overview" },
+			{ href: "/en/hybrid-coaching", label: "Hybrid Coaching" },
+			{ href: "/en/intervention", label: "Crisis Navigation" },
+			{ href: "/en/diagnosis", label: "Systems Diagnosis" },
 		],
 	},
 	{
 		title: "About",
 		links: [
 			{ href: "/en/about", label: "About SE Ocean" },
-			{ href: "/en/single-decision-authority", label: "Operating principle" },
-			{ href: "/en/approach", label: "How we work" },
+			{ href: BOOKING_URL, label: "Book a session" },
 		],
 	},
 ];
 const footerGroups = isThai ? footerGroupsTH : footerGroupsEN;
 
-const footerKicker = isThai ? "ที่ปรึกษาจัดวางโครงสร้าง" : "Structural advisory";
+const footerKicker = isThai ? "Strategic Intuition & Decision Advisory" : "Strategic Intuition & Decision Advisory";
 const footerTagline = isThai
 	? "ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน หรือแม้แต่ช่วยชี้ให้เห็นปัญหาที่ยังไม่ชัด ให้ค่อย ๆ เป็นรูปร่างที่จัดการต่อได้"
 	: "Helping you see structure clearly across workflow, people systems, and decisions — making what isn't yet visible into something you can actually manage.";
 const footerCta = isThai
-	? { href: "/hybrid-coaching", label: "Life-Business Hybrid Coaching" }
-	: { href: "/en/hybrid-coaching", label: "Hybrid Coaching" };
+	? { href: BOOKING_URL, label: "จอง Session" }
+	: { href: BOOKING_URL, label: "Book a session" };
 const footerNote = isThai
-	? "ออกแบบบนหลักคิดจาก Paritsea · โดย Parit Ritchai, Authority Director"
-	: "Built on the Paritsea framework · by Parit Ritchai, Authority Director";
+	? "โดย Parit Ritchai"
+	: "by Parit Ritchai";
 
 const langSwitchHref = isThai ? enEquivalentPath : thEquivalentPath;
 const safeLangSwitchHref = langSwitchHref ?? (isThai ? "/en/" : "/");
@@ -335,77 +331,71 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					{isThai ? (
 						<>
 							<a
-								href="/"
-								class:list={["nav-link", pathname === "/" ? "is-active" : ""]}
+								href="/services"
+								class:list={["nav-link", pathname === "/services" || pathname.startsWith("/services/") ? "is-active" : ""]}
 							>
-								หน้าแรก
-							</a>
-							<a
-								href="/reading"
-								class:list={["nav-link", pathname === "/reading" || pathname.startsWith("/reading/") ? "is-active" : ""]}
-							>
-								Soul Pattern Reading
+								เริ่มจากตรงนี้
 							</a>
 							<div class="nav-dropdown" data-dropdown>
 								<button
-									class:list={[
-										"nav-link",
-										"nav-dropdown-trigger",
-										navServicesTH.some((s) => pathname === s.href || pathname.startsWith(`${s.href}/`)) ? "is-active" : "",
-									]}
-									aria-expanded="false"
+									class="nav-dropdown-trigger nav-link"
 									aria-haspopup="true"
-									type="button"
+									aria-expanded="false"
 								>
-									บริการทั้งหมด <span class="dropdown-caret" aria-hidden="true">▾</span>
+									บริการ <span class="dropdown-caret" aria-hidden="true">▾</span>
 								</button>
-								<div class="nav-dropdown-panel nav-dropdown-panel-grouped" role="menu">
-									{["Soul Pattern Reading", "Problem Mapping", "Structural Engagement"].map((groupName) => (
-										<div class="nav-dropdown-group" role="group" aria-label={groupName}>
-											<p class="nav-dropdown-group-label">{groupName}</p>
-											{navServicesTH.filter((s) => s.group === groupName).map((link) => (
-												<a
-													href={link.href}
-													role="menuitem"
-													class:list={[
-														"nav-dropdown-item",
-														pathname === link.href ? "is-active" : "",
-													]}
-												>
-													{link.label}
-												</a>
-											))}
-										</div>
+								<div class="nav-dropdown-panel">
+									{servicesDropdownTH.map((item) => (
+										<a
+											href={item.href}
+											class:list={["nav-dropdown-item", pathname.startsWith(item.href) ? "is-active" : ""]}
+										>
+											{item.label}
+										</a>
 									))}
 								</div>
 							</div>
 							<a
 								href="/about"
-								class:list={["nav-link", pathname === "/about" || pathname.startsWith("/about/") ? "is-active" : ""]}
+								class:list={["nav-link", pathname === "/about" ? "is-active" : ""]}
 							>
-								เกี่ยวกับเรา
-							</a>
-							<a
-								href="/single-decision-authority"
-								class:list={["nav-link", pathname === "/single-decision-authority" ? "is-active" : ""]}
-							>
-								หลักการ
+								เกี่ยวกับ
 							</a>
 						</>
 					) : (
-						navLinks.map((link) => (
+						<>
 							<a
-								href={link.href}
-								class:list={[
-									"nav-link",
-									pathname === link.href || pathname.startsWith(`${link.href}/`)
-										? "is-active"
-										: "",
-								]}
+								href="/en/services"
+								class:list={["nav-link", pathname === "/en/services" || pathname.startsWith("/en/services/") ? "is-active" : ""]}
 							>
-								{link.label}
+								Start Here
 							</a>
-						))
+							<div class="nav-dropdown" data-dropdown>
+								<button
+									class="nav-dropdown-trigger nav-link"
+									aria-haspopup="true"
+									aria-expanded="false"
+								>
+									Services <span class="dropdown-caret" aria-hidden="true">▾</span>
+								</button>
+								<div class="nav-dropdown-panel">
+									{servicesDropdownEN.map((item) => (
+										<a
+											href={item.href}
+											class:list={["nav-dropdown-item", pathname.startsWith(item.href) ? "is-active" : ""]}
+										>
+											{item.label}
+										</a>
+									))}
+								</div>
+							</div>
+							<a
+								href="/en/about"
+								class:list={["nav-link", pathname === "/en/about" ? "is-active" : ""]}
+							>
+								About
+							</a>
+						</>
 					)}
 					<div class="nav-actions nav-actions-mobile">
 						<a
@@ -416,13 +406,10 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 						>
 							{langSwitchLabel}
 						</a>
-						<a href={navCta.href} class="nav-cta">{navCta.label}</a>
+						<a href={navCta.href} class="nav-cta" target="_blank" rel="noopener">{navCta.label}</a>
 					</div>
 				</nav>
 				<div class="nav-actions nav-actions-desktop">
-					<span class="nav-live-dot">
-						{isThai ? "รับ engagement ใหม่" : "Accepting engagements"}
-					</span>
 					<a
 						href={safeLangSwitchHref}
 						class="lang-switch"
@@ -431,7 +418,7 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 					>
 						{langSwitchLabel}
 					</a>
-					<a href={navCta.href} class="nav-cta">{navCta.label} →</a>
+					<a href={navCta.href} class="nav-cta" target="_blank" rel="noopener">{navCta.label} →</a>
 				</div>
 			</div>
 		</header>
@@ -502,98 +489,13 @@ const ogLocale = isThai ? "th_TH" : "en_US";
 			<slot />
 		</main>
 
-		<!--
-		  Cal.com booking bootstrap — promoted from /contact to Base so any page
-		  can render <BookingButton> without redeclaring the loader. Each event
-		  type gets its own namespace (initialised here at load time, so popups
-		  fire instantly on first click instead of after a delayed lazy init).
-		  Payment is handled by Cal's Stripe app — no Stripe keys live in this
-		  repo; the popup transitions to Stripe Checkout in-flow.
-		-->
-		<script is:inline type="text/javascript">
-			(function (C, A, L) {
-				let p = function (a, ar) { a.q.push(ar); };
-				let d = C.document;
-				C.Cal = C.Cal || function () {
-					let cal = C.Cal;
-					let ar = arguments;
-					if (!cal.loaded) {
-						cal.ns = {};
-						cal.q = cal.q || [];
-						d.head.appendChild(d.createElement("script")).src = A;
-						cal.loaded = true;
-					}
-					if (ar[0] === L) {
-						const api = function () { p(api, arguments); };
-						const namespace = ar[1];
-						api.q = api.q || [];
-						if (typeof namespace === "string") {
-							cal.ns[namespace] = cal.ns[namespace] || api;
-							p(cal.ns[namespace], ar);
-							p(cal, ["initNamespace", namespace]);
-						} else p(cal, ar);
-						return;
-					}
-					p(cal, ar);
-				};
-			})(window, "https://app.cal.com/embed/embed.js", "init");
-
-			// Initialise every booking namespace we ship. Adding a new event
-			// type? Add its namespace here and create a Cal.com event with the
-			// matching slug, then set successRedirectUrl on that Cal event type to
-			// https://seocean.co.th/booking/confirm?tier=<slug>&amount=<thb>
-			const calNamespaces = [
-				"diagnostic",       // parit/diagnostic        — Problem Mapping ฿3,500
-				"soul-quick",       // parit/soul-pattern-quick — Quick Read ฿200
-				"soul-session",     // parit/soul-pattern-session — 60-min ฿590
-				"soul-deep",        // parit/soul-pattern-deep  — Deep ฿700
-				"hybrid-intake",    // parit/hybrid-intake      — Hybrid Intake ฿4,500
-			];
-			calNamespaces.forEach((ns) => {
-				Cal("init", ns, { origin: "https://app.cal.com" });
-				Cal.ns[ns]("ui", {
-					hideEventTypeDetails: false,
-					layout: "month_view",
-				});
-			});
-
-			// ── Auto-redirect to /booking/confirm after successful booking ──
-			// Uses Cal embed's free "bookingSuccessful" event — no Teams plan required.
-			// Maps each event type slug → tier param + amount for the payment page.
-			const calTierMap = {
-				"soul-pattern-quick":   { tier: "soul-quick",   amount: 200  },
-				"soul-pattern-session": { tier: "soul-session",  amount: 590  },
-				"soul-pattern-deep":    { tier: "soul-deep",     amount: 700  },
-				"diagnostic":           { tier: "diagnostic",    amount: 3500 },
-				"hybrid-intake":        { tier: "hybrid-intake", amount: 4500 },
-			};
-
-			Cal("on", {
-				action: "bookingSuccessful",
-				callback: function(e) {
-					try {
-						var slug = (e && e.data && e.data.eventType && e.data.eventType.slug) || "";
-						var mapped = calTierMap[slug] || null;
-						var lang = document.documentElement.lang === "en" ? "&lang=en" : "";
-						if (mapped) {
-							window.location.href = "/booking/confirm?tier=" + mapped.tier + "&amount=" + mapped.amount + lang;
-						} else {
-							window.location.href = "/booking/confirm" + (lang ? "?" + lang.slice(1) : "");
-						}
-					} catch (_) {
-						window.location.href = "/booking/confirm";
-					}
-				}
-			});
-		</script>
-
 		<footer class="site-footer">
 			<div class="footer-shell">
 				<div class="footer-intro">
 					<p class="footer-kicker">{footerKicker}</p>
 					<Logo variant="dark" markSize={28} class="footer-logo-lockup" />
 					<p class="footer-tagline">{footerTagline}</p>
-					<a href={footerCta.href} class="btn btn-primary footer-cta">{footerCta.label}</a>
+					<a href={footerCta.href} class="btn btn-primary footer-cta" target="_blank" rel="noopener">{footerCta.label}</a>
 				</div>
 
 				<div class="footer-links">

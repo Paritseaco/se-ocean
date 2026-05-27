@@ -25,7 +25,7 @@ ${SITE_DESCRIPTION_TH}
 SE Ocean helps Thai business owners, founders, and leadership teams identify the real problem across people, work, systems, and decision-making before spending on the wrong solution.
 
 ## Primary offer
-- Problem Mapping Session: 90 minutes, ฿3,500, booked via ${BOOKING_URL}
+- Business Clarity Session: 90 minutes, ฿4,900, booked via ${BOOKING_URL}
 - Problem Clarity Sprint: 7-14 days, starts at ฿25,000
 - Main service page: ${SITE_URL}/problem-clarity-sprint
 

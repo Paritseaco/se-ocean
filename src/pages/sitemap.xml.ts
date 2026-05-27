@@ -37,35 +37,11 @@ const escapeXml = (value: string) =>
 		.replace(/"/g, "&quot;")
 		.replace(/'/g, "&apos;");
 
-function renderPageEntry(opts: {
-	loc: string;
-	lastmod: string;
-	changefreq: string;
-	priority: number;
-	altLang?: string;
-	altHref?: string;
-	selfLang?: string;
-}) {
-	const altLinks =
-		opts.altLang && opts.altHref && opts.selfLang
-			? [
-					`    <xhtml:link rel="alternate" hreflang="${opts.altLang}" href="${escapeXml(opts.altHref)}" />`,
-					`    <xhtml:link rel="alternate" hreflang="${opts.selfLang}" href="${escapeXml(opts.loc)}" />`,
-					`    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(absoluteUrl("/"))}" />`,
-				].join("\n")
-			: "";
-
-	return [
-		"  <url>",
-		`    <loc>${escapeXml(opts.loc)}</loc>`,
-		`    <lastmod>${opts.lastmod}</lastmod>`,
-		`    <changefreq>${opts.changefreq}</changefreq>`,
-		`    <priority>${opts.priority.toFixed(2)}</priority>`,
-		altLinks,
-		"  </url>",
-	]
-		.filter(Boolean)
-		.join("\n");
+function renderPageEntry(opts: { loc: string; lastmod?: string }) {
+	const lines = ["  <url>", `    <loc>${escapeXml(opts.loc)}</loc>`];
+	if (opts.lastmod) lines.push(`    <lastmod>${opts.lastmod}</lastmod>`);
+	lines.push("  </url>");
+	return lines.join("\n");
 }
 
 export const GET: APIRoute = async () => {
@@ -74,11 +50,6 @@ export const GET: APIRoute = async () => {
 		renderPageEntry({
 			loc: absoluteUrl(page.path),
 			lastmod: BUILD_TIME_ISO,
-			changefreq: page.changefreq,
-			priority: page.priority,
-			altLang: page.alternate ? (page.lang === "th" ? "en" : "th") : undefined,
-			altHref: page.alternate ? absoluteUrl(page.alternate) : undefined,
-			selfLang: page.alternate ? page.lang : undefined,
 		}),
 	).join("\n");
 
@@ -89,16 +60,12 @@ export const GET: APIRoute = async () => {
 			renderPageEntry({
 				loc: absoluteUrl(`/blog/${article.slug}`),
 				lastmod: (article.updatedAt || article.publishedAt).split("T")[0],
-				changefreq: "monthly",
-				priority: 0.65,
 			}),
 		)
 		.join("\n");
 
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-  xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pageUrls}
 ${articleUrls}
 </urlset>

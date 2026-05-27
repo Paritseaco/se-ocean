@@ -86,32 +86,23 @@ const contactStructuredData = {
 			</div>
 
 			<div class="booking-shell panel">
-				<div class="booking-top">
-					<p>Prefer full-screen booking?</p>
-					<a href={calcomUrl} class="btn btn-secondary" target="_blank" rel="noreferrer">
-						Open Cal.com
+				<div class="booking-card-inner">
+					<p class="booking-kicker">Business Clarity Session</p>
+					<h3>90 minutes · ฿4,900</h3>
+					<p class="booking-lede">
+						A first session to read the situation, separate symptoms from root causes,
+						and identify the next direction before spending money on the wrong fix.
+					</p>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+						Book a session →
 					</a>
-				</div>
-				<div class="booking-frame-shell">
-					<div id="my-cal-inline-diagnostic" class="booking-inline"></div>
+					<p class="booking-foot">
+						Or email <a href={`mailto:${"parit.ritchai@gmail.com"}`}>parit.ritchai@gmail.com</a> first.
+					</p>
 				</div>
 			</div>
 		</div>
 	</section>
-
-	<!-- Cal.com embed loader + diagnostic namespace are already initialised
-	     in Base.astro. Here we only need the inline-mount call to render
-	     the diagnostic event inside #my-cal-inline-diagnostic. -->
-	<script is:inline type="text/javascript">
-		window.Cal.ns.diagnostic("inline", {
-			elementOrSelector: "#my-cal-inline-diagnostic",
-			config: {
-				layout: "month_view",
-				useSlotsViewOnSmallScreen: true,
-			},
-			calLink: "parit/diagnostic",
-		});
-	</script>
 </Base>
 
 <style>

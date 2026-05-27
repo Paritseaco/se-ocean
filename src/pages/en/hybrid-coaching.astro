@@ -1,7 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import BookingButton from "../../components/BookingButton.astro";
-import { absoluteUrl, SITE_NAME } from "../../lib/site";
+import { BOOKING_URL, absoluteUrl, SITE_NAME } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -57,18 +56,14 @@ const examples = [
 					clarity at the same time.
 				</p>
 				<div class="hero-cta-cluster">
-					<BookingButton
-						calLink="parit/hybrid-intake"
-						calNamespace="hybrid-intake"
-						label="Book Intake Session"
-						meta="60 min · ฿4,500 · bank transfer"
-						variant="primary"
-					/>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+						Book Intake Session →
+					</a>
 					<a href="/en/reading" class="btn btn-secondary">Soul Pattern Reading first</a>
 				</div>
 				<p class="hero-foot">
 					<span class="hero-foot-mark">—</span>
-					Parit Ritchai · Authority Director holds every session
+					Parit Ritchai holds every session personally
 				</p>
 			</div>
 		</div>
@@ -183,13 +178,9 @@ const examples = [
 						<li>Initial direction and recommendation for next steps</li>
 						<li>If a continuing engagement is needed — scope + pricing proposed after</li>
 					</ul>
-					<BookingButton
-						calLink="parit/hybrid-intake"
-						calNamespace="hybrid-intake"
-						label="Book Intake Session"
-						meta="฿4,500 · KBank — SE Ocean Co., Ltd."
-						variant="primary"
-					/>
+					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+						Book Intake Session ฿4,500 →
+					</a>
 				</div>
 				<aside class="hc-pricing-note">
 					<p class="hc-note-kicker">Note</p>
@@ -201,7 +192,7 @@ const examples = [
 					<hr class="hc-note-rule" />
 					<p class="hc-note-also">
 						Not sure if you need this level of engagement?
-						<a href="/en/reading" class="link-arrow-inline">Soul Pattern Reading ฿590</a>
+						<a href="/en/reading" class="link-arrow-inline">Soul Pattern Reading ฿990</a>
 						is a lighter starting point.
 					</p>
 				</aside>
@@ -214,12 +205,9 @@ const examples = [
 			<div class="hc-cta-inner">
 				<h2 class="section-serif">Ready to see both dimensions more clearly?</h2>
 				<p>Book an Intake Session — we read the situation together first, then decide what's next.</p>
-				<BookingButton
-					calLink="parit/hybrid-intake"
-					calNamespace="hybrid-intake"
-					label="Book Intake Session ฿4,500"
-					variant="primary"
-				/>
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					Book Intake Session ฿4,500 →
+				</a>
 			</div>
 		</div>
 	</section>

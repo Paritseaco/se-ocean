@@ -1,0 +1,143 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../../lib/site";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	serviceType: "Complex Navigation",
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
+	url: absoluteUrl("/en/services/complex-navigation"),
+	inLanguage: "en",
+	description: "Navigate complex situations, crises, or points where life and business won't separate.",
+};
+
+const situations = [
+	"Personal life and business are changing at once, pulling energy in opposite directions",
+	"Stuck in a tangled system — multiple parties, documents, legal, debt — no clear thread",
+	"Organisation is unstable, decisions are being blocked",
+	"You need a view that isn't pure business consulting and isn't therapy",
+];
+
+const tiers = [
+	{
+		name: "Hybrid Intake Session",
+		price: "฿4,500",
+		duration: "60 minutes",
+		detail: "Start here when life and business won't separate — both dimensions seen together.",
+		featured: true,
+		link: "/en/hybrid-coaching",
+		linkLabel: "Hybrid Coaching →",
+	},
+	{
+		name: "Crisis & Transition Advisory",
+		price: "custom",
+		duration: "Several weeks",
+		detail: "Ongoing advisory through major transitions — personal or business.",
+		link: "/en/intervention",
+		linkLabel: "Crisis Navigation →",
+	},
+	{
+		name: "Systems Diagnosis",
+		price: "custom",
+		duration: "Scope-based",
+		detail: "Diagnose workflow and decision authority for stuck organisations.",
+		link: "/en/diagnosis",
+		linkLabel: "Systems Diagnosis →",
+	},
+];
+---
+
+<Base
+	lang="en"
+	title="Complex Navigation — Through tangled or critical situations"
+	description="For cases where life and business won't separate, or where many layers stack — Hybrid Intake ฿4,500"
+	structuredData={structuredData}
+>
+	<section class="hub-hero section">
+		<div class="container">
+			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Complex Navigation</p>
+			<h1 class="hero-h1">The kind of problem<br /><em>without a template</em></h1>
+			<p class="hero-lede">
+				This track is for cases that need several views at once — people, systems, relationships, structure.
+				Not pure business consulting. Not therapy. Not legal. A way to sequence
+				the decisions in situations no one else has walked you through.
+			</p>
+			<div class="hero-cta-cluster">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					Book a session →
+				</a>
+				<a href="/en/hybrid-coaching" class="btn btn-secondary">How it works</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Fits situations like</p>
+				<h2>If any of these sound familiar</h2>
+			</div>
+			<ul class="situation-list">
+				{situations.map((s) => <li>{s}</li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="hub-tiers section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Three shapes</p>
+				<h2>Start with Intake, decide later how to go on</h2>
+			</div>
+			<div class="tier-grid">
+				{tiers.map((t) => (
+					<article class:list={["tier-card", t.featured && "tier-card-featured"]}>
+						<h3>{t.name}</h3>
+						<p class="tier-price">{t.price} <span>· {t.duration}</span></p>
+						<p>{t.detail}</p>
+						<p><a href={t.link} class="link-arrow">{t.linkLabel}</a></p>
+					</article>
+				))}
+			</div>
+			<div class="hub-foot-cta">
+				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					Book Intake →
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-bridge section">
+		<div class="container hub-bridge-grid">
+			<div>
+				<p class="eyebrow">Personal only</p>
+				<h3><a href="/en/services/life-decision">Life Decisions →</a></h3>
+			</div>
+			<div>
+				<p class="eyebrow">Business only</p>
+				<h3><a href="/en/services/business-clarity">Business Clarity →</a></h3>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+.hub-hero { padding-top: 6rem; }
+.hero-h1 { font-family: var(--font-serif); font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.hero-h1 em { font-style: italic; color: var(--accent-warm); }
+.hero-lede { font-size: 1.125rem; line-height: 1.7; max-width: 38rem; margin-bottom: 2rem; color: var(--text-muted); }
+.hero-cta-cluster { display: flex; gap: 1rem; flex-wrap: wrap; }
+.situation-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 42rem; }
+.situation-list li { padding: 1rem 1.25rem; border-left: 2px solid var(--accent-warm); background: var(--surface-soft); border-radius: 0 4px 4px 0; }
+.tier-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem; }
+.tier-card { padding: 1.75rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.tier-card-featured { border-color: var(--accent-warm); border-width: 2px; }
+.tier-card h3 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.5rem; }
+.tier-price { font-weight: 600; font-size: 1.25rem; margin-bottom: 0.75rem; }
+.tier-price span { font-weight: 400; color: var(--text-muted); font-size: 1rem; }
+.hub-foot-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+.hub-bridge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+.hub-bridge h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: 0.5rem 0; }
+.hub-bridge h3 a { text-decoration: none; color: inherit; border-bottom: 2px solid var(--accent-warm); }
+</style>

@@ -4,10 +4,16 @@
 /transformation/              /transformation               301
 /performance/                 /performance                  301
 /intervention/                /intervention                 301
-/single-decision-authority/   /single-decision-authority    301
-/start/                       /start                        301
 /services/                    /services                     301
 /contact/                     /contact                      301
+
+# v2 restructure: legacy pages folded into new architecture
+/start                        /services                     301
+/start/                       /services                     301
+/single-decision-authority    /about                        301
+/single-decision-authority/   /about                        301
+/en/single-decision-authority /en/about                     301
+/en/single-decision-authority/ /en/about                    301
 
 # /approach has no Thai page
 /approach                     /en/approach                  301
