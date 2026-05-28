@@ -108,7 +108,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "th",
 		title: "บริการ — เลือกตามสถานการณ์ ไม่ใช่ชื่อบริการ | SE Ocean",
 		description:
-			"3 จุดเริ่มต้นกับ SE Ocean: Life Decisions · Business Clarity · Complex Navigation — plus Problem Clarity Sprint, Systems Diagnosis, Transformation, AI & Automation, Performance & Governance, Structural Intervention",
+			"3 จุดเริ่มต้นกับ SE Ocean: Life Decisions · Business Clarity · Complex Navigation — plus Problem Clarity Sprint, Systems Diagnosis และ Crisis Navigation",
 		priority: 0.95,
 		changefreq: "weekly",
 		alternate: "/en/services",
@@ -194,36 +194,6 @@ export const SEO_PAGES: SeoPage[] = [
 		alternate: "/en/diagnosis",
 	},
 	{
-		path: "/transformation",
-		lang: "th",
-		title: "Transformation — เปลี่ยนระบบและโครงสร้างองค์กร | SE Ocean",
-		description:
-			"ปรับ operating model, บทบาท, อำนาจตัดสินใจ และโครงสร้างองค์กร ตามที่ diagnosis ระบุไว้",
-		priority: 0.75,
-		changefreq: "monthly",
-		alternate: "/en/transformation",
-	},
-	{
-		path: "/automation",
-		lang: "th",
-		title: "AI & Automation Readiness — ออกแบบระบบบนโครงสร้างที่พร้อม | SE Ocean",
-		description:
-			"จัดวาง workflow และ decision logic ให้ชัดก่อนเพิ่ม automation, AI tooling หรือ system integrations — automation บนโครงสร้างที่ผ่าน diagnosis แล้ว",
-		priority: 0.75,
-		changefreq: "monthly",
-		alternate: "/en/automation",
-	},
-	{
-		path: "/performance",
-		lang: "th",
-		title: "Performance & Governance — วัดผลและกำกับดูแลอย่างมีโครงสร้าง | SE Ocean",
-		description:
-			"ออกแบบ operating rhythm, accountability และ measurement loop ให้ performance มองเห็นได้และลงมือได้จริง",
-		priority: 0.75,
-		changefreq: "monthly",
-		alternate: "/en/performance",
-	},
-	{
 		path: "/intervention",
 		lang: "th",
 		title: "Structural Intervention — คลี่คลายโครงสร้าง Crisis Navigation | SE Ocean",
@@ -269,7 +239,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "en",
 		title: "Services — Choose by situation | SE Ocean",
 		description:
-			"3 entry points: Life Decisions · Business Clarity · Complex Navigation — plus Problem Clarity Sprint, Systems Diagnosis, Transformation, AI & Automation, Performance & Governance, Structural Intervention",
+			"3 entry points: Life Decisions · Business Clarity · Complex Navigation — plus Problem Clarity Sprint, Systems Diagnosis, and Crisis Navigation",
 		priority: 0.92,
 		changefreq: "weekly",
 		alternate: "/services",
@@ -353,36 +323,6 @@ export const SEO_PAGES: SeoPage[] = [
 		priority: 0.8,
 		changefreq: "weekly",
 		alternate: "/diagnosis",
-	},
-	{
-		path: "/en/transformation",
-		lang: "en",
-		title: "Transformation — operating model redesign | SE Ocean",
-		description:
-			"Redesign authority, roles, decision structures and operating model based on diagnosis findings.",
-		priority: 0.72,
-		changefreq: "monthly",
-		alternate: "/transformation",
-	},
-	{
-		path: "/en/automation",
-		lang: "en",
-		title: "AI & Automation Readiness — automate on validated logic | SE Ocean",
-		description:
-			"Clarify workflow and decision logic before adding automation, AI tooling, or system integrations.",
-		priority: 0.72,
-		changefreq: "monthly",
-		alternate: "/automation",
-	},
-	{
-		path: "/en/performance",
-		lang: "en",
-		title: "Performance & Governance — measurement with accountability | SE Ocean",
-		description:
-			"Design operating rhythms, accountability, and measurement loops that make performance visible and actionable.",
-		priority: 0.72,
-		changefreq: "monthly",
-		alternate: "/performance",
 	},
 	{
 		path: "/en/intervention",
