@@ -1,9 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { servicesBySlug } from "../../data/services";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
-const calcomUrl = BOOKING_URL;
 const bookingPaths = [
 	servicesBySlug.diagnosis,
 	servicesBySlug.automation,
@@ -93,7 +92,7 @@ const contactStructuredData = {
 						A first session to read the situation, separate symptoms from root causes,
 						and identify the next direction before spending money on the wrong fix.
 					</p>
-					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					<a href="/en/booking?service=business-clarity" class="btn btn-primary btn-lg">
 						Book a session →
 					</a>
 					<p class="booking-foot">

@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -97,7 +97,7 @@ const notFor = [
 				and whether now is the time to move / wait / fix.
 			</p>
 			<div class="hero-cta-cluster">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/en/booking?service=life-decision-session" class="btn btn-primary btn-lg">
 					Book a session →
 				</a>
 				<a href="/en/reading" class="btn btn-secondary">See all tiers</a>
@@ -150,7 +150,7 @@ const notFor = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/en/booking?service=life-decision-session" class="btn btn-primary btn-lg">
 					Book a session →
 				</a>
 				<a href="/en/reading" class="link-arrow">Full Strategic Life Navigation page →</a>

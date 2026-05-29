@@ -13,6 +13,7 @@
  */
 
 import type { APIRoute } from "astro";
+import { BOOKING_TABLE_SQL, getD1 } from "../../lib/booking-service";
 
 const ALLOWED_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -65,16 +66,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		});
 	}
 
-	const name    = String(formData.get("name")    ?? "").trim().slice(0, 200);
-	const email   = String(formData.get("email")   ?? "").trim().slice(0, 320);
-	const contact = String(formData.get("contact") ?? "").trim().slice(0, 200);
-	const tier    = String(formData.get("tier")    ?? "").trim().slice(0, 100);
-	const amount  = String(formData.get("amount")  ?? "");
-	const note    = String(formData.get("note")    ?? "").trim().slice(0, 500);
-	const slip    = formData.get("slip");
+	const name       = String(formData.get("name")        ?? "").trim().slice(0, 200);
+	const email      = String(formData.get("email")       ?? "").trim().slice(0, 320);
+	const contact    = String(formData.get("contact")     ?? "").trim().slice(0, 200);
+	const tier       = String(formData.get("tier")        ?? "").trim().slice(0, 100);
+	const amount     = String(formData.get("amount")      ?? "");
+	const note       = String(formData.get("note")        ?? "").trim().slice(0, 500);
+	const bookingRef = String(formData.get("booking_ref") ?? "").trim().slice(0, 50) || null;
+	const slip       = formData.get("slip");
 
-	// Basic field validation
-	if (!name || !email || !contact) {
+	// booking_ref flow allows empty contact (info already stored in booking record)
+	if (!name || !email || (!contact && !bookingRef)) {
 		return new Response(JSON.stringify({ error: "กรุณากรอกข้อมูลให้ครบ (ชื่อ, อีเมล, เบอร์ติดต่อ)" }), {
 			status: 400, headers: { "Content-Type": "application/json" },
 		});
@@ -120,15 +122,33 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	const tgToken  = (env as Record<string, unknown> | undefined)?.TELEGRAM_BOT_TOKEN as string | undefined;
 	const tgChatId = (env as Record<string, unknown> | undefined)?.TELEGRAM_CHAT_ID  as string | undefined;
 
+	// ── Update booking status if booking_ref provided ────────────────────
+	if (bookingRef) {
+		const db = getD1(locals);
+		if (db) {
+			try {
+				await db.prepare(BOOKING_TABLE_SQL).run();
+				await db
+					.prepare(
+						"UPDATE bookings SET status = 'payment_submitted', slip_ref = ?, slip_url = ? WHERE ref = ? AND status = 'pending_payment'"
+					)
+					.bind(ref, r2Key, bookingRef)
+					.run();
+			} catch {
+				// Non-fatal — slip is already uploaded
+			}
+		}
+	}
+
 	if (tgToken && tgChatId) {
 		// Use sendPhoto when we have the slip bytes; falls back to sendMessage if R2 unavailable.
 		const caption = [
 			`📋 Slip อัปโหลดใหม่`,
-			`Ref: ${ref}`,
-			`Tier: ${tier} · ฿${amount}`,
+			`Slip ref: ${ref}`,
+			bookingRef ? `Booking: ${bookingRef}` : `Tier: ${tier} · ฿${amount}`,
 			`ชื่อ: ${name}`,
 			`Email: ${email}`,
-			`ติดต่อ: ${contact}`,
+			contact ? `ติดต่อ: ${contact}` : "",
 			note ? `Note: ${note}` : "",
 		].filter(Boolean).join("\n");
 

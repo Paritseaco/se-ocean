@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const tiers = [
 	{
@@ -15,6 +15,7 @@ const tiers = [
 			"Parit reads your situation and sends an audio reply",
 			"Reply within 24–48 hours",
 		],
+		bookingHref: "/en/booking?service=quick-read",
 		calLink: "parit/soul-pattern-quick",
 		calNamespace: "soul-quick",
 	},
@@ -30,6 +31,7 @@ const tiers = [
 			"Intuition, pattern analysis, and structure — blended to fit the case",
 			"Only 3–4 cases accepted per day",
 		],
+		bookingHref: "/en/booking?service=life-decision-session",
 		calLink: "parit/soul-pattern-session",
 		calNamespace: "soul-session",
 	},
@@ -46,6 +48,7 @@ const tiers = [
 			"Comes with a written summary doc for review or action",
 			"Limited to 1 case per day",
 		],
+		bookingHref: "/en/booking?service=deep-session",
 		calLink: "parit/soul-pattern-deep",
 		calNamespace: "soul-deep",
 	},
@@ -140,7 +143,7 @@ const readingStructuredData = {
 
 						<div class="tier-cta">
 							<a
-								href={BOOKING_URL}
+								href={tier.bookingHref}
 								class:list={["btn", i === 1 ? "btn-primary" : "btn-secondary", "btn-lg"]}
 								target="_blank"
 								rel="noopener"
@@ -220,7 +223,7 @@ const readingStructuredData = {
 				<h2>Ready to read what doesn't yet have language?</h2>
 				<p>Pick a package — pay and lock your slot in one Cal × Stripe step.</p>
 				<div class="reading-cta-actions">
-					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					<a href="/en/booking?service=life-decision-session" class="btn btn-primary btn-lg">
 						Book a session →
 					</a>
 					<a href="#tiers" class="link-arrow">See all packages</a>

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BOOKING_URL, absoluteUrl } from "../lib/site";
+import { absoluteUrl } from "../lib/site";
 import { articles as allArticles } from "../data/articles";
 import { testimonials } from "../data/testimonials";
 
@@ -41,7 +41,7 @@ const structuredData = {
 				</p>
 				<div class="hero-cta-cluster">
 					<a href="/services" class="btn btn-primary btn-lg">เลือกตามสถานการณ์ →</a>
-					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
+					<a href="/services" class="btn btn-secondary btn-lg">จอง Session</a>
 				</div>
 			</div>
 		</div>
@@ -292,7 +292,7 @@ const structuredData = {
 				<p>เริ่มจากการเล่าสถานการณ์แบบสั้น — แล้วเราจะช่วยอ่านให้เห็นว่าที่แท้จริงคืออะไร และควรเดินต่อทางไหน</p>
 				<div class="home-cta-actions">
 					<a href="/services" class="btn btn-primary btn-lg">เลือกจากสถานการณ์ →</a>
-					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
+					<a href="/services" class="btn btn-secondary btn-lg">จอง Session</a>
 				</div>
 			</div>
 		</div>

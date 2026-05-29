@@ -29,12 +29,6 @@ export function bookingUrl(serviceSlug: BookingServiceSlug, lang: SiteLang = "th
 	return `${prefix}/booking?service=${serviceSlug}`;
 }
 
-/**
- * Legacy alias retained so the BOOKING_URL → bookingUrl() sweep can land
- * incrementally. Defaults to the most common entry surface (services hub).
- * Remove once every import site has migrated to bookingUrl().
- */
-export const BOOKING_URL = "/services";
 
 export function localePath(lang: SiteLang, path: string) {
 	const normalised = path.startsWith("/") ? path : `/${path}`;

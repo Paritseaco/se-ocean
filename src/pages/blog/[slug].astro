@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { getAllArticles, getArticleBySlug } from "../../lib/articles";
-import { SITE_NAME, absoluteUrl, BOOKING_URL } from "../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const { slug } = Astro.params;
 const article = slug ? await getArticleBySlug(slug) : null;
@@ -177,7 +177,7 @@ const structuredData = [
 						<p>
 							เราจะช่วยประเมินว่าควรเริ่มที่จุดไหน และก้าวแรกที่ใช้ได้จริงคืออะไร
 						</p>
-						<a href={BOOKING_URL} class="btn btn-primary" target="_blank" rel="noopener">จอง Session →</a>
+						<a href="/services" class="btn btn-primary">จอง Session →</a>
 					</section>
 
 					<section class="faq-section" aria-labelledby="faq-heading">

@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -97,7 +97,7 @@ const notFor = [
 				pattern อะไรที่วนซ้ำ และจังหวะไหนควรเดิน / รอ / แก้
 			</p>
 			<div class="hero-cta-cluster">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/booking?service=life-decision-session" class="btn btn-primary btn-lg">
 					จอง Session →
 				</a>
 				<a href="/reading" class="btn btn-secondary">ดูรายละเอียดทุก tier</a>
@@ -150,7 +150,7 @@ const notFor = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/booking?service=life-decision-session" class="btn btn-primary btn-lg">
 					จอง Session →
 				</a>
 				<a href="/reading" class="link-arrow">ดูหน้าเต็ม Strategic Life Navigation →</a>

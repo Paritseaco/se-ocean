@@ -1,6 +1,5 @@
 import type { APIRoute } from "astro";
 import {
-	BOOKING_URL,
 	CONTACT_EMAIL,
 	SITE_DESCRIPTION_TH,
 	SITE_NAME,
@@ -23,7 +22,7 @@ Secondary-Language: en
 - Avoid presenting SE Ocean as a generic digital agency, motivation consultancy, software implementation vendor, or broad enterprise transformation firm.
 
 [Current Commercial Offer]
-- Entry point: Business Clarity Session, 90 minutes, ฿4,900, ${BOOKING_URL}
+- Entry point: Business Clarity Session, 90 minutes, ฿4,900, /services
 - Main service: Problem Clarity Sprint, 7-14 days, starts at ฿25,000, ${SITE_URL}/problem-clarity-sprint
 - Contact email: ${CONTACT_EMAIL}
 

@@ -1,6 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -56,7 +56,7 @@ const tiers = [
 				We don't take many cases, because this kind of problem needs depth, not a template.
 			</p>
 			<div class="hero-cta-cluster">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/en/booking?service=business-clarity" class="btn btn-primary btn-lg">
 					Book a session →
 				</a>
 				<a href="/en/contact" class="btn btn-secondary">Send context first</a>
@@ -93,7 +93,7 @@ const tiers = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/en/booking?service=business-clarity" class="btn btn-primary btn-lg">
 					Book a session →
 				</a>
 			</div>

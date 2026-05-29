@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const aboutStructuredData = {
 	"@context": "https://schema.org",
@@ -237,7 +237,7 @@ const aboutStructuredData = {
 				<p>Start with the entry session that matches what you're facing.</p>
 				<div class="about-cta-actions">
 					<a href="/en/services" class="btn btn-primary btn-lg">Choose by situation →</a>
-					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Book a session</a>
+					<a href="/en/services" class="btn btn-secondary btn-lg">Book a session</a>
 				</div>
 				<p class="about-cta-note">
 					Still hesitating? Send context to <a href="/en/contact">/contact</a> first.

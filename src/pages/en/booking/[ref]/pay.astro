@@ -1,0 +1,131 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import BankTransferBlock from "../../../../components/BankTransferBlock.astro";
+import SlipUploadForm from "../../../../components/SlipUploadForm.astro";
+import { getD1, BOOKING_TABLE_SQL } from "../../../../lib/booking-service";
+import type { BookingRow } from "../../../../lib/booking-service";
+
+const { ref } = Astro.params;
+
+const db = getD1(Astro.locals);
+let booking: BookingRow | null = null;
+
+if (db && ref) {
+	try {
+		await db.prepare(BOOKING_TABLE_SQL).run();
+		booking = await db
+			.prepare("SELECT * FROM bookings WHERE ref = ? LIMIT 1")
+			.bind(ref)
+			.first<BookingRow>();
+	} catch {
+		booking = null;
+	}
+}
+
+const BKK_OFFSET_MS = 7 * 3600 * 1000;
+function fmtBkkTime(isoUtc: string) {
+	const ms = new Date(isoUtc).getTime() + BKK_OFFSET_MS;
+	const d  = new Date(ms);
+	return d.toLocaleDateString("en-GB", {
+		weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
+	}) + " · " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+}
+
+const serviceName = booking?.service_name ?? "Session";
+const price       = booking?.price_thb    ?? 0;
+const slotLabel   = booking?.slot_start_utc ? fmtBkkTime(booking.slot_start_utc) : "";
+const confirmUrl  = ref ? `/en/booking/${ref}/confirmation` : "/en/services";
+---
+
+<Base
+	lang="en"
+	title={`Payment — ${serviceName} — SE Ocean`}
+	description="Transfer to the company account and upload your slip to confirm your booking."
+	robots="noindex,nofollow"
+>
+	<section class="pay-section section">
+		<div class="container pay-shell">
+
+			<div class="pay-info">
+				<p class="eyebrow eyebrow-indigo">
+					<span class="eyebrow-sq" aria-hidden="true"></span>
+					Payment steps
+				</p>
+				<h1 class="pay-h1">Pay for {serviceName}</h1>
+
+				{slotLabel && (
+					<p class="pay-slot">
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+						{slotLabel}
+					</p>
+				)}
+
+				<ol class="pay-steps">
+					<li>
+						<span>Transfer</span>
+						<p>Transfer the exact amount to the company account shown on the right.</p>
+					</li>
+					<li>
+						<span>Upload slip</span>
+						<p>Fill in your name, email, and upload your transfer receipt.</p>
+					</li>
+					<li>
+						<span>Wait for confirmation</span>
+						<p>We'll confirm and send your meeting link within 24 hours.</p>
+					</li>
+				</ol>
+
+				{ref && (
+					<p class="pay-ref">
+						Booking ref: <code class="pay-ref-code">{ref}</code>
+					</p>
+				)}
+			</div>
+
+			<div class="pay-action">
+				<BankTransferBlock amount={price} tier={serviceName} lang="en" />
+				<div class="pay-form-wrap">
+					<p class="pay-form-heading">Upload slip after transferring</p>
+					<SlipUploadForm
+						tier={serviceName}
+						amount={price}
+						lang="en"
+						bookingRef={ref}
+						successRedirect={confirmUrl}
+						prefillName={booking?.customer_name ?? ""}
+						prefillEmail={booking?.customer_email ?? ""}
+					/>
+				</div>
+			</div>
+
+		</div>
+	</section>
+</Base>
+
+<style>
+.pay-section { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.eyebrow-indigo {
+	display: inline-flex; align-items: center; gap: 0.6rem;
+	color: var(--accent-indigo); font-family: var(--font-mono);
+	font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 0.75rem;
+}
+.eyebrow-sq { display: inline-block; width: 0.45rem; height: 0.45rem; background: var(--accent-indigo); opacity: 0.8; }
+.pay-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+.pay-h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; margin: 0 0 0.75rem; line-height: 1.2; }
+.pay-slot {
+	display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--ink-2);
+	margin: 0 0 1.5rem; padding: 0.75rem 1rem; background: var(--paper-2); border-radius: var(--radius-md);
+}
+.pay-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; counter-reset: step; }
+.pay-steps li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--line); counter-increment: step; }
+.pay-steps li:first-child { border-top: none; }
+.pay-steps li > span { font-size: 0.9rem; font-weight: 500; padding-top: 0.1rem; }
+.pay-steps li > span::before { content: counter(step, decimal-leading-zero) " · "; font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-indigo); margin-right: 0.3rem; }
+.pay-steps p { grid-column: 2; font-size: 0.88rem; color: var(--ink-2); line-height: 1.7; margin: 0.2rem 0 0; }
+.pay-ref { font-size: 0.82rem; color: var(--ink-3); margin: 1.5rem 0 0; }
+.pay-ref-code { font-family: var(--font-mono); background: var(--paper-2); padding: 0.15rem 0.4rem; border-radius: 4px; color: var(--ink-2); }
+.pay-action { display: grid; gap: 2rem; position: sticky; top: calc(var(--header-height, 4rem) + 1.5rem); }
+.pay-form-heading { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-indigo); margin: 0 0 0.85rem; }
+.pay-form-wrap { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 1.5rem; }
+@media (max-width: 880px) { .pay-shell { grid-template-columns: 1fr; } .pay-action { position: static; } }
+</style>

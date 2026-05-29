@@ -1,0 +1,550 @@
+---
+/**
+ * BookingForm.astro
+ *
+ * Combined slot picker + contact form for the custom booking flow.
+ * Props:
+ *   service  — BookingServiceSlug from site.ts
+ *   lang     — "th" | "en"
+ *
+ * Flow:
+ *   1. Client fetches availability from /api/booking/availability
+ *   2. User picks a day then a time slot
+ *   3. User fills contact fields and submits
+ *   4. POST /api/booking/create → on success redirect to /booking/{ref}/pay
+ *
+ * Security: no innerHTML writes anywhere — all DOM mutations use
+ * textContent, createElement, appendChild, and replaceChildren.
+ */
+
+import { SERVICE_CONFIG } from "../lib/booking-service";
+import type { BookingServiceSlug, SiteLang } from "../lib/site";
+
+export interface Props {
+	service: BookingServiceSlug;
+	lang?: SiteLang;
+}
+
+const { service, lang = "th" } = Astro.props;
+const isThai = lang === "th";
+
+const cfg = SERVICE_CONFIG[service];
+const serviceName     = isThai ? (cfg?.nameTh ?? service) : (cfg?.name ?? service);
+const priceDisplay    = cfg ? `฿${cfg.price.toLocaleString()}` : "";
+const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"}` : "";
+---
+
+<div class="bf-root" data-service={service} data-lang={lang}>
+
+	<!-- Step 1: slot picker -->
+	<div class="bf-step" id="bf-step-slot">
+		<div class="bf-step-head">
+			<span class="bf-step-num">01</span>
+			<h2 class="bf-step-title">{isThai ? "เลือกวันและเวลา" : "Choose date & time"}</h2>
+		</div>
+
+		<p class="bf-service-summary">
+			<strong>{serviceName}</strong>
+			{priceDisplay && <span class="bf-price">{priceDisplay}</span>}
+			{durationDisplay && <span class="bf-dur">· {durationDisplay}</span>}
+		</p>
+
+		<p class="bf-tz-note">
+			{isThai
+				? "เวลาทั้งหมดแสดงเป็นเวลาไทย (UTC+7)"
+				: "All times shown in Bangkok time (UTC+7)"}
+		</p>
+
+		<!-- Day selector -->
+		<div class="bf-days-wrap">
+			<div class="bf-days" id="bf-days" role="listbox"
+				aria-label={isThai ? "เลือกวัน" : "Select day"}>
+				<p class="bf-loading" id="bf-days-loading">
+					{isThai ? "กำลังโหลดคิว..." : "Loading availability..."}
+				</p>
+			</div>
+		</div>
+
+		<!-- Time slot list (shown after day selected) -->
+		<div class="bf-times-wrap" id="bf-times-wrap" style="display:none">
+			<p class="bf-times-label" id="bf-times-label"></p>
+			<div class="bf-times" id="bf-times" role="listbox"
+				aria-label={isThai ? "เลือกเวลา" : "Select time"}></div>
+		</div>
+
+		<p class="bf-err" id="bf-slot-err" role="alert" aria-live="assertive"></p>
+	</div>
+
+	<!-- Step 2: contact form (hidden until slot chosen) -->
+	<div class="bf-step" id="bf-step-form" style="display:none">
+		<div class="bf-step-head">
+			<span class="bf-step-num">02</span>
+			<h2 class="bf-step-title">{isThai ? "ข้อมูลติดต่อ" : "Your details"}</h2>
+		</div>
+
+		<div class="bf-selected-slot-display" id="bf-selected-display">
+			<span class="bf-slot-icon" aria-hidden="true">📅</span>
+			<span id="bf-selected-label">—</span>
+			<button class="bf-change-slot" id="bf-change-slot" type="button">
+				{isThai ? "เปลี่ยน" : "Change"}
+			</button>
+		</div>
+
+		<form class="bf-form" id="bf-form" novalidate>
+			<input type="hidden" id="bf-slot-start" name="slot_start" />
+			<input type="hidden" name="service" value={service} />
+			<input type="hidden" name="lang"    value={lang} />
+
+			<div class="bf-field">
+				<label class="bf-label" for="bf-name">
+					{isThai ? "ชื่อ-นามสกุล" : "Full name"} <span aria-hidden="true">*</span>
+				</label>
+				<input class="bf-input" id="bf-name" name="name" type="text"
+					autocomplete="name" required
+					placeholder={isThai ? "ชื่อที่ต้องการให้เรียกใน session" : "Name to use in the session"} />
+			</div>
+
+			<div class="bf-field">
+				<label class="bf-label" for="bf-email">
+					{isThai ? "อีเมล" : "Email"} <span aria-hidden="true">*</span>
+				</label>
+				<input class="bf-input" id="bf-email" name="email" type="email"
+					autocomplete="email" required
+					placeholder={isThai ? "รับลิงก์ยืนยันทาง email" : "Confirmation will be sent here"} />
+			</div>
+
+			<div class="bf-field">
+				<label class="bf-label" for="bf-phone">
+					{isThai ? "เบอร์โทร / LINE / WhatsApp" : "Phone / LINE / WhatsApp"}
+					<span class="bf-optional">{isThai ? "(ถ้ามี)" : "(optional)"}</span>
+				</label>
+				<input class="bf-input" id="bf-phone" name="phone" type="tel"
+					autocomplete="tel"
+					placeholder={isThai ? "เช่น 089-xxx-xxxx หรือ LINE ID" : "e.g. +66 89-xxx-xxxx or LINE ID"} />
+			</div>
+
+			<div class="bf-field">
+				<label class="bf-label" for="bf-notes">
+					{isThai ? "หมายเหตุถึง Parit" : "Notes for Parit"}
+					<span class="bf-optional">{isThai ? "(ถ้ามี)" : "(optional)"}</span>
+				</label>
+				<textarea class="bf-input bf-textarea" id="bf-notes" name="notes"
+					rows="3" maxlength="500"
+					placeholder={isThai
+						? "เช่น บริบทสั้น ๆ ของเรื่องที่อยากคุย หรือข้อจำกัดเวลาใดก็ตาม"
+						: "e.g. brief context about what you'd like to discuss"}></textarea>
+			</div>
+
+			<p class="bf-err" id="bf-form-err" role="alert" aria-live="assertive"></p>
+
+			<button class="bf-submit btn btn-primary btn-lg" type="submit" id="bf-submit">
+				<span id="bf-submit-label">
+					{isThai ? "ยืนยันการจอง →" : "Confirm booking →"}
+				</span>
+				<span id="bf-submit-loading" style="display:none">
+					<svg class="bf-spin" width="16" height="16" viewBox="0 0 24 24" fill="none"
+						stroke="currentColor" stroke-width="2" aria-hidden="true">
+						<path d="M21 12a9 9 0 1 1-6.22-8.56"/>
+					</svg>
+					{isThai ? "กำลังบันทึก..." : "Saving..."}
+				</span>
+			</button>
+		</form>
+	</div>
+</div>
+
+<script define:vars={{ lang, service }}>
+// ────────────────────────────────────────────────────────────────────────────
+// Slot picker + booking form client logic.
+// Security: zero innerHTML writes — all mutations via textContent / DOM APIs.
+// ────────────────────────────────────────────────────────────────────────────
+
+const BKK_OFFSET_MS = 7 * 3600 * 1000;
+
+function getBangkokDateStr(offsetDays) {
+	const ms = Date.now() + BKK_OFFSET_MS + offsetDays * 86_400_000;
+	return new Date(ms).toISOString().split("T")[0];
+}
+
+function utcToBkkHM(isoUtc) {
+	const ms = new Date(isoUtc).getTime() + BKK_OFFSET_MS;
+	const d  = new Date(ms);
+	return d.getUTCHours().toString().padStart(2, "0") + ":" +
+	       d.getUTCMinutes().toString().padStart(2, "0");
+}
+
+function utcToBkkDateStr(isoUtc) {
+	const ms = new Date(isoUtc).getTime() + BKK_OFFSET_MS;
+	return new Date(ms).toISOString().split("T")[0];
+}
+
+function formatDayLabel(dateStr) {
+	const [y, m, d] = dateStr.split("-").map(Number);
+	const date = new Date(Date.UTC(y, m - 1, d));
+	const locale = lang === "th" ? "th-TH" : "en-GB";
+	return {
+		weekday: date.toLocaleDateString(locale, { weekday: "short", timeZone: "UTC" }),
+		day:     date.toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "UTC" }),
+	};
+}
+
+function formatSlotLabel(isoUtc) {
+	const ms   = new Date(isoUtc).getTime() + BKK_OFFSET_MS;
+	const d    = new Date(ms);
+	const locale = lang === "th" ? "th-TH" : "en-GB";
+	const date = d.toLocaleDateString(locale, {
+		weekday: "long", day: "numeric", month: "long", timeZone: "UTC",
+	});
+	const time = utcToBkkHM(isoUtc);
+	return lang === "th" ? `${date} · ${time} น.` : `${date} · ${time}`;
+}
+
+// ── DOM refs ──────────────────────────────────────────────────────────────
+const daysEl        = document.getElementById("bf-days");
+const daysLoading   = document.getElementById("bf-days-loading");
+const timesWrap     = document.getElementById("bf-times-wrap");
+const timesEl       = document.getElementById("bf-times");
+const timesLabel    = document.getElementById("bf-times-label");
+const slotErr       = document.getElementById("bf-slot-err");
+const stepSlot      = document.getElementById("bf-step-slot");
+const stepForm      = document.getElementById("bf-step-form");
+const selectedDisp  = document.getElementById("bf-selected-label");
+const changeSlotBtn = document.getElementById("bf-change-slot");
+const slotInput     = document.getElementById("bf-slot-start");
+const form          = document.getElementById("bf-form");
+const submitBtn     = document.getElementById("bf-submit");
+const submitLabel   = document.getElementById("bf-submit-label");
+const submitLoading = document.getElementById("bf-submit-loading");
+const formErr       = document.getElementById("bf-form-err");
+
+// ── State ────────────────────────────────────────────────────────────────
+let allSlots   = [];
+let slotsByDay = {};
+let selectedDay = null;
+
+// ── Fetch availability ────────────────────────────────────────────────────
+const fromDate = getBangkokDateStr(0);
+const toDate   = getBangkokDateStr(13);
+
+function fetchAvailability() {
+	return fetch(
+		`/api/booking/availability?service=${encodeURIComponent(service)}&from=${fromDate}&to=${toDate}`
+	)
+		.then(r => r.json())
+		.then(data => {
+			allSlots   = data.slots ?? [];
+			slotsByDay = {};
+			for (const slot of allSlots) {
+				const dk = utcToBkkDateStr(slot.slot_start_utc);
+				if (!slotsByDay[dk]) slotsByDay[dk] = [];
+				slotsByDay[dk].push(slot);
+			}
+		});
+}
+
+fetchAvailability()
+	.then(renderDays)
+	.catch(() => {
+		if (daysLoading) {
+			daysLoading.textContent = lang === "th"
+				? "ไม่สามารถโหลดคิวได้ กรุณาลองใหม่"
+				: "Failed to load availability. Please refresh.";
+		}
+	});
+
+function clearChildren(el) {
+	while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+function renderDays() {
+	if (!daysEl) return;
+	if (daysLoading) daysLoading.style.display = "none";
+
+	clearChildren(daysEl);
+
+	for (let i = 0; i < 14; i++) {
+		const dateStr = getBangkokDateStr(i);
+		const slots   = slotsByDay[dateStr] ?? [];
+		const avail   = slots.filter(s => s.available).length;
+		const total   = slots.length;
+		const state   = total === 0 ? "empty" : avail === 0 ? "full" : avail <= 3 ? "few" : "open";
+		const { weekday, day } = formatDayLabel(dateStr);
+
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = `bf-day-btn bf-day-${state}`;
+		btn.dataset.date = dateStr;
+		btn.setAttribute("role", "option");
+		btn.setAttribute("aria-selected", "false");
+
+		const wdEl = document.createElement("span");
+		wdEl.className = "bf-day-wd";
+		wdEl.textContent = weekday;
+
+		const dayEl = document.createElement("span");
+		dayEl.className = "bf-day-date";
+		dayEl.textContent = day;
+
+		const dotEl = document.createElement("span");
+		dotEl.className = "bf-day-dot";
+		dotEl.setAttribute("aria-hidden", "true");
+
+		const statusEl = document.createElement("span");
+		statusEl.className = "bf-day-status";
+		if (state === "empty" || state === "full") {
+			statusEl.textContent = lang === "th" ? "เต็ม" : "Full";
+		} else if (state === "few") {
+			statusEl.textContent = lang === "th" ? `${avail} ว่าง` : `${avail} left`;
+		}
+		statusEl.setAttribute("aria-label",
+			state === "empty" || state === "full"
+				? (lang === "th" ? "ไม่มีช่อง" : "No slots")
+				: (lang === "th" ? `${avail} ช่องว่าง` : `${avail} slots available`)
+		);
+
+		btn.append(wdEl, dayEl, dotEl, statusEl);
+
+		if (state !== "empty" && state !== "full") {
+			btn.addEventListener("click", () => selectDay(dateStr, btn));
+		} else {
+			btn.disabled = true;
+		}
+		daysEl.appendChild(btn);
+	}
+}
+
+function selectDay(dateStr, clickedBtn) {
+	daysEl?.querySelectorAll(".bf-day-btn").forEach(b => {
+		b.classList.remove("bf-day-selected");
+		b.setAttribute("aria-selected", "false");
+	});
+	clickedBtn.classList.add("bf-day-selected");
+	clickedBtn.setAttribute("aria-selected", "true");
+	selectedDay = dateStr;
+	renderTimes(dateStr);
+}
+
+function renderTimes(dateStr) {
+	if (!timesEl || !timesWrap || !timesLabel) return;
+	const slots = (slotsByDay[dateStr] ?? []).filter(s => s.available);
+
+	const { weekday, day } = formatDayLabel(dateStr);
+	timesLabel.textContent = `${weekday} ${day}`;
+	timesWrap.style.display = "";
+	clearChildren(timesEl);
+
+	if (slots.length === 0) {
+		const p = document.createElement("p");
+		p.className = "bf-no-times";
+		p.textContent = lang === "th" ? "ไม่มีช่องว่างในวันนี้" : "No available slots on this day.";
+		timesEl.appendChild(p);
+		return;
+	}
+
+	for (const slot of slots) {
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = "bf-time-btn";
+		btn.dataset.utc = slot.slot_start_utc;
+		btn.setAttribute("role", "option");
+		btn.setAttribute("aria-selected", "false");
+		btn.textContent = utcToBkkHM(slot.slot_start_utc);
+		btn.addEventListener("click", () => selectSlot(slot.slot_start_utc, btn));
+		timesEl.appendChild(btn);
+	}
+}
+
+function selectSlot(isoUtc, clickedBtn) {
+	timesEl?.querySelectorAll(".bf-time-btn").forEach(b => {
+		b.classList.remove("bf-time-selected");
+		b.setAttribute("aria-selected", "false");
+	});
+	clickedBtn.classList.add("bf-time-selected");
+	clickedBtn.setAttribute("aria-selected", "true");
+
+	if (slotInput) slotInput.value = isoUtc;
+	if (selectedDisp) selectedDisp.textContent = formatSlotLabel(isoUtc);
+	if (slotErr)  slotErr.textContent = "";
+
+	if (stepForm) stepForm.style.display = "";
+	stepForm?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+changeSlotBtn?.addEventListener("click", () => {
+	if (stepForm)  stepForm.style.display = "none";
+	if (slotInput) slotInput.value = "";
+	stepSlot?.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+// ── Form submit ───────────────────────────────────────────────────────────
+form?.addEventListener("submit", async (e) => {
+	e.preventDefault();
+	if (!slotInput?.value) {
+		if (slotErr) slotErr.textContent = lang === "th"
+			? "กรุณาเลือกช่องเวลาก่อน" : "Please select a time slot first.";
+		return;
+	}
+
+	const fd    = new FormData(form);
+	const name  = (fd.get("name")  ?? "").toString().trim();
+	const email = (fd.get("email") ?? "").toString().trim();
+	if (!name || !email) {
+		if (formErr) formErr.textContent = lang === "th"
+			? "กรุณากรอกชื่อและอีเมล" : "Name and email are required.";
+		return;
+	}
+
+	if (formErr) formErr.textContent = "";
+	if (submitLabel)   submitLabel.style.display   = "none";
+	if (submitLoading) submitLoading.style.display  = "inline-flex";
+	if (submitBtn)     submitBtn.disabled           = true;
+
+	try {
+		const res  = await fetch("/api/booking/create", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				service:    fd.get("service"),
+				slot_start: fd.get("slot_start"),
+				name, email,
+				phone: fd.get("phone") || null,
+				notes: fd.get("notes") || null,
+				lang:  fd.get("lang"),
+			}),
+		});
+		const data = await res.json();
+
+		if (res.status === 409) {
+			if (formErr) formErr.textContent = lang === "th"
+				? "ช่องเวลานี้เพิ่งถูกจองไป กรุณาเลือกช่องอื่น"
+				: "This slot was just taken. Please choose another.";
+			if (slotInput) slotInput.value = "";
+			if (stepForm)  stepForm.style.display = "none";
+			fetchAvailability().then(() => {
+				renderDays();
+				if (selectedDay) renderTimes(selectedDay);
+			});
+			return;
+		}
+
+		if (!res.ok || !data.ok) {
+			const msg = typeof data.error === "string" ? data.error
+				: (lang === "th" ? "เกิดข้อผิดพลาด โปรดลองอีกครั้ง" : "Something went wrong. Please try again.");
+			if (formErr) formErr.textContent = msg;
+			return;
+		}
+
+		window.location.href = lang === "en"
+			? `/en/booking/${data.ref}/pay`
+			: `/booking/${data.ref}/pay`;
+
+	} catch {
+		if (formErr) formErr.textContent = lang === "th"
+			? "ไม่สามารถเชื่อมต่อได้ โปรดลองอีกครั้ง"
+			: "Connection error. Please try again.";
+	} finally {
+		if (submitLabel)   submitLabel.style.display   = "";
+		if (submitLoading) submitLoading.style.display  = "none";
+		if (submitBtn)     submitBtn.disabled           = false;
+	}
+});
+</script>
+
+<style>
+.bf-root { display: grid; gap: 2.5rem; }
+
+.bf-step-head { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1.25rem; }
+.bf-step-num {
+	font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
+	letter-spacing: 0.14em; color: var(--accent-indigo); text-transform: uppercase;
+}
+.bf-step-title { font-size: 1.1rem; font-weight: 500; margin: 0; color: var(--ink-1); }
+
+.bf-service-summary {
+	display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+	font-size: 0.95rem; margin: 0 0 0.5rem;
+}
+.bf-price { font-family: var(--font-mono); color: var(--accent-warm); font-weight: 500; }
+.bf-dur { color: var(--ink-3); font-size: 0.88rem; }
+.bf-tz-note { font-size: 0.82rem; color: var(--ink-3); margin: 0 0 1rem; }
+.bf-loading { color: var(--ink-3); font-size: 0.9rem; padding: 1rem 0; margin: 0; }
+
+/* Day selector */
+.bf-days-wrap { overflow-x: auto; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; }
+.bf-days { display: flex; gap: 0.5rem; padding: 0.25rem 0; min-width: min-content; }
+.bf-day-btn {
+	display: grid; gap: 0.25rem; text-align: center;
+	padding: 0.65rem 0.9rem; border: 1.5px solid var(--line);
+	border-radius: var(--radius-md); background: var(--paper);
+	cursor: pointer; min-width: 4.5rem; color: var(--ink-1);
+	transition: border-color 0.15s, background 0.15s;
+}
+.bf-day-btn:hover:not(:disabled) { border-color: var(--accent-indigo); background: var(--accent-indigo-soft); }
+.bf-day-btn:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
+.bf-day-selected { border-color: var(--accent-indigo) !important; background: var(--accent-indigo-soft) !important; }
+.bf-day-full, .bf-day-empty { opacity: 0.35; }
+.bf-day-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.bf-day-wd { font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+.bf-day-date { font-size: 0.88rem; font-weight: 500; }
+.bf-day-dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; margin: 0 auto; background: var(--line); }
+.bf-day-open .bf-day-dot  { background: #4caf82; }
+.bf-day-few  .bf-day-dot  { background: var(--accent-amber); }
+.bf-day-full .bf-day-dot,
+.bf-day-empty .bf-day-dot { background: var(--ink-4); }
+.bf-day-status { font-size: 0.68rem; color: var(--ink-3); }
+
+/* Time slots */
+.bf-times-wrap { margin-top: 1.25rem; }
+.bf-times-label { font-size: 0.88rem; font-weight: 500; color: var(--ink-2); margin: 0 0 0.75rem; }
+.bf-times { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.bf-time-btn {
+	padding: 0.5rem 1rem; border: 1.5px solid var(--line);
+	border-radius: var(--radius-md); background: var(--paper);
+	font-family: var(--font-mono); font-size: 0.9rem; font-weight: 500;
+	cursor: pointer; color: var(--ink-1);
+	transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.bf-time-btn:hover { border-color: var(--accent-indigo); color: var(--accent-indigo); }
+.bf-time-btn:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
+.bf-time-selected {
+	border-color: var(--accent-indigo) !important;
+	background: var(--accent-indigo) !important;
+	color: var(--paper-pure) !important;
+}
+.bf-no-times { font-size: 0.88rem; color: var(--ink-3); margin: 0; }
+.bf-err { font-size: 0.88rem; color: #b44c4c; margin: 0.5rem 0 0; min-height: 1.2em; }
+
+/* Contact form */
+.bf-selected-slot-display {
+	display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+	padding: 0.85rem 1.1rem; background: var(--accent-indigo-soft);
+	border: 1.5px solid var(--accent-indigo); border-radius: var(--radius-md);
+	margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--accent-indigo);
+}
+#bf-selected-label { font-weight: 500; flex: 1; }
+.bf-change-slot {
+	font-size: 0.8rem; color: var(--accent-indigo); background: none; border: none;
+	cursor: pointer; text-decoration: underline; padding: 0; white-space: nowrap;
+}
+.bf-change-slot:hover { opacity: 0.75; }
+
+.bf-form { display: grid; gap: 1.25rem; }
+.bf-field { display: grid; gap: 0.45rem; }
+.bf-label { font-size: 0.88rem; font-weight: 500; color: var(--ink-1); }
+.bf-label span[aria-hidden] { color: var(--accent-indigo); margin-left: 0.15rem; }
+.bf-optional { font-weight: 400; color: var(--ink-3); margin-left: 0.3rem; }
+.bf-input {
+	padding: 0.75rem 0.9rem; border: 1.5px solid var(--line);
+	border-radius: var(--radius-md); font-family: inherit; font-size: 0.95rem;
+	color: var(--ink-1); background: var(--paper); width: 100%;
+	transition: border-color 0.15s;
+}
+.bf-input:focus { outline: none; border-color: var(--accent-indigo); }
+.bf-textarea { resize: vertical; min-height: 5rem; }
+.bf-submit { width: 100%; justify-content: center; margin-top: 0.25rem; }
+.bf-submit span { display: inline-flex; align-items: center; gap: 0.45rem; }
+@keyframes bf-rotate { to { transform: rotate(360deg); } }
+.bf-spin { animation: bf-rotate 0.9s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .bf-spin { animation: none; } }
+</style>

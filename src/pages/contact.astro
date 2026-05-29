@@ -1,9 +1,8 @@
 ---
 import { getEmDashEntry } from "emdash";
 import Base from "../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, CONTACT_EMAIL, absoluteUrl } from "../lib/site";
+import { SITE_NAME, CONTACT_EMAIL, absoluteUrl } from "../lib/site";
 
-const calcomUrl = BOOKING_URL;
 
 const { entry: page } = await getEmDashEntry("pages", "contact");
 // NOTE: Astro.cache.set removed — caused 500s on Cloudflare Workers when
@@ -94,21 +93,14 @@ const contactStructuredData = {
 				</dl>
 
 				<a
-					href={BOOKING_URL}
+					href="/booking?service=business-clarity"
 					class="btn btn-primary btn-lg book-btn"
 					target="_blank"
 					rel="noopener"
 				>
 					จอง Business Clarity Session →
 				</a>
-
-				<p class="book-alt">
-					หรือ
-					<a href={calcomUrl} target="_blank" rel="noreferrer" class="book-alt-link">
-						เปิด Cal.com โดยตรง
-					</a>
-				</p>
-			</aside>
+</aside>
 
 		</div>
 	</section>

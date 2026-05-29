@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { BOOKING_URL, absoluteUrl } from "../../lib/site";
+import { absoluteUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -36,7 +36,7 @@ const structuredData = {
 				</p>
 				<div class="hero-cta-cluster">
 					<a href="/en/services" class="btn btn-primary btn-lg">Choose by situation →</a>
-					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Book a session</a>
+					<a href="/en/services" class="btn btn-secondary btn-lg">Book a session</a>
 				</div>
 			</div>
 		</div>
@@ -227,7 +227,7 @@ const structuredData = {
 				<p>Begin by sharing your situation — we'll help you see what's really going on and where to go next</p>
 				<div class="home-cta-actions">
 					<a href="/en/services" class="btn btn-primary btn-lg">Choose by situation →</a>
-					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">Book a session</a>
+					<a href="/en/services" class="btn btn-secondary btn-lg">Book a session</a>
 				</div>
 			</div>
 		</div>

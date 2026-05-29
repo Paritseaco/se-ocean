@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../lib/site";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 const aboutStructuredData = {
 	"@context": "https://schema.org",
@@ -48,7 +48,7 @@ const aboutStructuredData = {
 			</p>
 			<div class="about-hero-actions">
 				<a href="/services" class="btn btn-primary btn-lg">เลือกจากสถานการณ์ →</a>
-				<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
+				<a href="/services" class="btn btn-secondary btn-lg">จอง Session</a>
 			</div>
 		</div>
 	</section>
@@ -179,7 +179,7 @@ const aboutStructuredData = {
 				<p>เริ่มจาก session แรกที่ตรงกับสถานการณ์ของคุณ</p>
 				<div class="about-cta-actions">
 					<a href="/services" class="btn btn-primary btn-lg">เลือกจากสถานการณ์ →</a>
-					<a href={BOOKING_URL} class="btn btn-secondary btn-lg" target="_blank" rel="noopener">จอง Session</a>
+					<a href="/services" class="btn btn-secondary btn-lg">จอง Session</a>
 				</div>
 			</div>
 		</div>

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BOOKING_URL, absoluteUrl, SITE_NAME } from "../lib/site";
+import { absoluteUrl, SITE_NAME } from "../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -63,7 +63,7 @@ const examples = [
 					และทั้งสองเรื่องต้องการ clarity ในเวลาเดียวกัน
 				</p>
 				<div class="hero-cta-cluster">
-					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
 						จอง Intake Session →
 					</a>
 					<p class="hero-cta-meta">90 นาที · ฿4,900 · โอนผ่านบัญชีบริษัท</p>
@@ -186,7 +186,7 @@ const examples = [
 						<li>ทิศทางเบื้องต้นและ recommendation ขั้นถัดไป</li>
 						<li>ถ้าต้องการ engagement ต่อ — เสนอ scope + ราคาหลัง session</li>
 					</ul>
-					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
 						จอง Intake Session →
 					</a>
 					<p class="hero-cta-meta">฿4,900 · โอนบัญชี KBank บจก. เอสอีโอเชี่ยน</p>
@@ -214,7 +214,7 @@ const examples = [
 			<div class="hc-cta-inner">
 				<h2 class="section-serif">พร้อมที่จะเห็นทั้งสองมิติชัดขึ้น?</h2>
 				<p>จอง Intake Session — เราจะอ่านสถานการณ์ร่วมกันก่อน แล้วค่อยตัดสินใจขั้นถัดไป</p>
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
 					จอง Intake Session ฿4,900 →
 				</a>
 			</div>

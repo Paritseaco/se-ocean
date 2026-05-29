@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingForm from "../components/BookingForm.astro";
+import { SERVICE_CONFIG } from "../lib/booking-service";
+import type { BookingServiceSlug } from "../lib/site";
+
+const serviceParam = Astro.url.searchParams.get("service") ?? "";
+const validService = serviceParam in SERVICE_CONFIG
+	? (serviceParam as BookingServiceSlug)
+	: null;
+const cfg = validService ? SERVICE_CONFIG[validService] : null;
+---
+
+<Base
+	lang="th"
+	title={cfg ? `จอง ${cfg.nameTh} — SE Ocean` : "จองคิว — SE Ocean"}
+	description="เลือกวันเวลา กรอกข้อมูล แล้วชำระผ่านการโอนเงิน — SE Ocean"
+	robots="noindex,nofollow"
+>
+	<section class="bk-section section">
+		<div class="container bk-shell">
+			<div class="bk-intro">
+				<p class="eyebrow eyebrow-indigo">
+					<span class="eyebrow-sq" aria-hidden="true"></span>
+					จองคิว
+				</p>
+				<h1 class="bk-h1">
+					{cfg ? cfg.nameTh : "เลือก session ของคุณ"}
+				</h1>
+				{cfg && (
+					<p class="bk-meta">
+						<span class="bk-price">฿{cfg.price.toLocaleString()}</span>
+						<span class="bk-dur">· {cfg.duration} นาที</span>
+					</p>
+				)}
+				{!cfg && (
+					<p class="bk-no-service">
+						ไม่พบบริการ กรุณา{" "}
+						<a href="/services">เลือกบริการจากหน้าบริการ</a>
+					</p>
+				)}
+
+				<ol class="bk-steps">
+					<li><span>เลือกวันและเวลา</span></li>
+					<li><span>กรอกข้อมูลติดต่อ</span></li>
+					<li><span>โอนเงินและอัปโหลด slip</span></li>
+					<li><span>รอยืนยันภายใน 24 ชม.</span></li>
+				</ol>
+			</div>
+
+			{validService && (
+				<div class="bk-form-col">
+					<BookingForm service={validService} lang="th" />
+				</div>
+			)}
+		</div>
+	</section>
+</Base>
+
+<style>
+.bk-section { padding-top: clamp(2.5rem, 5vw, 4rem); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.eyebrow-indigo {
+	display: inline-flex; align-items: center; gap: 0.6rem;
+	color: var(--accent-indigo); font-family: var(--font-mono);
+	font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; margin: 0 0 0.75rem;
+}
+.eyebrow-sq { display: inline-block; width: 0.45rem; height: 0.45rem; background: var(--accent-indigo); opacity: 0.8; }
+.bk-shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+.bk-h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; margin: 0 0 0.75rem; line-height: 1.2; }
+.bk-meta { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 1.75rem; }
+.bk-price { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 500; color: var(--accent-warm); }
+.bk-dur { color: var(--ink-3); font-size: 0.9rem; }
+.bk-no-service { color: var(--ink-2); margin: 0 0 1.5rem; }
+.bk-no-service a { color: var(--accent-indigo); border-bottom: 1px solid var(--accent-indigo-soft); }
+.bk-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; counter-reset: bk; }
+.bk-steps li { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.9rem 0; border-top: 1px solid var(--line); counter-increment: bk; }
+.bk-steps li:first-child { border-top: none; }
+.bk-steps li::before { content: counter(bk, decimal-leading-zero); font-family: var(--font-mono); font-size: 0.68rem; color: var(--accent-indigo); flex-shrink: 0; }
+.bk-steps span { font-size: 0.9rem; color: var(--ink-2); }
+.bk-form-col { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: clamp(1.5rem, 4vw, 2.5rem); }
+@media (max-width: 820px) { .bk-shell { grid-template-columns: 1fr; } }
+</style>

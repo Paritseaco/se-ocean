@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../lib/site";
+import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 const tiers = [
 	{
@@ -15,6 +15,7 @@ const tiers = [
 			"ฉันเปิดไพ่และอัดเสียงตอบส่งกลับ",
 			"ตอบกลับภายใน 24–48 ชั่วโมง",
 		],
+		bookingHref: "/booking?service=quick-read",
 		calLink: "parit/soul-pattern-quick",
 		calNamespace: "soul-quick",
 		accent: "var(--cyan)",
@@ -31,6 +32,7 @@ const tiers = [
 			"ผสาน intuition การอ่านบริบท และการวิเคราะห์ตามที่เคสต้องการ",
 			"รับ 3–4 เคสต่อวันเท่านั้น",
 		],
+		bookingHref: "/booking?service=life-decision-session",
 		calLink: "parit/soul-pattern-session",
 		calNamespace: "soul-session",
 		accent: "var(--accent-warm)",
@@ -48,6 +50,7 @@ const tiers = [
 			"พร้อมไฟล์ doc สรุปสำหรับนำไปทบทวนหรือใช้ต่อ",
 			"จำกัดวันละ 1 เคสเท่านั้น",
 		],
+		bookingHref: "/booking?service=deep-session",
 		calLink: "parit/soul-pattern-deep",
 		calNamespace: "soul-deep",
 		accent: "var(--indigo)",
@@ -150,14 +153,14 @@ const readingStructuredData = {
 
 						<div class="tier-cta">
 							<a
-								href={BOOKING_URL}
+								href={tier.bookingHref}
 								class:list={["btn", i === 1 ? "btn-primary" : "btn-secondary", "btn-lg"]}
 								target="_blank"
 								rel="noopener"
 							>
 								จอง {tier.name} →
 							</a>
-							<p class="tier-cta-meta">{tier.price} · ชำระผ่านบัตรเครดิต</p>
+							<p class="tier-cta-meta">{tier.price} · โอนเงินผ่านธนาคาร</p>
 						</div>
 					</article>
 				))}
@@ -231,9 +234,9 @@ const readingStructuredData = {
 		<div class="container">
 			<div class="reading-cta-inner">
 				<h2>พร้อมเริ่มอ่านสิ่งที่ยังไม่มีภาษาแล้วใช่ไหม</h2>
-				<p>เลือกแพ็กเกจที่เหมาะกับคุณ — ชำระเงินยืนยันคิวผ่าน Cal × Stripe ในขั้นตอนเดียว</p>
+				<p>เลือกแพ็กเกจที่เหมาะกับคุณ — เลือกแพ็กเกจ จอง และชำระเงินผ่านการโอนเงิน</p>
 				<div class="reading-cta-actions">
-					<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+					<a href="/booking?service=life-decision-session" class="btn btn-primary btn-lg">
 						จอง Session →
 					</a>
 					<a href="#tiers" class="link-arrow">ดูแพ็กเกจทั้งหมดอีกครั้ง</a>

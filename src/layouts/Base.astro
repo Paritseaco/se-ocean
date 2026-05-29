@@ -3,7 +3,6 @@ import { getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import {
-	BOOKING_URL,
 	ORGANIZATION_SCHEMA,
 	SITE_DESCRIPTION_EN,
 	SITE_DESCRIPTION_TH,
@@ -139,8 +138,8 @@ const servicesDropdownEN = [
 ];
 const navLinks = isThai ? navLinksTH : navLinksEN;
 const navCta = isThai
-	? { href: BOOKING_URL, label: "จอง" }
-	: { href: BOOKING_URL, label: "Book" };
+	? { href: "/services", label: "จอง" }
+	: { href: "/en/services", label: "Book" };
 
 const footerGroupsTH = [
 	{
@@ -176,7 +175,7 @@ const footerGroupsTH = [
 		links: [
 			{ href: "/about", label: "เกี่ยวกับ SE Ocean" },
 			{ href: "/blog", label: "บทความ" },
-			{ href: BOOKING_URL, label: "จอง Session" },
+			{ href: "/services", label: "จอง Session" },
 		],
 	},
 ];
@@ -213,7 +212,7 @@ const footerGroupsEN = [
 		subtitle: "Our perspective",
 		links: [
 			{ href: "/en/about", label: "About SE Ocean" },
-			{ href: BOOKING_URL, label: "Book a session" },
+			{ href: "/en/services", label: "Book a session" },
 		],
 	},
 ];
@@ -224,8 +223,8 @@ const footerTagline = isThai
 	? "ช่วยดูและจัดโครงสร้างงานให้เห็นภาพชัดขึ้น ทั้ง workflow ระบบการทำงาน ระบบคน หรือแม้แต่ช่วยชี้ให้เห็นปัญหาที่ยังไม่ชัด ให้ค่อย ๆ เป็นรูปร่างที่จัดการต่อได้"
 	: "Helping you see structure clearly across workflow, people systems, and decisions — making what isn't yet visible into something you can actually manage.";
 const footerCta = isThai
-	? { href: BOOKING_URL, label: "จอง Session" }
-	: { href: BOOKING_URL, label: "Book a session" };
+	? { href: "/services", label: "จอง Session" }
+	: { href: "/en/services", label: "Book a session" };
 const footerNote = isThai
 	? "โดย Parit Ritchai"
 	: "by Parit Ritchai";

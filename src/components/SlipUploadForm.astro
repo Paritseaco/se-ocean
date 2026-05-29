@@ -3,21 +3,33 @@ export interface Props {
 	tier: string;
 	amount: number;
 	lang?: "th" | "en";
+	bookingRef?: string;
+	successRedirect?: string;
+	prefillName?: string;
+	prefillEmail?: string;
 }
-const { tier, amount, lang = "th" } = Astro.props;
+const {
+	tier, amount, lang = "th",
+	bookingRef, successRedirect,
+	prefillName = "", prefillEmail = "",
+} = Astro.props;
 const isThai = lang === "th";
+const isBookingFlow = Boolean(bookingRef);
 ---
 
-<form class="suf-form" id="slip-upload-form" method="post" enctype="multipart/form-data" novalidate>
-	<input type="hidden" name="tier" value={tier} />
+<form class="suf-form" id="slip-upload-form" method="post" enctype="multipart/form-data" novalidate
+	data-success-redirect={successRedirect ?? ""}>
+	<input type="hidden" name="tier"   value={tier} />
 	<input type="hidden" name="amount" value={String(amount)} />
+	{bookingRef && <input type="hidden" name="booking_ref" value={bookingRef} />}
 
 	<div class="suf-field">
 		<label class="suf-label" for="suf-name">
 			{isThai ? "ชื่อ-นามสกุล" : "Full name"} <span aria-hidden="true">*</span>
 		</label>
 		<input class="suf-input" id="suf-name" name="name" type="text" autocomplete="name" required
-			placeholder={isThai ? "ชื่อที่ใช้จองคิวใน Cal.com" : "Name used when booking on Cal.com"} />
+			value={prefillName}
+			placeholder={isThai ? "ชื่อ-นามสกุล" : "Full name"} />
 	</div>
 
 	<div class="suf-field">
@@ -25,9 +37,11 @@ const isThai = lang === "th";
 			{isThai ? "อีเมล" : "Email"} <span aria-hidden="true">*</span>
 		</label>
 		<input class="suf-input" id="suf-email" name="email" type="email" autocomplete="email" required
-			placeholder={isThai ? "อีเมลที่ใช้จองคิว" : "Email used when booking"} />
+			value={prefillEmail}
+			placeholder={isThai ? "อีเมลยืนยัน" : "Confirmation email"} />
 	</div>
 
+	{!isBookingFlow && (
 	<div class="suf-field">
 		<label class="suf-label" for="suf-contact">
 			{isThai ? "เบอร์โทร / LINE / WhatsApp" : "Phone / LINE / WhatsApp"} <span aria-hidden="true">*</span>
@@ -35,6 +49,7 @@ const isThai = lang === "th";
 		<input class="suf-input" id="suf-contact" name="contact" type="text" autocomplete="tel" required
 			placeholder={isThai ? "เช่น 089-xxx-xxxx หรือ LINE ID" : "e.g. +66 89-xxx-xxxx or LINE ID"} />
 	</div>
+	)}
 
 	<div class="suf-field">
 		<label class="suf-label" for="suf-slip">
@@ -94,6 +109,7 @@ const isThai = lang === "th";
 <script>
 	const form = document.getElementById("slip-upload-form") as HTMLFormElement | null;
 	if (!form) throw new Error("slip form not found");
+	const successRedirect = form.dataset.successRedirect || null;
 
 	const fileInput  = form.querySelector<HTMLInputElement>("#suf-slip");
 	const contactInput = form.querySelector<HTMLInputElement>("#suf-contact");
@@ -140,8 +156,12 @@ const isThai = lang === "th";
 			const fd = new FormData(form);
 			const res = await fetch("/api/slip-upload", { method: "POST", body: fd });
 			if (res.ok) {
-				form.style.display = "none";
-				if (successEl) successEl.style.display = "flex";
+				if (successRedirect) {
+					window.location.href = successRedirect;
+				} else {
+					form.style.display = "none";
+					if (successEl) successEl.style.display = "flex";
+				}
 			} else {
 				const body = await res.json().catch(() => ({})) as Record<string, unknown>;
 				const msg = typeof body.error === "string" ? body.error : "เกิดข้อผิดพลาด โปรดลองอีกครั้ง";

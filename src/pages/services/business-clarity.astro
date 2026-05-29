@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { BOOKING_URL, SITE_NAME, absoluteUrl } from "../../lib/site";
+import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -57,7 +57,7 @@ const tiers = [
 				เราไม่รับเคสจำนวนมาก เพราะปัญหาแบบนี้ต้องดูลึก ไม่ใช่ template
 			</p>
 			<div class="hero-cta-cluster">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/booking?service=business-clarity" class="btn btn-primary btn-lg">
 					จอง Session →
 				</a>
 				<a href="/contact" class="btn btn-secondary">ส่งบริบทมาก่อน</a>
@@ -94,7 +94,7 @@ const tiers = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href={BOOKING_URL} class="btn btn-primary btn-lg" target="_blank" rel="noopener">
+				<a href="/booking?service=business-clarity" class="btn btn-primary btn-lg">
 					จอง Session →
 				</a>
 			</div>
