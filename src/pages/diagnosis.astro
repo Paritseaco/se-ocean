@@ -1,12 +1,3 @@
 ---
-import ServicePage from "../components/ServicePage.astro";
-import { servicesBySlug } from "../data/services";
+return Astro.redirect('/services/systems-diagnosis', 301);
 ---
-
-<ServicePage
-  service={servicesBySlug.diagnosis}
-  lang="th"
-  primaryCta={{ href: "/problem-clarity-sprint", label: "เริ่มจาก Problem Clarity Sprint" }}
-  secondaryCta={{ href: "/contact", label: "ดูขอบเขตงานวินิจฉัยเชิงลึก" }}
-  entryNote="ถ้ายังไม่แน่ใจว่าปัญหาอยู่ตรงไหน ให้เริ่มจาก Problem Clarity Sprint ก่อน เพื่อแยกอาการออกจากสาเหตุและกำหนดทิศทางการวินิจฉัยต่อ"
-/>

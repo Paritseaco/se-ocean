@@ -105,6 +105,32 @@
 				{ "slug": "summary", "label": "TL;DR bullets (markdown — one per line)", "type": "text" },
 				{ "slug": "body", "label": "Article body (markdown)", "type": "text", "required": true }
 			]
+		},
+		{
+			"slug": "bookings",
+			"label": "Bookings",
+			"labelSingular": "Booking",
+			"supports": [],
+			"fields": [
+				{ "slug": "ref", "label": "Booking ref (server-generated)", "type": "string", "required": true },
+				{ "slug": "service_slug", "label": "Service slug", "type": "string", "required": true },
+				{ "slug": "service_name", "label": "Service name (display)", "type": "string", "required": true },
+				{ "slug": "price_thb", "label": "Price (THB)", "type": "integer", "required": true },
+				{ "slug": "duration_min", "label": "Duration (minutes, 60 or 90)", "type": "integer", "required": true },
+				{ "slug": "slot_start_utc", "label": "Slot start (ISO 8601 UTC)", "type": "string", "required": true },
+				{ "slug": "slot_end_utc", "label": "Slot end (ISO 8601 UTC)", "type": "string", "required": true },
+				{ "slug": "customer_name", "label": "Customer name", "type": "string", "required": true },
+				{ "slug": "customer_email", "label": "Customer email", "type": "string", "required": true },
+				{ "slug": "customer_phone", "label": "Customer phone / LINE / WhatsApp", "type": "string" },
+				{ "slug": "language", "label": "Customer language (th or en)", "type": "string", "required": true },
+				{ "slug": "notes", "label": "Customer notes", "type": "text" },
+				{ "slug": "status", "label": "Status (pending_payment / payment_submitted / confirmed / cancelled)", "type": "string", "required": true },
+				{ "slug": "slip_ref", "label": "Slip ref (from slip-upload API)", "type": "string" },
+				{ "slug": "slip_url", "label": "Slip URL (R2 path)", "type": "string" },
+				{ "slug": "meeting_link", "label": "Meeting link (admin sets on confirm)", "type": "string" },
+				{ "slug": "created_at", "label": "Created at (ISO 8601 UTC)", "type": "string", "required": true },
+				{ "slug": "confirmed_at", "label": "Confirmed at (ISO 8601 UTC)", "type": "string" }
+			]
 		}
 	],
 	"menus": [

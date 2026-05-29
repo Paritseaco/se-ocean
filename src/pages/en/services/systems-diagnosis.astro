@@ -1,0 +1,359 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { SITE_NAME, absoluteUrl, bookingUrl } from "../../../lib/site";
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	serviceType: "Systems Diagnosis",
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
+	url: absoluteUrl("/en/services/systems-diagnosis"),
+	inLanguage: "en",
+	description:
+		"Systems Diagnosis — read root cause before acting. Starts with a 90-min Diagnostic Session at ฿5,900.",
+	offers: {
+		"@type": "Offer",
+		price: "5900",
+		priceCurrency: "THB",
+		description: "Diagnostic Session — 90 minutes",
+	},
+};
+
+const symptoms = [
+	"The team is moving — just slowly. No one knows where it's catching.",
+	"Decisions get made. Nothing shifts. Same meeting, same questions, a month later.",
+	"You brought in new people or new tools. The same problems are still here.",
+	"The same conflict keeps repeating — same people, same teams, same issues.",
+	"Your top people are spending more time on coordination than on actual work.",
+	"You're about to make a significant investment (hiring, funding, expansion, restructure) — but not sure the system can hold it.",
+	"The founder or owner is still the bottleneck, even though the team has grown.",
+	"Work is falling between people and teams, and no one can identify where the handoff is breaking.",
+];
+
+const dimensions = [
+	"Authority — who actually holds decision power, vs who holds it on paper",
+	"Responsibility — who owns outcomes, vs who just owns tasks",
+	"Workflow — how work actually flows, not how it was planned to flow",
+	"Decision logic — how decisions really get made inside the organisation",
+	"Friction points — where work stops, slows, or has to restart",
+	"Root cause vs symptom — how much of what's been 'fixed' addressed the real problem",
+];
+
+const whatYouGet = [
+	"An initial read of root cause, visible from the first 90 minutes",
+	"A recommended scope for what comes next (or a direct answer that nothing more is needed)",
+	"A working plan — pricing, number of sessions, fit for your situation",
+];
+
+const notFor = [
+	{
+		title: "Leaders who want a consultant to tell them what to do",
+		detail: "Diagnosis returns the decision to you — it doesn't replace your judgment.",
+	},
+	{
+		title: "Organisations looking for a quick fix without understanding the system",
+		detail: "Reading root cause takes time. If the need is speed without understanding, this isn't the right fit.",
+	},
+	{
+		title: "Teams that aren't ready for direct feedback",
+		detail: "Diagnosis tells you what's true — including what's uncomfortable.",
+	},
+];
+
+const bookHref = bookingUrl("systems-diagnosis", "en");
+---
+
+<Base
+	lang="en"
+	title="Systems Diagnosis — read root cause before acting | SE Ocean"
+	description="You can see the system is stuck. You don't know where. SE Ocean reads the whole system as one picture before you hire, invest, or restructure. Starts at ฿5,900."
+	structuredData={structuredData}
+>
+	<section class="hub-hero section">
+		<div class="container">
+			<div class="hero-badge-row">
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Systems Diagnosis · Complex Navigation</p>
+				<div class="phase-badges" aria-label="3 phases — Reading → Translating Insight">
+					<span class="phase-badge phase-reading">Reading</span>
+					<span class="phase-arrow" aria-hidden="true">→</span>
+					<span class="phase-badge phase-translating">Translating Insight</span>
+				</div>
+			</div>
+			<h1 class="hero-h1">
+				You can see the system is stuck.<br />
+				<em>You just don't know where.</em>
+			</h1>
+			<p class="hero-lede">
+				Before hiring, investing in tools, or restructuring anything —
+				you need to know whether you're solving the real problem or just
+				managing symptoms. Systems Diagnosis reads the whole system as
+				one picture before the next move begins.
+			</p>
+			<div class="hero-cta-cluster">
+				<a href={bookHref} class="btn btn-primary btn-lg">
+					Book a Diagnostic Session — ฿5,900 →
+				</a>
+				<a href="/en/services/complex-navigation" class="btn btn-secondary">
+					See Complex Navigation
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">If any of these sound familiar</p>
+				<h2>Signs it's time for a diagnosis</h2>
+			</div>
+			<ul class="situation-list">
+				{symptoms.map((s) => <li>{s}</li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="hub-answers section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">What Diagnosis surfaces</p>
+				<h2>Six dimensions, read together</h2>
+			</div>
+			<div class="answers-grid">
+				{dimensions.map((d, i) => (
+					<div class="answer-item">
+						<span class="answer-num">0{i + 1}</span>
+						<p>{d}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-tiers section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">How we work</p>
+				<h2>Start with a Diagnostic Session</h2>
+			</div>
+			<div class="scope-block">
+				<p class="scope-lead">
+					<strong>Diagnostic Session</strong> · 90 minutes · <strong>฿5,900</strong>
+				</p>
+				<p>
+					A working conversation to understand the real situation and context
+					of your organisation, before deciding whether — and how — to go deeper.
+				</p>
+				<p>
+					This time has real value, even without a written deliverable —
+					reading the situation correctly from the start is worth more
+					than guessing forward.
+				</p>
+			</div>
+
+			<div class="scope-next">
+				<p class="eyebrow">After the Diagnostic Session</p>
+				<h3>Possible next forms <span class="muted">(priced by scope)</span></h3>
+				<div class="scope-modes">
+					<div class="scope-mode">
+						<h4>Targeted Review</h4>
+						<p>
+							For one clearly located friction point — one team, one process,
+							one decision point. 1–2 sessions to read that point precisely
+							before the next move.
+						</p>
+					</div>
+					<div class="scope-mode">
+						<h4>Full Systems Read</h4>
+						<p>
+							For organisations that need the whole system read at once —
+							authority, responsibility, workflow, and decision logic connected.
+							3–6 sessions depending on size.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="hub-foot-cta">
+				<a href={bookHref} class="btn btn-primary btn-lg">
+					Book a Diagnostic Session — ฿5,900 →
+				</a>
+				<a href="/en/services/complex-navigation" class="link-arrow">See full Complex Navigation →</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-what-you-get section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Clarity before you pay</p>
+				<h2>What you take from a Diagnostic Session</h2>
+			</div>
+			<ul class="wyg-list">
+				{whatYouGet.map((w) => <li>{w}</li>)}
+			</ul>
+			<p class="wyg-foot">
+				You're still in charge of whether to go further —
+				the Diagnostic Session has standalone value even if you don't.
+			</p>
+		</div>
+	</section>
+
+	<section class="hub-not-for section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">Honest about fit</p>
+				<h2>Who this isn't for</h2>
+			</div>
+			<div class="not-for-grid">
+				{notFor.map((item) => (
+					<div class="not-for-item">
+						<h3>{item.title}</h3>
+						<p>{item.detail}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="hub-bridge section">
+		<div class="container hub-bridge-grid">
+			<div>
+				<p class="eyebrow">If the situation is already urgent</p>
+				<h3><a href="/en/services/crisis-navigation">Crisis Navigation →</a></h3>
+				<p>For when you need to decide today — not after diagnosis is complete.</p>
+			</div>
+			<div>
+				<p class="eyebrow">See the full picture</p>
+				<h3><a href="/en/services/complex-navigation">Complex Navigation →</a></h3>
+				<p>All services for complex, multi-layered situations.</p>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+.hub-hero { padding-top: 6rem; }
+.hero-badge-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.hero-badge-row .eyebrow { margin: 0; }
+.phase-badges { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.phase-badge {
+	display: inline-block;
+	padding: 0.25rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.phase-reading {
+	background: var(--accent-indigo-soft, #E8EBF5);
+	color: var(--accent-indigo-deep, #1E2A55);
+}
+.phase-translating {
+	background: transparent;
+	border: 1.5px solid var(--accent-amber, #C99845);
+	color: var(--accent-amber, #C99845);
+}
+.phase-action {
+	background: var(--accent-warm, #8B6A3E);
+	color: var(--paper, #FFFFFF);
+}
+.phase-arrow {
+	color: var(--text-muted);
+	font-size: 0.9rem;
+	font-weight: 400;
+}
+.hero-h1 { font-family: var(--font-serif); font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; margin-bottom: 1.5rem; }
+.hero-h1 em { font-style: italic; color: var(--accent-warm); }
+.hero-lede { font-size: 1.125rem; line-height: 1.7; max-width: 38rem; margin-bottom: 2rem; color: var(--text-muted); }
+.hero-cta-cluster { display: flex; gap: 1rem; flex-wrap: wrap; }
+.situation-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 42rem; }
+.situation-list li { padding: 1rem 1.25rem; border-left: 2px solid var(--accent-warm); background: var(--surface-soft); border-radius: 0 4px 4px 0; }
+
+.scope-block {
+	max-width: 42rem;
+	padding: 2rem;
+	border: 2px solid var(--accent-warm);
+	border-radius: 8px;
+	background: var(--surface);
+	line-height: 1.75;
+	margin-bottom: 2.5rem;
+}
+.scope-block p { margin: 0 0 1rem; }
+.scope-block p:last-child { margin-bottom: 0; }
+.scope-lead { font-size: 1.125rem; }
+.scope-lead strong { color: var(--text); }
+.scope-next { max-width: 42rem; margin-bottom: 2.5rem; }
+.scope-next h3 { font-family: var(--font-serif); font-size: 1.4rem; margin: 0.5rem 0 1.25rem; }
+.scope-next .muted { color: var(--text-muted); font-weight: 400; font-size: 0.95rem; }
+.scope-modes { display: grid; gap: 1.25rem; }
+.scope-mode { padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.scope-mode h4 { font-family: var(--font-serif); font-size: 1.15rem; margin: 0 0 0.5rem; }
+.scope-mode p { margin: 0; color: var(--text-muted); line-height: 1.65; }
+.hub-foot-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+.wyg-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 42rem; margin-bottom: 1.25rem; }
+.wyg-list li { padding: 1rem 1.25rem; border-left: 2px solid var(--accent-warm); background: var(--surface-soft); border-radius: 0 4px 4px 0; }
+.wyg-foot { max-width: 42rem; color: var(--text-muted); font-style: italic; }
+
+.hub-bridge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 2rem; }
+.hub-bridge h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: 0.5rem 0; }
+.hub-bridge h3 a { text-decoration: none; color: inherit; border-bottom: 2px solid var(--accent-warm); }
+
+.answers-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1.25rem;
+	max-width: 52rem;
+}
+.answer-item {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	padding: 1.25rem;
+	background: var(--surface-soft);
+	border-radius: 8px;
+}
+.answer-num {
+	font-family: var(--font-serif);
+	font-size: 1.5rem;
+	font-weight: 700;
+	color: var(--accent-warm);
+	opacity: 0.5;
+	line-height: 1;
+	flex-shrink: 0;
+}
+.answer-item p {
+	margin: 0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+
+.hub-not-for {
+	background: var(--surface-soft);
+}
+.not-for-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1.5rem;
+	max-width: 52rem;
+}
+.not-for-item {
+	padding: 1.5rem;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--surface);
+}
+.not-for-item h3 {
+	font-family: var(--font-serif);
+	font-size: 1.1rem;
+	margin-bottom: 0.5rem;
+	color: var(--text);
+}
+.not-for-item p {
+	font-size: 0.9rem;
+	color: var(--text-muted);
+	margin: 0;
+	line-height: 1.6;
+}
+</style>

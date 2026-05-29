@@ -9,11 +9,32 @@ export const SITE_DESCRIPTION = SITE_DESCRIPTION_TH;
 
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
 export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
-export const BOOKING_URL = "https://cal.com/parit/diagnostic";
 export const CONTACT_EMAIL = "parit.ritchai@gmail.com";
 
 export type SiteLang = "th" | "en";
 export const DEFAULT_LANG: SiteLang = "th";
+
+export type BookingServiceSlug =
+	| "quick-read"
+	| "life-decision-session"
+	| "deep-session"
+	| "business-clarity"
+	| "hybrid-intake"
+	| "systems-diagnosis"
+	| "crisis-navigation"
+	| "problem-clarity-sprint";
+
+export function bookingUrl(serviceSlug: BookingServiceSlug, lang: SiteLang = "th"): string {
+	const prefix = lang === "en" ? "/en" : "";
+	return `${prefix}/booking?service=${serviceSlug}`;
+}
+
+/**
+ * Legacy alias retained so the BOOKING_URL → bookingUrl() sweep can land
+ * incrementally. Defaults to the most common entry surface (services hub).
+ * Remove once every import site has migrated to bookingUrl().
+ */
+export const BOOKING_URL = "/services";
 
 export function localePath(lang: SiteLang, path: string) {
 	const normalised = path.startsWith("/") ? path : `/${path}`;
@@ -138,7 +159,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "th",
 		title: "Complex Navigation — นำทางสถานการณ์ซับซ้อนหรือวิกฤต | SE Ocean",
 		description:
-			"สำหรับคนที่ติดในระบบซับซ้อน หลายฝ่าย หนี้ คดี เอกสาร หรือเจอจุดเปลี่ยนที่ชีวิตกับธุรกิจแยกกันไม่ออก — Hybrid Intake ฿4,500 · Crisis Navigation · Systems Diagnosis",
+			"สำหรับคนที่ติดในระบบซับซ้อน หลายฝ่าย หนี้ คดี เอกสาร หรือเจอจุดเปลี่ยนที่ชีวิตกับธุรกิจแยกกันไม่ออก — Hybrid Intake ฿4,900 · Crisis Navigation · Systems Diagnosis",
 		priority: 0.9,
 		changefreq: "weekly",
 		alternate: "/en/services/complex-navigation",
@@ -168,7 +189,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "th",
 		title: "Life-Business Hybrid Coaching — Complex Navigation | SE Ocean",
 		description:
-			"สำหรับเจ้าของธุรกิจและคนที่ชีวิตกับธุรกิจแยกกันไม่ออก — Hybrid Intake Session ฿4,500 · Crisis Navigation · Strategic Advisory",
+			"สำหรับเจ้าของธุรกิจและคนที่ชีวิตกับธุรกิจแยกกันไม่ออก — Hybrid Intake Session ฿4,900 · Crisis Navigation · Strategic Advisory",
 		priority: 0.9,
 		changefreq: "monthly",
 		alternate: "/en/hybrid-coaching",
@@ -184,24 +205,24 @@ export const SEO_PAGES: SeoPage[] = [
 		alternate: "/en/problem-clarity-sprint",
 	},
 	{
-		path: "/diagnosis",
+		path: "/services/systems-diagnosis",
 		lang: "th",
-		title: "Systems Diagnosis — วินิจฉัยระบบ โครงสร้างและการตัดสินใจ | SE Ocean",
+		title: "Systems Diagnosis — อ่าน root cause ก่อนลงมือ | SE Ocean",
 		description:
-			"SE Ocean ตรวจวินิจฉัยระบบ อำนาจ ความรับผิดชอบ workflow และ decision flow ขององค์กร ก่อนลงทุนกับการเปลี่ยนแปลง",
-		priority: 0.82,
+			"เห็นว่าระบบติด แต่ไม่รู้อยู่ที่ไหน — SE Ocean อ่านระบบทั้งหมดเป็นภาพเดียว ก่อนจ้างคน ลงทุน tool หรือ restructure ใด ๆ เริ่ม Diagnostic Session ฿5,900 / 90 นาที",
+		priority: 0.85,
 		changefreq: "weekly",
-		alternate: "/en/diagnosis",
+		alternate: "/en/services/systems-diagnosis",
 	},
 	{
-		path: "/intervention",
+		path: "/services/crisis-navigation",
 		lang: "th",
-		title: "Structural Intervention — คลี่คลายโครงสร้าง Crisis Navigation | SE Ocean",
+		title: "Crisis Navigation — ตั้งหลักก่อน เดินต่อได้จริง | SE Ocean",
 		description:
-			"การแทรกแซงเชิงโครงสร้างสำหรับองค์กรที่ระบบไม่เสถียร Decision ถูก Block Authority โต้แย้ง — Triage และ Stabilise ก่อน redesign",
-		priority: 0.75,
-		changefreq: "monthly",
-		alternate: "/en/intervention",
+			"เมื่อระบบไม่ยอมเดิน การตัดสินใจค้าง หรือหลายวิกฤตเกิดพร้อมกัน — SE Ocean ตั้งหลักให้ระบบก่อน แล้วค่อยหาทางออกจริง เริ่ม Crisis Intake Session ฿6,900 / 90 นาที",
+		priority: 0.8,
+		changefreq: "weekly",
+		alternate: "/en/services/crisis-navigation",
 	},
 	{
 		path: "/about",
@@ -269,7 +290,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "en",
 		title: "Complex Navigation — Navigate complex or crisis situations | SE Ocean",
 		description:
-			"For people stuck in complex systems, multiple stakeholders, debt, legal, paperwork — or facing transitions where life and business won't separate. Hybrid Intake ฿4,500 · Crisis Navigation · Systems Diagnosis.",
+			"For people stuck in complex systems, multiple stakeholders, debt, legal, paperwork — or facing transitions where life and business won't separate. Hybrid Intake ฿4,900 · Crisis Navigation · Systems Diagnosis.",
 		priority: 0.88,
 		changefreq: "weekly",
 		alternate: "/services/complex-navigation",
@@ -299,7 +320,7 @@ export const SEO_PAGES: SeoPage[] = [
 		lang: "en",
 		title: "Life-Business Hybrid Coaching — Complex Navigation | SE Ocean",
 		description:
-			"For founders and people whose life and business won't separate — Hybrid Intake Session ฿4,500 · Crisis Navigation · Strategic Advisory",
+			"For founders and people whose life and business won't separate — Hybrid Intake Session ฿4,900 · Crisis Navigation · Strategic Advisory",
 		priority: 0.85,
 		changefreq: "monthly",
 		alternate: "/hybrid-coaching",
@@ -315,24 +336,24 @@ export const SEO_PAGES: SeoPage[] = [
 		alternate: "/problem-clarity-sprint",
 	},
 	{
-		path: "/en/diagnosis",
+		path: "/en/services/systems-diagnosis",
 		lang: "en",
-		title: "Systems Diagnosis — authority, responsibility, workflow | SE Ocean",
+		title: "Systems Diagnosis — read root cause before acting | SE Ocean",
 		description:
-			"SE Ocean examines authority, responsibility, workflow, and decision logic before organisations invest in the wrong fix.",
-		priority: 0.8,
+			"You can see the system is stuck. You don't know where. SE Ocean reads the whole system as one picture before you hire, invest, or restructure. From ฿5,900 / 90 min.",
+		priority: 0.82,
 		changefreq: "weekly",
-		alternate: "/diagnosis",
+		alternate: "/services/systems-diagnosis",
 	},
 	{
-		path: "/en/intervention",
+		path: "/en/services/crisis-navigation",
 		lang: "en",
-		title: "Structural Intervention — crisis navigation & stabilisation | SE Ocean",
+		title: "Crisis Navigation — stabilise first, then move forward | SE Ocean",
 		description:
-			"Focused structural intervention for unstable organisations — triage, stabilise, then redesign.",
-		priority: 0.72,
-		changefreq: "monthly",
-		alternate: "/intervention",
+			"When the system won't move, decisions are blocked, or multiple crises stack — SE Ocean stabilises first. Start with a Crisis Intake at ฿6,900 / 90 min.",
+		priority: 0.78,
+		changefreq: "weekly",
+		alternate: "/services/crisis-navigation",
 	},
 	{
 		path: "/en/about",
