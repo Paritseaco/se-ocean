@@ -1,0 +1,107 @@
+---
+import Base from "../layouts/Base.astro";
+import type { Practice, PracticeLang } from "../data/practices";
+import { practicePath } from "../data/practices";
+import { absoluteUrl } from "../lib/site";
+
+interface Props { practice: Practice; lang?: PracticeLang }
+const { practice, lang = "en" } = Astro.props;
+const isThai = lang === "th";
+const path = practicePath(practice.slug, lang);
+const applyPath = isThai ? `/th/apply?interest=${practice.slug}` : `/apply?interest=${practice.slug}`;
+const groupLabel = practice.group === "advisory"
+	? (isThai ? "Advisory & Diagnosis" : "Advisory & Diagnosis")
+	: practice.group === "architecture"
+		? (isThai ? "Systems Architecture" : "Systems Architecture")
+		: (isThai ? "Implementation Stewardship" : "Implementation Stewardship");
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: practice.name[lang],
+	url: absoluteUrl(path),
+	description: practice.summary[lang],
+	provider: { "@type": "Organization", name: "SE Ocean", url: absoluteUrl("/") },
+	areaServed: "Worldwide",
+};
+---
+<Base lang={lang} title={practice.name[lang]} description={practice.summary[lang]} structuredData={schema}>
+	<section class="practice-hero section">
+		<div class="container practice-hero-grid">
+			<div>
+				<p class="eyebrow">{groupLabel}</p>
+				<h1>{practice.name[lang]}</h1>
+				<p class="practice-lede">{practice.short[lang]}</p>
+				<div class="practice-actions">
+					<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? "ส่งบริบทเพื่อประเมินงาน" : "Apply to work together"}</a>
+					<a class="btn btn-secondary btn-lg" href={isThai ? "/th/method" : "/method"}>{isThai ? "ดูวิธีทำงาน" : "See the method"}</a>
+				</div>
+			</div>
+			<aside class="practice-meta">
+				<div><span>{isThai ? "ระยะเวลา" : "Duration"}</span><strong>{practice.duration[lang]}</strong></div>
+				{practice.price && <div><span>{isThai ? "ราคา" : "Price"}</span><strong>{practice.price[lang]}</strong></div>}
+				{practice.foundingPrice && <div><span>{isThai ? "Founding programme" : "Founding programme"}</span><strong>{practice.foundingPrice[lang]}</strong></div>}
+			</aside>
+		</div>
+	</section>
+
+	<section class="practice-statement section">
+		<div class="container statement-grid">
+			<p class="section-number">01</p>
+			<div><h2>{isThai ? "งานนี้มีไว้เพื่ออะไร" : "What this engagement is for"}</h2><p>{practice.summary[lang]}</p></div>
+		</div>
+	</section>
+
+	<section class="practice-details section">
+		<div class="container details-grid">
+			<div class="detail-block">
+				<p class="section-number">02</p>
+				<h2>{isThai ? "เหมาะเมื่อ" : "Use this when"}</h2>
+				<ul>{practice.fit[lang].map((item) => <li>{item}</li>)}</ul>
+			</div>
+			<div class="detail-block">
+				<p class="section-number">03</p>
+				<h2>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</h2>
+				<ul>{practice.deliverables[lang].map((item) => <li>{item}</li>)}</ul>
+			</div>
+		</div>
+	</section>
+
+	{practice.principles && (
+		<section class="boundaries section"><div class="container statement-grid"><p class="section-number">04</p><div><h2>{isThai ? "สิ่งที่เราไม่รับทำ" : "What this practice does not sell"}</h2><ul>{practice.principles[lang].map((item) => <li>{item}</li>)}</ul></div></div></section>
+	)}
+
+	<section class="practice-cta section">
+		<div class="container cta-grid">
+			<div><h2>{isThai ? "เริ่มจากบริบทจริง ไม่ใช่ brief ที่สมบูรณ์แบบ" : "Start with the real context, not a perfect brief."}</h2><p>{isThai ? "ทุกคนส่งข้อมูลได้ เราประเมิน fit, scope และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ" : "Anyone may apply. We review fit, scope, and the right starting point within three business days."}</p></div>
+			<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? "ส่งบริบท" : "Apply"} <span aria-hidden="true">→</span></a>
+		</div>
+	</section>
+</Base>
+<style>
+.practice-hero { padding-top: clamp(4.5rem, 9vw, 8rem); border-bottom: 1px solid var(--line); }
+.practice-hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(17rem, .55fr); gap: clamp(3rem, 8vw, 7rem); align-items: end; }
+h1 { max-width: 54rem; font-size: clamp(3rem, 7vw, 5.8rem); line-height: .97; }
+.practice-lede { max-width: 44rem; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.18rem; line-height: 1.65; }
+.practice-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.practice-meta { border-top: 1px solid var(--ink-2); }
+.practice-meta div { display: grid; gap: .35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.practice-meta span { color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+.practice-meta strong { font-size: .95rem; font-weight: 500; }
+.practice-statement { background: var(--paper-2); }
+.statement-grid { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2rem; }
+.section-number { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .75rem; }
+.statement-grid h2, .detail-block h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.statement-grid div > p { max-width: 56rem; margin-top: 1rem; color: var(--ink-2); font-size: 1.15rem; line-height: 1.8; }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 9vw, 8rem); }
+.detail-block { border-top: 1px solid var(--ink-2); padding-top: 1rem; }
+.detail-block h2 { margin-top: 2rem; }
+ul { display: grid; gap: 0; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+li { position: relative; padding: .9rem 0 .9rem 1.25rem; border-top: 1px solid var(--line); color: var(--ink-2); }
+li::before { position: absolute; top: 1.55rem; left: 0; width: 5px; height: 5px; background: var(--accent-amber); content: ""; }
+.boundaries { background: var(--paper-2); }
+.practice-cta { border-top: 1px solid var(--line); }
+.cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
+.cta-grid h2 { max-width: 50rem; font-size: clamp(2rem, 4vw, 3.4rem); }
+.cta-grid p { max-width: 44rem; margin-top: 1rem; color: var(--ink-2); }
+@media (max-width: 760px) { .practice-hero-grid, .details-grid, .cta-grid { grid-template-columns: 1fr; } .statement-grid { grid-template-columns: 2rem 1fr; } h1 { font-size: clamp(2.6rem, 13vw, 4.4rem); } }
+</style>

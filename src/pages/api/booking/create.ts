@@ -1,7 +1,7 @@
 /**
  * POST /api/booking/create
  *
- * Creates a new booking with status `pending_payment`.
+ * Creates a private booking request with status `pending_invoice`.
  *
  * Body (JSON):
  *   service    string  — service slug (required)
@@ -143,7 +143,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 					  (ref, service_slug, service_name, price_thb, duration_min,
 					   slot_start_utc, slot_end_utc, customer_name, customer_email,
 					   customer_phone, language, notes, status, created_at)
-					VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_payment', ?)
+					VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_invoice', ?)
 				`)
 				.bind(
 					ref, service, cfg.name, cfg.price, cfg.duration,
@@ -169,7 +169,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		const bkkTime   = bkk.toISOString().replace("T", " ").substring(0, 16) + " (BKK)";
 
 		const text = [
-			`📅 New booking — pending payment`,
+			`New private scheduling request — pending invoice`,
 			`Ref: ${ref}`,
 			`Service: ${cfg.name} · ฿${cfg.price.toLocaleString()}`,
 			`Slot: ${bkkTime}`,

@@ -1,0 +1,69 @@
+import type { APIRoute } from "astro";
+import { INQUIRY_TABLE_SQL, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
+
+const RATE_LIMIT = 4;
+const RATE_WINDOW = 3600;
+const ALLOWED_INTERESTS = new Set([
+	"system-clarity-review", "strategic-systems", "founder-pattern",
+	"decision-operating-system-diagnostic", "operating-model-workflow-architecture",
+	"ai-workflow-architecture", "search-discovery-systems", "implementation-stewardship", "not-sure",
+	"learning-capability-building",
+]);
+
+const clean = (value: unknown, max: number) => String(value ?? "").trim().slice(0, max);
+const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+
+export const POST: APIRoute = async ({ request, locals }) => {
+	let body: Record<string, unknown>;
+	try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
+
+	const data = {
+		name: clean(body.name, 160), email: clean(body.email, 320), organization: clean(body.organization, 200),
+		role: clean(body.role, 160), website: clean(body.website, 300), country: clean(body.country, 100),
+		timezone: clean(body.timezone, 100), team_size: clean(body.team_size, 50), interest: clean(body.interest, 100),
+		situation: clean(body.situation, 3000), tried: clean(body.tried, 2000), decision_owner: clean(body.decision_owner, 1000),
+		desired_outcome: clean(body.desired_outcome, 2000), timeline: clean(body.timeline, 100), budget: clean(body.budget, 100),
+		language: clean(body.language, 2) === "th" ? "th" : "en",
+	};
+	if (!data.name || !data.email || !data.situation || !data.desired_outcome) return json({ error: "required_fields" }, 400);
+	if (!data.email.includes("@") || data.email.includes(" ")) return json({ error: "invalid_email" }, 400);
+	if (!ALLOWED_INTERESTS.has(data.interest)) data.interest = "not-sure";
+
+	const env = (((locals as unknown) as Record<string, unknown>).runtime ?? {}) as Record<string, unknown>;
+	const kv = env.SESSION as { get(k: string): Promise<string | null>; put(k: string, v: string, o: { expirationTtl: number }): Promise<void> } | undefined;
+	const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+	if (kv) {
+		const key = `inq_rate_${ip}`;
+		const count = Number.parseInt((await kv.get(key)) ?? "0", 10);
+		if (count >= RATE_LIMIT) return json({ error: "rate_limited" }, 429);
+		await kv.put(key, String(count + 1), { expirationTtl: RATE_WINDOW });
+	}
+
+	const ref = inquiryRef();
+	const createdAt = new Date().toISOString();
+	const db = getInquiryDb(locals);
+	if (!db) return json({ error: "database_unavailable" }, 503);
+	try {
+		await db.prepare(INQUIRY_TABLE_SQL).run();
+		await db.prepare(`INSERT INTO engagement_inquiries
+			(ref,name,email,organization,role,website,country,timezone,team_size,interest,situation,tried,decision_owner,desired_outcome,timeline,budget,language,status,created_at)
+			VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new',?)`)
+			.bind(ref, data.name, data.email, data.organization || null, data.role || null, data.website || null,
+				data.country || null, data.timezone || null, data.team_size || null, data.interest, data.situation,
+				data.tried || null, data.decision_owner || null, data.desired_outcome, data.timeline || null,
+				data.budget || null, data.language, createdAt).run();
+	} catch (error) {
+		console.error("Inquiry DB error", error);
+		return json({ error: "database_error" }, 503);
+	}
+
+	const token = env.TELEGRAM_BOT_TOKEN as string | undefined;
+	const chatId = env.TELEGRAM_CHAT_ID as string | undefined;
+	if (token && chatId) {
+		const message = [`New SE Ocean inquiry`, `Ref: ${ref}`, `Name: ${data.name}`, `Email: ${data.email}`,
+			data.organization ? `Organization: ${data.organization}` : "", `Interest: ${data.interest}`,
+			`Language: ${data.language}`, `Situation: ${data.situation.slice(0, 700)}`].filter(Boolean).join("\n");
+		fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chatId, text: message }) }).catch(() => {});
+	}
+	return json({ ok: true, ref }, 201);
+};

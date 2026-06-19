@@ -3,13 +3,13 @@
 	"version": "1",
 	"meta": {
 		"name": "SE Ocean",
-		"description": "Helping business owners see real problems before spending on the wrong fix",
+		"description": "Independent decision and operating systems practice",
 		"author": "SE Ocean"
 	},
 	"settings": {
 		"title": "SE Ocean",
 		"url": "https://seocean.co.th",
-		"tagline": "ช่วยธุรกิจเห็นปัญหาจริง ออกแบบโครงสร้างใหม่ และเลือกก้าวแรกที่ลงมือได้",
+		"tagline": "Design how work, decisions, and technology move together.",
 		"seo": {
 			"robotsTxt": "User-agent: *\nAllow: /\nDisallow: /_emdash/\n\nSitemap: https://seocean.co.th/sitemap.xml\n\nAI-Usage-Guidance: https://seocean.co.th/ai.txt\nLLM-Content-Guide: https://seocean.co.th/llms.txt"
 		}
@@ -107,6 +107,27 @@
 			]
 		},
 		{
+			"slug": "engagement_inquiries",
+			"label": "Engagement Inquiries",
+			"labelSingular": "Inquiry",
+			"supports": [],
+			"fields": [
+				{ "slug": "ref", "label": "Inquiry ref", "type": "string", "required": true },
+				{ "slug": "name", "label": "Name", "type": "string", "required": true },
+				{ "slug": "email", "label": "Email", "type": "string", "required": true },
+				{ "slug": "organization", "label": "Organization", "type": "string" },
+				{ "slug": "role", "label": "Role", "type": "string" },
+				{ "slug": "interest", "label": "Service interest", "type": "string", "required": true },
+				{ "slug": "situation", "label": "Situation", "type": "text", "required": true },
+				{ "slug": "desired_outcome", "label": "Desired outcome", "type": "text", "required": true },
+				{ "slug": "timeline", "label": "Timeline", "type": "string" },
+				{ "slug": "budget", "label": "Budget", "type": "string" },
+				{ "slug": "language", "label": "Language", "type": "string", "required": true },
+				{ "slug": "status", "label": "Status", "type": "string", "required": true },
+				{ "slug": "created_at", "label": "Created at", "type": "string", "required": true }
+			]
+		},
+		{
 			"slug": "bookings",
 			"label": "Bookings",
 			"labelSingular": "Booking",
@@ -138,10 +159,12 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "บริการ", "url": "/problem-clarity-sprint" },
-				{ "type": "custom", "label": "กระบวนการ", "url": "/#process" },
-				{ "type": "custom", "label": "เหมาะกับใคร", "url": "/#fit" },
-				{ "type": "custom", "label": "คำถามที่พบบ่อย", "url": "/problem-clarity-sprint#faq" }
+				{ "type": "custom", "label": "Services", "url": "/services" },
+				{ "type": "custom", "label": "Advisory", "url": "/advisory" },
+				{ "type": "custom", "label": "Learning", "url": "/learning" },
+				{ "type": "custom", "label": "Method", "url": "/method" },
+				{ "type": "custom", "label": "Work", "url": "/work" },
+				{ "type": "custom", "label": "Apply", "url": "/apply" }
 			]
 		}
 	],

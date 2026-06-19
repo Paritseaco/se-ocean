@@ -49,10 +49,15 @@ const examples = [
 	<section class="hc-hero section">
 		<div class="container">
 			<div class="hero-anatomy">
-				<p class="eyebrow eyebrow-indigo">
-					<span class="eyebrow-sq" aria-hidden="true"></span>
-					Life-Business Hybrid Coaching
-				</p>
+				<div class="hero-badge-row">
+					<p class="eyebrow eyebrow-indigo">
+						<span class="eyebrow-sq" aria-hidden="true"></span>
+						Life-Business Hybrid Coaching
+					</p>
+					<div class="phase-badges" aria-label="Reading">
+						<span class="phase-badge phase-reading">Reading</span>
+					</div>
+				</div>
 				<h1 class="hero-h1">
 					เมื่อชีวิตและงาน<br />
 					<em>แยกจากกันไม่ออก</em>
@@ -137,7 +142,7 @@ const examples = [
 				<li class="hc-flow-step">
 					<span class="hc-step-num">01</span>
 					<div>
-						<h3>Intake Session 60 นาที</h3>
+						<h3>Intake Session 90 นาที</h3>
 						<p>
 							อ่านสถานการณ์จริง — ทั้งมิติชีวิตและธุรกิจ — เพื่อเข้าใจว่าอะไรกำลังเกิดขึ้นจริงๆ
 							และจุดที่สองส่วนนี้ตัดกันอยู่ตรงไหน
@@ -223,6 +228,11 @@ const examples = [
 </Base>
 
 <style>
+	.hero-badge-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+	.hero-badge-row .eyebrow { margin: 0; }
+	.phase-badges { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+	.phase-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+	.phase-reading { background: var(--accent-indigo-soft, #E8EBF5); color: var(--accent-indigo-deep, #1E2A55); }
 	.hc-hero {
 		background: var(--paper);
 		padding-top: clamp(3.5rem, 7vw, 6rem);

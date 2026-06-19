@@ -1,20 +1,37 @@
-# Trailing-slash normalisation
-/diagnosis/                   /diagnosis                    301
-/automation/                  /automation                   301
-/transformation/              /transformation               301
-/performance/                 /performance                  301
-/intervention/                /intervention                 301
-/services/                    /services                     301
-/contact/                     /contact                      301
+# English is now the root language. Specific legacy offers precede the catch-all.
+/en/services/life-decision /advisory/founder-pattern 301
+/en/services/business-clarity /services/system-clarity-review 301
+/en/services/complex-navigation /advisory/strategic-systems 301
+/en/services/systems-diagnosis /services/decision-operating-system-diagnostic 301
+/en/services/crisis-navigation /advisory/strategic-systems 301
+/en/reading /advisory/founder-pattern 301
+/en/hybrid-coaching /advisory/founder-pattern 301
+/en/problem-clarity-sprint /services/decision-operating-system-diagnostic 301
+/en/automation /services/ai-workflow-architecture 301
+/en/transformation /services/operating-model-workflow-architecture 301
+/en/performance /services/operating-model-workflow-architecture 301
+/en/intervention /advisory/strategic-systems 301
+/en/contact /apply 301
+/en/approach /method 301
+/en / 301
+# Legacy Thai commercial routes
+/services/life-decision /th/advisory/founder-pattern 301
+/services/business-clarity /th/services/system-clarity-review 301
+/services/complex-navigation /th/advisory/strategic-systems 301
+/services/systems-diagnosis /th/services/decision-operating-system-diagnostic 301
+/services/crisis-navigation /th/advisory/strategic-systems 301
+/reading /th/advisory/founder-pattern 301
+/hybrid-coaching /th/advisory/founder-pattern 301
+/problem-clarity-sprint /th/services/decision-operating-system-diagnostic 301
+/diagnosis /th/services/decision-operating-system-diagnostic 301
+/transformation /th/services/operating-model-workflow-architecture 301
+/performance /th/services/operating-model-workflow-architecture 301
+/automation /th/services/ai-workflow-architecture 301
+/intervention /th/advisory/strategic-systems 301
+/contact /th/apply 301
+/start /th/services 301
+/single-decision-authority /th/about 301
+/approach /method 301
 
-# v2 restructure: legacy pages folded into new architecture
-/start                        /services                     301
-/start/                       /services                     301
-/single-decision-authority    /about                        301
-/single-decision-authority/   /about                        301
-/en/single-decision-authority /en/about                     301
-/en/single-decision-authority/ /en/about                    301
-
-# /approach has no Thai page
-/approach                     /en/approach                  301
-/approach/                    /en/approach                  301
+# Generic English-prefix migration runs after every exact legacy rule.
+/en/* /:splat 301

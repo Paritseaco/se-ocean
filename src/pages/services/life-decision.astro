@@ -86,7 +86,12 @@ const notFor = [
 >
 	<section class="hub-hero section">
 		<div class="container">
-			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Strategic Life Navigation</p>
+			<div class="hero-badge-row">
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Strategic Life Navigation</p>
+				<div class="phase-badges" aria-label="Reading">
+					<span class="phase-badge phase-reading">Reading</span>
+				</div>
+			</div>
 			<h1 class="hero-h1">
 				ช่วยคนที่กำลังตัดสินใจเรื่องใหญ่ในชีวิต<br />
 				<em>ให้เห็น pattern ชัดขึ้น และเดินต่อได้จริง</em>
@@ -193,6 +198,11 @@ const notFor = [
 
 <style>
 .hub-hero { padding-top: 6rem; }
+.hero-badge-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.hero-badge-row .eyebrow { margin: 0; }
+.phase-badges { display: inline-flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.phase-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.phase-reading { background: var(--accent-indigo-soft, #E8EBF5); color: var(--accent-indigo-deep, #1E2A55); }
 .hero-h1 { font-family: var(--font-serif); font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.1; margin-bottom: 1.5rem; }
 .hero-h1 em { font-style: italic; color: var(--accent-warm); }
 .hero-lede { font-size: 1.125rem; line-height: 1.7; max-width: 38rem; margin-bottom: 2rem; color: var(--text-muted); }

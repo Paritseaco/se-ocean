@@ -1,0 +1,101 @@
+---
+import Base from "../layouts/Base.astro";
+import StructuralDiagram from "./StructuralDiagram.astro";
+import { practices, practicePath, type PracticeLang } from "../data/practices";
+interface Props { lang?: PracticeLang }
+const { lang = "en" } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const groups = [
+	{ key: "advisory", name: isThai ? "Advisory & Diagnosis" : "Advisory & Diagnosis", desc: isThai ? "ระบุปัญหาจริงและช่วยผู้นำตัดสินใจในสถานการณ์ที่ข้ามหลายระบบ" : "Surface the real problem and support decisions that cross several systems." },
+	{ key: "architecture", name: isThai ? "Systems Architecture" : "Systems Architecture", desc: isThai ? "ออกแบบ operating model, workflow, data, search และ human-AI boundaries" : "Design operating models, workflows, data, search, and human-AI boundaries." },
+	{ key: "stewardship", name: isThai ? "Implementation Stewardship" : "Implementation Stewardship", desc: isThai ? "รักษาความสอดคล้องของแบบ ขณะที่ specialist สร้างระบบจริง" : "Hold design integrity while specialists build the working system." },
+];
+const friction = isThai
+	? [["อำนาจตัดสินใจ", "สิทธิ์ตัดสินใจไม่ชัด หรือมีอยู่แค่ทางการ"], ["การส่งต่องาน", "งานสูญหาย ล่าช้า หรือย้อนกลับระหว่างทีมและเครื่องมือ"], ["ภาระมนุษย์", "คนต้องจำ เฝ้า และประคองระบบเกินกำลังจริง"], ["Technology governance", "เครื่องมือเพิ่มเร็วกว่า owner, standard และ lifecycle"]]
+	: [["Decision authority", "Authority is unclear, informal, or separated from accountability."], ["Workflow handoffs", "Transitions between teams and tools create delay, loss, and rework."], ["Human load", "People remember, monitor, and compensate beyond realistic capacity."], ["Technology governance", "Tools multiply faster than ownership, standards, and lifecycle discipline."]];
+---
+<Base lang={lang} title={isThai ? "SE Ocean — ระบบการตัดสินใจและการทำงาน" : "SE Ocean — Decision & Operating Systems Practice"} description={isThai ? "ออกแบบให้งาน การตัดสินใจ และเทคโนโลยีเดินไปด้วยกัน" : "Design how work, decisions, and technology move together."}>
+	<section class="home-hero section">
+		<div class="container home-hero-grid">
+			<div class="hero-copy">
+				<h1>{isThai ? <>ออกแบบให้งาน<br />การตัดสินใจ และเทคโนโลยี<br />เดินไปด้วยกัน</> : <>Design how work,<br />decisions, and technology<br />move together.</>}</h1>
+				<p>{isThai ? "SE Ocean วินิจฉัยแรงเสียดทานเชิงโครงสร้าง ออกแบบระบบการทำงาน และกำกับ specialist implementation โดยไม่มองคนเป็นชิ้นส่วนหรือมองเทคโนโลยีเป็นคำตอบในตัวเอง" : "SE Ocean diagnoses structural friction, designs operating systems, and stewards specialist implementation without treating people as components or technology as the answer."}</p>
+				<div class="hero-actions"><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{isThai ? "ส่งบริบทเพื่อร่วมงาน" : "Apply to work together"}</a><a class="btn btn-secondary btn-lg" href={`${prefix}/services`}>{isThai ? "ดูบริการ" : "Explore services"}</a></div>
+			</div>
+			<StructuralDiagram lang={lang} />
+		</div>
+	</section>
+
+	<section class="friction-band"><div class="container friction-grid">{friction.map(([title, body], index) => <article><span>0{index + 1}</span><h2>{title}</h2><p>{body}</p></article>)}</div></section>
+
+	<section class="practices-section section"><div class="container">
+		<div class="section-heading"><p class="eyebrow">{isThai ? "ขอบเขตการทำงาน" : "The practice"}</p><h2>{isThai ? "ตั้งแต่ระบุปัญหา ไปจนถึงระบบที่ใช้ได้จริง" : "From a problem that cannot be named to a system that can be operated."}</h2></div>
+		<div class="practice-columns">{groups.map((group, index) => <article><span class="group-num">0{index + 1}</span><h3>{group.name}</h3><p>{group.desc}</p><div class="group-links">{practices.filter((item) => item.group === group.key).map((item) => <a href={practicePath(item.slug, lang)}><span>{item.name[lang]}</span>{item.price && <small>{item.price[lang]}</small>}<b aria-hidden="true">→</b></a>)}</div></article>)}</div>
+	</div></section>
+
+	<section class="method-band section"><div class="container"><div class="method-head"><p class="eyebrow">{isThai ? "วิธีทำงาน" : "Method"}</p><h2>{isThai ? "ความเข้าใจต้องเดินไปถึงโครงสร้างที่นำไปใช้ได้" : "Insight must travel all the way into an operable structure."}</h2></div><ol>{[isThai ? "วินิจฉัย" : "Diagnose", isThai ? "ออกแบบ" : "Design", isThai ? "วางสถาปัตยกรรม" : "Architect", isThai ? "กำกับการสร้าง" : "Steward", isThai ? "ให้คำปรึกษาต่อเนื่อง" : "Advise"].map((step, index) => <li><span>0{index + 1}</span><strong>{step}</strong></li>)}</ol><a href={`${prefix}/method`}>{isThai ? "ดูวิธีทำงานทั้งหมด" : "See the complete method"} →</a></div></section>
+
+	<section class="learning-band section"><div class="container learning-grid"><div><p class="eyebrow">Learning & Capability Building</p><h2>{isThai ? "ระบบที่ดีต้องไม่จบลงพร้อมที่ปรึกษา" : "A sound system should not leave with the advisor."}</h2></div><div><p>{isThai ? "Executive briefing, applied workshop และ capability programme ช่วยให้ทีมอ่านระบบ ตัดสินใจ และถือ architecture ต่อได้ด้วยตัวเอง" : "Executive briefings, applied workshops, and capability programmes help teams read systems, make decisions, and carry the architecture forward themselves."}</p><a href={`${prefix}/learning`}>{isThai ? "ดูรูปแบบงานเรียนรู้" : "Explore learning formats"} →</a></div></div></section>
+
+	<section class="work-section section"><div class="container"><p class="eyebrow">{isThai ? "Selected work" : "Selected work"}</p><div class="work-list"><a href={`${prefix}/work#agensea`}><span>01</span><h2>AgenSea</h2><p>{isThai ? "Prototype ด้าน structural transparency และ trust infrastructure" : "Structural transparency and trust infrastructure prototype"}</p><em>{isThai ? "Prototype" : "Prototype"}</em></a><a href={`${prefix}/work#farm-fun`}><span>02</span><h2>Farm Fun Village Organic</h2><p>{isThai ? "Innovation, growth และ operating-system advisory" : "Innovation, growth, and operating-system advisory"}</p></a><a href={`${prefix}/work#search`}><span>03</span><h2>Search & Growth Systems</h2><p>{isThai ? "Enterprise search, information architecture และ digital growth" : "Enterprise search, information architecture, and digital growth"}</p></a></div></div></section>
+
+	<section class="founder-band section"><div class="container founder-grid"><div><p class="eyebrow">Founder</p><h2>Parit Ritchai</h2><p class="founder-title">{isThai ? "Founder & Executive Director, SE Ocean · Creator, Paritsea" : "Founder & Executive Director, SE Ocean · Creator, Paritsea"}</p></div><div><p>{isThai ? "Parit ทำงานตรงจุดที่ระบบ การตัดสินใจ เทคโนโลยี และประสบการณ์มนุษย์หยุดสอดคล้องกัน โดยใช้ฐานจาก enterprise search, digital growth, product logic, organizational systems และ AI-assisted prototyping" : "Parit works where systems, decisions, technology, and human experience stop aligning, drawing on enterprise search, digital growth, product logic, organizational systems, and AI-assisted prototyping."}</p><a href={`${prefix}/about`}>{isThai ? "เกี่ยวกับ Parit และ SE Ocean" : "About Parit and SE Ocean"} →</a></div></div></section>
+
+	<section class="home-cta section"><div class="container"><h2>{isThai ? "พร้อมออกแบบวิธีที่องค์กรของคุณทำงานหรือยัง" : "Ready to design how your organization works?"}</h2><p>{isThai ? "เล่าสิ่งที่กำลังเกิด สิ่งที่ลองมาแล้ว และระบบหรือการตัดสินใจที่ต้องเปลี่ยน" : "Tell us what is happening, what has already been tried, and what decision or system needs to change."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{isThai ? "ส่งบริบท" : "Apply to work together"} →</a></div></section>
+</Base>
+<style>
+.home-hero { padding-top: clamp(4rem, 8vw, 7rem); border-bottom: 1px solid var(--line); }
+.home-hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
+h1 { font-size: clamp(3rem, 6.5vw, 5.6rem); line-height: .95; }
+.hero-copy > p { max-width: 43rem; margin-top: 1.6rem; color: var(--ink-2); font-size: 1.1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+.friction-band { border-bottom: 1px solid var(--line); }
+.friction-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.friction-grid article { min-height: 13rem; padding: 2rem 1.4rem; border-left: 1px solid var(--line); }
+.friction-grid article:last-child { border-right: 1px solid var(--line); }
+.friction-grid span, .group-num { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
+.friction-grid h2 { margin-top: 1rem; font-size: 1.2rem; }
+.friction-grid p { margin-top: .75rem; color: var(--ink-2); font-size: .86rem; }
+.section-heading { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; margin-bottom: 3.5rem; }
+.section-heading h2, .method-head h2 { max-width: 54rem; font-size: clamp(2.1rem, 4vw, 3.5rem); line-height: 1.08; }
+.practice-columns { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink-2); }
+.practice-columns > article { padding: 1.2rem 2rem 0; border-left: 1px solid var(--line); }
+.practice-columns > article:first-child { border-left: 0; padding-left: 0; }
+.practice-columns h3 { margin-top: 1.5rem; font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
+.practice-columns article > p { min-height: 7rem; margin-top: .8rem; color: var(--ink-2); }
+.group-links { border-top: 1px solid var(--line); }
+.group-links a { display: grid; grid-template-columns: 1fr auto auto; gap: .8rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--line); font-size: .83rem; text-decoration: none; }
+.group-links small { color: var(--accent-indigo); }
+.group-links b { font-weight: 400; }
+.method-band { background: var(--paper-2); }
+.method-head { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; }
+.method-band ol { display: grid; grid-template-columns: repeat(5, 1fr); margin: 4rem 0 2rem; padding: 0; border-top: 1px solid var(--ink-2); list-style: none; }
+.method-band li { display: grid; gap: 1rem; padding: 1.25rem 1rem; border-left: 1px solid var(--line); }
+.method-band li:first-child { border-left: 0; }
+.method-band li span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
+.method-band li strong { font-size: .9rem; font-weight: 500; }
+.method-band a { color: var(--accent-indigo); text-decoration: none; }
+.work-list { border-top: 1px solid var(--ink-2); }
+.learning-band { border-bottom: 1px solid var(--line); }
+.learning-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 8vw, 7rem); }
+.learning-grid h2 { max-width: 42rem; font-size: clamp(2.3rem, 5vw, 4rem); line-height: 1.03; }
+.learning-grid > div:last-child { display: grid; align-content: start; gap: 1.5rem; color: var(--ink-2); font-size: 1.06rem; }
+.learning-grid a { color: var(--accent-indigo); font-size: .9rem; text-decoration: none; }
+.work-list a { display: grid; grid-template-columns: 3rem 1fr 1.3fr auto; gap: 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.work-list a > span { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .7rem; }
+.work-list h2 { font-size: 1.45rem; }
+.work-list p { color: var(--ink-2); font-size: .88rem; }
+.work-list em { color: var(--accent-warm); font-size: .72rem; font-style: normal; }
+.founder-band { background: var(--paper-2); }
+.founder-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 9vw, 8rem); }
+.founder-grid h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.founder-title { margin-top: .75rem; color: var(--accent-indigo); font-size: .85rem; }
+.founder-grid > div:last-child { display: grid; align-content: start; gap: 1.5rem; color: var(--ink-2); font-size: 1.08rem; }
+.founder-grid a { color: var(--accent-indigo); font-size: .9rem; text-decoration: none; }
+.home-cta { border-top: 1px solid var(--line); }
+.home-cta h2 { max-width: 54rem; font-size: clamp(2.4rem, 5vw, 4.4rem); line-height: 1.02; }
+.home-cta p { max-width: 44rem; margin: 1rem 0 2rem; color: var(--ink-2); }
+@media (max-width: 850px) { .home-hero-grid, .section-heading, .method-head, .founder-grid, .learning-grid { grid-template-columns: 1fr; } .friction-grid { grid-template-columns: 1fr 1fr; } .practice-columns { grid-template-columns: 1fr; } .practice-columns > article { padding: 2rem 0; border-left: 0; border-bottom: 1px solid var(--line); } .practice-columns article > p { min-height: auto; } .method-band ol { grid-template-columns: 1fr; } .method-band li { border-left: 0; border-bottom: 1px solid var(--line); } .work-list a { grid-template-columns: 2rem 1fr; } .work-list p { grid-column: 2; } }
+@media (max-width: 520px) { .friction-grid { grid-template-columns: 1fr; } .friction-grid article { min-height: auto; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); } h1 { font-size: clamp(2.7rem, 14vw, 4rem); } }
+</style>

@@ -1,0 +1,49 @@
+---
+import Base from "../layouts/Base.astro";
+import { practices, practicePath, type PracticeLang } from "../data/practices";
+interface Props { lang?: PracticeLang; advisoryOnly?: boolean }
+const { lang = "en", advisoryOnly = false } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const visible = advisoryOnly ? practices.filter((p) => p.group === "advisory") : practices;
+const groups = advisoryOnly ? ["advisory"] : ["advisory", "architecture", "stewardship"];
+const groupNames: Record<string, string> = {
+	advisory: isThai ? "Advisory & Diagnosis" : "Advisory & Diagnosis",
+	architecture: isThai ? "Systems Architecture" : "Systems Architecture",
+	stewardship: isThai ? "Implementation Stewardship" : "Implementation Stewardship",
+};
+---
+<Base lang={lang} title={advisoryOnly ? (isThai ? "ที่ปรึกษา" : "Advisory") : (isThai ? "บริการ" : "Services")} description={advisoryOnly ? (isThai ? "บริการที่ปรึกษาแบบ public, indexed และ application-based" : "Public, indexed, application-based strategic systems advisory.") : (isThai ? "วินิจฉัย ออกแบบ และกำกับระบบการตัดสินใจและการทำงาน" : "Diagnosis, architecture, and implementation stewardship for decision and operating systems.")}>
+	<section class="hub-hero section"><div class="container"><h1>{advisoryOnly ? (isThai ? <>มุมมองอิสระ<br />สำหรับการตัดสินใจที่ข้ามหลายระบบ</> : <>Independent judgment<br />for decisions that cross systems.</>) : (isThai ? <>จากปัญหาที่ยังเรียกชื่อไม่ได้<br />ไปสู่ระบบที่นำไปใช้ได้จริง</> : <>From a problem that cannot be named<br />to a system that can be operated.</>)}</h1><p>{advisoryOnly ? (isThai ? "หน้าบริการที่ปรึกษาทุกหน้าค้นพบได้สาธารณะ ทุกคนส่งบริบทได้ และทุกเคสได้รับการประเมินจาก fit, scope และจุดเริ่มต้นที่เหมาะสม ไม่ใช่จากการแนะนำส่วนตัว" : "Every advisory service is publicly discoverable. Anyone may apply, and every case is reviewed for fit, scope, and the right starting point rather than personal access.") : (isThai ? "SE Ocean รับผิดชอบตั้งแต่การวินิจฉัย การออกแบบ architecture ไปจนถึงการรักษาความสอดคล้องระหว่าง implementation" : "SE Ocean holds the work from diagnosis and architecture through the integrity of specialist implementation.")}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{isThai ? "ส่งบริบท" : "Apply to work together"}</a></div></section>
+	{groups.map((group, groupIndex) => <section class="service-group section"><div class="container"><header><span>0{groupIndex + 1}</span><h2>{groupNames[group]}</h2></header><div class="service-list">{visible.filter((item) => item.group === group).map((item) => <a href={practicePath(item.slug, lang)}><div><h3>{item.name[lang]}</h3><p>{item.short[lang]}</p></div><aside><span>{item.duration[lang]}</span>{item.price && <strong>{item.price[lang]}</strong>}<b aria-hidden="true">→</b></aside></a>)}</div></div></section>)}
+	{!advisoryOnly && <section class="learning-strip section"><div class="container learning-strip-grid"><div><span>04</span><p class="eyebrow">Learning & Capability Building</p><h2>{isThai ? "สร้างทีมที่ใช้กรอบคิดกับระบบจริงได้" : "Build a team that can use the thinking on real systems."}</h2></div><div><p>{isThai ? "Executive briefing, applied workshop และ capability programme เปลี่ยนงาน advisory กับ architecture ให้เป็นความสามารถภายใน ไม่ใช่ training catalogue" : "Executive briefings, applied workshops, and capability programmes turn advisory and architecture into internal capability, not a training catalogue."}</p><a href={`${prefix}/learning`}>{isThai ? "ดูรูปแบบงานเรียนรู้" : "Explore learning formats"} →</a></div></div></section>}
+	<section class="hub-cta section"><div class="container"><h2>{isThai ? "ไม่แน่ใจว่าควรเริ่มตรงไหน" : "Not sure where the work should begin?"}</h2><p>{isThai ? "เริ่มด้วย System Clarity Review หรือส่งบริบทให้เราประเมินก่อน" : "Start with a System Clarity Review or send context for an initial fit assessment."}</p><div><a class="btn btn-primary btn-lg" href={`${prefix}/services/system-clarity-review`}>System Clarity Review</a><a class="btn btn-secondary btn-lg" href={`${prefix}/apply`}>{isThai ? "ส่งบริบท" : "Apply"}</a></div></div></section>
+</Base>
+<style>
+.hub-hero { padding-top: clamp(5rem, 10vw, 8rem); border-bottom: 1px solid var(--line); }
+.hub-hero h1 { max-width: 64rem; font-size: clamp(3rem, 7vw, 6rem); line-height: .96; }
+.hub-hero p { max-width: 48rem; margin: 1.75rem 0 2rem; color: var(--ink-2); font-size: 1.15rem; }
+.service-group:nth-of-type(odd) { background: var(--paper-2); }
+.service-group header { display: grid; grid-template-columns: 6rem 1fr; align-items: baseline; margin-bottom: 2.5rem; }
+.service-group header span { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .72rem; }
+.service-group h2 { font-size: clamp(2rem, 4vw, 3.5rem); }
+.service-list { border-top: 1px solid var(--ink-2); }
+.service-list > a { display: grid; grid-template-columns: 1fr minmax(14rem, .4fr); gap: 2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.service-list h3 { font-size: 1.45rem; }
+.service-list p { max-width: 44rem; margin-top: .45rem; color: var(--ink-2); font-size: .92rem; }
+.service-list aside { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; align-items: center; }
+.service-list aside span { color: var(--ink-3); font-size: .76rem; }
+.service-list aside strong { grid-row: 2; color: var(--accent-indigo); font-size: .82rem; font-weight: 500; }
+.service-list aside b { grid-column: 2; grid-row: 1 / span 2; font-weight: 400; }
+.hub-cta { border-top: 1px solid var(--line); }
+.learning-strip { background: var(--paper-2); border-top: 1px solid var(--line); }
+.learning-strip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 8vw, 7rem); }
+.learning-strip span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
+.learning-strip h2 { max-width: 40rem; margin-top: 1rem; font-size: clamp(2rem, 4vw, 3.4rem); }
+.learning-strip-grid > div:last-child { display: grid; align-content: start; gap: 1.5rem; color: var(--ink-2); font-size: 1.05rem; }
+.learning-strip a { color: var(--accent-indigo); font-size: .9rem; text-decoration: none; }
+.hub-cta h2 { font-size: clamp(2.3rem, 5vw, 4rem); }
+.hub-cta p { margin: 1rem 0 2rem; color: var(--ink-2); }
+.hub-cta div div { display: flex; flex-wrap: wrap; gap: .75rem; }
+@media (max-width: 700px) { .service-group header { grid-template-columns: 2rem 1fr; } .service-list > a, .learning-strip-grid { grid-template-columns: 1fr; } }
+</style>

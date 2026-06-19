@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { practices, type PracticeLang } from "../data/practices";
+interface Props { lang?: PracticeLang }
+const { lang = "en" } = Astro.props; const th = lang === "th";
+const initialInterest = Astro.url.searchParams.get("interest") ?? "not-sure";
+---
+<Base lang={lang} title={th ? "ส่งบริบทเพื่อร่วมงาน" : "Apply to work with SE Ocean"} description={th ? "ส่งสิ่งที่กำลังเกิด สิ่งที่ลองมาแล้ว และระบบหรือการตัดสินใจที่ต้องเปลี่ยน" : "Tell us what is happening, what has already been tried, and what decision or system needs to change."}>
+<section class="apply-hero section"><div class="container"><h1>{th ? <>เล่าสิ่งที่กำลังเกิด<br />เราเริ่มจากบริบทจริง</> : <>Tell us what is happening.<br />We start from the real context.</>}</h1><p>{th ? "ทุกคนส่งข้อมูลได้ ไม่ต้องมี referral และไม่ต้องเตรียม brief ที่สมบูรณ์ เราตรวจ fit, scope, conflict และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ" : "Anyone may apply. No referral or perfect brief is required. We review fit, scope, conflicts, and the right starting point within three business days."}</p></div></section>
+<section class="apply-body section"><div class="container apply-grid"><aside><p class="eyebrow">{th ? "หลังส่งข้อมูล" : "After you apply"}</p><ol><li><span>01</span>{th ? "เราอ่านบริบทและประเมินว่า SE Ocean เหมาะกับโจทย์หรือไม่" : "We review whether SE Ocean is a fit for the problem."}</li><li><span>02</span>{th ? "ผลลัพธ์อาจเป็น accepted, clarification needed, referred out หรือ declined" : "The result may be accepted, clarification needed, referred out, or declined."}</li><li><span>03</span>{th ? "ถ้าเหมาะกับ System Clarity Review เราจะส่ง private scheduling link" : "If a System Clarity Review is appropriate, we send a private scheduling link."}</li></ol></aside>
+<form id="inquiry-form" class="inquiry-form" data-lang={lang}>
+	<input type="hidden" name="language" value={lang} />
+	<div class="two"><label>{th ? "ชื่อ" : "Name"}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? "อีเมล" : "Email"}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
+	<div class="two"><label>{th ? "องค์กร / ธุรกิจ" : "Organization / business"}<input name="organization" maxlength="200" /></label><label>{th ? "บทบาท" : "Role"}<input name="role" maxlength="160" /></label></div>
+	<div class="two"><label>Website<input name="website" type="url" maxlength="300" /></label><label>{th ? "ประเทศ / เขตเวลา" : "Country / timezone"}<input name="country_timezone" maxlength="180" /></label></div>
+	<div class="two"><label>{th ? "ขนาดทีม" : "Team size"}<select name="team_size"><option value="">—</option><option>Solo</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label><label>{th ? "สนใจเริ่มจาก" : "Area of interest"}<select name="interest"><option value="not-sure">{th ? "ยังไม่แน่ใจ" : "Not sure"}</option>{practices.map((item) => <option value={item.slug} selected={initialInterest === item.slug}>{item.name[lang]}</option>)}<option value="learning-capability-building" selected={initialInterest === "learning-capability-building"}>Learning & Capability Building</option></select></label></div>
+	<label>{th ? "สิ่งที่กำลังเกิดขึ้นซ้ำ หรือระบบที่กำลังติด" : "What keeps happening, or where is the system stuck?"}<textarea name="situation" rows="6" maxlength="3000" required></textarea></label>
+	<label>{th ? "คุณลองแก้อะไรมาแล้ว" : "What have you already tried?"}<textarea name="tried" rows="4" maxlength="2000"></textarea></label>
+	<label>{th ? "ตอนนี้ใครมีอำนาจตัดสินใจ และใครรับผลเมื่อการตัดสินใจไม่ชัด" : "Who currently decides, and who carries the consequence when decisions are unclear?"}<textarea name="decision_owner" rows="4" maxlength="1000"></textarea></label>
+	<label>{th ? "อะไรควรเปลี่ยนอย่างสังเกตได้ หากงานนี้สำเร็จ" : "What should be observably different if this work succeeds?"}<textarea name="desired_outcome" rows="4" maxlength="2000" required></textarea></label>
+	<div class="two"><label>{th ? "กรอบเวลา" : "Timeline"}<select name="timeline"><option value="">—</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label><label>{th ? "งบประมาณ professional fee" : "Professional-fee budget"}<select name="budget"><option value="">—</option><option>Under USD 1,000 / THB 35K</option><option>USD 1K-5K / THB 35K-175K</option><option>USD 5K-15K / THB 175K-525K</option><option>USD 15K+ / THB 525K+</option></select></label></div>
+	<p id="form-error" class="form-error" role="alert"></p><button class="btn btn-primary btn-lg" type="submit">{th ? "ส่งบริบท" : "Submit context"} →</button>
+</form></div></section>
+<script is:inline>
+const form = document.getElementById("inquiry-form");
+form?.addEventListener("submit", async (event) => {
+	event.preventDefault();
+	const button = form.querySelector("button[type=submit]"); const error = document.getElementById("form-error");
+	button.disabled = true; error.textContent = "";
+	const fd = new FormData(form); const countryTimezone = String(fd.get("country_timezone") || "");
+	const body = Object.fromEntries(fd.entries()); body.country = countryTimezone; body.timezone = countryTimezone;
+	try { const response = await fetch("/api/inquiries", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "submit_failed"); const lang = form.dataset.lang; location.href = `${lang === "th" ? "/th" : ""}/apply/thanks?ref=${encodeURIComponent(result.ref)}`; }
+	catch { error.textContent = form.dataset.lang === "th" ? "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึงเรา" : "Submission failed. Please try again or contact us by email."; button.disabled = false; }
+});
+</script>
+</Base>
+<style>.apply-hero{padding-top:clamp(5rem,10vw,8rem);border-bottom:1px solid var(--line)}.apply-hero h1{font-size:clamp(3rem,7vw,6rem);line-height:.96}.apply-hero p{max-width:50rem;margin-top:1.5rem;color:var(--ink-2);font-size:1.12rem}.apply-grid{display:grid;grid-template-columns:.65fr 1.35fr;gap:clamp(3rem,8vw,7rem);align-items:start}.apply-grid aside{position:sticky;top:6rem}.apply-grid ol{margin:0;padding:0;list-style:none;border-top:1px solid var(--ink-2)}.apply-grid li{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:.88rem}.apply-grid li span{color:var(--accent-indigo);font-family:var(--font-mono);font-size:.68rem}.inquiry-form{display:grid;gap:1.25rem}.inquiry-form label{display:grid;gap:.5rem;color:var(--ink-2);font-size:.82rem}.inquiry-form input,.inquiry-form textarea,.inquiry-form select{width:100%;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--paper-pure);padding:.8rem .9rem;color:var(--ink-1);font:inherit}.inquiry-form textarea{resize:vertical}.inquiry-form input:focus,.inquiry-form textarea:focus,.inquiry-form select:focus{outline:2px solid var(--accent-indigo-soft);border-color:var(--accent-indigo)}.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.inquiry-form button{justify-self:start}.inquiry-form button:disabled{opacity:.6}.form-error{color:var(--crit);font-size:.85rem}@media(max-width:760px){.apply-grid,.two{grid-template-columns:1fr}.apply-grid aside{position:static}}</style>

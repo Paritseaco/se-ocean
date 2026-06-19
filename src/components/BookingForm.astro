@@ -25,12 +25,12 @@ export interface Props {
 	lang?: SiteLang;
 }
 
-const { service, lang = "th" } = Astro.props;
+const { service, lang = "en" } = Astro.props;
 const isThai = lang === "th";
 
 const cfg = SERVICE_CONFIG[service];
 const serviceName     = isThai ? (cfg?.nameTh ?? service) : (cfg?.name ?? service);
-const priceDisplay    = cfg ? `฿${cfg.price.toLocaleString()}` : "";
+const priceDisplay    = cfg ? (isThai ? `THB ${cfg.price.toLocaleString()}` : `USD ${(cfg.priceUsd ?? 750).toLocaleString()}`) : "";
 const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"}` : "";
 ---
 
@@ -153,7 +153,7 @@ const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"
 	</div>
 </div>
 
-<script define:vars={{ lang, service }}>
+<script is:inline define:vars={{ lang, service }}>
 // ────────────────────────────────────────────────────────────────────────────
 // Slot picker + booking form client logic.
 // Security: zero innerHTML writes — all mutations via textContent / DOM APIs.
@@ -226,20 +226,18 @@ let selectedDay = null;
 const fromDate = getBangkokDateStr(0);
 const toDate   = getBangkokDateStr(13);
 
-function fetchAvailability() {
-	return fetch(
+async function fetchAvailability() {
+	const response = await fetch(
 		`/api/booking/availability?service=${encodeURIComponent(service)}&from=${fromDate}&to=${toDate}`
-	)
-		.then(r => r.json())
-		.then(data => {
-			allSlots   = data.slots ?? [];
-			slotsByDay = {};
-			for (const slot of allSlots) {
-				const dk = utcToBkkDateStr(slot.slot_start_utc);
-				if (!slotsByDay[dk]) slotsByDay[dk] = [];
-				slotsByDay[dk].push(slot);
-			}
-		});
+	);
+	const data = await response.json();
+	allSlots   = data.slots ?? [];
+	slotsByDay = {};
+	for (const slot of allSlots) {
+		const dk = utcToBkkDateStr(slot.slot_start_utc);
+		if (!slotsByDay[dk]) slotsByDay[dk] = [];
+		slotsByDay[dk].push(slot);
+	}
 }
 
 fetchAvailability()
@@ -434,9 +432,9 @@ form?.addEventListener("submit", async (e) => {
 			return;
 		}
 
-		window.location.href = lang === "en"
-			? `/en/booking/${data.ref}/pay`
-			: `/booking/${data.ref}/pay`;
+		window.location.href = lang === "th"
+			? `/th/booking/${data.ref}/confirmation`
+			: `/booking/${data.ref}/confirmation`;
 
 	} catch {
 		if (formErr) formErr.textContent = lang === "th"

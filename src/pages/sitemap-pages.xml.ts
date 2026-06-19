@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { GET as canonicalSitemap } from "./sitemap.xml";
+import { buildSitemapResponse } from "../lib/sitemap-response";
 
 /**
  * Backward-compatibility alias for the canonical /sitemap.xml.
@@ -12,4 +12,4 @@ import { GET as canonicalSitemap } from "./sitemap.xml";
  * Submit /sitemap.xml going forward — this file exists only to avoid
  * 404s on previously-known sitemap references.
  */
-export const GET: APIRoute = (ctx) => canonicalSitemap(ctx);
+export const GET: APIRoute = () => buildSitemapResponse();

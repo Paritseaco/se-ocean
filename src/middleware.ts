@@ -1,42 +1,55 @@
 import { defineMiddleware } from "astro:middleware";
+import { buildSitemapResponse } from "./lib/sitemap-response";
 
-export const onRequest = defineMiddleware(async (_context, next) => {
-	const response = await next();
+const legacy: Record<string, string> = {
+	"/services/life-decision": "/th/advisory/founder-pattern",
+	"/services/business-clarity": "/th/services/system-clarity-review",
+	"/services/complex-navigation": "/th/advisory/strategic-systems",
+	"/services/systems-diagnosis": "/th/services/decision-operating-system-diagnostic",
+	"/services/crisis-navigation": "/th/advisory/strategic-systems",
+	"/reading": "/th/advisory/founder-pattern",
+	"/hybrid-coaching": "/th/advisory/founder-pattern",
+	"/problem-clarity-sprint": "/th/services/decision-operating-system-diagnostic",
+	"/diagnosis": "/th/services/decision-operating-system-diagnostic",
+	"/transformation": "/th/services/operating-model-workflow-architecture",
+	"/performance": "/th/services/operating-model-workflow-architecture",
+	"/automation": "/th/services/ai-workflow-architecture",
+	"/intervention": "/th/advisory/strategic-systems",
+	"/contact": "/th/apply",
+	"/start": "/th/services",
+	"/single-decision-authority": "/th/about",
+	"/approach": "/method",
+};
 
-	// Early-bail on non-redirect responses (2xx, 4xx, 5xx).
-	// CRITICAL: never call response.headers.get() on a successful response
-	// since some response wrappers (Astro 6 streaming) throw on header access.
-	if (
-		!response ||
-		response.status < 300 ||
-		response.status >= 400
-	) {
-		return response;
+const englishLegacy: Record<string, string> = {
+	"/en": "/",
+	"/en/services/life-decision": "/advisory/founder-pattern",
+	"/en/services/business-clarity": "/services/system-clarity-review",
+	"/en/services/complex-navigation": "/advisory/strategic-systems",
+	"/en/services/systems-diagnosis": "/services/decision-operating-system-diagnostic",
+	"/en/services/crisis-navigation": "/advisory/strategic-systems",
+	"/en/reading": "/advisory/founder-pattern",
+	"/en/hybrid-coaching": "/advisory/founder-pattern",
+	"/en/problem-clarity-sprint": "/services/decision-operating-system-diagnostic",
+	"/en/diagnosis": "/services/decision-operating-system-diagnostic",
+	"/en/transformation": "/services/operating-model-workflow-architecture",
+	"/en/performance": "/services/operating-model-workflow-architecture",
+	"/en/automation": "/services/ai-workflow-architecture",
+	"/en/intervention": "/advisory/strategic-systems",
+	"/en/contact": "/apply",
+	"/en/approach": "/method",
+};
+
+export const onRequest = defineMiddleware(async ({ request, redirect }, next) => {
+	const url = new URL(request.url);
+	if (url.hostname === "se-ocean.weareinfinite.cloud") {
+		return redirect(`https://seocean.co.th${url.pathname}${url.search}`, 301);
 	}
-
-	const location = response.headers.get("location");
-	if (!location) return response;
-
-	const requestUrl = new URL(_context.request.url);
-	const sourcePath = requestUrl.pathname.replace(/\/$/, "") || "/";
-
-	let redirectPath: string;
-	try {
-		const u = new URL(location, requestUrl.origin);
-		redirectPath = u.pathname.replace(/\/$/, "") || "/";
-	} catch {
-		return response;
-	}
-
-	const sourceIsThai = sourcePath !== "/en" && !sourcePath.startsWith("/en/");
-	const redirectIsEn = redirectPath === "/en" || redirectPath.startsWith("/en/");
-	if (!sourceIsThai || !redirectIsEn) return response;
-
-	// Allow only specific TH → EN redirects
-	if (sourcePath === "/approach" && redirectPath === "/en/approach") {
-		return response;
-	}
-
-	// Block any other TH → EN redirect: rewrite back to original TH path
-	return _context.rewrite(`${sourcePath}${requestUrl.search}`);
+	const path = url.pathname !== "/" ? url.pathname.replace(/\/$/, "") : "/";
+	if (path === "/sitemap.xml") return buildSitemapResponse();
+	const target = englishLegacy[path] ?? legacy[path] ?? (
+		path.startsWith("/en/") ? path.replace(/^\/en/, "") : undefined
+	);
+	if (target && target !== path) return redirect(`${target}${url.search}`, 301);
+	return next();
 });

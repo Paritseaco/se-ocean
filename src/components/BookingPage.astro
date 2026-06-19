@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingForm from "./BookingForm.astro";
+import { SERVICE_CONFIG } from "../lib/booking-service";
+import type { BookingServiceSlug, SiteLang } from "../lib/site";
+interface Props { lang?: SiteLang }
+const { lang = "en" } = Astro.props; const th = lang === "th";
+const serviceParam = Astro.url.searchParams.get("service") ?? "";
+const validService = serviceParam in SERVICE_CONFIG ? serviceParam as BookingServiceSlug : null;
+const cfg = validService ? SERVICE_CONFIG[validService] : null;
+---
+<Base lang={lang} title={cfg ? `${th ? "จอง" : "Book"} ${th ? cfg.nameTh : cfg.name}` : (th ? "Private booking" : "Private booking")} description="Private scheduling link" robots="noindex,nofollow">
+<section class="booking section"><div class="container booking-grid"><div><p class="eyebrow">{th ? "Private scheduling" : "Private scheduling"}</p><h1>{cfg ? (th ? cfg.nameTh : cfg.name) : (th ? "ลิงก์นี้ไม่พร้อมใช้งาน" : "This link is not available")}</h1>{cfg && <><p>{th ? `THB ${cfg.price.toLocaleString()} · ${cfg.duration} นาที` : `USD ${(cfg.priceUsd ?? 750).toLocaleString()} · ${cfg.duration} minutes`}</p><ol><li>{th ? "เลือกวันและเวลา" : "Choose a date and time"}</li><li>{th ? "กรอกข้อมูลติดต่อ" : "Enter your contact details"}</li><li>{th ? "SE Ocean ส่ง invoice และยืนยันนัดทางอีเมล" : "SE Ocean sends the invoice and confirms by email"}</li></ol></>}</div>{validService && <div class="form-shell"><BookingForm service={validService} lang={lang} /></div>}</div></section>
+</Base>
+<style>.booking{min-height:70vh}.booking-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(3rem,8vw,7rem);align-items:start}.booking h1{font-size:clamp(2.2rem,5vw,4rem)}.booking p:not(.eyebrow){margin-top:1rem;color:var(--ink-2)}.booking ol{margin-top:2rem;padding-left:1.2rem;color:var(--ink-2)}.form-shell{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--paper-pure);padding:clamp(1.25rem,4vw,2.5rem)}@media(max-width:780px){.booking-grid{grid-template-columns:1fr}}</style>

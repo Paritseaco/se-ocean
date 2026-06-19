@@ -28,17 +28,17 @@ export type ServiceConfig = {
 	nameTh: string;
 	duration: number; // minutes
 	price: number;    // THB
+	priceUsd?: number;
 };
 
 export const SERVICE_CONFIG: Record<string, ServiceConfig> = {
-	"quick-read":             { name: "Quick Read",               nameTh: "Quick Read",               duration: 60, price: 200   },
-	"life-decision-session":  { name: "Life Decision Session",    nameTh: "Life Decision Session",    duration: 60, price: 990   },
-	"deep-session":           { name: "Deep Session",             nameTh: "Deep Session",             duration: 90, price: 1500  },
-	"business-clarity":       { name: "Business Clarity Session", nameTh: "Business Clarity Session", duration: 90, price: 4900  },
-	"hybrid-intake":          { name: "Hybrid Intake",            nameTh: "Hybrid Intake",            duration: 90, price: 4900  },
-	"systems-diagnosis":      { name: "Diagnostic Session",       nameTh: "Diagnostic Session",       duration: 90, price: 5900  },
-	"crisis-navigation":      { name: "Crisis Intake",            nameTh: "Crisis Intake",            duration: 90, price: 6900  },
-	"problem-clarity-sprint": { name: "Problem Clarity Sprint",   nameTh: "Problem Clarity Sprint",   duration: 90, price: 25000 },
+	"system-clarity-review": {
+		name: "System Clarity Review",
+		nameTh: "System Clarity Review",
+		duration: 90,
+		price: 25000,
+		priceUsd: 750,
+	},
 };
 
 export type BookingRow = {
