@@ -1,6 +1,6 @@
 # SE Ocean UX Audit 2026
 
-Status: corrective audit implemented; post-fix browser screenshots pending because browser targets are blocked in this session
+Status: corrective audit implemented and verified in browser on 21 June 2026
 
 Visual reference: `reference-systems-atlas.png`
 
@@ -57,7 +57,8 @@ Correction: mobile gutters are now 16px, section spacing is reduced at phone wid
 
 - Improved: navigation, form labels, service prices, situation descriptions, and footer links no longer rely on 13px text.
 - Improved: earlier responsive collapse reduces text compression and horizontal scanning.
-- Still requires browser verification: keyboard focus order, dropdown disclosure behaviour, zoom at 200%, and actual mobile text wrapping. Source-level focus states and overflow containment are implemented.
+- Verified: mobile navigation disclosure, native form validation focus, zoom at 200%, mobile text wrapping, and document overflow across the active route set.
+- Residual risk: a full assistive-technology screen-reader audit was outside this visual QA pass.
 
 ## Direction
 
@@ -89,9 +90,16 @@ The public form requires only name, email, country, a situation category, and on
 - English remains the root language; Thai uses `/th`.
 - Canonical and reciprocal page-level hreflang are present.
 - The sitemap includes reciprocal English/Thai/x-default annotations.
-- CMS articles are included dynamically with content-derived last modification dates.
+- CMS articles are language-filtered and included dynamically with content-derived last modification dates.
+- English Blog/Insights live at root; Thai Blog/Insights and the five existing Thai articles live under `/th`.
+- Article hreflang is reciprocal only when a translated article slug exists; untranslated Thai articles do not advertise a nonexistent English page.
 - Booking, payment, confirmation, and thank-you routes remain noindex.
 
-## Verification Limitation
+## Verification, 21 June 2026
 
-The in-app browser security policy rejected both the deployed Worker URL and the local URL during this run. The preview smoke test was also prevented from opening Cloudflare's inspector port `9229`. Build, type, seed-schema, source, and diff checks passed, but desktop/mobile screenshot comparison and interaction capture require a browser session that permits the local target.
+- Playwright captured 44 routes at 1440x1024, 390x844, and effective 200% zoom. Contact sheets are stored as `03-desktop-qa-contact-sheet.jpg`, `04-mobile-qa-contact-sheet.jpg`, and `05-zoom-200-qa-contact-sheet.jpg`.
+- All tested layouts had zero horizontal document overflow and no unexpected console errors.
+- Mobile navigation, What We Solve disclosure, native required-field validation, mocked successful application submission, lazy founder-image loading, and private/error states passed.
+- Typecheck, production build, seed validation, and the expanded smoke suite passed.
+- CMS route caching was verified locally with `X-Astro-Cache: MISS` followed by `HIT` on both language indexes and article detail.
+- Production verification is recorded after the deployment from this audit is live.

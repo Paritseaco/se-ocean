@@ -91,6 +91,8 @@
 			"labelSingular": "Article",
 			"supports": ["drafts", "revisions", "seo"],
 			"fields": [
+				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
+				{ "slug": "translation_slug", "label": "Translated article slug", "type": "string" },
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
 				{ "slug": "seo_title", "label": "SEO Title (≤60 chars)", "type": "string" },
 				{ "slug": "description", "label": "Meta Description (≤160 chars)", "type": "text", "required": true },

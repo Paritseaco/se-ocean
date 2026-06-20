@@ -1,5 +1,8 @@
 import { defineMiddleware } from "astro:middleware";
 import { buildSitemapResponse } from "./lib/sitemap-response";
+import { articles as staticArticles } from "./data/articles";
+
+const legacyThaiArticleSlugs = new Set(staticArticles.map((article) => article.slug));
 
 const legacy: Record<string, string> = {
 	"/services/life-decision": "/th/advisory/founder-pattern",
@@ -47,6 +50,10 @@ export const onRequest = defineMiddleware(async ({ request, redirect }, next) =>
 	}
 	const path = url.pathname !== "/" ? url.pathname.replace(/\/$/, "") : "/";
 	if (path === "/sitemap.xml") return buildSitemapResponse();
+	const legacyArticleSlug = path.match(/^\/blog\/([^/]+)$/)?.[1];
+	if (legacyArticleSlug && legacyThaiArticleSlugs.has(legacyArticleSlug)) {
+		return redirect(`/th/blog/${legacyArticleSlug}${url.search}`, 301);
+	}
 	const target = englishLegacy[path] ?? legacy[path] ?? (
 		path.startsWith("/en/") ? path.replace(/^\/en/, "") : undefined
 	);

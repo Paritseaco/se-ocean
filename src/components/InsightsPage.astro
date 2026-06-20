@@ -1,12 +1,13 @@
 ---
 import Base from "../layouts/Base.astro";
 import type { PracticeLang } from "../data/practices";
-import { getAllArticles } from "../lib/articles";
-interface Props { lang?: PracticeLang }
-const { lang = "en" } = Astro.props; const th = lang === "th"; const articles = await getAllArticles();
+import type { UnifiedArticle } from "../lib/articles";
+interface Props { lang?: PracticeLang; articles: UnifiedArticle[] }
+const { lang = "en", articles } = Astro.props; const th = lang === "th";
+const prefix = th ? "/th" : "";
 ---
 <Base lang={lang} title={th ? "บทความและมุมมอง" : "Insights"} description={th ? "บทวิเคราะห์ด้านระบบ การตัดสินใจ AI workflow search และ structural coherence" : "Analysis on decision systems, operating models, AI workflows, search, growth, and structural coherence."}>
 <section class="insights-hero section"><div class="container"><h1>{th ? <>การมองให้ชัด<br />ก่อนสร้างคำตอบ</> : <>See the system clearly<br />before prescribing an answer.</>}</h1><p>{th ? "งานเขียนที่ใช้ตั้งชื่อแรงตึงเชิงโครงสร้างและทดสอบวิธีคิดกับสถานการณ์จริง" : "Writing that names structural tensions and tests the method against real operating situations."}</p></div></section>
-<section class="articles section"><div class="container article-list">{articles.map((article, index) => <a href={`/blog/${article.slug}`}><span>{String(index + 1).padStart(2,"0")}</span><div><p>{article.kicker}</p><h2>{article.title}</h2><small>{article.excerpt}</small></div><b>→</b></a>)}</div></section>
+<section class="articles section"><div class="container article-list">{articles.length === 0 ? <div class="empty-state"><h2>{th ? "ยังไม่มีบทความภาษาไทย" : "English insights are in preparation."}</h2><p>{th ? "บทความที่เผยแพร่จะปรากฏที่นี่" : "Published English analysis will appear here."}</p></div> : articles.map((article, index) => <a href={`${prefix}/blog/${article.slug}`}><span>{String(index + 1).padStart(2,"0")}</span><div><p>{article.kicker}</p><h2>{article.title}</h2><small>{article.excerpt}</small></div><b>→</b></a>)}</div></section>
 </Base>
 <style>.insights-hero{padding-block:5rem;border-bottom:1px solid var(--line)}.insights-hero h1{max-width:54rem;font-size:3.25rem;line-height:1.08}.insights-hero p{max-width:44rem;margin-top:1.5rem;color:var(--ink-2);font-size:1.05rem}.article-list{border-top:1px solid var(--ink-2)}.article-list>a{display:grid;grid-template-columns:3rem 1fr auto;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--line);text-decoration:none}.article-list>a>span{color:var(--accent-indigo);font-family:var(--font-mono);font-size:.7rem}.article-list p{color:var(--accent-warm);font-size:.72rem}.article-list h2{margin-top:.35rem;font-size:1.4rem}.article-list small{display:block;max-width:52rem;margin-top:.4rem;color:var(--ink-2);font-size:.88rem}.article-list b{font-weight:400}@media(max-width:600px){.article-list>a{grid-template-columns:2rem 1fr}.article-list b{display:none}}</style>

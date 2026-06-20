@@ -1,9 +1,10 @@
 import { getEmDashCollection } from "emdash";
 import {
 	articles as staticArticles,
-	articlesBySlug as staticArticlesBySlug,
 	type Article,
 } from "../data/articles";
+import type { CacheHint } from "emdash";
+import type { SiteLang } from "./site";
 
 /**
  * Unified article source.
@@ -24,7 +25,16 @@ import {
 
 export type ArticleSource = "cms" | "static";
 
-export type UnifiedArticle = Article & { source: ArticleSource };
+export type UnifiedArticle = Article & {
+	source: ArticleSource;
+	language: SiteLang;
+	translationSlug?: string;
+};
+
+export interface ArticleCollectionResult {
+	articles: UnifiedArticle[];
+	cacheHint: CacheHint;
+}
 
 /**
  * Shape of a CMS article as stored in EmDash. Only fields we read here.
@@ -44,6 +54,8 @@ interface CmsArticleData {
 	updated_at?: string;
 	summary?: string;
 	body?: string;
+	language?: string;
+	translation_slug?: string;
 }
 
 /**
@@ -72,10 +84,10 @@ function adaptCmsArticle(
 		seoTitle: data.seo_title || data.title,
 		description: data.description,
 		excerpt: data.excerpt || data.description,
-		kicker: data.kicker || "บทความ",
+		kicker: data.kicker || (data.language === "en" ? "Insight" : "บทความ"),
 		publishedAt: data.published_at,
 		updatedAt: data.updated_at || data.published_at,
-		readingTime: data.reading_time || "5 นาที",
+		readingTime: data.reading_time || (data.language === "en" ? "5 min" : "5 นาที"),
 		targetKeyword: data.target_keyword || "",
 		secondaryKeywords: [],
 		image: data.image || "/og-image.png",
@@ -89,6 +101,8 @@ function adaptCmsArticle(
 		],
 		faqs: [],
 		source: "cms",
+		language: data.language === "en" ? "en" : "th",
+		translationSlug: data.translation_slug || undefined,
 	};
 }
 
@@ -96,12 +110,14 @@ function adaptCmsArticle(
  * Get all articles, CMS first then static.
  * CMS entries with matching slug override static.
  */
-export async function getAllArticles(): Promise<UnifiedArticle[]> {
+export async function getAllArticles(lang?: SiteLang): Promise<ArticleCollectionResult> {
 	let cmsArticles: UnifiedArticle[] = [];
+	let cacheHint: CacheHint = {};
 	try {
 		const result = await getEmDashCollection("articles", {
 			orderBy: { published_at: "desc" },
 		});
+		cacheHint = result.cacheHint;
 		cmsArticles = result.entries
 			.map((entry) =>
 				adaptCmsArticle(entry.id, entry.data as CmsArticleData),
@@ -112,15 +128,18 @@ export async function getAllArticles(): Promise<UnifiedArticle[]> {
 		cmsArticles = [];
 	}
 
-	const cmsSlugs = new Set(cmsArticles.map((a) => a.slug));
+	const cmsKeys = new Set(cmsArticles.map((article) => `${article.language}:${article.slug}`));
 	const staticOnly: UnifiedArticle[] = staticArticles
-		.filter((a) => !cmsSlugs.has(a.slug))
-		.map((a) => ({ ...a, source: "static" as const }));
+		.filter((article) => !cmsKeys.has(`th:${article.slug}`))
+		.map((a) => ({ ...a, source: "static" as const, language: "th" as const }));
 
 	const merged = [...cmsArticles, ...staticOnly];
 	// Sort by publishedAt desc (newest first).
 	merged.sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
-	return merged;
+	return {
+		articles: lang ? merged.filter((article) => article.language === lang) : merged,
+		cacheHint,
+	};
 }
 
 /**
@@ -129,17 +148,17 @@ export async function getAllArticles(): Promise<UnifiedArticle[]> {
  */
 export async function getArticleBySlug(
 	slug: string,
-): Promise<UnifiedArticle | null> {
-	try {
-		const result = await getEmDashCollection("articles", {});
-		const entry = result.entries.find((e) => e.id === slug);
-		if (entry) {
-			const adapted = adaptCmsArticle(entry.id, entry.data as CmsArticleData);
-			if (adapted) return adapted;
-		}
-	} catch {
-		// fallthrough to static
-	}
-	const fallback = staticArticlesBySlug[slug];
-	return fallback ? { ...fallback, source: "static" } : null;
+	lang: SiteLang,
+): Promise<{ article: UnifiedArticle | null; articles: UnifiedArticle[]; cacheHint: CacheHint }> {
+	const result = await getAllArticles();
+	const sameLanguage = result.articles.filter((article) => article.language === lang);
+	const matched = sameLanguage.find((article) => article.slug === slug) ?? null;
+	const hasTranslation = matched?.translationSlug && result.articles.some((article) =>
+		article.language !== lang && article.slug === matched.translationSlug
+	);
+	return {
+		article: matched && !hasTranslation ? { ...matched, translationSlug: undefined } : matched,
+		articles: sameLanguage,
+		cacheHint: result.cacheHint,
+	};
 }

@@ -1,5 +1,4 @@
 ---
-import { getSiteSettings } from "emdash";
 import { EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import {
@@ -25,6 +24,7 @@ interface Props {
 	structuredData?: Record<string, any> | Record<string, any>[];
 	lang?: SiteLang;
 	robots?: string;
+	languageAlternatePath?: string | null;
 }
 
 const pathname = Astro.url.pathname;
@@ -35,16 +35,16 @@ const {
 	structuredData,
 	lang = inferLangFromPath(pathname),
 	robots,
+	languageAlternatePath,
 } = Astro.props;
 const isThai = lang === "th";
-const settings = await getSiteSettings();
-const siteTitle = settings?.title && settings.title !== "Acme" ? settings.title : SITE_NAME;
+const siteTitle = SITE_NAME;
 const fullTitle = title ? (title.includes(siteTitle) ? title : `${title} — ${siteTitle}`) : siteTitle;
 const metaDescription = description || (isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN);
 const canonicalUrl = absoluteUrl(pathname);
 const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
 const robotsMeta = robots || "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
-const alternatePath = altLangPath(lang, pathname);
+const alternatePath = languageAlternatePath === undefined ? altLangPath(lang, pathname) : languageAlternatePath;
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -132,8 +132,8 @@ const footerGroups = isThai
 		<meta property="og:site_name" content={siteTitle} />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="alternate" hreflang={lang} href={canonicalUrl} />
-		<link rel="alternate" hreflang={isThai ? "en" : "th"} href={absoluteUrl(alternatePath)} />
-		<link rel="alternate" hreflang="x-default" href={absoluteUrl("/")} />
+		{alternatePath && <link rel="alternate" hreflang={isThai ? "en" : "th"} href={absoluteUrl(alternatePath)} />}
+		<link rel="alternate" hreflang="x-default" href={absoluteUrl(isThai && alternatePath ? alternatePath : pathname)} />
 		<link rel="icon" href="/brand/se-ocean-favicon.svg" type="image/svg+xml" />
 		<link rel="sitemap" href="/sitemap.xml" />
 		<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
@@ -160,7 +160,7 @@ const footerGroups = isThai
 						</div>
 					</details>
 					{nav.map((item) => <a href={item.href} class:list={["nav-link", pathname === item.href || pathname.startsWith(`${item.href}/`) ? "is-active" : ""]}>{item.label}</a>)}
-					<a href={alternatePath} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
+					<a href={alternatePath ?? (isThai ? "/" : "/th")} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
 					<a href={`${prefix}/apply`} class="nav-cta">{isThai ? "เล่าบริบท" : "Share your context"}</a>
 				</nav>
 			</div>
@@ -191,7 +191,7 @@ const footerGroups = isThai
 			</div>
 			<div class="container footer-bottom">
 				<p>© {new Date().getFullYear()} SE Ocean Co., Ltd. · {isThai ? "ก่อตั้งโดยปาริศ ฤทธิ์ชัย" : "Founded by Parit Ritchai"}</p>
-				<a href={alternatePath}>{isThai ? "English" : "ภาษาไทย"}</a>
+				<a href={alternatePath ?? (isThai ? "/" : "/th")}>{isThai ? "English" : "ภาษาไทย"}</a>
 			</div>
 		</footer>
 	</body>

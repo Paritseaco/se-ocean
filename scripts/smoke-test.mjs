@@ -37,6 +37,15 @@ async function expectPage(path, expected) {
 	}
 }
 
+async function expectPageWithout(path, unexpected) {
+	const response = await fetch(`${origin}${path}`, { redirect: "manual" });
+	const body = await response.text();
+	if (response.status !== 200) throw new Error(`${path}: expected 200, received ${response.status}`);
+	for (const value of unexpected) {
+		if (body.includes(value)) throw new Error(`${path}: unexpectedly included ${JSON.stringify(value)}`);
+	}
+}
+
 async function expectRedirect(path, location) {
 	const response = await fetch(`${origin}${path}`, { redirect: "manual" });
 	if (response.status !== 301) throw new Error(`${path}: expected 301, received ${response.status}`);
@@ -53,7 +62,7 @@ try {
 		["/services", ["From a problem that cannot be named", "Learning & Capability Building"]],
 		["/advisory", ["Independent judgment", "USD 3,000-6,000 / month"]],
 		["/advisory/founder-pattern", ["USD 1,200", "optional interpretive lens", 'content="index,follow,']],
-		["/services/system-clarity-review", ["USD 750", "Founding rate USD 550"]],
+		["/services/system-clarity-review", ["USD 750", "Founding rate USD 550", "Limited to five clients", "first engagement only", "anonymized case study"]],
 		["/services/decision-operating-system-diagnostic", ["USD 5,000-10,000", "Current-State System Map"]],
 		["/services/operating-model-workflow-architecture", ["USD 10,000-25,000", "Target operating model"]],
 		["/services/ai-workflow-architecture", ["Human-agent workflow map", "Permission and exception model"]],
@@ -65,7 +74,12 @@ try {
 		["/about", ["AgenSea", "structural-transparency prototype", "Parit Ritchai, Founder"]],
 		["/method", ["authorised commercial user", "Dual-licensed intellectual foundation"]],
 		["/work", ["AgenSea", "Prototype"]],
-		["/sitemap.xml", ["https://seocean.co.th/learning", "https://seocean.co.th/th/learning", 'hreflang="x-default"']],
+		["/insights", ["English insights are in preparation.", 'rel="canonical" href="https://seocean.co.th/insights"', 'hreflang="th" href="https://seocean.co.th/th/insights"']],
+		["/th/insights", ["ปัญหาธุรกิจแก้ไม่ตรงจุด", "/th/blog/wrong-business-problem"]],
+		["/blog", ["English insights are in preparation.", 'rel="canonical" href="https://seocean.co.th/blog"', 'hreflang="th" href="https://seocean.co.th/th/blog"']],
+		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด", 'rel="canonical" href="https://seocean.co.th/th/blog"', 'hreflang="en" href="https://seocean.co.th/blog"']],
+		["/th/blog/wrong-business-problem", ["ปัญหาธุรกิจแก้ไม่ตรงจุด", 'rel="canonical" href="https://seocean.co.th/th/blog/wrong-business-problem"', 'hreflang="th" href="https://seocean.co.th/th/blog/wrong-business-problem"']],
+		["/sitemap.xml", ["https://seocean.co.th/learning", "https://seocean.co.th/th/learning", "https://seocean.co.th/th/blog/wrong-business-problem", 'hreflang="x-default"']],
 		["/llms.txt", ["Learning & Capability Building", "authorised commercial user"]],
 		["/ai.txt", ["Learning fees", "AgenSea is a prototype"]],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],
@@ -73,9 +87,11 @@ try {
 	];
 
 	for (const [path, expected] of pages) await expectPage(path, expected);
+	await expectPageWithout("/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]);
 
 	await expectRedirect("/en/services/life-decision", "/advisory/founder-pattern");
 	await expectRedirect("/services/life-decision", "/th/advisory/founder-pattern");
+	await expectRedirect("/blog/wrong-business-problem", "/th/blog/wrong-business-problem");
 
 	const invalidInquiry = await fetch(`${origin}/api/inquiries`, {
 		method: "POST",
@@ -90,7 +106,16 @@ try {
 		throw new Error(`/api/inquiries: expected required_fields, received ${JSON.stringify(invalidBody)}`);
 	}
 
-	console.log(`Smoke tests passed: ${pages.length} pages, 2 redirects, 1 API validation contract.`);
+	const invalidInterest = await fetch(`${origin}/api/inquiries`, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ name: "Test", email: "test@example.com", country: "TH", interest: "invalid", situation: "Test context" }),
+	});
+	if (invalidInterest.status !== 400 || (await invalidInterest.json()).error !== "invalid_interest") {
+		throw new Error("/api/inquiries: invalid interest contract failed");
+	}
+
+	console.log(`Smoke tests passed: ${pages.length} pages, 3 redirects, 2 API validation contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

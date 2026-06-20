@@ -1,0 +1,11 @@
+---
+import ArticlePage from "../../../components/ArticlePage.astro";
+import { getArticleBySlug } from "../../../lib/articles";
+
+const { slug } = Astro.params;
+const result = slug ? await getArticleBySlug(slug, "th") : null;
+if (!result?.article) return Astro.redirect("/404");
+Astro.cache.set({ maxAge: 300, swr: 3600 });
+Astro.cache.set(result.cacheHint);
+---
+<ArticlePage lang="th" article={result.article} articles={result.articles} />

@@ -30,12 +30,22 @@ export async function buildSitemapResponse() {
 			{ lang: "x-default", href: english },
 		]);
 	});
-	const articles = (await getAllArticles()).map((article) =>
-		renderEntry(
-			absoluteUrl(`/blog/${article.slug}`),
-			(article.updatedAt || article.publishedAt).split("T")[0],
-		),
-	);
+	const { articles: allArticles } = await getAllArticles();
+	const articles = allArticles.map((article) => {
+		const prefix = article.language === "th" ? "/th" : "";
+		const own = absoluteUrl(`${prefix}/blog/${article.slug}`);
+		const translated = article.translationSlug && allArticles.some((candidate) =>
+			candidate.language !== article.language && candidate.slug === article.translationSlug
+		)
+			? absoluteUrl(`${article.language === "th" ? "" : "/th"}/blog/${article.translationSlug}`)
+			: null;
+		const alternates = [
+			{ lang: article.language, href: own },
+			...(translated ? [{ lang: article.language === "th" ? "en" : "th", href: translated }] : []),
+			{ lang: "x-default", href: article.language === "en" ? own : (translated ?? own) },
+		];
+		return renderEntry(own, (article.updatedAt || article.publishedAt).split("T")[0], alternates);
+	});
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${[...pages, ...articles].join("\n")}

@@ -1,7 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import react from "@astrojs/react";
 import { d1, r2 } from "@emdash-cms/cloudflare";
-import { defineConfig } from "astro/config";
+import { defineConfig, memoryCache } from "astro/config";
 import emdash from "emdash/astro";
 
 // Captured at build time on the machine running `astro build`. Injected
@@ -27,6 +27,9 @@ export default defineConfig({
 		}),
 	],
 	devToolbar: { enabled: false },
+	experimental: {
+		cache: { provider: memoryCache({ max: 200 }) },
+	},
 	vite: {
 		define: {
 			__BUILD_TIME_ISO__: JSON.stringify(BUILD_TIME_ISO),

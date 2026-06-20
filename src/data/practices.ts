@@ -9,6 +9,7 @@ export type Practice = {
 	duration: Record<PracticeLang, string>;
 	price?: Record<PracticeLang, string>;
 	foundingPrice?: Record<PracticeLang, string>;
+	foundingTerms?: Record<PracticeLang, string[]>;
 	fit: Record<PracticeLang, string[]>;
 	deliverables: Record<PracticeLang, string[]>;
 	principles?: Record<PracticeLang, string[]>;
@@ -31,6 +32,20 @@ export const practices: Practice[] = [
 		duration: { en: "90 minutes + written note", th: "90 นาที + เอกสารสรุป" },
 		price: { en: "USD 750", th: "THB 25,000" },
 		foundingPrice: { en: "Founding rate USD 550", th: "Founding rate THB 18,000" },
+		foundingTerms: {
+			en: [
+				"Limited to five clients during the six-month founding programme",
+				"Applies to the first engagement only; follow-on work uses standard pricing",
+				"Requires structured feedback and permission for an anonymized case study",
+				"Partner and third-party costs are not discounted",
+			],
+			th: [
+				"จำกัด 5 clients ภายใน Founding Programme ระยะ 6 เดือน",
+				"ใช้กับ engagement แรกเท่านั้น งานต่อเนื่องใช้ราคามาตรฐาน",
+				"ต้องให้ structured feedback และอนุญาต anonymized case study",
+				"ไม่รวมส่วนลดค่า partner และ third-party",
+			],
+		},
 		fit: {
 			en: ["A recurring problem crosses people, process, or technology", "Several explanations seem plausible", "You need the right starting point before commissioning larger work"],
 			th: ["ปัญหาเดิมเกิดซ้ำข้ามคน กระบวนการ หรือเทคโนโลยี", "มีคำอธิบายหลายแบบแต่ยังไม่รู้ว่าอะไรเป็นต้นเหตุ", "ต้องการจุดเริ่มต้นที่ถูกก่อนลงทุนกับงานขนาดใหญ่"],

@@ -42,6 +42,13 @@ const schema = {
 				{practice.foundingPrice && <div><span>{isThai ? "Founding programme" : "Founding programme"}</span><strong>{practice.foundingPrice[lang]}</strong></div>}
 			</aside>
 		</div>
+		{practice.foundingTerms && (
+			<div class="container founding-note">
+				<p class="eyebrow">{isThai ? "เงื่อนไข Founding Programme" : "Founding Programme terms"}</p>
+				<p>{isThai ? "Founding rate มีจำนวนจำกัดและไม่ใช่ส่วนลดถาวร" : "The founding rate is limited and is not an ongoing discount."}</p>
+				<ul>{practice.foundingTerms[lang].map((term) => <li>{term}</li>)}</ul>
+			</div>
+		)}
 	</section>
 
 	<section class="practice-statement section">
@@ -87,6 +94,9 @@ h1 { max-width: 50rem; font-size: 3.25rem; line-height: 1.08; }
 .practice-meta div { display: grid; gap: .35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .practice-meta span { color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
 .practice-meta strong { font-size: .95rem; font-weight: 500; }
+.founding-note { max-width: var(--max-site); margin-top: 3rem; border: 1px solid var(--line); padding: 1.25rem; background: var(--paper-2); }
+.founding-note > p:not(.eyebrow) { color: var(--ink-2); }
+.founding-note ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-top: 1rem; }
 .practice-statement { background: var(--paper-2); }
 .statement-grid { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2rem; }
 .section-number { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .75rem; }
@@ -103,5 +113,5 @@ li::before { position: absolute; top: 1.55rem; left: 0; width: 5px; height: 5px;
 .cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
 .cta-grid h2 { max-width: 46rem; font-size: 2.35rem; }
 .cta-grid p { max-width: 44rem; margin-top: 1rem; color: var(--ink-2); }
-@media (max-width: 900px) { .practice-hero-grid, .details-grid, .cta-grid { grid-template-columns: 1fr; } .statement-grid { grid-template-columns: 2rem 1fr; } h1 { font-size: 2.75rem; } }
+@media (max-width: 900px) { .practice-hero-grid, .details-grid, .cta-grid { grid-template-columns: 1fr; } .statement-grid { grid-template-columns: 2rem 1fr; } .founding-note ul { grid-template-columns: 1fr; } h1 { font-size: 2.75rem; } }
 </style>
