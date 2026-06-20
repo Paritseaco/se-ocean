@@ -14,7 +14,7 @@ const BUILD_TIME_ISO = new Date().toISOString().split("T")[0];
 export default defineConfig({
 	site: "https://seocean.co.th",
 	output: "server",
-	adapter: cloudflare(),
+	adapter: cloudflare({ inspectorPort: false }),
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,

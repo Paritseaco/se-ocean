@@ -25,7 +25,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		desired_outcome: clean(body.desired_outcome, 2000), timeline: clean(body.timeline, 100), budget: clean(body.budget, 100),
 		language: clean(body.language, 2) === "th" ? "th" : "en",
 	};
-	if (!data.name || !data.email || !data.situation || !data.desired_outcome) return json({ error: "required_fields" }, 400);
+	if (!data.name || !data.email || !data.country || !data.situation) return json({ error: "required_fields" }, 400);
 	if (!data.email.includes("@") || data.email.includes(" ")) return json({ error: "invalid_email" }, 400);
 	if (!ALLOWED_INTERESTS.has(data.interest)) data.interest = "not-sure";
 
@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 			VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new',?)`)
 			.bind(ref, data.name, data.email, data.organization || null, data.role || null, data.website || null,
 				data.country || null, data.timezone || null, data.team_size || null, data.interest, data.situation,
-				data.tried || null, data.decision_owner || null, data.desired_outcome, data.timeline || null,
+				data.tried || null, data.decision_owner || null, data.desired_outcome || data.situation, data.timeline || null,
 				data.budget || null, data.language, createdAt).run();
 	} catch (error) {
 		console.error("Inquiry DB error", error);

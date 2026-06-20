@@ -79,20 +79,20 @@ const offers = [
 
 	<section class="boundary section"><div class="container boundary-grid"><div><p class="eyebrow">Boundary</p><h2>{th ? "ไม่ใช่ training catalogue" : "Not a training catalogue"}</h2></div><div><p>{th ? "SE Ocean ไม่ขาย motivational workshop, generic team building หรือ recorded course ราคาต่ำ งานเรียนรู้ต้องเชื่อมกับการตัดสินใจ ระบบการทำงาน หรือ capability ที่องค์กรต้องสร้างจริง" : "SE Ocean does not sell motivational workshops, generic team building, or low-cost recorded courses. Learning work must connect to a real decision, operating system, or capability the organization needs to build."}</p><p>{th ? "Public cohort หรือ masterclass อาจเปิดภายหลังเมื่อ framework และ case evidence พร้อม แต่ไม่ใช่ offer หลักในระยะนี้" : "A public cohort or masterclass may follow when the framework and case evidence are ready, but it is not a primary offer at this stage."}</p></div></div></section>
 
-	<section class="learning-cta section"><div class="container"><h2>{th ? "ทีมของคุณต้องเข้าใจเรื่องใด และต้องทำอะไรได้หลังจบ" : "What must your team understand, and what must it be able to do afterwards?"}</h2><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=learning-capability-building`}>{th ? "ส่งบริบท" : "Apply for a learning engagement"} →</a></div></section>
+	<section class="learning-cta section"><div class="container"><h2>{th ? "ทีมของคุณต้องเข้าใจเรื่องใด และต้องทำอะไรได้หลังจบ" : "What must your team understand, and what must it be able to do afterwards?"}</h2><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=learning-capability-building`}>{th ? "เล่าบริบท" : "Share your context"} →</a></div></section>
 </Base>
 
 <style>
-.learning-hero{padding-top:clamp(5rem,10vw,8rem);border-bottom:1px solid var(--line)}
-.learning-hero h1{max-width:68rem;font-size:clamp(3rem,7vw,6rem);line-height:.96}
-.learning-hero>div>p:not(.eyebrow){max-width:50rem;margin:1.5rem 0 2rem;color:var(--ink-2);font-size:1.12rem}
+	.learning-hero{padding-block:5rem;border-bottom:1px solid var(--line)}
+	.learning-hero h1{max-width:54rem;font-size:3.25rem;line-height:1.08}
+	.learning-hero>div>p:not(.eyebrow){max-width:44rem;margin:1.5rem 0 2rem;color:var(--ink-2);font-size:1.05rem}
 .principle-band{border-bottom:1px solid var(--line)}
 .principle-grid{display:grid;grid-template-columns:repeat(3,1fr)}
 .principle-grid>div{min-height:13rem;padding:2rem;border-left:1px solid var(--line)}
 .principle-grid>div:last-child{border-right:1px solid var(--line)}
 .principle-grid span,.offer-number{color:var(--accent-amber);font-family:var(--font-mono);font-size:.7rem}
 .principle-grid h2{margin-top:1rem;font-size:1.3rem}.principle-grid p{margin-top:.65rem;color:var(--ink-2);font-size:.88rem}
-.offers header{display:grid;grid-template-columns:.45fr 1.55fr;gap:2rem;margin-bottom:3rem}.offers header h2{max-width:55rem;font-size:clamp(2.2rem,4vw,3.7rem);line-height:1.05}
+	.offers header{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;margin-bottom:3rem}.offers header h2{max-width:48rem;font-size:2.4rem;line-height:1.15}
 .offer-list{border-top:1px solid var(--ink-2)}
 .offer-list article{display:grid;grid-template-columns:3rem 1fr 13rem;gap:2rem;padding:1.7rem 0;border-bottom:1px solid var(--line)}
 .offer-list h3{font-size:1.55rem}.offer-list p{max-width:47rem;margin-top:.6rem;color:var(--ink-2)}
@@ -100,7 +100,7 @@ const offers = [
 .offer-list li::before{content:"/";margin-right:.4rem;color:var(--accent-amber)}
 .offer-list aside{display:grid;align-content:start;gap:.5rem}.offer-list aside span{color:var(--ink-3);font-size:.75rem}.offer-list aside strong{color:var(--accent-indigo);font-size:.85rem;font-weight:500}
 .commercial-note{max-width:56rem;margin-top:1.5rem;color:var(--ink-3);font-size:.76rem}
-.boundary{background:var(--paper-2)}.boundary-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:clamp(3rem,8vw,7rem)}.boundary h2{font-size:clamp(2.4rem,5vw,4rem)}.boundary-grid>div:last-child{display:grid;gap:1rem;color:var(--ink-2);font-size:1.05rem}
-.learning-cta{border-top:1px solid var(--line)}.learning-cta h2{max-width:58rem;margin-bottom:2rem;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04}
-@media(max-width:760px){.principle-grid,.offers header,.boundary-grid{grid-template-columns:1fr}.principle-grid>div{min-height:auto;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.offer-list article{grid-template-columns:2rem 1fr}.offer-list aside{grid-column:2}.learning-hero h1{font-size:clamp(2.7rem,13vw,4rem)}}
+	.boundary{background:var(--paper-2)}.boundary-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem}.boundary h2{font-size:2.5rem}.boundary-grid>div:last-child{display:grid;gap:1rem;color:var(--ink-2);font-size:1.03rem}
+	.learning-cta{border-top:1px solid var(--line)}.learning-cta h2{max-width:50rem;margin-bottom:2rem;font-size:2.65rem;line-height:1.12}
+	@media(max-width:900px){.principle-grid,.offers header,.boundary-grid{grid-template-columns:1fr}.principle-grid>div{min-height:auto;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.offer-list article{grid-template-columns:2rem 1fr}.offer-list aside{grid-column:2}.learning-hero h1{font-size:2.75rem}}
 </style>

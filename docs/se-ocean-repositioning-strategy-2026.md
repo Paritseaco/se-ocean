@@ -370,6 +370,43 @@ The public founder narrative should use a Balanced Authority structure: thesis f
 
 English is the root language. Thai equivalents use `/th`.
 
+### Experience And Visual Direction
+
+The website uses a **Systems Atlas** direction: quiet institutional, systems-led, globally legible, and human without becoming a founder-coaching brand.
+
+- Neutral mineral white, graphite, muted teal, and a small signal-orange accent.
+- Sans-first typography for both English and Thai.
+- System maps, legends, evidence tables, and structured pathways replace decorative marketing imagery.
+- Client journeys begin with observable situations, not internal service terminology.
+- Founder photography remains natural and documentary. The original colour image is used without retouching; responsive crops are 4:5 on About and 1:1 in compact founder contexts.
+- Navigation order: What We Solve, Services, Work, Insights, About, language, Share Your Context.
+
+### Situation-Led Journeys
+
+- recurring operational friction;
+- workflow, operating-model, or dashboard redesign;
+- governed AI adoption and human oversight;
+- search and discovery architecture;
+- founder decisions and role transitions;
+- team capability building.
+
+Each situation routes to the most plausible starting point while preserving access to the full service architecture.
+
+### First-Contact Form
+
+The public form is intentionally short. Required fields are name, email, country, situation category, and one contextual narrative. Organization, role, team size, and timeline are optional. Timezone is detected automatically.
+
+Website, prior attempts, decision ownership, desired outcome, and budget are not required at first contact. Deeper qualification happens after a human review. The CTA is `Share your context` / `เล่าบริบท`, not language that implies an exclusive club.
+
+### Search And AI Discoverability
+
+- The sitemap is generated dynamically and includes published CMS articles.
+- Article `lastmod` values come from actual content update dates.
+- English and Thai public pages expose reciprocal `hreflang` and `x-default` links in both page metadata and the sitemap.
+- Static pages omit artificial build-date `lastmod` values.
+- Canonical, robots, structured data, `llms.txt`, and public indexing rules remain aligned with the route architecture.
+- No special markup is claimed to guarantee inclusion in AI search features; the priority is crawlable, indexable, evidence-rich content with clear entities and relationships.
+
 Primary indexed routes:
 
 - `/services`

@@ -32,7 +32,7 @@ const schema = {
 				<h1>{practice.name[lang]}</h1>
 				<p class="practice-lede">{practice.short[lang]}</p>
 				<div class="practice-actions">
-					<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? "ส่งบริบทเพื่อประเมินงาน" : "Apply to work together"}</a>
+					<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? "เล่าบริบท" : "Share your context"}</a>
 					<a class="btn btn-secondary btn-lg" href={isThai ? "/th/method" : "/method"}>{isThai ? "ดูวิธีทำงาน" : "See the method"}</a>
 				</div>
 			</div>
@@ -79,9 +79,9 @@ const schema = {
 </Base>
 <style>
 .practice-hero { padding-top: clamp(4.5rem, 9vw, 8rem); border-bottom: 1px solid var(--line); }
-.practice-hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(17rem, .55fr); gap: clamp(3rem, 8vw, 7rem); align-items: end; }
-h1 { max-width: 54rem; font-size: clamp(3rem, 7vw, 5.8rem); line-height: .97; }
-.practice-lede { max-width: 44rem; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.18rem; line-height: 1.65; }
+.practice-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, .75fr); gap: 4rem; align-items: center; }
+h1 { max-width: 50rem; font-size: 3.25rem; line-height: 1.08; }
+.practice-lede { max-width: 42rem; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.06rem; line-height: 1.7; }
 .practice-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .practice-meta { border-top: 1px solid var(--ink-2); }
 .practice-meta div { display: grid; gap: .35rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
@@ -90,9 +90,9 @@ h1 { max-width: 54rem; font-size: clamp(3rem, 7vw, 5.8rem); line-height: .97; }
 .practice-statement { background: var(--paper-2); }
 .statement-grid { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 2rem; }
 .section-number { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .75rem; }
-.statement-grid h2, .detail-block h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+.statement-grid h2, .detail-block h2 { font-size: 2.1rem; }
 .statement-grid div > p { max-width: 56rem; margin-top: 1rem; color: var(--ink-2); font-size: 1.15rem; line-height: 1.8; }
-.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 9vw, 8rem); }
+.details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
 .detail-block { border-top: 1px solid var(--ink-2); padding-top: 1rem; }
 .detail-block h2 { margin-top: 2rem; }
 ul { display: grid; gap: 0; margin: 1.5rem 0 0; padding: 0; list-style: none; }
@@ -101,7 +101,7 @@ li::before { position: absolute; top: 1.55rem; left: 0; width: 5px; height: 5px;
 .boundaries { background: var(--paper-2); }
 .practice-cta { border-top: 1px solid var(--line); }
 .cta-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: end; }
-.cta-grid h2 { max-width: 50rem; font-size: clamp(2rem, 4vw, 3.4rem); }
+.cta-grid h2 { max-width: 46rem; font-size: 2.35rem; }
 .cta-grid p { max-width: 44rem; margin-top: 1rem; color: var(--ink-2); }
-@media (max-width: 760px) { .practice-hero-grid, .details-grid, .cta-grid { grid-template-columns: 1fr; } .statement-grid { grid-template-columns: 2rem 1fr; } h1 { font-size: clamp(2.6rem, 13vw, 4.4rem); } }
+@media (max-width: 900px) { .practice-hero-grid, .details-grid, .cta-grid { grid-template-columns: 1fr; } .statement-grid { grid-template-columns: 2rem 1fr; } h1 { font-size: 2.75rem; } }
 </style>

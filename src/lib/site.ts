@@ -56,6 +56,7 @@ export const ORGANIZATION_SCHEMA = {
 	founder: {
 		"@type": "Person",
 		name: "Parit Ritchai",
+		alternateName: "ปาริศ ฤทธิ์ชัย",
 		jobTitle: "Founder, Executive Director & Strategic Systems Advisor",
 	},
 	areaServed: "Worldwide",
@@ -112,7 +113,7 @@ const enPages = [
 	["/work", "Selected Work — SE Ocean", "AgenSea prototype, Farm Fun Village Organic advisory, and selected search and growth systems work.", .82],
 	["/insights", "Insights — SE Ocean", "Analysis on decision systems, operating models, AI workflows, search, growth, and structural coherence.", .78],
 	["/about", "About Parit Ritchai and SE Ocean", "Parit Ritchai works where systems, decisions, technology, and human experience stop aligning.", .9],
-	["/apply", "Apply to work with SE Ocean", "Send context for fit, scope, and the right starting point. Every submission is reviewed within three business days.", .85],
+	["/apply", "Share your context with SE Ocean", "Share essential context for fit, scope, and the right starting point. Every submission is reviewed within three business days.", .85],
 ] as const;
 
 export const SEO_PAGES: SeoPage[] = enPages.flatMap(([path, title, description, priority]) => {

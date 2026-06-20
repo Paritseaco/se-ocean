@@ -48,8 +48,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["Design how work,", "/learning", 'content="index,follow,']],
-		["/th", ["ออกแบบให้งาน", "/th/learning", 'content="index,follow,']],
+		["/", ["We work where systems,", "What We Solve", "Share your context", "/learning", 'content="index,follow,']],
+		["/th", ["เราทำงานในจุดที่ระบบ", "ปัญหาที่เราช่วยแก้", "เล่าบริบท", "/th/learning", 'content="index,follow,']],
 		["/services", ["From a problem that cannot be named", "Learning & Capability Building"]],
 		["/advisory", ["Independent judgment", "USD 3,000-6,000 / month"]],
 		["/advisory/founder-pattern", ["USD 1,200", "optional interpretive lens", 'content="index,follow,']],
@@ -61,11 +61,11 @@ try {
 		["/services/implementation-stewardship", ["15-20% of build budget", "USD 5,000 minimum"]],
 		["/learning", ["USD 1,500-3,000", "USD 3,000-7,500", "USD 10,000-25,000"]],
 		["/th/learning", ["THB 50,000-100,000", "THB 100,000-250,000", "THB 350,000-875,000"]],
-		["/apply?interest=learning-capability-building", ['value="learning-capability-building" selected', "No referral"]],
-		["/about", ["AgenSea", "structural-transparency prototype"]],
+		["/apply?interest=learning-capability-building", ['value="learning-capability-building" selected', "No referral", "Select country"]],
+		["/about", ["AgenSea", "structural-transparency prototype", "Parit Ritchai, Founder"]],
 		["/method", ["authorised commercial user", "Dual-licensed intellectual foundation"]],
 		["/work", ["AgenSea", "Prototype"]],
-		["/sitemap.xml", ["https://seocean.co.th/learning", "https://seocean.co.th/th/learning"]],
+		["/sitemap.xml", ["https://seocean.co.th/learning", "https://seocean.co.th/th/learning", 'hreflang="x-default"']],
 		["/llms.txt", ["Learning & Capability Building", "authorised commercial user"]],
 		["/ai.txt", ["Learning fees", "AgenSea is a prototype"]],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],

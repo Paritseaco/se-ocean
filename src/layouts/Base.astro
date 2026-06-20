@@ -78,21 +78,32 @@ const prefix = isThai ? "/th" : "";
 const nav = isThai
 	? [
 		{ href: "/th/services", label: "บริการ" },
-		{ href: "/th/advisory", label: "ที่ปรึกษา" },
-		{ href: "/th/learning", label: "การเรียนรู้" },
-		{ href: "/th/method", label: "วิธีทำงาน" },
 		{ href: "/th/work", label: "ผลงาน" },
 		{ href: "/th/insights", label: "บทความ" },
 		{ href: "/th/about", label: "เกี่ยวกับ" },
 	]
 	: [
 		{ href: "/services", label: "Services" },
-		{ href: "/advisory", label: "Advisory" },
-		{ href: "/learning", label: "Learning" },
-		{ href: "/method", label: "Method" },
 		{ href: "/work", label: "Work" },
 		{ href: "/insights", label: "Insights" },
 		{ href: "/about", label: "About" },
+	];
+const situations = isThai
+	? [
+		["แรงเสียดทานในการทำงานเกิดซ้ำ", "/th/services/decision-operating-system-diagnostic"],
+		["ต้องออกแบบ Workflow หรือ Dashboard", "/th/services/operating-model-workflow-architecture"],
+		["ต้องนำ AI มาใช้โดยมีการกำกับ", "/th/services/ai-workflow-architecture"],
+		["Search และ Discovery ไม่เชื่อมกัน", "/th/services/search-discovery-systems"],
+		["Founder กำลังเผชิญการตัดสินใจสำคัญ", "/th/advisory/founder-pattern"],
+		["ทีมต้องสร้างความสามารถภายใน", "/th/learning"],
+	]
+	: [
+		["Recurring operational friction", "/services/decision-operating-system-diagnostic"],
+		["Workflow or dashboard redesign", "/services/operating-model-workflow-architecture"],
+		["Governed AI adoption", "/services/ai-workflow-architecture"],
+		["Search and discovery architecture", "/services/search-discovery-systems"],
+		["Founder decisions and transitions", "/advisory/founder-pattern"],
+		["Team capability building", "/learning"],
 	];
 const footerGroups = isThai
 	? [
@@ -116,7 +127,7 @@ const footerGroups = isThai
 		<meta name="description" content={metaDescription} />
 		<meta name="robots" content={robotsMeta} />
 		<meta name="googlebot" content={robotsMeta} />
-		<meta name="theme-color" content="#faf8f3" />
+		<meta name="theme-color" content="#f7f8f6" />
 		<meta property="og:locale" content={isThai ? "th_TH" : "en_US"} />
 		<meta property="og:site_name" content={siteTitle} />
 		<link rel="canonical" href={canonicalUrl} />
@@ -130,7 +141,7 @@ const footerGroups = isThai
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Serif:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet" />
 	</head>
 	<body class:list={["body-shell", isThai ? "lang-th" : "lang-en"]}>
 		<a class="skip-link" href="#main-content">{isThai ? "ข้ามไปที่เนื้อหาหลัก" : "Skip to main content"}</a>
@@ -141,9 +152,16 @@ const footerGroups = isThai
 					<span></span><span></span><span></span><span class="sr-only">{isThai ? "เปิดเมนู" : "Open menu"}</span>
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
+					<details class="nav-menu">
+						<summary>{isThai ? "ปัญหาที่เราช่วยแก้" : "What We Solve"}</summary>
+						<div class="nav-menu-panel">
+							<p>{isThai ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</p>
+							{situations.map(([label, href], index) => <a href={href}><span>0{index + 1}</span>{label}</a>)}
+						</div>
+					</details>
 					{nav.map((item) => <a href={item.href} class:list={["nav-link", pathname === item.href || pathname.startsWith(`${item.href}/`) ? "is-active" : ""]}>{item.label}</a>)}
 					<a href={alternatePath} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
-					<a href={`${prefix}/apply`} class="nav-cta">{isThai ? "ส่งบริบท" : "Apply"}</a>
+					<a href={`${prefix}/apply`} class="nav-cta">{isThai ? "เล่าบริบท" : "Share your context"}</a>
 				</nav>
 			</div>
 		</header>
@@ -165,14 +183,14 @@ const footerGroups = isThai
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
 					<p>{isThai ? "Independent Decision & Operating Systems Practice" : "Independent Decision & Operating Systems Practice"}</p>
-					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "ส่งบริบทเพื่อประเมินงาน" : "Apply to work together"} <span aria-hidden="true">→</span></a>
+					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"} <span aria-hidden="true">→</span></a>
 				</div>
 				{footerGroups.map((group) => (
 					<div class="footer-group"><h2>{group.title}</h2>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
 				))}
 			</div>
 			<div class="container footer-bottom">
-				<p>© {new Date().getFullYear()} SE Ocean Co., Ltd. · Founded by Parit Ritchai</p>
+				<p>© {new Date().getFullYear()} SE Ocean Co., Ltd. · {isThai ? "ก่อตั้งโดยปาริศ ฤทธิ์ชัย" : "Founded by Parit Ritchai"}</p>
 				<a href={alternatePath}>{isThai ? "English" : "ภาษาไทย"}</a>
 			</div>
 		</footer>
@@ -182,17 +200,17 @@ const footerGroups = isThai
 <style is:global>
 	* { box-sizing: border-box; }
 	html { scroll-behavior: smooth; }
-	body { margin: 0; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: var(--text-body); line-height: 1.65; }
+	body { margin: 0; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: 1.025rem; line-height: 1.7; }
 	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); }
 	a { color: inherit; }
 	img, svg { max-width: 100%; }
 	h1, h2, h3, h4 { margin: 0; color: var(--ink-1); font-family: var(--font-heading); font-weight: 500; letter-spacing: 0; }
-	body.lang-en h1, body.lang-en .display-serif { font-family: var(--font-serif-display); }
+	body.lang-en h1, body.lang-en .display-serif { font-family: var(--font-heading); }
 	p { margin: 0; }
-	.container { width: min(calc(100% - 2.5rem), var(--max-site)); margin-inline: auto; }
-	.section { padding: clamp(4rem, 8vw, 7rem) 0; }
-	.eyebrow { margin: 0 0 1rem; color: var(--accent-indigo); font-family: var(--font-mono); font-size: .72rem; font-weight: 600; text-transform: uppercase; }
-	.btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; border: 1px solid var(--ink-1); border-radius: var(--radius-sm); padding: .72rem 1.1rem; font-size: .9rem; font-weight: 500; text-decoration: none; transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base); }
+	.container { width: min(calc(100% - 4rem), var(--max-site)); margin-inline: auto; }
+	.section { padding: 5.5rem 0; }
+	.eyebrow { margin: 0 0 1rem; color: var(--accent-indigo); font-family: var(--font-mono); font-size: .76rem; font-weight: 500; letter-spacing: 0; text-transform: uppercase; }
+	.btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid var(--ink-1); border-radius: 2px; padding: .78rem 1.2rem; font-size: .95rem; font-weight: 500; text-decoration: none; transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base); }
 	.btn:hover { transform: translateY(-2px); }
 	.btn-primary { border-color: var(--accent-indigo-deep); background: var(--accent-indigo-deep); color: #fff; }
 	.btn-secondary { background: transparent; color: var(--ink-1); }
@@ -201,12 +219,23 @@ const footerGroups = isThai
 	.skip-link:focus { transform: translateY(0); }
 	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 	.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); }
-	.nav-shell { display: flex; width: min(calc(100% - 2.5rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; }
+	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; }
 	.site-logo { display: inline-flex; text-decoration: none; }
-	.nav-links { display: flex; align-items: center; gap: 1.15rem; }
-	.nav-link, .lang-switch { color: var(--ink-2); font-size: .82rem; text-decoration: none; }
+	.nav-links { display: flex; align-items: center; gap: 1.4rem; }
+	.nav-link, .lang-switch { color: var(--ink-2); font-size: .95rem; font-weight: 400; text-decoration: none; }
 	.nav-link:hover, .nav-link.is-active, .lang-switch:hover { color: var(--accent-indigo); }
-	.nav-cta { border: 1px solid var(--accent-indigo-deep); border-radius: var(--radius-sm); background: var(--accent-indigo-deep); color: #fff; padding: .55rem .85rem; font-size: .82rem; font-weight: 500; text-decoration: none; }
+	.nav-menu { position: relative; }
+	.nav-menu summary { color: var(--ink-2); cursor: pointer; font-size: .95rem; list-style: none; }
+	.nav-menu summary::-webkit-details-marker { display: none; }
+	.nav-menu summary::after { content: "+"; margin-left: .4rem; color: var(--accent-amber); }
+	.nav-menu[open] summary::after { content: "−"; }
+	.nav-menu-panel { position: absolute; top: calc(100% + 1.5rem); left: 0; display: grid; width: min(34rem, 80vw); border: 1px solid var(--line); background: var(--paper); box-shadow: 0 18px 45px rgba(24,32,31,.12); }
+	.nav-menu-panel p { padding: .9rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.nav-menu-panel a { display: grid; grid-template-columns: 2rem 1fr; gap: .65rem; padding: .85rem 1rem; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); font-size: .9rem; text-decoration: none; }
+	.nav-menu-panel a:last-child { border-bottom: 0; }
+	.nav-menu-panel a:hover { background: var(--paper-2); color: var(--accent-indigo); }
+	.nav-menu-panel span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
+	.nav-cta { border: 1px solid var(--accent-indigo-deep); border-radius: 2px; background: var(--accent-indigo-deep); color: #fff; padding: .68rem 1rem; font-size: .9rem; font-weight: 500; text-decoration: none; }
 	.nav-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 0; background: transparent; flex-direction: column; gap: 4px; }
 	.nav-toggle span:not(.sr-only) { width: 20px; height: 1px; background: currentColor; }
 	.site-footer { border-top: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
@@ -216,18 +245,20 @@ const footerGroups = isThai
 	.footer-apply { color: #fff; font-size: .88rem; text-decoration: none; }
 	.footer-group { display: grid; align-content: start; gap: .65rem; }
 	.footer-group h2 { margin-bottom: .25rem; color: #fff; font-family: var(--font-body); font-size: .75rem; text-transform: uppercase; }
-	.footer-group a { color: var(--ink-on-dark-soft); font-size: .84rem; text-decoration: none; }
+	.footer-group a { color: var(--ink-on-dark-soft); font-size: .9rem; text-decoration: none; }
 	.footer-group a:hover { color: #fff; }
 	.footer-bottom { display: flex; justify-content: space-between; border-top: 1px solid var(--line-on-dark); padding-block: 1.25rem; color: var(--ink-on-dark-mute); font-size: .75rem; }
 	.footer-bottom a { color: inherit; }
-	@media (max-width: 900px) {
+	@media (max-width: 1050px) {
 		.nav-toggle { display: flex; }
 		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; }
 		.nav-links.is-open { display: flex; }
-		.nav-link, .lang-switch, .nav-cta { padding: .65rem; }
+		.nav-link, .lang-switch, .nav-cta, .nav-menu summary { padding: .65rem; }
+		.nav-menu-panel { position: static; width: 100%; margin-top: .25rem; box-shadow: none; }
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	}
-	@media (max-width: 560px) {
+	@media (max-width: 640px) {
+		main section:first-child h1 { font-size: 2.45rem !important; line-height: 1.08; }
 		.container, .nav-shell { width: min(calc(100% - 1.5rem), var(--max-site)); }
 		.footer-grid { grid-template-columns: 1fr; }
 		.footer-bottom { align-items: flex-start; gap: 1rem; flex-direction: column; }

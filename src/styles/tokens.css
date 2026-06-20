@@ -4,28 +4,21 @@
    ========================================================== */
 
 :root {
-	/* ── Ink (Text) — v2 Quiet-Depth ──────────────────────
-	   Shifted from blue-ink (#0f2340) toward warm deep brown-black,
-	   which sits more naturally on the off-white paper. The old blue
-	   values are kept aliased below for any component that still
-	   reads them while we sweep through pages. */
-	--ink-1: #1a1410;     /* deep brown-black (replaces #0f2340) */
-	--ink-2: #5b4e42;     /* secondary text on paper */
-	--ink-3: #8a7e70;     /* tertiary text / muted captions */
-	--ink-4: #b5ab9e;     /* very muted / disabled */
-	--ink-5: #e2dccf;     /* hairline / very light dividers */
+	/* Systems Atlas ink: graphite with a restrained green undertone. */
+	--ink-1: #18201f;
+	--ink-2: #4d5a58;
+	--ink-3: #75817f;
+	--ink-4: #a8b0ae;
+	--ink-5: #dce1df;
 	/* Back-compat: legacy CI cyan-ink kept for service-page accents */
 	--ink-cool-1: #0f2340;
 
-	/* ── Paper (Background) — v2 Quiet-Depth ───────────────
-	   Default surface shifted from pure white to a warm off-white.
-	   Pure #ffffff is reserved for inline card surfaces against
-	   --paper-2 sections to create gentle layering. */
-	--paper: #faf8f3;     /* off-white, warm undertone */
-	--paper-2: #f1ebe0;   /* section variation (used to be #f7f9fc) */
-	--paper-3: #e4dccc;   /* divider / edge */
+	/* Mineral surfaces. Pure white is reserved for form controls. */
+	--paper: #f7f8f6;
+	--paper-2: #eef1ef;
+	--paper-3: #dde3e0;
 	--paper-pure: #ffffff; /* explicit white when needed inside cards */
-	--paper-dark: #0a1628; /* preserved for footer + button :hover */
+	--paper-dark: #16201f;
 
 	/* ── Paritsea cream surface (Soul Pattern Reading only) ──
 	   Demoted from primary brand surface to a per-context register
@@ -45,17 +38,14 @@
 	--accent-warm: #b56a4f;
 	--accent-warm-soft: #f0d9cf;
 
-	/* ── v2 Primary accent — Quiet-Depth indigo ───────────
-	   The new structural-advisor accent. Used for primary CTAs,
-	   eyebrow markers, link borders, and hero typographic accents. */
-	--accent-indigo: #2e3a6b;
-	--accent-indigo-soft: #dee2ee;
-	--accent-indigo-deep: #1f2848;
+	/* Structural teal for primary actions, labels, and links. */
+	--accent-indigo: #155f68;
+	--accent-indigo-soft: #d9e8e7;
+	--accent-indigo-deep: #10464d;
 
-	/* v2 Detail accent — amber (used sparingly: pull-quotes,
-	   call-outs, and the founder credit line) */
-	--accent-amber: #c99845;
-	--accent-amber-soft: #f4e7cc;
+	/* Signal orange, used only for friction points and small markers. */
+	--accent-amber: #d2611f;
+	--accent-amber-soft: #f2dfd2;
 
 	/* ── Legacy brand — Cyan / Teal ──────────────────────
 	   Kept for per-service-page accents (Diagnosis, Automation, etc.)
@@ -68,9 +58,9 @@
 	--indigo-deep: #075968;
 	--indigo-soft: #e0f4f7;
 
-	/* ── Lines & Borders — v2 warm hairlines ───────────── */
-	--line: #e0d8c8;       /* warm hairline on paper */
-	--line-soft: #ebe4d6;  /* softer divider */
+	/* Mineral hairlines. */
+	--line: #cfd7d4;
+	--line-soft: #e2e7e5;
 	--line-on-dark: rgba(255, 255, 255, 0.12);
 	/* Back-compat: legacy cool line for any v1 component still using it */
 	--line-cool: #e3e8f0;
@@ -90,19 +80,18 @@
 	--font-en: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
 	--font-th: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
 	--font-serif: "IBM Plex Serif", Georgia, serif;
-	/* v2 display serif for hero H1 + section openers (EN only).
-	   Thai stays on Noto Sans Thai weight 500 to avoid serif risk. */
-	--font-serif-display: "Cormorant Garamond", "IBM Plex Serif", Georgia, serif;
+	/* Sans-first in both languages; retained alias for older components. */
+	--font-serif-display: var(--font-en);
 	--font-num: "IBM Plex Sans", system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", "Fira Code", ui-monospace, monospace;
 	--font-body: var(--font-en);
 	--font-heading: var(--font-en);
 
 	/* ── Type Scale (CI spec) ───────────────────────────── */
-	--text-display: clamp(2.8rem, 5vw, 3.5rem);   /* 45–56px */
-	--text-h1:      clamp(2.4rem, 4vw, 3rem);      /* 38–48px */
-	--text-h2:      clamp(1.6rem, 3vw, 2.25rem);   /* 26–36px */
-	--text-h3:      clamp(1.35rem, 2.5vw, 2rem);   /* 22–32px */
+	--text-display: 3.25rem;
+	--text-h1:      2.875rem;
+	--text-h2:      2.125rem;
+	--text-h3:      1.625rem;
 	--text-body-lg: 1.125rem;                       /* 18px */
 	--text-body:    1.0625rem;                      /* 17px */
 	--text-label:   0.875rem;                       /* 14px */
@@ -117,8 +106,8 @@
 
 	/* ── Layout ──────────────────────────────────────────── */
 	--max-prose: 42rem;
-	--max-site: 76rem;
-	--header-height: 68px;
+	--max-site: 74rem;
+	--header-height: 76px;
 
 	/* ── Shadows (CI dramatic hover lift) ────────────────── */
 	--shadow-card: 0 4px 12px rgba(15, 35, 64, 0.06),
