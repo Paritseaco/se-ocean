@@ -45,4 +45,6 @@ The route set covered English and Thai home, services, advisory, learning, metho
 
 ## Final Result
 
+Production verification passed on `https://seocean.co.th` after deploying code commit `dc21addd` as Cloudflare Worker version `8fee27e3-74f2-4158-a156-68fe32c26d46`. The production pass covered nine representative routes at all three required viewport conditions, canonical/hreflang and sitemap output, legacy redirects, API validation, mobile navigation, and form required-field focus.
+
 final result: passed

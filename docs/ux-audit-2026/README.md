@@ -102,4 +102,7 @@ The public form requires only name, email, country, a situation category, and on
 - Mobile navigation, What We Solve disclosure, native required-field validation, mocked successful application submission, lazy founder-image loading, and private/error states passed.
 - Typecheck, production build, seed validation, and the expanded smoke suite passed.
 - CMS route caching was verified locally with `X-Astro-Cache: MISS` followed by `HIT` on both language indexes and article detail.
-- Production verification is recorded after the deployment from this audit is live.
+- Production verification passed on `https://seocean.co.th` for code commit `dc21addd`, deployed as Cloudflare Worker version `8fee27e3-74f2-4158-a156-68fe32c26d46`.
+- Production returned 200 for the English/Thai Blog and Insights routes, Thai article detail, System Clarity Review, application page, and sitemap; legacy Thai article URLs returned 301 to `/th/blog/:slug`.
+- Production canonical tags are singular and correct, hreflang/sitemap output matches the language model, Founding Programme terms render, and invalid application interests return 400.
+- A production browser pass across nine representative routes at desktop, mobile, and effective 200% zoom reported zero horizontal overflow and no console errors; mobile navigation and form required-field focus also passed.
