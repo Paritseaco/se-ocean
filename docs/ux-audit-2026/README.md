@@ -1,6 +1,6 @@
 # SE Ocean UX Audit 2026
 
-Status: corrective audit implemented; post-fix browser screenshots pending
+Status: corrective audit implemented; post-fix browser screenshots pending because browser targets are blocked in this session
 
 Visual reference: `reference-systems-atlas.png`
 
@@ -45,13 +45,19 @@ Correction: the same 52px hero ceiling and 1184px content model now apply. Multi
 
 The simplified information architecture was appropriate, but the 66px page heading and 13px labels created an avoidable scale mismatch.
 
-Correction: the heading is 52px, labels are approximately 14px, controls are at least 50px high, and the form/expectation columns stack at 900px.
+Correction: the heading is 52px with natural wrapping instead of a forced line break, labels are approximately 14px, controls are at least 50px high, and the form/expectation columns stack at 900px.
+
+### Step 7: Mobile Navigation And Private States - Needs correction
+
+The mobile page gutter was only 12px, the expanded navigation could exceed a short viewport without scrolling, and confirmation states retained 64-69px headings from the previous visual system.
+
+Correction: mobile gutters are now 16px, section spacing is reduced at phone widths, the navigation panel scrolls within the available viewport, interactive controls have visible keyboard focus, and private confirmation headings use the same restrained scale as public pages.
 
 ## Accessibility Risks
 
 - Improved: navigation, form labels, service prices, situation descriptions, and footer links no longer rely on 13px text.
 - Improved: earlier responsive collapse reduces text compression and horizontal scanning.
-- Still requires browser verification: keyboard focus order, dropdown disclosure behaviour, zoom at 200%, and actual mobile text wrapping.
+- Still requires browser verification: keyboard focus order, dropdown disclosure behaviour, zoom at 200%, and actual mobile text wrapping. Source-level focus states and overflow containment are implemented.
 
 ## Direction
 
@@ -88,4 +94,4 @@ The public form requires only name, email, country, a situation category, and on
 
 ## Verification Limitation
 
-The in-app browser security policy rejected the local URL during this run. Build, type, schema, source, and route-contract checks remain available, but desktop/mobile screenshot comparison and interaction capture require a browser session that permits the local target.
+The in-app browser security policy rejected both the deployed Worker URL and the local URL during this run. The preview smoke test was also prevented from opening Cloudflare's inspector port `9229`. Build, type, seed-schema, source, and diff checks passed, but desktop/mobile screenshot comparison and interaction capture require a browser session that permits the local target.

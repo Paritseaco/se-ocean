@@ -200,7 +200,7 @@ const footerGroups = isThai
 <style is:global>
 	* { box-sizing: border-box; }
 	html { scroll-behavior: smooth; }
-	body { margin: 0; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: 1.025rem; line-height: 1.7; }
+	body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: 1.025rem; line-height: 1.7; }
 	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); }
 	a { color: inherit; }
 	img, svg { max-width: 100%; }
@@ -212,6 +212,7 @@ const footerGroups = isThai
 	.eyebrow { margin: 0 0 1rem; color: var(--accent-indigo); font-family: var(--font-mono); font-size: .76rem; font-weight: 500; letter-spacing: 0; text-transform: uppercase; }
 	.btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid var(--ink-1); border-radius: 2px; padding: .78rem 1.2rem; font-size: .95rem; font-weight: 500; text-decoration: none; transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base); }
 	.btn:hover { transform: translateY(-2px); }
+	.btn:focus-visible, .nav-link:focus-visible, .lang-switch:focus-visible, .nav-cta:focus-visible, .site-logo:focus-visible, .footer-group a:focus-visible, .footer-apply:focus-visible, .nav-menu summary:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 3px; }
 	.btn-primary { border-color: var(--accent-indigo-deep); background: var(--accent-indigo-deep); color: #fff; }
 	.btn-secondary { background: transparent; color: var(--ink-1); }
 	.btn-lg { min-height: 50px; padding-inline: 1.3rem; }
@@ -236,7 +237,8 @@ const footerGroups = isThai
 	.nav-menu-panel a:hover { background: var(--paper-2); color: var(--accent-indigo); }
 	.nav-menu-panel span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
 	.nav-cta { border: 1px solid var(--accent-indigo-deep); border-radius: 2px; background: var(--accent-indigo-deep); color: #fff; padding: .68rem 1rem; font-size: .9rem; font-weight: 500; text-decoration: none; }
-	.nav-toggle { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 0; background: transparent; flex-direction: column; gap: 4px; }
+	.nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; flex-direction: column; gap: 4px; }
+	.nav-toggle:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
 	.nav-toggle span:not(.sr-only) { width: 20px; height: 1px; background: currentColor; }
 	.site-footer { border-top: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
 	.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
@@ -251,15 +253,17 @@ const footerGroups = isThai
 	.footer-bottom a { color: inherit; }
 	@media (max-width: 1050px) {
 		.nav-toggle { display: flex; }
-		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; }
+		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; max-height: calc(100vh - var(--header-height)); overflow-y: auto; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; }
 		.nav-links.is-open { display: flex; }
 		.nav-link, .lang-switch, .nav-cta, .nav-menu summary { padding: .65rem; }
 		.nav-menu-panel { position: static; width: 100%; margin-top: .25rem; box-shadow: none; }
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	}
 	@media (max-width: 640px) {
-		main section:first-child h1 { font-size: 2.45rem !important; line-height: 1.08; }
-		.container, .nav-shell { width: min(calc(100% - 1.5rem), var(--max-site)); }
+		.section { padding-block: 4.25rem; }
+		main section:first-child h1 { font-size: 2.45rem !important; line-height: 1.12; }
+		body.lang-th main section:first-child h1 { line-height: 1.24; }
+		.container, .nav-shell { width: min(calc(100% - 2rem), var(--max-site)); }
 		.footer-grid { grid-template-columns: 1fr; }
 		.footer-bottom { align-items: flex-start; gap: 1rem; flex-direction: column; }
 	}
