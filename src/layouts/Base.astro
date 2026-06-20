@@ -130,7 +130,6 @@ const footerGroups = isThai
 		<meta name="theme-color" content="#f7f8f6" />
 		<meta property="og:locale" content={isThai ? "th_TH" : "en_US"} />
 		<meta property="og:site_name" content={siteTitle} />
-		<link rel="canonical" href={canonicalUrl} />
 		<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 		{alternatePath && <link rel="alternate" hreflang={isThai ? "en" : "th"} href={absoluteUrl(alternatePath)} />}
 		<link rel="alternate" hreflang="x-default" href={absoluteUrl(isThai && alternatePath ? alternatePath : pathname)} />
