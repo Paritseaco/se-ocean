@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { INQUIRY_TABLE_SQL, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
+import { getRuntimeEnv } from "../../lib/booking-service";
+import { ensureInquiryStorage, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
 
 const RATE_LIMIT = 4;
 const RATE_WINDOW = 3600;
@@ -12,6 +13,51 @@ const ALLOWED_INTERESTS = new Set([
 
 const clean = (value: unknown, max: number) => String(value ?? "").trim().slice(0, max);
 const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
+
+async function updateNotificationStatus(db: NonNullable<ReturnType<typeof getInquiryDb>>, ref: string, status: "sent" | "failed", error?: string) {
+	const notifiedAt = new Date().toISOString();
+	const cleanError = error ? clean(error, 1000) : null;
+	await db.prepare(`
+		UPDATE engagement_inquiries
+		SET notification_status = ?, notified_at = ?, notification_error = ?
+		WHERE ref = ?
+	`).bind(status, notifiedAt, cleanError, ref).run();
+	await db.prepare(`
+		UPDATE ec_engagement_inquiries
+		SET notification_status = ?, notified_at = ?, notification_error = ?, updated_at = ?
+		WHERE ref = ?
+	`).bind(status, notifiedAt, cleanError, notifiedAt, ref).run();
+}
+
+async function sendTelegramNotification(env: Record<string, unknown>, message: string) {
+	const token = env.TELEGRAM_BOT_TOKEN as string | undefined;
+	const chatId = env.TELEGRAM_CHAT_ID as string | undefined;
+	if (!token || !chatId) return { status: "failed" as const, error: "telegram_not_configured" };
+
+	const controller = new AbortController();
+	const timeout = setTimeout(() => controller.abort(), 4000);
+	try {
+		const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({
+				chat_id: chatId,
+				text: message,
+				disable_web_page_preview: true,
+			}),
+			signal: controller.signal,
+		});
+		if (!response.ok) {
+			const detail = await response.text().catch(() => "");
+			return { status: "failed" as const, error: `telegram_${response.status}${detail ? `: ${detail.slice(0, 300)}` : ""}` };
+		}
+		return { status: "sent" as const };
+	} catch (error) {
+		return { status: "failed" as const, error: error instanceof Error ? error.message : "telegram_error" };
+	} finally {
+		clearTimeout(timeout);
+	}
+}
 
 export const POST: APIRoute = async ({ request, locals }) => {
 	let body: Record<string, unknown>;
@@ -29,7 +75,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ error: "invalid_email" }, 400);
 	if (!ALLOWED_INTERESTS.has(data.interest)) return json({ error: "invalid_interest" }, 400);
 
-	const env = (((locals as unknown) as Record<string, unknown>).runtime ?? {}) as Record<string, unknown>;
+	const env = getRuntimeEnv(locals) ?? {};
 	const kv = env.SESSION as { get(k: string): Promise<string | null>; put(k: string, v: string, o: { expirationTtl: number }): Promise<void> } | undefined;
 	const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
 	if (kv) {
@@ -44,26 +90,37 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	const db = getInquiryDb(locals);
 	if (!db) return json({ error: "database_unavailable" }, 503);
 	try {
-		await db.prepare(INQUIRY_TABLE_SQL).run();
+		await ensureInquiryStorage(db);
 		await db.prepare(`INSERT INTO engagement_inquiries
-			(ref,name,email,organization,role,website,country,timezone,team_size,interest,situation,tried,decision_owner,desired_outcome,timeline,budget,language,status,created_at)
-			VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new',?)`)
+			(ref,name,email,organization,role,website,country,timezone,team_size,interest,situation,tried,decision_owner,desired_outcome,timeline,budget,language,status,notification_status,created_at)
+			VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new','pending',?)`)
 			.bind(ref, data.name, data.email, data.organization || null, data.role || null, data.website || null,
 				data.country || null, data.timezone || null, data.team_size || null, data.interest, data.situation,
 				data.tried || null, data.decision_owner || null, data.desired_outcome || data.situation, data.timeline || null,
 				data.budget || null, data.language, createdAt).run();
+		await db.prepare(`INSERT OR IGNORE INTO ec_engagement_inquiries
+			(id,slug,status,created_at,updated_at,published_at,locale,ref,name,email,organization,role,website,country,timezone,team_size,interest,situation,tried,decision_owner,desired_outcome,timeline,budget,language,inquiry_status,notification_status,submitted_at)
+			VALUES (?,?,'published',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+			.bind(ref, ref, createdAt, createdAt, createdAt, data.language, ref, data.name, data.email,
+				data.organization || null, data.role || null, data.website || null, data.country || null,
+				data.timezone || null, data.team_size || null, data.interest, data.situation,
+				data.tried || null, data.decision_owner || null,
+				data.desired_outcome || data.situation, data.timeline || null, data.budget || null,
+				data.language, "new", "pending", createdAt).run();
 	} catch (error) {
 		console.error("Inquiry DB error", error);
 		return json({ error: "database_error" }, 503);
 	}
 
-	const token = env.TELEGRAM_BOT_TOKEN as string | undefined;
-	const chatId = env.TELEGRAM_CHAT_ID as string | undefined;
-	if (token && chatId) {
-		const message = [`New SE Ocean inquiry`, `Ref: ${ref}`, `Name: ${data.name}`, `Email: ${data.email}`,
-			data.organization ? `Organization: ${data.organization}` : "", `Interest: ${data.interest}`,
-			`Language: ${data.language}`, `Situation: ${data.situation.slice(0, 700)}`].filter(Boolean).join("\n");
-		fetch(`https://api.telegram.org/bot${token}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: chatId, text: message }) }).catch(() => {});
+	const message = [`New SE Ocean context submission`, `Ref: ${ref}`, `Name: ${data.name}`, `Email: ${data.email}`,
+		data.organization ? `Organization: ${data.organization}` : "", data.role ? `Role: ${data.role}` : "",
+		`Interest: ${data.interest}`, `Country: ${data.country}`, `Language: ${data.language}`,
+		`Situation: ${data.situation.slice(0, 700)}`].filter(Boolean).join("\n");
+	const notification = await sendTelegramNotification(env, message);
+	try {
+		await updateNotificationStatus(db, ref, notification.status, notification.error);
+	} catch (error) {
+		console.error("Inquiry notification status update error", error);
 	}
 	return json({ ok: true, ref }, 201);
 };

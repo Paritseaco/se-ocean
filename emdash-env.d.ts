@@ -18,6 +18,39 @@ export interface Deliverable {
   bylines?: ContentBylineCredit[];
 }
 
+export interface ContextSubmission {
+  id: string;
+  slug: string | null;
+  status: string;
+  ref: string;
+  name: string;
+  email: string;
+  organization?: string;
+  role?: string;
+  website?: string;
+  country?: string;
+  timezone?: string;
+  team_size?: string;
+  interest: string;
+  situation: string;
+  tried?: string;
+  decision_owner?: string;
+  desired_outcome: string;
+  timeline?: string;
+  budget?: string;
+  language: string;
+  inquiry_status: string;
+  notification_status: string;
+  notified_at?: string;
+  notification_error?: string;
+  review_notes?: string;
+  submitted_at: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
 export interface Faq {
   id: string;
   slug: string | null;
@@ -90,6 +123,7 @@ export interface Signal {
 declare module "emdash" {
   interface EmDashCollections {
     deliverables: Deliverable;
+    engagement_inquiries: ContextSubmission;
     faqs: Faq;
     pages: Page;
     personas: Persona;

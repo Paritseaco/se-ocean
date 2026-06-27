@@ -9,6 +9,9 @@ export default {
 		if (url.hostname.endsWith(".workers.dev")) {
 			return Response.redirect(`${SITE_URL}${url.pathname}${url.search}`, 301);
 		}
+		if (url.pathname === "/_emdash/admin/login" && !url.searchParams.has("error")) {
+			return Response.redirect(`${url.origin}/_emdash/api/auth/oauth/github`, 302);
+		}
 
 		return handler.fetch(request, env, ctx);
 	},

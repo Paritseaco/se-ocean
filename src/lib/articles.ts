@@ -52,10 +52,17 @@ interface CmsArticleData {
 	image_alt?: string;
 	published_at?: string;
 	updated_at?: string;
+	publishedAt?: string | Date | null;
+	updatedAt?: string | Date | null;
 	summary?: string;
 	body?: string;
 	language?: string;
 	translation_slug?: string;
+}
+
+function toIsoString(value: string | Date | null | undefined): string | null {
+	if (!value) return null;
+	return value instanceof Date ? value.toISOString() : value;
 }
 
 /**
@@ -71,7 +78,9 @@ function adaptCmsArticle(
 	slug: string,
 	data: CmsArticleData,
 ): UnifiedArticle | null {
-	if (!data.title || !data.description || !data.published_at) return null;
+	const publishedAt = toIsoString(data.publishedAt) ?? data.published_at;
+	const updatedAt = toIsoString(data.updatedAt) ?? data.updated_at ?? publishedAt;
+	if (!data.title || !data.description || !publishedAt) return null;
 
 	const summaryBullets = (data.summary ?? "")
 		.split("\n")
@@ -85,8 +94,8 @@ function adaptCmsArticle(
 		description: data.description,
 		excerpt: data.excerpt || data.description,
 		kicker: data.kicker || (data.language === "en" ? "Insight" : "บทความ"),
-		publishedAt: data.published_at,
-		updatedAt: data.updated_at || data.published_at,
+		publishedAt,
+		updatedAt: updatedAt ?? publishedAt,
 		readingTime: data.reading_time || (data.language === "en" ? "5 min" : "5 นาที"),
 		targetKeyword: data.target_keyword || "",
 		secondaryKeywords: [],

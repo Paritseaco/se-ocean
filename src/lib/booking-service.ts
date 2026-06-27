@@ -1,5 +1,7 @@
 // Shared constants for the booking system (API routes + components).
 
+import { env as cloudflareEnv } from "cloudflare:workers";
+
 export const BOOKING_TABLE_SQL = `
 CREATE TABLE IF NOT EXISTS bookings (
   ref TEXT PRIMARY KEY,
@@ -74,9 +76,15 @@ export type D1DB = {
 	};
 };
 
+export function getRuntimeEnv(locals: unknown): Record<string, unknown> | undefined {
+	const runtime = (locals as Record<string, unknown> | undefined)?.runtime as
+		| Record<string, unknown>
+		| undefined;
+	return (cloudflareEnv as unknown as Record<string, unknown> | undefined) ?? runtime;
+}
+
 export function getD1(locals: unknown): D1DB | undefined {
-	const env = (locals as Record<string, unknown> | undefined)?.runtime as
-		Record<string, unknown> | undefined;
+	const env = getRuntimeEnv(locals);
 	return env?.DB as D1DB | undefined;
 }
 
