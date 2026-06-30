@@ -1,0 +1,8 @@
+---
+import DecisionArchitecturePage from "../../components/DecisionArchitecturePage.astro";
+import { getWorkFormat } from "../../data/decision-architecture";
+
+const page = getWorkFormat(Astro.params.slug);
+if (!page) return Astro.redirect("/how-we-work", 302);
+---
+<DecisionArchitecturePage lang="en" page={page} variant="work" />

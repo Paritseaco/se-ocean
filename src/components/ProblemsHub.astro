@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import { decisionGates, problemPages, type DecisionLang } from "../data/decision-architecture";
+
+interface Props { lang?: DecisionLang }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
+---
+
+<Base
+	lang={lang}
+	title={th ? "ปัญหาที่ควรหยุดคิดก่อนเปลี่ยนองค์กร" : "Problems That Deserve A Decision Pause"}
+	description={th ? "ปัญหาและ decision gates สำหรับองค์กรที่ยังไม่มั่นใจว่ากำลังแก้ปัญหาถูกจุด" : "Decision gates for organizations facing recurring problems, AI adoption, workflow friction, and leadership bottlenecks."}
+>
+	<section class="problems-hero section">
+		<div class="container">
+			<p class="eyebrow">{th ? "Problems" : "Problems"}</p>
+			<h1>{th ? "เริ่มจากสิ่งที่คุณกำลังเห็น ไม่ใช่สิ่งที่เราขาย" : "Start with what you are seeing, not with what we sell."}</h1>
+			<p>{th ? "หน้านี้ไม่ได้บอกว่าคุณควรซื้ออะไร แต่ช่วยจัดระเบียบความไม่แน่ใจ: ปัญหาแบบไหนกำลังเกิดขึ้น และองค์กรอาจกำลังรีบตัดสินใจเรื่องใดก่อนเข้าใจความจริงร่วมกัน" : "This page does not ask you to choose a service. It organizes uncertainty: what pattern is appearing, and what decision may be premature before the organization shares reality."}</p>
+		</div>
+	</section>
+
+	<section class="problem-list section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">{th ? "Organizational signals" : "Organizational signals"}</p>
+				<h2>{th ? "รูปแบบที่มักบอกว่าองค์กรยังไม่ได้แก้ที่ต้นเหตุ" : "Patterns that often mean the real problem has not been named."}</h2>
+			</div>
+			<div class="problem-grid">
+				{problemPages.map((problem, index) => (
+					<a href={`${prefix}/problems/${problem.slug}`}>
+						<span>0{index + 1}</span>
+						<h3>{t(problem.title)}</h3>
+						<p>{t(problem.lede)}</p>
+						<b>{th ? "อ่านเพื่อหยุดคิดก่อนตัดสินใจ" : "Read before deciding"} →</b>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="decision-gates section">
+		<div class="container split">
+			<div>
+				<p class="eyebrow">{th ? "Decision Gates" : "Decision Gates"}</p>
+				<h2>{th ? "ก่อนเปลี่ยนอะไร ถามก่อนว่ากำลังแก้ถูกปัญหาหรือไม่" : "Before changing anything, ask whether the organization is solving the right problem."}</h2>
+			</div>
+			<div class="gate-list">
+				{decisionGates.map((gate) => (
+					<article>
+						<h3>{t(gate.title)}</h3>
+						<p>{t(gate.body)}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="problems-cta section">
+		<div class="container">
+			<h2>{th ? "ถ้าปัญหาของคุณไม่พอดีกับหมวดใด นั่นอาจเป็นข้อมูลสำคัญ" : "If your situation does not fit neatly, that may be the useful signal."}</h2>
+			<p>{th ? "เล่าบริบทจริงขององค์กร เราจะดูว่าควรเริ่มจากการเข้าใจ reality, ออกแบบสิ่งที่ควรเปลี่ยน หรือแนะนำเส้นทางอื่น" : "Share the real organizational context. We will assess whether the right start is understanding reality, designing change, or a different path entirely."}</p>
+			<a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าบริบท" : "Start a conversation"} →</a>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.problems-hero { padding-block: 5rem; border-bottom: 1px solid var(--line); }
+	.problems-hero h1 { max-width: 18ch; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 1.04; }
+	.problems-hero p { max-width: 50rem; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.08rem; }
+	.section-heading { display: grid; grid-template-columns: .4fr 1.6fr; gap: 2rem; margin-bottom: 2rem; }
+	.section-heading h2 { max-width: 50rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.12; }
+	.problem-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--ink-2); }
+	.problem-grid a { display: grid; align-content: start; min-height: 18rem; padding: 1.5rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-decoration: none; }
+	.problem-grid a:nth-child(2n) { border-right: 0; }
+	.problem-grid span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
+	.problem-grid h3 { margin-top: 1rem; font-size: 1.45rem; }
+	.problem-grid p { margin-top: .8rem; color: var(--ink-2); font-size: .92rem; }
+	.problem-grid b { align-self: end; margin-top: 2rem; color: var(--accent-indigo); font-size: .85rem; font-weight: 500; }
+	.decision-gates { border-block: 1px solid var(--line); background: var(--paper-2); }
+	.split { display: grid; grid-template-columns: .85fr 1.15fr; gap: 5rem; }
+	.split h2 { max-width: 42rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.1; }
+	.gate-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+	.gate-list article { min-height: 11rem; background: var(--paper); padding: 1.2rem; }
+	.gate-list h3 { font-size: 1.05rem; }
+	.gate-list p { margin-top: .65rem; color: var(--ink-2); font-size: .9rem; }
+	.problems-cta h2 { max-width: 52rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.1; }
+	.problems-cta p { max-width: 46rem; margin: 1rem 0 2rem; color: var(--ink-2); }
+	@media (max-width: 900px) {
+		.section-heading, .split, .problem-grid { grid-template-columns: 1fr; }
+		.problem-grid a, .problem-grid a:nth-child(2n) { border-right: 0; }
+	}
+	@media (max-width: 640px) {
+		.problems-hero { padding-block: 3.5rem; }
+		.gate-list { grid-template-columns: 1fr; }
+	}
+</style>

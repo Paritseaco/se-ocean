@@ -1,61 +1,46 @@
 import { getAllArticles } from "./articles";
 import { SEO_PAGES, SITE_URL, absoluteUrl } from "./site";
 
-const escapeXml = (value: string) =>
-	value
-		.replace(/&/g, "&amp;")
-		.replace(/</g, "&lt;")
-		.replace(/>/g, "&gt;")
-		.replace(/\"/g, "&quot;")
-		.replace(/'/g, "&apos;");
+const AMP = String.fromCharCode(38) + "amp;";
+const LT = String.fromCharCode(38) + "lt;";
+const GT = String.fromCharCode(38) + "gt;";
+const QUOT = String.fromCharCode(38) + "quot;";
+const APOS = String.fromCharCode(38) + "apos;";
 
-function renderEntry(loc: string, lastmod?: string, alternates?: { lang: string; href: string }[]) {
-	const lines = ["  <url>", `    <loc>${escapeXml(loc)}</loc>`];
+function esc(s: string): string {
+	return s
+		.replace(/&/g, AMP)
+		.replace(/</g, LT)
+		.replace(/>/g, GT)
+		.replace(/"/g, QUOT)
+		.replace(/'/g, APOS);
+}
+
+function renderEntry(loc: string, lastmod?: string) {
+	const lines = ["  <url>", `    <loc>${esc(loc)}</loc>`];
 	if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
-	for (const alternate of alternates ?? []) {
-		lines.push(`    <xhtml:link rel="alternate" hreflang="${alternate.lang}" href="${escapeXml(alternate.href)}" />`);
-	}
 	lines.push("  </url>");
 	return lines.join("\n");
 }
 
-export async function buildSitemapResponse() {
-	const pages = SEO_PAGES.map((page) => {
-		const own = absoluteUrl(page.path);
-		const alternate = absoluteUrl(page.alternate ?? page.path);
-		const english = page.lang === "en" ? own : alternate;
-		return renderEntry(own, undefined, [
-			{ lang: page.lang, href: own },
-			{ lang: page.lang === "en" ? "th" : "en", href: alternate },
-			{ lang: "x-default", href: english },
-		]);
-	});
+export async function buildSitemapResponse(buildTime?: string) {
+	const today = buildTime ?? new Date().toISOString().split("T")[0];
+	const pages = SEO_PAGES.map((page) => renderEntry(absoluteUrl(page.path), today));
 	const { articles: allArticles } = await getAllArticles();
 	const articles = allArticles.map((article) => {
 		const prefix = article.language === "th" ? "/th" : "";
 		const own = absoluteUrl(`${prefix}/blog/${article.slug}`);
-		const translated = article.translationSlug && allArticles.some((candidate) =>
-			candidate.language !== article.language && candidate.slug === article.translationSlug
-		)
-			? absoluteUrl(`${article.language === "th" ? "" : "/th"}/blog/${article.translationSlug}`)
-			: null;
-		const alternates = [
-			{ lang: article.language, href: own },
-			...(translated ? [{ lang: article.language === "th" ? "en" : "th", href: translated }] : []),
-			{ lang: "x-default", href: article.language === "en" ? own : (translated ?? own) },
-		];
-		return renderEntry(own, (article.updatedAt || article.publishedAt).split("T")[0], alternates);
+		return renderEntry(own, (article.updatedAt || article.publishedAt).split("T")[0]);
 	});
-	const body = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...pages, ...articles].join("\n")}
-</urlset>
-`;
+	const body = `<?xml version="1.0" encoding="UTF-8"?>` + "\n" +
+		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n" +
+		[...pages, ...articles].join("\n") + "\n" +
+		`</urlset>` + "\n";
 
 	return new Response(body, {
 		headers: {
-			"Content-Type": "application/xml; charset=utf-8",
-			"Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+			"Content-Type": "application/xml; charset=UTF-8",
+			"Cache-Control": "public, max-age=0, s-maxage=300, must-revalidate",
 			"X-Canonical-Domain": SITE_URL,
 		},
 	});

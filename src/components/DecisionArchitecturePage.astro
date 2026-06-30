@@ -1,0 +1,175 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+	decisionGates,
+	decisionPrinciples,
+	problemPages,
+	workFormats,
+	type DecisionLang,
+	type DecisionPage,
+} from "../data/decision-architecture";
+
+interface Props {
+	lang?: DecisionLang;
+	page: DecisionPage;
+	variant?: "standard" | "problem" | "work" | "faq" | "evidence";
+}
+
+const { lang = "en", page, variant = "standard" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
+const relatedProblems = problemPages.filter((item) => item.slug !== page.slug).slice(0, 3);
+const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(0, 3);
+---
+
+<Base lang={lang} title={t(page.title)} description={t(page.description)}>
+	<section class:list={["decision-hero", "section", `is-${variant}`]}>
+		<div class="container decision-hero-grid">
+			<div>
+				<p class="eyebrow">{t(page.kicker)}</p>
+				<h1>{t(page.headline)}</h1>
+				<p>{t(page.lede)}</p>
+				<div class="hero-actions">
+					<a class="btn btn-primary btn-lg" href={t(page.ctaHref)}>{t(page.ctaLabel)} →</a>
+					{page.secondaryCtaHref && page.secondaryCtaLabel && (
+						<a class="btn btn-secondary btn-lg" href={t(page.secondaryCtaHref)}>{t(page.secondaryCtaLabel)}</a>
+					)}
+				</div>
+			</div>
+			<aside class="decision-state">
+				<span>{th ? "Decision state" : "Decision state"}</span>
+				<p>{t(page.decisionState)}</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="decision-sections section">
+		<div class="container section-stack">
+			{page.sections.map((section, index) => (
+				<article class="ux-section">
+					<div class="section-index">0{index + 1}</div>
+					<div>
+						<p class="eyebrow">{t(section.kicker)}</p>
+						<h2>{t(section.title)}</h2>
+						<p>{t(section.body)}</p>
+						{section.items && (
+							<div class="component-grid compact">
+								{section.items.map((item) => (
+									<div class="component-card">
+										<h3>{t(item.title)}</h3>
+										<p>{t(item.body)}</p>
+									</div>
+								))}
+							</div>
+						)}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	{variant !== "faq" && (
+		<section class="gate-band section">
+			<div class="container split-head">
+				<div>
+					<p class="eyebrow">{th ? "Decision Gate" : "Decision Gate"}</p>
+					<h2>{th ? "ก่อนตัดสินใจครั้งใหญ่ หยุดถามคำถามนี้" : "Before a major decision, pause here."}</h2>
+				</div>
+				<div>
+					<p>{th ? "Are we solving the right problem? คำถามนี้ควรปรากฏก่อนองค์กรเปลี่ยนคน ซื้อระบบ ใช้ AI ปรับโครงสร้าง หรือเริ่มโครงการใหญ่" : "Are we solving the right problem? This question belongs before replacing people, buying systems, adopting AI, restructuring, or launching major initiatives."}</p>
+				</div>
+			</div>
+			<div class="container component-grid">
+				{decisionGates.slice(0, 4).map((gate) => (
+					<article class="component-card">
+						<h3>{t(gate.title)}</h3>
+						<p>{t(gate.body)}</p>
+					</article>
+				))}
+			</div>
+		</section>
+	)}
+
+	{variant === "standard" && (
+		<section class="principles-band section">
+			<div class="container split-head">
+				<div>
+					<p class="eyebrow">{th ? "UX principles" : "UX principles"}</p>
+					<h2>{th ? "หน้าเว็บต้องช่วยให้ visitor ตัดสินใจดีขึ้น" : "Every page should improve visitor judgment."}</h2>
+				</div>
+				<div class="component-grid compact">
+					{decisionPrinciples.map((principle) => (
+						<article class="component-card">
+							<h3>{t(principle.title)}</h3>
+							<p>{t(principle.body)}</p>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
+	<section class="related-band section">
+		<div class="container split-head">
+			<div>
+				<p class="eyebrow">{th ? "Next decision" : "Next decision"}</p>
+				<h2>{th ? "อ่านต่อจากจุดที่คุณกำลังตัดสินใจ" : "Continue from the decision you are facing."}</h2>
+			</div>
+			<div class="related-list">
+				{(variant === "work" ? relatedWork : relatedProblems).map((item) => (
+					<a href={variant === "work" ? `${prefix}/work-with-us/${item.slug}` : `${prefix}/problems/${item.slug}`}>
+						<span>{variant === "work" ? (th ? "Work format" : "Work format") : (th ? "Problem pattern" : "Problem pattern")}</span>
+						<strong>{t(item.title)}</strong>
+						<em>→</em>
+					</a>
+				))}
+				<a href={`${prefix}/apply`}>
+					<span>{th ? "Conversation" : "Conversation"}</span>
+					<strong>{th ? "เล่าบริบทจริงขององค์กรคุณ" : "Share the real context of your organization"}</strong>
+					<em>→</em>
+				</a>
+			</div>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.decision-hero { padding-block: 5rem; border-bottom: 1px solid var(--line); }
+	.decision-hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 5rem; align-items: end; }
+	.decision-hero h1 { max-width: 20ch; font-size: clamp(2.35rem, 5vw, 4.25rem); line-height: 1.04; }
+	.decision-hero p:not(.eyebrow) { max-width: 48rem; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.08rem; }
+	.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+	.decision-state { border-top: 1px solid var(--ink-2); padding-top: 1rem; }
+	.decision-state span, .section-index { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
+	.decision-state p { margin-top: .8rem; color: var(--ink-2); font-size: .95rem; }
+	.section-stack { display: grid; gap: 0; border-top: 1px solid var(--ink-2); }
+	.ux-section { display: grid; grid-template-columns: 5rem 1fr; gap: 2rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+	.ux-section h2 { max-width: 48rem; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.12; }
+	.ux-section p:not(.eyebrow) { max-width: 52rem; margin-top: 1rem; color: var(--ink-2); }
+	.component-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 2rem; background: var(--line); border: 1px solid var(--line); }
+	.component-grid.compact { grid-template-columns: repeat(2, 1fr); margin-top: 1.5rem; }
+	.component-card { display: grid; align-content: start; gap: .75rem; min-height: 11rem; background: var(--paper); padding: 1.25rem; }
+	.component-card h3 { font-size: 1.05rem; }
+	.component-card p { color: var(--ink-2); font-size: .9rem; }
+	.gate-band, .principles-band { border-block: 1px solid var(--line); background: var(--paper-2); }
+	.split-head { display: grid; grid-template-columns: .85fr 1.15fr; gap: 5rem; align-items: start; }
+	.split-head h2 { max-width: 42rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.1; }
+	.split-head > div > p:not(.eyebrow) { color: var(--ink-2); font-size: 1.05rem; }
+	.related-list { border-top: 1px solid var(--ink-2); }
+	.related-list a { display: grid; grid-template-columns: 8rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+	.related-list span { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.related-list strong { font-size: 1rem; font-weight: 500; }
+	.related-list em { color: var(--accent-indigo); font-style: normal; }
+	@media (max-width: 950px) {
+		.decision-hero-grid, .split-head { grid-template-columns: 1fr; gap: 2.5rem; }
+		.component-grid, .component-grid.compact { grid-template-columns: 1fr 1fr; }
+	}
+	@media (max-width: 650px) {
+		.decision-hero { padding-block: 3.5rem; }
+		.ux-section { grid-template-columns: 1fr; gap: .75rem; }
+		.component-grid, .component-grid.compact { grid-template-columns: 1fr; }
+		.related-list a { grid-template-columns: 1fr auto; }
+		.related-list span { grid-column: 1 / -1; }
+	}
+</style>

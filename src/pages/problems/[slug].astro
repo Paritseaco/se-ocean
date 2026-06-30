@@ -1,0 +1,8 @@
+---
+import DecisionArchitecturePage from "../../components/DecisionArchitecturePage.astro";
+import { getProblem } from "../../data/decision-architecture";
+
+const page = getProblem(Astro.params.slug);
+if (!page) return Astro.redirect("/problems", 302);
+---
+<DecisionArchitecturePage lang="en" page={page} variant="problem" />

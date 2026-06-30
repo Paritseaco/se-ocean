@@ -77,44 +77,42 @@ const schemaGraph = [
 const prefix = isThai ? "/th" : "";
 const nav = isThai
 	? [
-		{ href: "/th/services", label: "บริการ" },
-		{ href: "/th/work", label: "ผลงาน" },
+		{ href: "/th/how-we-think", label: "วิธีคิด" },
+		{ href: "/th/how-we-work", label: "วิธีทำงาน" },
+		{ href: "/th/case-studies", label: "กรณีศึกษา" },
 		{ href: "/th/insights", label: "บทความ" },
 		{ href: "/th/about", label: "เกี่ยวกับ" },
 	]
 	: [
-		{ href: "/services", label: "Services" },
-		{ href: "/work", label: "Work" },
+		{ href: "/how-we-think", label: "How We Think" },
+		{ href: "/how-we-work", label: "How We Work" },
+		{ href: "/case-studies", label: "Case Studies" },
 		{ href: "/insights", label: "Insights" },
 		{ href: "/about", label: "About" },
 	];
 const situations = isThai
 	? [
-		["แรงเสียดทานในการทำงานเกิดซ้ำ", "/th/services/decision-operating-system-diagnostic"],
-		["ต้องออกแบบ Workflow หรือ Dashboard", "/th/services/operating-model-workflow-architecture"],
-		["ต้องนำ AI มาใช้โดยมีการกำกับ", "/th/services/ai-workflow-architecture"],
-		["Search และ Discovery ไม่เชื่อมกัน", "/th/services/search-discovery-systems"],
-		["Founder กำลังเผชิญการตัดสินใจสำคัญ", "/th/advisory/founder-pattern"],
-		["ทีมต้องสร้างความสามารถภายใน", "/th/learning"],
+		["ปัญหาเดิมกลับมาอีก", "/th/problems/same-problems-return"],
+		["การใช้ AI เร็วกว่าความรับผิดชอบ", "/th/problems/ai-adoption-unclear"],
+		["workflow สร้างกิจกรรมแต่ไม่สร้างความคืบหน้า", "/th/problems/workflow-creates-activity"],
+		["ผู้นำกลายเป็นคอขวดการตัดสินใจ", "/th/problems/leaders-become-bottlenecks"],
 	]
 	: [
-		["Recurring operational friction", "/services/decision-operating-system-diagnostic"],
-		["Workflow or dashboard redesign", "/services/operating-model-workflow-architecture"],
-		["Governed AI adoption", "/services/ai-workflow-architecture"],
-		["Search and discovery architecture", "/services/search-discovery-systems"],
-		["Founder decisions and transitions", "/advisory/founder-pattern"],
-		["Team capability building", "/learning"],
+		["The same problems keep returning", "/problems/same-problems-return"],
+		["AI adoption is moving faster than accountability", "/problems/ai-adoption-unclear"],
+		["Workflows create activity but not progress", "/problems/workflow-creates-activity"],
+		["Leaders become decision bottlenecks", "/problems/leaders-become-bottlenecks"],
 	];
 const footerGroups = isThai
 	? [
-		{ title: "Advisory", links: [["ภาพรวม", "/th/advisory"], ["Strategic Systems", "/th/advisory/strategic-systems"], ["Founder Pattern", "/th/advisory/founder-pattern"]] },
-		{ title: "Architecture", links: [["Diagnostic", "/th/services/decision-operating-system-diagnostic"], ["Operating Model", "/th/services/operating-model-workflow-architecture"], ["AI Workflow", "/th/services/ai-workflow-architecture"]] },
-		{ title: "Practice", links: [["Search & Discovery", "/th/services/search-discovery-systems"], ["Learning", "/th/learning"], ["Stewardship", "/th/services/implementation-stewardship"], ["วิธีทำงาน", "/th/method"]] },
+		{ title: "Decision", links: [["ปัญหา", "/th/problems"], ["วิธีคิด", "/th/how-we-think"], ["วิธีทำงาน", "/th/how-we-work"], ["FAQ", "/th/faq"]] },
+		{ title: "Work With Us", links: [["Reality Mapping", "/th/work-with-us/reality-mapping"], ["Systems Architecture", "/th/work-with-us/systems-architecture"], ["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/th/work-with-us/strategic-advisory"]] },
+		{ title: "Evidence", links: [["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["เกี่ยวกับ", "/th/about"], ["FAQ", "/th/faq"]] },
 	]
 	: [
-		{ title: "Advisory", links: [["Overview", "/advisory"], ["Strategic Systems", "/advisory/strategic-systems"], ["Founder Pattern", "/advisory/founder-pattern"]] },
-		{ title: "Architecture", links: [["Diagnostic", "/services/decision-operating-system-diagnostic"], ["Operating Model", "/services/operating-model-workflow-architecture"], ["AI Workflow", "/services/ai-workflow-architecture"]] },
-		{ title: "Practice", links: [["Search & Discovery", "/services/search-discovery-systems"], ["Learning", "/learning"], ["Stewardship", "/services/implementation-stewardship"], ["Method", "/method"]] },
+		{ title: "Decision", links: [["Problems", "/problems"], ["How We Think", "/how-we-think"], ["How We Work", "/how-we-work"], ["FAQ", "/faq"]] },
+		{ title: "Work With Us", links: [["Reality Mapping", "/work-with-us/reality-mapping"], ["Systems Architecture", "/work-with-us/systems-architecture"], ["Implementation Stewardship", "/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/work-with-us/strategic-advisory"]] },
+		{ title: "Evidence", links: [["Case Studies", "/case-studies"], ["Insights", "/insights"], ["About", "/about"], ["FAQ", "/faq"]] },
 	];
 ---
 
@@ -152,10 +150,11 @@ const footerGroups = isThai
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
 					<details class="nav-menu">
-						<summary>{isThai ? "ปัญหาที่เราช่วยแก้" : "What We Solve"}</summary>
+						<summary>{isThai ? "ปัญหา" : "Problems"}</summary>
 						<div class="nav-menu-panel">
 							<p>{isThai ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</p>
 							{situations.map(([label, href], index) => <a href={href}><span>0{index + 1}</span>{label}</a>)}
+							<a href={`${prefix}/problems`}><span>{isThai ? "ทั้งหมด" : "All"}</span>{isThai ? "ดูปัญหาทั้งหมด" : "All problem patterns"}</a>
 						</div>
 					</details>
 					{nav.map((item) => <a href={item.href} class:list={["nav-link", pathname === item.href || pathname.startsWith(`${item.href}/`) ? "is-active" : ""]}>{item.label}</a>)}
@@ -181,7 +180,7 @@ const footerGroups = isThai
 			<div class="container footer-grid">
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
-					<p>{isThai ? "Independent Decision & Operating Systems Practice" : "Independent Decision & Operating Systems Practice"}</p>
+					<p>{isThai ? "Shared organizational reality before change begins." : "Shared organizational reality before change begins."}</p>
 					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"} <span aria-hidden="true">→</span></a>
 				</div>
 				{footerGroups.map((group) => (

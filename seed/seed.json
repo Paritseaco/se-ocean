@@ -169,12 +169,12 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "Services", "url": "/services" },
-				{ "type": "custom", "label": "Advisory", "url": "/advisory" },
-				{ "type": "custom", "label": "Learning", "url": "/learning" },
-				{ "type": "custom", "label": "Method", "url": "/method" },
-				{ "type": "custom", "label": "Work", "url": "/work" },
-				{ "type": "custom", "label": "Apply", "url": "/apply" }
+				{ "type": "custom", "label": "Problems", "url": "/problems" },
+				{ "type": "custom", "label": "How We Think", "url": "/how-we-think" },
+				{ "type": "custom", "label": "How We Work", "url": "/how-we-work" },
+				{ "type": "custom", "label": "Case Studies", "url": "/case-studies" },
+				{ "type": "custom", "label": "Insights", "url": "/insights" },
+				{ "type": "custom", "label": "Start a Conversation", "url": "/apply" }
 			]
 		}
 	],

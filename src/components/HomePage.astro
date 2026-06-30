@@ -2,122 +2,211 @@
 import Base from "../layouts/Base.astro";
 import { Image } from "astro:assets";
 import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
-import StructuralDiagram from "./StructuralDiagram.astro";
-import { practices, practicePath, type PracticeLang } from "../data/practices";
-interface Props { lang?: PracticeLang }
+import {
+	decisionGates,
+	problemPages,
+	workFormats,
+	type DecisionLang,
+} from "../data/decision-architecture";
+
+interface Props { lang?: DecisionLang }
 const { lang = "en" } = Astro.props;
-const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
-const groups = [
-	{ key: "advisory", name: isThai ? "Advisory & Diagnosis" : "Advisory & Diagnosis", desc: isThai ? "ระบุปัญหาจริงและช่วยผู้นำตัดสินใจในสถานการณ์ที่ข้ามหลายระบบ" : "Surface the real problem and support decisions that cross several systems." },
-	{ key: "architecture", name: isThai ? "Systems Architecture" : "Systems Architecture", desc: isThai ? "ออกแบบ operating model, workflow, data, search และ human-AI boundaries" : "Design operating models, workflows, data, search, and human-AI boundaries." },
-	{ key: "stewardship", name: isThai ? "Implementation Stewardship" : "Implementation Stewardship", desc: isThai ? "รักษาความสอดคล้องของแบบ ขณะที่ specialist สร้างระบบจริง" : "Hold design integrity while specialists build the working system." },
-];
-const situations = isThai
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
+const journey = th
 	? [
-		["แรงเสียดทานในการทำงาน", "ปัญหาเดิมกลับมาแม้เปลี่ยนคน เครื่องมือ หรือโครงสร้าง", "/th/services/decision-operating-system-diagnostic"],
-		["Workflow และ Dashboard", "สิ่งที่สร้างไม่ตรงกับวิธีที่งานและการตัดสินใจเกิดขึ้นจริง", "/th/services/operating-model-workflow-architecture"],
-		["การนำ AI มาใช้", "มีเครื่องมือแล้ว แต่ยังไม่ชัดว่าใครกำกับ ตรวจสอบ และรับผิดชอบ", "/th/services/ai-workflow-architecture"],
-		["Search และ Discovery", "ข้อมูลกระจัดกระจาย ค้นไม่พบ หรือไม่เชื่อมกับ product และ growth", "/th/services/search-discovery-systems"],
-		["การตัดสินใจของ Founder", "ธุรกิจกับบทบาทและรูปแบบส่วนตัวแยกออกจากกันไม่ได้", "/th/advisory/founder-pattern"],
-		["ความสามารถของทีม", "ทีมต้องอ่านระบบ ตัดสินใจ และถือ architecture ต่อได้เอง", "/th/learning"],
+		["01", "บางอย่างผิดปกติ", "ทีมทำงานมากขึ้น แต่ความคืบหน้าและความมั่นใจไม่เพิ่มตาม"],
+		["02", "ปัญหาเดิมกลับมา", "การเปลี่ยนคน เครื่องมือ หรือ workflow ยังไม่แตะสิ่งที่สร้างปัญหาจริง"],
+		["03", "ความมั่นใจลดลง", "ผู้นำเริ่มสงสัยว่าองค์กรกำลังแก้ถูกปัญหาหรือไม่"],
+		["04", "เห็นความจริงร่วมกัน", "องค์กรเข้าใจว่าปัญหาอยู่ตรงไหน อะไรควรเปลี่ยน และอะไรควรรอ"],
+		["05", "เปลี่ยนด้วย judgment ที่ดีขึ้น", "การออกแบบและการลงมือเกิดจาก reality ไม่ใช่สมมติฐาน"],
 	]
 	: [
-		["Operational friction", "The same problem returns after new hires, tools, or restructuring.", "/services/decision-operating-system-diagnostic"],
-		["Workflow and dashboards", "What gets built does not match how work and decisions actually move.", "/services/operating-model-workflow-architecture"],
-		["AI adoption", "Tools exist, but oversight, exceptions, permissions, and accountability do not.", "/services/ai-workflow-architecture"],
-		["Search and discovery", "Information is fragmented, hard to find, or disconnected from product and growth.", "/services/search-discovery-systems"],
-		["Founder decisions", "Business structure, role, identity, and personal patterns cannot be separated cleanly.", "/advisory/founder-pattern"],
-		["Team capability", "The team must learn to read the system and carry the architecture forward.", "/learning"],
+		["01", "Something feels wrong", "The team is doing more, but progress and confidence are not increasing."],
+		["02", "The same problems return", "New people, tools, or workflows still do not touch what is producing the pattern."],
+		["03", "Confidence drops", "Leaders begin to ask whether the organization is solving the right problem."],
+		["04", "Shared reality emerges", "The organization sees where the problem is, what should change, and what should wait."],
+		["05", "Change starts from better judgment", "Design and implementation now begin from reality rather than assumption."],
 	];
 ---
-<Base lang={lang} title={isThai ? "SE Ocean — ระบบการตัดสินใจและการทำงาน" : "SE Ocean — Decision & Operating Systems Practice"} description={isThai ? "ออกแบบให้งาน การตัดสินใจ และเทคโนโลยีเดินไปด้วยกัน" : "Design how work, decisions, and technology move together."}>
-	<section class="home-hero section">
-		<div class="container home-hero-grid">
-			<div class="hero-copy">
-				<p class="hero-kicker">SE Ocean · Decision & Operating Systems</p>
-				<h1>{isThai ? "เราทำงานในจุดที่ระบบ การตัดสินใจ เทคโนโลยี และประสบการณ์ของคนหยุดสอดคล้องกัน" : "We work where systems, decisions, technology, and human experience stop aligning."}</h1>
-				<p>{isThai ? "SE Ocean ช่วยให้องค์กรและ founder มองเห็นว่าความติดขัดเกิดขึ้นตรงไหน ออกแบบระบบที่เชื่อมงาน อำนาจ ข้อมูล คน และเทคโนโลยี แล้วรักษาทิศทางนั้นจนเกิดผลลัพธ์ที่ใช้ได้จริง" : "SE Ocean helps organizations and founders locate structural friction, design systems that connect work, authority, data, people, and technology, and preserve that direction through implementation."}</p>
-				<div class="hero-actions"><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{isThai ? "เล่าบริบท" : "Share your context"}</a><a class="btn btn-secondary btn-lg" href="#situations">{isThai ? "เริ่มจากสิ่งที่กำลังเกิด" : "Start with your situation"}</a></div>
+
+<Base
+	lang={lang}
+	title={th ? "SE Ocean — สร้างความจริงร่วมก่อนเปลี่ยนองค์กร" : "SE Ocean — Shared Reality Before Organizational Change"}
+	description={th ? "SE Ocean ช่วยองค์กรตรวจสอบก่อนลงคน เวลา เงิน เทคโนโลยี หรือการเปลี่ยนแปลง ว่ากำลังแก้ปัญหาถูกจุดหรือไม่" : "SE Ocean helps organizations determine whether they are solving the right problem before committing people, time, money, technology, or change."}
+>
+	<section class="recognition-hero section">
+		<div class="container hero-grid">
+			<div>
+				<p class="eyebrow">SE Ocean</p>
+				<h1>{th ? "ปัญหาเดิมกลับมา แม้องค์กรพยายามแก้แล้ว" : "The same problems keep returning, even after the organization has tried to fix them."}</h1>
+				<p>{th ? "ทีมเปลี่ยน เครื่องมือเปลี่ยน workflow เปลี่ยน โครงการใหม่เริ่มขึ้น แต่แรงเสียดทานเดิมยังกลับมาในรูปแบบใหม่" : "People change. Tools change. Workflows are redesigned. New initiatives begin. Yet the same friction returns in a different form."}</p>
 			</div>
-			<div class="atlas"><div class="atlas-head"><span>{isThai ? "แผนที่ระบบ" : "Systems atlas"}</span><small>{isThai ? "อำนาจ · งาน · ข้อมูล · เทคโนโลยี" : "Authority · Work · Information · Technology"}</small></div><StructuralDiagram lang={lang} /><div class="atlas-legend"><span>{isThai ? "เส้นทึบ: อำนาจ" : "Solid: authority"}</span><span>{isThai ? "เส้นประ: ข้อมูล" : "Dashed: information"}</span><span>{isThai ? "จุดสีส้ม: แรงเสียดทาน" : "Orange: friction"}</span></div></div>
+			<aside class="hero-question">
+				<span>{th ? "Decision Gate" : "Decision Gate"}</span>
+				<strong>{th ? "ถ้าปัญหาไม่ได้อยู่ตรงที่มันปรากฏล่ะ" : "What if the problem is not where it appears?"}</strong>
+				<p>{th ? "ก่อนลงคน เวลา เงิน เทคโนโลยี หรือการเปลี่ยนแปลง SE Ocean ช่วยองค์กรตรวจสอบว่ากำลังแก้ปัญหาถูกจุดหรือไม่" : "Before committing people, time, money, technology, or organizational change, SE Ocean helps determine whether the organization is solving the right problem."}</p>
+			</aside>
 		</div>
 	</section>
 
-	<section class="situations-band" id="situations"><div class="container situations-grid"><header><p class="eyebrow">{isThai ? "เริ่มจากสถานการณ์" : "Start here"}</p><h2>{isThai ? "อะไรที่กำลังเกิดขึ้นในระบบของคุณ" : "What is happening in your system?"}</h2></header>{situations.map(([title, body, href], index) => <a href={href}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p><b aria-hidden="true">→</b></a>)}</div></section>
+	<section class="escalation-band section">
+		<div class="container split-head">
+			<div>
+				<p class="eyebrow">{th ? "Escalation" : "Escalation"}</p>
+				<h2>{th ? "องค์กรที่จริงจังมักตอบสนองด้วยการทำมากขึ้น" : "Serious organizations usually respond by doing more."}</h2>
+			</div>
+			<div class="signal-grid">
+				{decisionGates.map((gate) => (
+					<article>
+						<h3>{t(gate.title)}</h3>
+						<p>{t(gate.body)}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
 
-	<section class="practices-section section"><div class="container">
-		<div class="section-heading"><p class="eyebrow">{isThai ? "ขอบเขตการทำงาน" : "The practice"}</p><h2>{isThai ? "ตั้งแต่ระบุปัญหา ไปจนถึงระบบที่ใช้ได้จริง" : "From a problem that cannot be named to a system that can be operated."}</h2></div>
-		<div class="practice-columns">{groups.map((group, index) => <article><span class="group-num">0{index + 1}</span><h3>{group.name}</h3><p>{group.desc}</p><div class="group-links">{practices.filter((item) => item.group === group.key).map((item) => <a href={practicePath(item.slug, lang)}><span>{item.name[lang]}</span>{item.price && <small>{item.price[lang]}</small>}<b aria-hidden="true">→</b></a>)}</div></article>)}</div>
-	</div></section>
+	<section class="philosophy-band section">
+		<div class="container philosophy-grid">
+			<div>
+				<p class="eyebrow">{th ? "Core philosophy" : "Core philosophy"}</p>
+				<h2>{th ? "สร้างความเข้าใจร่วมขององค์กร ก่อนเริ่มการเปลี่ยนแปลง" : "Create shared organizational reality before change begins."}</h2>
+			</div>
+			<div>
+				<p>{th ? "SE Ocean ไม่ได้เริ่มจากการขายวิธีแก้ แต่เริ่มจากการทำให้องค์กรเห็นร่วมกันว่าสิ่งที่เกิดขึ้นจริงคืออะไร อะไรยังไม่แน่ชัด และการตัดสินใจใดมีความเสี่ยงถ้าทำเร็วเกินไป" : "SE Ocean does not begin by selling solutions. It begins by helping the organization share a grounded understanding of what is actually happening, what remains uncertain, and which decisions become risky if made too early."}</p>
+				<a href={`${prefix}/how-we-think`}>{th ? "ดูวิธีคิด" : "How We Think"} →</a>
+			</div>
+		</div>
+	</section>
 
-	<section class="method-band section"><div class="container"><div class="method-head"><p class="eyebrow">{isThai ? "วิธีทำงาน" : "Method"}</p><h2>{isThai ? "ความเข้าใจต้องเดินไปถึงโครงสร้างที่นำไปใช้ได้" : "Insight must travel all the way into an operable structure."}</h2></div><ol>{[isThai ? "วินิจฉัย" : "Diagnose", isThai ? "ออกแบบ" : "Design", isThai ? "วางสถาปัตยกรรม" : "Architect", isThai ? "กำกับการสร้าง" : "Steward", isThai ? "ให้คำปรึกษาต่อเนื่อง" : "Advise"].map((step, index) => <li><span>0{index + 1}</span><strong>{step}</strong></li>)}</ol><a href={`${prefix}/method`}>{isThai ? "ดูวิธีทำงานทั้งหมด" : "See the complete method"} →</a></div></section>
+	<section class="journey-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">{th ? "Decision Journey" : "Decision Journey"}</p>
+				<h2>{th ? "จากความรู้สึกว่าบางอย่างผิดปกติ ไปสู่การเปลี่ยนแปลงที่มี judgment ดีขึ้น" : "From a sense that something is wrong to change grounded in better judgment."}</h2>
+			</div>
+			<ol class="journey-list">
+				{journey.map(([num, title, body]) => (
+					<li>
+						<span>{num}</span>
+						<h3>{title}</h3>
+						<p>{body}</p>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
 
-	<section class="learning-band section"><div class="container learning-grid"><div><p class="eyebrow">Learning & Capability Building</p><h2>{isThai ? "ระบบที่ดีต้องไม่จบลงพร้อมที่ปรึกษา" : "A sound system should not leave with the advisor."}</h2></div><div><p>{isThai ? "Executive briefing, applied workshop และ capability programme ช่วยให้ทีมอ่านระบบ ตัดสินใจ และถือ architecture ต่อได้ด้วยตัวเอง" : "Executive briefings, applied workshops, and capability programmes help teams read systems, make decisions, and carry the architecture forward themselves."}</p><a href={`${prefix}/learning`}>{isThai ? "ดูรูปแบบงานเรียนรู้" : "Explore learning formats"} →</a></div></div></section>
+	<section class="problem-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">{th ? "Recognition before explanation" : "Recognition before explanation"}</p>
+				<h2>{th ? "เริ่มจากรูปแบบที่คุณกำลังเห็น" : "Start with the pattern you are seeing."}</h2>
+			</div>
+			<div class="problem-grid">
+				{problemPages.map((problem) => (
+					<a href={`${prefix}/problems/${problem.slug}`}>
+						<h3>{t(problem.title)}</h3>
+						<p>{t(problem.description)}</p>
+						<span>{th ? "อ่าน decision gate" : "Read the decision gate"} →</span>
+					</a>
+				))}
+			</div>
+			<a class="text-link" href={`${prefix}/problems`}>{th ? "ดูปัญหาทั้งหมด" : "Explore all problems"} →</a>
+		</div>
+	</section>
 
-	<section class="work-section section"><div class="container"><p class="eyebrow">{isThai ? "Selected work" : "Selected work"}</p><div class="work-list"><a href={`${prefix}/work#agensea`}><span>01</span><h2>AgenSea</h2><p>{isThai ? "Prototype ด้าน structural transparency และ trust infrastructure" : "Structural transparency and trust infrastructure prototype"}</p><em>{isThai ? "Prototype" : "Prototype"}</em></a><a href={`${prefix}/work#farm-fun`}><span>02</span><h2>Farm Fun Village Organic</h2><p>{isThai ? "Innovation, growth และ operating-system advisory" : "Innovation, growth, and operating-system advisory"}</p></a><a href={`${prefix}/work#search`}><span>03</span><h2>Search & Growth Systems</h2><p>{isThai ? "Enterprise search, information architecture และ digital growth" : "Enterprise search, information architecture, and digital growth"}</p></a></div></div></section>
+	<section class="work-section section">
+		<div class="container">
+			<div class="section-heading">
+				<p class="eyebrow">{th ? "How We Work" : "How We Work"}</p>
+				<h2>{th ? "รูปแบบงานเกิดขึ้นหลังจากเข้าใจ decision state แล้ว" : "Work formats appear after the decision state is understood."}</h2>
+			</div>
+			<div class="work-grid">
+				{workFormats.map((format, index) => (
+					<a href={`${prefix}/work-with-us/${format.slug}`}>
+						<span>0{index + 1}</span>
+						<h3>{t(format.title)}</h3>
+						<p>{t(format.headline)}</p>
+					</a>
+				))}
+			</div>
+			<a class="text-link" href={`${prefix}/how-we-work`}>{th ? "ดูวิธีทำงานทั้งหมด" : "See how we work"} →</a>
+		</div>
+	</section>
 
-	<section class="founder-band section"><div class="container founder-grid"><div class="founder-photo"><Image src={founderPortrait} alt={isThai ? "ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean" : "Parit Ritchai, founder of SE Ocean"} widths={[320, 480, 640]} sizes="(max-width: 850px) 45vw, 220px" format="webp" loading="lazy" /></div><div><p class="eyebrow">Founder</p><h2>{isThai ? "ปาริศ ฤทธิ์ชัย" : "Parit Ritchai"}</h2><p class="founder-title">Founder & Executive Director, SE Ocean · Creator, Paritsea</p></div><div><p>{isThai ? "ปาริศทำงานตรงจุดที่ระบบ การตัดสินใจ เทคโนโลยี และประสบการณ์มนุษย์หยุดสอดคล้องกัน โดยใช้ฐานจาก enterprise search, digital growth, product logic, organizational systems และ AI-assisted prototyping" : "Parit works where systems, decisions, technology, and human experience stop aligning, drawing on enterprise search, digital growth, product logic, organizational systems, and AI-assisted prototyping."}</p><a href={`${prefix}/about`}>{isThai ? "เกี่ยวกับปาริศและ SE Ocean" : "About Parit and SE Ocean"} →</a></div></div></section>
+	<section class="evidence-section section">
+		<div class="container evidence-grid">
+			<div>
+				<p class="eyebrow">{th ? "Evidence without hype" : "Evidence without hype"}</p>
+				<h2>{th ? "ผลงานควรแสดงว่า judgment ใดดีขึ้น ไม่ใช่สร้าง proof เกินจริง" : "Work should show what judgment improved, not invent proof."}</h2>
+				<p>{th ? "SE Ocean แยกต้นแบบ งานที่ปรึกษา และผลลัพธ์ที่ยืนยันได้อย่างชัดเจน เพื่อให้ความน่าเชื่อถือเกิดจากขอบเขต ไม่ใช่คำกล่าวอ้าง" : "SE Ocean separates prototypes, advisory contribution, and verified outcomes so trust comes from boundaries, not inflated claims."}</p>
+				<a href={`${prefix}/case-studies`}>{th ? "ดูกรณีศึกษา" : "View case studies"} →</a>
+			</div>
+			<div class="founder-card">
+				<Image src={founderPortrait} alt={th ? "ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean" : "Parit Ritchai, founder of SE Ocean"} widths={[240, 360, 480]} sizes="160px" format="webp" loading="lazy" />
+				<div>
+					<h3>{th ? "ปาริศ ฤทธิ์ชัย" : "Parit Ritchai"}</h3>
+					<p>{th ? "ผู้ก่อตั้งและกรรมการบริหาร SE Ocean · รับผิดชอบการวินิจฉัยและ final design judgment" : "Founder & Executive Director, SE Ocean · responsible for diagnosis and final design judgment."}</p>
+					<a href={`${prefix}/about`}>{th ? "เกี่ยวกับ SE Ocean" : "About SE Ocean"} →</a>
+				</div>
+			</div>
+		</div>
+	</section>
 
-	<section class="home-cta section"><div class="container"><h2>{isThai ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start with what is actually happening."}</h2><p>{isThai ? "ส่งบริบทสั้น ๆ เราจะประเมิน fit, scope และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ" : "Share a short context. We will assess fit, scope, and the right starting point within three business days."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{isThai ? "เล่าบริบท" : "Share your context"} →</a></div></section>
+	<section class="home-cta section">
+		<div class="container">
+			<h2>{th ? "เล่าบริบทจริง ก่อนตัดสินใจเปลี่ยนครั้งใหญ่" : "Share the real context before a major change decision."}</h2>
+			<p>{th ? "เราใช้บริบทนี้เพื่อประเมินความเหมาะสม ขอบเขต และจุดเริ่มต้น ไม่ใช่เพื่อบังคับให้คุณเลือกแพ็กเกจ" : "We use this context to assess fit, scope, and the right starting point, not to force a package decision."}</p>
+			<a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าบริบท" : "Start a conversation"} →</a>
+		</div>
+	</section>
 </Base>
+
 <style>
-.home-hero { padding-block: 4.75rem; border-bottom: 1px solid var(--line); }
-.home-hero-grid { display: grid; grid-template-columns: .94fr 1.06fr; gap: 4rem; align-items: center; }
-.hero-kicker{margin-bottom:1rem;color:var(--accent-indigo);font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase}
-h1 { max-width: 18ch; font-size: 3.15rem; line-height: 1.08; }
-.hero-copy > p { max-width: 38rem; margin-top: 1.6rem; color: var(--ink-2); font-size: 1.05rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.atlas{border-left:1px solid var(--line);padding-left:clamp(1.5rem,3vw,3rem)}
-.atlas-head,.atlas-legend{display:flex;justify-content:space-between;gap:1rem;color:var(--ink-3);font-family:var(--font-mono);font-size:.64rem;text-transform:uppercase}
-.atlas-head{padding-bottom:.7rem;border-bottom:1px solid var(--line)}.atlas-head span{color:var(--accent-indigo)}
-.atlas-legend{flex-wrap:wrap;padding-top:.7rem;border-top:1px solid var(--line)}
-.situations-band{border-bottom:1px solid var(--line)}
-.situations-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.situations-grid header,.situations-grid a{min-height:12rem;padding:1.5rem;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.situations-grid header{grid-column:1/-1;min-height:auto;padding:2rem 0}.situations-grid header h2{max-width:34rem;font-size:2rem}
-.situations-grid a{position:relative;display:grid;align-content:start;text-decoration:none}.situations-grid a:hover{background:var(--paper-2)}
-.situations-grid a>span,.group-num{color:var(--accent-amber);font-family:var(--font-mono);font-size:.7rem}.situations-grid h3{margin-top:.8rem;font-size:1.08rem}.situations-grid a p{margin-top:.55rem;padding-right:1.5rem;color:var(--ink-2);font-size:.9rem}.situations-grid b{position:absolute;right:1.25rem;bottom:1rem;color:var(--accent-indigo);font-weight:400}
-.section-heading { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; margin-bottom: 3.5rem; }
-.section-heading h2, .method-head h2 { max-width: 48rem; font-size: 2.35rem; line-height: 1.15; }
-.practice-columns { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink-2); }
-.practice-columns > article { padding: 1.2rem 2rem 0; border-left: 1px solid var(--line); }
-.practice-columns > article:first-child { border-left: 0; padding-left: 0; }
-.practice-columns h3 { margin-top: 1.25rem; font-size: 1.65rem; }
-.practice-columns article > p { min-height: 7rem; margin-top: .8rem; color: var(--ink-2); }
-.group-links { border-top: 1px solid var(--line); }
-.group-links a { display: grid; grid-template-columns: 1fr auto auto; gap: .8rem; align-items: center; padding: .95rem 0; border-bottom: 1px solid var(--line); font-size: .9rem; text-decoration: none; }
-.group-links small { color: var(--accent-indigo); }
-.group-links b { font-weight: 400; }
-.method-band { background: var(--paper-2); }
-.method-head { display: grid; grid-template-columns: .45fr 1.55fr; gap: 2rem; }
-.method-band ol { display: grid; grid-template-columns: repeat(5, 1fr); margin: 4rem 0 2rem; padding: 0; border-top: 1px solid var(--ink-2); list-style: none; }
-.method-band li { display: grid; gap: 1rem; padding: 1.25rem 1rem; border-left: 1px solid var(--line); }
-.method-band li:first-child { border-left: 0; }
-.method-band li span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
-.method-band li strong { font-size: .9rem; font-weight: 500; }
-.method-band a { color: var(--accent-indigo); text-decoration: none; }
-.work-list { border-top: 1px solid var(--ink-2); }
-.learning-band { border-bottom: 1px solid var(--line); }
-.learning-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 5rem; }
-.learning-grid h2 { max-width: 36rem; font-size: 2.5rem; line-height: 1.12; }
-.learning-grid > div:last-child { display: grid; align-content: start; gap: 1.5rem; color: var(--ink-2); font-size: 1.06rem; }
-.learning-grid a { color: var(--accent-indigo); font-size: .9rem; text-decoration: none; }
-.work-list a { display: grid; grid-template-columns: 3rem 1fr 1.3fr auto; gap: 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.work-list a > span { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .7rem; }
-.work-list h2 { font-size: 1.45rem; }
-.work-list p { color: var(--ink-2); font-size: .88rem; }
-.work-list em { color: var(--accent-warm); font-size: .72rem; font-style: normal; }
-.founder-band { background: var(--paper-2); }
-.founder-grid { display: grid; grid-template-columns: 11rem .8fr 1.2fr; gap: 3.5rem; align-items:center; }
-.founder-photo{overflow:hidden;aspect-ratio:1;border:1px solid var(--line)}.founder-photo :global(img){width:100%;height:100%;object-fit:cover;object-position:40% 48%}
-.founder-grid h2 { font-size: 2.5rem; }
-.founder-title { margin-top: .75rem; color: var(--accent-indigo); font-size: .85rem; }
-.founder-grid > div:last-child { display: grid; align-content: start; gap: 1.5rem; color: var(--ink-2); font-size: 1.08rem; }
-.founder-grid a { color: var(--accent-indigo); font-size: .9rem; text-decoration: none; }
-.home-cta { border-top: 1px solid var(--line); }
-.home-cta h2 { max-width: 46rem; font-size: 2.75rem; line-height: 1.12; }
-.home-cta p { max-width: 44rem; margin: 1rem 0 2rem; color: var(--ink-2); }
-@media (max-width: 1000px) { .home-hero-grid, .section-heading, .method-head, .learning-grid { grid-template-columns: 1fr; } .home-hero-grid{gap:3rem}.atlas{padding:2rem 0 0;border-top:1px solid var(--line);border-left:0}.situations-grid{grid-template-columns:1fr 1fr}.situations-grid header{grid-column:1/-1;grid-row:auto;min-height:auto;padding:1.5rem 0}.founder-grid{grid-template-columns:9rem 1fr}.founder-grid>div:last-child{grid-column:1/-1}.practice-columns { grid-template-columns: 1fr; } .practice-columns > article { padding: 2rem 0; border-left: 0; border-bottom: 1px solid var(--line); } .practice-columns article > p { min-height: auto; } .method-band ol { grid-template-columns: 1fr; } .method-band li { border-left: 0; border-bottom: 1px solid var(--line); } .work-list a { grid-template-columns: 2rem 1fr; } .work-list p { grid-column: 2; } }
-@media (max-width: 600px) { .home-hero{padding-block:3.5rem}.situations-grid { grid-template-columns: 1fr; } .situations-grid a{min-height:10rem;border-left:1px solid var(--line)} h1 { max-width:none;font-size: 2.45rem; } .founder-grid{grid-template-columns:7rem 1fr;gap:1.25rem}.atlas-head{align-items:flex-start;flex-direction:column} }
+	.recognition-hero { padding-block: 5rem; border-bottom: 1px solid var(--line); }
+	.hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 5rem; align-items: end; }
+	.recognition-hero h1 { max-width: 18ch; font-size: clamp(2.45rem, 5vw, 4.35rem); line-height: 1.03; }
+	.recognition-hero p:not(.eyebrow) { max-width: 46rem; margin-top: 1.5rem; color: var(--ink-2); font-size: 1.08rem; }
+	.hero-question { border-top: 1px solid var(--ink-2); padding-top: 1.2rem; }
+	.hero-question span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
+	.hero-question strong { display: block; margin-top: .75rem; font-size: 1.45rem; line-height: 1.2; }
+	.hero-question p { color: var(--ink-2); font-size: .95rem; }
+	.escalation-band, .work-section { background: var(--paper-2); border-bottom: 1px solid var(--line); }
+	.split-head, .philosophy-grid, .evidence-grid, .section-heading { display: grid; grid-template-columns: .85fr 1.15fr; gap: 5rem; align-items: start; }
+	.split-head h2, .philosophy-grid h2, .section-heading h2, .evidence-grid h2, .home-cta h2 { max-width: 48rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.1; }
+	.signal-grid, .problem-grid, .work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+	.signal-grid article, .problem-grid a, .work-grid a { display: grid; align-content: start; min-height: 12rem; background: var(--paper); padding: 1.2rem; text-decoration: none; }
+	.signal-grid h3, .problem-grid h3, .work-grid h3 { font-size: 1.1rem; }
+	.signal-grid p, .problem-grid p, .work-grid p, .evidence-grid p, .home-cta p { margin-top: .75rem; color: var(--ink-2); font-size: .94rem; }
+	.philosophy-band { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.philosophy-grid h2 { color: var(--ink-on-dark); }
+	.philosophy-grid .eyebrow { color: var(--accent-amber); }
+	.philosophy-grid p { color: var(--ink-on-dark-soft); font-size: 1.08rem; }
+	.philosophy-grid a, .evidence-grid a, .text-link { display: inline-block; margin-top: 1.25rem; color: var(--accent-indigo); text-decoration: none; }
+	.philosophy-grid a { color: #fff; }
+	.journey-list { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; border-top: 1px solid var(--ink-2); list-style: none; }
+	.journey-list li { padding: 1.2rem 1rem; border-left: 1px solid var(--line); }
+	.journey-list li:first-child { border-left: 0; }
+	.journey-list span, .work-grid span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
+	.journey-list h3 { margin-top: 1rem; font-size: 1rem; }
+	.journey-list p { margin-top: .6rem; color: var(--ink-2); font-size: .86rem; }
+	.problem-grid a span { align-self: end; margin-top: 1.5rem; color: var(--accent-indigo); font-size: .86rem; }
+	.founder-card { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; border-top: 1px solid var(--ink-2); padding-top: 1rem; }
+	.founder-card :global(img) { width: 9rem; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
+	.founder-card h3 { font-size: 1.35rem; }
+	.home-cta { border-top: 1px solid var(--line); }
+	.home-cta p { max-width: 46rem; margin-bottom: 2rem; font-size: 1.04rem; }
+	@media (max-width: 1000px) {
+		.hero-grid, .split-head, .philosophy-grid, .evidence-grid, .section-heading { grid-template-columns: 1fr; gap: 2.5rem; }
+		.journey-list { grid-template-columns: 1fr; }
+		.journey-list li { border-left: 0; border-bottom: 1px solid var(--line); }
+	}
+	@media (max-width: 650px) {
+		.recognition-hero { padding-block: 3.5rem; }
+		.signal-grid, .problem-grid, .work-grid { grid-template-columns: 1fr; }
+		.founder-card { grid-template-columns: 1fr; }
+	}
 </style>

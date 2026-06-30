@@ -6,7 +6,7 @@ export { PluginBridge } from "@emdash-cms/cloudflare/sandbox";
 export default {
 	async fetch(request: Request, env: any, ctx: ExecutionContext) {
 		const url = new URL(request.url);
-		if (url.hostname.endsWith(".workers.dev")) {
+		if (url.hostname === "www.seocean.co.th" || url.hostname.endsWith(".workers.dev")) {
 			return Response.redirect(`${SITE_URL}${url.pathname}${url.search}`, 301);
 		}
 		if (url.pathname === "/_emdash/admin/login" && !url.searchParams.has("error")) {
