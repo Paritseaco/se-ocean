@@ -1,0 +1,136 @@
+# SE Ocean Technical Decision Register
+
+Status: Sprint 1 foundation implementation active  
+Date: 27 June 2026  
+Mode: Build Mode decision control  
+Purpose: Record technology-specific implementation decisions before and during build
+
+Phase 8 is approved with conditions.
+
+Conditional implementation priority:
+
+1. Apply form backend.
+2. Telegram notification.
+3. Backend submission visibility.
+4. Admin/auth login fix using GitHub as the initial admin login method.
+
+Broader page migration must not begin until this foundation is working.
+
+The architecture phase is complete.
+
+Implementation may begin only after the required technical decisions for the first implementation workstream are approved or explicitly deferred.
+
+This register does not create new architecture.
+
+It records implementation decisions that are technology-specific and must remain traceable to approved architecture, approved ADRs, and the implementation backlog.
+
+## Decision Rules
+
+- Every technology-specific implementation decision must be recorded here before code is written.
+- If a decision changes architecture, creates a new provider dependency, changes auth, changes data ownership, changes public routes, changes pricing visibility, or changes the approved stack, it must also become an ADR in `docs/se-ocean-master-roadmap.md`.
+- If a decision only selects an implementation detail inside approved Phase 8 scope, it can be approved in this register without creating a new ADR.
+- No secrets, tokens, passwords, chat IDs, private submission content, or personal data may be recorded in this document.
+- Decisions may be approved sprint by sprint. Later-sprint decisions do not block Sprint 1 unless they affect Sprint 1 work.
+- Implementation must stop if a task reaches a Pending or ADR Required technical decision.
+
+## Decision Statuses
+
+| Status | Meaning |
+| --- | --- |
+| Approved | Decision is approved for implementation. |
+| Pending Approval | Decision must be approved before its dependent task begins. |
+| Deferred | Decision is intentionally postponed and cannot be implemented until reopened. |
+| ADR Required | Decision cannot proceed until a formal ADR is added to the Master Roadmap. |
+| Not Required | Decision is not needed for current launch scope. |
+
+## Approved Technical Baseline
+
+| Decision ID | Technical decision | Status | Source architecture | ADR reference | Applies to | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| TDR-001 | Use the existing EmDash / Astro / Cloudflare stack as the implementation substrate. | Approved | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-master-roadmap.md` | ADR-010 | All sprints | Any platform migration requires a new ADR. |
+| TDR-002 | Use structured EmDash content as the long-term source of truth. | Approved | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-011 | CMS, content, pages, SEO, search, AI knowledge | Static data may remain only as migration fallback until parity is verified. |
+| TDR-003 | Use the approved domain, content lifecycle, search, and AI knowledge appendices as direct implementation inputs. | Approved | `docs/se-ocean-development-architecture.md` Appendix A-D | ADR-012 | CMS, search, related content, `llms.txt`, `ai.txt` | Implementation must not invent alternative domain objects. |
+| TDR-004 | Keep canonical content pages server-rendered under the existing Astro/EmDash architecture. | Approved | `docs/se-ocean-development-architecture.md`; `AGENTS.md` | ADR-010 | Pages and templates | No client-side app routing for canonical CMS content pages. |
+| TDR-005 | Use Phase 8 command chain as the launch verification baseline. | Approved | `docs/se-ocean-development-execution-plan.md`; `AGENTS.md` | ADR-010 | QA and launch | Required chain: seed validation, typecheck, build, smoke tests. |
+
+## Required Decisions Before Sprint 1 Code
+
+These decisions must be approved or explicitly deferred before any Sprint 1 implementation task writes code.
+
+| Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TDR-006 | Route registry implementation location and shape. | Approved | S1-T05 | `docs/se-ocean-information-architecture.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-010; ADR-011 | Approved typed TypeScript route registry in `src/lib/route-registry.ts`, consumed by sitemap/SEO, redirects, and tests over time. | Must remain one source of truth for canonical, Thai, redirect, noindex, and sitemap behavior. |
+| TDR-007 | Redirect registry integration path. | Approved | S1-T06 | `docs/se-ocean-information-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-010 | Approved shared TypeScript redirect registry consumed by Astro middleware first, with optional generated `_redirects` later if needed. | Must avoid redirect chains, loops, and sitemap conflicts. |
+| TDR-008 | Legacy booking/payment route treatment for implementation. | Approved | S1-T04; S1-T06 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approved quarantine: no primary nav, no sitemap, noindex/private route status, preserve backend data until commercial decision. | Must not expose unapproved commercial flow. |
+| TDR-009 | Admin/auth implementation path. | Approved | S1-T08; S3-T12 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010 | Approved native EmDash OAuth path with GitHub as the initial admin login method. Runtime foundation prepares the admin identity for the GitHub account email `hello@paritsea.co`; custom auth requires ADR. | Must solve backend access without setup-loop regression. |
+| TDR-010 | Apply form operational storage path. | Approved | S1-T09; S2-T06; S3-T10 | `docs/se-ocean-copywriting-system.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-007; ADR-010; ADR-011 | Approved formal D1 + EmDash collection storage for Context Submissions, preserving runtime self-healing as compatibility fallback. | Must store before notifying and must not lose submissions if notification fails. |
+| TDR-011 | Telegram notification configuration path. | Approved | S1-T09; S3-T10 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-007; ADR-010 | Approved Telegram-only for launch, after successful storage, with notification status recorded in database; optional email deferred. | Never record the token or chat ID here. |
+
+## Sprint 2 Technical Decisions
+
+| Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TDR-012 | CMS schema implementation shape for approved collections. | Pending Approval | S2-T01 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approve field structure, relationship fields, locale fields, SEO fields, visibility fields, and migration fallback. | Must not invent unapproved collections or service categories. |
+| TDR-013 | Content lifecycle implementation method. | Pending Approval | S2-T07 | `docs/se-ocean-development-architecture.md` Appendix B; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approve native EmDash fields, custom fields, or documented fallback for lifecycle states. | Must support create, review, publish, update, archive, and retire rules where launch scope requires it. |
+| TDR-014 | CMS source migration strategy. | Pending Approval | S2-T08; S2-T09; S2-T10 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-development-architecture.md` | ADR-011 | Approve how static sources remain as fallback until parity and how they are retired or quarantined. | Must preserve site availability during migration. |
+
+## Sprint 3 Technical Decisions
+
+| Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TDR-015 | Component naming and mapping for approved UX components. | Pending Approval | S3-T01; S3-T02 | `docs/se-ocean-ux-architecture.md`; `docs/se-ocean-experience-design-system.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-003; ADR-011 | Approve implementation names where they differ from UX names, especially Boundary Box / BoundaryNote. | Names may differ only if purpose and behavior remain approved. |
+| TDR-016 | Portable content rendering approach. | Pending Approval | S3-T01; S3-T04-S3-T08 | `docs/se-ocean-development-architecture.md`; `AGENTS.md` | ADR-010; ADR-011 | Approve the rendering wrapper and allowed block/component handling for CMS-managed pages. | Must follow EmDash Portable Text conventions and cache rules. |
+| TDR-017 | Apply form validation and anti-abuse approach. | Pending Approval | S3-T09; S3-T10 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-007; ADR-010 | Approve validation limits, allowed interests, safe failure behavior, and any spam prevention method. | Any third-party anti-spam provider requires approval and may require ADR. |
+| TDR-018 | Email notification decision. | Pending Approval | S3-T10 | `docs/se-ocean-master-roadmap.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approve email provider or explicitly defer email notification for launch. | New provider dependency requires ADR if it changes architecture or data handling. |
+
+## Sprint 4 Technical Decisions
+
+| Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TDR-019 | Search implementation approach. | Pending Approval | S4-T01 | `docs/se-ocean-information-architecture.md`; `docs/se-ocean-development-architecture.md` Appendix C; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approve EmDash search support usage, searchable fields, filters, exclusions, and empty-state behavior. | Must exclude private, legacy, proposal, booking, and admin content. |
+| TDR-020 | Related-content resolver approach. | Pending Approval | S4-T02 | `docs/se-ocean-development-architecture.md` Appendix C; `docs/se-ocean-development-execution-plan.md` | ADR-003; ADR-011; ADR-012 | Approve explicit-first relationships and fallback order. | Related work must not become service recommendations without decision context. |
+| TDR-021 | SEO metadata generation approach. | Pending Approval | S4-T03; S4-T04 | `docs/se-ocean-information-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-011; ADR-012 | Approve route/content-derived metadata source and canonical/hreflang/sitemap generation path. | Must avoid duplicate canonical sources. |
+| TDR-022 | Structured data implementation approach. | Pending Approval | S4-T05 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approve schema builders and page-type mapping. | Service schema must remain conservative and not create catalog behavior. |
+| TDR-023 | AI knowledge file generation approach. | Pending Approval | S4-T06; S4-T07 | `docs/se-ocean-development-architecture.md` Appendix D; `docs/se-ocean-development-execution-plan.md` | ADR-012 | Approve how `llms.txt`, `ai.txt`, summaries, and entity registry are generated or maintained. | Must use human-reviewed canonical content only. |
+| TDR-024 | Analytics provider or explicit deferral. | Pending Approval | S4-T08 | `docs/se-ocean-master-roadmap.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approve provider and event scope, or explicitly defer analytics to Phase 9. | Do not send context-submission content to third-party analytics. |
+| TDR-025 | Performance implementation choices. | Pending Approval | S4-T09 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-experience-design-system.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010; ADR-011 | Approve font hosting/preload approach, image handling, payload controls, and cache behavior. | Must preserve server-rendered CMS page behavior. |
+
+## Sprint 5 Technical Decisions
+
+| Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| TDR-026 | Smoke-test implementation approach. | Pending Approval | S5-T01 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010; ADR-011; ADR-012 | Approve route/API coverage, staging-safe form testing, and private/noindex checks. | Existing smoke tests must not be used as launch gate until rewritten. |
+| TDR-027 | Deployment binding verification approach. | Pending Approval | S5-T08 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approve how DB, MEDIA, LOADER, SESSION, IMAGES, and notification secrets are verified before launch. | Do not record secret values. |
+| TDR-028 | Rollback procedure approval. | Pending Approval | S5-T09 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010 | Approve rollback actions for routes, redirects, search/related content, Apply fallback, and D1 data safety. | Must preserve inquiry records. |
+| TDR-029 | Post-launch monitoring implementation approach. | Pending Approval | S5-T11 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010; ADR-012 | Approve monitoring owner, rhythm, and tools for route errors, submissions, notifications, admin, D1, SEO, and AI snippets. | Analytics provider may remain deferred if monitoring still covers launch safety. |
+
+## ADR Escalation Rules
+
+Create or update an ADR before implementation if a technical decision:
+
+- changes the approved stack;
+- adds a new external provider;
+- changes authentication architecture;
+- changes public route architecture;
+- changes where canonical content lives;
+- changes data privacy or submission handling;
+- introduces client-side app routing for canonical content;
+- changes commercial visibility behavior;
+- creates a new work format, service, product, or public page type;
+- contradicts the Master Roadmap, Architecture Governance, or Phase 8.
+
+## Current Implementation Gate
+
+Implementation is cleared for Sprint 1 foundation work.
+
+Sprint 1 gate result:
+
+1. Technical Decision Register is approved as the required decision record.
+2. TDR-006 through TDR-011 are approved.
+3. Implementation backlog is approved and Sprint 1 foundation work is active.
+4. No new ADR is required for Sprint 1 approved decisions because they remain inside ADR-010, ADR-011, and ADR-012.
+5. Apply/backend/admin foundation is allowed before broader page migration under the Phase 8 conditional approval.
+
+Sprint 1 foundation implementation may proceed according to Phase 8 and the approved backlog.
+
+Stop before any dependent Sprint 2 task until TDR-012 through TDR-014 are approved or explicitly deferred.
