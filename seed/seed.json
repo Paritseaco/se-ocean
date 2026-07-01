@@ -19,10 +19,29 @@
 			"slug": "pages",
 			"label": "Pages",
 			"labelSingular": "Page",
-			"supports": ["drafts", "revisions", "seo"],
+			"supports": ["drafts", "revisions", "search", "seo"],
 			"fields": [
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
 				{ "slug": "seo_description", "label": "SEO Description", "type": "text" },
+				{ "slug": "language", "label": "Language (en or th)", "type": "string" },
+				{ "slug": "route_path", "label": "Route path", "type": "string" },
+				{ "slug": "canonical_path", "label": "Canonical path", "type": "string" },
+				{ "slug": "page_type", "label": "Page type", "type": "string" },
+				{ "slug": "decision_stage", "label": "Decision stage", "type": "string" },
+				{ "slug": "maturity_level", "label": "Information maturity level", "type": "string" },
+				{ "slug": "visitor_belief_before", "label": "Visitor belief before arrival", "type": "text" },
+				{ "slug": "realization", "label": "Intended realization", "type": "text" },
+				{ "slug": "next_decision", "label": "Next decision", "type": "text" },
+				{ "slug": "cta_intent", "label": "CTA intent", "type": "string" },
+				{ "slug": "boundary_notes", "label": "Boundary notes", "type": "text" },
+				{ "slug": "related_pages", "label": "Related pages", "type": "json" },
+				{ "slug": "seo_cluster", "label": "SEO cluster", "type": "string" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
+				{ "slug": "review_owner", "label": "Review owner", "type": "string" },
+				{ "slug": "update_rhythm", "label": "Update rhythm", "type": "string" },
+				{ "slug": "archive_redirect_to", "label": "Archive redirect target", "type": "string" },
+				{ "slug": "content_blocks", "label": "Content blocks", "type": "json" },
 				{ "slug": "hero", "label": "Hero block", "type": "json" },
 				{ "slug": "service_offer", "label": "Service Offer block", "type": "json" },
 				{ "slug": "final_cta", "label": "Final CTA block", "type": "json" }
@@ -78,10 +97,19 @@
 			"slug": "faqs",
 			"label": "FAQs",
 			"labelSingular": "FAQ",
-			"supports": ["drafts"],
+			"supports": ["drafts", "search"],
 			"fields": [
+				{ "slug": "language", "label": "Language (en or th)", "type": "string" },
+				{ "slug": "group", "label": "FAQ group", "type": "string" },
 				{ "slug": "question", "label": "Question", "type": "string", "required": true },
 				{ "slug": "answer", "label": "Answer", "type": "text" },
+				{ "slug": "decision_question", "label": "Decision question", "type": "text" },
+				{ "slug": "boundary_note", "label": "Boundary note", "type": "text" },
+				{ "slug": "related_page", "label": "Related page", "type": "string" },
+				{ "slug": "related_problem", "label": "Related problem pattern", "type": "string" },
+				{ "slug": "related_work_format", "label": "Related work format", "type": "string" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
 				{ "slug": "order", "label": "Order", "type": "integer" }
 			]
 		},
@@ -89,21 +117,189 @@
 			"slug": "articles",
 			"label": "Blog Articles",
 			"labelSingular": "Article",
-			"supports": ["drafts", "revisions", "seo"],
+			"supports": ["drafts", "revisions", "search", "seo"],
 			"fields": [
 				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
 				{ "slug": "translation_slug", "label": "Translated article slug", "type": "string" },
+				{ "slug": "canonical_path", "label": "Canonical path", "type": "string" },
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
 				{ "slug": "seo_title", "label": "SEO Title (≤60 chars)", "type": "string" },
 				{ "slug": "description", "label": "Meta Description (≤160 chars)", "type": "text", "required": true },
 				{ "slug": "excerpt", "label": "Card Excerpt", "type": "text" },
 				{ "slug": "kicker", "label": "Section kicker", "type": "string" },
+				{ "slug": "topic_cluster", "label": "Topic cluster", "type": "string" },
+				{ "slug": "decision_question", "label": "Decision question", "type": "text" },
 				{ "slug": "target_keyword", "label": "Target keyword", "type": "string" },
 				{ "slug": "reading_time", "label": "Reading time (e.g. 6 นาที)", "type": "string" },
 				{ "slug": "image", "label": "Cover image path", "type": "string" },
 				{ "slug": "image_alt", "label": "Cover image alt text", "type": "string" },
 				{ "slug": "summary", "label": "TL;DR bullets (markdown — one per line)", "type": "text" },
+				{ "slug": "related_problem_patterns", "label": "Related problem patterns", "type": "json" },
+				{ "slug": "related_decision_gates", "label": "Related decision gates", "type": "json" },
+				{ "slug": "related_work_formats", "label": "Related work formats", "type": "json" },
+				{ "slug": "related_case_studies", "label": "Related case studies", "type": "json" },
+				{ "slug": "related_entities", "label": "Related knowledge entities", "type": "json" },
+				{ "slug": "boundaries", "label": "Evidence and recommendation boundaries", "type": "text" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
+				{ "slug": "review_owner", "label": "Review owner", "type": "string" },
+				{ "slug": "update_rhythm", "label": "Update rhythm", "type": "string" },
 				{ "slug": "body", "label": "Article body (markdown)", "type": "text", "required": true }
+			]
+		},
+		{
+			"slug": "decision_states",
+			"label": "Decision States",
+			"labelSingular": "Decision State",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "name", "label": "Name", "type": "string", "required": true },
+				{ "slug": "sequence", "label": "Sequence", "type": "integer" },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "visitor_mindset", "label": "Visitor mindset", "type": "text" },
+				{ "slug": "uncertainty", "label": "Active uncertainty", "type": "text" },
+				{ "slug": "needed_information", "label": "Needed information", "type": "text" },
+				{ "slug": "next_decision", "label": "Next decision", "type": "text" },
+				{ "slug": "related_pages", "label": "Related pages", "type": "json" }
+			]
+		},
+		{
+			"slug": "capabilities",
+			"label": "Capabilities",
+			"labelSingular": "Capability",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "name", "label": "Name", "type": "string", "required": true },
+				{ "slug": "description", "label": "Description", "type": "text" },
+				{ "slug": "evidence_inputs", "label": "Evidence inputs", "type": "json" },
+				{ "slug": "capability_outcome", "label": "Capability outcome", "type": "text" },
+				{ "slug": "boundary", "label": "Boundary", "type": "text" },
+				{ "slug": "related_work_formats", "label": "Related work formats", "type": "json" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "problem_patterns",
+			"label": "Problem Patterns",
+			"labelSingular": "Problem Pattern",
+			"supports": ["drafts", "revisions", "search", "seo"],
+			"fields": [
+				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "category", "label": "Pattern category", "type": "string", "required": true },
+				{ "slug": "situation", "label": "Situation", "type": "text", "required": true },
+				{ "slug": "common_response", "label": "Common response", "type": "text" },
+				{ "slug": "hidden_pattern", "label": "Hidden pattern", "type": "text" },
+				{ "slug": "decision_risk", "label": "Decision risk", "type": "text" },
+				{ "slug": "decision_stage", "label": "Decision stage", "type": "string" },
+				{ "slug": "maturity_level", "label": "Information maturity level", "type": "string" },
+				{ "slug": "decision_questions", "label": "Decision questions", "type": "json" },
+				{ "slug": "organizational_signals", "label": "Organizational signals", "type": "json" },
+				{ "slug": "related_decision_gates", "label": "Related decision gates", "type": "json" },
+				{ "slug": "related_work_formats", "label": "Related work formats", "type": "json" },
+				{ "slug": "related_insights", "label": "Related insights", "type": "json" },
+				{ "slug": "related_case_studies", "label": "Related case studies", "type": "json" },
+				{ "slug": "seo_cluster", "label": "SEO cluster", "type": "string" },
+				{ "slug": "canonical_path", "label": "Canonical path", "type": "string" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
+				{ "slug": "review_owner", "label": "Review owner", "type": "string" },
+				{ "slug": "update_rhythm", "label": "Update rhythm", "type": "string" },
+				{ "slug": "archive_redirect_to", "label": "Archive redirect target", "type": "string" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "decision_gates",
+			"label": "Decision Gates",
+			"labelSingular": "Decision Gate",
+			"supports": ["drafts", "revisions", "search"],
+			"fields": [
+				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "trigger", "label": "Decision trigger", "type": "string", "required": true },
+				{ "slug": "question", "label": "Gate question", "type": "text", "required": true },
+				{ "slug": "risk", "label": "Risk", "type": "text" },
+				{ "slug": "before_action_context", "label": "Before-action context", "type": "text" },
+				{ "slug": "consequence_note", "label": "Consequence note", "type": "text" },
+				{ "slug": "trigger_synonyms", "label": "Trigger synonyms", "type": "json" },
+				{ "slug": "related_patterns", "label": "Related problem patterns", "type": "json" },
+				{ "slug": "related_work_formats", "label": "Related work formats", "type": "json" },
+				{ "slug": "related_insights", "label": "Related insights", "type": "json" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
+				{ "slug": "review_owner", "label": "Review owner", "type": "string" },
+				{ "slug": "update_rhythm", "label": "Update rhythm", "type": "string" },
+				{ "slug": "archive_redirect_to", "label": "Archive redirect target", "type": "string" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "work_formats",
+			"label": "Work Formats",
+			"labelSingular": "Work Format",
+			"supports": ["drafts", "revisions", "search", "seo"],
+			"fields": [
+				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
+				{ "slug": "name", "label": "Name", "type": "string", "required": true },
+				{ "slug": "layer", "label": "Portfolio layer", "type": "string", "required": true },
+				{ "slug": "decision_state", "label": "Decision state", "type": "string", "required": true },
+				{ "slug": "purpose", "label": "Purpose", "type": "text" },
+				{ "slug": "who_it_is_for", "label": "Who it is for", "type": "text" },
+				{ "slug": "who_it_is_not_for", "label": "Who it is not for", "type": "text" },
+				{ "slug": "prerequisites", "label": "Prerequisites", "type": "text" },
+				{ "slug": "outcomes", "label": "Outcomes", "type": "json" },
+				{ "slug": "organizational_capability_created", "label": "Organizational capability created", "type": "text" },
+				{ "slug": "deliverables", "label": "Deliverables", "type": "json" },
+				{ "slug": "boundaries", "label": "Boundaries", "type": "json" },
+				{ "slug": "success_criteria", "label": "Success criteria", "type": "text" },
+				{ "slug": "typical_duration", "label": "Typical duration", "type": "string" },
+				{ "slug": "pricing_visibility", "label": "Pricing visibility", "type": "string", "required": true },
+				{ "slug": "pricing_note", "label": "Pricing note", "type": "text" },
+				{ "slug": "public_visibility", "label": "Public visibility", "type": "string" },
+				{ "slug": "standalone_purchase", "label": "Can be bought alone", "type": "boolean" },
+				{ "slug": "standalone_risk", "label": "Standalone purchase risk", "type": "text" },
+				{ "slug": "entry_conditions", "label": "Entry conditions", "type": "text" },
+				{ "slug": "decline_conditions", "label": "Decline conditions", "type": "text" },
+				{ "slug": "logical_next_engagements", "label": "Logical next engagements", "type": "json" },
+				{ "slug": "stopping_point", "label": "Stopping point", "type": "text", "required": true },
+				{ "slug": "related_problem_patterns", "label": "Related problem patterns", "type": "json" },
+				{ "slug": "related_decision_gates", "label": "Related decision gates", "type": "json" },
+				{ "slug": "related_capabilities", "label": "Related capabilities", "type": "json" },
+				{ "slug": "canonical_path", "label": "Canonical path", "type": "string" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
+				{ "slug": "review_owner", "label": "Review owner", "type": "string" },
+				{ "slug": "update_rhythm", "label": "Update rhythm", "type": "string" },
+				{ "slug": "archive_redirect_to", "label": "Archive redirect target", "type": "string" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
+			]
+		},
+		{
+			"slug": "case_studies",
+			"label": "Case Studies",
+			"labelSingular": "Case Study",
+			"supports": ["drafts", "revisions", "search", "seo"],
+			"fields": [
+				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
+				{ "slug": "title", "label": "Title", "type": "string", "required": true },
+				{ "slug": "context", "label": "Context", "type": "text", "required": true },
+				{ "slug": "decision_risk", "label": "Decision risk", "type": "text" },
+				{ "slug": "misread_pattern", "label": "What was misread", "type": "text" },
+				{ "slug": "shared_reality_created", "label": "Shared reality created", "type": "text" },
+				{ "slug": "decision_improved", "label": "Decision improved", "type": "text" },
+				{ "slug": "boundaries", "label": "Evidence and confidentiality boundaries", "type": "text" },
+				{ "slug": "related_problem_patterns", "label": "Related problem patterns", "type": "json" },
+				{ "slug": "related_capabilities", "label": "Related capabilities", "type": "json" },
+				{ "slug": "related_work_formats", "label": "Related work formats", "type": "json" },
+				{ "slug": "related_insights", "label": "Related insights", "type": "json" },
+				{ "slug": "canonical_path", "label": "Canonical path", "type": "string" },
+				{ "slug": "lifecycle_status", "label": "Lifecycle status", "type": "string" },
+				{ "slug": "visibility", "label": "Visibility", "type": "string" },
+				{ "slug": "review_owner", "label": "Review owner", "type": "string" },
+				{ "slug": "update_rhythm", "label": "Update rhythm", "type": "string" },
+				{ "slug": "archive_redirect_to", "label": "Archive redirect target", "type": "string" },
+				{ "slug": "order", "label": "Order", "type": "integer" }
 			]
 		},
 		{
@@ -122,6 +318,8 @@
 				{ "slug": "timezone", "label": "Timezone", "type": "string" },
 				{ "slug": "team_size", "label": "Team size", "type": "string" },
 				{ "slug": "interest", "label": "Service interest", "type": "string", "required": true },
+				{ "slug": "decision_state", "label": "Decision state", "type": "string" },
+				{ "slug": "related_work_format", "label": "Related work format", "type": "string" },
 				{ "slug": "situation", "label": "Situation", "type": "text", "required": true },
 				{ "slug": "tried", "label": "What has been tried", "type": "text" },
 				{ "slug": "decision_owner", "label": "Decision owner / responsibility context", "type": "text" },
@@ -130,37 +328,15 @@
 				{ "slug": "budget", "label": "Budget", "type": "string" },
 				{ "slug": "language", "label": "Language", "type": "string", "required": true },
 				{ "slug": "inquiry_status", "label": "Inquiry status", "type": "string", "required": true },
+				{ "slug": "fit_assessment", "label": "Fit assessment", "type": "text" },
+				{ "slug": "next_step", "label": "Next step", "type": "string" },
+				{ "slug": "boundary_notes", "label": "Boundary notes", "type": "text" },
+				{ "slug": "referral_notes", "label": "Referral notes", "type": "text" },
 				{ "slug": "notification_status", "label": "Notification status", "type": "string", "required": true },
 				{ "slug": "notified_at", "label": "Notified at", "type": "string" },
 				{ "slug": "notification_error", "label": "Notification error", "type": "text" },
 				{ "slug": "review_notes", "label": "Internal review notes", "type": "text" },
 				{ "slug": "submitted_at", "label": "Submitted at", "type": "string", "required": true }
-			]
-		},
-		{
-			"slug": "bookings",
-			"label": "Bookings",
-			"labelSingular": "Booking",
-			"supports": [],
-			"fields": [
-				{ "slug": "ref", "label": "Booking ref (server-generated)", "type": "string", "required": true },
-				{ "slug": "service_slug", "label": "Service slug", "type": "string", "required": true },
-				{ "slug": "service_name", "label": "Service name (display)", "type": "string", "required": true },
-				{ "slug": "price_thb", "label": "Price (THB)", "type": "integer", "required": true },
-				{ "slug": "duration_min", "label": "Duration (minutes, 60 or 90)", "type": "integer", "required": true },
-				{ "slug": "slot_start_utc", "label": "Slot start (ISO 8601 UTC)", "type": "string", "required": true },
-				{ "slug": "slot_end_utc", "label": "Slot end (ISO 8601 UTC)", "type": "string", "required": true },
-				{ "slug": "customer_name", "label": "Customer name", "type": "string", "required": true },
-				{ "slug": "customer_email", "label": "Customer email", "type": "string", "required": true },
-				{ "slug": "customer_phone", "label": "Customer phone / LINE / WhatsApp", "type": "string" },
-				{ "slug": "language", "label": "Customer language (th or en)", "type": "string", "required": true },
-				{ "slug": "notes", "label": "Customer notes", "type": "text" },
-				{ "slug": "status", "label": "Status (pending_payment / payment_submitted / confirmed / cancelled)", "type": "string", "required": true },
-				{ "slug": "slip_ref", "label": "Slip ref (from slip-upload API)", "type": "string" },
-				{ "slug": "slip_url", "label": "Slip URL (R2 path)", "type": "string" },
-				{ "slug": "meeting_link", "label": "Meeting link (admin sets on confirm)", "type": "string" },
-				{ "slug": "created_at", "label": "Created at (ISO 8601 UTC)", "type": "string", "required": true },
-				{ "slug": "confirmed_at", "label": "Confirmed at (ISO 8601 UTC)", "type": "string" }
 			]
 		}
 	],
@@ -468,76 +644,1362 @@
 			}
 		],
 		"faqs": [
-			{
-				"id": "faq-why-7-14",
-				"slug": "faq-why-7-14",
-				"status": "published",
-				"data": {
-					"question": "ทำไมต้องใช้เวลา 7-14 วัน?",
-					"answer": "เพราะการดูปัญหาเชิงโครงสร้างต้องอาศัยการสัมภาษณ์หลายมุม สังเกต workflow จริง และตรวจ artifact ที่มีอยู่ — เวลาที่น้อยกว่านี้ได้แค่อาการ ไม่ใช่สาเหตุ",
-					"order": 1
+				{
+						"id": "faq-do-we-need-to-know-the-exact-problem-first-en",
+						"slug": "do-we-need-to-know-the-exact-problem-first",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"group": "fit",
+								"question": "Do we need to know the exact problem first?",
+								"answer": "No. SE Ocean is most useful when the pattern is real but the organization is not yet confident what is causing it.",
+								"decision_question": "Do we need to know the exact problem first?",
+								"related_page": "/apply",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"order": 1
+						}
+				},
+				{
+						"id": "faq-do-we-need-to-know-the-exact-problem-first-th",
+						"slug": "do-we-need-to-know-the-exact-problem-first",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "faq-do-we-need-to-know-the-exact-problem-first-en",
+						"data": {
+								"language": "th",
+								"group": "fit",
+								"question": "ต้องรู้ปัญหาชัดก่อนหรือไม่",
+								"answer": "ไม่จำเป็น SE Ocean มีประโยชน์ที่สุดเมื่อรูปแบบที่เกิดขึ้นจริง แต่      องค์กรยังไม่มั่นใจว่าสาเหตุคืออะไร",
+								"decision_question": "ต้องรู้ปัญหาชัดก่อนหรือไม่",
+								"related_page": "/th/apply",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"order": 1
+						}
+				},
+				{
+						"id": "faq-does-se-ocean-implement-everything-en",
+						"slug": "does-se-ocean-implement-everything",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"group": "boundary",
+								"question": "Does SE Ocean implement everything?",
+								"answer": "No. SE Ocean holds diagnosis, design judgment, and stewardship. Specialist builders own technical delivery when needed.",
+								"decision_question": "Does SE Ocean implement everything?",
+								"boundary_note": "No. SE Ocean holds diagnosis, design judgment, and stewardship. Specialist builders own technical delivery when needed.",
+								"related_page": "/apply",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"order": 2
+						}
+				},
+				{
+						"id": "faq-does-se-ocean-implement-everything-th",
+						"slug": "does-se-ocean-implement-everything",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "faq-does-se-ocean-implement-everything-en",
+						"data": {
+								"language": "th",
+								"group": "boundary",
+								"question": "SE Ocean ลงมือ implement ทุกอย่างหรือไม่",
+								"answer": "ไม่ SE Ocean ถือการวินิจฉัย การตัดสินใจด้านแบบ และ stewardship ส่วนผู้เชี่ยวชาญถือการลงมือทางเทคนิคเมื่อจำเป็น",
+								"decision_question": "SE Ocean ลงมือ implement ทุกอย่างหรือไม่",
+								"boundary_note": "ไม่ SE Ocean ถือการวินิจฉัย การตัดสินใจด้านแบบ และ stewardship ส่วนผู้เชี่ยวชาญถือการลงมือทางเทคนิคเมื่อจำเป็น",
+								"related_page": "/th/apply",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"order": 2
+						}
+				},
+				{
+						"id": "faq-what-happens-after-i-submit-context-en",
+						"slug": "what-happens-after-i-submit-context",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"group": "next-step",
+								"question": "What happens after I submit context?",
+								"answer": "SE Ocean reviews fit, conflict, urgency, and starting point. The answer may be a conversation, a request for clarity, a referral, or a decline.",
+								"decision_question": "What happens after I submit context?",
+								"related_page": "/apply",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"order": 3
+						}
+				},
+				{
+						"id": "faq-what-happens-after-i-submit-context-th",
+						"slug": "what-happens-after-i-submit-context",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "faq-what-happens-after-i-submit-context-en",
+						"data": {
+								"language": "th",
+								"group": "next-step",
+								"question": "หลังส่งบริบทจะเกิดอะไรขึ้น",
+								"answer": "SE Ocean จะดูความเหมาะสม conflict ความเร่งด่วน และจุดเริ่มต้น ผลอาจเป็นการนัดคุย ขอข้อมูลเพิ่ม แนะนำต่อ หรือปฏิเสธงาน",
+								"decision_question": "หลังส่งบริบทจะเกิดอะไรขึ้น",
+								"related_page": "/th/apply",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"order": 3
+						}
 				}
-			},
-			{
-				"id": "faq-vs-consultant",
-				"slug": "faq-vs-consultant",
-				"status": "published",
-				"data": {
-					"question": "ต่างจากที่ปรึกษาทั่วไปยังไง?",
-					"answer": "เราไม่ได้ส่งทีมไปนั่งหลายเดือนหรือเขียน slide สวย ๆ — เราส่งมอบ Problem Map, Priority List และแผน 30 วันที่ลงมือได้จริง โดยเริ่มจากสภาพจริง ไม่ใช่จาก framework",
-					"order": 2
+		]		,
+		"decision_states": [
+				{
+						"id": "decision-state-something-feels-wrong",
+						"slug": "something-feels-wrong",
+						"status": "published",
+						"data": {
+								"name": "Something feels wrong",
+								"sequence": 1,
+								"description": "The organization senses friction, tension, or underperformance but cannot yet explain it confidently.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
+				},
+				{
+						"id": "decision-state-same-problems-return",
+						"slug": "same-problems-return",
+						"status": "published",
+						"data": {
+								"name": "The same problems keep returning",
+								"sequence": 2,
+								"description": "Prior fixes have not resolved the underlying condition.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
+				},
+				{
+						"id": "decision-state-unsure-what-is-happening",
+						"slug": "unsure-what-is-happening",
+						"status": "published",
+						"data": {
+								"name": "We are unsure what is actually happening",
+								"sequence": 3,
+								"description": "Leaders hold fragmented or conflicting interpretations of reality.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
+				},
+				{
+						"id": "decision-state-understand-reality",
+						"slug": "understand-reality",
+						"status": "published",
+						"data": {
+								"name": "We understand reality",
+								"sequence": 4,
+								"description": "The organization has a clearer shared picture of what is actually happening.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
+				},
+				{
+						"id": "decision-state-know-what-should-change",
+						"slug": "know-what-should-change",
+						"status": "published",
+						"data": {
+								"name": "We know what should change",
+								"sequence": 5,
+								"description": "Leaders can distinguish what should change, what should wait, and what should remain untouched.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
+				},
+				{
+						"id": "decision-state-implement-change",
+						"slug": "implement-change",
+						"status": "published",
+						"data": {
+								"name": "We implement change",
+								"sequence": 6,
+								"description": "A change is being built, adopted, or governed, and the original intent may drift.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
+				},
+				{
+						"id": "decision-state-sustain-capability",
+						"slug": "sustain-capability",
+						"status": "published",
+						"data": {
+								"name": "We sustain capability",
+								"sequence": 7,
+								"description": "The organization wants to keep improving judgment as complexity evolves.",
+								"next_decision": "Determine what information is needed before the next commitment."
+						}
 				}
-			},
-			{
-				"id": "faq-pricing",
-				"slug": "faq-pricing",
-				"status": "published",
-				"data": {
-					"question": "ราคา ฿25,000 รวมอะไรบ้าง? มีค่าใช้จ่ายแฝงไหม?",
-					"answer": "ครอบคลุมการสัมภาษณ์ ตรวจโครงสร้าง วิเคราะห์ และส่งมอบทั้ง 4 ชิ้นงาน (Problem Map, Root Cause Summary, Priority List, 30-Day Action Plan) — ไม่มี package upsell ระหว่างทาง ถ้าจำเป็นต้องขยายสโคป จะคุยกันก่อนเสมอ",
-					"order": 3
+		]		,
+		"capabilities": [
+				{
+						"id": "capability-reconstruct-organizational-reality",
+						"slug": "reconstruct-organizational-reality",
+						"status": "published",
+						"data": {
+								"name": "Reconstruct Organizational Reality",
+								"description": "Connect fragmented observations into one coherent understanding of reality.",
+								"order": 1
+						}
+				},
+				{
+						"id": "capability-detect-hidden-patterns",
+						"slug": "detect-hidden-patterns",
+						"status": "published",
+						"data": {
+								"name": "Detect Hidden Patterns",
+								"description": "Identify relationships that are invisible when departments, teams, or decisions are viewed independently.",
+								"order": 2
+						}
+				},
+				{
+						"id": "capability-separate-symptoms-from-conditions",
+						"slug": "separate-symptoms-from-conditions",
+						"status": "published",
+						"data": {
+								"name": "Separate Symptoms From Conditions",
+								"description": "Distinguish visible organizational problems from the deeper conditions creating them.",
+								"order": 3
+						}
+				},
+				{
+						"id": "capability-design-coherent-interventions",
+						"slug": "design-coherent-interventions",
+						"status": "published",
+						"data": {
+								"name": "Design Coherent Interventions",
+								"description": "Recommend only the changes that improve the whole system rather than optimizing isolated parts.",
+								"order": 4
+						}
+				},
+				{
+						"id": "capability-protect-organizational-integrity",
+						"slug": "protect-organizational-integrity",
+						"status": "published",
+						"data": {
+								"name": "Protect Organizational Integrity",
+								"description": "Reduce the risk that solving one problem unintentionally creates several new ones elsewhere.",
+								"order": 5
+						}
+				},
+				{
+						"id": "capability-build-internal-judgment",
+						"slug": "build-internal-judgment",
+						"status": "published",
+						"data": {
+								"name": "Build Internal Judgment",
+								"description": "Strengthen the organization’s own ability to make future decisions without becoming dependent on SE Ocean.",
+								"order": 6
+						}
 				}
-			},
-			{
-				"id": "faq-not-satisfied",
-				"slug": "faq-not-satisfied",
-				"status": "published",
-				"data": {
-					"question": "ถ้า Sprint จบแล้วไม่พอใจทำยังไง?",
-					"answer": "เริ่มจาก Problem Mapping Session 90 นาที (฿3,500) ก่อน — ถ้าเห็นว่าทิศทางไม่ตรง ไม่ต้องไปต่อ Sprint ถ้าตัดสินใจไปต่อแล้ว แต่ระหว่างทางพบว่าโจทย์ใหญ่กว่าที่คิด เราจะหยุดและคุยใหม่ ไม่ดันต่อโดยปริยาย",
-					"order": 4
+		]		,
+		"problem_patterns": [
+				{
+						"id": "problem-same-problems-return-en",
+						"slug": "same-problems-return",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "The Same Problems Keep Returning",
+								"category": "recurring-problems",
+								"situation": "When the same friction survives new people, tools, meetings, or workflows, the decision risk is no longer execution alone. The organization may not yet share the same understanding of what is actually happening.",
+								"common_response": "They hire, replace, restructure, buy software, adopt AI, add meetings, or tighten reporting. Some of those moves may be useful. The risk is making them before the system-wide cause is understood.",
+								"hidden_pattern": "The visible issue may sit in one team, but the cause may live in authority, incentives, handoffs, data ownership, or unclear decision rights.",
+								"decision_risk": "The visitor is considering whether another visible fix will repeat the same cycle.",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [
+										"Are we solving the right problem?"
+								],
+								"organizational_signals": [
+										"The problem may be returning because the organization keeps solving the visible symptom."
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "recurring-problems",
+								"canonical_path": "/problems/same-problems-return",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 1
+						}
+				},
+				{
+						"id": "problem-same-problems-return-th",
+						"slug": "same-problems-return",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "problem-same-problems-return-en",
+						"data": {
+								"language": "th",
+								"title": "ปัญหาเดิมกลับมาอีก",
+								"category": "recurring-problems",
+								"situation": "เมื่อแรงเสียดทานเดิมยังอยู่หลังเปลี่ยนคน เครื่องมือ การประชุม หรือขั้นตอน ความเสี่ยงไม่ได้อยู่ที่การลงมืออย่างเดียว แต่อาจอยู่ที่องค์กรยังไม่เห็นความจริงเดียวกัน",
+								"common_response": "องค์กรอาจจ้างคน เปลี่ยนคน ปรับโครงสร้าง ซื้อซอฟต์แวร์ ใช้ AI เพิ่มประชุม หรือคุมรายงานให้แน่นขึ้น บางอย่างอาจจำเป็น แต่ความเสี่ยงคือทำก่อนเข้าใจสาเหตุทั้งระบบ",
+								"hidden_pattern": "อาการอาจปรากฏในทีมหนึ่ง แต่ต้นเหตุอาจอยู่ในอำนาจ แรงจูงใจ การส่งต่องาน เจ้าของข้อมูล หรือสิทธิ์ตัดสินใจที่ไม่ชัด",
+								"decision_risk": "ผู้เข้าชมกำลังตัดสินใจว่า การแก้แบบเดิมจะพาองค์กรวนกลับที่เดิมหรือไม่",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [
+										"เรากำลังแก้ปัญหาถูกจุดหรือไม่"
+								],
+								"organizational_signals": [
+										"ปัญหาอาจกลับมา เพราะองค์กรแก้สิ่งที่มองเห็น ไม่ใช่สิ่งที่สร้างปัญหา"
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "recurring-problems",
+								"canonical_path": "/th/problems/same-problems-return",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 1
+						}
+				},
+				{
+						"id": "problem-ai-adoption-unclear-en",
+						"slug": "ai-adoption-unclear",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "AI Adoption Is Moving Faster Than Accountability",
+								"category": "ai-readiness",
+								"situation": "AI can accelerate work, but it can also hide unclear ownership, weak review, and unresolved judgment. The question is not only which tool to use. It is whether the work is ready to be shared with machines.",
+								"common_response": "Pilots are useful only when the organization understands permissions, exceptions, evaluation, handoffs, and final accountability.",
+								"hidden_pattern": "If a workflow cannot explain who decides, reviews, escalates, or stops the system, AI will amplify that confusion.",
+								"decision_risk": "The visitor is deciding whether AI investment is premature.",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [],
+								"organizational_signals": [
+										"AI should not automate organizational ambiguity."
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "ai-readiness",
+								"canonical_path": "/problems/ai-adoption-unclear",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 2
+						}
+				},
+				{
+						"id": "problem-ai-adoption-unclear-th",
+						"slug": "ai-adoption-unclear",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "problem-ai-adoption-unclear-en",
+						"data": {
+								"language": "th",
+								"title": "การใช้ AI เร็วกว่าความรับผิดชอบ",
+								"category": "ai-readiness",
+								"situation": "AI ช่วยเร่งงานได้ แต่ก็อาจซ่อนเจ้าของงานที่ไม่ชัด การตรวจทานที่อ่อน และการตัดสินใจที่ยังไม่ถูกออกแบบ คำถามจึงไม่ใช่แค่ใช้เครื่องมืออะไร แต่คืองานพร้อมให้ระบบอัตโนมัติเข้ามาร่วมรับผิดชอบหรือยัง",
+								"common_response": "pilot มีประโยชน์เมื่อองค์กรเข้าใจสิทธิ์ กรณียกเว้น การประเมิน การส่งต่องาน และความรับผิดชอบสุดท้าย",
+								"hidden_pattern": "ถ้า workflow ยังตอบไม่ได้ว่าใครตัดสินใจ ใครตรวจทาน ใครส่งต่อ และใครหยุดระบบ AI จะขยายความสับสนนั้น",
+								"decision_risk": "ผู้เข้าชมกำลังตัดสินใจว่าการลงทุน AI เร็วเกินไปหรือไม่",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [],
+								"organizational_signals": [
+										"AI ไม่ควรถูกใช้เพื่อทำความคลุมเครือให้เป็นอัตโนมัติ"
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "ai-readiness",
+								"canonical_path": "/th/problems/ai-adoption-unclear",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 2
+						}
+				},
+				{
+						"id": "problem-workflow-creates-activity-en",
+						"slug": "workflow-creates-activity",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Workflows Create Activity But Not Progress",
+								"category": "execution-friction",
+								"situation": "When dashboards, meetings, and handoffs multiply without improving decisions, the organization may be documenting activity rather than designing how judgment should move.",
+								"decision_risk": "The visitor is deciding whether redesign should begin with workflow diagrams or decision reality.",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [
+										"Do we understand how decisions actually move?"
+								],
+								"organizational_signals": [
+										"A workflow can look organized while hiding the decisions that actually move the work."
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "execution-friction",
+								"canonical_path": "/problems/workflow-creates-activity",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 3
+						}
+				},
+				{
+						"id": "problem-workflow-creates-activity-th",
+						"slug": "workflow-creates-activity",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "problem-workflow-creates-activity-en",
+						"data": {
+								"language": "th",
+								"title": "workflow สร้างกิจกรรม แต่ไม่สร้างความคืบหน้า",
+								"category": "execution-friction",
+								"situation": "เมื่อ dashboard การประชุม และการส่งต่องานเพิ่มขึ้นแต่การตัดสินใจไม่ดีขึ้น องค์กรอาจกำลังบันทึกกิจกรรม ไม่ใช่ออกแบบการไหลของ judgment",
+								"decision_risk": "ผู้เข้าชมกำลังตัดสินใจว่าควรเริ่มจาก diagram หรือจากความจริงของการตัดสินใจ",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [
+										"เราเข้าใจหรือยังว่าการตัดสินใจเดินจริงอย่างไร"
+								],
+								"organizational_signals": [
+										"workflow อาจดูเป็นระบบ แต่ซ่อนการตัดสินใจที่ทำให้งานเดินจริงไว้"
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "execution-friction",
+								"canonical_path": "/th/problems/workflow-creates-activity",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 3
+						}
+				},
+				{
+						"id": "problem-leaders-become-bottlenecks-en",
+						"slug": "leaders-become-bottlenecks",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Leaders Become Decision Bottlenecks",
+								"category": "decision-bottlenecks",
+								"situation": "Founders and executives often become bottlenecks when authority, responsibility, information, and risk are not aligned across the organization.",
+								"hidden_pattern": "If responsibility is distributed but authority remains centralized, work will keep returning to the leader.",
+								"decision_risk": "The visitor is deciding whether the leader needs coaching, a new hire, or a different decision system.",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [
+										"Is this a personal bottleneck or an organizational design issue?"
+								],
+								"organizational_signals": [
+										"When every decision returns to leadership, the issue may not be delegation."
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "decision-bottlenecks",
+								"canonical_path": "/problems/leaders-become-bottlenecks",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 4
+						}
+				},
+				{
+						"id": "problem-leaders-become-bottlenecks-th",
+						"slug": "leaders-become-bottlenecks",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "problem-leaders-become-bottlenecks-en",
+						"data": {
+								"language": "th",
+								"title": "ผู้นำกลายเป็นคอขวดการตัดสินใจ",
+								"category": "decision-bottlenecks",
+								"situation": "Founder และผู้บริหารมักกลายเป็นคอขวดเมื่ออำนาจ ความรับผิดชอบ ข้อมูล และความเสี่ยงในองค์กรไม่สอดคล้องกัน",
+								"hidden_pattern": "ถ้ากระจายความรับผิดชอบแต่ไม่กระจายอำนาจ งานจะไหลกลับมาหาผู้นำอยู่ดี",
+								"decision_risk": "ผู้เข้าชมกำลังตัดสินใจว่าผู้นำต้องการ coaching คนใหม่ หรือระบบการตัดสินใจแบบใหม่",
+								"decision_stage": "Decision Risk",
+								"maturity_level": "Recognition",
+								"decision_questions": [
+										"นี่คือปัญหาส่วนบุคคล หรือปัญหาการออกแบบองค์กร"
+								],
+								"organizational_signals": [
+										"เมื่อทุกการตัดสินใจไหลกลับมาหาผู้นำ ปัญหาอาจไม่ใช่แค่การ delegate"
+								],
+								"related_decision_gates": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"related_case_studies": [],
+								"seo_cluster": "decision-bottlenecks",
+								"canonical_path": "/th/problems/leaders-become-bottlenecks",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Quarterly",
+								"order": 4
+						}
 				}
-			},
-			{
-				"id": "faq-business-size",
-				"slug": "faq-business-size",
-				"status": "published",
-				"data": {
-					"question": "เหมาะกับธุรกิจขนาดไหน?",
-					"answer": "ทีมเล็กถึงกลาง (10-150 คน) ที่เริ่มมีโครงสร้างซับซ้อนและเริ่มรู้สึกว่ามีอะไรไม่เข้าที่ — ไม่เหมาะกับ startup ก่อน product-market fit หรือองค์กรขนาดใหญ่ที่ต้องการ change management ทั้งระบบ",
-					"order": 5
+		]		,
+		"decision_gates": [
+				{
+						"id": "decision-gate-replacing-people-en",
+						"slug": "replacing-people",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Replacing people",
+								"trigger": "Replacing people",
+								"question": "Are people the cause, or are they absorbing a system that makes good work difficult?",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "Are people the cause, or are they absorbing a system that makes good work difficult?",
+								"trigger_synonyms": [
+										"Replacing people",
+										"เปลี่ยนคน"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 1
+						}
+				},
+				{
+						"id": "decision-gate-replacing-people-th",
+						"slug": "replacing-people",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "decision-gate-replacing-people-en",
+						"data": {
+								"language": "th",
+								"title": "เปลี่ยนคน",
+								"trigger": "เปลี่ยนคน",
+								"question": "คนเป็นต้นเหตุจริง หรือกำลังแบกรับระบบที่ทำให้งานดีเกิดขึ้นยาก",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "คนเป็นต้นเหตุจริง หรือกำลังแบกรับระบบที่ทำให้งานดีเกิดขึ้นยาก",
+								"trigger_synonyms": [
+										"Replacing people",
+										"เปลี่ยนคน"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 1
+						}
+				},
+				{
+						"id": "decision-gate-restructuring-teams-en",
+						"slug": "restructuring-teams",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Restructuring teams",
+								"trigger": "Restructuring teams",
+								"question": "Will a new structure change the decision logic, or only redraw reporting lines?",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "Will a new structure change the decision logic, or only redraw reporting lines?",
+								"trigger_synonyms": [
+										"Restructuring teams",
+										"ปรับโครงสร้างทีม"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 2
+						}
+				},
+				{
+						"id": "decision-gate-restructuring-teams-th",
+						"slug": "restructuring-teams",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "decision-gate-restructuring-teams-en",
+						"data": {
+								"language": "th",
+								"title": "ปรับโครงสร้างทีม",
+								"trigger": "ปรับโครงสร้างทีม",
+								"question": "โครงสร้างใหม่จะเปลี่ยนตรรกะการตัดสินใจ หรือแค่เปลี่ยนเส้นรายงาน",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "โครงสร้างใหม่จะเปลี่ยนตรรกะการตัดสินใจ หรือแค่เปลี่ยนเส้นรายงาน",
+								"trigger_synonyms": [
+										"Restructuring teams",
+										"ปรับโครงสร้างทีม"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 2
+						}
+				},
+				{
+						"id": "decision-gate-adopting-ai-en",
+						"slug": "adopting-ai",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Adopting AI",
+								"trigger": "Adopting AI",
+								"question": "Is the work clear enough to automate, govern, and review without hiding accountability?",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "Is the work clear enough to automate, govern, and review without hiding accountability?",
+								"trigger_synonyms": [
+										"Adopting AI",
+										"นำ AI มาใช้"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 3
+						}
+				},
+				{
+						"id": "decision-gate-adopting-ai-th",
+						"slug": "adopting-ai",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "decision-gate-adopting-ai-en",
+						"data": {
+								"language": "th",
+								"title": "นำ AI มาใช้",
+								"trigger": "นำ AI มาใช้",
+								"question": "งานชัดพอให้ใช้ AI โดยยังตรวจสอบ กำกับ และถือความรับผิดชอบได้หรือยัง",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "งานชัดพอให้ใช้ AI โดยยังตรวจสอบ กำกับ และถือความรับผิดชอบได้หรือยัง",
+								"trigger_synonyms": [
+										"Adopting AI",
+										"นำ AI มาใช้"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 3
+						}
+				},
+				{
+						"id": "decision-gate-redesigning-workflows-en",
+						"slug": "redesigning-workflows",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Redesigning workflows",
+								"trigger": "Redesigning workflows",
+								"question": "Does the workflow reflect how decisions actually move, or only how the process is supposed to look?",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "Does the workflow reflect how decisions actually move, or only how the process is supposed to look?",
+								"trigger_synonyms": [
+										"Redesigning workflows",
+										"ออกแบบ workflow ใหม่"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 4
+						}
+				},
+				{
+						"id": "decision-gate-redesigning-workflows-th",
+						"slug": "redesigning-workflows",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "decision-gate-redesigning-workflows-en",
+						"data": {
+								"language": "th",
+								"title": "ออกแบบ workflow ใหม่",
+								"trigger": "ออกแบบ workflow ใหม่",
+								"question": "workflow สะท้อนวิธีที่การตัดสินใจเดินจริง หรือสะท้อนแค่กระบวนการที่ควรจะเป็น",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "workflow สะท้อนวิธีที่การตัดสินใจเดินจริง หรือสะท้อนแค่กระบวนการที่ควรจะเป็น",
+								"trigger_synonyms": [
+										"Redesigning workflows",
+										"ออกแบบ workflow ใหม่"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 4
+						}
+				},
+				{
+						"id": "decision-gate-buying-systems-en",
+						"slug": "buying-systems",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Buying systems",
+								"trigger": "Buying systems",
+								"question": "Will a new system clarify work, or hard-code the current confusion?",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "Will a new system clarify work, or hard-code the current confusion?",
+								"trigger_synonyms": [
+										"Buying systems",
+										"ซื้อระบบใหม่"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 5
+						}
+				},
+				{
+						"id": "decision-gate-buying-systems-th",
+						"slug": "buying-systems",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "decision-gate-buying-systems-en",
+						"data": {
+								"language": "th",
+								"title": "ซื้อระบบใหม่",
+								"trigger": "ซื้อระบบใหม่",
+								"question": "ระบบใหม่จะทำให้งานชัดขึ้น หรือฝังความสับสนเดิมให้แข็งกว่าเดิม",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "ระบบใหม่จะทำให้งานชัดขึ้น หรือฝังความสับสนเดิมให้แข็งกว่าเดิม",
+								"trigger_synonyms": [
+										"Buying systems",
+										"ซื้อระบบใหม่"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 5
+						}
+				},
+				{
+						"id": "decision-gate-launching-transformation-en",
+						"slug": "launching-transformation",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Launching transformation",
+								"trigger": "Launching transformation",
+								"question": "Is the organization aligned around reality before committing time, money, and authority?",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "Is the organization aligned around reality before committing time, money, and authority?",
+								"trigger_synonyms": [
+										"Launching transformation",
+										"เริ่มโครงการ transformation"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 6
+						}
+				},
+				{
+						"id": "decision-gate-launching-transformation-th",
+						"slug": "launching-transformation",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "decision-gate-launching-transformation-en",
+						"data": {
+								"language": "th",
+								"title": "เริ่มโครงการ transformation",
+								"trigger": "เริ่มโครงการ transformation",
+								"question": "องค์กรเห็นความจริงร่วมกันแล้วหรือยัง ก่อนลงเวลา งบประมาณ และอำนาจตัดสินใจ",
+								"risk": "Premature action may solve the visible symptom while preserving the underlying condition.",
+								"before_action_context": "Use this pause before committing people, time, money, technology, or organizational change.",
+								"consequence_note": "องค์กรเห็นความจริงร่วมกันแล้วหรือยัง ก่อนลงเวลา งบประมาณ และอำนาจตัดสินใจ",
+								"trigger_synonyms": [
+										"Launching transformation",
+										"เริ่มโครงการ transformation"
+								],
+								"related_patterns": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Semiannual",
+								"order": 6
+						}
 				}
-			},
-			{
-				"id": "faq-how-to-start",
-				"slug": "faq-how-to-start",
-				"status": "published",
-				"data": {
-					"question": "เริ่มยังไง?",
-					"answer": "จอง Problem Mapping Session 90 นาที ผ่านหน้า contact — ไม่ต้องเตรียม brief สมบูรณ์ ไม่ต้องทำ presentation มาก่อน เราเริ่มจากสภาพจริงของธุรกิจคุณ",
-					"order": 6
+		]		,
+		"work_formats": [
+				{
+						"id": "work-format-reality-mapping-en",
+						"slug": "reality-mapping",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"name": "Reality Mapping",
+								"layer": "core-engagement",
+								"decision_state": "unsure-what-is-happening",
+								"purpose": "Reality Mapping creates shared organizational reality so leaders can determine whether they are solving the right problem before committing major resources.",
+								"who_it_is_for": "The organization is not yet confident that the visible problem is the real problem.",
+								"who_it_is_not_for": "Organizations looking for generic implementation, reassurance, or a service catalog.",
+								"prerequisites": "Use this when leaders are considering change but cannot yet explain what is actually causing the pattern.",
+								"outcomes": [
+										"The cost of being wrong is becoming high.",
+										"What should change, what should wait, and what should remain untouched."
+								],
+								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
+								"deliverables": [],
+								"boundaries": [],
+								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"pricing_visibility": "public-starting-price-or-private-range",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "The work may be used too early if the decision state is unclear.",
+								"entry_conditions": "The organization is not yet confident that the visible problem is the real problem.",
+								"decline_conditions": "Decline when the request would pull SE Ocean into delivery ownership, vague coaching, or solution-first advice.",
+								"logical_next_engagements": [],
+								"stopping_point": "Stop when the decision has become clear enough for the organization to proceed responsibly without unnecessary dependency.",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/work-with-us/reality-mapping",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 1
+						}
+				},
+				{
+						"id": "work-format-reality-mapping-th",
+						"slug": "reality-mapping",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "work-format-reality-mapping-en",
+						"data": {
+								"language": "th",
+								"name": "Reality Mapping",
+								"layer": "core-engagement",
+								"decision_state": "unsure-what-is-happening",
+								"purpose": "Reality Mapping สร้างความเข้าใจร่วมขององค์กร เพื่อให้ผู้นำตัดสินใจได้ว่ากำลังแก้ปัญหาถูกจุดหรือไม่ ก่อนลงทรัพยากรสำคัญ",
+								"who_it_is_for": "องค์กรยังไม่มั่นใจว่าสิ่งที่มองเห็นคือปัญหาจริง",
+								"who_it_is_not_for": "องค์กรที่ต้องการ implementation ทั่วไป ความมั่นใจแบบไม่ตรวจบริบท หรือ catalog บริการ",
+								"prerequisites": "ใช้เมื่อผู้นำกำลังจะเปลี่ยนบางอย่าง แต่ยังอธิบายไม่ได้ว่ารูปแบบที่เกิดขึ้นมีสาเหตุจากอะไรจริง",
+								"outcomes": [
+										"ต้นทุนของการแก้ผิดจุดเริ่มสูงขึ้น",
+										"อะไรควรเปลี่ยน อะไรควรรอ และอะไรไม่ควรถูกแตะ"
+								],
+								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
+								"deliverables": [],
+								"boundaries": [],
+								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"pricing_visibility": "public-starting-price-or-private-range",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
+								"entry_conditions": "องค์กรยังไม่มั่นใจว่าสิ่งที่มองเห็นคือปัญหาจริง",
+								"decline_conditions": "ปฏิเสธเมื่อคำขอดึง SE Ocean ไปถือ delivery ownership, coaching คลุมเครือ หรือคำตอบแบบ solution-first",
+								"logical_next_engagements": [],
+								"stopping_point": "หยุดเมื่อการตัดสินใจชัดพอให้องค์กรเดินต่อได้อย่างรับผิดชอบโดยไม่สร้าง dependency เกินจำเป็น",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/th/work-with-us/reality-mapping",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 1
+						}
+				},
+				{
+						"id": "work-format-systems-architecture-en",
+						"slug": "systems-architecture",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"name": "Systems Architecture",
+								"layer": "core-engagement",
+								"decision_state": "understand-reality",
+								"purpose": "Systems Architecture translates shared reality into operating models, workflows, decision rights, AI boundaries, and implementation priorities.",
+								"who_it_is_for": "The organization understands enough to design change but needs to protect the whole system.",
+								"who_it_is_not_for": "Organizations looking for generic implementation, reassurance, or a service catalog.",
+								"prerequisites": "The work considers consequences across authority, responsibility, information, technology, human load, and governance.",
+								"outcomes": [
+										"Do not fix one part by damaging another.",
+										"The design must clarify how decisions move."
+								],
+								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
+								"deliverables": [],
+								"boundaries": [
+										"The work considers consequences across authority, responsibility, information, technology, human load, and governance."
+								],
+								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"pricing_visibility": "private-range-or-proposal-only",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "The work may be used too early if the decision state is unclear.",
+								"entry_conditions": "The organization understands enough to design change but needs to protect the whole system.",
+								"decline_conditions": "Decline when the request would pull SE Ocean into delivery ownership, vague coaching, or solution-first advice.",
+								"logical_next_engagements": [],
+								"stopping_point": "Stop when the decision has become clear enough for the organization to proceed responsibly without unnecessary dependency.",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/work-with-us/systems-architecture",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 2
+						}
+				},
+				{
+						"id": "work-format-systems-architecture-th",
+						"slug": "systems-architecture",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "work-format-systems-architecture-en",
+						"data": {
+								"language": "th",
+								"name": "Systems Architecture",
+								"layer": "core-engagement",
+								"decision_state": "understand-reality",
+								"purpose": "Systems Architecture แปลงความเข้าใจร่วมให้เป็น operating model, workflow, สิทธิ์ตัดสินใจ, ขอบเขต AI และลำดับการนำไปใช้",
+								"who_it_is_for": "องค์กรเข้าใจพอจะออกแบบการเปลี่ยนแปลง แต่ต้องปกป้องระบบทั้งภาพรวม",
+								"who_it_is_not_for": "องค์กรที่ต้องการ implementation ทั่วไป ความมั่นใจแบบไม่ตรวจบริบท หรือ catalog บริการ",
+								"prerequisites": "งานนี้พิจารณาผลกระทบข้ามอำนาจ ความรับผิดชอบ ข้อมูล เทคโนโลยี ภาระของคน และการกำกับดูแล",
+								"outcomes": [
+										"อย่าแก้ส่วนหนึ่งจนสร้างปัญหาใหม่ในอีกส่วน",
+										"แบบที่ดีต้องทำให้การตัดสินใจเดินชัดขึ้น"
+								],
+								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
+								"deliverables": [],
+								"boundaries": [
+										"งานนี้พิจารณาผลกระทบข้ามอำนาจ ความรับผิดชอบ ข้อมูล เทคโนโลยี ภาระของคน และการกำกับดูแล"
+								],
+								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"pricing_visibility": "private-range-or-proposal-only",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
+								"entry_conditions": "องค์กรเข้าใจพอจะออกแบบการเปลี่ยนแปลง แต่ต้องปกป้องระบบทั้งภาพรวม",
+								"decline_conditions": "ปฏิเสธเมื่อคำขอดึง SE Ocean ไปถือ delivery ownership, coaching คลุมเครือ หรือคำตอบแบบ solution-first",
+								"logical_next_engagements": [],
+								"stopping_point": "หยุดเมื่อการตัดสินใจชัดพอให้องค์กรเดินต่อได้อย่างรับผิดชอบโดยไม่สร้าง dependency เกินจำเป็น",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/th/work-with-us/systems-architecture",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 2
+						}
+				},
+				{
+						"id": "work-format-implementation-stewardship-en",
+						"slug": "implementation-stewardship",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"name": "Implementation Stewardship",
+								"layer": "core-engagement",
+								"decision_state": "implement-change",
+								"purpose": "Implementation Stewardship helps ensure that specialist execution does not distort the original organizational logic, decision boundaries, and governance requirements.",
+								"who_it_is_for": "The organization has a direction but is wary of implementation drift.",
+								"who_it_is_not_for": "Organizations looking for generic implementation, reassurance, or a service catalog.",
+								"prerequisites": "Without design stewardship, small implementation choices can quietly change responsibility, control, data meaning, and user behavior.",
+								"outcomes": [
+										"Every build creates new decisions.",
+										"SE Ocean protects design integrity; specialists own delivery."
+								],
+								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
+								"deliverables": [],
+								"boundaries": [
+										"Leadership keeps authority. Builders keep technical responsibility. SE Ocean keeps the architecture coherent."
+								],
+								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"pricing_visibility": "proposal-only",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "The work may be used too early if the decision state is unclear.",
+								"entry_conditions": "The organization has a direction but is wary of implementation drift.",
+								"decline_conditions": "Decline when the request would pull SE Ocean into delivery ownership, vague coaching, or solution-first advice.",
+								"logical_next_engagements": [],
+								"stopping_point": "Stop when the decision has become clear enough for the organization to proceed responsibly without unnecessary dependency.",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/work-with-us/implementation-stewardship",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 3
+						}
+				},
+				{
+						"id": "work-format-implementation-stewardship-th",
+						"slug": "implementation-stewardship",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "work-format-implementation-stewardship-en",
+						"data": {
+								"language": "th",
+								"name": "Implementation Stewardship",
+								"layer": "core-engagement",
+								"decision_state": "implement-change",
+								"purpose": "Implementation Stewardship ช่วยให้การลงมือของผู้เชี่ยวชาญไม่ทำให้ตรรกะองค์กร ขอบเขตการตัดสินใจ และเงื่อนไขการกำกับดูแลเพี้ยนไป",
+								"who_it_is_for": "องค์กรมีทิศทางแล้ว แต่กังวลงานจะเพี้ยนระหว่าง implement",
+								"who_it_is_not_for": "องค์กรที่ต้องการ implementation ทั่วไป ความมั่นใจแบบไม่ตรวจบริบท หรือ catalog บริการ",
+								"prerequisites": "ถ้าไม่มีผู้ดูแลด้านแบบ การตัดสินใจเล็ก ๆ ระหว่างทำจริงอาจเปลี่ยนความรับผิดชอบ การควบคุม ความหมายของข้อมูล และพฤติกรรมผู้ใช้",
+								"outcomes": [
+										"ทุกการสร้างระบบทำให้เกิดการตัดสินใจใหม่",
+										"SE Ocean ดูแลความตรงของแบบ ผู้เชี่ยวชาญรับผิดชอบงานส่งมอบ"
+								],
+								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
+								"deliverables": [],
+								"boundaries": [
+										"ผู้นำยังถืออำนาจ ผู้สร้างถือความรับผิดชอบทางเทคนิค SE Ocean ดูแลให้ architecture ไม่แตกกระจาย"
+								],
+								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"pricing_visibility": "proposal-only",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
+								"entry_conditions": "องค์กรมีทิศทางแล้ว แต่กังวลงานจะเพี้ยนระหว่าง implement",
+								"decline_conditions": "ปฏิเสธเมื่อคำขอดึง SE Ocean ไปถือ delivery ownership, coaching คลุมเครือ หรือคำตอบแบบ solution-first",
+								"logical_next_engagements": [],
+								"stopping_point": "หยุดเมื่อการตัดสินใจชัดพอให้องค์กรเดินต่อได้อย่างรับผิดชอบโดยไม่สร้าง dependency เกินจำเป็น",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/th/work-with-us/implementation-stewardship",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 3
+						}
+				},
+				{
+						"id": "work-format-strategic-advisory-en",
+						"slug": "strategic-advisory",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"name": "Strategic Advisory",
+								"layer": "advisory-model",
+								"decision_state": "sustain-capability",
+								"purpose": "Strategic Advisory supports judgment when complexity returns. It does not replace leadership authority or become a permanent decision crutch.",
+								"who_it_is_for": "The visitor needs external perspective without surrendering responsibility.",
+								"who_it_is_not_for": "Organizations looking for generic implementation, reassurance, or a service catalog.",
+								"prerequisites": "Founder decisions, executive trade-offs, AI governance, growth choices, and operating-model tensions can sit here as use cases, not standalone products.",
+								"outcomes": [
+										"Complex decisions where strategy, operations, people, and technology collide.",
+										"SE Ocean helps leaders think; it does not decide for them."
+								],
+								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
+								"deliverables": [],
+								"boundaries": [
+										"Responsibility and authority remain inside the organization."
+								],
+								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"pricing_visibility": "public-starting-structure-or-private-range",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "The work may be used too early if the decision state is unclear.",
+								"entry_conditions": "The visitor needs external perspective without surrendering responsibility.",
+								"decline_conditions": "Decline when the request would pull SE Ocean into delivery ownership, vague coaching, or solution-first advice.",
+								"logical_next_engagements": [],
+								"stopping_point": "Stop when the decision has become clear enough for the organization to proceed responsibly without unnecessary dependency.",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/work-with-us/strategic-advisory",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 4
+						}
+				},
+				{
+						"id": "work-format-strategic-advisory-th",
+						"slug": "strategic-advisory",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "work-format-strategic-advisory-en",
+						"data": {
+								"language": "th",
+								"name": "Strategic Advisory",
+								"layer": "advisory-model",
+								"decision_state": "sustain-capability",
+								"purpose": "Strategic Advisory สนับสนุน judgment เมื่อความซับซ้อนกลับมา แต่ไม่แทนอำนาจผู้นำและไม่กลายเป็นไม้ค้ำการตัดสินใจถาวร",
+								"who_it_is_for": "ผู้เข้าชมต้องการมุมมองภายนอกโดยไม่ยกความรับผิดชอบออกไป",
+								"who_it_is_not_for": "องค์กรที่ต้องการ implementation ทั่วไป ความมั่นใจแบบไม่ตรวจบริบท หรือ catalog บริการ",
+								"prerequisites": "การตัดสินใจของ founder, trade-off ของผู้บริหาร, governance ของ AI, ทางเลือกด้าน growth และแรงตึงของ operating model อยู่ที่นี่ในฐานะ use case ไม่ใช่สินค้าแยก",
+								"outcomes": [
+										"การตัดสินใจซับซ้อนที่กลยุทธ์ งาน คน และเทคโนโลยีชนกัน",
+										"SE Ocean ช่วยผู้นำคิด แต่ไม่ตัดสินใจแทน"
+								],
+								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
+								"deliverables": [],
+								"boundaries": [
+										"ความรับผิดชอบและอำนาจยังต้องอยู่ในองค์กร"
+								],
+								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"pricing_visibility": "public-starting-structure-or-private-range",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
+								"entry_conditions": "ผู้เข้าชมต้องการมุมมองภายนอกโดยไม่ยกความรับผิดชอบออกไป",
+								"decline_conditions": "ปฏิเสธเมื่อคำขอดึง SE Ocean ไปถือ delivery ownership, coaching คลุมเครือ หรือคำตอบแบบ solution-first",
+								"logical_next_engagements": [],
+								"stopping_point": "หยุดเมื่อการตัดสินใจชัดพอให้องค์กรเดินต่อได้อย่างรับผิดชอบโดยไม่สร้าง dependency เกินจำเป็น",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/th/work-with-us/strategic-advisory",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 4
+						}
 				}
-			},
-			{
-				"id": "faq-after-sprint",
-				"slug": "faq-after-sprint",
-				"status": "published",
-				"data": {
-					"question": "หลัง Sprint จบแล้วต้องทำอะไรต่อ?",
-					"answer": "Sprint ส่งมอบทิศทาง 30 วันแรกที่คุณ (หรือทีม) ลงมือได้เอง — ไม่ใช่แผน implementation เต็ม ถ้าผลชี้ว่าต้องตรวจโครงสร้างจริงต่อ ขั้นต่อไปคือ Systems Diagnosis and Architecture หรือบริการ pillar อื่น (transformation, automation, intervention) ค่อยคุย scope ใหม่ตามสภาพ ไม่มี subscription หรือ retainer แบบบังคับ",
-					"order": 7
+		]
+		,
+		"case_studies": [
+				{
+						"id": "case-study-agensea-en",
+						"slug": "agensea",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "AgenSea",
+								"context": "A structural-transparency prototype showing how trust, governance, and system boundaries can be designed before scale.",
+								"decision_risk": "Use as bounded evidence, not as an overclaimed outcome.",
+								"misread_pattern": "This should be read through the decision pattern, not vanity metrics.",
+								"shared_reality_created": "A structural-transparency prototype showing how trust, governance, and system boundaries can be designed before scale.",
+								"decision_improved": "Helped make a decision pattern or risk clearer.",
+								"boundaries": "This is a bounded evidence pattern, not a guaranteed result.",
+								"related_problem_patterns": [],
+								"related_capabilities": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"canonical_path": "/case-studies",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Annual verification",
+								"order": 1
+						}
+				},
+				{
+						"id": "case-study-agensea-th",
+						"slug": "agensea",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "case-study-agensea-en",
+						"data": {
+								"language": "th",
+								"title": "AgenSea",
+								"context": "ต้นแบบด้านความโปร่งใสเชิงโครงสร้างที่แสดงให้เห็นว่า trust, governance และขอบเขตระบบควรถูกออกแบบก่อน scale",
+								"decision_risk": "ใช้เป็นหลักฐานอย่างระมัดระวัง ไม่ใช่คำกล่าวอ้างผลลัพธ์เกินจริง",
+								"misread_pattern": "งานนี้ควรถูกอ่านผ่านรูปแบบการตัดสินใจ ไม่ใช่ vanity metric",
+								"shared_reality_created": "ต้นแบบด้านความโปร่งใสเชิงโครงสร้างที่แสดงให้เห็นว่า trust, governance และขอบเขตระบบควรถูกออกแบบก่อน scale",
+								"decision_improved": "ช่วยทำให้รูปแบบความเสี่ยงหรือการตัดสินใจชัดขึ้น",
+								"boundaries": "ตัวอย่างนี้เป็น evidence pattern ที่มีขอบเขต ไม่ใช่คำรับประกันผลลัพธ์",
+								"related_problem_patterns": [],
+								"related_capabilities": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"canonical_path": "/th/case-studies",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Annual verification",
+								"order": 1
+						}
+				},
+				{
+						"id": "case-study-farm-fun-village-organic-en",
+						"slug": "farm-fun-village-organic",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Farm Fun Village Organic",
+								"context": "Advisory work connecting agritech, wellness, growth, digital systems, and operating-model decisions.",
+								"decision_risk": "Use as bounded evidence, not as an overclaimed outcome.",
+								"misread_pattern": "This should be read through the decision pattern, not vanity metrics.",
+								"shared_reality_created": "Advisory work connecting agritech, wellness, growth, digital systems, and operating-model decisions.",
+								"decision_improved": "Helped make a decision pattern or risk clearer.",
+								"boundaries": "This is a bounded evidence pattern, not a guaranteed result.",
+								"related_problem_patterns": [],
+								"related_capabilities": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"canonical_path": "/case-studies",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Annual verification",
+								"order": 2
+						}
+				},
+				{
+						"id": "case-study-farm-fun-village-organic-th",
+						"slug": "farm-fun-village-organic",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "case-study-farm-fun-village-organic-en",
+						"data": {
+								"language": "th",
+								"title": "Farm Fun Village Organic",
+								"context": "งานที่ปรึกษาที่เชื่อม agritech, wellness, growth, digital systems และ operating-model decisions",
+								"decision_risk": "ใช้เป็นหลักฐานอย่างระมัดระวัง ไม่ใช่คำกล่าวอ้างผลลัพธ์เกินจริง",
+								"misread_pattern": "งานนี้ควรถูกอ่านผ่านรูปแบบการตัดสินใจ ไม่ใช่ vanity metric",
+								"shared_reality_created": "งานที่ปรึกษาที่เชื่อม agritech, wellness, growth, digital systems และ operating-model decisions",
+								"decision_improved": "ช่วยทำให้รูปแบบความเสี่ยงหรือการตัดสินใจชัดขึ้น",
+								"boundaries": "ตัวอย่างนี้เป็น evidence pattern ที่มีขอบเขต ไม่ใช่คำรับประกันผลลัพธ์",
+								"related_problem_patterns": [],
+								"related_capabilities": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"canonical_path": "/th/case-studies",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Annual verification",
+								"order": 2
+						}
+				},
+				{
+						"id": "case-study-search-growth-systems-en",
+						"slug": "search-growth-systems",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"title": "Search & Growth Systems",
+								"context": "Experience across enterprise search, information architecture, content systems, and digital growth decisions.",
+								"decision_risk": "Use as bounded evidence, not as an overclaimed outcome.",
+								"misread_pattern": "This should be read through the decision pattern, not vanity metrics.",
+								"shared_reality_created": "Experience across enterprise search, information architecture, content systems, and digital growth decisions.",
+								"decision_improved": "Helped make a decision pattern or risk clearer.",
+								"boundaries": "This is a bounded evidence pattern, not a guaranteed result.",
+								"related_problem_patterns": [],
+								"related_capabilities": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"canonical_path": "/case-studies",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Annual verification",
+								"order": 3
+						}
+				},
+				{
+						"id": "case-study-search-growth-systems-th",
+						"slug": "search-growth-systems",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "case-study-search-growth-systems-en",
+						"data": {
+								"language": "th",
+								"title": "Search & Growth Systems",
+								"context": "ประสบการณ์ด้าน enterprise search, information architecture, content systems และการตัดสินใจด้าน digital growth",
+								"decision_risk": "ใช้เป็นหลักฐานอย่างระมัดระวัง ไม่ใช่คำกล่าวอ้างผลลัพธ์เกินจริง",
+								"misread_pattern": "งานนี้ควรถูกอ่านผ่านรูปแบบการตัดสินใจ ไม่ใช่ vanity metric",
+								"shared_reality_created": "ประสบการณ์ด้าน enterprise search, information architecture, content systems และการตัดสินใจด้าน digital growth",
+								"decision_improved": "ช่วยทำให้รูปแบบความเสี่ยงหรือการตัดสินใจชัดขึ้น",
+								"boundaries": "ตัวอย่างนี้เป็น evidence pattern ที่มีขอบเขต ไม่ใช่คำรับประกันผลลัพธ์",
+								"related_problem_patterns": [],
+								"related_capabilities": [],
+								"related_work_formats": [],
+								"related_insights": [],
+								"canonical_path": "/th/case-studies",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Strategy owner",
+								"update_rhythm": "Annual verification",
+								"order": 3
+						}
 				}
-			}
 		]
 	}
 }

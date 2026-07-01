@@ -5,6 +5,133 @@
 
 import type { ContentBylineCredit } from "emdash";
 
+export interface Article {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  translation_slug?: string;
+  title: string;
+  seo_title?: string;
+  description: string;
+  excerpt?: string;
+  kicker?: string;
+  target_keyword?: string;
+  reading_time?: string;
+  image?: string;
+  image_alt?: string;
+  summary?: string;
+  body: string;
+  canonical_path?: string;
+  topic_cluster?: string;
+  decision_question?: string;
+  related_problem_patterns?: unknown;
+  related_decision_gates?: unknown;
+  related_work_formats?: unknown;
+  related_case_studies?: unknown;
+  related_entities?: unknown;
+  boundaries?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface Capability {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  description?: string;
+  evidence_inputs?: unknown;
+  capability_outcome?: string;
+  boundary?: string;
+  related_work_formats?: unknown;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface CaseStudy {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  title: string;
+  context: string;
+  decision_risk?: string;
+  misread_pattern?: string;
+  shared_reality_created?: string;
+  decision_improved?: string;
+  boundaries?: string;
+  related_problem_patterns?: unknown;
+  related_capabilities?: unknown;
+  related_work_formats?: unknown;
+  related_insights?: unknown;
+  canonical_path?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  archive_redirect_to?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface DecisionGate {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  title: string;
+  trigger: string;
+  question: string;
+  risk?: string;
+  before_action_context?: string;
+  consequence_note?: string;
+  trigger_synonyms?: unknown;
+  related_patterns?: unknown;
+  related_work_formats?: unknown;
+  related_insights?: unknown;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  archive_redirect_to?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface DecisionState {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  sequence?: number;
+  description?: string;
+  visitor_mindset?: string;
+  uncertainty?: string;
+  needed_information?: string;
+  next_decision?: string;
+  related_pages?: unknown;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
 export interface Deliverable {
   id: string;
   slug: string | null;
@@ -45,6 +172,12 @@ export interface ContextSubmission {
   notification_error?: string;
   review_notes?: string;
   submitted_at: string;
+  decision_state?: string;
+  related_work_format?: string;
+  fit_assessment?: string;
+  next_step?: string;
+  boundary_notes?: string;
+  referral_notes?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -58,6 +191,15 @@ export interface Faq {
   question: string;
   answer?: string;
   order?: number;
+  language?: string;
+  group?: string;
+  decision_question?: string;
+  boundary_note?: string;
+  related_page?: string;
+  related_problem?: string;
+  related_work_format?: string;
+  lifecycle_status?: string;
+  visibility?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -73,6 +215,25 @@ export interface Page {
   hero?: unknown;
   service_offer?: unknown;
   final_cta?: unknown;
+  language?: string;
+  route_path?: string;
+  canonical_path?: string;
+  page_type?: string;
+  decision_stage?: string;
+  maturity_level?: string;
+  visitor_belief_before?: string;
+  realization?: string;
+  next_decision?: string;
+  cta_intent?: string;
+  boundary_notes?: string;
+  related_pages?: unknown;
+  seo_cluster?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  archive_redirect_to?: string;
+  content_blocks?: unknown;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
@@ -85,6 +246,39 @@ export interface Persona {
   status: string;
   title: string;
   description?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
+export interface ProblemPattern {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  title: string;
+  category: string;
+  situation: string;
+  common_response?: string;
+  hidden_pattern?: string;
+  decision_risk?: string;
+  decision_stage?: string;
+  maturity_level?: string;
+  decision_questions?: unknown;
+  organizational_signals?: unknown;
+  related_decision_gates?: unknown;
+  related_work_formats?: unknown;
+  related_insights?: unknown;
+  related_case_studies?: unknown;
+  seo_cluster?: string;
+  canonical_path?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  archive_redirect_to?: string;
   order?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -120,14 +314,64 @@ export interface Signal {
   bylines?: ContentBylineCredit[];
 }
 
+export interface WorkFormat {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  name: string;
+  layer: string;
+  decision_state: string;
+  purpose?: string;
+  who_it_is_for?: string;
+  who_it_is_not_for?: string;
+  prerequisites?: string;
+  outcomes?: unknown;
+  organizational_capability_created?: string;
+  deliverables?: unknown;
+  boundaries?: unknown;
+  success_criteria?: string;
+  typical_duration?: string;
+  pricing_visibility: string;
+  pricing_note?: string;
+  public_visibility?: string;
+  standalone_purchase?: boolean;
+  standalone_risk?: string;
+  entry_conditions?: string;
+  decline_conditions?: string;
+  logical_next_engagements?: unknown;
+  stopping_point: string;
+  related_problem_patterns?: unknown;
+  related_decision_gates?: unknown;
+  related_capabilities?: unknown;
+  canonical_path?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  archive_redirect_to?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  bylines?: ContentBylineCredit[];
+}
+
 declare module "emdash" {
   interface EmDashCollections {
+    articles: Article;
+    capabilities: Capability;
+    case_studies: CaseStudy;
+    decision_gates: DecisionGate;
+    decision_states: DecisionState;
     deliverables: Deliverable;
     engagement_inquiries: ContextSubmission;
     faqs: Faq;
     pages: Page;
     personas: Persona;
+    problem_patterns: ProblemPattern;
     process_steps: ProcessStep;
     signals: Signal;
+    work_formats: WorkFormat;
   }
 }
