@@ -77,7 +77,7 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 		</div>
 	</section>
 
-	<section class="decision-gates section">
+	<section id="decision-gates" class="decision-gates section">
 		<div class="container split">
 			<SectionHeader
 				eyebrow={isThai ? "Decision Gates" : "Decision Gates"}
@@ -90,7 +90,7 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 						title={gate.data.title}
 						body={gate.data.question}
 						eyebrow={gate.data.trigger}
-						href={`${prefix}/decision-gates#${gate.id}`}
+						href={`${prefix}/problems#decision-gates`}
 					/>
 				))}
 			</div>
