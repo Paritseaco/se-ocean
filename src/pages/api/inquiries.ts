@@ -1,15 +1,11 @@
 import type { APIRoute } from "astro";
 import { getRuntimeEnv } from "../../lib/booking-service";
 import { ensureInquiryStorage, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
+import { inquiryInterestValues } from "../../lib/microcopy";
 
 const RATE_LIMIT = 4;
 const RATE_WINDOW = 3600;
-const ALLOWED_INTERESTS = new Set([
-	"system-clarity-review", "strategic-systems", "founder-pattern",
-	"decision-operating-system-diagnostic", "operating-model-workflow-architecture",
-	"ai-workflow-architecture", "search-discovery-systems", "implementation-stewardship", "not-sure",
-	"learning-capability-building",
-]);
+const ALLOWED_INTERESTS = inquiryInterestValues;
 
 const clean = (value: unknown, max: number) => String(value ?? "").trim().slice(0, max);
 const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });

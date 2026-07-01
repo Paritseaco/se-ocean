@@ -2,47 +2,27 @@
 import Base from "../layouts/Base.astro";
 import { type PracticeLang } from "../data/practices";
 import { countryOptions } from "../data/countries";
+import { applyPageCopy, inquiryInterestOptions } from "../lib/microcopy";
 interface Props { lang?: PracticeLang }
 const { lang = "en" } = Astro.props; const th = lang === "th";
 const initialInterest = Astro.url.searchParams.get("interest") ?? "not-sure";
 const countries = countryOptions(lang);
-const interests = th
-	? [
-		["not-sure", "ยังไม่แน่ใจ ต้องการช่วยระบุจุดเริ่มต้น"],
-		["decision-operating-system-diagnostic", "ปัญหาการทำงานหรือคอขวดเกิดซ้ำ"],
-		["operating-model-workflow-architecture", "ต้องออกแบบ Workflow, Operating Model หรือ Dashboard"],
-		["ai-workflow-architecture", "ต้องนำ AI มาใช้โดยมี Human Oversight"],
-		["search-discovery-systems", "Search, Content หรือ Discovery ไม่เชื่อมกัน"],
-		["strategic-systems", "ต้องการที่ปรึกษาสำหรับการตัดสินใจเชิงระบบ"],
-		["founder-pattern", "Founder กำลังเผชิญการตัดสินใจหรือการเปลี่ยนบทบาท"],
-		["learning-capability-building", "ทีมต้องสร้างความสามารถภายใน"],
-		["implementation-stewardship", "มีแบบหรือการสร้างระบบที่ต้องการ Design Authority"],
-	]
-	: [
-		["not-sure", "Not sure — help me identify the right starting point"],
-		["decision-operating-system-diagnostic", "Recurring operational friction or bottlenecks"],
-		["operating-model-workflow-architecture", "Workflow, operating model, or dashboard redesign"],
-		["ai-workflow-architecture", "AI adoption with human oversight"],
-		["search-discovery-systems", "Search, content, or discovery systems"],
-		["strategic-systems", "Independent advice for a systems-level decision"],
-		["founder-pattern", "Founder decision or role transition"],
-		["learning-capability-building", "Team capability building"],
-		["implementation-stewardship", "Design authority during implementation"],
-	];
+const copy = applyPageCopy[lang];
+const interests = inquiryInterestOptions[lang];
 ---
-<Base lang={lang} title={th ? "เล่าบริบทให้ SE Ocean" : "Share your context with SE Ocean"} description={th ? "เล่าสิ่งที่กำลังเกิดขึ้นด้วยข้อมูลเท่าที่จำเป็น เพื่อประเมิน fit, scope และจุดเริ่มต้น" : "Share only the essential context so we can assess fit, scope, and the right starting point."}>
-<section class="apply-hero section"><div class="container"><h1>{th ? "เล่าสิ่งที่กำลังเกิด เราเริ่มจากบริบทจริง" : "Tell us what is happening. We start from the real context."}</h1><p>{th ? "ทุกคนส่งข้อมูลได้ ไม่ต้องมี referral และไม่ต้องเตรียม brief ที่สมบูรณ์ เราตรวจ fit, scope, conflict และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ" : "Anyone may share context. No referral or perfect brief is required. We review fit, scope, conflicts, and the right starting point within three business days."}</p></div></section>
-<section class="apply-body section"><div class="container apply-grid"><aside><p class="eyebrow">{th ? "หลังส่งข้อมูล" : "After you share"}</p><ol><li><span>01</span>{th ? "เราอ่านบริบทและประเมินว่า SE Ocean เหมาะกับโจทย์หรือไม่" : "We review whether SE Ocean is a fit for the problem."}</li><li><span>02</span>{th ? "ผลลัพธ์อาจเป็น accepted, clarification needed, referred out หรือ declined" : "The result may be accepted, clarification needed, referred out, or declined."}</li><li><span>03</span>{th ? "ถ้าเหมาะกับ System Clarity Review เราจะส่ง private scheduling link" : "If a System Clarity Review is appropriate, we send a private scheduling link."}</li></ol></aside>
+<Base lang={lang} title={copy.title} description={copy.description}>
+<section class="apply-hero section"><div class="container"><h1>{copy.heroTitle}</h1><p>{copy.heroBody}</p></div></section>
+<section class="apply-body section"><div class="container apply-grid"><aside><p class="eyebrow">{copy.afterShare}</p><ol>{copy.nextSteps.map((step, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol></aside>
 <form id="inquiry-form" class="inquiry-form" data-lang={lang}>
 	<input type="hidden" name="language" value={lang} />
-	<div class="two"><label>{th ? "ชื่อ" : "Name"}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? "อีเมล" : "Email"}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
-	<div class="two"><label>{th ? "องค์กร / ธุรกิจ (ไม่บังคับ)" : "Organization / business (optional)"}<input name="organization" autocomplete="organization" maxlength="200" /></label><label>{th ? "บทบาท (ไม่บังคับ)" : "Role (optional)"}<input name="role" autocomplete="organization-title" maxlength="160" /></label></div>
-	<div class="two"><label>{th ? "ประเทศ" : "Country"}<select name="country" autocomplete="country" required><option value="">{th ? "เลือกประเทศ" : "Select country"}</option>{countries.map((country) => <option value={country.code}>{country.label}</option>)}</select></label><label>{th ? "อะไรพาคุณมาที่นี่" : "What brings you here?"}<select name="interest" required>{interests.map(([value, label]) => <option value={value} selected={initialInterest === value}>{label}</option>)}</select></label></div>
+	<div class="two"><label>{copy.labels.name}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{copy.labels.email}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
+	<div class="two"><label>{copy.labels.organization}<input name="organization" autocomplete="organization" maxlength="200" /></label><label>{copy.labels.role}<input name="role" autocomplete="organization-title" maxlength="160" /></label></div>
+	<div class="two"><label>{copy.labels.country}<select name="country" autocomplete="country" required><option value="">{copy.labels.selectCountry}</option>{countries.map((country) => <option value={country.code}>{country.label}</option>)}</select></label><label>{copy.labels.interest}<select name="interest" required>{interests.map(([value, label]) => <option value={value} selected={initialInterest === value}>{label}</option>)}</select></label></div>
 	<input type="hidden" name="timezone" value="" />
-	<label>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น และสิ่งที่ต้องการมองให้ชัด" : "Briefly tell us what is happening and what needs to become clear"}<textarea name="situation" rows="7" maxlength="3000" placeholder={th ? "ไม่ต้องเขียนเป็น brief ที่สมบูรณ์ บริบทสั้น ๆ ก็เพียงพอ" : "This does not need to be a perfect brief. A short, concrete context is enough."} required></textarea></label>
-	<div class="two optional-row"><label>{th ? "ขนาดทีม (ไม่บังคับ)" : "Team size (optional)"}<select name="team_size"><option value="">—</option><option>Solo</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label><label>{th ? "กรอบเวลา (ไม่บังคับ)" : "Timeline (optional)"}<select name="timeline"><option value="">—</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label></div>
-	<p class="privacy-note">{th ? "เราจะใช้ข้อมูลนี้เพื่อประเมินงานและติดต่อกลับเท่านั้น คำถามเชิงลึกจะเกิดขึ้นภายหลังเมื่อเห็นว่าเหมาะสม" : "We use this information only to assess the engagement and respond. Deeper questions come later when there is a plausible fit."}</p>
-	<p id="form-error" class="form-error" role="alert"></p><button class="btn btn-primary btn-lg" type="submit">{th ? "เล่าบริบท" : "Share your context"} →</button>
+	<label>{copy.labels.situation}<textarea name="situation" rows="7" maxlength="3000" placeholder={copy.situationPlaceholder} required></textarea></label>
+	<div class="two optional-row"><label>{copy.labels.teamSize}<select name="team_size"><option value="">—</option><option>Solo</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label><label>{copy.labels.timeline}<select name="timeline"><option value="">—</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label></div>
+	<p class="privacy-note">{copy.privacyNote}</p>
+	<p id="form-error" class="form-error" role="alert"></p><button class="btn btn-primary btn-lg" type="submit" data-error-message={copy.submitError}>{copy.submit} →</button>
 </form></div></section>
 <script is:inline>
 const form = document.getElementById("inquiry-form");
@@ -54,7 +34,7 @@ form?.addEventListener("submit", async (event) => {
 	const timezoneInput = form.querySelector('input[name="timezone"]'); if (timezoneInput) timezoneInput.value = timezone;
 	const fd = new FormData(form); const body = Object.fromEntries(fd.entries());
 	try { const response = await fetch("/api/inquiries", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "submit_failed"); const lang = form.dataset.lang; location.href = `${lang === "th" ? "/th" : ""}/apply/thanks?ref=${encodeURIComponent(result.ref)}`; }
-	catch { error.textContent = form.dataset.lang === "th" ? "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึงเรา" : "Submission failed. Please try again or contact us by email."; button.disabled = false; }
+	catch { error.textContent = button.dataset.errorMessage || "Submission failed. Please try again or contact us by email."; button.disabled = false; }
 });
 </script>
 </Base>
