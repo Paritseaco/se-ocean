@@ -1,7 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import { buildSitemapResponse } from "./lib/sitemap-response";
 import { articles as staticArticles } from "./data/articles";
-import { getRedirectTarget, normalizeRoutePath } from "./lib/route-registry";
+import { CANONICAL_ROUTES, getRedirectTarget, normalizeRoutePath } from "./lib/route-registry";
 import { getD1, getRuntimeEnv } from "./lib/booking-service";
 import { ensureAdminAuthFoundation } from "./lib/admin-auth-foundation";
 import {
@@ -11,6 +11,12 @@ import {
 } from "./lib/github-admin-auth";
 
 const legacyThaiArticleSlugs = new Set(staticArticles.map((article) => article.slug));
+const publicSlashlessPaths = new Set(
+	[
+		...CANONICAL_ROUTES.flatMap((route) => [route.path, route.thPath]),
+		...staticArticles.map((article) => `/th/blog/${article.slug}`),
+	].filter((path) => path !== "/"),
+);
 
 function ensureRuntimeEnvCompat(locals: App.Locals) {
 	const env = getRuntimeEnv(locals);
@@ -60,6 +66,9 @@ export const onRequest = defineMiddleware(async ({ request, redirect, locals, se
 	const legacyArticleSlug = path.match(/^\/blog\/([^/]+)$/)?.[1];
 	if (legacyArticleSlug && legacyThaiArticleSlugs.has(legacyArticleSlug)) {
 		return redirect(`/th/blog/${legacyArticleSlug}${url.search}`, 301);
+	}
+	if (url.pathname !== path && publicSlashlessPaths.has(path)) {
+		return redirect(`${path}${url.search}`, 301);
 	}
 	const target = getRedirectTarget(path);
 	if (target && target !== path) return redirect(`${target}${url.search}`, 301);
