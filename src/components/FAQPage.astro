@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+import { BoundaryNote, Card } from "./primitives";
+import { FAQBlock, NextDecision } from "./ux";
+import { byOrder } from "../lib/cms-content";
+
+interface Props {
+	lang?: "en" | "th";
+	faqs?: any[];
+}
+
+const { lang = "en", faqs = [] } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const sortedFaqs = faqs.toSorted(byOrder);
+const groups = [...new Set(sortedFaqs.map((faq) => faq.data.group || "general"))];
+const groupLabels: Record<string, { en: string; th: string }> = {
+	fit: { en: "Fit", th: "ความเหมาะสม" },
+	boundary: { en: "Boundaries", th: "ขอบเขต" },
+	"next-step": { en: "Next step", th: "ขั้นตอนถัดไป" },
+	general: { en: "General", th: "ทั่วไป" },
+};
+---
+
+<Base
+	lang={lang}
+	title={isThai ? "คำถามที่พบบ่อย" : "FAQ"}
+	description={isThai ? "คำถามเรื่อง fit, process, boundaries, pricing และขั้นตอนถัดไปของ SE Ocean" : "Questions about fit, process, boundaries, pricing, and next steps with SE Ocean."}
+>
+	<section class="faq-hero section">
+		<div class="container">
+			<p class="eyebrow">{isThai ? "FAQ" : "FAQ"}</p>
+			<h1>{isThai ? "คำตอบควรช่วยให้ตัดสินใจดีขึ้น ไม่ใช่เร่งให้ติดต่อ" : "Answers should improve judgment, not rush contact."}</h1>
+			<p>{isThai ? "หน้านี้มีไว้เพื่อลดความไม่ชัดเจนเรื่อง fit, ขอบเขต และความคาดหวัง ก่อนคุณเล่าบริบทให้ SE Ocean" : "This page exists to reduce uncertainty about fit, boundaries, and expectations before you share context with SE Ocean."}</p>
+		</div>
+	</section>
+
+	<section class="faq-body section">
+		<div class="container faq-grid">
+			<div class="faq-main">
+				{groups.map((group) => (
+					<FAQBlock
+						title={groupLabels[group]?.[lang] ?? group}
+						items={sortedFaqs.filter((faq) => (faq.data.group || "general") === group).map((faq) => ({
+							question: faq.data.question,
+							answer: faq.data.answer || "",
+						}))}
+					/>
+				))}
+			</div>
+			<aside class="faq-side">
+				<BoundaryNote
+					title={isThai ? "ก่อนส่งบริบท" : "Before sharing context"}
+					items={[
+						isThai ? "การส่งฟอร์มไม่ใช่การซื้อ service หรือขอ proposal" : "Submitting the form is not buying a service or requesting a proposal.",
+						isThai ? "SE Ocean อาจแนะนำต่อหรือปฏิเสธงานเมื่อไม่ใช่ fit ที่รับผิดชอบ" : "SE Ocean may refer or decline work when it is not a responsible fit.",
+						isThai ? "งานถัดไปเป็น scope แยก ไม่ใช่ upsell อัตโนมัติ" : "Later work is separate scope, not an automatic upsell.",
+					]}
+				/>
+				<Card
+					eyebrow={isThai ? "Conversation" : "Conversation"}
+					title={isThai ? "เริ่มจากบริบท ไม่ใช่การขาย" : "Start with context, not sales."}
+					body={isThai ? "บทสนทนาแรกมีไว้เพื่อเข้าใจ decision state และ fit ไม่ใช่ปิดการขาย" : "The first conversation exists to understand decision state and fit, not to close a sale."}
+					href={`${prefix}/apply`}
+				/>
+			</aside>
+		</div>
+	</section>
+
+	<section class="next-band section">
+		<div class="container">
+			<NextDecision
+				title={isThai ? "ถ้าขอบเขตชัดพอแล้ว" : "If the boundaries are clear enough"}
+				body={isThai ? "เล่าบริบทเท่าที่จำเป็นเพื่อให้ SE Ocean ประเมิน fit และจุดเริ่มต้นที่รับผิดชอบ" : "Share only the context needed for SE Ocean to assess fit and the responsible starting point."}
+				primaryLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
+				primaryHref={`${prefix}/apply`}
+				secondaryLabel={isThai ? "ดูวิธีทำงาน" : "Review How We Work"}
+				secondaryHref={`${prefix}/how-we-work`}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.faq-hero {
+		border-bottom: 1px solid var(--line);
+		padding-block: 5rem;
+	}
+
+	.faq-hero h1 {
+		max-width: 20ch;
+		font-size: clamp(2.4rem, 5vw, 4.35rem);
+		line-height: 1.04;
+	}
+
+	.faq-hero p {
+		max-width: 50rem;
+		margin-top: 1.35rem;
+		color: var(--ink-2);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.faq-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.faq-main,
+	.faq-side {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.faq-side {
+		position: sticky;
+		top: 6rem;
+	}
+
+	@media (max-width: 900px) {
+		.faq-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.faq-side {
+			position: static;
+		}
+	}
+</style>

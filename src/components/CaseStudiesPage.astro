@@ -1,0 +1,131 @@
+---
+import Base from "../layouts/Base.astro";
+import { BoundaryNote, Card, SectionHeader } from "./primitives";
+import { NextDecision } from "./ux";
+import { byOrder } from "../lib/cms-content";
+
+interface Props {
+	lang?: "en" | "th";
+	caseStudies?: any[];
+}
+
+const { lang = "en", caseStudies = [] } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const sortedCases = caseStudies.toSorted(byOrder);
+---
+
+<Base
+	lang={lang}
+	title={isThai ? "กรณีศึกษา" : "Case Studies"}
+	description={isThai ? "หลักฐานแบบมีขอบเขตของการตัดสินใจที่ชัดขึ้น โดยไม่กล่าวอ้างผลลัพธ์เกินจริง" : "Bounded evidence of clearer organizational decisions without overstating outcomes."}
+>
+	<section class="case-hero section">
+		<div class="container">
+			<p class="eyebrow">{isThai ? "Evidence without hype" : "Evidence without hype"}</p>
+			<h1>{isThai ? "หลักฐานควรแสดงว่าการตัดสินใจใดชัดขึ้น" : "Evidence should show what decision became clearer."}</h1>
+			<p>{isThai ? "กรณีศึกษาของ SE Ocean ไม่ได้ใช้เพื่อสร้างคำรับประกัน แต่ใช้เพื่อแสดง pattern ของความเสี่ยง ความเข้าใจร่วม และขอบเขตของสิ่งที่ควรอ้างได้" : "SE Ocean case studies do not create guarantees. They show decision risk, shared reality, and the boundary of what can be responsibly claimed."}</p>
+		</div>
+	</section>
+
+	<section class="case-list section">
+		<div class="container">
+			<SectionHeader
+				eyebrow={isThai ? "Case study pattern" : "Case study pattern"}
+				title={isThai ? "อ่านกรณีศึกษาเป็น decision pattern ไม่ใช่ vanity metric" : "Read each case as a decision pattern, not a vanity metric."}
+			/>
+			<div class="case-grid">
+				{sortedCases.map((item) => (
+					<article class="case-card">
+						<p class="case-card__eyebrow">{isThai ? "Decision evidence" : "Decision evidence"}</p>
+						<h2>{item.data.title}</h2>
+						<p>{item.data.context}</p>
+						<div class="case-card__sections">
+							{item.data.decision_risk && <Card eyebrow={isThai ? "Decision risk" : "Decision risk"} title={item.data.decision_risk} tone="evidence" />}
+							{item.data.shared_reality_created && <Card eyebrow={isThai ? "Shared reality" : "Shared reality"} title={item.data.shared_reality_created} tone="evidence" />}
+							{item.data.decision_improved && <Card eyebrow={isThai ? "Decision improved" : "Decision improved"} title={item.data.decision_improved} tone="evidence" />}
+						</div>
+						{item.data.boundaries && (
+							<BoundaryNote title={isThai ? "Evidence boundary" : "Evidence boundary"} body={item.data.boundaries} />
+						)}
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="next-band section">
+		<div class="container">
+			<NextDecision
+				title={isThai ? "ถ้าคุณเห็น pattern คล้ายกัน" : "If you recognize a similar pattern"}
+				body={isThai ? "อ่าน problem patterns ต่อเพื่อดูว่าความเสี่ยงของการตัดสินใจอยู่ตรงไหน ก่อนรีบเลือก work format" : "Read the related problem patterns before choosing a work format. The first useful step is often sharper judgment, not a proposal."}
+				primaryLabel={isThai ? "ดูปัญหา" : "Explore problems"}
+				primaryHref={`${prefix}/problems`}
+				secondaryLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
+				secondaryHref={`${prefix}/apply`}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.case-hero {
+		border-bottom: 1px solid var(--line);
+		padding-block: 5rem;
+	}
+
+	.case-hero h1 {
+		max-width: 18ch;
+		font-size: clamp(2.4rem, 5vw, 4.35rem);
+		line-height: 1.04;
+	}
+
+	.case-hero p {
+		max-width: 50rem;
+		margin-top: 1.35rem;
+		color: var(--ink-2);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.case-grid {
+		display: grid;
+		gap: 1.25rem;
+		margin-top: 2rem;
+	}
+
+	.case-card {
+		display: grid;
+		gap: 1.1rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-xl);
+		background: var(--paper-pure);
+		padding: clamp(1.25rem, 3vw, 1.75rem);
+	}
+
+	.case-card__eyebrow {
+		margin: 0;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	.case-card h2 {
+		margin: 0;
+		font-size: clamp(1.45rem, 3vw, var(--text-h3));
+	}
+
+	.case-card > p:not(.case-card__eyebrow) {
+		margin: 0;
+		max-width: 56rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
+	.case-card__sections {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: 1rem;
+	}
+</style>

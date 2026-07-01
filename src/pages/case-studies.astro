@@ -1,5 +1,15 @@
 ---
-import DecisionArchitecturePage from "../components/DecisionArchitecturePage.astro";
-import { standalonePages } from "../data/decision-architecture";
+import { getEmDashCollection } from "emdash";
+import CaseStudiesPage from "../components/CaseStudiesPage.astro";
+import { byOrder, isPublicContent } from "../lib/cms-content";
+
+const lang = "en";
+const { entries: rawCases, cacheHint } = await getEmDashCollection("case_studies", {
+	status: "published",
+	limit: 100,
+	orderBy: { order: "asc" },
+});
+Astro.cache.set(cacheHint);
+const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 ---
-<DecisionArchitecturePage lang="en" page={standalonePages["case-studies"]} variant="evidence" />
+<CaseStudiesPage lang={lang} caseStudies={caseStudies} />
