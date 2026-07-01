@@ -8,17 +8,26 @@ interface Props {
 	lang?: "en" | "th";
 	format: any;
 	formats?: any[];
+	problems?: any[];
+	caseStudies?: any[];
 }
 
-const { lang = "en", format, formats = [] } = Astro.props;
+const { lang = "en", format, formats = [], problems = [], caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const data = format.data;
 const outcomes = asStringArray(data.outcomes);
 const boundaries = asStringArray(data.boundaries);
 const deliverables = asStringArray(data.deliverables);
-const nextFormats = formats
-	.filter((item) => item.id !== format.id)
+const nextFormatSlugs = asStringArray(data.logical_next_engagements);
+const relatedProblemSlugs = asStringArray(data.related_problem_patterns);
+const nextFormats = (nextFormatSlugs.length > 0
+	? formats.filter((item) => nextFormatSlugs.includes(item.id))
+	: formats.filter((item) => (
+		item.id !== format.id &&
+		(item.data.decision_state === data.decision_state || item.data.layer === data.layer)
+	))
+)
 	.toSorted(byOrder)
 	.slice(0, 3)
 	.map((item) => ({
@@ -26,6 +35,28 @@ const nextFormats = formats
 		href: `${prefix}/work-with-us/${item.id}`,
 		description: item.data.purpose,
 		meta: item.data.layer,
+	}));
+const relatedProblems = (relatedProblemSlugs.length > 0
+	? problems.filter((item) => relatedProblemSlugs.includes(item.id))
+	: problems.filter((item) => (
+		asStringArray(item.data.related_work_formats).includes(format.id) ||
+		item.data.decision_stage === data.decision_state
+	))
+).toSorted(byOrder).slice(0, 3).map((item) => ({
+	label: item.data.title,
+	href: `${prefix}/problems/${item.id}`,
+	description: item.data.decision_risk || item.data.situation,
+	meta: item.data.category,
+}));
+const relatedCaseStudies = caseStudies
+	.filter((item) => asStringArray(item.data.related_work_formats).includes(format.id))
+	.toSorted(byOrder)
+	.slice(0, 2)
+	.map((item) => ({
+		label: item.data.title,
+		href: `${prefix}/case-studies`,
+		description: item.data.decision_improved || item.data.context,
+		meta: isThai ? "กรณีศึกษา" : "Case study",
 	}));
 const breadcrumbs = [
 	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
@@ -118,6 +149,12 @@ const structuredData = {
 					body={data.stopping_point}
 					tone="commercial"
 				/>
+				{relatedProblems.length > 0 && (
+					<RelatedLinks title={isThai ? "Problem patterns ที่เกี่ยวข้อง" : "Related problem patterns"} items={relatedProblems} />
+				)}
+				{relatedCaseStudies.length > 0 && (
+					<RelatedLinks title={isThai ? "กรณีศึกษาที่เกี่ยวข้อง" : "Related case studies"} items={relatedCaseStudies} />
+				)}
 			</aside>
 		</div>
 	</section>
@@ -129,7 +166,7 @@ const structuredData = {
 				title={isThai ? "งานถัดไปไม่ใช่ upsell อัตโนมัติ" : "Later work is separate work, not an automatic upsell."}
 				lede={isThai ? "หยุดหลัง engagement เดียวควรถูกมองว่าเป็นผลลัพธ์ที่ดีได้ หากการตัดสินใจชัดพอแล้ว" : "Stopping after one engagement should feel successful when the decision is clear enough."}
 			/>
-			<RelatedLinks title={isThai ? "รูปแบบงานอื่น" : "Other work formats"} items={nextFormats} />
+			{nextFormats.length > 0 && <RelatedLinks title={isThai ? "รูปแบบงานที่สัมพันธ์กัน" : "Related work formats"} items={nextFormats} />}
 		</div>
 	</section>
 

@@ -5,14 +5,20 @@ import { byOrder, isPublicContent } from "../../lib/cms-content";
 
 const lang = "en";
 const slug = Astro.params.slug;
-const { entries: rawFormats, cacheHint } = await getEmDashCollection("work_formats", {
-	status: "published",
-	limit: 100,
-	orderBy: { order: "asc" },
-});
+const [
+	{ entries: rawFormats, cacheHint },
+	{ entries: rawProblems },
+	{ entries: rawCases },
+] = await Promise.all([
+	getEmDashCollection("work_formats", { status: "published", limit: 100, orderBy: { order: "asc" } }),
+	getEmDashCollection("problem_patterns", { status: "published", limit: 100, orderBy: { order: "asc" } }),
+	getEmDashCollection("case_studies", { status: "published", limit: 100, orderBy: { order: "asc" } }),
+]);
 Astro.cache.set(cacheHint);
 const formats = rawFormats.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+const problems = rawProblems.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 const format = formats.find((entry) => entry.id === slug);
 if (!format) return Astro.redirect("/how-we-work", 302);
 ---
-<WorkFormatPage lang={lang} format={format} formats={formats} />
+<WorkFormatPage lang={lang} format={format} formats={formats} problems={problems} caseStudies={caseStudies} />

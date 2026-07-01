@@ -9,20 +9,40 @@ interface Props {
 	problem: any;
 	problems?: any[];
 	gates?: any[];
+	formats?: any[];
+	caseStudies?: any[];
 }
 
-const { lang = "en", problem, problems = [], gates = [] } = Astro.props;
+const { lang = "en", problem, problems = [], gates = [], formats = [], caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const data = problem.data;
 const signals = asStringArray(data.organizational_signals);
 const questions = asStringArray(data.decision_questions);
 const relatedGateSlugs = asStringArray(data.related_decision_gates);
+const relatedProblemSlugs = asStringArray(data.related_problem_patterns);
+const relatedWorkSlugs = asStringArray(data.related_work_formats);
+const relatedCaseSlugs = asStringArray(data.related_case_studies);
 const relatedGates = (relatedGateSlugs.length > 0
 	? gates.filter((gate) => relatedGateSlugs.includes(gate.id))
-	: gates
+	: gates.filter((gate) => (
+		gate.data.related_problem === problem.id ||
+		gate.data.category === data.category ||
+		gate.data.topic_cluster === data.seo_cluster ||
+		gate.data.decision_state === data.decision_stage
+	))
 ).toSorted(byOrder).slice(0, 3);
-const relatedProblems = problems
+const relatedProblems = (relatedProblemSlugs.length > 0
+	? problems.filter((item) => relatedProblemSlugs.includes(item.id))
+	: problems.filter((item) => (
+		item.id !== problem.id &&
+		(
+			item.data.category === data.category ||
+			item.data.seo_cluster === data.seo_cluster ||
+			item.data.decision_stage === data.decision_stage
+		)
+	))
+)
 	.filter((item) => item.id !== problem.id)
 	.toSorted(byOrder)
 	.slice(0, 3)
@@ -32,6 +52,30 @@ const relatedProblems = problems
 		description: item.data.decision_risk || item.data.situation,
 		meta: item.data.category,
 	}));
+const relatedWorkFormats = (relatedWorkSlugs.length > 0
+	? formats.filter((item) => relatedWorkSlugs.includes(item.id))
+	: formats.filter((item) => (
+		asStringArray(item.data.related_problem_patterns).includes(problem.id) ||
+		item.data.decision_state === data.decision_stage
+	))
+).toSorted(byOrder).slice(0, 3).map((item) => ({
+	label: item.data.name,
+	href: `${prefix}/work-with-us/${item.id}`,
+	description: item.data.purpose,
+	meta: item.data.layer,
+}));
+const relatedCaseStudies = (relatedCaseSlugs.length > 0
+	? caseStudies.filter((item) => relatedCaseSlugs.includes(item.id))
+	: caseStudies.filter((item) => (
+		asStringArray(item.data.related_problem_patterns).includes(problem.id) ||
+		asStringArray(item.data.related_work_formats).some((slug) => relatedWorkSlugs.includes(slug))
+	))
+).toSorted(byOrder).slice(0, 2).map((item) => ({
+	label: item.data.title,
+	href: `${prefix}/case-studies`,
+	description: item.data.decision_improved || item.data.context,
+	meta: isThai ? "กรณีศึกษา" : "Case study",
+}));
 const breadcrumbs = [
 	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
 	{ label: isThai ? "ปัญหา" : "Problems", href: `${prefix}/problems` },
@@ -129,9 +173,21 @@ const structuredData = {
 						title={isThai ? "Decision Gates ที่เกี่ยวข้อง" : "Related Decision Gates"}
 						items={relatedGates.map((gate) => ({
 							label: gate.data.title,
-							href: `${prefix}/decision-gates#${gate.id}`,
+							href: gate.data.related_page || `${prefix}/problems`,
 							description: gate.data.question,
 						}))}
+					/>
+				)}
+				{relatedWorkFormats.length > 0 && (
+					<RelatedLinks
+						title={isThai ? "รูปแบบงานที่อาจเกี่ยวข้อง" : "Related work formats"}
+						items={relatedWorkFormats}
+					/>
+				)}
+				{relatedCaseStudies.length > 0 && (
+					<RelatedLinks
+						title={isThai ? "กรณีศึกษาที่เกี่ยวข้อง" : "Related case studies"}
+						items={relatedCaseStudies}
 					/>
 				)}
 			</aside>
