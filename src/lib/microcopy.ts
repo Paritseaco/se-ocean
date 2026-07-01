@@ -3,31 +3,41 @@ export type Locale = "en" | "th";
 export const inquiryInterestOptions: Record<Locale, Array<[value: string, label: string]>> = {
 	en: [
 		["not-sure", "Not sure — help me identify the right starting point"],
-		["decision-operating-system-diagnostic", "Recurring operational friction or bottlenecks"],
-		["operating-model-workflow-architecture", "Workflow, operating model, or dashboard redesign"],
-		["ai-workflow-architecture", "AI adoption with human oversight"],
+		["decision-readiness-review", "Decision Readiness Review"],
+		["reality-mapping", "Reality Mapping"],
+		["systems-architecture", "Systems Architecture"],
+		["implementation-stewardship", "Implementation Stewardship"],
+		["strategic-advisory", "Strategic Advisory"],
+		["ai-decision-readiness", "AI decision readiness"],
+		["workflow-architecture", "Workflow or operating model decision"],
 		["search-discovery-systems", "Search, content, or discovery systems"],
-		["strategic-systems", "Independent advice for a systems-level decision"],
-		["founder-pattern", "Founder decision or role transition"],
-		["learning-capability-building", "Team capability building"],
-		["implementation-stewardship", "Design authority during implementation"],
 	],
 	th: [
 		["not-sure", "ยังไม่แน่ใจ ต้องการช่วยระบุจุดเริ่มต้น"],
-		["decision-operating-system-diagnostic", "ปัญหาการทำงานหรือคอขวดเกิดซ้ำ"],
-		["operating-model-workflow-architecture", "ต้องออกแบบ Workflow, Operating Model หรือ Dashboard"],
-		["ai-workflow-architecture", "ต้องนำ AI มาใช้โดยมี Human Oversight"],
+		["decision-readiness-review", "Decision Readiness Review"],
+		["reality-mapping", "Reality Mapping"],
+		["systems-architecture", "Systems Architecture"],
+		["implementation-stewardship", "Implementation Stewardship"],
+		["strategic-advisory", "Strategic Advisory"],
+		["ai-decision-readiness", "ความพร้อมก่อนตัดสินใจใช้ AI"],
+		["workflow-architecture", "การตัดสินใจเรื่อง workflow หรือ operating model"],
 		["search-discovery-systems", "Search, Content หรือ Discovery ไม่เชื่อมกัน"],
-		["strategic-systems", "ต้องการที่ปรึกษาสำหรับการตัดสินใจเชิงระบบ"],
-		["founder-pattern", "Founder กำลังเผชิญการตัดสินใจหรือการเปลี่ยนบทบาท"],
-		["learning-capability-building", "ทีมต้องสร้างความสามารถภายใน"],
-		["implementation-stewardship", "มีแบบหรือการสร้างระบบที่ต้องการ Design Authority"],
 	],
 };
 
-export const inquiryInterestValues = new Set([
+const legacyInquiryInterestValues = [
 	"system-clarity-review",
+	"decision-operating-system-diagnostic",
+	"operating-model-workflow-architecture",
+	"ai-workflow-architecture",
+	"strategic-systems",
+	"founder-pattern",
+	"learning-capability-building",
+];
+
+export const inquiryInterestValues = new Set([
 	...inquiryInterestOptions.en.map(([value]) => value),
+	...legacyInquiryInterestValues,
 ]);
 
 export const applyPageCopy = {
