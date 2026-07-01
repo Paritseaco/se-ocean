@@ -30,29 +30,34 @@ async function sendTelegramNotification(env: Record<string, unknown>, message: s
 	const chatId = env.TELEGRAM_CHAT_ID as string | undefined;
 	if (!token || !chatId) return { status: "failed" as const, error: "telegram_not_configured" };
 
-	const controller = new AbortController();
-	const timeout = setTimeout(() => controller.abort(), 4000);
-	try {
-		const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				chat_id: chatId,
-				text: message,
-				disable_web_page_preview: true,
-			}),
-			signal: controller.signal,
-		});
-		if (!response.ok) {
-			const detail = await response.text().catch(() => "");
-			return { status: "failed" as const, error: `telegram_${response.status}${detail ? `: ${detail.slice(0, 300)}` : ""}` };
+	let lastError = "telegram_error";
+	for (let attempt = 1; attempt <= 2; attempt += 1) {
+		const controller = new AbortController();
+		const timeout = setTimeout(() => controller.abort(), 10000);
+		try {
+			const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					chat_id: chatId,
+					text: message,
+					disable_web_page_preview: true,
+				}),
+				signal: controller.signal,
+			});
+			if (!response.ok) {
+				const detail = await response.text().catch(() => "");
+				return { status: "failed" as const, error: `telegram_${response.status}${detail ? `: ${detail.slice(0, 300)}` : ""}` };
+			}
+			return { status: "sent" as const };
+		} catch (error) {
+			lastError = error instanceof Error ? error.message : "telegram_error";
+			if (attempt < 2) await new Promise((resolve) => setTimeout(resolve, 250));
+		} finally {
+			clearTimeout(timeout);
 		}
-		return { status: "sent" as const };
-	} catch (error) {
-		return { status: "failed" as const, error: error instanceof Error ? error.message : "telegram_error" };
-	} finally {
-		clearTimeout(timeout);
 	}
+	return { status: "failed" as const, error: lastError };
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
