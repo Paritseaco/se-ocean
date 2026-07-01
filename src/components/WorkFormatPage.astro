@@ -1,0 +1,226 @@
+---
+import Base from "../layouts/Base.astro";
+import { BoundaryNote, Breadcrumbs, Card, PricingVisibility, RelatedLinks, SectionHeader } from "./primitives";
+import { NextDecision, RealityCheck } from "./ux";
+import { asStringArray, byOrder } from "../lib/cms-content";
+
+interface Props {
+	lang?: "en" | "th";
+	format: any;
+	formats?: any[];
+}
+
+const { lang = "en", format, formats = [] } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const data = format.data;
+const outcomes = asStringArray(data.outcomes);
+const boundaries = asStringArray(data.boundaries);
+const deliverables = asStringArray(data.deliverables);
+const nextFormats = formats
+	.filter((item) => item.id !== format.id)
+	.toSorted(byOrder)
+	.slice(0, 3)
+	.map((item) => ({
+		label: item.data.name,
+		href: `${prefix}/work-with-us/${item.id}`,
+		description: item.data.purpose,
+		meta: item.data.layer,
+	}));
+const breadcrumbs = [
+	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
+	{ label: isThai ? "วิธีทำงาน" : "How We Work", href: `${prefix}/how-we-work` },
+	{ label: data.name },
+];
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: data.name,
+	description: data.purpose,
+	serviceType: data.layer,
+};
+---
+
+<Base lang={lang} title={data.name} description={data.purpose} structuredData={structuredData}>
+	<section class="work-format-hero section">
+		<div class="container work-format-hero__grid">
+			<div>
+				<Breadcrumbs items={breadcrumbs} />
+				<p class="eyebrow">{data.layer}</p>
+				<h1>{data.name}</h1>
+				<p>{data.purpose}</p>
+			</div>
+			<aside class="commercial-panel">
+				<PricingVisibility
+					label={isThai ? "Pricing visibility" : "Pricing visibility"}
+					description={data.pricing_note}
+					visibility={data.pricing_visibility}
+					tone="proposal"
+				/>
+				<p><strong>{isThai ? "Decision state" : "Decision state"}:</strong> {data.decision_state}</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="work-format-body section">
+		<div class="container work-format-grid">
+			<div class="work-format-main">
+				<RealityCheck
+					eyebrow={isThai ? "When this is appropriate" : "When this is appropriate"}
+					title={isThai ? "รูปแบบงานนี้ควรเริ่มเมื่อ decision state ต้องการ" : "This work should begin only when the decision state requires it."}
+					appearanceLabel={isThai ? "เหมาะกับ" : "For"}
+					appearance={data.who_it_is_for}
+					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
+					reality={data.who_it_is_not_for}
+				/>
+
+				<section aria-labelledby="work-outcomes-title">
+					<SectionHeader
+						eyebrow={isThai ? "Outcome logic" : "Outcome logic"}
+						title={isThai ? "สิ่งที่ควรชัดขึ้น ไม่ใช่รายงานที่เพิ่มขึ้น" : "What should become clearer, not what should merely be delivered."}
+						lede={data.success_criteria}
+					/>
+					{outcomes.length > 0 && (
+						<div class="outcome-grid">
+							{outcomes.map((outcome) => <Card title={outcome} tone="evidence" />)}
+						</div>
+					)}
+				</section>
+
+				<BoundaryNote
+					title={isThai ? "Boundaries" : "Boundaries"}
+					body={data.prerequisites}
+					items={boundaries.length > 0 ? boundaries : [data.decline_conditions].filter(Boolean)}
+				/>
+
+				{deliverables.length > 0 && (
+					<RelatedLinks
+						title={isThai ? "Deliverables" : "Deliverables"}
+						items={deliverables.map((item) => ({ label: item, href: "#" }))}
+					/>
+				)}
+			</div>
+
+			<aside class="work-format-side">
+				<Card
+					eyebrow={isThai ? "Entry conditions" : "Entry conditions"}
+					title={isThai ? "ก่อนเริ่ม ต้องจริงแค่ไหน" : "What must be true before starting"}
+					body={data.entry_conditions}
+				/>
+				<Card
+					eyebrow={isThai ? "Standalone" : "Standalone"}
+					title={data.standalone_purchase ? (isThai ? "ซื้อแยกได้ ถ้า context พอ" : "Can stand alone when context is sufficient") : (isThai ? "ต้องมีบริบทก่อน" : "Requires prior context")}
+					body={data.standalone_risk}
+					tone="boundary"
+				/>
+				<BoundaryNote
+					title={isThai ? "Stopping point" : "Stopping point"}
+					body={data.stopping_point}
+					tone="commercial"
+				/>
+			</aside>
+		</div>
+	</section>
+
+	<section class="work-related section">
+		<div class="container split-head">
+			<SectionHeader
+				eyebrow={isThai ? "Portfolio context" : "Portfolio context"}
+				title={isThai ? "งานถัดไปไม่ใช่ upsell อัตโนมัติ" : "Later work is separate work, not an automatic upsell."}
+				lede={isThai ? "หยุดหลัง engagement เดียวควรถูกมองว่าเป็นผลลัพธ์ที่ดีได้ หากการตัดสินใจชัดพอแล้ว" : "Stopping after one engagement should feel successful when the decision is clear enough."}
+			/>
+			<RelatedLinks title={isThai ? "รูปแบบงานอื่น" : "Other work formats"} items={nextFormats} />
+		</div>
+	</section>
+
+	<section class="next-band section">
+		<div class="container">
+			<NextDecision
+				title={isThai ? "ถ้า decision state นี้ตรงกับคุณ" : "If this decision state fits"}
+				body={isThai ? "เล่าบริบทจริงเพื่อประเมินว่า work format นี้เหมาะสม หรือควรหยุด/เปลี่ยนเส้นทางก่อน" : "Share context so SE Ocean can assess whether this format is responsible, or whether the work should stop or redirect first."}
+				primaryLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
+				primaryHref={`${prefix}/apply`}
+				secondaryLabel={isThai ? "ดูวิธีทำงาน" : "Back to How We Work"}
+				secondaryHref={`${prefix}/how-we-work`}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.work-format-hero {
+		border-bottom: 1px solid var(--line);
+		padding-block: 5rem;
+	}
+
+	.work-format-hero__grid,
+	.work-format-grid,
+	.split-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.work-format-hero h1 {
+		max-width: 18ch;
+		margin-top: 1rem;
+		font-size: clamp(2.4rem, 5vw, 4.35rem);
+		line-height: 1.04;
+	}
+
+	.work-format-hero p:not(.eyebrow) {
+		max-width: 50rem;
+		margin-top: 1.35rem;
+		color: var(--ink-2);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.commercial-panel,
+	.work-format-side,
+	.work-format-main {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.commercial-panel {
+		border-top: 1px solid var(--ink-2);
+		padding-top: 1rem;
+	}
+
+	.commercial-panel p {
+		margin: 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	.outcome-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: 1rem;
+		margin-top: 1.25rem;
+	}
+
+	.work-format-side {
+		position: sticky;
+		top: 6rem;
+	}
+
+	.work-related {
+		border-block: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	@media (max-width: 900px) {
+		.work-format-hero__grid,
+		.work-format-grid,
+		.split-head {
+			grid-template-columns: 1fr;
+		}
+
+		.work-format-side {
+			position: static;
+		}
+	}
+</style>
