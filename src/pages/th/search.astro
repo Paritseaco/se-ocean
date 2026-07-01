@@ -1,0 +1,34 @@
+---
+import SearchPage from "../../components/SearchPage.astro";
+import { getSearchResult } from "../../lib/search-index";
+
+const lang = "th";
+const query = Astro.url.searchParams.get("q")?.trim() ?? "";
+const selectedType = Astro.url.searchParams.get("type")?.trim() ?? "";
+const selectedDecisionStage = Astro.url.searchParams.get("decision_stage")?.trim() ?? "";
+const selectedProblemCategory = Astro.url.searchParams.get("problem_category")?.trim() ?? "";
+const selectedTopicCluster = Astro.url.searchParams.get("topic_cluster")?.trim() ?? "";
+const result = await getSearchResult(lang, {
+	query,
+	type: selectedType,
+	decisionStage: selectedDecisionStage,
+	problemCategory: selectedProblemCategory,
+	topicCluster: selectedTopicCluster,
+});
+Astro.cache.set(result.cacheHint);
+---
+
+<SearchPage
+	lang={lang}
+	query={query}
+	selectedType={selectedType}
+	selectedDecisionStage={selectedDecisionStage}
+	selectedProblemCategory={selectedProblemCategory}
+	selectedTopicCluster={selectedTopicCluster}
+	results={result.filteredItems}
+	totalCount={result.items.length}
+	typeOptions={result.typeOptions}
+	decisionStageOptions={result.decisionStageOptions}
+	problemCategoryOptions={result.problemCategoryOptions}
+	topicClusterOptions={result.topicClusterOptions}
+/>

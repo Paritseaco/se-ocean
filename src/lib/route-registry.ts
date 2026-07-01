@@ -188,6 +188,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "search",
+		path: "/search",
+		thPath: "/th/search",
+		title: "Search Decision Context — SE Ocean",
+		description: "Search public decision-first SE Ocean content across problem patterns, Decision Gates, work formats, insights, case studies, and FAQ.",
+		priority: .72,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "about",
 		path: "/about",
 		thPath: "/th/about",
