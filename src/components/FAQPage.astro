@@ -20,12 +20,27 @@ const groupLabels: Record<string, { en: string; th: string }> = {
 	"next-step": { en: "Next step", th: "ขั้นตอนถัดไป" },
 	general: { en: "General", th: "ทั่วไป" },
 };
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "FAQPage",
+	mainEntity: sortedFaqs
+		.filter((faq) => faq.data.question && faq.data.answer)
+		.map((faq) => ({
+			"@type": "Question",
+			name: faq.data.question,
+			acceptedAnswer: {
+				"@type": "Answer",
+				text: faq.data.answer,
+			},
+		})),
+};
 ---
 
 <Base
 	lang={lang}
 	title={isThai ? "คำถามที่พบบ่อย" : "FAQ"}
 	description={isThai ? "คำถามเรื่อง fit, process, boundaries, pricing และขั้นตอนถัดไปของ SE Ocean" : "Questions about fit, process, boundaries, pricing, and next steps with SE Ocean."}
+	structuredData={structuredData}
 >
 	<section class="faq-hero section">
 		<div class="container">

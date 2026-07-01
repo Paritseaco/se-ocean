@@ -82,6 +82,22 @@ export const ORGANIZATION_SCHEMA = {
 	},
 };
 
+export const WEBSITE_SCHEMA = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	"@id": `${SITE_URL}/#website`,
+	name: SITE_NAME,
+	url: SITE_URL,
+	description: SITE_DESCRIPTION_EN,
+	inLanguage: ["en", "th"],
+	publisher: { "@id": `${SITE_URL}/#organization` },
+	potentialAction: {
+		"@type": "SearchAction",
+		target: `${SITE_URL}/search?q={search_term_string}`,
+		"query-input": "required name=search_term_string",
+	},
+};
+
 export function absoluteUrl(pathname: string) {
 	return new URL(pathname, SITE_URL).toString();
 }

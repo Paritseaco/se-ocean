@@ -8,6 +8,7 @@ import {
 	SITE_NAME,
 	SITE_SOCIAL_IMAGE_PATH,
 	SITE_URL,
+	WEBSITE_SCHEMA,
 	absoluteUrl,
 	altLangPath,
 	findSeoPage,
@@ -73,6 +74,7 @@ const pageSchema = {
 };
 const schemaGraph = [
 	ORGANIZATION_SCHEMA,
+	WEBSITE_SCHEMA,
 	pageSchema,
 	...(structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : []),
 ];

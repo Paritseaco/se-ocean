@@ -13,12 +13,30 @@ const { lang = "en", caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const sortedCases = caseStudies.toSorted(byOrder);
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name: isThai ? "กรณีศึกษา SE Ocean" : "SE Ocean case studies",
+	itemListElement: sortedCases.map((item, index) => ({
+		"@type": "ListItem",
+		position: index + 1,
+		item: {
+			"@type": "CreativeWork",
+			name: item.data.title,
+			description: item.data.context,
+			abstract: item.data.decision_improved || item.data.shared_reality_created || item.data.decision_risk,
+			inLanguage: lang,
+			url: `${prefix}/case-studies`,
+		},
+	})),
+};
 ---
 
 <Base
 	lang={lang}
 	title={isThai ? "กรณีศึกษา" : "Case Studies"}
 	description={isThai ? "หลักฐานแบบมีขอบเขตของการตัดสินใจที่ชัดขึ้น โดยไม่กล่าวอ้างผลลัพธ์เกินจริง" : "Bounded evidence of clearer organizational decisions without overstating outcomes."}
+	structuredData={structuredData}
 >
 	<section class="case-hero section">
 		<div class="container">
