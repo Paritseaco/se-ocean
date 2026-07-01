@@ -57,7 +57,7 @@ export const applyPageCopy = {
 		},
 		situationPlaceholder: "This does not need to be a perfect brief. A short, concrete context is enough.",
 		privacyNote:
-			"We use this information only to assess the engagement and respond. Deeper questions come later when there is a plausible fit.",
+			"We use this information only to assess fit and respond. Sharing context is not a purchase, proposal request, or commitment.",
 		submit: "Share your context",
 		submitError: "Submission failed. Please try again or contact us by email.",
 	},
@@ -87,7 +87,7 @@ export const applyPageCopy = {
 		},
 		situationPlaceholder: "ไม่ต้องเขียนเป็น brief ที่สมบูรณ์ บริบทสั้น ๆ ก็เพียงพอ",
 		privacyNote:
-			"เราจะใช้ข้อมูลนี้เพื่อประเมินงานและติดต่อกลับเท่านั้น คำถามเชิงลึกจะเกิดขึ้นภายหลังเมื่อเห็นว่าเหมาะสม",
+			"เราจะใช้ข้อมูลนี้เพื่อประเมิน fit และติดต่อกลับเท่านั้น การเล่าบริบทไม่ใช่การซื้อบริการ การขอ proposal หรือ commitment",
 		submit: "เล่าบริบท",
 		submitError: "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึงเรา",
 	},

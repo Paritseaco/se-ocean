@@ -3,17 +3,42 @@ import Base from "../layouts/Base.astro";
 import { Image } from "astro:assets";
 import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
 import {
-	decisionGates,
-	problemPages,
-	workFormats,
+	decisionGates as fallbackDecisionGates,
+	problemPages as fallbackProblemPages,
+	workFormats as fallbackWorkFormats,
 	type DecisionLang,
 } from "../data/decision-architecture";
+import { asStringArray, byOrder } from "../lib/cms-content";
 
-interface Props { lang?: DecisionLang }
-const { lang = "en" } = Astro.props;
+interface Props {
+	lang?: DecisionLang;
+	problems?: any[];
+	gates?: any[];
+	formats?: any[];
+	caseStudies?: any[];
+}
+const { lang = "en", problems = [], gates = [], formats = [], caseStudies = [] } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
+const decisionGates = gates.length > 0
+	? gates.toSorted(byOrder).map((gate) => ({ title: gate.data.title, body: gate.data.question }))
+	: fallbackDecisionGates.map((gate) => ({ title: t(gate.title), body: t(gate.body) }));
+const problemCards = problems.length > 0
+	? problems.toSorted(byOrder).map((problem) => ({
+		slug: problem.id,
+		title: problem.data.title,
+		body: asStringArray(problem.data.organizational_signals)[0] || problem.data.situation,
+	}))
+	: fallbackProblemPages.map((problem) => ({ slug: problem.slug, title: t(problem.title), body: t(problem.description) }));
+const workCards = formats.length > 0
+	? formats.toSorted(byOrder).map((format) => ({
+		slug: format.id,
+		title: format.data.name,
+		body: format.data.purpose,
+	}))
+	: fallbackWorkFormats.map((format) => ({ slug: format.slug, title: t(format.title), body: t(format.headline) }));
+const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const journey = th
 	? [
 		["01", "บางอย่างผิดปกติ", "ทีมทำงานมากขึ้น แต่ความคืบหน้าและความมั่นใจไม่เพิ่มตาม"],
@@ -60,8 +85,8 @@ const journey = th
 			<div class="signal-grid">
 				{decisionGates.map((gate) => (
 					<article>
-						<h3>{t(gate.title)}</h3>
-						<p>{t(gate.body)}</p>
+						<h3>{gate.title}</h3>
+						<p>{gate.body}</p>
 					</article>
 				))}
 			</div>
@@ -106,10 +131,10 @@ const journey = th
 				<h2>{th ? "เริ่มจากรูปแบบที่คุณกำลังเห็น" : "Start with the pattern you are seeing."}</h2>
 			</div>
 			<div class="problem-grid">
-				{problemPages.map((problem) => (
+				{problemCards.map((problem) => (
 					<a href={`${prefix}/problems/${problem.slug}`}>
-						<h3>{t(problem.title)}</h3>
-						<p>{t(problem.description)}</p>
+						<h3>{problem.title}</h3>
+						<p>{problem.body}</p>
 						<span>{th ? "อ่าน decision gate" : "Read the decision gate"} →</span>
 					</a>
 				))}
@@ -125,11 +150,11 @@ const journey = th
 				<h2>{th ? "รูปแบบงานเกิดขึ้นหลังจากเข้าใจ decision state แล้ว" : "Work formats appear after the decision state is understood."}</h2>
 			</div>
 			<div class="work-grid">
-				{workFormats.map((format, index) => (
+				{workCards.map((format, index) => (
 					<a href={`${prefix}/work-with-us/${format.slug}`}>
 						<span>0{index + 1}</span>
-						<h3>{t(format.title)}</h3>
-						<p>{t(format.headline)}</p>
+						<h3>{format.title}</h3>
+						<p>{format.body}</p>
 					</a>
 				))}
 			</div>
@@ -143,6 +168,7 @@ const journey = th
 				<p class="eyebrow">{th ? "Evidence without hype" : "Evidence without hype"}</p>
 				<h2>{th ? "ผลงานควรแสดงว่า judgment ใดดีขึ้น ไม่ใช่สร้าง proof เกินจริง" : "Work should show what judgment improved, not invent proof."}</h2>
 				<p>{th ? "SE Ocean แยกต้นแบบ งานที่ปรึกษา และผลลัพธ์ที่ยืนยันได้อย่างชัดเจน เพื่อให้ความน่าเชื่อถือเกิดจากขอบเขต ไม่ใช่คำกล่าวอ้าง" : "SE Ocean separates prototypes, advisory contribution, and verified outcomes so trust comes from boundaries, not inflated claims."}</p>
+				{evidenceCard && <p class="evidence-example">{evidenceCard.data.title}: {evidenceCard.data.decision_improved}</p>}
 				<a href={`${prefix}/case-studies`}>{th ? "ดูกรณีศึกษา" : "View case studies"} →</a>
 			</div>
 			<div class="founder-card">
@@ -187,6 +213,7 @@ const journey = th
 	.philosophy-grid p { color: var(--ink-on-dark-soft); font-size: 1.08rem; }
 	.philosophy-grid a, .evidence-grid a, .text-link { display: inline-block; margin-top: 1.25rem; color: var(--accent-indigo); text-decoration: none; }
 	.philosophy-grid a { color: #fff; }
+	.evidence-example { border-left: 2px solid var(--accent-amber); padding-left: 1rem; }
 	.journey-list { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; border-top: 1px solid var(--ink-2); list-style: none; }
 	.journey-list li { padding: 1.2rem 1rem; border-left: 1px solid var(--line); }
 	.journey-list li:first-child { border-left: 0; }

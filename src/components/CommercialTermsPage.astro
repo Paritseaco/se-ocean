@@ -1,0 +1,141 @@
+---
+import Base from "../layouts/Base.astro";
+import { BoundaryNote, Card, SectionHeader } from "./primitives";
+import { NextDecision } from "./ux";
+import type { PracticeLang } from "../data/practices";
+
+interface Props { lang?: PracticeLang }
+
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const terms = th
+	? [
+		["Pricing visibility", "บางงานมี starting price หรือ fixed fee ได้ แต่หลายงานต้องเป็น proposal-only เพราะ scope ขึ้นกับ decision state, บริบท และความเสี่ยงขององค์กร"],
+		["Scope", "งานถัดไปเป็น scope แยก ไม่ใช่ extension อัตโนมัติของงานก่อนหน้า"],
+		["Stopping point", "การหยุดหลัง engagement เดียวถือเป็นผลลัพธ์ที่ดีได้ หากการตัดสินใจชัดพอแล้ว"],
+		["Proposal", "proposal จะเกิดเมื่อมีบริบทพอจะรับผิดชอบต่อขอบเขต ไม่ใช่หลังการส่งฟอร์มโดยอัตโนมัติ"],
+	]
+	: [
+		["Pricing visibility", "Some work can use a starting price or fixed fee. Other work remains proposal-only because scope depends on decision state, context, and organizational risk."],
+		["Scope", "Later work is separate work. It is not an automatic extension of the previous engagement."],
+		["Stopping point", "Stopping after one engagement can be a successful outcome when the decision is clear enough."],
+		["Proposal", "A proposal appears only when there is enough context to define responsible scope. It is not automatic after form submission."],
+	];
+---
+
+<Base
+	lang={lang}
+	title={th ? "Commercial Terms" : "Commercial Terms"}
+	description={th ? "ขอบเขตเชิงพาณิชย์ของ SE Ocean: pricing visibility, scope, proposal, stopping points และสิ่งที่ไม่ควรคาดหวัง" : "SE Ocean commercial boundaries: pricing visibility, scope, proposal logic, stopping points, and expectations."}
+>
+	<section class="terms-hero section">
+		<div class="container terms-grid">
+			<div>
+				<p class="eyebrow">{th ? "Commercial clarity" : "Commercial clarity"}</p>
+				<h1>{th ? "ขอบเขตเชิงพาณิชย์ควรชัดก่อน commitment" : "Commercial boundaries should be clear before commitment."}</h1>
+				<p>{th ? "หน้านี้อธิบายวิธีที่ SE Ocean คิดเรื่องราคา scope และการหยุดงาน เพื่อป้องกัน expectation mismatch และไม่ทำให้เว็บไซต์กลายเป็น sales funnel" : "This page explains how SE Ocean handles pricing, scope, and stopping points so expectations stay clear and the website does not become a sales funnel."}</p>
+			</div>
+			<BoundaryNote
+				title={th ? "สิ่งที่การส่งบริบทไม่ใช่" : "What sharing context is not"}
+				items={[
+					th ? "ไม่ใช่การซื้อบริการ" : "It is not buying a service.",
+					th ? "ไม่ใช่การขอ proposal อัตโนมัติ" : "It is not an automatic proposal request.",
+					th ? "ไม่ใช่คำมั่นว่า SE Ocean จะรับงาน" : "It is not a promise that SE Ocean will accept the work.",
+				]}
+			/>
+		</div>
+	</section>
+
+	<section class="terms-list section">
+		<div class="container">
+			<SectionHeader
+				eyebrow={th ? "Commercial rules" : "Commercial rules"}
+				title={th ? "กติกาที่ช่วยให้การร่วมงานไม่สร้าง dependency หรือ upsell แฝง" : "Rules that prevent dependency and hidden upsell."}
+			/>
+			<div class="terms-card-grid">
+				{terms.map(([title, body]) => <Card title={title} body={body} tone="commercial" />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="terms-boundary section">
+		<div class="container split">
+			<SectionHeader
+				eyebrow={th ? "When SE Ocean should decline" : "When SE Ocean should decline"}
+				title={th ? "การปฏิเสธงานบางครั้งคือ professional judgment" : "Declining work can be professional judgment."}
+				lede={th ? "SE Ocean ควร redirect หรือ decline เมื่อคำขอเป็น implementation delivery, HR investigation, legal advice, therapy, crisis command, commodity execution หรือความมั่นใจแบบไม่ตรวจบริบท" : "SE Ocean should redirect or decline requests for implementation delivery, HR investigation, legal advice, therapy, crisis command, commodity execution, or reassurance without context."}
+			/>
+			<BoundaryNote
+				title={th ? "สิ่งที่ยังคงเป็นความรับผิดชอบของลูกค้า" : "What remains the client's responsibility"}
+				items={[
+					th ? "อำนาจตัดสินใจระดับบริหาร" : "Executive decision authority.",
+					th ? "การอนุมัติ scope และ commercial terms" : "Approval of scope and commercial terms.",
+					th ? "เจ้าของภายในสำหรับการเปลี่ยนแปลง" : "Internal ownership of change.",
+				]}
+				tone="commercial"
+			/>
+		</div>
+	</section>
+
+	<section class="next-band section">
+		<div class="container">
+			<NextDecision
+				title={th ? "ถ้าขอบเขตนี้รับได้" : "If these boundaries are acceptable"}
+				body={th ? "เล่าบริบทเท่าที่จำเป็นเพื่อประเมิน fit, decision state และจุดเริ่มต้นที่รับผิดชอบ" : "Share the context needed to assess fit, decision state, and the responsible starting point."}
+				primaryLabel={th ? "เล่าบริบท" : "Start a conversation"}
+				primaryHref={`${prefix}/apply`}
+				secondaryLabel="FAQ"
+				secondaryHref={`${prefix}/faq`}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.terms-hero {
+		border-bottom: 1px solid var(--line);
+		padding-block: 5rem;
+	}
+
+	.terms-grid,
+	.split {
+		display: grid;
+		grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.terms-hero h1 {
+		max-width: 19ch;
+		font-size: clamp(2.4rem, 5vw, 4.35rem);
+		line-height: 1.04;
+	}
+
+	.terms-hero p:not(.eyebrow) {
+		max-width: 50rem;
+		margin-top: 1.35rem;
+		color: var(--ink-2);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.terms-card-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1rem;
+		margin-top: 2rem;
+	}
+
+	.terms-boundary {
+		border-block: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	@media (max-width: 900px) {
+		.terms-grid,
+		.split {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
