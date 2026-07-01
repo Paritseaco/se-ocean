@@ -1,8 +1,19 @@
 ---
-import DecisionArchitecturePage from "../../../components/DecisionArchitecturePage.astro";
-import { getProblem } from "../../../data/decision-architecture";
+import { getEmDashCollection } from "emdash";
+import ProblemPatternPage from "../../../components/ProblemPatternPage.astro";
+import { byOrder, isPublicContent } from "../../../lib/cms-content";
 
-const page = getProblem(Astro.params.slug);
-if (!page) return Astro.redirect("/th/problems", 302);
+const lang = "th";
+const slug = Astro.params.slug;
+const [{ entries: rawProblems, cacheHint }, { entries: rawGates }] = await Promise.all([
+	getEmDashCollection("problem_patterns", { status: "published", limit: 100, orderBy: { order: "asc" } }),
+	getEmDashCollection("decision_gates", { status: "published", limit: 100, orderBy: { order: "asc" } }),
+]);
+Astro.cache.set(cacheHint);
+
+const problems = rawProblems.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+const gates = rawGates.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+const problem = problems.find((entry) => entry.id === slug);
+if (!problem) return Astro.redirect("/th/problems", 302);
 ---
-<DecisionArchitecturePage lang="th" page={page} variant="problem" />
+<ProblemPatternPage lang={lang} problem={problem} problems={problems} gates={gates} />
