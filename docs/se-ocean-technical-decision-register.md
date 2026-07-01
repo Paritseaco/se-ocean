@@ -1,7 +1,7 @@
 # SE Ocean Technical Decision Register
 
-Status: Sprint 5 QA and launch readiness active  
-Date: 1 July 2026  
+Status: Sprint 5 QA and launch readiness active
+Date: 1 July 2026
 Mode: Build Mode decision control  
 Purpose: Record technology-specific implementation decisions before and during build
 
@@ -100,9 +100,9 @@ These decisions must be approved or explicitly deferred before any Sprint 1 impl
 | Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TDR-026 | Smoke-test implementation approach. | Approved | S5-T01 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010; ADR-011; ADR-012 | Approved canonical route/API coverage using `astro preview`: English/Thai decision-first routes, legacy redirects, sitemap, robots, `llms.txt`, `ai.txt`, `knowledge.json`, private/noindex route checks, admin redirect check, and safe inquiry API contracts. | `npm run test:smoke` is now a valid launch gate after `npm run build`. The valid local inquiry confirms storage and fail-safe notification status without requiring production Telegram secrets. |
-| TDR-027 | Deployment binding verification approach. | Pending Approval | S5-T08 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approve how DB, MEDIA, LOADER, SESSION, IMAGES, and notification secrets are verified before launch. | Do not record secret values. |
-| TDR-028 | Rollback procedure approval. | Pending Approval | S5-T09 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010 | Approve rollback actions for routes, redirects, search/related content, Apply fallback, and D1 data safety. | Must preserve inquiry records. |
-| TDR-029 | Post-launch monitoring implementation approach. | Pending Approval | S5-T11 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010; ADR-012 | Approve monitoring owner, rhythm, and tools for route errors, submissions, notifications, admin, D1, SEO, and AI snippets. | Analytics provider may remain deferred if monitoring still covers launch safety. |
+| TDR-027 | Deployment binding verification approach. | Approved | S5-T08 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approved verification method: `wrangler whoami`, config review, secret-name presence check only, remote D1 read checks, production admin/OAuth redirect checks, and final command-chain verification before any deploy. | Do not record secret values. Production deploy still requires explicit user approval after readiness report. |
+| TDR-028 | Rollback procedure approval. | Approved | S5-T09 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010 | Approved rollback path: revert to previous known-good Worker deployment, restore prior redirect behavior if needed, disable search/related features only if runtime-breaking, and preserve Apply data before any database action. | Never drop or delete inquiry records as a rollback shortcut. Export/snapshot D1 before schema-affecting rollback work. |
+| TDR-029 | Post-launch monitoring implementation approach. | Approved | S5-T11 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-architecture-governance.md` | ADR-010; ADR-012 | Approved monitoring rhythm: first 24 hours, first week, first month, and quarterly checks covering routes, redirects, sitemap, Apply, Telegram status, admin login, D1 errors, related links, Search Console, and AI/search snippets. | Analytics provider remains deferred under TDR-024; launch monitoring must not depend on third-party analytics. |
 
 ## ADR Escalation Rules
 
@@ -130,8 +130,8 @@ Sprint 5 gate result:
 3. Apply validation and email deferral decisions TDR-017 and TDR-018 are resolved for launch scope.
 4. Sprint 4 decisions TDR-019 through TDR-025 are approved or deferred as recorded.
 5. Smoke-test launch gate TDR-026 is approved after canonical route/API coverage passed.
-6. Deployment binding verification, rollback procedure, and post-launch monitoring remain pending under TDR-027 through TDR-029.
+6. Deployment binding verification, rollback procedure, and post-launch monitoring approaches are approved under TDR-027 through TDR-029.
 
 Continue Sprint 5 according to the approved backlog.
 
-Stop before deployment until TDR-027 through TDR-029 are approved or explicitly deferred and the launch checklist passes.
+Stop before deployment until the launch checklist passes and the user explicitly approves deployment.
