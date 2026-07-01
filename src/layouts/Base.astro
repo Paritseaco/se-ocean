@@ -10,6 +10,7 @@ import {
 	SITE_URL,
 	absoluteUrl,
 	altLangPath,
+	findSeoPage,
 	inferLangFromPath,
 	type SiteLang,
 } from "../lib/site";
@@ -38,13 +39,15 @@ const {
 	languageAlternatePath,
 } = Astro.props;
 const isThai = lang === "th";
+const seoPage = findSeoPage(pathname);
 const siteTitle = SITE_NAME;
-const fullTitle = title ? (title.includes(siteTitle) ? title : `${title} — ${siteTitle}`) : siteTitle;
-const metaDescription = description || (isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN);
+const resolvedTitle = title || seoPage?.title;
+const fullTitle = resolvedTitle ? (resolvedTitle.includes(siteTitle) ? resolvedTitle : `${resolvedTitle} — ${SITE_NAME}`) : SITE_NAME;
+const metaDescription = description || seoPage?.description || (isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN);
 const canonicalUrl = absoluteUrl(pathname);
 const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
 const robotsMeta = robots || "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
-const alternatePath = languageAlternatePath === undefined ? altLangPath(lang, pathname) : languageAlternatePath;
+const alternatePath = languageAlternatePath === undefined ? (seoPage?.alternate || altLangPath(lang, pathname)) : languageAlternatePath;
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -126,8 +129,19 @@ const footerGroups = isThai
 		<meta name="robots" content={robotsMeta} />
 		<meta name="googlebot" content={robotsMeta} />
 		<meta name="theme-color" content="#f7f8f6" />
+		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:locale" content={isThai ? "th_TH" : "en_US"} />
 		<meta property="og:site_name" content={siteTitle} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={fullTitle} />
+		<meta property="og:description" content={metaDescription} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={socialImageUrl} />
+		<meta property="og:image:alt" content={fullTitle} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={fullTitle} />
+		<meta name="twitter:description" content={metaDescription} />
+		<meta name="twitter:image" content={socialImageUrl} />
 		<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 		{alternatePath && <link rel="alternate" hreflang={isThai ? "en" : "th"} href={absoluteUrl(alternatePath)} />}
 		<link rel="alternate" hreflang="x-default" href={absoluteUrl(isThai && alternatePath ? alternatePath : pathname)} />
