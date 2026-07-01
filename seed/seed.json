@@ -317,7 +317,7 @@
 				{ "slug": "country", "label": "Country", "type": "string" },
 				{ "slug": "timezone", "label": "Timezone", "type": "string" },
 				{ "slug": "team_size", "label": "Team size", "type": "string" },
-				{ "slug": "interest", "label": "Service interest", "type": "string", "required": true },
+				{ "slug": "interest", "label": "Area of interest", "type": "string", "required": true },
 				{ "slug": "decision_state", "label": "Decision state", "type": "string" },
 				{ "slug": "related_work_format", "label": "Related work format", "type": "string" },
 				{ "slug": "situation", "label": "Situation", "type": "text", "required": true },
