@@ -1,0 +1,108 @@
+---
+interface TimelineStep {
+	label: string;
+	title: string;
+	body?: string;
+	href?: string;
+}
+
+interface Props {
+	title?: string;
+	steps: TimelineStep[];
+}
+
+const { title, steps } = Astro.props;
+---
+
+<section class="journey-timeline" aria-labelledby={title ? "journey-timeline-title" : undefined}>
+	{title && <h2 id="journey-timeline-title">{title}</h2>}
+	<ol>
+		{steps.map((step) => (
+			<li>
+				<div class="journey-timeline__marker">{step.label}</div>
+				<div class="journey-timeline__content">
+					<h3>
+						{step.href ? <a href={step.href}>{step.title}</a> : step.title}
+					</h3>
+					{step.body && <p>{step.body}</p>}
+				</div>
+			</li>
+		))}
+	</ol>
+</section>
+
+<style>
+	.journey-timeline {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.4rem, 3vw, var(--text-h3));
+	}
+
+	ol {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1rem;
+		padding-bottom: 1.35rem;
+		position: relative;
+	}
+
+	li:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		top: 2.25rem;
+		bottom: 0.1rem;
+		left: 1rem;
+		width: 1px;
+		background: var(--line);
+	}
+
+	.journey-timeline__marker {
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid var(--line-strong);
+		border-radius: 999px;
+		background: var(--paper-pure);
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+	}
+
+	.journey-timeline__content {
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--paper-pure);
+		padding: 1rem;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	a {
+		color: inherit;
+		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+		text-underline-offset: 0.18em;
+	}
+
+	p {
+		margin: 0.55rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+</style>

@@ -1,0 +1,102 @@
+---
+import { Button, PricingVisibility } from "../primitives";
+
+interface WorkFormat {
+	title: string;
+	description?: string;
+	href?: string;
+	layer?: string;
+	decisionState?: string;
+	pricingVisibility?: "public_fixed" | "public_starting" | "private_range" | "proposal_only" | "invitation_only";
+	pricingLabel?: string;
+}
+
+interface Props {
+	title?: string;
+	formats?: WorkFormat[];
+}
+
+const { title = "Work formats", formats = [] } = Astro.props;
+---
+
+<section class="work-format-summary" aria-labelledby="work-format-summary-title">
+	<h2 id="work-format-summary-title">{title}</h2>
+	<div class="work-format-summary__grid">
+		{formats.map((format) => (
+			<article class="work-format-summary__card">
+				{format.layer && <p class="work-format-summary__layer">{format.layer}</p>}
+				<h3>{format.title}</h3>
+				{format.description && <p>{format.description}</p>}
+				{format.decisionState && <p class="work-format-summary__state">{format.decisionState}</p>}
+				{format.pricingVisibility && (
+					<PricingVisibility
+						label={format.pricingLabel ?? "Pricing visibility"}
+						visibility={format.pricingVisibility}
+					/>
+				)}
+				{format.href && (
+					<div class="work-format-summary__action">
+						<Button href={format.href} variant="text">View format</Button>
+					</div>
+				)}
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.work-format-summary {
+		display: grid;
+		gap: 1rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.35rem, 3vw, var(--text-h3));
+	}
+
+	.work-format-summary__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 1rem;
+	}
+
+	.work-format-summary__card {
+		display: grid;
+		align-content: start;
+		gap: 0.8rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-xl);
+		background: var(--paper-pure);
+		padding: 1.15rem;
+	}
+
+	.work-format-summary__layer {
+		margin: 0;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.12rem;
+	}
+
+	p {
+		margin: 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	.work-format-summary__state {
+		color: var(--ink-1);
+		font-size: 0.92rem;
+		font-weight: 500;
+	}
+
+	.work-format-summary__action {
+		margin-top: 0.15rem;
+	}
+</style>

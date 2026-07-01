@@ -1,0 +1,19 @@
+---
+import { RelatedLinks } from "../primitives";
+
+interface Item {
+	label: string;
+	href: string;
+	description?: string;
+	meta?: string;
+}
+
+interface Props {
+	title?: string;
+	items?: Item[];
+}
+
+const { title = "Related case studies", items = [] } = Astro.props;
+---
+
+<RelatedLinks title={title} items={items} emptyLabel="No related case studies have been selected yet." />

@@ -1,0 +1,64 @@
+---
+import { Button } from "../primitives";
+
+interface Props {
+	title: string;
+	body?: string;
+	primaryLabel?: string;
+	primaryHref?: string;
+	secondaryLabel?: string;
+	secondaryHref?: string;
+}
+
+const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
+---
+
+<aside class="next-decision" aria-labelledby="next-decision-title">
+	<div>
+		<p class="next-decision__eyebrow">Next decision</p>
+		<h2 id="next-decision-title">{title}</h2>
+		{body && <p>{body}</p>}
+	</div>
+	{(primaryHref || secondaryHref) && (
+		<div class="next-decision__actions">
+			{primaryHref && primaryLabel && <Button href={primaryHref} variant="primary">{primaryLabel}</Button>}
+			{secondaryHref && secondaryLabel && <Button href={secondaryHref} variant="text">{secondaryLabel}</Button>}
+		</div>
+	)}
+</aside>
+
+<style>
+	.next-decision {
+		display: grid;
+		gap: 1rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-xl);
+		background: var(--paper-2);
+		padding: clamp(1.25rem, 3vw, 1.75rem);
+	}
+
+	.next-decision__eyebrow {
+		margin: 0 0 0.65rem;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.35rem, 3vw, var(--text-h3));
+	}
+
+	p {
+		margin: 0.75rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	.next-decision__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+</style>

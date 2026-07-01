@@ -1,0 +1,19 @@
+---
+import { RelatedLinks } from "../primitives";
+
+interface Item {
+	label: string;
+	href: string;
+	description?: string;
+	meta?: string;
+}
+
+interface Props {
+	title?: string;
+	items?: Item[];
+}
+
+const { title = "Related problems", items = [] } = Astro.props;
+---
+
+<RelatedLinks title={title} items={items} emptyLabel="No related problems have been selected yet." />

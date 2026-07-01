@@ -1,0 +1,95 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	appearanceLabel?: string;
+	appearance?: string;
+	realityLabel?: string;
+	reality?: string;
+	items?: Array<{ label: string; text: string }>;
+}
+
+const {
+	eyebrow,
+	title,
+	appearanceLabel = "What appears visible",
+	appearance,
+	realityLabel = "What may need understanding",
+	reality,
+	items = [],
+} = Astro.props;
+---
+
+<section class="reality-check" aria-labelledby="reality-check-title">
+	{eyebrow && <p class="reality-check__eyebrow">{eyebrow}</p>}
+	<h2 id="reality-check-title">{title}</h2>
+	<div class="reality-check__grid">
+		{appearance && (
+			<div class="reality-check__panel">
+				<h3>{appearanceLabel}</h3>
+				<p>{appearance}</p>
+			</div>
+		)}
+		{reality && (
+			<div class="reality-check__panel is-primary">
+				<h3>{realityLabel}</h3>
+				<p>{reality}</p>
+			</div>
+		)}
+		{items.map((item) => (
+			<div class="reality-check__panel">
+				<h3>{item.label}</h3>
+				<p>{item.text}</p>
+			</div>
+		))}
+	</div>
+</section>
+
+<style>
+	.reality-check {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.reality-check__eyebrow {
+		margin: 0;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.4rem, 3vw, var(--text-h3));
+	}
+
+	.reality-check__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1rem;
+	}
+
+	.reality-check__panel {
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--paper-pure);
+		padding: 1.15rem;
+	}
+
+	.reality-check__panel.is-primary {
+		border-color: color-mix(in srgb, var(--accent-indigo-deep) 28%, var(--line));
+		background: var(--paper-2);
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 0.98rem;
+	}
+
+	p {
+		margin: 0.65rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+</style>

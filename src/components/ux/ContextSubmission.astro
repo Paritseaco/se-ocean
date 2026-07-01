@@ -1,0 +1,106 @@
+---
+import { BoundaryNote, Button } from "../primitives";
+
+interface FieldHint {
+	label: string;
+	description?: string;
+}
+
+interface Props {
+	title: string;
+	body?: string;
+	fields?: FieldHint[];
+	boundaryTitle?: string;
+	boundaries?: string[];
+	actionLabel?: string;
+	actionHref?: string;
+}
+
+const {
+	title,
+	body,
+	fields = [],
+	boundaryTitle,
+	boundaries = [],
+	actionLabel,
+	actionHref,
+} = Astro.props;
+---
+
+<section class="context-submission" aria-labelledby="context-submission-title">
+	<div class="context-submission__intro">
+		<p class="context-submission__eyebrow">Context submission</p>
+		<h2 id="context-submission-title">{title}</h2>
+		{body && <p>{body}</p>}
+	</div>
+	{fields.length > 0 && (
+		<ul class="context-submission__fields" aria-label="Information to share">
+			{fields.map((field) => (
+				<li>
+					<strong>{field.label}</strong>
+					{field.description && <span>{field.description}</span>}
+				</li>
+			))}
+		</ul>
+	)}
+	{boundaries.length > 0 && (
+		<BoundaryNote title={boundaryTitle ?? "What this does not do"} items={boundaries} />
+	)}
+	{actionHref && actionLabel && (
+		<div>
+			<Button href={actionHref} variant="primary">{actionLabel}</Button>
+		</div>
+	)}
+</section>
+
+<style>
+	.context-submission {
+		display: grid;
+		gap: 1.15rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-xl);
+		background: var(--paper-pure);
+		padding: clamp(1.25rem, 3vw, 2rem);
+	}
+
+	.context-submission__eyebrow {
+		margin: 0 0 0.65rem;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.35rem, 3vw, var(--text-h3));
+	}
+
+	p {
+		margin: 0.75rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
+	.context-submission__fields {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.context-submission__fields li {
+		display: grid;
+		gap: 0.25rem;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		background: var(--paper-2);
+		padding: 0.85rem 0.95rem;
+	}
+
+	.context-submission__fields span {
+		color: var(--ink-2);
+		line-height: 1.6;
+	}
+</style>

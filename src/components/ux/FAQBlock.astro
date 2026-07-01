@@ -1,0 +1,66 @@
+---
+interface FAQItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	title?: string;
+	items?: FAQItem[];
+}
+
+const { title = "Questions leaders often ask", items = [] } = Astro.props;
+---
+
+<section class="faq-block" aria-labelledby="faq-block-title">
+	<h2 id="faq-block-title">{title}</h2>
+	<div class="faq-block__items">
+		{items.map((item) => (
+			<details>
+				<summary>{item.question}</summary>
+				<p>{item.answer}</p>
+			</details>
+		))}
+	</div>
+</section>
+
+<style>
+	.faq-block {
+		display: grid;
+		gap: 1rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.35rem, 3vw, var(--text-h3));
+	}
+
+	.faq-block__items {
+		display: grid;
+		gap: 0.7rem;
+	}
+
+	details {
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		background: var(--paper-pure);
+		padding: 0.95rem 1rem;
+	}
+
+	summary {
+		cursor: pointer;
+		color: var(--ink-1);
+		font-weight: 500;
+	}
+
+	summary:focus-visible {
+		outline: 2px solid var(--accent-indigo);
+		outline-offset: 4px;
+	}
+
+	p {
+		margin: 0.75rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+</style>

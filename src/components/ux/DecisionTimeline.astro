@@ -1,0 +1,19 @@
+---
+import JourneyTimeline from "./JourneyTimeline.astro";
+
+interface DecisionStep {
+	label: string;
+	title: string;
+	body?: string;
+	href?: string;
+}
+
+interface Props {
+	title?: string;
+	steps: DecisionStep[];
+}
+
+const { title = "Decision timeline", steps } = Astro.props;
+---
+
+<JourneyTimeline title={title} steps={steps} />

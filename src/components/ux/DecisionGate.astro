@@ -1,0 +1,82 @@
+---
+import { BoundaryNote, Button } from "../primitives";
+
+interface Props {
+	eyebrow?: string;
+	title: string;
+	body?: string;
+	questions?: string[];
+	actionLabel?: string;
+	actionHref?: string;
+	tone?: "default" | "strong";
+}
+
+const {
+	eyebrow,
+	title,
+	body,
+	questions = [],
+	actionLabel,
+	actionHref,
+	tone = "default",
+} = Astro.props;
+---
+
+<aside class:list={["decision-gate", tone === "strong" && "is-strong"]} aria-labelledby="decision-gate-title">
+	<div class="decision-gate__intro">
+		{eyebrow && <p class="decision-gate__eyebrow">{eyebrow}</p>}
+		<h2 id="decision-gate-title">{title}</h2>
+		{body && <p>{body}</p>}
+	</div>
+	{questions.length > 0 && (
+		<BoundaryNote title="" items={questions} tone={tone === "strong" ? "commercial" : "boundary"} />
+	)}
+	{actionHref && actionLabel && (
+		<div class="decision-gate__action">
+			<Button href={actionHref} variant={tone === "strong" ? "primary" : "secondary"}>{actionLabel}</Button>
+		</div>
+	)}
+</aside>
+
+<style>
+	.decision-gate {
+		display: grid;
+		gap: 1.25rem;
+		border: 1px solid var(--line-strong);
+		border-radius: var(--radius-xl);
+		background: var(--paper-pure);
+		padding: clamp(1.25rem, 3vw, 2rem);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.decision-gate.is-strong {
+		border-color: color-mix(in srgb, var(--accent-indigo-deep) 30%, var(--line));
+		background: linear-gradient(135deg, var(--paper-pure), var(--paper-2));
+	}
+
+	.decision-gate__eyebrow {
+		margin: 0 0 0.65rem;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(1.35rem, 3vw, var(--text-h3));
+		line-height: 1.18;
+	}
+
+	p {
+		margin: 0.85rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	.decision-gate__action {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+</style>
