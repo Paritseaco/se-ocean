@@ -16,8 +16,16 @@ function esc(s: string): string {
 		.replace(/'/g, APOS);
 }
 
-function renderEntry(loc: string, lastmod?: string) {
+type SitemapAlternate = {
+	lang: string;
+	href: string;
+};
+
+function renderEntry(loc: string, lastmod?: string, alternates: SitemapAlternate[] = []) {
 	const lines = ["  <url>", `    <loc>${esc(loc)}</loc>`];
+	for (const alternate of alternates) {
+		lines.push(`    <xhtml:link rel="alternate" hreflang="${esc(alternate.lang)}" href="${esc(alternate.href)}" />`);
+	}
 	if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
 	lines.push("  </url>");
 	return lines.join("\n");
@@ -25,7 +33,14 @@ function renderEntry(loc: string, lastmod?: string) {
 
 export async function buildSitemapResponse(buildTime?: string) {
 	const today = buildTime ?? new Date().toISOString().split("T")[0];
-	const pages = SEO_PAGES.map((page) => renderEntry(absoluteUrl(page.path), today));
+	const pages = SEO_PAGES.map((page) => {
+		const alternates = [
+			{ lang: page.lang, href: absoluteUrl(page.path) },
+			...(page.alternate ? [{ lang: page.lang === "th" ? "en" : "th", href: absoluteUrl(page.alternate) }] : []),
+			{ lang: "x-default", href: absoluteUrl(page.lang === "th" && page.alternate ? page.alternate : page.path) },
+		];
+		return renderEntry(absoluteUrl(page.path), today, alternates);
+	});
 	const { articles: allArticles } = await getAllArticles();
 	const articles = allArticles.map((article) => {
 		const prefix = article.language === "th" ? "/th" : "";
@@ -33,7 +48,7 @@ export async function buildSitemapResponse(buildTime?: string) {
 		return renderEntry(own, (article.updatedAt || article.publishedAt).split("T")[0]);
 	});
 	const body = `<?xml version="1.0" encoding="UTF-8"?>` + "\n" +
-		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n" +
+		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n" +
 		[...pages, ...articles].join("\n") + "\n" +
 		`</urlset>` + "\n";
 
