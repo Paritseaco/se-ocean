@@ -1,0 +1,95 @@
+---
+interface Props {
+	title?: string;
+	eyebrow?: string;
+	body?: string;
+	href?: string;
+	tone?: "default" | "boundary" | "commercial" | "evidence";
+}
+
+const { title, eyebrow, body, href, tone = "default" } = Astro.props;
+const className = ["primitive-card", `is-${tone}`, href ? "is-link" : ""].filter(Boolean).join(" ");
+---
+
+{href ? (
+	<a class={className} href={href}>
+		{eyebrow && <p class="card-eyebrow">{eyebrow}</p>}
+		{title && <h3>{title}</h3>}
+		{body && <p class="card-body">{body}</p>}
+		<slot />
+	</a>
+) : (
+	<article class={className}>
+		{eyebrow && <p class="card-eyebrow">{eyebrow}</p>}
+		{title && <h3>{title}</h3>}
+		{body && <p class="card-body">{body}</p>}
+		<slot />
+	</article>
+)}
+
+<style>
+	.primitive-card {
+		display: block;
+		border: 1px solid var(--line-soft);
+		border-radius: var(--radius-xl);
+		background: var(--paper-pure);
+		padding: clamp(1.2rem, 3vw, 1.6rem);
+		color: var(--ink-1);
+		text-decoration: none;
+		box-shadow: var(--shadow-card);
+	}
+
+	.primitive-card.is-boundary {
+		border-color: color-mix(in srgb, var(--accent-amber) 34%, var(--line-soft));
+		background: color-mix(in srgb, var(--accent-amber-soft) 45%, var(--paper-pure));
+	}
+
+	.primitive-card.is-commercial {
+		border-color: color-mix(in srgb, var(--accent-indigo) 28%, var(--line-soft));
+		background: color-mix(in srgb, var(--accent-indigo-soft) 34%, var(--paper-pure));
+	}
+
+	.primitive-card.is-evidence {
+		background: var(--paper-2);
+	}
+
+	.primitive-card.is-link {
+		transition:
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast),
+			transform var(--transition-fast);
+	}
+
+	.primitive-card.is-link:hover {
+		border-color: var(--accent-indigo);
+		box-shadow: var(--shadow-card-hover);
+		transform: translateY(-2px);
+	}
+
+	.primitive-card:focus-visible {
+		outline: 2px solid var(--accent-indigo);
+		outline-offset: 3px;
+	}
+
+	.card-eyebrow {
+		margin: 0 0 0.75rem;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: clamp(1.05rem, 2vw, 1.25rem);
+		line-height: 1.35;
+	}
+
+	.card-body {
+		margin: 0.75rem 0 0;
+		color: var(--ink-2);
+		font-size: 0.98rem;
+		line-height: 1.7;
+	}
+</style>

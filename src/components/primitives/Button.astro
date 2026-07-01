@@ -1,0 +1,117 @@
+---
+interface Props {
+	href?: string;
+	label?: string;
+	variant?: "primary" | "secondary" | "quiet" | "text";
+	size?: "sm" | "md" | "lg";
+	disabled?: boolean;
+	external?: boolean;
+	type?: "button" | "submit" | "reset";
+	ariaLabel?: string;
+}
+
+const {
+	href,
+	label,
+	variant = "secondary",
+	size = "md",
+	disabled = false,
+	external = false,
+	type = "button",
+	ariaLabel,
+} = Astro.props;
+
+const className = ["primitive-button", `is-${variant}`, `is-${size}`, disabled ? "is-disabled" : ""]
+	.filter(Boolean)
+	.join(" ");
+const rel = external ? "noreferrer" : undefined;
+const target = external ? "_blank" : undefined;
+---
+
+{href ? (
+	<a class={className} href={disabled ? undefined : href} aria-label={ariaLabel} aria-disabled={disabled ? "true" : undefined} rel={rel} target={target}>
+		<span><slot>{label}</slot></span>
+	</a>
+) : (
+	<button class={className} type={type} disabled={disabled} aria-label={ariaLabel}>
+		<span><slot>{label}</slot></span>
+	</button>
+)}
+
+<style>
+	.primitive-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		font: inherit;
+		font-weight: 500;
+		line-height: 1.2;
+		text-decoration: none;
+		cursor: pointer;
+		transition:
+			background var(--transition-fast),
+			border-color var(--transition-fast),
+			color var(--transition-fast),
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.primitive-button:hover {
+		transform: translateY(-1px);
+	}
+
+	.primitive-button:focus-visible {
+		outline: 2px solid var(--accent-indigo);
+		outline-offset: 3px;
+	}
+
+	.primitive-button.is-sm {
+		min-height: 2.35rem;
+		padding: 0.55rem 0.8rem;
+		font-size: 0.88rem;
+	}
+
+	.primitive-button.is-md {
+		min-height: 2.9rem;
+		padding: 0.75rem 1rem;
+		font-size: 0.94rem;
+	}
+
+	.primitive-button.is-lg {
+		min-height: 3.15rem;
+		padding: 0.85rem 1.2rem;
+		font-size: 1rem;
+	}
+
+	.primitive-button.is-primary {
+		border-color: var(--accent-indigo-deep);
+		background: var(--accent-indigo-deep);
+		color: #fff;
+		box-shadow: var(--shadow-button);
+	}
+
+	.primitive-button.is-secondary {
+		background: var(--paper-pure);
+		color: var(--ink-1);
+	}
+
+	.primitive-button.is-quiet {
+		background: var(--paper-2);
+		color: var(--ink-1);
+	}
+
+	.primitive-button.is-text {
+		min-height: auto;
+		border-color: transparent;
+		background: transparent;
+		padding-inline: 0;
+		color: var(--accent-indigo-deep);
+	}
+
+	.primitive-button.is-disabled {
+		opacity: 0.55;
+		pointer-events: none;
+	}
+</style>

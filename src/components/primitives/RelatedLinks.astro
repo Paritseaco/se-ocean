@@ -1,0 +1,86 @@
+---
+export interface RelatedLink {
+	href: string;
+	label: string;
+	description?: string;
+	meta?: string;
+}
+
+interface Props {
+	title?: string;
+	items: RelatedLink[];
+	emptyLabel?: string;
+}
+
+const { title, items, emptyLabel } = Astro.props;
+---
+
+<nav class="related-links" aria-label={title ?? "Related links"}>
+	{title && <h2>{title}</h2>}
+	{items.length > 0 ? (
+		<ul>
+			{items.map((item) => (
+				<li>
+					<a href={item.href}>
+						<span class="related-label">{item.label}</span>
+						{item.meta && <span class="related-meta">{item.meta}</span>}
+						{item.description && <span class="related-description">{item.description}</span>}
+					</a>
+				</li>
+			))}
+		</ul>
+	) : (
+		emptyLabel && <p class="related-empty">{emptyLabel}</p>
+	)}
+</nav>
+
+<style>
+	.related-links {
+		display: grid;
+		gap: 1rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	ul {
+		display: grid;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		display: grid;
+		gap: 0.25rem;
+		border: 1px solid var(--line-soft);
+		border-radius: var(--radius-lg);
+		background: var(--paper-pure);
+		padding: 0.9rem 1rem;
+		text-decoration: none;
+	}
+
+	a:hover {
+		border-color: var(--accent-indigo);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--accent-indigo);
+		outline-offset: 3px;
+	}
+
+	.related-label {
+		color: var(--ink-1);
+		font-weight: 500;
+	}
+
+	.related-meta,
+	.related-description,
+	.related-empty {
+		color: var(--ink-2);
+		font-size: 0.9rem;
+	}
+</style>

@@ -1,0 +1,59 @@
+---
+interface Props {
+	label: string;
+	description?: string;
+	visibility?: string;
+	tone?: "public" | "private" | "proposal" | "invitation";
+}
+
+const { label, description, visibility, tone = "proposal" } = Astro.props;
+---
+
+<div class:list={["pricing-visibility", `is-${tone}`]}>
+	<p class="pricing-label">{label}</p>
+	{visibility && <p class="pricing-meta">{visibility}</p>}
+	{description && <p class="pricing-description">{description}</p>}
+	<slot />
+</div>
+
+<style>
+	.pricing-visibility {
+		border: 1px solid var(--line-soft);
+		border-radius: var(--radius-lg);
+		background: var(--paper-pure);
+		padding: 1rem;
+	}
+
+	.pricing-visibility.is-public {
+		border-color: color-mix(in srgb, var(--success) 30%, var(--line-soft));
+	}
+
+	.pricing-visibility.is-private,
+	.pricing-visibility.is-proposal {
+		border-color: color-mix(in srgb, var(--accent-indigo) 26%, var(--line-soft));
+	}
+
+	.pricing-visibility.is-invitation {
+		border-color: color-mix(in srgb, var(--accent-amber) 34%, var(--line-soft));
+	}
+
+	.pricing-label {
+		margin: 0;
+		color: var(--ink-1);
+		font-weight: 600;
+	}
+
+	.pricing-meta {
+		margin: 0.35rem 0 0;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		text-transform: uppercase;
+	}
+
+	.pricing-description {
+		margin: 0.65rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.65;
+	}
+</style>

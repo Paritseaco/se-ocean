@@ -1,0 +1,61 @@
+---
+interface Props {
+	title?: string;
+	body?: string;
+	items?: string[];
+	tone?: "boundary" | "privacy" | "commercial";
+}
+
+const { title, body, items = [], tone = "boundary" } = Astro.props;
+---
+
+<aside class:list={["boundary-note", `is-${tone}`]} aria-label={title ?? "Boundary note"}>
+	{title && <h3>{title}</h3>}
+	{body && <p>{body}</p>}
+	{items.length > 0 && (
+		<ul>
+			{items.map((item) => <li>{item}</li>)}
+		</ul>
+	)}
+	<slot />
+</aside>
+
+<style>
+	.boundary-note {
+		border: 1px solid color-mix(in srgb, var(--accent-amber) 34%, var(--line-soft));
+		border-radius: var(--radius-xl);
+		background: color-mix(in srgb, var(--accent-amber-soft) 42%, var(--paper-pure));
+		padding: clamp(1rem, 3vw, 1.35rem);
+	}
+
+	.boundary-note.is-privacy {
+		border-color: color-mix(in srgb, var(--accent-indigo) 24%, var(--line-soft));
+		background: color-mix(in srgb, var(--accent-indigo-soft) 28%, var(--paper-pure));
+	}
+
+	.boundary-note.is-commercial {
+		background: var(--paper-2);
+	}
+
+	h3 {
+		margin: 0 0 0.6rem;
+		font-size: 1rem;
+		line-height: 1.35;
+	}
+
+	p {
+		margin: 0;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	ul {
+		margin: 0.85rem 0 0;
+		padding-left: 1.2rem;
+		color: var(--ink-2);
+	}
+
+	li + li {
+		margin-top: 0.35rem;
+	}
+</style>

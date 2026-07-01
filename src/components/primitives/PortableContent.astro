@@ -1,0 +1,44 @@
+---
+import { PortableText } from "emdash/ui";
+
+interface Props {
+	value?: unknown;
+	className?: string;
+}
+
+const { value, className = "" } = Astro.props;
+const paragraphs = typeof value === "string" ? value.split(/\n{2,}/).map((part) => part.trim()).filter(Boolean) : [];
+const blocks = Array.isArray(value) ? value : null;
+---
+
+<div class:list={["portable-content", className]}>
+	{blocks ? (
+		<PortableText value={blocks} />
+	) : paragraphs.length > 0 ? (
+		paragraphs.map((paragraph) => <p>{paragraph}</p>)
+	) : (
+		<slot />
+	)}
+</div>
+
+<style>
+	.portable-content {
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
+	.portable-content :global(p),
+	.portable-content p {
+		margin: 0;
+	}
+
+	.portable-content :global(p + p),
+	.portable-content p + p {
+		margin-top: 1rem;
+	}
+
+	.portable-content :global(a) {
+		color: var(--accent-indigo-deep);
+		text-underline-offset: 0.18em;
+	}
+</style>

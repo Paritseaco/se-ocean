@@ -1,0 +1,54 @@
+---
+interface Props {
+	title?: string;
+	body?: string;
+	tone?: "info" | "success" | "warning" | "critical";
+	role?: "status" | "alert" | "note";
+}
+
+const { title, body, tone = "info", role = tone === "critical" ? "alert" : "status" } = Astro.props;
+---
+
+<aside class:list={["primitive-alert", `is-${tone}`]} role={role === "note" ? undefined : role} aria-label={title ?? body ?? "Status message"}>
+	{title && <h3>{title}</h3>}
+	{body && <p>{body}</p>}
+	<slot />
+</aside>
+
+<style>
+	.primitive-alert {
+		border: 1px solid var(--line-soft);
+		border-radius: var(--radius-lg);
+		background: var(--paper-pure);
+		padding: 1rem;
+	}
+
+	.primitive-alert.is-info {
+		border-color: color-mix(in srgb, var(--accent-indigo) 24%, var(--line-soft));
+	}
+
+	.primitive-alert.is-success {
+		border-color: color-mix(in srgb, var(--success) 36%, var(--line-soft));
+	}
+
+	.primitive-alert.is-warning {
+		border-color: color-mix(in srgb, var(--warn) 48%, var(--line-soft));
+		background: color-mix(in srgb, var(--warn) 12%, var(--paper-pure));
+	}
+
+	.primitive-alert.is-critical {
+		border-color: color-mix(in srgb, var(--crit) 42%, var(--line-soft));
+		background: color-mix(in srgb, var(--crit) 8%, var(--paper-pure));
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	p {
+		margin: 0.45rem 0 0;
+		color: var(--ink-2);
+		line-height: 1.65;
+	}
+</style>
