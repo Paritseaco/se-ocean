@@ -1,7 +1,7 @@
 # SE Ocean Technical Decision Register
 
-Status: Sprint 1 foundation implementation active  
-Date: 27 June 2026  
+Status: Sprint 5 QA and launch readiness active  
+Date: 1 July 2026  
 Mode: Build Mode decision control  
 Purpose: Record technology-specific implementation decisions before and during build
 
@@ -80,8 +80,8 @@ These decisions must be approved or explicitly deferred before any Sprint 1 impl
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | TDR-015 | Component naming and mapping for approved UX components. | Pending Approval | S3-T01; S3-T02 | `docs/se-ocean-ux-architecture.md`; `docs/se-ocean-experience-design-system.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-003; ADR-011 | Approve implementation names where they differ from UX names, especially Boundary Box / BoundaryNote. | Names may differ only if purpose and behavior remain approved. |
 | TDR-016 | Portable content rendering approach. | Pending Approval | S3-T01; S3-T04-S3-T08 | `docs/se-ocean-development-architecture.md`; `AGENTS.md` | ADR-010; ADR-011 | Approve the rendering wrapper and allowed block/component handling for CMS-managed pages. | Must follow EmDash Portable Text conventions and cache rules. |
-| TDR-017 | Apply form validation and anti-abuse approach. | Pending Approval | S3-T09; S3-T10 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-007; ADR-010 | Approve validation limits, allowed interests, safe failure behavior, and any spam prevention method. | Any third-party anti-spam provider requires approval and may require ADR. |
-| TDR-018 | Email notification decision. | Pending Approval | S3-T10 | `docs/se-ocean-master-roadmap.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Approve email provider or explicitly defer email notification for launch. | New provider dependency requires ADR if it changes architecture or data handling. |
+| TDR-017 | Apply form validation and anti-abuse approach. | Approved | S3-T09; S3-T10 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-007; ADR-010 | Approved server-side validation for required fields, email shape, bounded text lengths, approved/legacy inquiry interests, and SESSION KV rate limiting when available. | No third-party anti-spam provider is used in launch scope. Invalid submissions fail safely; valid submissions store before notification. |
+| TDR-018 | Email notification decision. | Deferred | S3-T10 | `docs/se-ocean-master-roadmap.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Email notification provider selection is explicitly deferred. Launch notification path is Telegram-only under TDR-011. | New email provider dependency requires reopening this TDR and may require ADR if it changes data handling. |
 
 ## Sprint 4 Technical Decisions
 
@@ -121,16 +121,17 @@ Create or update an ADR before implementation if a technical decision:
 
 ## Current Implementation Gate
 
-Implementation is cleared for Sprint 1 foundation work.
+Build Mode is in Sprint 5 QA and launch readiness.
 
-Sprint 1 gate result:
+Sprint 5 gate result:
 
-1. Technical Decision Register is approved as the required decision record.
-2. TDR-006 through TDR-011 are approved.
-3. Implementation backlog is approved and Sprint 1 foundation work is active.
-4. No new ADR is required for Sprint 1 approved decisions because they remain inside ADR-010, ADR-011, and ADR-012.
-5. Apply/backend/admin foundation is allowed before broader page migration under the Phase 8 conditional approval.
+1. Technical Decision Register remains the required decision record.
+2. Foundation runtime decisions TDR-006 through TDR-011 are approved.
+3. Apply validation and email deferral decisions TDR-017 and TDR-018 are resolved for launch scope.
+4. Sprint 4 decisions TDR-019 through TDR-025 are approved or deferred as recorded.
+5. Smoke-test launch gate TDR-026 is approved after canonical route/API coverage passed.
+6. Deployment binding verification, rollback procedure, and post-launch monitoring remain pending under TDR-027 through TDR-029.
 
-Sprint 1 foundation implementation may proceed according to Phase 8 and the approved backlog.
+Continue Sprint 5 according to the approved backlog.
 
-Stop before any dependent Sprint 2 task until TDR-012 through TDR-014 are approved or explicitly deferred.
+Stop before deployment until TDR-027 through TDR-029 are approved or explicitly deferred and the launch checklist passes.
