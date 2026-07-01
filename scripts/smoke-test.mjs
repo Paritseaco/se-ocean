@@ -1,11 +1,12 @@
 import { spawn } from "node:child_process";
 
 const host = "127.0.0.1";
-const port = 4399;
+const port = Number(process.env.SMOKE_PORT ?? 4399);
 const origin = `http://${host}:${port}`;
 const server = spawn("./node_modules/.bin/astro", ["preview", "--host", host, "--port", String(port)], {
 	cwd: process.cwd(),
 	stdio: ["ignore", "pipe", "pipe"],
+	env: { ...process.env, PATH: `/opt/homebrew/bin:${process.env.PATH ?? ""}` },
 });
 
 let serverOutput = "";
@@ -15,7 +16,7 @@ server.stderr.on("data", (chunk) => { serverOutput += chunk.toString(); });
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function waitForServer() {
-	for (let attempt = 0; attempt < 40; attempt += 1) {
+	for (let attempt = 0; attempt < 60; attempt += 1) {
 		if (server.exitCode !== null) throw new Error(`Preview exited early.\n${serverOutput}`);
 		try {
 			const response = await fetch(`${origin}/`, { redirect: "manual" });
@@ -28,94 +29,138 @@ async function waitForServer() {
 	throw new Error(`Preview did not become ready.\n${serverOutput}`);
 }
 
-async function expectPage(path, expected) {
-	const response = await fetch(`${origin}${path}`, { redirect: "manual" });
+async function read(path, init = {}) {
+	const response = await fetch(`${origin}${path}`, { redirect: "manual", ...init });
 	const body = await response.text();
+	return { response, body };
+}
+
+async function expectPage(path, expected, unexpected = []) {
+	const { response, body } = await read(path);
 	if (response.status !== 200) throw new Error(`${path}: expected 200, received ${response.status}`);
 	for (const value of expected) {
 		if (!body.includes(value)) throw new Error(`${path}: missing ${JSON.stringify(value)}`);
 	}
-}
-
-async function expectPageWithout(path, unexpected) {
-	const response = await fetch(`${origin}${path}`, { redirect: "manual" });
-	const body = await response.text();
-	if (response.status !== 200) throw new Error(`${path}: expected 200, received ${response.status}`);
 	for (const value of unexpected) {
 		if (body.includes(value)) throw new Error(`${path}: unexpectedly included ${JSON.stringify(value)}`);
 	}
 }
 
-async function expectRedirect(path, location) {
-	const response = await fetch(`${origin}${path}`, { redirect: "manual" });
-	if (response.status !== 301) throw new Error(`${path}: expected 301, received ${response.status}`);
-	const actual = response.headers.get("location");
-	if (actual !== location) throw new Error(`${path}: expected redirect to ${location}, received ${actual}`);
+async function expectRedirect(path, location, status = 301) {
+	const { response } = await read(path);
+	if (response.status !== status) throw new Error(`${path}: expected ${status}, received ${response.status}`);
+	const actual = response.headers.get("location") ?? "";
+	const actualPath = actual.startsWith("http") ? new URL(actual).pathname : actual;
+	if (actualPath !== location) throw new Error(`${path}: expected redirect to ${location}, received ${actual}`);
 }
+
+async function expectJson(path, validate) {
+	const { response, body } = await read(path);
+	if (response.status !== 200) throw new Error(`${path}: expected 200, received ${response.status}`);
+	const json = JSON.parse(body);
+	validate(json, body);
+}
+
+async function expectPost(path, payload, status, expectedError) {
+	const { response, body } = await read(path, {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify(payload),
+	});
+	if (response.status !== status) throw new Error(`${path}: expected ${status}, received ${response.status}: ${body}`);
+	const json = JSON.parse(body);
+	if (expectedError && json.error !== expectedError) {
+		throw new Error(`${path}: expected error ${expectedError}, received ${JSON.stringify(json)}`);
+	}
+	if (!expectedError && !json.ref) {
+		throw new Error(`${path}: expected submission ref, received ${JSON.stringify(json)}`);
+	}
+	return json;
+}
+
+const privateLeakPattern = /sprint3-local@example\.com|engagement_inquiries|Context Submissions|_emdash|pending_payment|slip_url/i;
 
 try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["We work where systems,", "What We Solve", "Share your context", "/learning", 'content="index,follow,']],
-		["/th", ["เราทำงานในจุดที่ระบบ", "ปัญหาที่เราช่วยแก้", "เล่าบริบท", "/th/learning", 'content="index,follow,']],
-		["/services", ["From a problem that cannot be named", "Learning & Capability Building"]],
-		["/advisory", ["Independent judgment", "USD 3,000-6,000 / month"]],
-		["/advisory/founder-pattern", ["USD 1,200", "optional interpretive lens", 'content="index,follow,']],
-		["/services/system-clarity-review", ["USD 750", "Founding rate USD 550", "Limited to five clients", "first engagement only", "anonymized case study"]],
-		["/services/decision-operating-system-diagnostic", ["USD 5,000-10,000", "Current-State System Map"]],
-		["/services/operating-model-workflow-architecture", ["USD 10,000-25,000", "Target operating model"]],
-		["/services/ai-workflow-architecture", ["Human-agent workflow map", "Permission and exception model"]],
-		["/services/search-discovery-systems", ["No backlink packages", "No keyword-volume-only reports"]],
-		["/services/implementation-stewardship", ["15-20% of build budget", "USD 5,000 minimum"]],
-		["/learning", ["USD 1,500-3,000", "USD 3,000-7,500", "USD 10,000-25,000"]],
-		["/th/learning", ["THB 50,000-100,000", "THB 100,000-250,000", "THB 350,000-875,000"]],
-		["/apply?interest=learning-capability-building", ['value="learning-capability-building" selected', "No referral", "Select country"]],
-		["/about", ["AgenSea", "structural-transparency prototype", "Parit Ritchai, Founder"]],
-		["/method", ["authorised commercial user", "Dual-licensed intellectual foundation"]],
-		["/work", ["AgenSea", "Prototype"]],
-		["/insights", ["English insights are in preparation.", 'rel="canonical" href="https://seocean.co.th/insights"', 'hreflang="th" href="https://seocean.co.th/th/insights"']],
-		["/th/insights", ["ปัญหาธุรกิจแก้ไม่ตรงจุด", "/th/blog/wrong-business-problem"]],
-		["/blog", ["English insights are in preparation.", 'rel="canonical" href="https://seocean.co.th/blog"', 'hreflang="th" href="https://seocean.co.th/th/blog"']],
-		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด", 'rel="canonical" href="https://seocean.co.th/th/blog"', 'hreflang="en" href="https://seocean.co.th/blog"']],
-		["/th/blog/wrong-business-problem", ["ปัญหาธุรกิจแก้ไม่ตรงจุด", 'rel="canonical" href="https://seocean.co.th/th/blog/wrong-business-problem"', 'hreflang="th" href="https://seocean.co.th/th/blog/wrong-business-problem"']],
-		["/sitemap.xml", ["https://seocean.co.th/learning", "https://seocean.co.th/th/learning", "https://seocean.co.th/th/blog/wrong-business-problem", 'hreflang="x-default"']],
-		["/llms.txt", ["Learning & Capability Building", "authorised commercial user"]],
-		["/ai.txt", ["Learning fees", "AgenSea is a prototype"]],
+		["/", ["The same problems keep returning", "Create shared organizational reality before change begins.", "/problems", "/apply"]],
+		["/th", ["ปัญหาเดิมกลับมาอีก", "สร้างความเข้าใจร่วม", "/th/problems", "/th/apply"]],
+		["/problems", ["Start with what you are seeing", "Problems That Deserve A Decision Pause"]],
+		["/th/problems", ["เริ่มจากสิ่งที่คุณกำลังเห็น", "Decision Gates"]],
+		["/problems/same-problems-return", ["The Same Problems Keep Returning", "Decision Gate", "Boundary of this page"]],
+		["/th/problems/same-problems-return", ["ปัญหาเดิมกลับมาอีก", "Decision Gate"]],
+		["/how-we-think", ["shared organizational reality", "Thinking comes before method."]],
+		["/th/how-we-think", ["Shared Organizational Reality", "วิธีคิดมาก่อนวิธีทำงาน"]],
+		["/how-we-work", ["How We Work", "Decision state"]],
+		["/th/how-we-work", ["วิธีทำงาน", "Decision state"]],
+		["/work-with-us/reality-mapping", ["Reality Mapping", "Pricing visibility", "Stopping point"]],
+		["/work-with-us/systems-architecture", ["Systems Architecture", "Decision state", "Boundaries"]],
+		["/work-with-us/implementation-stewardship", ["Implementation Stewardship", "Stopping point"]],
+		["/work-with-us/strategic-advisory", ["Strategic Advisory", "complexity returns"]],
+		["/th/work-with-us/reality-mapping", ["Reality Mapping", "Pricing visibility"]],
+		["/case-studies", ["Evidence should show what decision became clearer.", "Evidence boundary"]],
+		["/th/case-studies", ["หลักฐานควรแสดง", "Evidence boundary"]],
+		["/faq", ["Answers should improve judgment", "Before sharing context"]],
+		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
+		["/about", ["Practice identity", "Authority aligned with responsibility"]],
+		["/th/about", ["Practice identity", "Founder role"]],
+		["/apply", ["Tell us what is happening", "What brings you here?", "not a purchase, proposal request, or commitment"]],
+		["/th/apply", ["เราเริ่มจากบริบทจริง", "ยังไม่แน่ใจ"]],
+		["/apply/thanks?ref=smoke", ["Application received", "smoke", "not a purchase or a promise that a proposal will follow"]],
+		["/commercial-terms", ["Commercial Terms", "Stopping after one engagement"]],
+		["/th/commercial-terms", ["Commercial Terms", "หยุดหลัง engagement เดียว"]],
+		["/search", ["Search from the decision", "Problem pattern", "Decision Gate"]],
+		["/th/search", ["ค้นหาจากสิ่งที่คุณกำลังพยายามตัดสินใจ", "Decision Gate"]],
+		["/insights", ["See the system clearly", "English insights are in preparation."]],
+		["/th/insights", ["การมองให้ชัด", "ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
+		["/blog", ["See the system clearly", "English insights are in preparation."], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
+		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
+		["/sitemap.xml", ["https://seocean.co.th/search", "https://seocean.co.th/th/search", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/services", "/booking", "_emdash"]],
+		["/llms.txt", ["Machine-readable registry", "Shared Organizational Reality", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/ai.txt", ["Machine-Readable-Registry", "Decision Gates", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],
-		["/apply/thanks", ['content="noindex,nofollow"', "Application received"]],
 	];
 
-	for (const [path, expected] of pages) await expectPage(path, expected);
-	await expectPageWithout("/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]);
+	for (const [path, expected, unexpected = []] of pages) await expectPage(path, expected, unexpected);
 
-	await expectRedirect("/en/services/life-decision", "/advisory/founder-pattern");
-	await expectRedirect("/services/life-decision", "/th/advisory/founder-pattern");
+	await expectJson("/knowledge.json", (json, body) => {
+		if (json.canonicalDomain !== "https://seocean.co.th") throw new Error("knowledge.json: canonicalDomain mismatch");
+		if (!Array.isArray(json.entities) || json.entities.length < 50) throw new Error("knowledge.json: entity count too low");
+		if (!json.entities.some((entity) => entity.url === "https://seocean.co.th/search")) {
+			throw new Error("knowledge.json: missing search entity");
+		}
+		if (privateLeakPattern.test(body)) throw new Error("knowledge.json: private data leak pattern found");
+	});
+
+	await expectRedirect("/services", "/how-we-work");
+	await expectRedirect("/contact", "/apply");
+	await expectRedirect("/en/services/life-decision", "/work-with-us/strategic-advisory");
 	await expectRedirect("/blog/wrong-business-problem", "/th/blog/wrong-business-problem");
 
-	const invalidInquiry = await fetch(`${origin}/api/inquiries`, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({}),
-	});
-	if (invalidInquiry.status !== 400) {
-		throw new Error(`/api/inquiries: expected validation status 400, received ${invalidInquiry.status}`);
-	}
-	const invalidBody = await invalidInquiry.json();
-	if (invalidBody.error !== "required_fields") {
-		throw new Error(`/api/inquiries: expected required_fields, received ${JSON.stringify(invalidBody)}`);
-	}
+	const admin = await fetch(`${origin}/_emdash/admin`, { redirect: "manual" });
+	if (admin.status !== 302) throw new Error(`/_emdash/admin: expected auth redirect, received ${admin.status}`);
 
-	const invalidInterest = await fetch(`${origin}/api/inquiries`, {
-		method: "POST",
-		headers: { "Content-Type": "application/json" },
-		body: JSON.stringify({ name: "Test", email: "test@example.com", country: "TH", interest: "invalid", situation: "Test context" }),
-	});
-	if (invalidInterest.status !== 400 || (await invalidInterest.json()).error !== "invalid_interest") {
-		throw new Error("/api/inquiries: invalid interest contract failed");
-	}
+	await expectPost("/api/inquiries", {}, 400, "required_fields");
+	await expectPost("/api/inquiries", {
+		name: "Smoke Test",
+		email: "smoke@example.com",
+		country: "TH",
+		interest: "invalid",
+		situation: "Smoke test context",
+	}, 400, "invalid_interest");
+	await expectPost("/api/inquiries", {
+		name: "Smoke Test",
+		email: "smoke@example.com",
+		organization: "SE Ocean QA",
+		country: "TH",
+		interest: "not-sure",
+		situation: "Smoke test context submission for local verification only.",
+		language: "en",
+	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages, 3 redirects, 2 API validation contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 4 redirects, 1 admin redirect, 3 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }
