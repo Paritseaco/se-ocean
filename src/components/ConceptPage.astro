@@ -1,0 +1,208 @@
+---
+import Base from "../layouts/Base.astro";
+import type { DecisionLang, DecisionPage } from "../data/decision-architecture";
+import { BoundaryNote, Breadcrumbs, Button, Card, SectionHeader } from "./primitives";
+import { JourneyTimeline, NextDecision } from "./ux";
+
+interface Props {
+	lang?: DecisionLang;
+	page: DecisionPage;
+	concept?: "think" | "work";
+}
+
+const { lang = "en", page, concept = "think" } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
+const breadcrumbs = [
+	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
+	{ label: t(page.title) },
+];
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "WebPage",
+	name: t(page.title),
+	description: t(page.description),
+	inLanguage: lang,
+};
+---
+
+<Base lang={lang} title={t(page.title)} description={t(page.description)} structuredData={structuredData}>
+	<section class:list={["concept-hero", "section", `is-${concept}`]}>
+		<div class="container concept-hero__grid">
+			<div>
+				<Breadcrumbs items={breadcrumbs} />
+				<p class="eyebrow">{t(page.kicker)}</p>
+				<h1>{t(page.headline)}</h1>
+				<p>{t(page.lede)}</p>
+				<div class="hero-actions">
+					<Button href={t(page.ctaHref)} variant="primary" size="lg">{t(page.ctaLabel)}</Button>
+					{page.secondaryCtaHref && page.secondaryCtaLabel && (
+						<Button href={t(page.secondaryCtaHref)} variant="secondary" size="lg">{t(page.secondaryCtaLabel)}</Button>
+					)}
+				</div>
+			</div>
+			<aside class="decision-state">
+				<span>{isThai ? "Decision state" : "Decision state"}</span>
+				<p>{t(page.decisionState)}</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="concept-sections section">
+		<div class="container concept-stack">
+			{page.sections.map((section, index) => (
+				<article class="concept-section">
+					<div class="section-index">0{index + 1}</div>
+					<div class="concept-section__body">
+						<SectionHeader eyebrow={t(section.kicker)} title={t(section.title)} lede={t(section.body)} />
+						{section.items && section.items.length > 0 && (
+							<JourneyTimeline
+								steps={section.items.map((item, itemIndex) => ({
+									label: String(itemIndex + 1).padStart(2, "0"),
+									title: t(item.title),
+									body: t(item.body),
+								}))}
+							/>
+						)}
+					</div>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="concept-boundary section">
+		<div class="container split-head">
+			<SectionHeader
+				eyebrow={isThai ? "Boundary" : "Boundary"}
+				title={concept === "think"
+					? (isThai ? "วิธีคิดมาก่อนวิธีทำงาน" : "Thinking comes before method.")
+					: (isThai ? "รูปแบบงานไม่ใช่ catalog" : "Work formats are not a catalog.")}
+				lede={concept === "think"
+					? (isThai ? "หน้านี้ยังไม่อธิบาย scope, ราคา หรือ deliverables เพราะผู้เข้าชมควรเข้าใจ worldview ก่อน" : "This page does not explain scope, pricing, or deliverables because the worldview should be understood first.")
+					: (isThai ? "การทำงานควรเริ่มจาก decision state ไม่ใช่การเลือก service จากเมนู" : "Work should begin from the decision state, not from choosing a service from a menu.")}
+			/>
+			<div class="concept-cards">
+				<Card
+					eyebrow={isThai ? "Next" : "Next"}
+					title={concept === "think" ? (isThai ? "ดูวิธีทำงาน" : "See how the thinking becomes practice") : (isThai ? "ดูรูปแบบงาน" : "Review work formats")}
+					body={concept === "think" ? (isThai ? "เมื่อวิธีคิดชัดแล้ว ค่อยดูว่าการทำงานเริ่มอย่างไร" : "Once the philosophy is clear, the working sequence becomes easier to judge.") : (isThai ? "ดูว่าแต่ละ work format เหมาะกับ decision state ใด" : "See which work format belongs to which decision state.")}
+					href={concept === "think" ? `${prefix}/how-we-work` : `${prefix}/work-with-us/reality-mapping`}
+				/>
+				<BoundaryNote
+					title={isThai ? "สิ่งที่หน้านี้ไม่พยายามทำ" : "What this page does not try to do"}
+					items={[
+						isThai ? "ไม่บังคับให้เลือกบริการทันที" : "It does not force an immediate service choice.",
+						isThai ? "ไม่ให้คำวินิจฉัยจากบริบทไม่พอ" : "It does not diagnose from incomplete context.",
+						isThai ? "ไม่สร้างความมั่นใจเร็วเกินจำเป็น" : "It does not create premature certainty.",
+					]}
+				/>
+			</div>
+		</div>
+	</section>
+
+	<section class="next-band section">
+		<div class="container">
+			<NextDecision
+				title={isThai ? "ตัดสินใจต่อจากจุดนี้" : "Decide what should become clearer next."}
+				body={isThai ? "ถ้ายังอยู่ในช่วงสำรวจ อ่าน problem patterns ต่อ ถ้าการตัดสินใจเกิดขึ้นแล้ว ค่อยเล่าบริบท" : "If you are still exploring, continue through problem patterns. If the decision is active, share context without treating it as a proposal request."}
+				primaryLabel={t(page.ctaLabel)}
+				primaryHref={t(page.ctaHref)}
+				secondaryLabel={page.secondaryCtaLabel ? t(page.secondaryCtaLabel) : undefined}
+				secondaryHref={page.secondaryCtaHref ? t(page.secondaryCtaHref) : undefined}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.concept-hero {
+		border-bottom: 1px solid var(--line);
+		padding-block: 5rem;
+	}
+
+	.concept-hero__grid,
+	.split-head {
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: start;
+	}
+
+	.concept-hero h1 {
+		max-width: 18ch;
+		margin-top: 1rem;
+		font-size: clamp(2.4rem, 5vw, 4.35rem);
+		line-height: 1.04;
+	}
+
+	.concept-hero p:not(.eyebrow) {
+		max-width: 50rem;
+		margin-top: 1.35rem;
+		color: var(--ink-2);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin-top: 2rem;
+	}
+
+	.decision-state {
+		border-top: 1px solid var(--ink-2);
+		padding-top: 1rem;
+	}
+
+	.decision-state span,
+	.section-index {
+		color: var(--accent-amber);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.decision-state p {
+		margin-top: 0.8rem;
+		color: var(--ink-2);
+		line-height: 1.7;
+	}
+
+	.concept-stack {
+		display: grid;
+		border-top: 1px solid var(--ink-2);
+	}
+
+	.concept-section {
+		display: grid;
+		grid-template-columns: 5rem 1fr;
+		gap: 2rem;
+		border-bottom: 1px solid var(--line);
+		padding: 2rem 0;
+	}
+
+	.concept-section__body {
+		display: grid;
+		gap: 1.4rem;
+	}
+
+	.concept-boundary {
+		border-block: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	.concept-cards {
+		display: grid;
+		gap: 1rem;
+	}
+
+	@media (max-width: 900px) {
+		.concept-hero__grid,
+		.split-head,
+		.concept-section {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,5 +1,14 @@
 ---
-import DecisionArchitecturePage from "../components/DecisionArchitecturePage.astro";
+import { getEmDashCollection } from "emdash";
+import ConceptPage from "../components/ConceptPage.astro";
 import { standalonePages } from "../data/decision-architecture";
+import { findManagedPage, managedPageToDecisionPage } from "../lib/managed-pages";
+
+const lang = "en";
+const routePath = "/how-we-work";
+const { entries, cacheHint } = await getEmDashCollection("pages", { status: "published", limit: 100 });
+Astro.cache.set(cacheHint);
+const managedPage = findManagedPage(entries, routePath, lang);
+const page = managedPageToDecisionPage(managedPage, standalonePages["how-we-work"], lang);
 ---
-<DecisionArchitecturePage lang="en" page={standalonePages["how-we-work"]} variant="standard" />
+<ConceptPage lang={lang} page={page} concept="work" />
