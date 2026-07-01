@@ -45,6 +45,8 @@
 
 	/* Signal orange, used only for friction points and small markers. */
 	--accent-amber: #d2611f;
+	--accent-amber-readable: #a83f08;
+	--accent-amber-on-dark: #f2dfd2;
 	--accent-amber-soft: #f2dfd2;
 
 	/* ── Legacy brand — Cyan / Teal ──────────────────────

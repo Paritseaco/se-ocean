@@ -197,7 +197,7 @@ const footerGroups = isThai
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
 					<p>{isThai ? "Shared organizational reality before change begins." : "Shared organizational reality before change begins."}</p>
-					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"} <span aria-hidden="true">→</span></a>
+					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"}</a>
 				</div>
 				{footerGroups.map((group) => (
 					<div class="footer-group"><h2>{group.title}</h2>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
@@ -265,6 +265,16 @@ const footerGroups = isThai
 	.footer-group a:hover { color: #fff; }
 	.footer-bottom { display: flex; justify-content: space-between; border-top: 1px solid var(--line-on-dark); padding-block: 1.25rem; color: var(--ink-on-dark-mute); font-size: .75rem; }
 	.footer-bottom a { color: inherit; }
+	@media (prefers-reduced-motion: reduce) {
+		html { scroll-behavior: auto; }
+		*, *::before, *::after {
+			animation-duration: 0.001ms !important;
+			animation-iteration-count: 1 !important;
+			scroll-behavior: auto !important;
+			transition-duration: 0.001ms !important;
+		}
+		.btn:hover { transform: none; }
+	}
 	@media (max-width: 1050px) {
 		.nav-toggle { display: flex; }
 		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; max-height: calc(100vh - var(--header-height)); overflow-y: auto; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; }
