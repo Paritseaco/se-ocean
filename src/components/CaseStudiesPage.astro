@@ -185,7 +185,7 @@ const structuredData = {
 
 	.proof-frame__grid {
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
 		gap: 1px;
 		margin-top: 2rem;
 		border: 1px solid var(--line);
@@ -304,10 +304,6 @@ const structuredData = {
 	}
 
 	@media (max-width: 1000px) {
-		.proof-frame__grid {
-			grid-template-columns: 1fr;
-		}
-
 		.artifact-grid {
 			grid-template-columns: 1fr;
 			gap: 2rem;

@@ -84,16 +84,16 @@ const priceArchitecture = th
 				lede={th ? "ตัวเลขด้านล่างเป็นสัญญาณงบประมาณสำหรับการประเมินเบื้องต้น งานที่มีความเสี่ยงสูง หลายทีม หรือขอบเขตยังไม่ชัดจะเสนอราคาเมื่อมีบริบทพอ" : "These numbers are budget signals for initial evaluation. High-risk, multi-team, or unclear scopes are priced only after enough context exists."}
 			/>
 			<div class="price-table">
-				<div class="price-table__head">
-					<span>{th ? "ขั้น" : "Layer"}</span>
-					<span>{th ? "งบประมาณ" : "Budget signal"}</span>
-					<span>{th ? "สิ่งที่ซื้อจริง" : "What is actually bought"}</span>
-				</div>
 				{priceArchitecture.map(([layer, price, body]) => (
 					<div class="price-table__row">
-						<strong>{layer}</strong>
-						<b>{price}</b>
-						<p>{body}</p>
+						<header>
+							<strong>{layer}</strong>
+							<b>{price}</b>
+						</header>
+						<div>
+							<span>{th ? "สิ่งที่ซื้อจริง" : "What is actually bought"}</span>
+							<p>{body}</p>
+						</div>
 					</div>
 				))}
 			</div>
@@ -178,27 +178,31 @@ const priceArchitecture = th
 	}
 
 	.price-table {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+		gap: 1rem;
 		margin-top: 2rem;
-		border: 1px solid var(--line);
-		background: var(--line);
 	}
 
-	.price-table__head,
 	.price-table__row {
 		display: grid;
-		grid-template-columns: 0.9fr 0.85fr 1.4fr;
-		gap: 1px;
-		background: var(--line);
+		align-content: start;
+		gap: 1rem;
+		border: 1px solid var(--line);
+		border-top: 3px solid color-mix(in srgb, var(--accent-indigo-deep) 58%, var(--line));
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
+		padding: clamp(1.05rem, 2vw, 1.25rem);
 	}
 
-	.price-table__head span,
-	.price-table__row > * {
-		margin: 0;
-		background: var(--paper);
-		padding: clamp(0.9rem, 2vw, 1.1rem);
+	.price-table__row header {
+		display: grid;
+		gap: 0.45rem;
+		padding-bottom: 0.9rem;
+		border-bottom: 1px solid var(--line-soft);
 	}
 
-	.price-table__head span {
+	.price-table__row span {
 		color: var(--accent-amber-readable);
 		font-family: var(--font-mono);
 		font-size: 0.72rem;
@@ -217,6 +221,7 @@ const priceArchitecture = th
 	}
 
 	.price-table__row p {
+		margin: 0.35rem 0 0;
 		color: var(--ink-2);
 		font-size: 0.94rem;
 		line-height: 1.65;
@@ -225,14 +230,6 @@ const priceArchitecture = th
 	@media (max-width: 900px) {
 		.terms-grid,
 		.split {
-			grid-template-columns: 1fr;
-		}
-
-		.price-table__head {
-			display: none;
-		}
-
-		.price-table__row {
 			grid-template-columns: 1fr;
 		}
 	}

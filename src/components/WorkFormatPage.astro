@@ -625,32 +625,23 @@ const structuredData = {
 	<section class="work-format-body section">
 		<div class="container work-format-grid">
 			<div class="work-format-main">
-				<RealityCheck
-					eyebrow={isThai ? "When this is appropriate" : "When this is appropriate"}
-					title={isThai ? "รูปแบบงานนี้ควรเริ่มจากภาวะการตัดสินใจ ไม่ใช่จากชื่อบริการ" : "This work begins from the decision state, not from the service name."}
-					appearanceLabel={isThai ? "เหมาะกับ" : "For"}
-					appearance={data.who_it_is_for}
-					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
-					reality={data.who_it_is_not_for}
-				/>
-
-				{engagementShape.length > 0 && (
-					<section class="engagement-shape">
-						<SectionHeader
-							eyebrow={isThai ? "Engagement shape" : "Engagement shape"}
-							title={isThai ? "งานนี้เกิดขึ้นในรูปแบบไหน" : "What this work can look like."}
-							lede={isThai ? "ลูกค้าไม่จำเป็นต้องรู้ชื่อบริการตั้งแต่แรก แต่ควรเห็นว่าการร่วมงานจะลึกแค่ไหน และ SE Ocean จะเข้าไปเกี่ยวข้องกับองค์กรอย่างไร" : "The buyer does not need to know the service name first. They should know how deep the work may go and how SE Ocean will engage with the organization."}
-						/>
-						<ol>
-							{engagementShape.map((item, index) => (
-								<li>
-									<span>{String(index + 1).padStart(2, "0")}</span>
-									<p>{item}</p>
-								</li>
-							))}
-						</ol>
-					</section>
-				)}
+				<section class="decision-brief" aria-label={isThai ? "สรุปก่อนอ่านรายละเอียด" : "Quick decision brief"}>
+					<article>
+						<span>{isThai ? "เริ่มเมื่อ" : "Start when"}</span>
+						<strong>{isThai ? "ก่อนเริ่ม ต้องจริงแค่ไหน" : "What must be true before starting"}</strong>
+						<p>{data.entry_conditions}</p>
+					</article>
+					<article>
+						<span>{isThai ? "ซื้อแยกได้ไหม" : "Standalone"}</span>
+						<strong>{data.standalone_purchase ? (isThai ? "ซื้อแยกได้ ถ้า context พอ" : "Can stand alone when context is sufficient") : (isThai ? "ต้องมีบริบทก่อน" : "Requires prior context")}</strong>
+						<p>{data.standalone_risk}</p>
+					</article>
+					<article>
+						<span>{isThai ? "หยุดเมื่อ" : "Stopping point"}</span>
+						<strong>{isThai ? "หยุดเมื่อการตัดสินใจชัดพอ" : "Stop when the decision is clear enough"}</strong>
+						<p>{data.stopping_point}</p>
+					</article>
+				</section>
 
 				{entryLadder.length > 0 && (
 					<section class="entry-ladder">
@@ -683,25 +674,56 @@ const structuredData = {
 							lede={isThai ? "ราคาเหล่านี้ช่วยให้ประเมินงบได้ก่อนคุย ไม่ใช่คำสัญญาว่าทุกบริบทจะราคาเท่ากัน งานที่ความเสี่ยงสูงหรือ scope กว้างจะเสนอราคาหลังเห็นบริบทจริง" : "These ranges help the buyer estimate budget before a conversation. They are not a promise that every context prices the same. Higher-risk or broader scopes require a proposal after context review."}
 						/>
 						<div class="offer-options__table">
-							<div class="offer-options__head">
-								<span>{isThai ? "รูปแบบ" : "Option"}</span>
-								<span>{isThai ? "งบประมาณ" : "Budget"}</span>
-								<span>{isThai ? "เหมาะเมื่อ" : "Best for"}</span>
-								<span>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</span>
-								<span>{isThai ? "ขอบเขต" : "Boundary"}</span>
-							</div>
 							{offerOptions.map((option) => (
 								<article class="offer-options__row">
-									<strong>{option.name}</strong>
-									<b>{option.price}</b>
-									<p>{option.bestFor}</p>
-									<p>{option.receive}</p>
-									<p>{option.boundary}</p>
+									<header>
+										<strong>{option.name}</strong>
+										<b>{option.price}</b>
+									</header>
+									<div>
+										<span>{isThai ? "เหมาะเมื่อ" : "Best for"}</span>
+										<p>{option.bestFor}</p>
+									</div>
+									<div>
+										<span>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</span>
+										<p>{option.receive}</p>
+									</div>
+									<div>
+										<span>{isThai ? "ขอบเขต" : "Boundary"}</span>
+										<p>{option.boundary}</p>
+									</div>
 								</article>
 							))}
 						</div>
 					</section>
 				)}
+
+				{engagementShape.length > 0 && (
+					<section class="engagement-shape">
+						<SectionHeader
+							eyebrow={isThai ? "Engagement shape" : "Engagement shape"}
+							title={isThai ? "งานนี้เกิดขึ้นในรูปแบบไหน" : "What this work can look like."}
+							lede={isThai ? "ลูกค้าไม่จำเป็นต้องรู้ชื่อบริการตั้งแต่แรก แต่ควรเห็นว่าการร่วมงานจะลึกแค่ไหน และ SE Ocean จะเข้าไปเกี่ยวข้องกับองค์กรอย่างไร" : "The buyer does not need to know the service name first. They should know how deep the work may go and how SE Ocean will engage with the organization."}
+						/>
+						<ol>
+							{engagementShape.map((item, index) => (
+								<li>
+									<span>{String(index + 1).padStart(2, "0")}</span>
+									<p>{item}</p>
+								</li>
+							))}
+						</ol>
+					</section>
+				)}
+
+				<RealityCheck
+					eyebrow={isThai ? "When this is appropriate" : "When this is appropriate"}
+					title={isThai ? "ใช้รูปแบบงานนี้เมื่อ decision state ตรง ไม่ใช่เพราะชื่อบริการฟังดูใช่" : "Use this format when the decision state fits, not because the service name sounds right."}
+					appearanceLabel={isThai ? "เหมาะกับ" : "For"}
+					appearance={data.who_it_is_for}
+					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
+					reality={data.who_it_is_not_for}
+				/>
 
 				{focusedTracks.length > 0 && (
 					<section class="focused-tracks">
@@ -733,13 +755,8 @@ const structuredData = {
 				eyebrow={isThai ? "Cost of wrong decisions" : "Cost of wrong decisions"}
 				title={isThai ? "สิ่งที่องค์กรกำลังจะทำ อาจไม่ใช่สิ่งที่ปัญหาต้องการ" : "What the organization is about to do may not be what the problem requires."}
 				lede={isThai ? "SE Ocean ไม่ได้เพิ่มความเสี่ยงด้วยการเร่งให้เปลี่ยน เราช่วยตรวจว่าความเสี่ยงที่ใหญ่กว่าคือการเปลี่ยนจากภาพที่ยังไม่ครบหรือไม่" : "SE Ocean does not add risk by rushing change. It helps test whether the larger risk is changing the wrong thing."}
-			/>
+						/>
 						<div class="decision-cost__table">
-							<div class="decision-cost__head">
-								<span>{isThai ? "สิ่งที่กำลังจะทำ" : "Likely action"}</span>
-								<span>{isThai ? "สมมติฐานที่ซ่อนอยู่" : "Hidden assumption"}</span>
-								<span>{isThai ? "ต้นทุนที่มองไม่เห็น" : "Cost that may stay hidden"}</span>
-							</div>
 							{decisionCostRows.map(([action, assumption, cost]) => (
 								<div class="decision-cost__row">
 									<strong>{action}</strong>
@@ -784,22 +801,6 @@ const structuredData = {
 			</div>
 
 			<aside class="work-format-side">
-				<Card
-					eyebrow={isThai ? "Entry conditions" : "Entry conditions"}
-					title={isThai ? "ก่อนเริ่ม ต้องจริงแค่ไหน" : "What must be true before starting"}
-					body={data.entry_conditions}
-				/>
-				<Card
-					eyebrow={isThai ? "Standalone" : "Standalone"}
-					title={data.standalone_purchase ? (isThai ? "ซื้อแยกได้ ถ้า context พอ" : "Can stand alone when context is sufficient") : (isThai ? "ต้องมีบริบทก่อน" : "Requires prior context")}
-					body={data.standalone_risk}
-					tone="boundary"
-				/>
-				<BoundaryNote
-					title={isThai ? "Stopping point" : "Stopping point"}
-					body={data.stopping_point}
-					tone="commercial"
-				/>
 				{relatedProblems.length > 0 && (
 					<RelatedLinks title={isThai ? "Problem patterns ที่เกี่ยวข้อง" : "Related problem patterns"} items={relatedProblems} />
 				)}
@@ -846,12 +847,24 @@ const structuredData = {
 	}
 
 	.work-format-hero__grid,
-	.work-format-grid,
 	.split-head {
 		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: start;
+	}
+
+	.work-format-grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: clamp(2.5rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.work-format-main {
+		display: grid;
+		gap: clamp(3.5rem, 6vw, 5rem);
+		max-width: 100%;
 	}
 
 	.work-format-hero h1 {
@@ -870,9 +883,7 @@ const structuredData = {
 		line-height: 1.75;
 	}
 
-	.commercial-panel,
-	.work-format-side,
-	.work-format-main {
+	.commercial-panel {
 		display: grid;
 		gap: 1rem;
 	}
@@ -925,6 +936,42 @@ const structuredData = {
 		color: var(--ink-2);
 		font-size: 0.94rem;
 		line-height: 1.6;
+	}
+
+	.decision-brief {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.decision-brief article {
+		display: grid;
+		align-content: start;
+		gap: 0.55rem;
+		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
+		padding: clamp(1rem, 2vw, 1.25rem);
+	}
+
+	.decision-brief span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.decision-brief strong {
+		color: var(--ink-1);
+		font-size: 1rem;
+		line-height: 1.38;
+	}
+
+	.decision-brief p {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.9rem;
+		line-height: 1.62;
 	}
 
 	.engagement-shape,
@@ -1052,27 +1099,35 @@ const structuredData = {
 	}
 
 	.offer-options__table {
-		border: 1px solid var(--line);
-		background: var(--line);
-		box-shadow: inset 0 2px 0 color-mix(in srgb, var(--accent-indigo-deep) 38%, transparent);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+		gap: 1rem;
 	}
 
-	.offer-options__head,
 	.offer-options__row {
 		display: grid;
-		grid-template-columns: 0.85fr 0.75fr 1.1fr 1.25fr 1fr;
-		gap: 1px;
-		background: var(--line);
+		align-content: start;
+		gap: 1rem;
+		border: 1px solid var(--line);
+		border-top: 3px solid color-mix(in srgb, var(--accent-indigo-deep) 62%, var(--line));
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
+		padding: clamp(1.05rem, 2vw, 1.25rem);
 	}
 
-	.offer-options__head span,
-	.offer-options__row > * {
-		margin: 0;
-		background: var(--paper);
-		padding: clamp(0.85rem, 1.8vw, 1rem);
+	.offer-options__row header {
+		display: grid;
+		gap: 0.45rem;
+		padding-bottom: 0.9rem;
+		border-bottom: 1px solid var(--line-soft);
 	}
 
-	.offer-options__head span {
+	.offer-options__row div {
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.offer-options__row span {
 		color: var(--accent-amber-readable);
 		font-family: var(--font-mono);
 		font-size: 0.7rem;
@@ -1081,7 +1136,7 @@ const structuredData = {
 
 	.offer-options__row strong {
 		color: var(--ink-1);
-		font-size: 1rem;
+		font-size: 1.12rem;
 		line-height: 1.4;
 	}
 
@@ -1092,6 +1147,7 @@ const structuredData = {
 	}
 
 	.offer-options__row p {
+		margin: 0;
 		color: var(--ink-2);
 		font-size: 0.9rem;
 		line-height: 1.6;
@@ -1154,35 +1210,20 @@ const structuredData = {
 	}
 
 	.decision-cost__table {
-		border: 1px solid var(--line);
-		background: var(--line);
-		box-shadow: inset 0 2px 0 color-mix(in srgb, var(--accent-amber-readable) 45%, transparent);
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+		gap: 1rem;
 	}
 
-	.decision-cost__head,
 	.decision-cost__row {
 		display: grid;
-		grid-template-columns: .8fr .9fr 1.3fr;
-		gap: 1px;
-		background: var(--line);
-	}
-
-	.decision-cost__head span,
-	.decision-cost__row > * {
-		margin: 0;
-		background: var(--paper);
-		padding: clamp(.9rem, 2vw, 1.1rem);
-	}
-
-	.decision-cost__row strong {
-		border-left: 2px solid color-mix(in srgb, var(--accent-amber-readable) 62%, transparent);
-	}
-
-	.decision-cost__head span {
-		color: var(--accent-amber-readable);
-		font-family: var(--font-mono);
-		font-size: .72rem;
-		text-transform: uppercase;
+		align-content: start;
+		gap: 0.7rem;
+		border: 1px solid var(--line);
+		border-left: 3px solid color-mix(in srgb, var(--accent-amber-readable) 58%, var(--line));
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
+		padding: clamp(1rem, 2vw, 1.2rem);
 	}
 
 	.decision-cost__row strong {
@@ -1191,35 +1232,21 @@ const structuredData = {
 	}
 
 	.decision-cost__row p {
+		margin: 0;
 		color: var(--ink-2);
 		font-size: .94rem;
 		line-height: 1.65;
 	}
 
 	.work-format-side {
-		position: sticky;
-		top: 6rem;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		gap: 1rem;
 	}
 
-	.work-format-side :global(.primitive-card) {
-		border-radius: var(--radius-md);
-		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
-		box-shadow: none;
-	}
-
-	.work-format-side :global(.primitive-card),
 	.work-format-main :global(.primitive-card),
 	.work-format-main :global(.reality-check__panel) {
 		border-color: var(--line);
-	}
-
-	.work-format-side :global(.primitive-card.is-boundary),
-	.work-format-side :global(.primitive-card.is-commercial) {
-		background: color-mix(in srgb, var(--paper-2) 76%, var(--paper-pure));
-	}
-
-	.work-format-side :global(.primitive-card h3) {
-		font-size: 1.05rem;
 	}
 
 	.work-format-main :global(.reality-check__panel) {
@@ -1234,30 +1261,15 @@ const structuredData = {
 
 	@media (max-width: 900px) {
 		.work-format-hero__grid,
-		.work-format-grid,
 		.split-head {
 			grid-template-columns: 1fr;
-		}
-
-		.work-format-side {
-			position: static;
-		}
-
-		.decision-cost__head {
-			display: none;
 		}
 
 		.focused-tracks__head {
 			display: none;
 		}
 
-		.offer-options__head {
-			display: none;
-		}
-
-		.focused-tracks__row,
-		.decision-cost__row,
-		.offer-options__row {
+		.focused-tracks__row {
 			grid-template-columns: 1fr;
 		}
 
