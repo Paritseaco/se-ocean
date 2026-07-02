@@ -23,6 +23,107 @@ const schema = {
 	provider: { "@type": "Organization", name: "SE Ocean", url: absoluteUrl("/") },
 	areaServed: "Worldwide",
 };
+const engagementShapeBySlug: Record<string, Record<PracticeLang, string[]>> = {
+	"system-clarity-review": {
+		en: [
+			"One focused 90-minute session with preparation from the context you submit.",
+			"A short written note follows, so the next decision is not left as a vague conversation.",
+			"Best used as a paid first read before committing to a larger diagnostic or architecture engagement.",
+		],
+		th: [
+			"เป็น session เจาะจง 90 นาที โดยเตรียมจากบริบทที่คุณส่งมาก่อน",
+			"มีเอกสารสรุปสั้นหลัง session เพื่อไม่ให้จบแค่การคุยแล้วแยกย้าย",
+			"เหมาะเป็น paid first read ก่อนตัดสินใจว่าจะต้องวินิจฉัยหรือออกแบบระบบต่อหรือไม่",
+		],
+	},
+	"strategic-systems": {
+		en: [
+			"Can run as project advisory for a defined decision, or as a 3-month retainer when the decision rhythm is ongoing.",
+			"Usually combines decision reviews, async advisory within boundaries, and priority/risk tracking.",
+			"SE Ocean sharpens judgment. Executive authority stays with the client.",
+		],
+		th: [
+			"ทำได้ทั้ง project advisory สำหรับการตัดสินใจที่กำหนดขอบเขตแล้ว หรือ retainer 3 เดือนเมื่อมี decision rhythm ต่อเนื่อง",
+			"โดยทั่วไปประกอบด้วย decision review, async advisory ภายใต้ขอบเขต และการติดตาม priority/risk",
+			"SE Ocean ช่วยทำให้ judgment คมขึ้น แต่อำนาจตัดสินใจยังอยู่กับลูกค้า",
+		],
+	},
+	"founder-pattern": {
+		en: [
+			"Application-based advisory for one high-stakes personal-business decision.",
+			"Usually one deep session plus a Pattern & Decision Memo.",
+			"Symbolic lenses are optional interpretation, not evidence or instruction.",
+		],
+		th: [
+			"เป็น advisory ผ่านการส่งบริบท สำหรับการตัดสินใจสำคัญที่ชีวิตกับธุรกิจแยกกันไม่ขาด",
+			"โดยทั่วไปเป็น deep session หนึ่งครั้ง พร้อม Pattern & Decision Memo",
+			"เลนส์เชิงสัญลักษณ์เป็นตัวเลือกในการตีความ ไม่ใช่หลักฐานหรือคำสั่งให้ตัดสินใจ",
+		],
+	},
+	"decision-operating-system-diagnostic": {
+		en: [
+			"Runs 2-4 weeks across interviews, artefact review, workflow tracing, and decision-path analysis.",
+			"May include onsite observation when the real workflow cannot be understood from documents or calls.",
+			"Ends with a current-state model and implementation brief, not a generic recommendation deck.",
+		],
+		th: [
+			"ใช้เวลา 2-4 สัปดาห์ ครอบคลุม interview, artefact review, workflow tracing และ decision-path analysis",
+			"อาจมี onsite observation เมื่อ workflow จริงอ่านจากเอกสารหรือ call ไม่พอ",
+			"จบด้วย current-state model และ implementation brief ไม่ใช่ deck คำแนะนำทั่วไป",
+		],
+	},
+	"operating-model-workflow-architecture": {
+		en: [
+			"Begins after the structural problem is clear enough to design around.",
+			"Usually runs 4-8 weeks with leadership working sessions and architecture reviews.",
+			"Produces an implementation-ready operating model, not isolated workflow diagrams.",
+		],
+		th: [
+			"เริ่มหลังปัญหาเชิงโครงสร้างชัดพอจะออกแบบรอบมันได้",
+			"โดยทั่วไปใช้เวลา 4-8 สัปดาห์ ผ่าน leadership working session และ architecture review",
+			"ผลลัพธ์คือ operating model ที่พร้อมใช้เป็นฐาน implementation ไม่ใช่ workflow diagram แยกชิ้น",
+		],
+	},
+	"ai-workflow-architecture": {
+		en: [
+			"Starts by deciding what should stay human, what AI may do, and where accountability sits.",
+			"Can be a focused architecture review or a deeper workflow redesign before specialist build.",
+			"SE Ocean does not sell licenses or AI tooling. The work defines operating conditions before tools are chosen.",
+		],
+		th: [
+			"เริ่มจากการตัดสินใจว่างานใดต้องอยู่กับมนุษย์ AI ทำอะไรได้ และความรับผิดชอบอยู่ตรงไหน",
+			"ทำได้ทั้ง architecture review เฉพาะจุด หรือ workflow redesign ที่ลึกขึ้นก่อนส่งต่อให้ specialist สร้าง",
+			"SE Ocean ไม่ขาย license หรือเครื่องมือ AI งานนี้กำหนดเงื่อนไขการทำงานก่อนเลือกเครื่องมือ",
+		],
+	},
+	"search-discovery-systems": {
+		en: [
+			"Can start as a diagnostic when search, content, product, and growth are disconnected.",
+			"Can become architecture work when entity, information, and market structure need redesign.",
+			"This is not monthly SEO execution. It creates the system that execution should follow.",
+		],
+		th: [
+			"เริ่มเป็น diagnostic ได้เมื่อ search, content, product และ growth แยกขาดจากกัน",
+			"ขยายเป็น architecture work ได้เมื่อ entity, information และ market structure ต้องถูกออกแบบใหม่",
+			"นี่ไม่ใช่งาน SEO รายเดือน แต่เป็นการสร้างระบบที่ execution ควรเดินตาม",
+		],
+	},
+	"implementation-stewardship": {
+		en: [
+			"Runs alongside the implementation programme, vendor work, or specialist build.",
+			"SE Ocean joins review points, decision logs, acceptance criteria, and change-control discussions.",
+			"Specialists own delivery. SE Ocean protects the design logic and governance boundaries.",
+		],
+		th: [
+			"ดำเนินไปพร้อม implementation programme, vendor work หรือ specialist build",
+			"SE Ocean เข้าร่วม review point, decision log, acceptance criteria และ change-control discussion",
+			"specialist รับผิดชอบ delivery ส่วน SE Ocean ปกป้องตรรกะของแบบและขอบเขต governance",
+		],
+	},
+};
+const engagementShape = engagementShapeBySlug[practice.slug]?.[lang] ?? [
+	isThai ? "กำหนดรูปแบบงานหลังเห็นบริบทจริง" : "Engagement shape is set after the real context is reviewed.",
+];
 ---
 <Base lang={lang} title={practice.name[lang]} description={practice.summary[lang]} structuredData={schema}>
 	<section class="practice-hero section">
@@ -38,7 +139,7 @@ const schema = {
 			</div>
 			<aside class="practice-meta">
 				<div><span>{isThai ? "ระยะเวลา" : "Duration"}</span><strong>{practice.duration[lang]}</strong></div>
-				{practice.price && <div><span>{isThai ? "ราคา" : "Price"}</span><strong>{practice.price[lang]}</strong></div>}
+				{practice.price && <div><span>{isThai ? "สัญญาณงบประมาณ" : "Budget signal"}</span><strong>{practice.price[lang]}</strong></div>}
 				{practice.foundingPrice && <div><span>{isThai ? "Founding programme" : "Founding programme"}</span><strong>{practice.foundingPrice[lang]}</strong></div>}
 			</aside>
 		</div>
@@ -58,15 +159,27 @@ const schema = {
 		</div>
 	</section>
 
+	<section class="engagement-shape-section section">
+		<div class="container statement-grid">
+			<p class="section-number">02</p>
+			<div>
+				<h2>{isThai ? "รูปแบบงานเกิดขึ้นอย่างไร" : "What the work can look like"}</h2>
+				<ol class="shape-list">
+					{engagementShape.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}
+				</ol>
+			</div>
+		</div>
+	</section>
+
 	<section class="practice-details section">
 		<div class="container details-grid">
 			<div class="detail-block">
-				<p class="section-number">02</p>
+				<p class="section-number">03</p>
 				<h2>{isThai ? "เหมาะเมื่อ" : "Use this when"}</h2>
 				<ul>{practice.fit[lang].map((item) => <li>{item}</li>)}</ul>
 			</div>
 			<div class="detail-block">
-				<p class="section-number">03</p>
+				<p class="section-number">04</p>
 				<h2>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</h2>
 				<ul>{practice.deliverables[lang].map((item) => <li>{item}</li>)}</ul>
 			</div>
@@ -74,7 +187,7 @@ const schema = {
 	</section>
 
 	{practice.principles && (
-		<section class="boundaries section"><div class="container statement-grid"><p class="section-number">04</p><div><h2>{isThai ? "สิ่งที่เราไม่รับทำ" : "What this practice does not sell"}</h2><ul>{practice.principles[lang].map((item) => <li>{item}</li>)}</ul></div></div></section>
+		<section class="boundaries section"><div class="container statement-grid"><p class="section-number">05</p><div><h2>{isThai ? "สิ่งที่เราไม่รับทำ" : "What this practice does not sell"}</h2><ul>{practice.principles[lang].map((item) => <li>{item}</li>)}</ul></div></div></section>
 	)}
 
 	<section class="practice-cta section">
@@ -102,6 +215,12 @@ h1 { max-width: 50rem; font-size: 3.25rem; line-height: 1.08; }
 .section-number { color: var(--accent-indigo); font-family: var(--font-mono); font-size: .75rem; }
 .statement-grid h2, .detail-block h2 { font-size: 2.1rem; }
 .statement-grid div > p { max-width: 56rem; margin-top: 1rem; color: var(--ink-2); font-size: 1.15rem; line-height: 1.8; }
+.engagement-shape-section { border-block: 1px solid var(--line); }
+.shape-list { display: grid; gap: 1px; margin: 1.5rem 0 0; padding: 0; background: var(--line); border: 1px solid var(--line); list-style: none; }
+.shape-list li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1px; padding: 0; border: 0; background: var(--line); }
+.shape-list li::before { content: none; }
+.shape-list span { display: grid; place-items: center; background: color-mix(in srgb, var(--paper-2) 78%, var(--paper-pure)); color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
+.shape-list p { margin: 0; padding: 1rem; background: var(--paper); color: var(--ink-2); line-height: 1.65; }
 .details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
 .detail-block { border-top: 1px solid var(--ink-2); padding-top: 1rem; }
 .detail-block h2 { margin-top: 2rem; }

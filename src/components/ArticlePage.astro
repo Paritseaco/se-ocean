@@ -239,7 +239,7 @@ const structuredData = [
 	}
 
 	.article-back {
-		color: var(--brand);
+		color: var(--accent-indigo-deep);
 		font-size: 0.9rem;
 		font-weight: 500;
 	}
@@ -269,7 +269,7 @@ const structuredData = [
 		aspect-ratio: 1200 / 630;
 		background: var(--bg-soft);
 		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
+		border-radius: var(--radius-md);
 		overflow: hidden;
 	}
 
@@ -293,14 +293,14 @@ const structuredData = [
 	}
 
 	.sidebar-box {
-		background: #fff;
+		background: var(--paper-pure);
 		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
+		border-radius: var(--radius-md);
 		padding: 1.1rem;
 	}
 
 	.sidebar-label {
-		color: var(--brand);
+		color: var(--accent-indigo-deep);
 		font-size: 0.78rem;
 		font-weight: 500;
 		margin: 0 0 0.8rem;
@@ -331,9 +331,9 @@ const structuredData = [
 	.content-section,
 	.article-cta,
 	.faq-section {
-		background: #fff;
+		background: var(--paper-pure);
 		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
+		border-radius: var(--radius-md);
 		padding: clamp(1.35rem, 3vw, 2rem);
 	}
 
@@ -435,6 +435,10 @@ const structuredData = [
 		background: var(--bg);
 	}
 
+	.related-section .section-heading {
+		margin-bottom: clamp(1.5rem, 3vw, 2rem);
+	}
+
 	.related-grid {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -442,9 +446,9 @@ const structuredData = [
 	}
 
 	.related-card {
-		background: #fff;
+		background: var(--paper-pure);
 		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
+		border-radius: var(--radius-md);
 		display: grid;
 		overflow: hidden;
 	}
@@ -462,7 +466,7 @@ const structuredData = [
 	}
 
 	.related-card p {
-		color: var(--brand);
+		color: var(--accent-indigo-deep);
 		font-size: 0.78rem;
 		font-weight: 500;
 		margin: 0;

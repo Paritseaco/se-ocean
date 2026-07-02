@@ -18,8 +18,42 @@ const prefix = isThai ? "/th" : "";
 const data = format.data;
 type WorkFormatKey = "reality-mapping" | "systems-architecture" | "implementation-stewardship" | "strategic-advisory";
 type DecisionCostRow = [string, string, string];
+type CommercialCopy = {
+	duration: string;
+	pricingNote: string;
+	deliverables: string[];
+};
+type FocusedTrack = {
+	name: string;
+	scope: string;
+	budget: string;
+};
 type FormatCopyMap<T> = Record<"en" | "th", Partial<Record<WorkFormatKey, T>>>;
-const formatKey = String(format.id) as WorkFormatKey;
+const workFormatKeys: WorkFormatKey[] = ["reality-mapping", "systems-architecture", "implementation-stewardship", "strategic-advisory"];
+const formatKey = (
+	workFormatKeys.find((key) => String(format.id).includes(key) || String(data.slug ?? "").includes(key)) ?? String(format.id)
+) as WorkFormatKey;
+const decisionStateLabel = (state?: string) => {
+	const labels: Record<string, { en: string; th: string }> = {
+		"unsure-what-is-happening": { en: "You see the pattern, but the real cause is still uncertain.", th: "เห็น pattern แล้ว แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน" },
+		"understand-reality": { en: "The problem is clearer, and the organization needs a responsible design.", th: "ปัญหาชัดขึ้นแล้ว และองค์กรต้องออกแบบการเปลี่ยนแปลงอย่างรับผิดชอบ" },
+		"implement-change": { en: "The change is being built, and decision logic must not drift.", th: "กำลังลงมือเปลี่ยนจริง และต้องไม่ให้ตรรกะการตัดสินใจเพี้ยนระหว่างทาง" },
+		"sustain-capability": { en: "Complexity keeps returning, and leaders need sharper judgment over time.", th: "ความซับซ้อนกลับมาซ้ำ และผู้นำต้องมี judgment ที่คมขึ้นต่อเนื่อง" },
+	};
+	return state ? labels[state]?.[lang] ?? state : "";
+};
+const pricingVisibilityLabel = (visibility?: string) => {
+	if (isThai) {
+		if (visibility?.includes("public-starting")) return "มีราคาเริ่มต้นหรือช่วงราคาเบื้องต้น";
+		if (visibility?.includes("proposal-only")) return "เสนอราคาหลังเห็น scope จริง";
+		if (visibility?.includes("private-range")) return "แจ้งช่วงราคาหลังประเมินบริบท";
+		return "ประเมินราคาเมื่อเข้าใจบริบท";
+	}
+	if (visibility?.includes("public-starting")) return "Starting price or initial range";
+	if (visibility?.includes("proposal-only")) return "Proposal after scope is clear";
+	if (visibility?.includes("private-range")) return "Private range after context review";
+	return "Pricing depends on context";
+};
 const costByFormat: FormatCopyMap<DecisionCostRow[]> = {
 	en: {
 		"reality-mapping": [
@@ -67,6 +101,181 @@ const costByFormat: FormatCopyMap<DecisionCostRow[]> = {
 	},
 };
 const decisionCostRows = costByFormat[lang]?.[formatKey] ?? [];
+const engagementShapeByFormat: FormatCopyMap<string[]> = {
+	en: {
+		"reality-mapping": [
+			"Begins with a paid first-read session when the organization needs a smaller decision gate.",
+			"Becomes a 2-4 week mapping engagement when the issue crosses people, workflow, authority, data, or tools.",
+			"May include interviews, document review, working-session synthesis, and onsite observation when reality cannot be understood remotely.",
+		],
+		"systems-architecture": [
+			"Begins after enough reality is visible to design what should change.",
+			"Usually runs as a 4-8 week architecture engagement around one function, workflow, operating layer, or AI/change initiative.",
+			"Produces implementation-ready decisions, not generic recommendations.",
+		],
+		"implementation-stewardship": [
+			"Runs alongside a build, vendor project, AI rollout, workflow redesign, or specialist implementation.",
+			"SE Ocean joins review points, decision checkpoints, and acceptance discussions without owning technical delivery.",
+			"The work protects architecture integrity while builders remain responsible for building.",
+		],
+		"strategic-advisory": [
+			"Can be a single decision session when the question is bounded.",
+			"Can become project advisory or a 3-month retainer when complexity returns over time.",
+			"Includes bounded async support only when the decision rhythm and responsibilities are clear.",
+		],
+	},
+	th: {
+		"reality-mapping": [
+			"เริ่มจาก paid first-read session ได้ เมื่อองค์กรต้องการจุดหยุดคิดขนาดเล็กก่อนตัดสินใจใหญ่",
+			"ขยายเป็น mapping engagement 2-4 สัปดาห์เมื่อปัญหาข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ",
+			"อาจรวม interview, document review, working session และ onsite observation เมื่อความจริงของงานอ่านจากระยะไกลไม่พอ",
+		],
+		"systems-architecture": [
+			"เริ่มหลังเห็น reality มากพอจะออกแบบว่าสิ่งใดควรเปลี่ยน",
+			"โดยทั่วไปเป็น architecture engagement 4-8 สัปดาห์ สำหรับ function, workflow, operating layer หรือ initiative ด้าน AI/change ที่กำหนดขอบเขตแล้ว",
+			"ผลลัพธ์ต้องพร้อมใช้เป็นฐาน implementation ไม่ใช่คำแนะนำทั่วไป",
+		],
+		"implementation-stewardship": [
+			"ดำเนินไปพร้อม build, vendor project, AI rollout, workflow redesign หรือ specialist implementation",
+			"SE Ocean เข้าร่วมจุด review, decision checkpoint และการตรวจรับ โดยไม่ถือ technical delivery",
+			"งานนี้ปกป้องความตรงของ architecture ขณะที่ผู้สร้างยังรับผิดชอบการสร้างจริง",
+		],
+		"strategic-advisory": [
+			"เป็น single decision session ได้เมื่อคำถามมีขอบเขตชัด",
+			"เป็น project advisory หรือ retainer 3 เดือนได้เมื่อความซับซ้อนกลับมาต่อเนื่อง",
+			"มี async support ได้เฉพาะเมื่อจังหวะการตัดสินใจและความรับผิดชอบชัดเจน",
+		],
+	},
+};
+const engagementShape = engagementShapeByFormat[lang]?.[formatKey] ?? [];
+const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
+	en: {
+		"reality-mapping": {
+			duration: "90-minute paid first read, or 2-4 week scoped mapping",
+			pricingNote: "Paid first read starts at THB 25,000. Scoped Reality Mapping usually ranges from THB 175,000-350,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
+			deliverables: [
+				"System Reality Map",
+				"Problem and decision framing memo",
+				"Cost-of-wrong-decision risk notes",
+				"Recommended next decision, pause, or referral",
+			],
+		},
+		"systems-architecture": {
+			duration: "4-8 weeks for a defined function, workflow, or operating layer",
+			pricingNote: "Most architecture engagements range from THB 350,000-875,000. Smaller architecture reviews may be scoped below this; cross-functional redesigns require a proposal after context review.",
+			deliverables: [
+				"Target operating model or decision architecture",
+				"Role, responsibility, and decision-rights design",
+				"Workflow, escalation, and information architecture",
+				"Implementation sequence and specialist brief",
+			],
+		},
+		"implementation-stewardship": {
+			duration: "Runs alongside the implementation programme",
+			pricingNote: "Usually priced as 15-20% of the build budget, with a THB 175,000 minimum. Final scope depends on implementation risk, number of specialists, review cadence, and acceptance responsibility.",
+			deliverables: [
+				"Design authority and decision log",
+				"Architecture review rhythm",
+				"Acceptance criteria for specialist delivery",
+				"Change-control, risk, and handover notes",
+			],
+		},
+		"strategic-advisory": {
+			duration: "Single decision session, project advisory, or 3-month retainer",
+			pricingNote: "Single decision advisory starts from THB 40,000. Ongoing strategic advisory is usually THB 100,000-200,000 per month with a 3-month minimum when continuity is required.",
+			deliverables: [
+				"Decision review session or advisory cadence",
+				"Decision memo with trade-offs and risks",
+				"Priority, risk, and boundary tracking",
+				"Bounded asynchronous advisory when agreed",
+			],
+		},
+	},
+	th: {
+		"reality-mapping": {
+			duration: "first read แบบมีค่าใช้จ่าย 90 นาที หรือ scoped mapping 2-4 สัปดาห์",
+			pricingNote: "first read แบบมีค่าใช้จ่ายเริ่มที่ THB 25,000 ส่วน Reality Mapping แบบ scoped มักอยู่ที่ THB 175,000-350,000 ตามการเข้าถึงข้อมูล ความลึกของ stakeholder และความจำเป็นต้อง observe onsite",
+			deliverables: [
+				"System Reality Map",
+				"บันทึกกรอบปัญหาและการตัดสินใจ",
+				"ประเด็นความเสี่ยงจากการตัดสินใจผิด",
+				"คำแนะนำว่าจะตัดสินใจต่อ หยุดก่อน หรือส่งต่อทางไหน",
+			],
+		},
+		"systems-architecture": {
+			duration: "4-8 สัปดาห์ สำหรับ function, workflow หรือ operating layer ที่กำหนดขอบเขตแล้ว",
+			pricingNote: "งาน architecture ส่วนใหญ่อยู่ที่ THB 350,000-875,000 งาน review ขนาดเล็กอาจต่ำกว่านี้ ส่วน redesign ข้ามหลายฝ่ายต้องเสนอราคาหลังเห็นบริบทจริง",
+			deliverables: [
+				"Target operating model หรือ decision architecture",
+				"แบบบทบาท ความรับผิดชอบ และสิทธิ์ตัดสินใจ",
+				"Workflow, escalation และ information architecture",
+				"ลำดับการนำไปใช้และ brief สำหรับ specialist",
+			],
+		},
+		"implementation-stewardship": {
+			duration: "ดำเนินไปพร้อม implementation programme",
+			pricingNote: "โดยทั่วไปคิดเป็น 15-20% ของงบ build และมีขั้นต่ำ THB 175,000 scope สุดท้ายขึ้นกับความเสี่ยงของ implementation จำนวน specialist จังหวะ review และความรับผิดชอบในการตรวจรับ",
+			deliverables: [
+				"Design authority และ decision log",
+				"จังหวะ architecture review",
+				"Acceptance criteria สำหรับงานส่งมอบของ specialist",
+				"บันทึก change-control, risk และ handover",
+			],
+		},
+		"strategic-advisory": {
+			duration: "single decision session, project advisory หรือ retainer ขั้นต่ำ 3 เดือน",
+			pricingNote: "single decision advisory เริ่มที่ THB 40,000 ส่วน ongoing strategic advisory โดยทั่วไปอยู่ที่ THB 100,000-200,000 ต่อเดือน และใช้ขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity",
+			deliverables: [
+				"Session ทบทวนการตัดสินใจ หรือ advisory cadence",
+				"Decision memo พร้อม trade-off และความเสี่ยง",
+				"การติดตาม priority, risk และ boundary",
+				"คำปรึกษา async ภายใต้ขอบเขตที่ตกลงกัน",
+			],
+		},
+	},
+};
+const commercialCopy = commercialCopyByFormat[lang]?.[formatKey];
+const focusedTracksByFormat: FormatCopyMap<FocusedTrack[]> = {
+	en: {
+		"systems-architecture": [
+			{
+				name: "Operating Model & Workflow Architecture",
+				scope: "Roles, decisions, handoffs, escalation, information flow, metrics, and implementation sequence.",
+				budget: "THB 350,000-875,000",
+			},
+			{
+				name: "AI Adoption & Human-AI Workflow Architecture",
+				scope: "AI readiness, human oversight, agent permissions, exception handling, governance, and specialist brief.",
+				budget: "THB 250,000-875,000",
+			},
+			{
+				name: "Search & Discovery Systems",
+				scope: "Search, information architecture, entity/content architecture, global-local market structure, and discovery governance.",
+				budget: "THB 175,000-700,000",
+			},
+		],
+	},
+	th: {
+		"systems-architecture": [
+			{
+				name: "Operating Model & Workflow Architecture",
+				scope: "บทบาท การตัดสินใจ การส่งต่องาน escalation การไหลของข้อมูล ตัวชี้วัด และลำดับ implementation",
+				budget: "THB 350,000-875,000",
+			},
+			{
+				name: "AI Adoption & Human-AI Workflow Architecture",
+				scope: "AI readiness, human oversight, agent permissions, exception handling, governance และ brief สำหรับ specialist",
+				budget: "THB 250,000-875,000",
+			},
+			{
+				name: "Search & Discovery Systems",
+				scope: "search, information architecture, entity/content architecture, global-local market structure และ discovery governance",
+				budget: "THB 175,000-700,000",
+			},
+		],
+	},
+};
+const focusedTracks = focusedTracksByFormat[lang]?.[formatKey] ?? [];
 const heroLeadByFormat: FormatCopyMap<string> = {
 	en: {
 		"reality-mapping": "For organizations about to spend money, time, authority, or trust on a major change, but not yet confident the visible problem is the real problem.",
@@ -85,6 +294,9 @@ const heroLead = heroLeadByFormat[lang]?.[formatKey] ?? data.purpose;
 const outcomes = asStringArray(data.outcomes);
 const boundaries = asStringArray(data.boundaries);
 const deliverables = asStringArray(data.deliverables);
+const effectiveDeliverables = deliverables.length > 0 ? deliverables : commercialCopy?.deliverables ?? [];
+const pricingNote = data.pricing_note || commercialCopy?.pricingNote;
+const typicalDuration = data.typical_duration || commercialCopy?.duration;
 const nextFormatSlugs = asStringArray(data.logical_next_engagements);
 const relatedProblemSlugs = asStringArray(data.related_problem_patterns);
 const nextFormats = (nextFormatSlugs.length > 0
@@ -149,12 +361,23 @@ const structuredData = {
 			</div>
 			<aside class="commercial-panel">
 				<PricingVisibility
-					label={isThai ? "Pricing visibility" : "Pricing visibility"}
-					description={data.pricing_note}
-					visibility={data.pricing_visibility}
+					label={isThai ? "สัญญาณงบประมาณ" : "Budget signal"}
+					description={pricingNote}
+					visibility={pricingVisibilityLabel(data.pricing_visibility)}
 					tone="proposal"
 				/>
-				<p><strong>{isThai ? "Decision state" : "Decision state"}:</strong> {data.decision_state}</p>
+				<dl class="commercial-facts">
+					{typicalDuration && (
+						<div>
+							<dt>{isThai ? "รูปแบบเวลา" : "Typical duration"}</dt>
+							<dd>{typicalDuration}</dd>
+						</div>
+					)}
+					<div>
+						<dt>{isThai ? "ภาวะการตัดสินใจ" : "Decision state"}</dt>
+						<dd>{decisionStateLabel(data.decision_state)}</dd>
+					</div>
+				</dl>
 			</aside>
 		</div>
 	</section>
@@ -170,6 +393,48 @@ const structuredData = {
 					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
 					reality={data.who_it_is_not_for}
 				/>
+
+				{engagementShape.length > 0 && (
+					<section class="engagement-shape">
+						<SectionHeader
+							eyebrow={isThai ? "Engagement shape" : "Engagement shape"}
+							title={isThai ? "งานนี้เกิดขึ้นในรูปแบบไหน" : "What this work can look like."}
+							lede={isThai ? "ลูกค้าไม่จำเป็นต้องรู้ชื่อบริการตั้งแต่แรก แต่ควรเห็นว่าการร่วมงานจะลึกแค่ไหน และ SE Ocean จะเข้าไปเกี่ยวข้องกับองค์กรอย่างไร" : "The buyer does not need to know the service name first. They should know how deep the work may go and how SE Ocean will engage with the organization."}
+						/>
+						<ol>
+							{engagementShape.map((item, index) => (
+								<li>
+									<span>{String(index + 1).padStart(2, "0")}</span>
+									<p>{item}</p>
+								</li>
+							))}
+						</ol>
+					</section>
+				)}
+
+				{focusedTracks.length > 0 && (
+					<section class="focused-tracks">
+						<SectionHeader
+							eyebrow={isThai ? "Focused tracks" : "Focused tracks"}
+							title={isThai ? "ถ้าคุณมาจากหน้า service เก่า งานจะอยู่ใต้ architecture track ใด" : "If you arrive from an older service route, the work sits under these architecture tracks."}
+							lede={isThai ? "ระบบ redirect พาคุณมาที่ Systems Architecture เพราะงานเหล่านี้ไม่ควรเริ่มจากชื่อบริการแยก แต่ควรเริ่มจากสิ่งที่ต้องออกแบบและความเสี่ยงที่ต้องควบคุม" : "Legacy service routes land here because these are not separate catalog products. They are focused architecture tracks shaped by what must be designed and protected."}
+						/>
+						<div class="focused-tracks__table">
+							<div class="focused-tracks__head">
+								<span>{isThai ? "Track" : "Track"}</span>
+								<span>{isThai ? "Scope" : "Scope"}</span>
+								<span>{isThai ? "Budget signal" : "Budget signal"}</span>
+							</div>
+							{focusedTracks.map((track) => (
+								<div class="focused-tracks__row">
+									<strong>{track.name}</strong>
+									<p>{track.scope}</p>
+									<b>{track.budget}</b>
+								</div>
+							))}
+						</div>
+					</section>
+				)}
 
 				{decisionCostRows.length > 0 && (
 					<section class="decision-cost">
@@ -214,11 +479,16 @@ const structuredData = {
 					items={boundaries.length > 0 ? boundaries : [data.decline_conditions].filter(Boolean)}
 				/>
 
-				{deliverables.length > 0 && (
-					<RelatedLinks
-						title={isThai ? "Deliverables" : "Deliverables"}
-						items={deliverables.map((item) => ({ label: item, href: "#" }))}
-					/>
+				{effectiveDeliverables.length > 0 && (
+					<section class="deliverable-panel">
+						<SectionHeader
+							eyebrow={isThai ? "What you receive" : "What you receive"}
+							title={isThai ? "สิ่งที่ลูกค้าควรได้กลับไป" : "Concrete outputs, not just advisory conversation."}
+						/>
+						<ul>
+							{effectiveDeliverables.map((item) => <li>{item}</li>)}
+						</ul>
+					</section>
 				)}
 			</div>
 
@@ -336,6 +606,143 @@ const structuredData = {
 		line-height: 1.7;
 	}
 
+	.commercial-facts {
+		display: grid;
+		gap: 1px;
+		margin: 0;
+		background: var(--line);
+		border: 1px solid var(--line);
+	}
+
+	.commercial-facts div {
+		display: grid;
+		gap: 0.35rem;
+		background: var(--paper);
+		padding: 0.9rem 1rem;
+	}
+
+	.commercial-facts dt,
+	.engagement-shape li span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.commercial-facts dd {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.94rem;
+		line-height: 1.6;
+	}
+
+	.engagement-shape,
+	.deliverable-panel {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.engagement-shape ol,
+	.deliverable-panel ul {
+		display: grid;
+		gap: 1px;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--line);
+		background: var(--line);
+		list-style: none;
+	}
+
+	.engagement-shape li,
+	.deliverable-panel li {
+		background: var(--paper);
+	}
+
+	.engagement-shape li {
+		display: grid;
+		grid-template-columns: 3.5rem 1fr;
+		gap: 1px;
+	}
+
+	.engagement-shape li span {
+		display: grid;
+		place-items: center;
+		background: color-mix(in srgb, var(--paper-2) 76%, var(--paper-pure));
+	}
+
+	.engagement-shape li p {
+		margin: 0;
+		padding: 1rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+	}
+
+	.deliverable-panel li {
+		padding: 1rem 1.1rem;
+		color: var(--ink-1);
+		line-height: 1.55;
+	}
+
+	.deliverable-panel li::before {
+		content: "";
+		display: inline-block;
+		width: 0.45rem;
+		height: 0.45rem;
+		margin-right: 0.65rem;
+		border-radius: 999px;
+		background: var(--accent-indigo-deep);
+		vertical-align: 0.08rem;
+	}
+
+	.focused-tracks {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.focused-tracks__table {
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.focused-tracks__head,
+	.focused-tracks__row {
+		display: grid;
+		grid-template-columns: 0.9fr 1.35fr 0.75fr;
+		gap: 1px;
+		background: var(--line);
+	}
+
+	.focused-tracks__head span,
+	.focused-tracks__row > * {
+		margin: 0;
+		background: var(--paper);
+		padding: clamp(0.9rem, 2vw, 1.1rem);
+	}
+
+	.focused-tracks__head span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	.focused-tracks__row strong {
+		color: var(--ink-1);
+		line-height: 1.45;
+	}
+
+	.focused-tracks__row p {
+		color: var(--ink-2);
+		font-size: 0.94rem;
+		line-height: 1.65;
+	}
+
+	.focused-tracks__row b {
+		color: var(--accent-indigo-deep);
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+
 	.outcome-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -442,6 +849,11 @@ const structuredData = {
 			display: none;
 		}
 
+		.focused-tracks__head {
+			display: none;
+		}
+
+		.focused-tracks__row,
 		.decision-cost__row {
 			grid-template-columns: 1fr;
 		}

@@ -23,6 +23,30 @@ const relatedGateSlugs = asStringArray(data.related_decision_gates);
 const relatedProblemSlugs = asStringArray(data.related_problem_patterns);
 const relatedWorkSlugs = asStringArray(data.related_work_formats);
 const relatedCaseSlugs = asStringArray(data.related_case_studies);
+const formatPriceLabel = (visibility?: string) => {
+	if (isThai) {
+		if (visibility?.includes("public-starting")) return "มีราคาเริ่มต้นหรือช่วงราคาเบื้องต้น";
+		if (visibility?.includes("proposal-only")) return "เสนอราคาหลังเห็น scope จริง";
+		if (visibility?.includes("private-range")) return "แจ้งช่วงราคาหลังประเมินบริบท";
+		return "ประเมินราคาเมื่อเข้าใจบริบท";
+	}
+	if (visibility?.includes("public-starting")) return "Starting price or initial range";
+	if (visibility?.includes("proposal-only")) return "Proposal after scope is clear";
+	if (visibility?.includes("private-range")) return "Private range after context review";
+	return "Pricing depends on context";
+};
+const formatHelpCopy = (slug?: string) => {
+	if (isThai) {
+		if (slug === "systems-architecture") return "ออกแบบสิ่งที่ควรเปลี่ยนโดยไม่ทำให้ระบบส่วนอื่นเสีย";
+		if (slug === "implementation-stewardship") return "ปกป้องตรรกะการตัดสินใจระหว่างลงมือเปลี่ยนจริง";
+		if (slug === "strategic-advisory") return "ช่วยผู้นำตัดสินใจในเรื่องซับซ้อนโดยไม่ย้ายความรับผิดชอบออกจากองค์กร";
+		return "ตรวจว่าปัญหาจริงอยู่ตรงไหน ก่อนลงเงิน เวลา คน หรือระบบเพิ่ม";
+	}
+	if (slug === "systems-architecture") return "Design what should change without damaging the wider system.";
+	if (slug === "implementation-stewardship") return "Protect the decision logic while change is being implemented.";
+	if (slug === "strategic-advisory") return "Support complex leadership judgment without moving responsibility outside the organization.";
+	return "Test where the real problem lives before committing more money, time, people, or systems.";
+};
 const relatedGates = (relatedGateSlugs.length > 0
 	? gates.filter((gate) => relatedGateSlugs.includes(gate.id))
 	: gates.filter((gate) => (
@@ -52,13 +76,19 @@ const relatedProblems = (relatedProblemSlugs.length > 0
 		description: item.data.decision_risk || item.data.situation,
 		meta: item.data.category,
 	}));
-const relatedWorkFormats = (relatedWorkSlugs.length > 0
+const relatedWorkEntries = (relatedWorkSlugs.length > 0
 	? formats.filter((item) => relatedWorkSlugs.includes(item.id))
 	: formats.filter((item) => (
 		asStringArray(item.data.related_problem_patterns).includes(problem.id) ||
 		item.data.decision_state === data.decision_stage
 	))
-).toSorted(byOrder).slice(0, 3).map((item) => ({
+).toSorted(byOrder).slice(0, 3);
+const recommendedFormat = relatedWorkEntries[0] ?? formats.toSorted(byOrder)[0];
+const recommendedOutcomes = recommendedFormat ? [
+	...asStringArray(recommendedFormat.data.outcomes),
+	...asStringArray(recommendedFormat.data.deliverables),
+].slice(0, 2) : [];
+const relatedWorkFormats = relatedWorkEntries.map((item) => ({
 	label: item.data.name,
 	href: `${prefix}/work-with-us/${item.id}`,
 	description: item.data.purpose,
@@ -115,6 +145,36 @@ const structuredData = {
 	<section class="problem-body section">
 		<div class="container problem-body__grid">
 			<div class="problem-main">
+				{recommendedFormat && (
+					<section class="service-brief" aria-labelledby="service-brief-title">
+						<div>
+							<p class="service-brief__eyebrow">{isThai ? "ถ้าปัญหานี้ตรงกับคุณ" : "If this feels familiar"}</p>
+							<h2 id="service-brief-title">{isThai ? "จุดเริ่มต้นที่น่าจะเหมาะ" : "Likely starting point"}</h2>
+						</div>
+						<div class="service-brief__grid">
+							<a class="service-brief__primary" href={`${prefix}/work-with-us/${recommendedFormat.id}`}>
+								<span>{isThai ? "บริการ" : "Service"}</span>
+								<strong>{recommendedFormat.data.name}</strong>
+								<p>{formatHelpCopy(recommendedFormat.id)}</p>
+							</a>
+							<div>
+								<span>{isThai ? "ราคา" : "Pricing"}</span>
+								<strong>{formatPriceLabel(recommendedFormat.data.pricing_visibility)}</strong>
+								<p>{isThai ? "ยังไม่บังคับซื้อทันที เริ่มจากเล่าบริบทเพื่อดูว่าเหมาะหรือควรหยุดก่อน" : "No forced package. Start by sharing context so fit, scope, or a better pause can be assessed."}</p>
+							</div>
+							<div>
+								<span>{isThai ? "สิ่งที่จะชัดขึ้น" : "What gets clearer"}</span>
+								<ul>
+									{(recommendedOutcomes.length > 0 ? recommendedOutcomes : [
+										isThai ? "ปัญหาจริงอยู่ตรงไหน" : "Where the real problem likely sits",
+										isThai ? "ควรเปลี่ยนอะไร และควรรออะไร" : "What should change, and what should wait",
+									]).map((item) => <li>{item}</li>)}
+								</ul>
+							</div>
+						</div>
+					</section>
+				)}
+
 				{signals.length > 0 && (
 					<section aria-labelledby="signals-title">
 						<SectionHeader
@@ -164,7 +224,7 @@ const structuredData = {
 					title={isThai ? "ขอบเขตของหน้านี้" : "Boundary of this page"}
 					items={[
 						isThai ? "ช่วยระบุ pattern ไม่ใช่วินิจฉัยองค์กรจากภายนอก" : "It names a pattern; it does not diagnose your organization from outside.",
-						isThai ? "ยังไม่เสนอ scope หรือราคา" : "It does not introduce scope or pricing yet.",
+						isThai ? "ราคาและ scope ที่เหมาะสมต้องดูบริบทจริงก่อน ไม่ใช่เลือกจาก catalog" : "Responsible scope and pricing depend on real context, not a catalog choice.",
 						isThai ? "ช่วยตัดสินใจว่าควรหยุดคิดต่อหรือเริ่มสนทนา" : "It helps decide whether to pause, read further, or share context.",
 					]}
 				/>
@@ -198,8 +258,8 @@ const structuredData = {
 		<div class="container split-head">
 			<SectionHeader
 				eyebrow={isThai ? "Next decision" : "Next decision"}
-				title={isThai ? "อ่านต่อจากความไม่แน่ใจที่ใกล้ที่สุด" : "Continue from the closest uncertainty."}
-				lede={isThai ? "ถ้า pattern นี้ใกล้เคียง แต่ยังไม่ตรงทั้งหมด ให้เทียบกับรูปแบบอื่นก่อนรีบเลือกวิธีแก้" : "If this pattern is close but incomplete, compare nearby patterns before choosing a response."}
+				title={isThai ? "ยังไม่แน่ใจว่าใช่ปัญหานี้ไหม" : "Not sure this is the right pattern?"}
+				lede={isThai ? "เทียบกับ pattern ใกล้เคียง หรือเล่าบริบทถ้าการตัดสินใจกำลังเกิดขึ้นแล้ว" : "Compare nearby patterns, or share context if the decision is already active."}
 			/>
 			<RelatedProblems items={relatedProblems} />
 		</div>
@@ -272,6 +332,75 @@ const structuredData = {
 		gap: clamp(2rem, 5vw, 3.25rem);
 	}
 
+	.service-brief {
+		display: grid;
+		gap: 1rem;
+		border: 1px solid var(--line);
+		border-top-color: var(--ink-2);
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 4rem 4rem,
+			color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
+		padding: clamp(1.1rem, 2.5vw, 1.4rem);
+	}
+
+	.service-brief__eyebrow,
+	.service-brief span {
+		margin: 0;
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.service-brief h2 {
+		margin: 0.55rem 0 0;
+		font-size: clamp(1.35rem, 3vw, 1.85rem);
+		line-height: 1.15;
+	}
+
+	.service-brief__grid {
+		display: grid;
+		grid-template-columns: 1fr 0.9fr 1fr;
+		gap: 1px;
+		background: var(--line);
+		border: 1px solid var(--line);
+	}
+
+	.service-brief__grid > * {
+		display: grid;
+		align-content: start;
+		gap: 0.55rem;
+		min-height: 10rem;
+		background: var(--paper);
+		padding: 1rem;
+		text-decoration: none;
+	}
+
+	.service-brief strong {
+		color: var(--ink-1);
+		font-size: 1.05rem;
+		line-height: 1.35;
+	}
+
+	.service-brief p,
+	.service-brief li {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.92rem;
+		line-height: 1.65;
+	}
+
+	.service-brief ul {
+		display: grid;
+		gap: 0.45rem;
+		margin: 0;
+		padding-left: 1.1rem;
+	}
+
+	.service-brief__primary:hover {
+		background: color-mix(in srgb, var(--paper) 74%, var(--paper-pure));
+	}
+
 	.problem-side {
 		position: sticky;
 		top: 6rem;
@@ -300,6 +429,10 @@ const structuredData = {
 
 		.problem-side {
 			position: static;
+		}
+
+		.service-brief__grid {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

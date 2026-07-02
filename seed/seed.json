@@ -1513,10 +1513,17 @@
 										"What should change, what should wait, and what should remain untouched."
 								],
 								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
-								"deliverables": [],
+								"deliverables": [
+										"System Reality Map",
+										"Problem and decision framing memo",
+										"Cost-of-wrong-decision risk notes",
+										"Recommended next decision, pause, or referral"
+								],
 								"boundaries": [],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"typical_duration": "90-minute paid first read, or 2-4 week scoped mapping",
 								"pricing_visibility": "public-starting-price-or-private-range",
+								"pricing_note": "Paid first read starts at THB 25,000. Scoped Reality Mapping usually ranges from THB 175,000-350,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1555,10 +1562,17 @@
 										"อะไรควรเปลี่ยน อะไรควรรอ และอะไรไม่ควรถูกแตะ"
 								],
 								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
-								"deliverables": [],
+								"deliverables": [
+										"System Reality Map",
+										"บันทึกกรอบปัญหาและการตัดสินใจ",
+										"ประเด็นความเสี่ยงจากการตัดสินใจผิด",
+										"คำแนะนำว่าจะตัดสินใจต่อ หยุดก่อน หรือส่งต่อทางไหน"
+								],
 								"boundaries": [],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"typical_duration": "first read แบบมีค่าใช้จ่าย 90 นาที หรือ scoped mapping 2-4 สัปดาห์",
 								"pricing_visibility": "public-starting-price-or-private-range",
+								"pricing_note": "first read แบบมีค่าใช้จ่ายเริ่มที่ THB 25,000 ส่วน Reality Mapping แบบ scoped มักอยู่ที่ THB 175,000-350,000 ตามการเข้าถึงข้อมูล ความลึกของ stakeholder และความจำเป็นต้อง observe onsite",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
@@ -1596,12 +1610,19 @@
 										"The design must clarify how decisions move."
 								],
 								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
-								"deliverables": [],
+								"deliverables": [
+										"Target operating model or decision architecture",
+										"Role, responsibility, and decision-rights design",
+										"Workflow, escalation, and information architecture",
+										"Implementation sequence and specialist brief"
+								],
 								"boundaries": [
 										"The work considers consequences across authority, responsibility, information, technology, human load, and governance."
 								],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"typical_duration": "4-8 weeks for a defined function, workflow, or operating layer",
 								"pricing_visibility": "private-range-or-proposal-only",
+								"pricing_note": "Most architecture engagements range from THB 350,000-875,000. Smaller architecture reviews may be scoped below this; cross-functional redesigns require a proposal after context review.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1640,12 +1661,19 @@
 										"แบบที่ดีต้องทำให้การตัดสินใจเดินชัดขึ้น"
 								],
 								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
-								"deliverables": [],
+								"deliverables": [
+										"Target operating model หรือ decision architecture",
+										"แบบบทบาท ความรับผิดชอบ และสิทธิ์ตัดสินใจ",
+										"Workflow, escalation และ information architecture",
+										"ลำดับการนำไปใช้และ brief สำหรับ specialist"
+								],
 								"boundaries": [
 										"งานนี้พิจารณาผลกระทบข้ามอำนาจ ความรับผิดชอบ ข้อมูล เทคโนโลยี ภาระของคน และการกำกับดูแล"
 								],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"typical_duration": "4-8 สัปดาห์ สำหรับ function, workflow หรือ operating layer ที่กำหนดขอบเขตแล้ว",
 								"pricing_visibility": "private-range-or-proposal-only",
+								"pricing_note": "งาน architecture ส่วนใหญ่อยู่ที่ THB 350,000-875,000 งาน review ขนาดเล็กอาจต่ำกว่านี้ ส่วน redesign ข้ามหลายฝ่ายต้องเสนอราคาหลังเห็นบริบทจริง",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
@@ -1683,12 +1711,19 @@
 										"SE Ocean protects design integrity; specialists own delivery."
 								],
 								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
-								"deliverables": [],
+								"deliverables": [
+										"Design authority and decision log",
+										"Architecture review rhythm",
+										"Acceptance criteria for specialist delivery",
+										"Change-control, risk, and handover notes"
+								],
 								"boundaries": [
 										"Leadership keeps authority. Builders keep technical responsibility. SE Ocean keeps the architecture coherent."
 								],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"typical_duration": "Runs alongside the implementation programme",
 								"pricing_visibility": "proposal-only",
+								"pricing_note": "Usually priced as 15-20% of the build budget, with a THB 175,000 minimum. Final scope depends on implementation risk, number of specialists, review cadence, and acceptance responsibility.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1727,12 +1762,19 @@
 										"SE Ocean ดูแลความตรงของแบบ ผู้เชี่ยวชาญรับผิดชอบงานส่งมอบ"
 								],
 								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
-								"deliverables": [],
+								"deliverables": [
+										"Design authority และ decision log",
+										"จังหวะ architecture review",
+										"Acceptance criteria สำหรับงานส่งมอบของ specialist",
+										"บันทึก change-control, risk และ handover"
+								],
 								"boundaries": [
 										"ผู้นำยังถืออำนาจ ผู้สร้างถือความรับผิดชอบทางเทคนิค SE Ocean ดูแลให้ architecture ไม่แตกกระจาย"
 								],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"typical_duration": "ดำเนินไปพร้อม implementation programme",
 								"pricing_visibility": "proposal-only",
+								"pricing_note": "โดยทั่วไปคิดเป็น 15-20% ของงบ build และมีขั้นต่ำ THB 175,000 scope สุดท้ายขึ้นกับความเสี่ยงของ implementation จำนวน specialist จังหวะ review และความรับผิดชอบในการตรวจรับ",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
@@ -1770,12 +1812,19 @@
 										"SE Ocean helps leaders think; it does not decide for them."
 								],
 								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
-								"deliverables": [],
+								"deliverables": [
+										"Decision review session or advisory cadence",
+										"Decision memo with trade-offs and risks",
+										"Priority, risk, and boundary tracking",
+										"Bounded asynchronous advisory when agreed"
+								],
 								"boundaries": [
 										"Responsibility and authority remain inside the organization."
 								],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
+								"typical_duration": "Single decision session, project advisory, or 3-month retainer",
 								"pricing_visibility": "public-starting-structure-or-private-range",
+								"pricing_note": "Single decision advisory starts from THB 40,000. Ongoing strategic advisory is usually THB 100,000-200,000 per month with a 3-month minimum when continuity is required.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1814,12 +1863,19 @@
 										"SE Ocean ช่วยผู้นำคิด แต่ไม่ตัดสินใจแทน"
 								],
 								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
-								"deliverables": [],
+								"deliverables": [
+										"Session ทบทวนการตัดสินใจ หรือ advisory cadence",
+										"Decision memo พร้อม trade-off และความเสี่ยง",
+										"การติดตาม priority, risk และ boundary",
+										"คำปรึกษา async ภายใต้ขอบเขตที่ตกลงกัน"
+								],
 								"boundaries": [
 										"ความรับผิดชอบและอำนาจยังต้องอยู่ในองค์กร"
 								],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
+								"typical_duration": "single decision session, project advisory หรือ retainer ขั้นต่ำ 3 เดือน",
 								"pricing_visibility": "public-starting-structure-or-private-range",
+								"pricing_note": "single decision advisory เริ่มที่ THB 40,000 ส่วน ongoing strategic advisory โดยทั่วไปอยู่ที่ THB 100,000-200,000 ต่อเดือน และใช้ขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",

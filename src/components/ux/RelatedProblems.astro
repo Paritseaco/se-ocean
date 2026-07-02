@@ -1,6 +1,4 @@
 ---
-import { RelatedLinks } from "../primitives";
-
 interface Item {
 	label: string;
 	href: string;
@@ -16,4 +14,96 @@ interface Props {
 const { title = "Related problems", items = [] } = Astro.props;
 ---
 
-<RelatedLinks title={title} items={items} emptyLabel="No related problems have been selected yet." />
+<nav class="related-problems" aria-label={title}>
+	<h2>{title}</h2>
+	{items.length > 0 ? (
+		<ul>
+			{items.map((item) => (
+				<li>
+					<a href={item.href}>
+						<span>{item.meta}</span>
+						<strong>{item.label}</strong>
+						<small>{item.description}</small>
+					</a>
+				</li>
+			))}
+		</ul>
+	) : (
+		<p>No related problems have been selected yet.</p>
+	)}
+</nav>
+
+<style>
+	.related-problems {
+		display: grid;
+		gap: 1rem;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	ul {
+		display: grid;
+		gap: 1px;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--line);
+		background: var(--line);
+		list-style: none;
+	}
+
+	a {
+		display: grid;
+		grid-template-columns: minmax(8rem, 0.42fr) minmax(0, 0.58fr);
+		gap: 0.75rem 1rem;
+		background: var(--paper);
+		padding: 0.9rem 1rem;
+		text-decoration: none;
+	}
+
+	a:hover {
+		background: color-mix(in srgb, var(--paper) 74%, var(--paper-pure));
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--accent-indigo);
+		outline-offset: 3px;
+	}
+
+	span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		text-transform: uppercase;
+	}
+
+	strong {
+		color: var(--ink-1);
+		font-size: 0.98rem;
+		line-height: 1.35;
+	}
+
+	small,
+	p {
+		grid-column: 2;
+		color: var(--ink-2);
+		font-size: 0.86rem;
+		line-height: 1.55;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	@media (max-width: 640px) {
+		a {
+			grid-template-columns: 1fr;
+		}
+
+		small {
+			grid-column: auto;
+		}
+	}
+</style>

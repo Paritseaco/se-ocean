@@ -94,11 +94,12 @@ try {
 		["/th/how-we-think", ["Shared Organizational Reality", "วิธีคิดมาก่อนวิธีทำงาน"]],
 		["/how-we-work", ["How We Work", "Decision state"]],
 		["/th/how-we-work", ["วิธีทำงาน", "Decision state"]],
-		["/work-with-us/reality-mapping", ["Reality Mapping", "Pricing visibility", "Stopping point"]],
-		["/work-with-us/systems-architecture", ["Systems Architecture", "Decision state", "Boundaries"]],
+		["/work-with-us/reality-mapping", ["Reality Mapping", "Budget signal", "THB 175,000-350,000", "Concrete outputs", "Stopping point"]],
+		["/work-with-us/systems-architecture", ["Systems Architecture", "Decision state", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
 		["/work-with-us/implementation-stewardship", ["Implementation Stewardship", "Stopping point"]],
-		["/work-with-us/strategic-advisory", ["Strategic Advisory", "complexity returns"]],
-		["/th/work-with-us/reality-mapping", ["Reality Mapping", "Pricing visibility"]],
+		["/work-with-us/strategic-advisory", ["Strategic Advisory", "Budget signal", "THB 40,000", "THB 100,000-200,000 per month", "3-month retainer", "complexity returns"]],
+		["/th/work-with-us/reality-mapping", ["Reality Mapping", "สัญญาณงบประมาณ", "THB 175,000-350,000", "สิ่งที่ลูกค้าควรได้กลับไป"]],
+		["/th/work-with-us/systems-architecture", ["Systems Architecture", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
 		["/case-studies", ["Evidence should show what decision became clearer.", "Evidence boundary"]],
 		["/th/case-studies", ["หลักฐานควรแสดง", "Evidence boundary"]],
 		["/faq", ["Answers should improve judgment", "Before sharing context"]],
@@ -135,6 +136,11 @@ try {
 	});
 
 	await expectRedirect("/services", "/how-we-work");
+	await expectRedirect("/services/system-clarity-review", "/work-with-us/reality-mapping");
+	await expectRedirect("/services/ai-workflow-architecture", "/work-with-us/systems-architecture");
+	await expectRedirect("/services/search-discovery-systems", "/work-with-us/systems-architecture");
+	await expectRedirect("/advisory/strategic-systems", "/work-with-us/strategic-advisory");
+	await expectRedirect("/th/services/search-discovery-systems", "/th/work-with-us/systems-architecture");
 	await expectRedirect("/contact", "/apply");
 	await expectRedirect("/en/services/life-decision", "/work-with-us/strategic-advisory");
 	await expectRedirect("/blog/wrong-business-problem", "/th/blog/wrong-business-problem");
@@ -160,7 +166,7 @@ try {
 		language: "en",
 	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 4 redirects, 1 admin redirect, 3 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 9 redirects, 1 admin redirect, 3 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }
