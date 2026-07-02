@@ -1,0 +1,387 @@
+---
+import Base from "../layouts/Base.astro";
+import { BoundaryNote, Breadcrumbs, Card, RelatedLinks, SectionHeader } from "./primitives";
+import { NextDecision } from "./ux";
+import { byOrder, caseStudyHref, textLines } from "../lib/cms-content";
+import { absoluteUrl } from "../lib/site";
+
+interface Props {
+	lang?: "en" | "th";
+	caseStudy: any;
+	caseStudies?: any[];
+	allCaseStudies?: any[];
+}
+
+const { lang = "en", caseStudy, caseStudies = [], allCaseStudies = caseStudies } = Astro.props;
+const isThai = lang === "th";
+const prefix = isThai ? "/th" : "";
+const data = caseStudy.data;
+const evidenceInputs = textLines(data.evidence_inputs);
+const artifacts = textLines(data.artifacts_delivered);
+const notToClaim = textLines(data.what_not_to_claim);
+const relatedCases = caseStudies
+	.filter((item) => item.id !== caseStudy.id)
+	.toSorted(byOrder)
+	.slice(0, 3)
+	.map((item) => ({
+		label: item.data.title,
+		href: caseStudyHref(item, lang),
+		description: item.data.one_line_summary || item.data.context,
+		meta: item.data.proof_level || (isThai ? "กรณีศึกษา" : "Case study"),
+	}));
+const alternateExists = allCaseStudies.some((item) => item.id === caseStudy.id && item.data.language !== lang);
+const languageAlternatePath = alternateExists ? `${isThai ? "" : "/th"}/case-studies/${caseStudy.id}` : null;
+const canonicalPath = caseStudyHref(caseStudy, lang);
+const pageTitle = data.seo_title || data.title;
+const pageDescription = data.description || data.one_line_summary || data.context;
+const breadcrumbs = [
+	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
+	{ label: isThai ? "กรณีศึกษา" : "Case Studies", href: `${prefix}/case-studies` },
+	{ label: data.title },
+];
+const proofRows = [
+	[isThai ? "สถานการณ์" : "Situation", data.situation || data.context],
+	[isThai ? "สมมติฐานแรก" : "First assumption", data.first_assumption],
+	[isThai ? "สิ่งที่ถูกอ่านคลาดเคลื่อน" : "What was misread", data.misread_pattern],
+	[isThai ? "ความเสี่ยงของการตัดสินใจ" : "Decision risk", data.decision_risk],
+].filter(([, value]) => value);
+const structuredData = [
+	{
+		"@context": "https://schema.org",
+		"@type": "CreativeWork",
+		name: data.title,
+		headline: data.title,
+		description: pageDescription,
+		abstract: data.one_line_summary || data.decision_improved || data.shared_reality_created,
+		url: absoluteUrl(canonicalPath),
+		inLanguage: lang,
+		about: [data.topic_cluster, data.proof_level].filter(Boolean),
+		isPartOf: { "@type": "CollectionPage", name: isThai ? "กรณีศึกษา SE Ocean" : "SE Ocean case studies", url: absoluteUrl(`${prefix}/case-studies`) },
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: isThai ? "หน้าแรก" : "Home", item: absoluteUrl(prefix || "/") },
+			{ "@type": "ListItem", position: 2, name: isThai ? "กรณีศึกษา" : "Case Studies", item: absoluteUrl(`${prefix}/case-studies`) },
+			{ "@type": "ListItem", position: 3, name: data.title, item: absoluteUrl(canonicalPath) },
+		],
+	},
+];
+---
+
+<Base
+	lang={lang}
+	title={pageTitle}
+	description={pageDescription}
+	structuredData={structuredData}
+	languageAlternatePath={languageAlternatePath}
+>
+	<section class="case-detail-hero section">
+		<div class="container case-detail-hero__grid">
+			<div>
+				<Breadcrumbs items={breadcrumbs} />
+				<p class="eyebrow">{isThai ? "Proof of judgment" : "Proof of judgment"}</p>
+				<h1 {...caseStudy.edit?.title}>{data.title}</h1>
+				<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
+			</div>
+			<aside class="case-detail-panel">
+				<dl>
+					{data.client_display_name && (
+						<div>
+							<dt>{isThai ? "ชื่อที่แสดง" : "Display name"}</dt>
+							<dd>{data.client_display_name}</dd>
+						</div>
+					)}
+					{data.confidentiality_level && (
+						<div>
+							<dt>{isThai ? "ระดับการเปิดเผย" : "Confidentiality"}</dt>
+							<dd>{data.confidentiality_level}</dd>
+						</div>
+					)}
+					{data.proof_level && (
+						<div>
+							<dt>{isThai ? "ระดับหลักฐาน" : "Proof level"}</dt>
+							<dd>{data.proof_level}</dd>
+						</div>
+					)}
+				</dl>
+			</aside>
+		</div>
+	</section>
+
+	<section class="case-detail-body section">
+		<div class="container case-detail-grid">
+			<article class="case-detail-main">
+				<section class="case-proof-table">
+					<SectionHeader
+						eyebrow={isThai ? "Decision narrative" : "Decision narrative"}
+						title={isThai ? "อ่าน case นี้ผ่านการตัดสินใจ ไม่ใช่ผ่านตัวเลขที่อวดเกินจริง" : "Read this case through the decision, not inflated outcome claims."}
+						lede={data.context}
+					/>
+					<div class="case-proof-table__rows">
+						{proofRows.map(([label, value]) => (
+							<div>
+								<span>{label}</span>
+								<p>{value}</p>
+							</div>
+						))}
+					</div>
+				</section>
+
+				<section class="case-check">
+					<SectionHeader
+						eyebrow={isThai ? "SE Ocean contribution" : "SE Ocean contribution"}
+						title={isThai ? "สิ่งที่ตรวจ ไม่ใช่แค่สิ่งที่แนะนำ" : "What was checked, not only what was advised."}
+						lede={data.what_se_ocean_checked}
+					/>
+					<div class="case-check__grid">
+						{evidenceInputs.length > 0 && (
+							<Card
+								eyebrow={isThai ? "Evidence inputs" : "Evidence inputs"}
+								title={evidenceInputs.join(" · ")}
+								tone="evidence"
+							/>
+						)}
+						{data.shared_reality_created && (
+							<Card
+								eyebrow={isThai ? "Shared reality created" : "Shared reality created"}
+								title={data.shared_reality_created}
+								tone="evidence"
+							/>
+						)}
+						{data.decision_improved && (
+							<Card
+								eyebrow={isThai ? "Decision improved" : "Decision improved"}
+								title={data.decision_improved}
+								tone="evidence"
+							/>
+						)}
+					</div>
+				</section>
+
+				{artifacts.length > 0 && (
+					<section class="artifact-list-panel">
+						<SectionHeader
+							eyebrow={isThai ? "Artifacts" : "Artifacts"}
+							title={isThai ? "สิ่งที่ควรเขียนลง case เพื่อให้คนเห็นหลักฐาน" : "Artifacts that make the proof visible."}
+						/>
+						<ul>
+							{artifacts.map((item) => <li>{item}</li>)}
+						</ul>
+					</section>
+				)}
+
+				{data.what_changed_next && (
+					<section class="case-next">
+						<SectionHeader
+							eyebrow={isThai ? "What changed next" : "What changed next"}
+							title={isThai ? "การตัดสินใจถัดไปชัดขึ้นตรงไหน" : "Where the next decision became clearer."}
+							lede={data.what_changed_next}
+						/>
+					</section>
+				)}
+
+				<BoundaryNote
+					title={isThai ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}
+					body={data.boundaries}
+					items={notToClaim}
+				/>
+			</article>
+
+			<aside class="case-detail-side">
+				<RelatedLinks
+					title={isThai ? "กรณีศึกษาอื่น" : "Other case studies"}
+					items={relatedCases}
+				/>
+				<div class="writing-guide">
+					<span>{isThai ? "Backend guide" : "Backend guide"}</span>
+					<h2>{isThai ? "เวลาจะเขียน case ใหม่ ให้เติมตามลำดับนี้" : "When writing a new case, fill these fields in order."}</h2>
+					<ol>
+						<li>{isThai ? "สถานการณ์และการตัดสินใจที่กำลังเสี่ยง" : "Situation and decision at risk"}</li>
+						<li>{isThai ? "สมมติฐานแรกและสิ่งที่อ่านผิด" : "First assumption and misread pattern"}</li>
+						<li>{isThai ? "สิ่งที่ SE Ocean ตรวจและ evidence inputs" : "What SE Ocean checked and evidence inputs"}</li>
+						<li>{isThai ? "shared reality, artifact, decision improved" : "Shared reality, artifacts, and decision improved"}</li>
+						<li>{isThai ? "boundaries และสิ่งที่ห้าม claim" : "Boundaries and what not to claim"}</li>
+					</ol>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section class="next-band section">
+		<div class="container">
+			<NextDecision
+				title={isThai ? "ถ้า pattern นี้คล้ายกับสิ่งที่คุณกำลังเจอ" : "If this pattern resembles your situation"}
+				body={isThai ? "เล่าบริบทจริงเพื่อดูว่าควรเริ่มจาก problem pattern, work format หรือหยุดตรวจสมมติฐานก่อน" : "Share context so SE Ocean can assess whether to begin from a problem pattern, a work format, or a safer pause."}
+				primaryLabel={isThai ? "เล่าบริบท" : "Share your context"}
+				primaryHref={`${prefix}/apply`}
+				secondaryLabel={isThai ? "กลับไปกรณีศึกษา" : "Back to case studies"}
+				secondaryHref={`${prefix}/case-studies`}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.case-detail-hero {
+		border-bottom: 1px solid var(--line);
+		padding-block: 5rem;
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 40%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			linear-gradient(180deg, color-mix(in srgb, var(--line-soft) 36%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 86%, var(--paper-2)) 100%);
+	}
+
+	.case-detail-hero__grid,
+	.case-detail-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.34fr);
+		gap: clamp(2rem, 6vw, 4rem);
+		align-items: start;
+	}
+
+	.case-detail-hero h1 {
+		max-width: 18ch;
+		margin-top: 1rem;
+		font-size: clamp(2.4rem, 5vw, 4.35rem);
+		line-height: 1.04;
+	}
+
+	.case-detail-hero p:not(.eyebrow) {
+		max-width: 54rem;
+		margin-top: 1.35rem;
+		color: var(--ink-2);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.case-detail-panel,
+	.writing-guide {
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
+		padding: 1rem;
+	}
+
+	.case-detail-panel dl {
+		display: grid;
+		gap: 1px;
+		margin: 0;
+		background: var(--line);
+		border: 1px solid var(--line);
+	}
+
+	.case-detail-panel div {
+		display: grid;
+		gap: 0.35rem;
+		background: var(--paper);
+		padding: 0.85rem;
+	}
+
+	.case-detail-panel dt,
+	.case-proof-table__rows span,
+	.writing-guide span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.case-detail-panel dd {
+		margin: 0;
+		color: var(--ink-2);
+		line-height: 1.55;
+	}
+
+	.case-detail-main {
+		display: grid;
+		gap: clamp(3rem, 5vw, 4.5rem);
+	}
+
+	.case-proof-table,
+	.case-check,
+	.artifact-list-panel,
+	.case-next {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.case-proof-table__rows {
+		display: grid;
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.case-proof-table__rows div {
+		display: grid;
+		grid-template-columns: minmax(10rem, 0.32fr) 1fr;
+		gap: 1px;
+		background: var(--line);
+	}
+
+	.case-proof-table__rows span,
+	.case-proof-table__rows p {
+		margin: 0;
+		background: var(--paper);
+		padding: 1rem;
+	}
+
+	.case-proof-table__rows p {
+		color: var(--ink-2);
+		line-height: 1.68;
+	}
+
+	.case-check__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1rem;
+	}
+
+	.artifact-list-panel ul {
+		display: grid;
+		gap: 1px;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--line);
+		background: var(--line);
+		list-style: none;
+	}
+
+	.artifact-list-panel li {
+		background: var(--paper);
+		padding: 1rem 1.1rem;
+		color: var(--ink-1);
+		line-height: 1.55;
+	}
+
+	.case-detail-side {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.writing-guide h2 {
+		margin: 0.8rem 0 0;
+		font-size: 1.05rem;
+		line-height: 1.4;
+	}
+
+	.writing-guide ol {
+		display: grid;
+		gap: 0.55rem;
+		margin: 1rem 0 0;
+		padding-left: 1.2rem;
+		color: var(--ink-2);
+		font-size: 0.92rem;
+		line-height: 1.55;
+	}
+
+	@media (max-width: 900px) {
+		.case-detail-hero__grid,
+		.case-detail-grid,
+		.case-proof-table__rows div {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

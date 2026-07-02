@@ -2,7 +2,8 @@
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Card, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
-import { byOrder } from "../lib/cms-content";
+import { byOrder, caseStudyHref } from "../lib/cms-content";
+import { absoluteUrl } from "../lib/site";
 
 interface Props {
 	lang?: "en" | "th";
@@ -13,6 +14,7 @@ const { lang = "en", caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const sortedCases = caseStudies.toSorted(byOrder);
+const hrefFor = (item: any) => caseStudyHref(item, lang);
 const proofFrame = isThai
 	? [
 		["01", "สถานการณ์", "กำลังจะตัดสินใจเรื่องอะไร และอะไรทำให้การตัดสินใจนี้แพงถ้าผิด"],
@@ -51,10 +53,10 @@ const structuredData = {
 		item: {
 			"@type": "CreativeWork",
 			name: item.data.title,
-			description: item.data.context,
+			description: item.data.description || item.data.one_line_summary || item.data.context,
 			abstract: item.data.decision_improved || item.data.shared_reality_created || item.data.decision_risk,
 			inLanguage: lang,
-			url: `${prefix}/case-studies`,
+			url: absoluteUrl(hrefFor(item)),
 		},
 	})),
 };
@@ -103,14 +105,15 @@ const structuredData = {
 				{sortedCases.map((item) => (
 					<article class="case-card">
 						<p class="case-card__eyebrow">{isThai ? "Decision evidence" : "Decision evidence"}</p>
-						<h2>{item.data.title}</h2>
-						<p>{item.data.context}</p>
+						<h2 {...item.edit?.title}><a href={hrefFor(item)}>{item.data.title}</a></h2>
+						<p {...item.edit?.one_line_summary}>{item.data.one_line_summary || item.data.context}</p>
 						<div class="case-card__sections">
 							{item.data.misread_pattern && <Card eyebrow={isThai ? "Likely misread" : "Likely misread"} title={item.data.misread_pattern} tone="evidence" />}
 							{item.data.decision_risk && <Card eyebrow={isThai ? "Decision risk" : "Decision risk"} title={item.data.decision_risk} tone="evidence" />}
 							{item.data.shared_reality_created && <Card eyebrow={isThai ? "What became visible" : "What became visible"} title={item.data.shared_reality_created} tone="evidence" />}
 							{item.data.decision_improved && <Card eyebrow={isThai ? "Judgment improved" : "Judgment improved"} title={item.data.decision_improved} tone="evidence" />}
 						</div>
+						<a class="case-card__link" href={hrefFor(item)}>{isThai ? "อ่านกรณีนี้" : "Read this case"} →</a>
 						{item.data.boundaries && (
 							<BoundaryNote title={isThai ? "Evidence boundary" : "Evidence boundary"} body={item.data.boundaries} />
 						)}
@@ -241,11 +244,36 @@ const structuredData = {
 		font-size: clamp(1.45rem, 3vw, var(--text-h3));
 	}
 
+	.case-card h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.case-card h2 a:hover {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+
 	.case-card > p:not(.case-card__eyebrow) {
 		margin: 0;
 		max-width: 56rem;
 		color: var(--ink-2);
 		line-height: 1.75;
+	}
+
+	.case-card__link {
+		justify-self: start;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
+	.case-card__link:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
 	}
 
 	.case-card__sections {

@@ -9,6 +9,8 @@ export const SITE_DESCRIPTION_TH =
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_EN;
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
 export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
+export const SITE_SOCIAL_IMAGE_ALT =
+	"SE Ocean branded decision map: shared reality before costly change.";
 export const CONTACT_EMAIL = "hello@seocean.co.th";
 
 export type SiteLang = "th" | "en";

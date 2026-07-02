@@ -1,4 +1,6 @@
+import { getEmDashCollection } from "emdash";
 import { getAllArticles } from "./articles";
+import { caseStudyHref, isPublicContent } from "./cms-content";
 import { SEO_PAGES, SITE_URL, absoluteUrl } from "./site";
 
 const AMP = String.fromCharCode(38) + "amp;";
@@ -47,9 +49,22 @@ export async function buildSitemapResponse(buildTime?: string) {
 		const own = absoluteUrl(`${prefix}/blog/${article.slug}`);
 		return renderEntry(own, (article.updatedAt || article.publishedAt).split("T")[0]);
 	});
+	let caseEntries: string[] = [];
+	try {
+		const { entries: cases } = await getEmDashCollection("case_studies", { status: "published", limit: 100, orderBy: { order: "asc" } });
+		caseEntries = cases
+			.filter((entry) => isPublicContent(entry as any, "en") || isPublicContent(entry as any, "th"))
+			.map((entry: any) => {
+				const lang = entry.data.language === "th" ? "th" : "en";
+				const own = absoluteUrl(caseStudyHref(entry, lang));
+				return renderEntry(own, today);
+			});
+	} catch {
+		caseEntries = [];
+	}
 	const body = `<?xml version="1.0" encoding="UTF-8"?>` + "\n" +
 		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">` + "\n" +
-		[...pages, ...articles].join("\n") + "\n" +
+		[...pages, ...articles, ...caseEntries].join("\n") + "\n" +
 		`</urlset>` + "\n";
 
 	return new Response(body, {

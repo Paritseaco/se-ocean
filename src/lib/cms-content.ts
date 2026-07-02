@@ -3,6 +3,20 @@ export const asStringArray = (value: unknown) => {
 	return value.filter((item): item is string => typeof item === "string" && item.trim().length > 0);
 };
 
+export const textLines = (value: unknown) => {
+	if (Array.isArray(value)) return asStringArray(value);
+	return String(value ?? "")
+		.split(/\r?\n/)
+		.map((item) => item.replace(/^[-*•]\s*/, "").trim())
+		.filter(Boolean);
+};
+
+export const caseStudyHref = (entry: { id?: string; data?: { canonical_path?: string } }, lang: "en" | "th") => {
+	const canonicalPath = String(entry.data?.canonical_path || "").trim();
+	if (canonicalPath && !/\/case-studies\/?$/.test(canonicalPath)) return canonicalPath;
+	return `${lang === "th" ? "/th" : ""}/case-studies/${entry.id ?? ""}`;
+};
+
 export const isPublicContent = (entry: { data?: { status?: string; visibility?: string; language?: string } }, lang: "en" | "th") => {
 	return entry.data?.status === "published" && entry.data?.language === lang && entry.data?.visibility !== "private";
 };

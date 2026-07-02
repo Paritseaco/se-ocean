@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Breadcrumbs, Card, RelatedLinks, SectionHeader } from "./primitives";
 import { DecisionGate, HiddenPattern, NextDecision, RealityCheck, RelatedProblems } from "./ux";
-import { asStringArray, byOrder } from "../lib/cms-content";
+import { asStringArray, byOrder, caseStudyHref } from "../lib/cms-content";
 
 interface Props {
 	lang?: "en" | "th";
@@ -102,8 +102,8 @@ const relatedCaseStudies = (relatedCaseSlugs.length > 0
 	))
 ).toSorted(byOrder).slice(0, 2).map((item) => ({
 	label: item.data.title,
-	href: `${prefix}/case-studies`,
-	description: item.data.decision_improved || item.data.context,
+	href: caseStudyHref(item, lang),
+	description: item.data.one_line_summary || item.data.decision_improved || item.data.context,
 	meta: isThai ? "กรณีศึกษา" : "Case study",
 }));
 const breadcrumbs = [

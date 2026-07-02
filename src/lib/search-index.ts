@@ -1,7 +1,7 @@
 import { getEmDashCollection } from "emdash";
 import type { CacheHint } from "emdash";
 import { getAllArticles } from "./articles";
-import { asStringArray, byOrder, isPublicContent } from "./cms-content";
+import { asStringArray, byOrder, caseStudyHref, isPublicContent } from "./cms-content";
 import type { SiteLang } from "./site";
 
 export type SearchContentType =
@@ -61,6 +61,7 @@ type CmsEntry = {
 		description?: string;
 		route_path?: string;
 		canonical_path?: string;
+		one_line_summary?: string;
 		decision_stage?: string;
 		decision_state?: string;
 		category?: string;
@@ -286,10 +287,17 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			"case-study",
 			entry.id,
 			entry.data.title,
-			entry.data.context || entry.data.decision_improved,
-			`${prefix}/case-studies`,
+			entry.data.one_line_summary || entry.data.description || entry.data.context || entry.data.decision_improved,
+			caseStudyHref(entry, lang),
 			{ topicCluster: normalize(entry.data.topic_cluster) || undefined },
-			[entry.data.decision_risk, entry.data.misread_pattern, entry.data.shared_reality_created],
+			[
+				entry.data.situation,
+				entry.data.decision_risk,
+				entry.data.first_assumption,
+				entry.data.misread_pattern,
+				entry.data.what_se_ocean_checked,
+				entry.data.shared_reality_created,
+			],
 		));
 
 	const faqs = (faqsResult.entries as CmsEntry[])

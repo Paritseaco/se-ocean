@@ -112,6 +112,8 @@ try {
 		["/th/work-with-us/systems-architecture", ["Systems Architecture", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
 		["/case-studies", ["proof of judgment", "How to read the proof", "Artifact proof", "Evidence boundary"]],
 		["/th/case-studies", ["Proof of Judgment", "อ่านงานผ่านลำดับการตัดสินใจ", "Artifact proof", "หลักฐานที่ควรเห็น", "Evidence boundary"]],
+		["/case-studies/agensea", ["AgenSea", "Decision narrative", "Evidence boundary", "What was checked"]],
+		["/th/case-studies/agensea", ["AgenSea", "Decision narrative", "ขอบเขตของหลักฐาน", "สิ่งที่ตรวจ"]],
 		["/faq", ["Answers should improve judgment", "Before sharing context"]],
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Practice identity", "Authority aligned with responsibility"]],
@@ -127,7 +129,7 @@ try {
 		["/th/insights", ["การมองให้ชัด", "ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/blog", ["See the system clearly", "English insights are in preparation."], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
-		["/sitemap.xml", ["https://seocean.co.th/search", "https://seocean.co.th/decision-risk-self-assessment", "https://seocean.co.th/th/search", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/services", "/booking", "_emdash"]],
+		["/sitemap.xml", ["https://seocean.co.th/search", "https://seocean.co.th/decision-risk-self-assessment", "https://seocean.co.th/th/search", "https://seocean.co.th/case-studies/agensea", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/services", "/booking", "_emdash"]],
 		["/llms.txt", ["Machine-readable registry", "Shared Organizational Reality", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/ai.txt", ["Machine-Readable-Registry", "Decision Gates", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
@@ -141,6 +143,9 @@ try {
 		if (!Array.isArray(json.entities) || json.entities.length < 50) throw new Error("knowledge.json: entity count too low");
 		if (!json.entities.some((entity) => entity.url === "https://seocean.co.th/search")) {
 			throw new Error("knowledge.json: missing search entity");
+		}
+		if (!json.entities.some((entity) => entity.url === "https://seocean.co.th/case-studies/agensea")) {
+			throw new Error("knowledge.json: missing case-study detail entity");
 		}
 		if (privateLeakPattern.test(body)) throw new Error("knowledge.json: private data leak pattern found");
 	});

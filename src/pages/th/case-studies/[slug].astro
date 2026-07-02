@@ -1,0 +1,19 @@
+---
+import { getEmDashCollection } from "emdash";
+import CaseStudyDetailPage from "../../../components/CaseStudyDetailPage.astro";
+import { byOrder, isPublicContent } from "../../../lib/cms-content";
+
+const lang = "th";
+const slug = Astro.params.slug;
+const { entries: rawCases, cacheHint } = await getEmDashCollection("case_studies", {
+	status: "published",
+	limit: 100,
+	orderBy: { order: "asc" },
+});
+Astro.cache.set(cacheHint);
+const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+const allCases = rawCases.filter((entry) => entry.data?.visibility !== "private").toSorted(byOrder);
+const caseStudy = caseStudies.find((entry) => entry.id === slug);
+if (!caseStudy) return Astro.redirect("/th/case-studies", 302);
+---
+<CaseStudyDetailPage lang={lang} caseStudy={caseStudy} caseStudies={caseStudies} allCaseStudies={allCases} />

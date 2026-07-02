@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Breadcrumbs, Card, PricingVisibility, RelatedLinks, SectionHeader } from "./primitives";
 import { NextDecision, RealityCheck } from "./ux";
-import { asStringArray, byOrder } from "../lib/cms-content";
+import { asStringArray, byOrder, caseStudyHref } from "../lib/cms-content";
 
 interface Props {
 	lang?: "en" | "th";
@@ -40,11 +40,112 @@ type FocusedTrack = {
 	scope: string;
 	budget: string;
 };
+type RecognitionSignal = {
+	title: string;
+	description: string;
+};
+type ProcessStep = {
+	title: string;
+	description: string;
+	output: string;
+};
 type FormatCopyMap<T> = Record<"en" | "th", Partial<Record<WorkFormatKey, T>>>;
 const workFormatKeys: WorkFormatKey[] = ["reality-mapping", "systems-architecture", "implementation-stewardship", "strategic-advisory"];
 const formatKey = (
 	workFormatKeys.find((key) => String(format.id).includes(key) || String(data.slug ?? "").includes(key)) ?? String(format.id)
 ) as WorkFormatKey;
+const processStepsByLang: Record<"en" | "th", ProcessStep[]> = {
+	en: [
+		{
+			title: "Listen and locate the decision",
+			description: "Clarify what is happening, what decision is at risk, and how deep the work needs to go.",
+			output: "Initial issue frame",
+		},
+		{
+			title: "Diagnose the working structure",
+			description: "Read people, workflow, authority, information, and decision logic together.",
+			output: "Problem map and risk pattern",
+		},
+		{
+			title: "Make the next move concrete",
+			description: "Turn the diagnosis into priorities, boundaries, and a first responsible decision path.",
+			output: "Priority and first move",
+		},
+	],
+	th: [
+		{
+			title: "ฟังและสำรวจ",
+			description: "คุยปัญหาเบื้องต้นเพื่อดูว่าโจทย์จริงคืออะไร การตัดสินใจใดกำลังเสี่ยง และต้องดูลึกแค่ไหน",
+			output: "Initial issue frame",
+		},
+		{
+			title: "วินิจฉัยโครงสร้าง",
+			description: "ตรวจคน งาน ระบบ ข้อมูล และอำนาจตัดสินใจพร้อมกัน เพื่อระบุว่าปัญหาจริงอยู่ที่ชั้นไหน",
+			output: "Problem map and risk pattern",
+		},
+		{
+			title: "ส่งมอบแผนชัดเจน",
+			description: "แปลง diagnosis เป็น priority, boundary และจังหวะแรกที่องค์กรควรตัดสินใจต่ออย่างรับผิดชอบ",
+			output: "Priority and first move",
+		},
+	],
+};
+const processSteps = processStepsByLang[lang];
+const recognitionSignalsByFormat: FormatCopyMap<RecognitionSignal[]> = {
+	en: {
+		"reality-mapping": [
+			{ title: "The same problem returns", description: "People, tools, meetings, or structure changed, but the old pattern came back." },
+			{ title: "Good people leave or underperform", description: "The visible issue looks like talent, but the working system may be shaping the behavior." },
+			{ title: "Teams blame different causes", description: "Sales, marketing, product, operations, or leadership each describe a different problem." },
+			{ title: "The next move is expensive", description: "Hiring, AI, software, or restructuring is on the table before the root assumption is tested." },
+		],
+		"systems-architecture": [
+			{ title: "Many tools, stuck workflow", description: "The organization has dashboards, software, or AI pilots, but the work still stops at unclear ownership." },
+			{ title: "Everyone is busy, progress is thin", description: "Activity increased, but decisions, handoffs, and accountability still do not move cleanly." },
+			{ title: "AI is moving faster than responsibility", description: "Automation is being considered before review authority, data ownership, and exceptions are clear." },
+			{ title: "Structure changed, behavior returned", description: "New roles or reporting lines exist, but the same decisions still escalate to the same few people." },
+		],
+		"implementation-stewardship": [
+			{ title: "The design starts drifting during build", description: "Small delivery choices begin to change the original decision logic." },
+			{ title: "Vendors fill in organizational gaps", description: "Builders must guess ownership, approval rules, or operating constraints that the organization has not made explicit." },
+			{ title: "Tasks ship, intent gets lost", description: "The project produces outputs, but teams forget what the change was meant to protect." },
+			{ title: "Acceptance criteria are too shallow", description: "The team can say what should be delivered, but not what must remain true after delivery." },
+		],
+		"strategic-advisory": [
+			{ title: "Every hard decision returns to one leader", description: "The issue looks like decisiveness, but the organization may lack a decision system." },
+			{ title: "The team needs judgment, not reassurance", description: "Leaders need an outside view without moving responsibility outside the organization." },
+			{ title: "Complexity keeps returning", description: "Strategy, people, technology, and authority keep colliding in different forms." },
+			{ title: "Advice is not translating into action", description: "Reports and frameworks exist, but people do not share enough reality to act." },
+		],
+	},
+	th: {
+		"reality-mapping": [
+			{ title: "แก้ไปแล้วปัญหาเดิมกลับมา", description: "เปลี่ยนคน เปลี่ยนเครื่องมือ เพิ่มประชุม หรือปรับโครงสร้างแล้ว แต่ pattern เดิมยังวนกลับมา" },
+			{ title: "คนเก่งลาออกหรือทำงานได้ไม่เต็มที่", description: "ปัญหาดูเหมือนอยู่ที่คน แต่ระบบงาน อำนาจ หรือข้อมูลอาจกำลังกำหนดพฤติกรรมอยู่" },
+			{ title: "แต่ละทีมโทษสาเหตุไม่เหมือนกัน", description: "ฝ่ายขาย marketing product operations หรือผู้นำ อธิบายปัญหาคนละภาพ" },
+			{ title: "กำลังจะตัดสินใจใช้เงินก้อนใหญ่", description: "รับคนใหม่ ซื้อระบบ เริ่ม AI หรือ restructure ก่อนที่สมมติฐานหลักจะถูกทดสอบจริง" },
+		],
+		"systems-architecture": [
+			{ title: "มี tool เยอะ แต่ workflow ยังติด", description: "มี dashboard, software หรือ AI pilot แล้ว แต่งานยังหยุดที่ owner, handoff หรือ exception ที่ไม่ชัด" },
+			{ title: "ทุกคนทำงานหนัก แต่ผลลัพธ์ไม่ขยับ", description: "activity เพิ่มขึ้น แต่การตัดสินใจ การส่งต่องาน และความรับผิดชอบยังไม่เดินสะอาด" },
+			{ title: "AI เร็วกว่าความรับผิดชอบ", description: "กำลัง automate ก่อนที่อำนาจตรวจทาน เจ้าของข้อมูล และกติกา exception จะชัด" },
+			{ title: "เปลี่ยนโครงสร้างแล้วพฤติกรรมเดิมกลับมา", description: "มีบทบาทหรือเส้นรายงานใหม่ แต่ decision เดิมยังไหลกลับไปหาคนกลุ่มเดิม" },
+		],
+		"implementation-stewardship": [
+			{ title: "แบบที่ตกลงไว้เริ่มเพี้ยนระหว่างสร้าง", description: "การตัดสินใจเล็ก ๆ ระหว่างส่งมอบเริ่มเปลี่ยนตรรกะเดิมของระบบ" },
+			{ title: "vendor ต้องเดา logic ขององค์กรเอง", description: "ผู้สร้างต้องเดา owner, approval rule หรือข้อจำกัดการทำงานที่องค์กรยังไม่ได้ทำให้ชัด" },
+			{ title: "งานส่งมอบเดิน แต่ intent หาย", description: "project มี output แต่ทีมเริ่มลืมว่าการเปลี่ยนแปลงนี้ต้องปกป้องอะไร" },
+			{ title: "เกณฑ์ตรวจรับยังตื้นเกินไป", description: "ทีมบอกได้ว่าจะส่งมอบอะไร แต่ยังบอกไม่ได้ว่าหลังส่งมอบแล้วอะไรต้องยังจริงอยู่" },
+		],
+		"strategic-advisory": [
+			{ title: "ทุกเรื่องยากกลับมาที่ผู้นำคนเดียว", description: "ดูเหมือนเป็นเรื่องความเด็ดขาด แต่ช่องว่างจริงอาจอยู่ที่ระบบการตัดสินใจ" },
+			{ title: "ทีมต้องการ judgment มากกว่าคำปลอบใจ", description: "ผู้นำต้องการมุมมองภายนอก โดยไม่ย้ายความรับผิดชอบออกจากองค์กร" },
+			{ title: "ความซับซ้อนกลับมาซ้ำหลายรูปแบบ", description: "strategy, คน, เทคโนโลยี และอำนาจชนกันซ้ำ แม้รายละเอียดจะเปลี่ยนไป" },
+			{ title: "คำแนะนำไม่กลายเป็นการลงมือ", description: "มีรายงานหรือ framework แล้ว แต่คนในองค์กรยังไม่เห็นความจริงร่วมกันพอจะขยับ" },
+		],
+	},
+};
+const recognitionSignals = recognitionSignalsByFormat[lang]?.[formatKey] ?? [];
 const decisionStateLabel = (state?: string) => {
 	const labels: Record<string, { en: string; th: string }> = {
 		"unsure-what-is-happening": { en: "You see the pattern, but the real cause is still uncertain.", th: "เห็น pattern แล้ว แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน" },
@@ -572,8 +673,8 @@ const relatedCaseStudies = caseStudies
 	.slice(0, 2)
 	.map((item) => ({
 		label: item.data.title,
-		href: `${prefix}/case-studies`,
-		description: item.data.decision_improved || item.data.context,
+		href: caseStudyHref(item, lang),
+		description: item.data.one_line_summary || item.data.decision_improved || item.data.context,
 		meta: isThai ? "กรณีศึกษา" : "Case study",
 	}));
 const breadcrumbs = [
@@ -625,6 +726,25 @@ const structuredData = {
 	<section class="work-format-body section">
 		<div class="container work-format-grid">
 			<div class="work-format-main">
+				{recognitionSignals.length > 0 && (
+					<section class="recognition-signals">
+						<SectionHeader
+							eyebrow={isThai ? "Signals" : "Signals"}
+							title={isThai ? "สัญญาณที่บอกว่างานนี้อาจใกล้กับคุณ" : "Signals this work may fit your situation."}
+							lede={isThai ? "ไม่ใช่ทุกอาการต้องจบที่บริการนี้ แต่ถ้าหลายข้อเกิดพร้อมกัน ควรหยุดตรวจสมมติฐานก่อนลงคน เงิน ระบบ หรืออำนาจเพิ่ม" : "Not every symptom needs this work. But when several signals appear together, it is worth testing the assumption before committing more people, money, systems, or authority."}
+						/>
+						<div class="recognition-signals__grid">
+							{recognitionSignals.map((signal, index) => (
+								<article>
+									<span>{String(index + 1).padStart(2, "0")}</span>
+									<h3>{signal.title}</h3>
+									<p>{signal.description}</p>
+								</article>
+							))}
+						</div>
+					</section>
+				)}
+
 				<section class="decision-brief" aria-label={isThai ? "สรุปก่อนอ่านรายละเอียด" : "Quick decision brief"}>
 					<article>
 						<span>{isThai ? "เริ่มเมื่อ" : "Start when"}</span>
@@ -641,6 +761,24 @@ const structuredData = {
 						<strong>{isThai ? "หยุดเมื่อการตัดสินใจชัดพอ" : "Stop when the decision is clear enough"}</strong>
 						<p>{data.stopping_point}</p>
 					</article>
+				</section>
+
+				<section class="service-process" aria-label={isThai ? "ขั้นตอนการร่วมงาน" : "Collaboration process"}>
+					<SectionHeader
+						eyebrow={isThai ? "Process" : "Process"}
+						title={isThai ? "ถ้าเริ่มงานร่วมกัน จะเดินอย่างไร" : "What working together looks like."}
+						lede={isThai ? "ขั้นตอนนี้ช่วยให้เห็นภาพก่อนคุยจริง โดยไม่ทำให้คุณต้อง commit กับโครงการใหญ่ตั้งแต่แรก" : "A simple path for seeing how the engagement moves before committing to a larger change."}
+					/>
+					<ol class="service-process__grid">
+						{processSteps.map((step, index) => (
+							<li>
+								<span>{String(index + 1).padStart(2, "0")}</span>
+								<h3>{step.title}</h3>
+								<p>{step.description}</p>
+								<strong>{step.output}</strong>
+							</li>
+						))}
+					</ol>
 				</section>
 
 				{entryLadder.length > 0 && (
@@ -946,6 +1084,48 @@ const structuredData = {
 		background: var(--line);
 	}
 
+	.recognition-signals {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.recognition-signals__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+		gap: 1rem;
+	}
+
+	.recognition-signals__grid article {
+		display: grid;
+		align-content: start;
+		gap: 0.72rem;
+		border: 1px solid var(--line);
+		border-left: 3px solid color-mix(in srgb, var(--accent-indigo-deep) 72%, var(--line));
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
+		padding: clamp(1rem, 2vw, 1.2rem);
+	}
+
+	.recognition-signals__grid span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+	}
+
+	.recognition-signals__grid h3 {
+		margin: 0;
+		color: var(--ink-1);
+		font-size: 1.08rem;
+		line-height: 1.36;
+	}
+
+	.recognition-signals__grid p {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.92rem;
+		line-height: 1.64;
+	}
+
 	.decision-brief article {
 		display: grid;
 		align-content: start;
@@ -972,6 +1152,62 @@ const structuredData = {
 		color: var(--ink-2);
 		font-size: 0.9rem;
 		line-height: 1.62;
+	}
+
+	.service-process {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.service-process__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1px;
+		margin: 0;
+		padding: 0;
+		border: 1px solid var(--line);
+		background: var(--line);
+		list-style: none;
+	}
+
+	.service-process__grid li {
+		display: grid;
+		align-content: start;
+		gap: 0.72rem;
+		background: color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
+		padding: clamp(1rem, 2vw, 1.3rem);
+		min-height: 14rem;
+	}
+
+	.service-process__grid span,
+	.service-process__grid strong {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	.service-process__grid h3 {
+		margin: 0;
+		color: var(--ink-1);
+		font-size: 1.12rem;
+		line-height: 1.36;
+	}
+
+	.service-process__grid p {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.92rem;
+		line-height: 1.64;
+	}
+
+	.service-process__grid strong {
+		align-self: end;
+		margin-top: auto;
+		padding-top: 0.8rem;
+		border-top: 1px solid var(--line-soft);
+		color: var(--accent-indigo-deep);
+		line-height: 1.45;
 	}
 
 	.engagement-shape,
@@ -1273,8 +1509,13 @@ const structuredData = {
 			grid-template-columns: 1fr;
 		}
 
+		.service-process__grid,
 		.entry-ladder__grid {
 			grid-template-columns: 1fr;
+		}
+
+		.service-process__grid li {
+			min-height: 0;
 		}
 	}
 </style>
