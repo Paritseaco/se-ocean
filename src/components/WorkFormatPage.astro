@@ -16,6 +16,72 @@ const { lang = "en", format, formats = [], problems = [], caseStudies = [] } = A
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const data = format.data;
+type WorkFormatKey = "reality-mapping" | "systems-architecture" | "implementation-stewardship" | "strategic-advisory";
+type DecisionCostRow = [string, string, string];
+type FormatCopyMap<T> = Record<"en" | "th", Partial<Record<WorkFormatKey, T>>>;
+const formatKey = String(format.id) as WorkFormatKey;
+const costByFormat: FormatCopyMap<DecisionCostRow[]> = {
+	en: {
+		"reality-mapping": [
+			["Replacing a capable person", "The problem is assumed to be people", "Trial salary, HR time, onboarding, and team disruption can be spent before discovering the work system was the constraint."],
+			["Buying a system or starting AI", "The problem is assumed to be tooling", "Licenses, integration, training, and pilot time can hard-code confusion if work ownership is still unclear."],
+			["Restructuring again", "The problem is assumed to be reporting lines", "The organization may lose trust, productivity, and senior attention while the old decision logic survives."],
+		],
+		"systems-architecture": [
+			["Designing around the wrong constraint", "A single visible pain point defines the whole solution", "One part improves while authority, workflow, metrics, or human load break somewhere else."],
+			["Automating unclear work", "AI or software will create discipline", "The system may accelerate ambiguity, hide accountability, or make later correction more expensive."],
+			["Changing structure without decision logic", "New roles will create new behavior", "People receive new titles but keep escalating the same decisions to the same few leaders."],
+		],
+		"implementation-stewardship": [
+			["Letting delivery choices rewrite the design", "Implementation is only execution", "Small configuration, data, and workflow choices can quietly move responsibility and control."],
+			["Losing the reason behind the change", "Specialists can infer the organizational logic", "Builders may deliver the requested artifact while the original decision risk returns in another form."],
+			["Creating change fatigue", "Progress means shipping more", "Teams experience repeated changes without understanding what each change is meant to protect."],
+		],
+		"strategic-advisory": [
+			["Returning every hard decision to the leader", "The issue is personal decisiveness", "The organization keeps depending on one person when the real gap may be decision architecture."],
+			["Seeking reassurance instead of judgment", "The advisor should tell us the answer", "Responsibility can drift outside the organization, weakening internal confidence over time."],
+			["Treating each complex decision as isolated", "This is a one-off situation", "Recurring complexity may keep returning because the organization has not built a better decision frame."],
+		],
+	},
+	th: {
+		"reality-mapping": [
+			["รับคนใหม่", "เชื่อว่าปัญหาอยู่ที่คน", "เงินเดือนช่วงทดลองงาน เวลา HR เวลา onboarding และทีมที่ต้องปรับตัวอาจเสียไป ก่อนพบว่าข้อจำกัดจริงอยู่ที่ระบบงาน"],
+			["ซื้อระบบหรือเริ่ม AI", "เชื่อว่าเครื่องมือจะแก้ปัญหา", "ค่า license, integration, training และเวลาทดลอง อาจฝังความสับสนเดิมถ้าเจ้าของงานยังไม่ชัด"],
+			["ปรับโครงสร้างอีกครั้ง", "เชื่อว่าเส้นรายงานคือปัญหา", "องค์กรอาจเสียความเชื่อมั่น ผลผลิต และเวลาผู้บริหาร ขณะที่ตรรกะการตัดสินใจเดิมยังอยู่"],
+		],
+		"systems-architecture": [
+			["ออกแบบจากข้อจำกัดที่ผิด", "อาการที่เห็นชัดที่สุดกำหนดคำตอบทั้งหมด", "ส่วนหนึ่งอาจดีขึ้น แต่อำนาจ workflow ตัวชี้วัด หรือภาระของคนอาจเสียอีกด้าน"],
+			["ทำงานไม่ชัดให้เป็นอัตโนมัติ", "AI หรือซอฟต์แวร์จะสร้างวินัยให้ระบบ", "ระบบอาจเร่งความคลุมเครือ ซ่อนความรับผิดชอบ และทำให้การแก้ภายหลังแพงขึ้น"],
+			["เปลี่ยนโครงสร้างโดยไม่เปลี่ยนตรรกะการตัดสินใจ", "บทบาทใหม่จะสร้างพฤติกรรมใหม่", "คนได้ตำแหน่งใหม่ แต่การตัดสินใจเดิมยังไหลกลับไปหาผู้นำกลุ่มเดิม"],
+		],
+		"implementation-stewardship": [
+			["ปล่อยให้งานส่งมอบเขียนแบบใหม่แทนเรา", "implementation เป็นแค่การลงมือ", "การตั้งค่า data และ workflow เล็ก ๆ อาจย้ายความรับผิดชอบและอำนาจควบคุมโดยไม่มีใครตั้งใจ"],
+			["ทำหายว่าเปลี่ยนไปเพื่ออะไร", "ผู้เชี่ยวชาญจะอ่านตรรกะองค์กรออกเอง", "ผู้สร้างอาจส่งมอบของที่ขอได้ แต่ความเสี่ยงเดิมกลับมาในรูปแบบใหม่"],
+			["สร้างความล้าจากการเปลี่ยนแปลง", "ความคืบหน้าคือการส่งมอบให้มากขึ้น", "ทีมเจอการเปลี่ยนซ้ำโดยไม่เข้าใจว่าแต่ละการเปลี่ยนต้องปกป้องอะไร"],
+		],
+		"strategic-advisory": [
+			["ทุกเรื่องยากกลับมาที่ผู้นำ", "ปัญหาคือความเด็ดขาดของคนเดียว", "องค์กรยังพึ่งคนคนเดียว ทั้งที่ช่องว่างจริงอาจอยู่ที่ระบบการตัดสินใจ"],
+			["มองหาความมั่นใจแทน judgment", "ที่ปรึกษาควรบอกคำตอบให้", "ความรับผิดชอบอาจไหลออกจากองค์กร และทำให้ความมั่นใจภายในอ่อนลงในระยะยาว"],
+			["มองการตัดสินใจซับซ้อนเป็นเรื่องเฉพาะหน้า", "นี่เป็นสถานการณ์ครั้งเดียว", "ความซับซ้อนอาจกลับมาซ้ำ เพราะองค์กรยังไม่มีกรอบตัดสินใจที่ดีขึ้น"],
+		],
+	},
+};
+const decisionCostRows = costByFormat[lang]?.[formatKey] ?? [];
+const heroLeadByFormat: FormatCopyMap<string> = {
+	en: {
+		"reality-mapping": "For organizations about to spend money, time, authority, or trust on a major change, but not yet confident the visible problem is the real problem.",
+		"systems-architecture": "For organizations that know change is needed, but need the design to protect authority, workflow, information, people, and governance as one system.",
+		"implementation-stewardship": "For organizations already building the change, where small delivery choices could quietly distort the original decision logic.",
+		"strategic-advisory": "For leaders facing recurring complexity who need sharper judgment without moving responsibility outside the organization.",
+	},
+	th: {
+		"reality-mapping": "สำหรับองค์กรที่กำลังจะลงเงิน เวลา อำนาจ หรือความเชื่อมั่นกับการเปลี่ยนแปลงครั้งใหญ่ แต่ยังไม่มั่นใจว่าสิ่งที่เห็นคือปัญหาจริง",
+		"systems-architecture": "สำหรับองค์กรที่รู้แล้วว่าต้องเปลี่ยน แต่ต้องออกแบบให้ authority, workflow, ข้อมูล, คน และ governance ไม่เสียไปคนละทาง",
+		"implementation-stewardship": "สำหรับองค์กรที่เริ่มสร้างการเปลี่ยนแปลงแล้ว และไม่ต้องการให้การตัดสินใจเล็ก ๆ ระหว่างส่งมอบทำให้ตรรกะเดิมเพี้ยน",
+		"strategic-advisory": "สำหรับผู้นำที่เจอความซับซ้อนซ้ำ และต้องการ judgment ที่คมขึ้นโดยไม่ย้ายความรับผิดชอบออกจากองค์กร",
+	},
+};
+const heroLead = heroLeadByFormat[lang]?.[formatKey] ?? data.purpose;
 const outcomes = asStringArray(data.outcomes);
 const boundaries = asStringArray(data.boundaries);
 const deliverables = asStringArray(data.deliverables);
@@ -72,14 +138,14 @@ const structuredData = {
 };
 ---
 
-<Base lang={lang} title={data.name} description={data.purpose} structuredData={structuredData}>
+<Base lang={lang} title={data.name} description={heroLead} structuredData={structuredData}>
 	<section class="work-format-hero section">
 		<div class="container work-format-hero__grid">
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
 				<p class="eyebrow">{data.layer}</p>
 				<h1>{data.name}</h1>
-				<p>{data.purpose}</p>
+				<p>{heroLead}</p>
 			</div>
 			<aside class="commercial-panel">
 				<PricingVisibility
@@ -98,12 +164,36 @@ const structuredData = {
 			<div class="work-format-main">
 				<RealityCheck
 					eyebrow={isThai ? "When this is appropriate" : "When this is appropriate"}
-					title={isThai ? "รูปแบบงานนี้ควรเริ่มเมื่อ decision state ต้องการ" : "This work should begin only when the decision state requires it."}
+					title={isThai ? "รูปแบบงานนี้ควรเริ่มจากภาวะการตัดสินใจ ไม่ใช่จากชื่อบริการ" : "This work begins from the decision state, not from the service name."}
 					appearanceLabel={isThai ? "เหมาะกับ" : "For"}
 					appearance={data.who_it_is_for}
 					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
 					reality={data.who_it_is_not_for}
 				/>
+
+				{decisionCostRows.length > 0 && (
+					<section class="decision-cost">
+						<SectionHeader
+							eyebrow={isThai ? "Cost of wrong decisions" : "Cost of wrong decisions"}
+							title={isThai ? "สิ่งที่องค์กรกำลังจะทำ อาจไม่ใช่สิ่งที่ปัญหาต้องการ" : "What the organization is about to do may not be what the problem requires."}
+							lede={isThai ? "SE Ocean ไม่ได้เพิ่มความเสี่ยงด้วยการเร่งให้เปลี่ยน เราช่วยตรวจว่าความเสี่ยงที่ใหญ่กว่าคือการเปลี่ยนผิดจุดหรือไม่" : "SE Ocean does not add risk by rushing change. It helps test whether the larger risk is changing the wrong thing."}
+						/>
+						<div class="decision-cost__table">
+							<div class="decision-cost__head">
+								<span>{isThai ? "สิ่งที่กำลังจะทำ" : "Likely action"}</span>
+								<span>{isThai ? "สมมติฐานที่ซ่อนอยู่" : "Hidden assumption"}</span>
+								<span>{isThai ? "ต้นทุนที่มองไม่เห็น" : "Cost that may stay hidden"}</span>
+							</div>
+							{decisionCostRows.map(([action, assumption, cost]) => (
+								<div class="decision-cost__row">
+									<strong>{action}</strong>
+									<p>{assumption}</p>
+									<p>{cost}</p>
+								</div>
+							))}
+						</div>
+					</section>
+				)}
 
 				<section>
 					<SectionHeader
@@ -188,6 +278,10 @@ const structuredData = {
 	.work-format-hero {
 		border-bottom: 1px solid var(--line);
 		padding-block: 5rem;
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 40%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			linear-gradient(180deg, color-mix(in srgb, var(--line-soft) 36%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 86%, var(--paper-2)) 100%);
 	}
 
 	.work-format-hero__grid,
@@ -204,6 +298,7 @@ const structuredData = {
 		margin-top: 1rem;
 		font-size: clamp(2.4rem, 5vw, 4.35rem);
 		line-height: 1.04;
+		text-wrap: balance;
 	}
 
 	.work-format-hero p:not(.eyebrow) {
@@ -222,8 +317,17 @@ const structuredData = {
 	}
 
 	.commercial-panel {
-		border-top: 1px solid var(--ink-2);
-		padding-top: 1rem;
+		border: 1px solid var(--line);
+		border-top-color: var(--ink-2);
+		background: color-mix(in srgb, var(--paper) 78%, var(--paper-pure));
+		padding: 1rem;
+		box-shadow: 0 24px 70px -58px rgba(24, 32, 31, 0.42);
+	}
+
+	.commercial-panel :global(.pricing-visibility) {
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
+		box-shadow: none;
 	}
 
 	.commercial-panel p {
@@ -239,9 +343,83 @@ const structuredData = {
 		margin-top: 1.25rem;
 	}
 
+	.decision-cost {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.decision-cost__table {
+		border: 1px solid var(--line);
+		background: var(--line);
+		box-shadow: inset 0 2px 0 color-mix(in srgb, var(--accent-amber-readable) 45%, transparent);
+	}
+
+	.decision-cost__head,
+	.decision-cost__row {
+		display: grid;
+		grid-template-columns: .8fr .9fr 1.3fr;
+		gap: 1px;
+		background: var(--line);
+	}
+
+	.decision-cost__head span,
+	.decision-cost__row > * {
+		margin: 0;
+		background: var(--paper);
+		padding: clamp(.9rem, 2vw, 1.1rem);
+	}
+
+	.decision-cost__row strong {
+		border-left: 2px solid color-mix(in srgb, var(--accent-amber-readable) 62%, transparent);
+	}
+
+	.decision-cost__head span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: .72rem;
+		text-transform: uppercase;
+	}
+
+	.decision-cost__row strong {
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	.decision-cost__row p {
+		color: var(--ink-2);
+		font-size: .94rem;
+		line-height: 1.65;
+	}
+
 	.work-format-side {
 		position: sticky;
 		top: 6rem;
+	}
+
+	.work-format-side :global(.primitive-card) {
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
+		box-shadow: none;
+	}
+
+	.work-format-side :global(.primitive-card),
+	.work-format-main :global(.primitive-card),
+	.work-format-main :global(.reality-check__panel) {
+		border-color: var(--line);
+	}
+
+	.work-format-side :global(.primitive-card.is-boundary),
+	.work-format-side :global(.primitive-card.is-commercial) {
+		background: color-mix(in srgb, var(--paper-2) 76%, var(--paper-pure));
+	}
+
+	.work-format-side :global(.primitive-card h3) {
+		font-size: 1.05rem;
+	}
+
+	.work-format-main :global(.reality-check__panel) {
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
 	}
 
 	.work-related {
@@ -258,6 +436,14 @@ const structuredData = {
 
 		.work-format-side {
 			position: static;
+		}
+
+		.decision-cost__head {
+			display: none;
+		}
+
+		.decision-cost__row {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

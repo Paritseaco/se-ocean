@@ -30,13 +30,13 @@ const className = ["primitive-card", `is-${tone}`, href ? "is-link" : ""].filter
 <style>
 	.primitive-card {
 		display: block;
-		border: 1px solid var(--line-soft);
-		border-radius: var(--radius-xl);
-		background: var(--paper-pure);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		background: color-mix(in srgb, var(--paper) 84%, var(--paper-pure));
 		padding: clamp(1.2rem, 3vw, 1.6rem);
 		color: var(--ink-1);
 		text-decoration: none;
-		box-shadow: var(--shadow-card);
+		box-shadow: none;
 	}
 
 	.primitive-card.is-boundary {
@@ -62,7 +62,7 @@ const className = ["primitive-card", `is-${tone}`, href ? "is-link" : ""].filter
 
 	.primitive-card.is-link:hover {
 		border-color: var(--accent-indigo);
-		box-shadow: var(--shadow-card-hover);
+		box-shadow: 0 18px 34px -28px rgba(24, 32, 31, 0.32);
 		transform: translateY(-2px);
 	}
 

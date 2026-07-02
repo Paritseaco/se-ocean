@@ -84,8 +84,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["The same problems keep returning", "Create shared organizational reality before change begins.", "/problems", "/apply"]],
-		["/th", ["ปัญหาเดิมกลับมาอีก", "สร้างความเข้าใจร่วม", "/th/problems", "/th/apply"]],
+		["/", ["Every change has a cost. The wrong decision costs more.", "Cost of wrong decisions", "/problems", "/apply"]],
+		["/th", ["ทุกการเปลี่ยนแปลงมีต้นทุน", "Cost of wrong decisions", "/th/problems", "/th/apply"]],
 		["/problems", ["Start with what you are seeing", "Problems That Deserve A Decision Pause"]],
 		["/th/problems", ["เริ่มจากสิ่งที่คุณกำลังเห็น", "Decision Gates"]],
 		["/problems/same-problems-return", ["The Same Problems Keep Returning", "Decision Gate", "Boundary of this page"]],
