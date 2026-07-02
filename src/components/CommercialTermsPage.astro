@@ -22,6 +22,23 @@ const terms = th
 		["Stopping point", "Stopping after one engagement can be a successful outcome when the decision is clear enough."],
 		["Proposal", "A proposal appears only when there is enough context to define responsible scope. It is not automatic after form submission."],
 	];
+const priceArchitecture = th
+	? [
+		["Decision Risk Self-Assessment", "ฟรี", "แบบประเมิน 10 ข้อเพื่อดู risk pattern และส่งผลให้ SE Ocean review ได้"],
+		["Decision Readiness Review", "เริ่มที่ THB 25,000", "paid entry 90 นาทีสำหรับการตัดสินใจจริงหนึ่งเรื่อง พร้อม Decision Risk Memo"],
+		["Reality Mapping", "THB 175,000-350,000", "2-4 สัปดาห์ remote หรือ onsite เพื่อทำ System Reality Map และ next decision"],
+		["Systems Architecture", "THB 175,000-875,000 หรือ proposal", "review หรือออกแบบระบบงาน, workflow, AI, operating model, search/discovery ให้พร้อมนำไปใช้"],
+		["Implementation Stewardship", "ขั้นต่ำ THB 175,000 หรือ 15-20% ของ build budget", "เข้าร่วม checkpoint เพื่อรักษา architecture และ decision logic ระหว่าง implementation"],
+		["Strategic Advisory", "THB 40,000 ต่อ decision, THB 120,000 ต่อ advisory day, หรือ THB 100,000-200,000 / เดือน", "single decision, advisory day หรือ retainer ขั้นต่ำ 3 เดือน ไม่ใช่ hourly advice แบบปลายเปิด"],
+	]
+	: [
+		["Decision Risk Self-Assessment", "Free", "10-question assessment to reveal an initial risk pattern and send the result for SE Ocean review."],
+		["Decision Readiness Review", "From THB 25,000", "90-minute paid entry for one live decision, with a Decision Risk Memo."],
+		["Reality Mapping", "THB 175,000-350,000", "2-4 week remote or onsite engagement producing a System Reality Map and next decision."],
+		["Systems Architecture", "THB 175,000-875,000 or proposal", "Review or design workflows, AI, operating models, and search/discovery systems for implementation."],
+		["Implementation Stewardship", "THB 175,000 minimum or 15-20% of build budget", "Decision checkpoints that protect architecture and decision logic during implementation."],
+		["Strategic Advisory", "THB 40,000 per decision, THB 120,000 per advisory day, or THB 100,000-200,000 / month", "Single decision, advisory day, or 3-month minimum retainer. Not open-ended hourly advice."],
+	];
 ---
 
 <Base
@@ -55,6 +72,30 @@ const terms = th
 			/>
 			<div class="terms-card-grid">
 				{terms.map(([title, body]) => <Card title={title} body={body} tone="commercial" />)}
+			</div>
+		</div>
+	</section>
+
+	<section class="price-architecture section">
+		<div class="container">
+			<SectionHeader
+				eyebrow={th ? "Price architecture" : "Price architecture"}
+				title={th ? "ราคาควรช่วยให้รู้ว่าจะเริ่มตรงไหน ไม่ใช่บังคับให้ซื้อแพ็กเกจใหญ่" : "Pricing should help the buyer choose a responsible starting point."}
+				lede={th ? "ตัวเลขด้านล่างเป็นสัญญาณงบประมาณสำหรับการประเมินเบื้องต้น งานที่มีความเสี่ยงสูง หลายทีม หรือขอบเขตยังไม่ชัดจะเสนอราคาเมื่อมีบริบทพอ" : "These numbers are budget signals for initial evaluation. High-risk, multi-team, or unclear scopes are priced only after enough context exists."}
+			/>
+			<div class="price-table">
+				<div class="price-table__head">
+					<span>{th ? "ขั้น" : "Layer"}</span>
+					<span>{th ? "งบประมาณ" : "Budget signal"}</span>
+					<span>{th ? "สิ่งที่ซื้อจริง" : "What is actually bought"}</span>
+				</div>
+				{priceArchitecture.map(([layer, price, body]) => (
+					<div class="price-table__row">
+						<strong>{layer}</strong>
+						<b>{price}</b>
+						<p>{body}</p>
+					</div>
+				))}
 			</div>
 		</div>
 	</section>
@@ -132,9 +173,66 @@ const terms = th
 		background: var(--paper-2);
 	}
 
+	.price-architecture {
+		border-top: 1px solid var(--line);
+	}
+
+	.price-table {
+		margin-top: 2rem;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.price-table__head,
+	.price-table__row {
+		display: grid;
+		grid-template-columns: 0.9fr 0.85fr 1.4fr;
+		gap: 1px;
+		background: var(--line);
+	}
+
+	.price-table__head span,
+	.price-table__row > * {
+		margin: 0;
+		background: var(--paper);
+		padding: clamp(0.9rem, 2vw, 1.1rem);
+	}
+
+	.price-table__head span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	.price-table__row strong {
+		color: var(--ink-1);
+		line-height: 1.4;
+	}
+
+	.price-table__row b {
+		color: var(--accent-indigo-deep);
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+
+	.price-table__row p {
+		color: var(--ink-2);
+		font-size: 0.94rem;
+		line-height: 1.65;
+	}
+
 	@media (max-width: 900px) {
 		.terms-grid,
 		.split {
+			grid-template-columns: 1fr;
+		}
+
+		.price-table__head {
+			display: none;
+		}
+
+		.price-table__row {
 			grid-template-columns: 1fr;
 		}
 	}

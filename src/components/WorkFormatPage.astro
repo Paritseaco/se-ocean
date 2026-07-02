@@ -23,6 +23,18 @@ type CommercialCopy = {
 	pricingNote: string;
 	deliverables: string[];
 };
+type OfferOption = {
+	name: string;
+	price: string;
+	bestFor: string;
+	receive: string;
+	boundary: string;
+};
+type EntryLadderStep = {
+	name: string;
+	role: string;
+	outcome: string;
+};
 type FocusedTrack = {
 	name: string;
 	scope: string;
@@ -104,8 +116,8 @@ const decisionCostRows = costByFormat[lang]?.[formatKey] ?? [];
 const engagementShapeByFormat: FormatCopyMap<string[]> = {
 	en: {
 		"reality-mapping": [
-			"Begins with a paid first-read session when the organization needs a smaller decision gate.",
-			"Becomes a 2-4 week mapping engagement when the issue crosses people, workflow, authority, data, or tools.",
+			"Begins with a Decision Readiness Review when the organization needs a smaller paid decision gate before a larger engagement.",
+			"Becomes a 2-4 week Reality Mapping engagement when the issue crosses people, workflow, authority, data, or tools.",
 			"May include interviews, document review, working-session synthesis, and onsite observation when reality cannot be understood remotely.",
 		],
 		"systems-architecture": [
@@ -126,8 +138,8 @@ const engagementShapeByFormat: FormatCopyMap<string[]> = {
 	},
 	th: {
 		"reality-mapping": [
-			"เริ่มจาก paid first-read session ได้ เมื่อองค์กรต้องการจุดหยุดคิดขนาดเล็กก่อนตัดสินใจใหญ่",
-			"ขยายเป็น mapping engagement 2-4 สัปดาห์เมื่อปัญหาข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ",
+			"เริ่มจาก Decision Readiness Review ได้ เมื่อองค์กรต้องการจุดหยุดคิดแบบมีค่าใช้จ่ายก่อน engagement ที่ใหญ่กว่า",
+			"ขยายเป็น Reality Mapping 2-4 สัปดาห์เมื่อปัญหาข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ",
 			"อาจรวม interview, document review, working session และ onsite observation เมื่อความจริงของงานอ่านจากระยะไกลไม่พอ",
 		],
 		"systems-architecture": [
@@ -148,11 +160,239 @@ const engagementShapeByFormat: FormatCopyMap<string[]> = {
 	},
 };
 const engagementShape = engagementShapeByFormat[lang]?.[formatKey] ?? [];
+const offerOptionsByFormat: FormatCopyMap<OfferOption[]> = {
+	en: {
+		"reality-mapping": [
+			{
+				name: "Decision Readiness Review",
+				price: "From THB 25,000",
+				bestFor: "One live decision such as hiring, buying software, starting AI, or restructuring.",
+				receive: "90-minute diagnostic conversation plus a Decision Risk Memo with the current assumption, risk if wrong, and next step.",
+				boundary: "Not a full organizational diagnosis and not a proposal for implementation.",
+			},
+			{
+				name: "Scoped Reality Mapping",
+				price: "THB 175,000-250,000",
+				bestFor: "A recurring problem crossing people, workflow, authority, data, or tools, when remote interviews and document review are enough.",
+				receive: "System Reality Map, assumption map, evidence gaps, decision memo, and recommendation to proceed, pause, or redirect.",
+				boundary: "Does not include onsite observation or implementation ownership.",
+			},
+			{
+				name: "Onsite Reality Mapping",
+				price: "THB 250,000-350,000 + travel if needed",
+				bestFor: "When the real work cannot be understood from calls, documents, or leadership interviews alone.",
+				receive: "Remote mapping plus onsite observation, working-session synthesis, and a stronger read of operational reality.",
+				boundary: "Onsite work is accepted only when access and confidentiality boundaries are clear.",
+			},
+		],
+		"systems-architecture": [
+			{
+				name: "Architecture Review",
+				price: "THB 175,000-250,000",
+				bestFor: "A defined workflow, AI initiative, search/discovery system, or operating-model question that needs a design review before build.",
+				receive: "Architecture critique, decision risks, missing assumptions, and a recommended design direction.",
+				boundary: "Best when the reality is already mostly visible. If not, start with Reality Mapping.",
+			},
+			{
+				name: "Focused Systems Architecture",
+				price: "THB 350,000-875,000",
+				bestFor: "A function, workflow, operating layer, AI adoption path, or discovery system that needs implementation-ready design.",
+				receive: "Target operating model, decision rights, workflow, information flow, governance boundaries, and specialist brief.",
+				boundary: "SE Ocean designs the system logic. Technical delivery remains with builders or specialists.",
+			},
+			{
+				name: "Cross-functional redesign",
+				price: "Proposal after context review",
+				bestFor: "Multiple teams, unclear ownership, high implementation risk, or leadership alignment that cannot be scoped from a single page.",
+				receive: "Custom architecture scope, milestones, evidence plan, review rhythm, and commercial proposal.",
+				boundary: "Proposal after a context review only, so scope, risk, and price are not guessed from an incomplete picture.",
+			},
+		],
+		"implementation-stewardship": [
+			{
+				name: "Stewardship Checkpoints",
+				price: "From THB 175,000",
+				bestFor: "A vendor, build, AI rollout, or workflow implementation where a few decision checkpoints need protection.",
+				receive: "Decision log, acceptance criteria review, design-risk notes, and checkpoint participation.",
+				boundary: "SE Ocean is not the implementation owner, does not manage the vendor, and does not own delivery.",
+			},
+			{
+				name: "Implementation Stewardship",
+				price: "15-20% of build budget",
+				bestFor: "A material implementation where architecture decisions may drift during configuration, build, or rollout.",
+				receive: "Architecture review rhythm, change-control notes, specialist acceptance logic, handover risks, and decision traceability.",
+				boundary: "Minimum THB 175,000. Final price depends on risk, cadence, number of specialists, and acceptance responsibility.",
+			},
+			{
+				name: "High-risk change governance",
+				price: "Proposal after scope",
+				bestFor: "When implementation touches governance, sensitive data, AI permissions, critical workflow, or multiple accountable leaders.",
+				receive: "Custom stewardship model, escalation rules, risk register, and executive decision checkpoints.",
+				boundary: "Accepted only when internal ownership is named.",
+			},
+		],
+		"strategic-advisory": [
+			{
+				name: "Single Decision Advisory",
+				price: "From THB 40,000",
+				bestFor: "One bounded decision where a leader needs sharper judgment, trade-offs, and risk framing.",
+				receive: "Decision review session and a concise memo covering options, risks, boundaries, and next action.",
+				boundary: "Not open-ended coaching and not hourly advice on demand.",
+			},
+			{
+				name: "Advisory Day",
+				price: "From THB 120,000",
+				bestFor: "A concentrated working day for leadership alignment, decision review, or strategic reset.",
+				receive: "Preparation review, facilitated advisory day, decision notes, and follow-up memo.",
+				boundary: "Best when the agenda and decision owner are clear before the day begins.",
+			},
+			{
+				name: "Strategic Advisory Retainer",
+				price: "THB 100,000-200,000 / month, 3-month minimum",
+				bestFor: "Recurring complexity where decisions keep returning across strategy, operating model, AI, workflow, or growth.",
+				receive: "Advisory cadence, decision memos, async review within agreed boundaries, risk tracking, and priority framing.",
+				boundary: "Responsibility and authority stay with the organization.",
+			},
+		],
+	},
+	th: {
+		"reality-mapping": [
+			{
+				name: "Decision Readiness Review",
+				price: "เริ่มที่ THB 25,000",
+				bestFor: "การตัดสินใจจริงหนึ่งเรื่อง เช่น รับคน ซื้อระบบ เริ่ม AI หรือปรับโครงสร้าง",
+				receive: "สนทนาเชิงวินิจฉัย 90 นาที พร้อม Decision Risk Memo ที่สรุปสมมติฐานปัจจุบัน ความเสี่ยงถ้าผิด และก้าวถัดไป",
+				boundary: "ไม่ใช่การวินิจฉัยทั้งองค์กร และไม่ใช่ proposal สำหรับ implementation",
+			},
+			{
+				name: "Scoped Reality Mapping",
+				price: "THB 175,000-250,000",
+				bestFor: "ปัญหาที่กลับมาซ้ำและข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ โดย remote interview และ document review เพียงพอ",
+				receive: "System Reality Map, assumption map, evidence gaps, decision memo และคำแนะนำว่าจะเดินต่อ หยุดก่อน หรือเปลี่ยนทาง",
+				boundary: "ไม่รวม onsite observation และไม่รวมการถือ implementation ownership",
+			},
+			{
+				name: "Onsite Reality Mapping",
+				price: "THB 250,000-350,000 + ค่าเดินทางถ้าจำเป็น",
+				bestFor: "เมื่อความจริงของงานอ่านจาก call, เอกสาร หรือ interview ผู้นำอย่างเดียวไม่พอ",
+				receive: "ทุกอย่างใน remote mapping พร้อม onsite observation, working-session synthesis และการอ่าน operational reality ที่ลึกขึ้น",
+				boundary: "รับ onsite เฉพาะเมื่อ access และขอบเขต confidentiality ชัดเจน",
+			},
+		],
+		"systems-architecture": [
+			{
+				name: "Architecture Review",
+				price: "THB 175,000-250,000",
+				bestFor: "workflow, AI initiative, search/discovery system หรือ operating-model question ที่ชัดพอให้ review แบบก่อน build",
+				receive: "architecture critique, decision risks, missing assumptions และทิศทางการออกแบบที่ควรไปต่อ",
+				boundary: "เหมาะเมื่อ reality ส่วนใหญ่เห็นแล้ว ถ้ายังไม่เห็นควรเริ่มจาก Reality Mapping",
+			},
+			{
+				name: "Focused Systems Architecture",
+				price: "THB 350,000-875,000",
+				bestFor: "function, workflow, operating layer, AI adoption path หรือ discovery system ที่ต้องการ design พร้อมใช้เป็นฐาน implementation",
+				receive: "target operating model, decision rights, workflow, information flow, governance boundaries และ specialist brief",
+				boundary: "SE Ocean ออกแบบตรรกะของระบบ ส่วน technical delivery ยังเป็นของ builder หรือ specialist",
+			},
+			{
+				name: "Cross-functional redesign",
+				price: "เสนอราคาหลังเห็นบริบท",
+				bestFor: "หลายทีม หลายเจ้าของงาน ความเสี่ยง implementation สูง หรือ leadership alignment ที่กำหนด scope จากหน้าเว็บไม่ได้",
+				receive: "custom architecture scope, milestones, evidence plan, review rhythm และ commercial proposal",
+				boundary: "เสนอราคาหลัง review บริบทจริงเท่านั้น เพื่อไม่เดา scope ความเสี่ยง และราคาจากภาพที่ยังไม่ครบ",
+			},
+		],
+		"implementation-stewardship": [
+			{
+				name: "Stewardship Checkpoints",
+				price: "เริ่มที่ THB 175,000",
+				bestFor: "vendor, build, AI rollout หรือ workflow implementation ที่ต้องมีจุดตรวจ decision ไม่กี่จุด",
+				receive: "decision log, review เกณฑ์ตรวจรับงาน, design-risk notes และการเข้าร่วม checkpoint",
+				boundary: "SE Ocean ไม่ใช่เจ้าของ implementation ไม่ manage vendor และไม่ถือ delivery ownership",
+			},
+			{
+				name: "Implementation Stewardship",
+				price: "15-20% ของ build budget",
+				bestFor: "implementation สำคัญที่ architecture decision อาจเพี้ยนระหว่าง configuration, build หรือ rollout",
+				receive: "architecture review rhythm, change-control notes, specialist acceptance logic, handover risks และ decision traceability",
+				boundary: "ขั้นต่ำ THB 175,000 ราคาสุดท้ายขึ้นกับความเสี่ยง cadence จำนวน specialist และความรับผิดชอบในการตรวจรับ",
+			},
+			{
+				name: "High-risk change governance",
+				price: "เสนอราคาหลังเห็น scope",
+				bestFor: "implementation ที่แตะ governance, sensitive data, AI permissions, workflow สำคัญ หรือผู้นำหลายคนที่ต้องรับผิดชอบร่วมกัน",
+				receive: "custom stewardship model, escalation rules, risk register และ executive decision checkpoints",
+				boundary: "รับเฉพาะเมื่อมี internal owner ชัดเจน",
+			},
+		],
+		"strategic-advisory": [
+			{
+				name: "Single Decision Advisory",
+				price: "เริ่มที่ THB 40,000",
+				bestFor: "การตัดสินใจหนึ่งเรื่องที่มีขอบเขตชัด และผู้นำต้องการ judgment, trade-off และ risk framing ที่คมขึ้น",
+				receive: "session ทบทวนการตัดสินใจ และ memo สั้นที่สรุปทางเลือก ความเสี่ยง ขอบเขต และก้าวถัดไป",
+				boundary: "ไม่ใช่ coaching ปลายเปิด และไม่ใช่ hourly advice แบบเรียกใช้ตามชั่วโมง",
+			},
+			{
+				name: "Advisory Day",
+				price: "เริ่มที่ THB 120,000",
+				bestFor: "หนึ่งวันทำงานเข้มข้นเพื่อ alignment ผู้นำ ทบทวนการตัดสินใจ หรือ strategic reset",
+				receive: "preparation review, facilitated advisory day, decision notes และ follow-up memo",
+				boundary: "เหมาะเมื่อ agenda และ decision owner ชัดก่อนเริ่มวันทำงาน",
+			},
+			{
+				name: "Strategic Advisory Retainer",
+				price: "THB 100,000-200,000 / เดือน ขั้นต่ำ 3 เดือน",
+				bestFor: "ความซับซ้อนที่กลับมาซ้ำระหว่าง strategy, operating model, AI, workflow หรือ growth",
+				receive: "advisory cadence, decision memos, async review ภายใต้ขอบเขตที่ตกลงกัน, risk tracking และ priority framing",
+				boundary: "ความรับผิดชอบและอำนาจตัดสินใจยังอยู่กับองค์กร",
+			},
+		],
+	},
+};
+const offerOptions = offerOptionsByFormat[lang]?.[formatKey] ?? [];
+const entryLadderByLang: Record<"en" | "th", EntryLadderStep[]> = {
+	en: [
+		{
+			name: "Decision Risk Self-Assessment",
+			role: "Free context submission",
+			outcome: "A low-commitment way to name the decision at risk and decide whether SE Ocean should respond.",
+		},
+		{
+			name: "Decision Readiness Review",
+			role: "Paid 90-minute entry review",
+			outcome: "A focused review of one live decision, the current assumption, the cost if wrong, and the next responsible step.",
+		},
+		{
+			name: "Reality Mapping",
+			role: "2-4 week core engagement",
+			outcome: "A deeper map of system reality when the decision crosses people, workflow, authority, data, or tools.",
+		},
+	],
+	th: [
+		{
+			name: "Decision Risk Self-Assessment",
+			role: "ส่งบริบทฟรี",
+			outcome: "จุดเริ่มต้นแบบไม่ผูกมัด เพื่อระบุว่าการตัดสินใจใดกำลังเสี่ยง และ SE Ocean ควรตอบรับหรือไม่",
+		},
+		{
+			name: "Decision Readiness Review",
+			role: "entry review 90 นาทีแบบมีค่าใช้จ่าย",
+			outcome: "ทบทวนการตัดสินใจจริงหนึ่งเรื่อง สมมติฐานปัจจุบัน ต้นทุนถ้าผิด และก้าวถัดไปที่รับผิดชอบ",
+		},
+		{
+			name: "Reality Mapping",
+			role: "core engagement 2-4 สัปดาห์",
+			outcome: "ทำแผนที่ความจริงของระบบให้ลึกขึ้น เมื่อการตัดสินใจข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ",
+		},
+	],
+};
+const entryLadder = formatKey === "reality-mapping" ? entryLadderByLang[lang] : [];
 const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 	en: {
 		"reality-mapping": {
-			duration: "90-minute paid first read, or 2-4 week scoped mapping",
-			pricingNote: "Paid first read starts at THB 25,000. Scoped Reality Mapping usually ranges from THB 175,000-350,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
+			duration: "Decision Readiness Review for one live decision, or 2-4 week scoped Reality Mapping",
+			pricingNote: "Decision Readiness Review starts at THB 25,000. Scoped Reality Mapping usually ranges from THB 175,000-350,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
 			deliverables: [
 				"System Reality Map",
 				"Problem and decision framing memo",
@@ -193,12 +433,12 @@ const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 	},
 	th: {
 		"reality-mapping": {
-			duration: "first read แบบมีค่าใช้จ่าย 90 นาที หรือ scoped mapping 2-4 สัปดาห์",
-			pricingNote: "first read แบบมีค่าใช้จ่ายเริ่มที่ THB 25,000 ส่วน Reality Mapping แบบ scoped มักอยู่ที่ THB 175,000-350,000 ตามการเข้าถึงข้อมูล ความลึกของ stakeholder และความจำเป็นต้อง observe onsite",
+			duration: "Decision Readiness Review สำหรับการตัดสินใจจริงหนึ่งเรื่อง หรือ Reality Mapping แบบ scoped 2-4 สัปดาห์",
+			pricingNote: "Decision Readiness Review เริ่มที่ THB 25,000 ส่วน Reality Mapping แบบ scoped มักอยู่ที่ THB 175,000-350,000 ตามการเข้าถึงข้อมูล ความลึกของ stakeholder และความจำเป็นต้อง observe onsite",
 			deliverables: [
 				"System Reality Map",
 				"บันทึกกรอบปัญหาและการตัดสินใจ",
-				"ประเด็นความเสี่ยงจากการตัดสินใจผิด",
+				"ประเด็นความเสี่ยงจากภาพปัญหาที่ยังไม่ครบ",
 				"คำแนะนำว่าจะตัดสินใจต่อ หยุดก่อน หรือส่งต่อทางไหน",
 			],
 		},
@@ -412,6 +652,57 @@ const structuredData = {
 					</section>
 				)}
 
+				{entryLadder.length > 0 && (
+					<section class="entry-ladder">
+						<SectionHeader
+							eyebrow={isThai ? "Entry path" : "Entry path"}
+							title={isThai ? "ไม่ต้องเริ่มจากงานใหญ่ทันที" : "You do not need to begin with the largest engagement."}
+							lede={isThai ? "ถ้าคุณยังไม่แน่ใจว่าปัญหาอยู่ที่คน ระบบ workflow AI หรือโครงสร้าง ให้เริ่มจากการตั้งชื่อการตัดสินใจที่กำลังเสี่ยงก่อน" : "If you are not yet sure whether the issue sits in people, systems, workflow, AI, or structure, begin by naming the decision currently at risk."}
+						/>
+						<div class="entry-ladder__grid">
+							{entryLadder.map((step, index) => (
+								<article>
+									<span>{String(index + 1).padStart(2, "0")}</span>
+									<h3>{step.name}</h3>
+									<strong>{step.role}</strong>
+									<p>{step.outcome}</p>
+								</article>
+							))}
+						</div>
+						<a class="entry-ladder__link" href={`${prefix}/decision-risk-self-assessment`}>
+							{isThai ? "เริ่มจาก Decision Risk Self-Assessment" : "Start with the Decision Risk Self-Assessment"} →
+						</a>
+					</section>
+				)}
+
+				{offerOptions.length > 0 && (
+					<section class="offer-options">
+						<SectionHeader
+							eyebrow={isThai ? "Commercial options" : "Commercial options"}
+							title={isThai ? "ตัวเลือกการเริ่มงานและงบประมาณที่ควรคาดไว้" : "Ways to begin and the budget signal to expect."}
+							lede={isThai ? "ราคาเหล่านี้ช่วยให้ประเมินงบได้ก่อนคุย ไม่ใช่คำสัญญาว่าทุกบริบทจะราคาเท่ากัน งานที่ความเสี่ยงสูงหรือ scope กว้างจะเสนอราคาหลังเห็นบริบทจริง" : "These ranges help the buyer estimate budget before a conversation. They are not a promise that every context prices the same. Higher-risk or broader scopes require a proposal after context review."}
+						/>
+						<div class="offer-options__table">
+							<div class="offer-options__head">
+								<span>{isThai ? "รูปแบบ" : "Option"}</span>
+								<span>{isThai ? "งบประมาณ" : "Budget"}</span>
+								<span>{isThai ? "เหมาะเมื่อ" : "Best for"}</span>
+								<span>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</span>
+								<span>{isThai ? "ขอบเขต" : "Boundary"}</span>
+							</div>
+							{offerOptions.map((option) => (
+								<article class="offer-options__row">
+									<strong>{option.name}</strong>
+									<b>{option.price}</b>
+									<p>{option.bestFor}</p>
+									<p>{option.receive}</p>
+									<p>{option.boundary}</p>
+								</article>
+							))}
+						</div>
+					</section>
+				)}
+
 				{focusedTracks.length > 0 && (
 					<section class="focused-tracks">
 						<SectionHeader
@@ -438,11 +729,11 @@ const structuredData = {
 
 				{decisionCostRows.length > 0 && (
 					<section class="decision-cost">
-						<SectionHeader
-							eyebrow={isThai ? "Cost of wrong decisions" : "Cost of wrong decisions"}
-							title={isThai ? "สิ่งที่องค์กรกำลังจะทำ อาจไม่ใช่สิ่งที่ปัญหาต้องการ" : "What the organization is about to do may not be what the problem requires."}
-							lede={isThai ? "SE Ocean ไม่ได้เพิ่มความเสี่ยงด้วยการเร่งให้เปลี่ยน เราช่วยตรวจว่าความเสี่ยงที่ใหญ่กว่าคือการเปลี่ยนผิดจุดหรือไม่" : "SE Ocean does not add risk by rushing change. It helps test whether the larger risk is changing the wrong thing."}
-						/>
+			<SectionHeader
+				eyebrow={isThai ? "Cost of wrong decisions" : "Cost of wrong decisions"}
+				title={isThai ? "สิ่งที่องค์กรกำลังจะทำ อาจไม่ใช่สิ่งที่ปัญหาต้องการ" : "What the organization is about to do may not be what the problem requires."}
+				lede={isThai ? "SE Ocean ไม่ได้เพิ่มความเสี่ยงด้วยการเร่งให้เปลี่ยน เราช่วยตรวจว่าความเสี่ยงที่ใหญ่กว่าคือการเปลี่ยนจากภาพที่ยังไม่ครบหรือไม่" : "SE Ocean does not add risk by rushing change. It helps test whether the larger risk is changing the wrong thing."}
+			/>
 						<div class="decision-cost__table">
 							<div class="decision-cost__head">
 								<span>{isThai ? "สิ่งที่กำลังจะทำ" : "Likely action"}</span>
@@ -699,6 +990,113 @@ const structuredData = {
 		gap: 1.25rem;
 	}
 
+	.entry-ladder {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.entry-ladder__grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.entry-ladder article {
+		display: grid;
+		align-content: start;
+		gap: 0.65rem;
+		background: var(--paper);
+		padding: clamp(1rem, 2vw, 1.25rem);
+	}
+
+	.entry-ladder span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+	}
+
+	.entry-ladder h3 {
+		margin: 0;
+		font-size: 1.12rem;
+		line-height: 1.32;
+	}
+
+	.entry-ladder strong {
+		color: var(--accent-indigo-deep);
+		font-size: 0.88rem;
+		line-height: 1.45;
+	}
+
+	.entry-ladder p {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.94rem;
+		line-height: 1.65;
+	}
+
+	.entry-ladder__link {
+		justify-self: start;
+		color: var(--accent-indigo-deep);
+		text-decoration: none;
+	}
+
+	.entry-ladder__link:hover {
+		text-decoration: underline;
+	}
+
+	.offer-options {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.offer-options__table {
+		border: 1px solid var(--line);
+		background: var(--line);
+		box-shadow: inset 0 2px 0 color-mix(in srgb, var(--accent-indigo-deep) 38%, transparent);
+	}
+
+	.offer-options__head,
+	.offer-options__row {
+		display: grid;
+		grid-template-columns: 0.85fr 0.75fr 1.1fr 1.25fr 1fr;
+		gap: 1px;
+		background: var(--line);
+	}
+
+	.offer-options__head span,
+	.offer-options__row > * {
+		margin: 0;
+		background: var(--paper);
+		padding: clamp(0.85rem, 1.8vw, 1rem);
+	}
+
+	.offer-options__head span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.offer-options__row strong {
+		color: var(--ink-1);
+		font-size: 1rem;
+		line-height: 1.4;
+	}
+
+	.offer-options__row b {
+		color: var(--accent-indigo-deep);
+		font-size: 0.92rem;
+		line-height: 1.5;
+	}
+
+	.offer-options__row p {
+		color: var(--ink-2);
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+
 	.focused-tracks__table {
 		border: 1px solid var(--line);
 		background: var(--line);
@@ -853,8 +1251,17 @@ const structuredData = {
 			display: none;
 		}
 
+		.offer-options__head {
+			display: none;
+		}
+
 		.focused-tracks__row,
-		.decision-cost__row {
+		.decision-cost__row,
+		.offer-options__row {
+			grid-template-columns: 1fr;
+		}
+
+		.entry-ladder__grid {
 			grid-template-columns: 1fr;
 		}
 	}

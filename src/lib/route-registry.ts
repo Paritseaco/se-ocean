@@ -111,6 +111,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "decision-risk-self-assessment",
+		path: "/decision-risk-self-assessment",
+		thPath: "/th/decision-risk-self-assessment",
+		title: "Decision Risk Self-Assessment — SE Ocean",
+		description: "A 10-question self-assessment to identify whether the next organizational decision is at risk of solving the wrong problem.",
+		priority: .92,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "work-reality-mapping",
 		path: "/work-with-us/reality-mapping",
 		thPath: "/th/work-with-us/reality-mapping",

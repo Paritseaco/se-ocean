@@ -3,6 +3,7 @@ export type Locale = "en" | "th";
 export const inquiryInterestOptions: Record<Locale, Array<[value: string, label: string]>> = {
 	en: [
 		["not-sure", "Not sure — help me identify the right starting point"],
+		["decision-risk-self-assessment", "Decision Risk Self-Assessment"],
 		["decision-readiness-review", "Decision Readiness Review"],
 		["reality-mapping", "Reality Mapping"],
 		["systems-architecture", "Systems Architecture"],
@@ -14,6 +15,7 @@ export const inquiryInterestOptions: Record<Locale, Array<[value: string, label:
 	],
 	th: [
 		["not-sure", "ยังไม่แน่ใจ ต้องการช่วยระบุจุดเริ่มต้น"],
+		["decision-risk-self-assessment", "Decision Risk Self-Assessment"],
 		["decision-readiness-review", "Decision Readiness Review"],
 		["reality-mapping", "Reality Mapping"],
 		["systems-architecture", "Systems Architecture"],
@@ -46,12 +48,17 @@ export const applyPageCopy = {
 		description: "Share only the essential context so we can assess fit, scope, and the right starting point.",
 		heroTitle: "Tell us what is happening. We start from the real context.",
 		heroBody:
-			"Anyone may share context. No referral or perfect brief is required. We review fit, scope, conflicts, and the right starting point within three business days.",
+			"Use this as a low-commitment decision-risk check. No referral, polished brief, or proposal request is required. We review fit, scope, conflicts, and the right starting point within three business days.",
 		afterShare: "After you share",
 		nextSteps: [
-			"We review whether SE Ocean is a fit for the problem.",
+			"We look for the decision now at risk: people, workflow, system, AI, structure, or leadership judgment.",
 			"The result may be accepted, clarification needed, referred out, or declined.",
 			"If a Decision Readiness Review is appropriate, we send a private scheduling link.",
+		],
+		contextPrompts: [
+			"What decision are you about to make?",
+			"What do people currently believe the problem is?",
+			"What would become expensive if that assumption is wrong?",
 		],
 		labels: {
 			name: "Name",
@@ -65,7 +72,7 @@ export const applyPageCopy = {
 			teamSize: "Team size (optional)",
 			timeline: "Timeline (optional)",
 		},
-		situationPlaceholder: "This does not need to be a perfect brief. A short, concrete context is enough.",
+		situationPlaceholder: "Example: We are about to hire a senior operator, but the same delivery problems returned after two previous hires. We are not sure whether this is people, workflow, authority, or something else.",
 		privacyNote:
 			"We use this information only to assess fit and respond. Sharing context is not a purchase, proposal request, or commitment.",
 		submit: "Share your context",
@@ -76,12 +83,17 @@ export const applyPageCopy = {
 		description: "เล่าสิ่งที่กำลังเกิดขึ้นด้วยข้อมูลเท่าที่จำเป็น เพื่อประเมิน fit, scope และจุดเริ่มต้น",
 		heroTitle: "เล่าสิ่งที่กำลังเกิด เราเริ่มจากบริบทจริง",
 		heroBody:
-			"ทุกคนส่งข้อมูลได้ ไม่ต้องมี referral และไม่ต้องเตรียม brief ที่สมบูรณ์ เราตรวจ fit, scope, conflict และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ",
+			"ใช้หน้านี้เป็นจุดตรวจความเสี่ยงของการตัดสินใจแบบไม่ผูกมัด ไม่ต้องมี referral ไม่ต้องเตรียม brief สมบูรณ์ และยังไม่ใช่การขอ proposal เราตรวจ fit, scope, conflict และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ",
 		afterShare: "หลังส่งข้อมูล",
 		nextSteps: [
-			"เราอ่านบริบทและประเมินว่า SE Ocean เหมาะกับโจทย์หรือไม่",
+			"เราอ่านว่าการตัดสินใจใดกำลังเสี่ยง: คน workflow ระบบ AI โครงสร้าง หรือ judgment ของผู้นำ",
 			"ผลลัพธ์อาจเป็น accepted, clarification needed, referred out หรือ declined",
 			"ถ้าเหมาะกับ Decision Readiness Review เราจะส่ง private scheduling link",
+		],
+		contextPrompts: [
+			"ตอนนี้กำลังจะตัดสินใจเรื่องอะไร",
+			"ในองค์กรเชื่อกันว่าปัญหาอยู่ตรงไหน",
+			"ถ้าสมมติฐานนั้นยังไม่ครบ ต้นทุนอะไรจะตามมา",
 		],
 		labels: {
 			name: "ชื่อ",
@@ -95,7 +107,7 @@ export const applyPageCopy = {
 			teamSize: "ขนาดทีม (ไม่บังคับ)",
 			timeline: "กรอบเวลา (ไม่บังคับ)",
 		},
-		situationPlaceholder: "ไม่ต้องเขียนเป็น brief ที่สมบูรณ์ บริบทสั้น ๆ ก็เพียงพอ",
+		situationPlaceholder: "ตัวอย่าง: กำลังจะรับหัวหน้าทีมใหม่ แต่ปัญหา delivery เดิมกลับมาหลังเปลี่ยนคนมาแล้วสองรอบ ยังไม่แน่ใจว่าเป็นปัญหาคน workflow อำนาจ หรืออย่างอื่น",
 		privacyNote:
 			"เราจะใช้ข้อมูลนี้เพื่อประเมิน fit และติดต่อกลับเท่านั้น การเล่าบริบทไม่ใช่การซื้อบริการ การขอ proposal หรือ commitment",
 		submit: "เล่าบริบท",

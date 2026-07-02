@@ -13,6 +13,34 @@ const { lang = "en", caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const sortedCases = caseStudies.toSorted(byOrder);
+const proofFrame = isThai
+	? [
+		["01", "สถานการณ์", "กำลังจะตัดสินใจเรื่องอะไร และอะไรทำให้การตัดสินใจนี้แพงถ้าผิด"],
+		["02", "สมมติฐานแรก", "คนในองค์กรเชื่อว่าปัญหาอยู่ที่คน เครื่องมือ workflow โครงสร้าง หรือผู้นำ"],
+		["03", "ความเสี่ยง", "ถ้าสมมติฐานผิด จะเสียเงิน เวลา ความเชื่อมั่น หรือโอกาสอะไร"],
+		["04", "สิ่งที่เห็นชัดขึ้น", "ข้อมูลหรือ pattern ใดเปลี่ยนวิธีอ่านปัญหา"],
+		["05", "การตัดสินใจที่ดีขึ้น", "ควรทำต่อ หยุดก่อน เปลี่ยนคำถาม หรือส่งต่อผู้เชี่ยวชาญแบบไหน"],
+	]
+	: [
+		["01", "Situation", "What decision was about to be made, and why being wrong would be expensive."],
+		["02", "First assumption", "Whether the organization believed the problem sat in people, tools, workflow, structure, or leadership."],
+		["03", "Decision risk", "What money, time, trust, or opportunity could be lost if the assumption was wrong."],
+		["04", "What became clearer", "The information or pattern that changed how the problem was read."],
+		["05", "Better decision", "Whether to proceed, pause, change the question, or involve a specialist differently."],
+	];
+const artifactProofs = isThai
+	? [
+		["Decision Risk Memo", "สรุปการตัดสินใจที่กำลังเกิดขึ้น สมมติฐานหลัก ความเสี่ยงถ้าภาพยังไม่ครบ และก้าวถัดไปที่รับผิดชอบ"],
+		["System Reality Map", "แสดงความสัมพันธ์ระหว่างคน งาน อำนาจ เครื่องมือ และแรงเสียดทานที่สร้าง pattern ซ้ำ"],
+		["Authority Map", "ทำให้เห็นว่าใครมีอำนาจตัดสินใจจริง ใครรับผลกระทบ และจุดใดทำให้การตัดสินใจติดขัด"],
+		["Assumption & Evidence Gap Log", "แยกสิ่งที่รู้แล้ว สิ่งที่ยังเดาอยู่ และข้อมูลที่ต้องเห็นก่อนเปลี่ยนครั้งใหญ่"],
+	]
+	: [
+		["Decision Risk Memo", "Summarizes the live decision, key assumption, risk if incomplete, and responsible next step."],
+		["System Reality Map", "Shows how people, work, authority, tools, and friction create a repeated pattern."],
+		["Authority Map", "Clarifies who truly decides, who absorbs the impact, and where decisions become stuck."],
+		["Assumption & Evidence Gap Log", "Separates what is known, what is still assumed, and what must be seen before a major move."],
+	];
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
@@ -41,16 +69,35 @@ const structuredData = {
 	<section class="case-hero section">
 		<div class="container">
 			<p class="eyebrow">{isThai ? "Evidence without hype" : "Evidence without hype"}</p>
-			<h1>{isThai ? "หลักฐานควรแสดงว่าการตัดสินใจใดชัดขึ้น" : "Evidence should show what decision became clearer."}</h1>
-			<p>{isThai ? "กรณีศึกษาของ SE Ocean ไม่ได้ใช้เพื่อสร้างคำรับประกัน แต่ใช้เพื่อแสดง pattern ของความเสี่ยง ความเข้าใจร่วม และขอบเขตของสิ่งที่ควรอ้างได้" : "SE Ocean case studies do not create guarantees. They show decision risk, shared reality, and the boundary of what can be responsibly claimed."}</p>
+			<h1>{isThai ? "นี่ไม่ใช่ case study แบบอวดผลลัพธ์ แต่คือ Proof of Judgment" : "These are not outcome trophies. They are proof of judgment."}</h1>
+			<p>{isThai ? "งานของ SE Ocean มักเกิดก่อนหรือระหว่างการตัดสินใจที่มีต้นทุนสูง จึงไม่ควรพิสูจน์ด้วยตัวเลขที่อ้างเกินจริง แต่ควรแสดงว่าสมมติฐานใดถูกทดสอบ ความเสี่ยงใดชัดขึ้น และการตัดสินใจใดปลอดภัยขึ้น" : "SE Ocean often works before or during expensive decisions, so evidence should not overclaim downstream outcomes. It should show which assumption was tested, what risk became visible, and what decision became safer."}</p>
+		</div>
+	</section>
+
+	<section class="proof-frame section">
+		<div class="container">
+			<SectionHeader
+				eyebrow={isThai ? "How to read the proof" : "How to read the proof"}
+				title={isThai ? "อ่านงานผ่านลำดับการตัดสินใจ ไม่ใช่ผ่าน vanity metric" : "Read the work through decision quality, not vanity metrics."}
+				lede={isThai ? "ลูกค้าใหม่ควรเห็นว่า SE Ocean มองปัญหาอย่างไร ก่อนคาดหวังว่าทุกกรณีต้องมีตัวเลขผลลัพธ์แบบ agency หรือ software vendor" : "A new buyer should see how SE Ocean thinks before expecting every case to behave like agency or software-vendor proof."}
+			/>
+			<div class="proof-frame__grid">
+				{proofFrame.map(([num, title, body]) => (
+					<article>
+						<span>{num}</span>
+						<h2>{title}</h2>
+						<p>{body}</p>
+					</article>
+				))}
+			</div>
 		</div>
 	</section>
 
 	<section class="case-list section">
 		<div class="container">
 			<SectionHeader
-				eyebrow={isThai ? "Case study pattern" : "Case study pattern"}
-				title={isThai ? "อ่านกรณีศึกษาเป็น decision pattern ไม่ใช่ vanity metric" : "Read each case as a decision pattern, not a vanity metric."}
+				eyebrow={isThai ? "Proof library" : "Proof library"}
+				title={isThai ? "ตัวอย่างงานที่แสดงว่าการอ่านปัญหาคมขึ้นตรงไหน" : "Selected work showing where judgment became sharper."}
 			/>
 			<div class="case-grid">
 				{sortedCases.map((item) => (
@@ -59,13 +106,32 @@ const structuredData = {
 						<h2>{item.data.title}</h2>
 						<p>{item.data.context}</p>
 						<div class="case-card__sections">
+							{item.data.misread_pattern && <Card eyebrow={isThai ? "Likely misread" : "Likely misread"} title={item.data.misread_pattern} tone="evidence" />}
 							{item.data.decision_risk && <Card eyebrow={isThai ? "Decision risk" : "Decision risk"} title={item.data.decision_risk} tone="evidence" />}
-							{item.data.shared_reality_created && <Card eyebrow={isThai ? "Shared reality" : "Shared reality"} title={item.data.shared_reality_created} tone="evidence" />}
-							{item.data.decision_improved && <Card eyebrow={isThai ? "Decision improved" : "Decision improved"} title={item.data.decision_improved} tone="evidence" />}
+							{item.data.shared_reality_created && <Card eyebrow={isThai ? "What became visible" : "What became visible"} title={item.data.shared_reality_created} tone="evidence" />}
+							{item.data.decision_improved && <Card eyebrow={isThai ? "Judgment improved" : "Judgment improved"} title={item.data.decision_improved} tone="evidence" />}
 						</div>
 						{item.data.boundaries && (
 							<BoundaryNote title={isThai ? "Evidence boundary" : "Evidence boundary"} body={item.data.boundaries} />
 						)}
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="artifact-proof section">
+		<div class="container artifact-grid">
+			<div>
+				<p class="eyebrow">{isThai ? "Artifact proof" : "Artifact proof"}</p>
+				<h2>{isThai ? "หลักฐานที่ควรเห็น ไม่ใช่แค่คำบอกว่าเราเข้าใจ" : "The proof should be visible, not only claimed."}</h2>
+				<p>{isThai ? "เมื่องานไม่เหมาะกับการอวดตัวเลขเกินจริง สิ่งที่ควรแสดงคือ artifact ที่ทำให้การตัดสินใจดีขึ้น เช่น memo, map, boundary และช่องว่างของหลักฐาน" : "When the work should not overclaim numbers, the proof should be the artifacts that made decision quality better: memos, maps, boundaries, and evidence gaps."}</p>
+			</div>
+			<div class="artifact-list">
+				{artifactProofs.map(([title, body]) => (
+					<article>
+						<h3>{title}</h3>
+						<p>{body}</p>
 					</article>
 				))}
 			</div>
@@ -112,6 +178,47 @@ const structuredData = {
 		margin-top: 2rem;
 	}
 
+	.proof-frame {
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	.proof-frame__grid {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 1px;
+		margin-top: 2rem;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.proof-frame article {
+		display: grid;
+		align-content: start;
+		gap: 0.75rem;
+		background: var(--paper);
+		padding: clamp(1rem, 2vw, 1.2rem);
+	}
+
+	.proof-frame span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+	}
+
+	.proof-frame h2 {
+		margin: 0;
+		font-size: 1rem;
+		line-height: 1.35;
+	}
+
+	.proof-frame p {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.88rem;
+		line-height: 1.6;
+	}
+
 	.case-card {
 		display: grid;
 		gap: 1.1rem;
@@ -145,5 +252,65 @@ const structuredData = {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 		gap: 1rem;
+	}
+
+	.artifact-proof {
+		border-top: 1px solid var(--line);
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	.artifact-grid {
+		display: grid;
+		grid-template-columns: 0.85fr 1.15fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.artifact-grid h2 {
+		max-width: 40rem;
+		font-size: clamp(2rem, 3vw, 2.85rem);
+		line-height: 1.1;
+	}
+
+	.artifact-grid > div > p:not(.eyebrow) {
+		margin-top: 1rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
+	.artifact-list {
+		display: grid;
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.artifact-list article {
+		background: var(--paper);
+		padding: 1.15rem;
+	}
+
+	.artifact-list h3 {
+		margin: 0;
+		font-size: 1rem;
+	}
+
+	.artifact-list p {
+		margin: .55rem 0 0;
+		color: var(--ink-2);
+		font-size: .92rem;
+		line-height: 1.65;
+	}
+
+	@media (max-width: 1000px) {
+		.proof-frame__grid {
+			grid-template-columns: 1fr;
+		}
+
+		.artifact-grid {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
 	}
 </style>

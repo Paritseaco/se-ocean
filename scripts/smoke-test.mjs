@@ -61,10 +61,18 @@ async function expectJson(path, validate) {
 	validate(json, body);
 }
 
+let postCounter = 0;
+
 async function expectPost(path, payload, status, expectedError) {
+	postCounter += 1;
+	const smokeIp = `smoke-${Date.now()}-${process.pid}-${postCounter}`;
 	const { response, body } = await read(path, {
 		method: "POST",
-		headers: { "Content-Type": "application/json" },
+		headers: {
+			"Content-Type": "application/json",
+			"cf-connecting-ip": smokeIp,
+			"x-forwarded-for": smokeIp,
+		},
 		body: JSON.stringify(payload),
 	});
 	if (response.status !== status) throw new Error(`${path}: expected ${status}, received ${response.status}: ${body}`);
@@ -84,8 +92,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["Every change has a cost. The wrong decision costs more.", "Cost of wrong decisions", "/problems", "/apply"]],
-		["/th", ["ทุกการเปลี่ยนแปลงมีต้นทุน", "Cost of wrong decisions", "/th/problems", "/th/apply"]],
+		["/", ["Every change has a cost. The wrong decision costs more.", "Cost of wrong decisions", "What buyers actually buy", "/decision-risk-self-assessment", "/apply"]],
+		["/th", ["ทุกการเปลี่ยนแปลงมีต้นทุน", "สิ่งที่ลูกค้าซื้อจริง", "Cost of wrong decisions", "/th/problems", "/th/apply"]],
 		["/problems", ["Start with what you are seeing", "Problems That Deserve A Decision Pause"]],
 		["/th/problems", ["เริ่มจากสิ่งที่คุณกำลังเห็น", "Decision Gates"]],
 		["/problems/same-problems-return", ["The Same Problems Keep Returning", "Decision Gate", "Boundary of this page"]],
@@ -94,30 +102,32 @@ try {
 		["/th/how-we-think", ["Shared Organizational Reality", "วิธีคิดมาก่อนวิธีทำงาน"]],
 		["/how-we-work", ["How We Work", "Decision state"]],
 		["/th/how-we-work", ["วิธีทำงาน", "Decision state"]],
-		["/work-with-us/reality-mapping", ["Reality Mapping", "Budget signal", "THB 175,000-350,000", "Concrete outputs", "Stopping point"]],
-		["/work-with-us/systems-architecture", ["Systems Architecture", "Decision state", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
-		["/work-with-us/implementation-stewardship", ["Implementation Stewardship", "Stopping point"]],
-		["/work-with-us/strategic-advisory", ["Strategic Advisory", "Budget signal", "THB 40,000", "THB 100,000-200,000 per month", "3-month retainer", "complexity returns"]],
-		["/th/work-with-us/reality-mapping", ["Reality Mapping", "สัญญาณงบประมาณ", "THB 175,000-350,000", "สิ่งที่ลูกค้าควรได้กลับไป"]],
+		["/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "Show Risk Pattern", "Want SE Ocean to review this result?"]],
+		["/th/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "ดู Risk Pattern", "อยากให้ SE Ocean review ผลนี้ต่อหรือไม่"]],
+		["/work-with-us/reality-mapping", ["Reality Mapping", "Decision Readiness Review", "Commercial options", "Onsite Reality Mapping", "THB 175,000-350,000", "Concrete outputs", "Stopping point"]],
+		["/work-with-us/systems-architecture", ["Systems Architecture", "Decision state", "Commercial options", "Focused Systems Architecture", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
+		["/work-with-us/implementation-stewardship", ["Implementation Stewardship", "Commercial options", "15-20% of build budget", "Stopping point"]],
+		["/work-with-us/strategic-advisory", ["Strategic Advisory", "Budget signal", "Advisory Day", "THB 40,000", "THB 100,000-200,000 per month", "3-month retainer", "complexity returns"]],
+		["/th/work-with-us/reality-mapping", ["Reality Mapping", "Decision Readiness Review", "Commercial options", "Onsite Reality Mapping", "สัญญาณงบประมาณ", "THB 175,000-350,000", "สิ่งที่ลูกค้าควรได้กลับไป"]],
 		["/th/work-with-us/systems-architecture", ["Systems Architecture", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
-		["/case-studies", ["Evidence should show what decision became clearer.", "Evidence boundary"]],
-		["/th/case-studies", ["หลักฐานควรแสดง", "Evidence boundary"]],
+		["/case-studies", ["proof of judgment", "How to read the proof", "Artifact proof", "Evidence boundary"]],
+		["/th/case-studies", ["Proof of Judgment", "อ่านงานผ่านลำดับการตัดสินใจ", "Artifact proof", "หลักฐานที่ควรเห็น", "Evidence boundary"]],
 		["/faq", ["Answers should improve judgment", "Before sharing context"]],
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Practice identity", "Authority aligned with responsibility"]],
 		["/th/about", ["Practice identity", "Founder role"]],
-		["/apply", ["Tell us what is happening", "What brings you here?", "not a purchase, proposal request, or commitment"]],
+		["/apply", ["Tell us what is happening", "Decision Risk Self-Assessment", "What brings you here?", "not a purchase, proposal request, or commitment"]],
 		["/th/apply", ["เราเริ่มจากบริบทจริง", "ยังไม่แน่ใจ"]],
 		["/apply/thanks?ref=smoke", ["Application received", "smoke", "not a purchase or a promise that a proposal will follow"]],
-		["/commercial-terms", ["Commercial Terms", "Stopping after one engagement"]],
-		["/th/commercial-terms", ["Commercial Terms", "หยุดหลัง engagement เดียว"]],
+		["/commercial-terms", ["Commercial Terms", "Price architecture", "THB 120,000 per advisory day", "Stopping after one engagement"]],
+		["/th/commercial-terms", ["Commercial Terms", "Price architecture", "THB 120,000 ต่อ advisory day", "หยุดหลัง engagement เดียว"]],
 		["/search", ["Search from the decision", "Problem pattern", "Decision Gate"]],
 		["/th/search", ["ค้นหาจากสิ่งที่คุณกำลังพยายามตัดสินใจ", "Decision Gate"]],
 		["/insights", ["See the system clearly", "English insights are in preparation."]],
 		["/th/insights", ["การมองให้ชัด", "ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/blog", ["See the system clearly", "English insights are in preparation."], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
-		["/sitemap.xml", ["https://seocean.co.th/search", "https://seocean.co.th/th/search", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/services", "/booking", "_emdash"]],
+		["/sitemap.xml", ["https://seocean.co.th/search", "https://seocean.co.th/decision-risk-self-assessment", "https://seocean.co.th/th/search", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/services", "/booking", "_emdash"]],
 		["/llms.txt", ["Machine-readable registry", "Shared Organizational Reality", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/ai.txt", ["Machine-Readable-Registry", "Decision Gates", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
@@ -165,8 +175,18 @@ try {
 		situation: "Smoke test context submission for local verification only.",
 		language: "en",
 	}, 201);
+	await expectPost("/api/inquiries", {
+		name: "Assessment Smoke Test",
+		email: "assessment-smoke@example.com",
+		organization: "SE Ocean QA",
+		country: "TH",
+		interest: "decision-risk-self-assessment",
+		situation: "Decision Risk Self-Assessment smoke test result for local verification only.",
+		desired_outcome: "Verify assessment lead capture interest.",
+		language: "en",
+	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 9 redirects, 1 admin redirect, 3 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 9 redirects, 1 admin redirect, 4 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }
