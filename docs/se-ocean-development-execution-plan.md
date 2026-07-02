@@ -657,6 +657,15 @@ Recommended monitoring rhythm:
 | First month | Content gaps, related-link behavior, wrong-fit leads, SEO discovery. |
 | Quarterly | Architecture drift, content lifecycle review, route registry audit. |
 
+Monitoring ownership:
+
+| Area | Owner | Escalation path |
+| --- | --- | --- |
+| First 24-hour launch watch | SE Ocean founder/operator | Fix route, Apply, notification, or admin issues before continuing content expansion. |
+| Inquiry and notification review | SE Ocean founder/operator | Verify D1/admin records before treating Telegram delivery as the source of truth. |
+| Search Console and sitemap follow-up | SE Ocean founder/operator | Re-submit or re-check sitemap only after live sitemap fetch returns 200 and contains canonical URLs. |
+| Architecture drift review | SE Ocean founder/operator | Use Architecture Governance before adding new public offers, claims, or service labels. |
+
 ## 18. Execution Readiness Gate
 
 Before implementation begins, verify:
