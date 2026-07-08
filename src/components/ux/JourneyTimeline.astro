@@ -4,6 +4,8 @@ interface TimelineStep {
 	title: string;
 	body?: string;
 	href?: string;
+	titleAttrs?: Record<string, unknown>;
+	bodyAttrs?: Record<string, unknown>;
 }
 
 interface Props {
@@ -22,9 +24,9 @@ const { title, steps } = Astro.props;
 				<div class="journey-timeline__marker">{step.label}</div>
 				<div class="journey-timeline__content">
 					<h3>
-						{step.href ? <a href={step.href}>{step.title}</a> : step.title}
+						{step.href ? <a href={step.href} {...step.titleAttrs}>{step.title}</a> : <span {...step.titleAttrs}>{step.title}</span>}
 					</h3>
-					{step.body && <p>{step.body}</p>}
+					{step.body && <p {...step.bodyAttrs}>{step.body}</p>}
 				</div>
 			</li>
 		))}

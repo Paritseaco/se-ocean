@@ -63,8 +63,8 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 									return (
 										<a class="problem-card" href={`${prefix}/problems/${problem.id}`}>
 											<span>{problem.data.decision_stage || (isThai ? "Decision Risk" : "Decision Risk")}</span>
-											<h3>{problem.data.title}</h3>
-											<p>{signals[0] || problem.data.situation}</p>
+											<h3 {...problem.edit?.title}>{problem.data.title}</h3>
+											<p {...(!signals[0] ? problem.edit?.situation : undefined)}>{signals[0] || problem.data.situation}</p>
 											<b>{isThai ? "อ่านเพื่อหยุดคิดก่อนตัดสินใจ" : "Read before deciding"} →</b>
 										</a>
 									);
@@ -90,6 +90,9 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 						title={gate.data.title}
 						body={gate.data.question}
 						eyebrow={gate.data.trigger}
+						titleAttrs={gate.edit?.title}
+						bodyAttrs={gate.edit?.question}
+						eyebrowAttrs={gate.edit?.trigger}
 						href={`${prefix}/problems#decision-gates`}
 					/>
 				))}

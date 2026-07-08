@@ -5,16 +5,17 @@ interface Props {
 	body?: string;
 	signals?: string[];
 	shift?: string;
+	bodyAttrs?: Record<string, unknown>;
 }
 
-const { eyebrow, title, body, signals = [], shift } = Astro.props;
+const { eyebrow, title, body, signals = [], shift, bodyAttrs } = Astro.props;
 ---
 
 <section class="hidden-pattern" aria-labelledby="hidden-pattern-title">
 	<div>
 		{eyebrow && <p class="hidden-pattern__eyebrow">{eyebrow}</p>}
 		<h2 id="hidden-pattern-title">{title}</h2>
-		{body && <p class="hidden-pattern__body">{body}</p>}
+		{body && <p class="hidden-pattern__body" {...bodyAttrs}>{body}</p>}
 	</div>
 	{signals.length > 0 && (
 		<ul class="hidden-pattern__signals" aria-label="Pattern signals">

@@ -108,10 +108,10 @@ const structuredData = {
 						<h2 {...item.edit?.title}><a href={hrefFor(item)}>{item.data.title}</a></h2>
 						<p {...item.edit?.one_line_summary}>{item.data.one_line_summary || item.data.context}</p>
 						<div class="case-card__sections">
-							{item.data.misread_pattern && <Card eyebrow={isThai ? "Likely misread" : "Likely misread"} title={item.data.misread_pattern} tone="evidence" />}
-							{item.data.decision_risk && <Card eyebrow={isThai ? "Decision risk" : "Decision risk"} title={item.data.decision_risk} tone="evidence" />}
-							{item.data.shared_reality_created && <Card eyebrow={isThai ? "What became visible" : "What became visible"} title={item.data.shared_reality_created} tone="evidence" />}
-							{item.data.decision_improved && <Card eyebrow={isThai ? "Judgment improved" : "Judgment improved"} title={item.data.decision_improved} tone="evidence" />}
+							{item.data.misread_pattern && <Card eyebrow={isThai ? "Likely misread" : "Likely misread"} title={item.data.misread_pattern} titleAttrs={item.edit?.misread_pattern} tone="evidence" />}
+							{item.data.decision_risk && <Card eyebrow={isThai ? "Decision risk" : "Decision risk"} title={item.data.decision_risk} titleAttrs={item.edit?.decision_risk} tone="evidence" />}
+							{item.data.shared_reality_created && <Card eyebrow={isThai ? "What became visible" : "What became visible"} title={item.data.shared_reality_created} titleAttrs={item.edit?.shared_reality_created} tone="evidence" />}
+							{item.data.decision_improved && <Card eyebrow={isThai ? "Judgment improved" : "Judgment improved"} title={item.data.decision_improved} titleAttrs={item.edit?.decision_improved} tone="evidence" />}
 						</div>
 						<a class="case-card__link" href={hrefFor(item)}>{isThai ? "อ่านกรณีนี้" : "Read this case"} →</a>
 						{item.data.boundaries && (

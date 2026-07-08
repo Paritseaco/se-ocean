@@ -5,16 +5,19 @@ interface Props {
 	lede?: string;
 	align?: "start" | "center";
 	level?: 1 | 2 | 3;
+	eyebrowAttrs?: Record<string, unknown>;
+	titleAttrs?: Record<string, unknown>;
+	ledeAttrs?: Record<string, unknown>;
 }
 
-const { eyebrow, title, lede, align = "start", level = 2 } = Astro.props;
+const { eyebrow, title, lede, align = "start", level = 2, eyebrowAttrs, titleAttrs, ledeAttrs } = Astro.props;
 const Tag = `h${level}` as "h1" | "h2" | "h3";
 ---
 
 <header class:list={["section-header", align === "center" && "is-center"]}>
-	{eyebrow && <p class="section-eyebrow">{eyebrow}</p>}
-	<Tag>{title}</Tag>
-	{lede && <p class="section-lede">{lede}</p>}
+	{eyebrow && <p class="section-eyebrow" {...eyebrowAttrs}>{eyebrow}</p>}
+	<Tag {...titleAttrs}>{title}</Tag>
+	{lede && <p class="section-lede" {...ledeAttrs}>{lede}</p>}
 	<slot />
 </header>
 

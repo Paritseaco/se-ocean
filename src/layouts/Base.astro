@@ -1,5 +1,5 @@
 ---
-import { EmDashHead } from "emdash/ui";
+import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
 import { createPublicPageContext } from "emdash/page";
 import {
 	ORGANIZATION_SCHEMA,
@@ -164,6 +164,7 @@ const footerGroups = isThai
 		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet" />
 	</head>
 	<body class:list={["body-shell", isThai ? "lang-th" : "lang-en"]}>
+		<EmDashBodyStart page={pageCtx} />
 		<a class="skip-link" href="#main-content">{isThai ? "ข้ามไปที่เนื้อหาหลัก" : "Skip to main content"}</a>
 		<header class="site-header">
 			<div class="nav-shell">
@@ -215,6 +216,7 @@ const footerGroups = isThai
 				<a href={alternatePath ?? (isThai ? "/" : "/th")}>{isThai ? "English" : "ภาษาไทย"}</a>
 			</div>
 		</footer>
+		<EmDashBodyEnd page={pageCtx} />
 	</body>
 </html>
 

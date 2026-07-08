@@ -5,6 +5,8 @@ export type Localized = Record<DecisionLang, string>;
 export type DecisionItem = {
 	title: Localized;
 	body: Localized;
+	titleAttrs?: Record<string, unknown>;
+	bodyAttrs?: Record<string, unknown>;
 };
 
 export type DecisionSection = {
@@ -12,6 +14,9 @@ export type DecisionSection = {
 	title: Localized;
 	body: Localized;
 	items?: DecisionItem[];
+	kickerAttrs?: Record<string, unknown>;
+	titleAttrs?: Record<string, unknown>;
+	bodyAttrs?: Record<string, unknown>;
 };
 
 export type DecisionPage = {
@@ -27,6 +32,10 @@ export type DecisionPage = {
 	ctaHref: Localized;
 	secondaryCtaLabel?: Localized;
 	secondaryCtaHref?: Localized;
+	kickerAttrs?: Record<string, unknown>;
+	headlineAttrs?: Record<string, unknown>;
+	ledeAttrs?: Record<string, unknown>;
+	decisionStateAttrs?: Record<string, unknown>;
 };
 
 export const decisionPrinciples = [

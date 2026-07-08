@@ -154,7 +154,7 @@ const structuredData = {
 						<div class="service-brief__grid">
 							<a class="service-brief__primary" href={`${prefix}/work-with-us/${recommendedFormat.id}`}>
 								<span>{isThai ? "บริการ" : "Service"}</span>
-								<strong>{recommendedFormat.data.name}</strong>
+								<strong {...recommendedFormat.edit?.name}>{recommendedFormat.data.name}</strong>
 								<p>{formatHelpCopy(recommendedFormat.id)}</p>
 							</a>
 							<div>
@@ -193,8 +193,10 @@ const structuredData = {
 						title={isThai ? "การตอบสนองที่ดูสมเหตุสมผลอาจยังเร็วเกินไป" : "The reasonable response may still be premature."}
 						appearanceLabel={isThai ? "สิ่งที่องค์กรอาจทำ" : "What the organization may do"}
 						appearance={data.common_response}
+						appearanceAttrs={problem.edit?.common_response}
 						realityLabel={isThai ? "สิ่งที่ต้องเข้าใจก่อน" : "What needs to be understood first"}
 						reality={data.decision_risk}
+						realityAttrs={problem.edit?.decision_risk}
 					/>
 				)}
 
@@ -203,6 +205,7 @@ const structuredData = {
 						eyebrow={isThai ? "Hidden pattern" : "Hidden pattern"}
 						title={isThai ? "ปัญหาอาจไม่ได้อยู่ตรงที่มันปรากฏ" : "The problem may not live where it appears."}
 						body={data.hidden_pattern}
+						bodyAttrs={problem.edit?.hidden_pattern}
 						signals={questions}
 						shift={isThai ? "หน้านี้ยังไม่วินิจฉัยองค์กรของคุณ แต่ช่วยให้หยุดก่อนลงมือผิดจุด" : "This page does not diagnose your organization. It helps you pause before acting on the wrong explanation."}
 					/>

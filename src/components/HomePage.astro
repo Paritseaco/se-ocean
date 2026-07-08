@@ -22,19 +22,27 @@ const th = lang === "th";
 const prefix = th ? "/th" : "";
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
 const decisionGates = gates.length > 0
-	? gates.toSorted(byOrder).map((gate) => ({ title: gate.data.title, body: gate.data.question }))
-	: fallbackDecisionGates.map((gate) => ({ title: t(gate.title), body: t(gate.body) }));
+	? gates.toSorted(byOrder).map((gate) => ({
+		title: gate.data.title,
+		body: gate.data.question,
+		titleAttrs: gate.edit?.title,
+		bodyAttrs: gate.edit?.question,
+	}))
+	: fallbackDecisionGates.map((gate) => ({ title: t(gate.title), body: t(gate.body), titleAttrs: undefined, bodyAttrs: undefined }));
 const problemCards = problems.length > 0
 	? problems.toSorted(byOrder).map((problem) => ({
 		slug: problem.id,
 		title: problem.data.title,
 		body: asStringArray(problem.data.organizational_signals)[0] || problem.data.situation,
+		titleAttrs: problem.edit?.title,
+		bodyAttrs: asStringArray(problem.data.organizational_signals)[0] ? undefined : problem.edit?.situation,
 	}))
-	: fallbackProblemPages.map((problem) => ({ slug: problem.slug, title: t(problem.title), body: t(problem.description) }));
+	: fallbackProblemPages.map((problem) => ({ slug: problem.slug, title: t(problem.title), body: t(problem.description), titleAttrs: undefined, bodyAttrs: undefined }));
 const workCards = formats.length > 0
 	? formats.toSorted(byOrder).map((format) => ({
 		slug: format.id,
 		title: format.data.name,
+		titleAttrs: format.edit?.name,
 		body: t({
 			en: format.id === "reality-mapping"
 				? "Test whether the organization is solving the right problem before committing another major change."
@@ -52,7 +60,7 @@ const workCards = formats.length > 0
 						: "ใช้มุมมองภายนอกกับการตัดสินใจซับซ้อน โดยไม่ยกอำนาจผู้นำออกไป",
 		}),
 	}))
-	: fallbackWorkFormats.map((format) => ({ slug: format.slug, title: t(format.title), body: t(format.headline) }));
+	: fallbackWorkFormats.map((format) => ({ slug: format.slug, title: t(format.title), body: t(format.headline), titleAttrs: undefined }));
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const costExamples = th
 	? [
@@ -156,8 +164,8 @@ const journey = th
 			<div class="signal-grid">
 				{decisionGates.map((gate) => (
 					<article>
-						<h3>{gate.title}</h3>
-						<p>{gate.body}</p>
+						<h3 {...gate.titleAttrs}>{gate.title}</h3>
+						<p {...gate.bodyAttrs}>{gate.body}</p>
 					</article>
 				))}
 			</div>
@@ -240,8 +248,8 @@ const journey = th
 			<div class="problem-grid">
 				{problemCards.map((problem) => (
 					<a href={`${prefix}/problems/${problem.slug}`}>
-						<h3>{problem.title}</h3>
-						<p>{problem.body}</p>
+						<h3 {...problem.titleAttrs}>{problem.title}</h3>
+						<p {...problem.bodyAttrs}>{problem.body}</p>
 						<span>{th ? "อ่าน decision gate" : "Read the decision gate"} →</span>
 					</a>
 				))}
@@ -269,7 +277,7 @@ const journey = th
 				{workCards.map((format, index) => (
 					<a href={`${prefix}/work-with-us/${format.slug}`}>
 						<span>0{index + 1}</span>
-						<h3>{format.title}</h3>
+						<h3 {...format.titleAttrs}>{format.title}</h3>
 						<p>{format.body}</p>
 					</a>
 				))}
@@ -284,7 +292,7 @@ const journey = th
 				<p class="eyebrow">{th ? "Evidence without hype" : "Evidence without hype"}</p>
 				<h2>{th ? "ผลงานควรแสดงว่า judgment ใดดีขึ้น ไม่ใช่สร้าง proof เกินจริง" : "Work should show what judgment improved, not invent proof."}</h2>
 				<p>{th ? "SE Ocean แยกต้นแบบ งานที่ปรึกษา และผลลัพธ์ที่ยืนยันได้อย่างชัดเจน เพื่อให้ความน่าเชื่อถือเกิดจากขอบเขต ไม่ใช่คำกล่าวอ้าง" : "SE Ocean separates prototypes, advisory contribution, and verified outcomes so trust comes from boundaries, not inflated claims."}</p>
-				{evidenceCard && <p class="evidence-example">{evidenceCard.data.title}: {evidenceCard.data.decision_improved}</p>}
+				{evidenceCard && <p class="evidence-example"><span {...evidenceCard.edit?.title}>{evidenceCard.data.title}</span>: <span {...evidenceCard.edit?.decision_improved}>{evidenceCard.data.decision_improved}</span></p>}
 				<a href={`${prefix}/case-studies`}>{th ? "ดูกรณีศึกษา" : "View case studies"} →</a>
 			</div>
 			<div class="founder-card">

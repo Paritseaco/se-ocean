@@ -59,6 +59,8 @@ const structuredData = {
 						items={sortedFaqs.filter((faq) => (faq.data.group || "general") === group).map((faq) => ({
 							question: faq.data.question,
 							answer: faq.data.answer || "",
+							questionAttrs: faq.edit?.question,
+							answerAttrs: faq.edit?.answer,
 						}))}
 					/>
 				))}

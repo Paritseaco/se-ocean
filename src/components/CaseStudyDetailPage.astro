@@ -140,6 +140,7 @@ const structuredData = [
 							<Card
 								eyebrow={isThai ? "Evidence inputs" : "Evidence inputs"}
 								title={evidenceInputs.join(" · ")}
+								titleAttrs={caseStudy.edit?.evidence_inputs}
 								tone="evidence"
 							/>
 						)}
@@ -147,6 +148,7 @@ const structuredData = [
 							<Card
 								eyebrow={isThai ? "Shared reality created" : "Shared reality created"}
 								title={data.shared_reality_created}
+								titleAttrs={caseStudy.edit?.shared_reality_created}
 								tone="evidence"
 							/>
 						)}
@@ -154,6 +156,7 @@ const structuredData = [
 							<Card
 								eyebrow={isThai ? "Decision improved" : "Decision improved"}
 								title={data.decision_improved}
+								titleAttrs={caseStudy.edit?.decision_improved}
 								tone="evidence"
 							/>
 						)}
@@ -185,6 +188,7 @@ const structuredData = [
 				<BoundaryNote
 					title={isThai ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}
 					body={data.boundaries}
+					bodyAttrs={caseStudy.edit?.boundaries}
 					items={notToClaim}
 				/>
 			</article>

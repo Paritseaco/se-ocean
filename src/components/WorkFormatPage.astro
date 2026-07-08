@@ -632,12 +632,15 @@ const heroLeadByFormat: FormatCopyMap<string> = {
 	},
 };
 const heroLead = heroLeadByFormat[lang]?.[formatKey] ?? data.purpose;
+const heroLeadAttrs = heroLead === data.purpose ? format.edit?.purpose : undefined;
 const outcomes = asStringArray(data.outcomes);
 const boundaries = asStringArray(data.boundaries);
 const deliverables = asStringArray(data.deliverables);
 const effectiveDeliverables = deliverables.length > 0 ? deliverables : commercialCopy?.deliverables ?? [];
 const pricingNote = data.pricing_note || commercialCopy?.pricingNote;
+const pricingNoteAttrs = data.pricing_note ? format.edit?.pricing_note : undefined;
 const typicalDuration = data.typical_duration || commercialCopy?.duration;
+const typicalDurationAttrs = data.typical_duration ? format.edit?.typical_duration : undefined;
 const nextFormatSlugs = asStringArray(data.logical_next_engagements);
 const relatedProblemSlugs = asStringArray(data.related_problem_patterns);
 const nextFormats = (nextFormatSlugs.length > 0
@@ -697,13 +700,14 @@ const structuredData = {
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
 				<p class="eyebrow">{data.layer}</p>
-				<h1>{data.name}</h1>
-				<p>{heroLead}</p>
+				<h1 {...format.edit?.name}>{data.name}</h1>
+				<p {...heroLeadAttrs}>{heroLead}</p>
 			</div>
 			<aside class="commercial-panel">
 				<PricingVisibility
 					label={isThai ? "สัญญาณงบประมาณ" : "Budget signal"}
 					description={pricingNote}
+					descriptionAttrs={pricingNoteAttrs}
 					visibility={pricingVisibilityLabel(data.pricing_visibility)}
 					tone="proposal"
 				/>
@@ -711,7 +715,7 @@ const structuredData = {
 					{typicalDuration && (
 						<div>
 							<dt>{isThai ? "รูปแบบเวลา" : "Typical duration"}</dt>
-							<dd>{typicalDuration}</dd>
+							<dd {...typicalDurationAttrs}>{typicalDuration}</dd>
 						</div>
 					)}
 					<div>
@@ -749,17 +753,17 @@ const structuredData = {
 					<article>
 						<span>{isThai ? "เริ่มเมื่อ" : "Start when"}</span>
 						<strong>{isThai ? "ก่อนเริ่ม ต้องจริงแค่ไหน" : "What must be true before starting"}</strong>
-						<p>{data.entry_conditions}</p>
+						<p {...format.edit?.entry_conditions}>{data.entry_conditions}</p>
 					</article>
 					<article>
 						<span>{isThai ? "ซื้อแยกได้ไหม" : "Standalone"}</span>
 						<strong>{data.standalone_purchase ? (isThai ? "ซื้อแยกได้ ถ้า context พอ" : "Can stand alone when context is sufficient") : (isThai ? "ต้องมีบริบทก่อน" : "Requires prior context")}</strong>
-						<p>{data.standalone_risk}</p>
+						<p {...format.edit?.standalone_risk}>{data.standalone_risk}</p>
 					</article>
 					<article>
 						<span>{isThai ? "หยุดเมื่อ" : "Stopping point"}</span>
 						<strong>{isThai ? "หยุดเมื่อการตัดสินใจชัดพอ" : "Stop when the decision is clear enough"}</strong>
-						<p>{data.stopping_point}</p>
+						<p {...format.edit?.stopping_point}>{data.stopping_point}</p>
 					</article>
 				</section>
 
@@ -859,8 +863,10 @@ const structuredData = {
 					title={isThai ? "ใช้รูปแบบงานนี้เมื่อ decision state ตรง ไม่ใช่เพราะชื่อบริการฟังดูใช่" : "Use this format when the decision state fits, not because the service name sounds right."}
 					appearanceLabel={isThai ? "เหมาะกับ" : "For"}
 					appearance={data.who_it_is_for}
+					appearanceAttrs={format.edit?.who_it_is_for}
 					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
 					reality={data.who_it_is_not_for}
+					realityAttrs={format.edit?.who_it_is_not_for}
 				/>
 
 				{focusedTracks.length > 0 && (
@@ -911,6 +917,7 @@ const structuredData = {
 						eyebrow={isThai ? "Outcome logic" : "Outcome logic"}
 						title={isThai ? "สิ่งที่ควรชัดขึ้น ไม่ใช่รายงานที่เพิ่มขึ้น" : "What should become clearer, not what should merely be delivered."}
 						lede={data.success_criteria}
+						ledeAttrs={format.edit?.success_criteria}
 					/>
 					{outcomes.length > 0 && (
 						<div class="outcome-grid">
@@ -922,6 +929,7 @@ const structuredData = {
 				<BoundaryNote
 					title={isThai ? "Boundaries" : "Boundaries"}
 					body={data.prerequisites}
+					bodyAttrs={format.edit?.prerequisites}
 					items={boundaries.length > 0 ? boundaries : [data.decline_conditions].filter(Boolean)}
 				/>
 

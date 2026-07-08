@@ -18,6 +18,7 @@ type ManagedPageEntry = {
 		hero?: unknown;
 		final_cta?: unknown;
 	};
+	edit?: Record<string, Record<string, unknown> | undefined>;
 };
 
 type ManagedBlock = {
@@ -41,6 +42,9 @@ const readHero = (entry: ManagedPageEntry, fallback: DecisionPage, lang: Decisio
 		kicker: localize(fallback.kicker, lang, typeof hero.eyebrow === "string" ? hero.eyebrow : undefined),
 		headline: localize(fallback.headline, lang, h1Lines.length > 0 ? h1Lines.join(" ") : undefined),
 		lede: localize(fallback.lede, lang, typeof hero.lede === "string" ? hero.lede : undefined),
+		kickerAttrs: typeof hero.eyebrow === "string" ? entry.edit?.["hero.eyebrow"] : undefined,
+		headlineAttrs: h1Lines.length > 0 ? entry.edit?.["hero.h1_lines"] : undefined,
+		ledeAttrs: typeof hero.lede === "string" ? entry.edit?.["hero.lede"] : undefined,
 	};
 };
 
@@ -55,9 +59,14 @@ const readSections = (entry: ManagedPageEntry, fallback: DecisionPage, lang: Dec
 				kicker: localize({ en: "", th: "" }, lang, value.kicker),
 				title: localize({ en: value.title, th: value.title }, lang, value.title),
 				body: localize({ en: value.body, th: value.body }, lang, value.body),
+				kickerAttrs: entry.edit?.content_blocks,
+				titleAttrs: entry.edit?.content_blocks,
+				bodyAttrs: entry.edit?.content_blocks,
 				items: value.items?.map((item) => ({
 					title: localize({ en: item.title ?? "", th: item.title ?? "" }, lang, item.title),
 					body: localize({ en: item.body ?? "", th: item.body ?? "" }, lang, item.body),
+					titleAttrs: entry.edit?.content_blocks,
+					bodyAttrs: entry.edit?.content_blocks,
 				})),
 			};
 		})
@@ -84,7 +93,11 @@ export const managedPageToDecisionPage = (entry: ManagedPageEntry | undefined, f
 		kicker: hero.kicker,
 		headline: hero.headline,
 		lede: hero.lede,
+		kickerAttrs: hero.kickerAttrs,
+		headlineAttrs: hero.headlineAttrs,
+		ledeAttrs: hero.ledeAttrs,
 		decisionState: localize(fallback.decisionState, lang, entry.data?.decision_stage),
+		decisionStateAttrs: entry.edit?.decision_stage,
 		sections: readSections(entry, fallback, lang),
 		ctaLabel: localize(fallback.ctaLabel, lang, typeof finalCta.cta_label === "string" ? finalCta.cta_label : undefined),
 		ctaHref: localize(fallback.ctaHref, lang, typeof finalCta.cta_url === "string" ? finalCta.cta_url : undefined),

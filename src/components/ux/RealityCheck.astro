@@ -7,6 +7,10 @@ interface Props {
 	realityLabel?: string;
 	reality?: string;
 	items?: Array<{ label: string; text: string }>;
+	eyebrowAttrs?: Record<string, unknown>;
+	titleAttrs?: Record<string, unknown>;
+	appearanceAttrs?: Record<string, unknown>;
+	realityAttrs?: Record<string, unknown>;
 }
 
 const {
@@ -17,23 +21,27 @@ const {
 	realityLabel = "What may need understanding",
 	reality,
 	items = [],
+	eyebrowAttrs,
+	titleAttrs,
+	appearanceAttrs,
+	realityAttrs,
 } = Astro.props;
 ---
 
 <section class="reality-check" aria-labelledby="reality-check-title">
-	{eyebrow && <p class="reality-check__eyebrow">{eyebrow}</p>}
-	<h2 id="reality-check-title">{title}</h2>
+	{eyebrow && <p class="reality-check__eyebrow" {...eyebrowAttrs}>{eyebrow}</p>}
+	<h2 id="reality-check-title" {...titleAttrs}>{title}</h2>
 	<div class="reality-check__grid">
 		{appearance && (
 			<div class="reality-check__panel">
 				<h3>{appearanceLabel}</h3>
-				<p>{appearance}</p>
+				<p {...appearanceAttrs}>{appearance}</p>
 			</div>
 		)}
 		{reality && (
 			<div class="reality-check__panel is-primary">
 				<h3>{realityLabel}</h3>
-				<p>{reality}</p>
+				<p {...realityAttrs}>{reality}</p>
 			</div>
 		)}
 		{items.map((item) => (

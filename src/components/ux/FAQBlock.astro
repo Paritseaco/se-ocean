@@ -2,6 +2,8 @@
 interface FAQItem {
 	question: string;
 	answer: string;
+	questionAttrs?: Record<string, unknown>;
+	answerAttrs?: Record<string, unknown>;
 }
 
 interface Props {
@@ -17,8 +19,8 @@ const { title = "Questions leaders often ask", items = [] } = Astro.props;
 	<div class="faq-block__items">
 		{items.map((item) => (
 			<details>
-				<summary>{item.question}</summary>
-				<p>{item.answer}</p>
+				<summary {...item.questionAttrs}>{item.question}</summary>
+				<p {...item.answerAttrs}>{item.answer}</p>
 			</details>
 		))}
 	</div>

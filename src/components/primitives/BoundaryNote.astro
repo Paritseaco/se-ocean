@@ -4,14 +4,16 @@ interface Props {
 	body?: string;
 	items?: string[];
 	tone?: "boundary" | "privacy" | "commercial";
+	titleAttrs?: Record<string, unknown>;
+	bodyAttrs?: Record<string, unknown>;
 }
 
-const { title, body, items = [], tone = "boundary" } = Astro.props;
+const { title, body, items = [], tone = "boundary", titleAttrs, bodyAttrs } = Astro.props;
 ---
 
 <aside class:list={["boundary-note", `is-${tone}`]} aria-label={title ?? "Boundary note"}>
-	{title && <h3>{title}</h3>}
-	{body && <p>{body}</p>}
+	{title && <h3 {...titleAttrs}>{title}</h3>}
+	{body && <p {...bodyAttrs}>{body}</p>}
 	{items.length > 0 && (
 		<ul>
 			{items.map((item) => <li>{item}</li>)}

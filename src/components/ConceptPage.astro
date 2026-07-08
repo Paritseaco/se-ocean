@@ -32,9 +32,9 @@ const structuredData = {
 		<div class="container concept-hero__grid">
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
-				<p class="eyebrow">{t(page.kicker)}</p>
-				<h1>{t(page.headline)}</h1>
-				<p>{t(page.lede)}</p>
+				<p class="eyebrow" {...page.kickerAttrs}>{t(page.kicker)}</p>
+				<h1 {...page.headlineAttrs}>{t(page.headline)}</h1>
+				<p {...page.ledeAttrs}>{t(page.lede)}</p>
 				<div class="hero-actions">
 					<Button href={t(page.ctaHref)} variant="primary" size="lg">{t(page.ctaLabel)}</Button>
 					{page.secondaryCtaHref && page.secondaryCtaLabel && (
@@ -44,7 +44,7 @@ const structuredData = {
 			</div>
 			<aside class="decision-state">
 				<span>{isThai ? "Decision state" : "Decision state"}</span>
-				<p>{t(page.decisionState)}</p>
+				<p {...page.decisionStateAttrs}>{t(page.decisionState)}</p>
 			</aside>
 		</div>
 	</section>
@@ -55,13 +55,22 @@ const structuredData = {
 				<article class="concept-section">
 					<div class="section-index">0{index + 1}</div>
 					<div class="concept-section__body">
-						<SectionHeader eyebrow={t(section.kicker)} title={t(section.title)} lede={t(section.body)} />
+						<SectionHeader
+							eyebrow={t(section.kicker)}
+							title={t(section.title)}
+							lede={t(section.body)}
+							eyebrowAttrs={section.kickerAttrs}
+							titleAttrs={section.titleAttrs}
+							ledeAttrs={section.bodyAttrs}
+						/>
 						{section.items && section.items.length > 0 && (
 							<JourneyTimeline
 								steps={section.items.map((item, itemIndex) => ({
 									label: String(itemIndex + 1).padStart(2, "0"),
 									title: t(item.title),
 									body: t(item.body),
+									titleAttrs: item.titleAttrs,
+									bodyAttrs: item.bodyAttrs,
 								}))}
 							/>
 						)}

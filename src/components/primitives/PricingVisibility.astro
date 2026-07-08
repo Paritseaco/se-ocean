@@ -4,15 +4,18 @@ interface Props {
 	description?: string;
 	visibility?: string;
 	tone?: "public" | "private" | "proposal" | "invitation";
+	labelAttrs?: Record<string, unknown>;
+	descriptionAttrs?: Record<string, unknown>;
+	visibilityAttrs?: Record<string, unknown>;
 }
 
-const { label, description, visibility, tone = "proposal" } = Astro.props;
+const { label, description, visibility, tone = "proposal", labelAttrs, descriptionAttrs, visibilityAttrs } = Astro.props;
 ---
 
 <div class:list={["pricing-visibility", `is-${tone}`]}>
-	<p class="pricing-label">{label}</p>
-	{visibility && <p class="pricing-meta">{visibility}</p>}
-	{description && <p class="pricing-description">{description}</p>}
+	<p class="pricing-label" {...labelAttrs}>{label}</p>
+	{visibility && <p class="pricing-meta" {...visibilityAttrs}>{visibility}</p>}
+	{description && <p class="pricing-description" {...descriptionAttrs}>{description}</p>}
 	<slot />
 </div>
 
