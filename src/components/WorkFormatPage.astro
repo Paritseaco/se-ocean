@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Breadcrumbs, Card, PricingVisibility, RelatedLinks, SectionHeader } from "./primitives";
 import { NextDecision, RealityCheck } from "./ux";
+import OperatingCurrents from "./visual/OperatingCurrents.astro";
 import { asStringArray, byOrder, caseStudyHref } from "../lib/cms-content";
 
 interface Props {
@@ -696,6 +697,7 @@ const structuredData = {
 
 <Base lang={lang} title={data.name} description={heroLead} structuredData={structuredData}>
 	<section class="work-format-hero section">
+		<OperatingCurrents class="work-format-hero__currents" />
 		<div class="container work-format-hero__grid">
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
@@ -984,6 +986,8 @@ const structuredData = {
 
 <style>
 	.work-format-hero {
+		position: relative;
+		overflow: clip;
 		border-bottom: 1px solid var(--line);
 		padding-block: 5rem;
 		background:
@@ -992,8 +996,18 @@ const structuredData = {
 			linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 86%, var(--paper-2)) 100%);
 	}
 
+	.work-format-hero__currents {
+		position: absolute;
+		inset: auto -18vw -4rem -10vw;
+		width: 132vw;
+		height: 20rem;
+		opacity: 0.34;
+		pointer-events: none;
+	}
+
 	.work-format-hero__grid,
 	.split-head {
+		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
 		gap: clamp(2rem, 6vw, 5rem);

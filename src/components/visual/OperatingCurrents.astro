@@ -1,0 +1,51 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className } = Astro.props;
+const currents = Array.from({ length: 9 }, (_, index) => {
+	const y = 48 + index * 28;
+	const offset = index % 2 === 0 ? 0 : 22;
+	const opacity = 0.18 + (index % 4) * 0.055;
+	return {
+		d: `M ${20 + offset} ${y} C ${230 + offset} ${y - 42}, ${420 - offset} ${y + 42}, ${640} ${y} S ${1050 - offset} ${y - 38}, ${1280} ${y + 8}`,
+		opacity: Number(opacity.toFixed(2)),
+	};
+});
+const markers = Array.from({ length: 18 }, (_, index) => {
+	const x = 70 + index * 68;
+	const y = 78 + Math.sin(index * 0.8) * 52 + (index % 3) * 26;
+	return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+});
+---
+
+<svg class:list={["operating-currents", className]} viewBox="0 0 1280 320" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+	<g class="operating-currents__lines">
+		{currents.map((current) => <path d={current.d} opacity={current.opacity} />)}
+	</g>
+	<g class="operating-currents__markers">
+		{markers.map((marker, index) => (
+			<circle cx={marker.x} cy={marker.y} r={index % 5 === 0 ? 2.4 : 1.6} opacity={index % 4 === 0 ? 0.72 : 0.46} />
+		))}
+	</g>
+</svg>
+
+<style>
+	.operating-currents {
+		display: block;
+		width: 100%;
+		height: 100%;
+		color: var(--accent-indigo-deep);
+	}
+
+	.operating-currents__lines path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.15;
+	}
+
+	.operating-currents__markers circle {
+		fill: var(--accent-amber-readable);
+	}
+</style>

@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BoundaryNote, Card, SectionHeader } from "./primitives";
+import { BoundaryNote, Card, EvidenceRows, PageHero, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import { byOrder, caseStudyHref } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
@@ -68,13 +68,12 @@ const structuredData = {
 	description={isThai ? "หลักฐานแบบมีขอบเขตของการตัดสินใจที่ชัดขึ้น โดยไม่กล่าวอ้างผลลัพธ์เกินจริง" : "Bounded evidence of clearer organizational decisions without overstating outcomes."}
 	structuredData={structuredData}
 >
-	<section class="case-hero section">
-		<div class="container">
-			<p class="eyebrow">{isThai ? "Evidence without hype" : "Evidence without hype"}</p>
-			<h1>{isThai ? "นี่ไม่ใช่ case study แบบอวดผลลัพธ์ แต่คือ Proof of Judgment" : "These are not outcome trophies. They are proof of judgment."}</h1>
-			<p>{isThai ? "งานของ SE Ocean มักเกิดก่อนหรือระหว่างการตัดสินใจที่มีต้นทุนสูง จึงไม่ควรพิสูจน์ด้วยตัวเลขที่อ้างเกินจริง แต่ควรแสดงว่าสมมติฐานใดถูกทดสอบ ความเสี่ยงใดชัดขึ้น และการตัดสินใจใดปลอดภัยขึ้น" : "SE Ocean often works before or during expensive decisions, so evidence should not overclaim downstream outcomes. It should show which assumption was tested, what risk became visible, and what decision became safer."}</p>
-		</div>
-	</section>
+	<PageHero
+		eyebrow={isThai ? "Evidence without hype" : "Evidence without hype"}
+		title={isThai ? "นี่ไม่ใช่ case study แบบอวดผลลัพธ์ แต่คือ Proof of Judgment" : "These are not outcome trophies. They are proof of judgment."}
+		lede={isThai ? "งานของ SE Ocean มักเกิดก่อนหรือระหว่างการตัดสินใจที่มีต้นทุนสูง จึงไม่ควรพิสูจน์ด้วยตัวเลขที่อ้างเกินจริง แต่ควรแสดงว่าสมมติฐานใดถูกทดสอบ ความเสี่ยงใดชัดขึ้น และการตัดสินใจใดปลอดภัยขึ้น" : "SE Ocean often works before or during expensive decisions, so evidence should not overclaim downstream outcomes. It should show which assumption was tested, what risk became visible, and what decision became safer."}
+		kicker={isThai ? "Structural Atlas: situation, assumption, risk, visibility, better decision" : "Structural Atlas: situation, assumption, risk, visibility, better decision"}
+	/>
 
 	<section class="proof-frame section">
 		<div class="container">
@@ -83,15 +82,7 @@ const structuredData = {
 				title={isThai ? "อ่านงานผ่านลำดับการตัดสินใจ ไม่ใช่ผ่าน vanity metric" : "Read the work through decision quality, not vanity metrics."}
 				lede={isThai ? "ลูกค้าใหม่ควรเห็นว่า SE Ocean มองปัญหาอย่างไร ก่อนคาดหวังว่าทุกกรณีต้องมีตัวเลขผลลัพธ์แบบ agency หรือ software vendor" : "A new buyer should see how SE Ocean thinks before expecting every case to behave like agency or software-vendor proof."}
 			/>
-			<div class="proof-frame__grid">
-				{proofFrame.map(([num, title, body]) => (
-					<article>
-						<span>{num}</span>
-						<h2>{title}</h2>
-						<p>{body}</p>
-					</article>
-				))}
-			</div>
+			<EvidenceRows rows={proofFrame.map(([label, title, body]) => ({ label, title, body }))} />
 		</div>
 	</section>
 
@@ -156,25 +147,6 @@ const structuredData = {
 </Base>
 
 <style>
-	.case-hero {
-		border-bottom: 1px solid var(--line);
-		padding-block: 5rem;
-	}
-
-	.case-hero h1 {
-		max-width: 18ch;
-		font-size: clamp(2.4rem, 5vw, 4.35rem);
-		line-height: 1.04;
-	}
-
-	.case-hero p {
-		max-width: 50rem;
-		margin-top: 1.35rem;
-		color: var(--ink-2);
-		font-size: 1.08rem;
-		line-height: 1.75;
-	}
-
 	.case-grid {
 		display: grid;
 		gap: 1.25rem;
@@ -186,40 +158,8 @@ const structuredData = {
 		background: var(--paper-2);
 	}
 
-	.proof-frame__grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-		gap: 1px;
+	.proof-frame :global(.evidence-rows) {
 		margin-top: 2rem;
-		border: 1px solid var(--line);
-		background: var(--line);
-	}
-
-	.proof-frame article {
-		display: grid;
-		align-content: start;
-		gap: 0.75rem;
-		background: var(--paper);
-		padding: clamp(1rem, 2vw, 1.2rem);
-	}
-
-	.proof-frame span {
-		color: var(--accent-amber-readable);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-	}
-
-	.proof-frame h2 {
-		margin: 0;
-		font-size: 1rem;
-		line-height: 1.35;
-	}
-
-	.proof-frame p {
-		margin: 0;
-		color: var(--ink-2);
-		font-size: 0.88rem;
-		line-height: 1.6;
 	}
 
 	.case-card {

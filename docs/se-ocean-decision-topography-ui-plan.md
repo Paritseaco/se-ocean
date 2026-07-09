@@ -1,6 +1,6 @@
 # SE Ocean Quiet Decision Topography UI/UX Plan
 
-Status: Phase 3 verified and deployed
+Status: Phase 4 verified and deployed
 Date: 9 July 2026
 Reference direction: `https://www.governance.ai/`
 
@@ -153,6 +153,14 @@ Acceptance criteria:
 - each route family has a related but distinct visual register;
 - pages still prioritize recognition and judgment over selling;
 - work pages keep concrete deliverables, boundaries, and fit logic.
+
+Implementation notes:
+
+- problem detail pages now use a low-opacity Reality Field behind the page hero, keeping recognition and decision risk as the first read;
+- work format pages now use an `OperatingCurrents` visual primitive behind the hero to signal directed implementation paths without turning the page into a decorative illustration;
+- case study index now uses the shared `PageHero` and `EvidenceRows` primitives, making the proof sequence feel like Structural Atlas evidence rather than a card grid;
+- insights index now uses the shared `PageHero` and `ArchiveList` primitives for a publication-style archive rhythm;
+- commercial details, boundaries, pricing signals, Apply paths, and existing CMS content remain unchanged.
 
 ### Phase 5: Apply Flow And Conversion Quieting
 

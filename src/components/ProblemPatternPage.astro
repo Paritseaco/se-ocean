@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Breadcrumbs, Card, RelatedLinks, SectionHeader } from "./primitives";
 import { DecisionGate, HiddenPattern, NextDecision, RealityCheck, RelatedProblems } from "./ux";
+import DecisionTopography from "./visual/DecisionTopography.astro";
 import { asStringArray, byOrder, caseStudyHref } from "../lib/cms-content";
 
 interface Props {
@@ -128,6 +129,7 @@ const structuredData = {
 	structuredData={structuredData}
 >
 	<section class="problem-hero section">
+		<DecisionTopography class="problem-hero__field" variant="section" />
 		<div class="container problem-hero__grid">
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
@@ -284,8 +286,25 @@ const structuredData = {
 
 <style>
 	.problem-hero {
+		position: relative;
+		overflow: clip;
 		border-bottom: 1px solid var(--line);
 		padding-block: 4.5rem;
+		background: color-mix(in srgb, var(--paper) 88%, var(--paper-2));
+	}
+
+	.problem-hero__field {
+		position: absolute;
+		inset: auto -24vw -8rem -12vw;
+		width: 132vw;
+		height: 18rem;
+		color: var(--accent-indigo-deep);
+		opacity: 0.18;
+		pointer-events: none;
+	}
+
+	.problem-hero__field :global(.decision-topography circle) {
+		fill: currentColor;
 	}
 
 	.problem-hero__grid,
@@ -295,6 +314,7 @@ const structuredData = {
 		grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: start;
+		position: relative;
 	}
 
 	.problem-hero h1 {
