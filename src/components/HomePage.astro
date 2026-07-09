@@ -4,7 +4,6 @@ import { Image } from "astro:assets";
 import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
 import DecisionTopography from "./visual/DecisionTopography.astro";
 import {
-	decisionGates as fallbackDecisionGates,
 	problemPages as fallbackProblemPages,
 	workFormats as fallbackWorkFormats,
 	type DecisionLang,
@@ -14,22 +13,14 @@ import { asStringArray, byOrder } from "../lib/cms-content";
 interface Props {
 	lang?: DecisionLang;
 	problems?: any[];
-	gates?: any[];
 	formats?: any[];
 	caseStudies?: any[];
+	articles?: any[];
 }
-const { lang = "en", problems = [], gates = [], formats = [], caseStudies = [] } = Astro.props;
+const { lang = "en", problems = [], formats = [], caseStudies = [], articles = [] } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
-const decisionGates = gates.length > 0
-	? gates.toSorted(byOrder).map((gate) => ({
-		title: gate.data.title,
-		body: gate.data.question,
-		titleAttrs: gate.edit?.title,
-		bodyAttrs: gate.edit?.question,
-	}))
-	: fallbackDecisionGates.map((gate) => ({ title: t(gate.title), body: t(gate.body), titleAttrs: undefined, bodyAttrs: undefined }));
 const problemCards = problems.length > 0
 	? problems.toSorted(byOrder).map((problem) => ({
 		slug: problem.id,
@@ -63,29 +54,45 @@ const workCards = formats.length > 0
 	}))
 	: fallbackWorkFormats.map((format) => ({ slug: format.slug, title: t(format.title), body: t(format.headline), titleAttrs: undefined }));
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
-const costExamples = th
+const orientationPaths = th
 	? [
-		["รับคนใหม่", "เชื่อว่าปัญหาอยู่ที่คน", "เงินเดือนช่วงทดลองงาน เวลา HR เวลา onboarding และทีมที่ต้องปรับตัว อาจเสียไปทั้งที่ต้นเหตุไม่ใช่คน"],
-		["ซื้อระบบหรือเริ่ม AI", "เชื่อว่าเครื่องมือจะแก้ปัญหา", "ค่า license, integration, training และเวลาทดลอง อาจกลายเป็นต้นทุนของ workflow ที่ยังไม่ชัด"],
-		["ปรับโครงสร้าง", "เชื่อว่าเส้นรายงานคือปัญหา", "คนสับสน ผลผลิตลด ความเชื่อมั่นเสีย และอาจต้องปรับใหม่อีกครั้งถ้าตรรกะการตัดสินใจเดิมยังอยู่"],
-		["เพิ่มคนในทีม", "เชื่อว่าปัญหาคือ capacity", "เงินเดือนใหม่ ภาระบริหาร และการประสานงานเพิ่มขึ้น แต่คอขวดอาจยังอยู่ที่ความไม่ชัดเจนของงานหรืออำนาจ"],
+		["01", "เริ่มจาก pattern", "ดูว่าปัญหาที่เห็นเป็นอาการเดี่ยว หรือเป็นแรงเสียดทานที่เกิดซ้ำในระบบ", `${prefix}/problems`, "ปัญหา"],
+		["02", "เข้าใจวิธีคิด", "อ่านกรอบ shared reality ก่อนเลือกการเปลี่ยนแปลงหรือเครื่องมือ", `${prefix}/how-we-think`, "วิธีคิด"],
+		["03", "ดูจุดเริ่มงาน", "เทียบสถานะการตัดสินใจกับรูปแบบงานที่ควรเริ่มจริง", `${prefix}/how-we-work`, "วิธีทำงาน"],
 	]
 	: [
-		["Hiring again", "The problem is believed to be people", "Trial salary, HR time, onboarding, and team disruption may be spent while the real cause remains elsewhere."],
-		["Buying software or starting AI", "The tool is believed to be the fix", "Licenses, integration, training, and pilot time can become the cost of an unclear workflow."],
-		["Restructuring", "Reporting lines are believed to be the problem", "Confusion, lost productivity, and trust damage can follow if the old decision logic remains untouched."],
-		["Adding headcount", "The problem is believed to be capacity", "New salary, management load, and coordination cost increase while the bottleneck may remain unclear work or authority."],
+		["01", "Recognize the pattern", "See whether the visible issue is isolated, or part of a recurring system pattern.", `${prefix}/problems`, "Problems"],
+		["02", "Understand the lens", "Read the shared-reality logic before choosing another intervention or tool.", `${prefix}/how-we-think`, "Thinking"],
+		["03", "Find the work fit", "Compare the decision state with the responsible way to begin work.", `${prefix}/how-we-work`, "Work model"],
 	];
-const readinessStates = th
+const latestThinking = articles.length > 0
+	? articles.slice(0, 3).map((article) => ({
+		title: article.title,
+		body: article.excerpt || article.description,
+		kicker: article.kicker || (th ? "บทความ" : "Insight"),
+		href: `${prefix}/blog/${article.slug}`,
+	}))
+	: (th
+		? [
+			{ kicker: "Insight", title: "อ่านบทความและกรณีคิด", body: "ดูแนวคิดที่ช่วยแยกอาการ ปัญหา และโครงสร้างก่อนตัดสินใจ", href: `${prefix}/insights` },
+			{ kicker: "Evidence", title: "ดูกรณีศึกษา", body: "อ่านงานที่แสดงว่า judgment ใดดีขึ้น โดยไม่กล่าวอ้างเกินจริง", href: `${prefix}/case-studies` },
+			{ kicker: "Method", title: "ดูวิธีทำงาน", body: "เข้าใจว่าทำไมงานเริ่มจากสถานะการตัดสินใจ ไม่ใช่ service menu", href: `${prefix}/how-we-work` },
+		]
+		: [
+			{ kicker: "Insight", title: "Read the thinking library", body: "Use decision-focused writing to separate symptoms, structure, and responsible next steps.", href: `${prefix}/insights` },
+			{ kicker: "Evidence", title: "Review bounded case evidence", body: "See what judgment improved without overstating outcomes.", href: `${prefix}/case-studies` },
+			{ kicker: "Method", title: "Understand the work model", body: "See why work begins from decision state rather than a service menu.", href: `${prefix}/how-we-work` },
+		]);
+const missionNotes = th
 	? [
-		["ยังไม่พร้อมซื้อ", "กำลังมองหาคำตอบเร็ว ๆ", "มักถามว่า SE Ocean ทำอะไรให้ได้บ้าง"],
-		["เริ่มพร้อม", "เริ่มสงสัยว่าสมมติฐานเดิมอาจยังไม่ครบ", "มักถามว่าปัญหาอยู่ที่คน ระบบ โครงสร้าง หรือการตัดสินใจกันแน่"],
-		["พร้อมที่สุด", "กำลังจะลงเงิน เวลา คน หรืออำนาจครั้งใหญ่", "มักถามว่าถ้าตัดสินใจจากภาพที่ยังไม่ครบ ต้นทุนจะสูงแค่ไหน"],
+		["Reality before intervention", "ตรวจสอบภาพจริงก่อนเพิ่มคน ซื้อระบบ ใช้ AI หรือเปลี่ยนโครงสร้าง"],
+		["Judgment before service", "เลือกจุดเริ่มงานจากความเสี่ยงของการตัดสินใจ ไม่ใช่จากชื่อบริการ"],
+		["Boundaries before proof", "แสดงหลักฐานและขอบเขตของงานโดยไม่กล่าวอ้างเกินจริง"],
 	]
 	: [
-		["Not ready yet", "Looking for a quick answer", "Usually asks what SE Ocean can do."],
-		["Becoming ready", "Starting to doubt the old assumption", "Usually asks whether the issue is people, systems, structure, or decision logic."],
-		["Most ready", "About to commit money, time, people, or authority", "Usually asks what the cost will be if this decision is wrong."],
+		["Reality before intervention", "Test the real situation before adding people, systems, AI, workflows, or structure."],
+		["Judgment before service", "Select the starting point from the decision risk, not from a service menu."],
+		["Boundaries before proof", "Show evidence and limits without overstating outcomes."],
 	];
 const decisionLedger = th
 	? [
@@ -97,34 +104,6 @@ const decisionLedger = th
 		["Visible move", "The issue appears to sit in people, tools, or structure."],
 		["Hidden risk", "The organization may pay to fix the wrong assumption."],
 		["Safer question", "If the problem is not where it appears, how would we know?"],
-	];
-const buyingTruths = th
-	? [
-		["ไม่ใช่แค่รายงาน", "แต่คือภาพรวมที่ช่วยให้ผู้มีอำนาจเห็นว่าควรเดินต่อ หยุดก่อน หรือเปลี่ยนคำถาม"],
-		["ไม่ใช่แค่คำแนะนำ", "แต่คือการลดโอกาสใช้เงิน เวลา และความเชื่อมั่นไปกับสมมติฐานที่ยังไม่ถูกทดสอบ"],
-		["ไม่ใช่แค่ framework", "แต่คือหลักฐานที่ทำให้ทีมคุยเรื่องเดียวกันได้ก่อนลงมือเปลี่ยนจริง"],
-		["ไม่ใช่การเปลี่ยนทุกอย่าง", "แต่คือการแยกให้ชัดว่าอะไรควรเปลี่ยน อะไรควรรอ และอะไรไม่ควรถูกแตะ"],
-	]
-	: [
-		["Not just a report", "A clearer view of whether to proceed, pause, or change the question."],
-		["Not just advice", "Lower risk of spending money, time, and trust on an untested assumption."],
-		["Not just a framework", "Evidence that helps the team discuss the same reality before change begins."],
-		["Not change for its own sake", "A distinction between what should change, what should wait, and what should stay untouched."],
-	];
-const journey = th
-	? [
-		["01", "บางอย่างไม่ลงตัว", "ทีมทำงานมากขึ้น แต่ความคืบหน้าและความมั่นใจไม่เพิ่มตาม"],
-		["02", "ปัญหาเดิมกลับมา", "การเปลี่ยนคน เครื่องมือ หรือ workflow ยังไม่แตะสิ่งที่สร้างปัญหาจริง"],
-		["03", "ความมั่นใจลดลง", "ผู้นำเริ่มสงสัยว่าองค์กรเห็นภาพครบพอสำหรับการตัดสินใจหรือยัง"],
-		["04", "เห็นความจริงร่วมกัน", "องค์กรเข้าใจว่าปัญหาอยู่ตรงไหน อะไรควรเปลี่ยน และอะไรควรรอ"],
-		["05", "เปลี่ยนด้วย judgment ที่ดีขึ้น", "การออกแบบและการลงมือเกิดจาก reality ไม่ใช่สมมติฐาน"],
-	]
-	: [
-		["01", "Something feels wrong", "The team is doing more, but progress and confidence are not increasing."],
-		["02", "The same problems return", "New people, tools, or workflows still do not touch what is producing the pattern."],
-		["03", "Confidence drops", "Leaders begin to ask whether the organization is solving the right problem."],
-		["04", "Shared reality emerges", "The organization sees where the problem is, what should change, and what should wait."],
-		["05", "Change starts from better judgment", "Design and implementation now begin from reality rather than assumption."],
 	];
 ---
 
@@ -138,8 +117,12 @@ const journey = th
 		<div class="container hero-grid">
 			<div>
 				<p class="eyebrow">SE Ocean</p>
-				<h1>{th ? "ทุกการเปลี่ยนแปลงมีต้นทุน แต่การตัดสินใจจากภาพที่ยังไม่ครบอาจแพงกว่ามาก" : "Every change has a cost. The wrong decision costs more."}</h1>
-				<p>{th ? "ก่อนเปลี่ยนคน ซื้อระบบ ใช้ AI ปรับ workflow หรือจัดโครงสร้างใหม่ ตรวจสอบก่อนว่าองค์กรเห็นปัญหาครบพอสำหรับการตัดสินใจหรือยัง" : "Before replacing people, buying systems, adopting AI, redesigning workflows, or restructuring, test whether the organization is solving the right problem."}</p>
+				<h1>{th ? "ช่วยผู้นำเห็นภาพจริงก่อนลงการเปลี่ยนแปลงที่มีต้นทุนสูง" : "We help leaders understand what is really happening before they commit to change."}</h1>
+				<p>{th ? "SE Ocean ทำงานตรงรอยต่อของระบบ การตัดสินใจ เทคโนโลยี และมนุษย์ เพื่อให้การเปลี่ยนคน เครื่องมือ AI workflow หรือโครงสร้าง เริ่มจาก shared reality ไม่ใช่สมมติฐานที่ยังไม่ถูกทดสอบ" : "SE Ocean works where systems, decisions, technology, and human experience stop aligning, so consequential changes begin from shared reality rather than an untested assumption."}</p>
+				<div class="hero-actions" aria-label={th ? "เส้นทางหลักจากหน้าแรก" : "Primary homepage paths"}>
+					<a href={`${prefix}/problems`}>{th ? "เริ่มจาก pattern" : "Start with patterns"}</a>
+					<a href={`${prefix}/how-we-work`}>{th ? "ดูวิธีเริ่มงาน" : "See how work begins"}</a>
+				</div>
 			</div>
 			<aside class="hero-question">
 				<span>{th ? "Decision Gate" : "Decision Gate"}</span>
@@ -157,87 +140,23 @@ const journey = th
 		</div>
 	</section>
 
-	<section class="escalation-band section">
-		<div class="container split-head">
-			<div>
-				<p class="eyebrow">{th ? "Escalation" : "Escalation"}</p>
-				<h2>{th ? "องค์กรที่จริงจังมักตอบสนองด้วยการทำมากขึ้น แต่ทำมากขึ้นไม่เท่ากับแก้ถูกจุด" : "Serious organizations usually respond by doing more. More action is not the same as the right action."}</h2>
+	<section class="orientation-section section">
+		<div class="container orientation-grid">
+			<div class="orientation-copy">
+				<p class="eyebrow">{th ? "Orientation" : "Orientation"}</p>
+				<h2>{th ? "เว็บนี้ไม่เริ่มจากการขายบริการ แต่เริ่มจากการจัดรูปความไม่แน่ใจให้เห็นชัดขึ้น" : "The site begins by helping visitors organize uncertainty, not by selling a service first."}</h2>
+				<p>{th ? "ถ้าปัญหาเดิมกลับมาอีกหลังเปลี่ยนคน เครื่องมือ หรือ process จุดเริ่มที่รับผิดชอบคือการดู pattern และ decision risk ก่อนเลือก intervention" : "When the same problems return after new people, tools, or processes, the responsible starting point is to read the pattern and the decision risk before choosing an intervention."}</p>
 			</div>
-			<div class="signal-grid">
-				{decisionGates.map((gate) => (
-					<article>
-						<h3 {...gate.titleAttrs}>{gate.title}</h3>
-						<p {...gate.bodyAttrs}>{gate.body}</p>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-
-	<section class="cost-section section">
-		<div class="container">
-			<div class="section-heading">
-				<p class="eyebrow">{th ? "Cost of wrong decisions" : "Cost of wrong decisions"}</p>
-				<h2>{th ? "คำถามไม่ใช่ค่าที่ปรึกษาแพงไหม แต่คือถ้าตัดสินใจจากภาพที่ยังไม่ครบ ต้นทุนเท่าไร" : "The question is not whether advice costs money. It is what a wrong decision will cost."}</h2>
-			</div>
-			<div class="cost-grid">
-				{costExamples.map(([action, belief, cost]) => (
-					<article>
-						<span>{action}</span>
-						<h3>{belief}</h3>
-						<p>{cost}</p>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-
-	<section class="value-section section">
-		<div class="container value-grid">
-			<div>
-				<p class="eyebrow">{th ? "What buyers actually buy" : "What buyers actually buy"}</p>
-				<h2>{th ? "สิ่งที่ลูกค้าซื้อจริง ๆ คือความมั่นใจก่อนตัดสินใจ ไม่ใช่ชื่อบริการ" : "The buyer is not really buying a service name. They are buying decision confidence."}</h2>
-				<p>{th ? "คนส่วนใหญ่ไม่ได้เริ่มจากการค้นหา Reality Mapping หรือ Systems Architecture เขาเริ่มเมื่อรู้สึกว่าทำหลายอย่างแล้วปัญหาเดิมยังกลับมา SE Ocean จึงต้องช่วยให้เห็นสิ่งที่ยังพูดไม่ชัดก่อนเสนอคำตอบ" : "Most buyers do not begin by searching for Reality Mapping or Systems Architecture. They begin when repeated fixes fail. SE Ocean makes the unclear pattern discussable before recommending a response."}</p>
-			</div>
-			<div class="value-ledger">
-				{buyingTruths.map(([label, body]) => (
-					<article>
-						<h3>{label}</h3>
-						<p>{body}</p>
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-
-	<section class="philosophy-band section">
-		<div class="container philosophy-grid">
-			<div>
-				<p class="eyebrow">{th ? "Core philosophy" : "Core philosophy"}</p>
-				<h2>{th ? "การหยุดตรวจสอบ 2 สัปดาห์ อาจป้องกันการใช้ 6 เดือนกับคำตอบที่ยังไม่แตะต้นเหตุ" : "A short pause to test reality can prevent months of work on the wrong answer."}</h2>
-			</div>
-			<div>
-				<p>{th ? "SE Ocean ไม่ได้เริ่มจากการเสนอทางแก้ เราเริ่มจากการตรวจสอบว่าองค์กรเห็นปัญหาครบพอหรือยัง แล้วทำให้องค์กรเห็นร่วมกันว่าสิ่งใดควรเปลี่ยน สิ่งใดควรรอ และสิ่งใดไม่ควรถูกแตะ" : "SE Ocean does not begin by proposing a solution. It begins by testing whether the organization is solving the right problem, then clarifying what should change, what should wait, and what should remain untouched."}</p>
-				<a href={`${prefix}/how-we-think`}>{th ? "ดูวิธีคิด" : "How We Think"} →</a>
-			</div>
-		</div>
-	</section>
-
-	<section class="journey-section section">
-		<div class="container">
-			<div class="section-heading">
-				<p class="eyebrow">{th ? "Decision Journey" : "Decision Journey"}</p>
-				<h2>{th ? "จากความรู้สึกว่าบางอย่างไม่ลงตัว ไปสู่การเปลี่ยนแปลงที่มี judgment ดีขึ้น" : "From a sense that something is wrong to change grounded in better judgment."}</h2>
-			</div>
-			<ol class="journey-list">
-				{journey.map(([num, title, body]) => (
-					<li>
+			<div class="orientation-paths">
+				{orientationPaths.map(([num, title, body, href, label]) => (
+					<a href={href}>
 						<span>{num}</span>
-						<h3>{title}</h3>
+						<strong>{title}</strong>
 						<p>{body}</p>
-					</li>
+						<small>{label} →</small>
+					</a>
 				))}
-			</ol>
+			</div>
 		</div>
 	</section>
 
@@ -246,6 +165,7 @@ const journey = th
 			<div class="section-heading">
 				<p class="eyebrow">{th ? "Recognition before explanation" : "Recognition before explanation"}</p>
 				<h2>{th ? "เริ่มจากรูปแบบที่คุณกำลังเห็น" : "Start with the pattern you are seeing."}</h2>
+				<p>{th ? "แต่ละ pattern ยังไม่ใช่คำวินิจฉัย แต่ช่วยหยุดการรีบสรุปว่าปัญหาอยู่ที่คน เครื่องมือ หรือโครงสร้างเพียงชั้นเดียว" : "Each pattern is not a diagnosis. It is a disciplined way to avoid becoming certain too early about whether the issue sits in people, tools, or structure."}</p>
 			</div>
 			<div class="problem-grid">
 				{problemCards.map((problem) => (
@@ -260,26 +180,37 @@ const journey = th
 		</div>
 	</section>
 
+	<section class="mission-section section">
+		<div class="container mission-grid">
+			<div class="mission-copy">
+				<p class="eyebrow">{th ? "Core philosophy" : "Core philosophy"}</p>
+				<h2>{th ? "การหยุดตรวจสอบภาพจริงสั้น ๆ อาจป้องกันการใช้หลายเดือนกับคำตอบที่ยังไม่แตะต้นเหตุ" : "A short pause to test reality can prevent months of work on the wrong answer."}</h2>
+				<p>{th ? "SE Ocean ไม่ได้เริ่มจากการเสนอทางแก้ เราเริ่มจากการตรวจสอบว่าองค์กรเห็นปัญหาครบพอหรือยัง แล้วทำให้องค์กรเห็นร่วมกันว่าสิ่งใดควรเปลี่ยน สิ่งใดควรรอ และสิ่งใดไม่ควรถูกแตะ" : "SE Ocean does not begin by proposing a solution. It begins by testing whether the organization is solving the right problem, then clarifying what should change, what should wait, and what should remain untouched."}</p>
+				<a href={`${prefix}/how-we-think`}>{th ? "ดูวิธีคิด" : "How We Think"} →</a>
+			</div>
+			<div class="mission-notes">
+				{missionNotes.map(([title, body]) => (
+					<article>
+						<h3>{title}</h3>
+						<p>{body}</p>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
 	<section class="work-section section">
 		<div class="container">
 			<div class="section-heading">
 				<p class="eyebrow">{th ? "How We Work" : "How We Work"}</p>
-				<h2>{th ? "SE Ocean ไม่ได้แบ่งลูกค้าตามตำแหน่ง แต่แบ่งตามความพร้อมของการตัดสินใจ" : "SE Ocean does not segment clients by title. It works from the decision state."}</h2>
+				<h2>{th ? "งานที่ซื้อได้ยังชัด แต่ไม่ได้ถูกเสนอเหมือน catalog" : "The work is buyable, but it is not presented as a catalog."}</h2>
+				<p>{th ? "จุดเริ่มที่เหมาะขึ้นกับว่าปัญหายังไม่ชัด ต้องการ shared reality ต้องออกแบบ intervention หรือต้องมี judgment คอยรักษาทิศระหว่าง implement" : "The responsible starting point depends on whether the problem is unclear, shared reality is missing, an intervention must be designed, or judgment must be protected during implementation."}</p>
 			</div>
-			<div class="readiness-grid">
-				{readinessStates.map(([state, situation, question]) => (
-					<article>
-						<span>{state}</span>
-						<h3>{situation}</h3>
-						<p>{question}</p>
-					</article>
-				))}
-			</div>
-			<div class="work-grid">
+			<div class="work-index">
 				{workCards.map((format, index) => (
 					<a href={`${prefix}/work-with-us/${format.slug}`}>
 						<span>0{index + 1}</span>
-						<h3 {...format.titleAttrs}>{format.title}</h3>
+						<strong {...format.titleAttrs}>{format.title}</strong>
 						<p>{format.body}</p>
 					</a>
 				))}
@@ -304,6 +235,16 @@ const journey = th
 					<p>{th ? "ผู้ก่อตั้งและกรรมการบริหาร SE Ocean · รับผิดชอบการวินิจฉัยและ final design judgment" : "Founder & Executive Director, SE Ocean · responsible for diagnosis and final design judgment."}</p>
 					<a href={`${prefix}/about`}>{th ? "เกี่ยวกับ SE Ocean" : "About SE Ocean"} →</a>
 				</div>
+			</div>
+			<div class="thinking-list" aria-label={th ? "บทความล่าสุด" : "Latest thinking"}>
+				<p class="eyebrow">{th ? "Latest thinking" : "Latest thinking"}</p>
+				{latestThinking.map((item) => (
+					<a href={item.href}>
+						<span>{item.kicker}</span>
+						<strong>{item.title}</strong>
+						<p>{item.body}</p>
+					</a>
+				))}
 			</div>
 		</div>
 	</section>
@@ -384,14 +325,40 @@ const journey = th
 	.decision-ledger div:last-child { border-bottom: 0; }
 	.decision-ledger small { color: color-mix(in srgb, var(--topography-mist) 76%, var(--accent-amber-on-dark)); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
 	.decision-ledger p { margin: 0; font-size: .9rem; line-height: 1.55; }
-	.escalation-band, .work-section { background: var(--paper-2); border-bottom: 1px solid var(--line); }
-	.split-head, .philosophy-grid, .evidence-grid, .section-heading, .value-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 5rem; align-items: start; }
+	.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+	.hero-actions a {
+		border: 1px solid color-mix(in srgb, var(--topography-mist) 28%, transparent);
+		padding: .7rem .9rem;
+		color: var(--topography-mist);
+		font-size: .9rem;
+		text-decoration: none;
+		transition: background var(--transition-base), border-color var(--transition-base);
+	}
+	.hero-actions a:hover { border-color: color-mix(in srgb, var(--topography-mist) 48%, transparent); background: color-mix(in srgb, var(--topography-mist) 8%, transparent); }
+	.orientation-section, .work-section { background: var(--paper-2); border-bottom: 1px solid var(--line); }
+	.mission-section { position: relative; overflow: hidden; border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.orientation-grid, .mission-grid, .evidence-grid, .section-heading { display: grid; grid-template-columns: .84fr 1.16fr; gap: 5rem; align-items: start; }
 	.section-heading { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
-	.split-head h2, .philosophy-grid h2, .section-heading h2, .evidence-grid h2, .value-grid h2, .home-cta h2 { max-width: 48rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.1; }
-	.escalation-band .split-head h2 { max-width: 36rem; font-size: clamp(1.8rem, 2.6vw, 2.45rem); }
-	.signal-grid, .problem-grid, .work-grid, .cost-grid, .readiness-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-	.readiness-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); margin-bottom: 1.5rem; }
-	.signal-grid article, .problem-grid a, .work-grid a, .cost-grid article, .readiness-grid article {
+	.orientation-copy h2, .mission-copy h2, .section-heading h2, .evidence-grid h2, .home-cta h2 { max-width: 48rem; font-size: clamp(2rem, 3vw, 2.85rem); line-height: 1.1; }
+	.orientation-copy p:not(.eyebrow), .mission-copy p:not(.eyebrow), .section-heading p:not(.eyebrow), .evidence-grid p, .home-cta p { margin-top: 1rem; color: var(--ink-2); font-size: 1rem; line-height: 1.75; }
+	.orientation-paths { display: grid; border-top: 1px solid var(--line); }
+	.orientation-paths a {
+		display: grid;
+		grid-template-columns: 3.5rem minmax(9rem, .38fr) 1fr 6rem;
+		gap: 1.25rem;
+		align-items: baseline;
+		padding: 1.15rem 0;
+		border-bottom: 1px solid var(--line);
+		color: inherit;
+		text-decoration: none;
+	}
+	.orientation-paths span, .work-index span, .thinking-list span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; }
+	.orientation-paths strong { color: var(--ink-1); font-size: 1.08rem; font-weight: 500; }
+	.orientation-paths p { color: var(--ink-2); font-size: .94rem; line-height: 1.6; }
+	.orientation-paths small { justify-self: end; color: var(--accent-indigo); font-size: .82rem; }
+	.orientation-paths a:hover strong, .orientation-paths a:hover small { color: var(--accent-indigo-deep); }
+	.problem-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+	.problem-grid a {
 		position: relative;
 		display: grid;
 		align-content: start;
@@ -400,7 +367,7 @@ const journey = th
 		padding: 1.25rem;
 		text-decoration: none;
 	}
-	.signal-grid article::before, .problem-grid a::before, .work-grid a::before, .cost-grid article::before, .readiness-grid article::before {
+	.problem-grid a::before {
 		content: "";
 		position: absolute;
 		top: 0;
@@ -410,37 +377,45 @@ const journey = th
 		background: var(--accent-indigo);
 		opacity: .28;
 	}
-	.cost-grid article::before, .readiness-grid article::before { background: var(--accent-amber-readable); opacity: .42; }
-	.problem-grid a:hover, .work-grid a:hover {
+	.problem-grid a:hover {
 		background: color-mix(in srgb, var(--paper) 76%, var(--paper-pure));
 		color: var(--accent-indigo-deep);
 	}
-	.signal-grid h3, .problem-grid h3, .work-grid h3, .cost-grid h3, .readiness-grid h3 { font-size: 1.1rem; }
-	.signal-grid p, .problem-grid p, .work-grid p, .cost-grid p, .readiness-grid p, .evidence-grid p, .home-cta p { margin-top: .75rem; color: var(--ink-2); font-size: .94rem; }
-	.cost-grid span, .readiness-grid span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; }
-	.cost-grid h3, .readiness-grid h3 { margin-top: .85rem; }
-	.value-section { border-bottom: 1px solid var(--line); background: var(--paper); }
-	.value-grid > div > p:not(.eyebrow) { margin-top: 1rem; color: var(--ink-2); font-size: 1rem; line-height: 1.75; }
-	.value-ledger { display: grid; border-top: 1px solid var(--line); }
-	.value-ledger article { display: grid; grid-template-columns: minmax(9rem, .5fr) 1fr; gap: 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
-	.value-ledger h3 { margin: 0; color: var(--accent-indigo-deep); font-size: 1rem; line-height: 1.35; }
-	.value-ledger p { margin: 0; color: var(--ink-2); font-size: .94rem; line-height: 1.65; }
-	.philosophy-band { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
-	.philosophy-grid h2 { color: var(--ink-on-dark); }
-	.philosophy-grid .eyebrow { color: var(--accent-amber-on-dark); }
-	.philosophy-grid p { color: var(--ink-on-dark-soft); font-size: 1.08rem; }
-	.philosophy-grid a, .evidence-grid a, .text-link { display: inline-block; margin-top: 1.25rem; color: var(--accent-indigo); text-decoration: none; }
-	.philosophy-grid a { color: #fff; }
+	.problem-grid h3 { font-size: 1.1rem; }
+	.problem-grid p { margin-top: .75rem; color: var(--ink-2); font-size: .94rem; }
+	.mission-copy h2 { color: var(--ink-on-dark); }
+	.mission-copy .eyebrow { color: var(--accent-amber-on-dark); }
+	.mission-copy p:not(.eyebrow) { color: var(--ink-on-dark-soft); font-size: 1.06rem; }
+	.mission-copy a, .evidence-grid a, .text-link { display: inline-block; margin-top: 1.25rem; color: var(--accent-indigo); text-decoration: none; }
+	.mission-copy a { color: #fff; }
+	.mission-notes { display: grid; border-top: 1px solid var(--line-on-dark); }
+	.mission-notes article { display: grid; grid-template-columns: minmax(10rem, .45fr) 1fr; gap: 1.5rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line-on-dark); }
+	.mission-notes h3 { color: var(--accent-amber-on-dark); font-size: 1rem; line-height: 1.35; }
+	.mission-notes p { color: var(--ink-on-dark-soft); font-size: .94rem; line-height: 1.65; }
+	.work-index { display: grid; border-top: 1px solid var(--line); }
+	.work-index a {
+		display: grid;
+		grid-template-columns: 3.5rem minmax(12rem, .42fr) 1fr;
+		gap: 1.25rem;
+		align-items: baseline;
+		padding: 1.1rem 0;
+		border-bottom: 1px solid var(--line);
+		text-decoration: none;
+	}
+	.work-index strong { color: var(--ink-1); font-size: 1.08rem; font-weight: 500; }
+	.work-index p { color: var(--ink-2); font-size: .94rem; line-height: 1.6; }
+	.work-index a:hover strong { color: var(--accent-indigo-deep); }
 	.evidence-example { border-left: 2px solid var(--accent-amber); padding-left: 1rem; }
-	.journey-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: 1px; margin: 0; padding: 0; border: 1px solid var(--line); background: var(--line); list-style: none; }
-	.journey-list li { background: var(--paper); padding: 1.2rem 1rem; border-left: 0; }
-	.journey-list span, .work-grid span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
-	.journey-list h3 { margin-top: 1rem; font-size: 1rem; }
-	.journey-list p { margin-top: .6rem; color: var(--ink-2); font-size: .86rem; }
 	.problem-grid a span { align-self: end; margin-top: 1.5rem; color: var(--accent-indigo); font-size: .86rem; }
 	.founder-card { display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; border-top: 1px solid var(--ink-2); padding-top: 1rem; }
 	.founder-card :global(img) { width: 9rem; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); }
 	.founder-card h3 { font-size: 1.35rem; }
+	.thinking-list { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 3rem; border: 1px solid var(--line); background: var(--line); }
+	.thinking-list .eyebrow { grid-column: 1 / -1; margin: 0; padding: .85rem 1rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+	.thinking-list a { display: grid; min-height: 11rem; align-content: start; margin: 0; padding: 1rem; background: var(--paper); text-decoration: none; }
+	.thinking-list strong { margin-top: .75rem; color: var(--ink-1); font-size: 1.02rem; font-weight: 500; line-height: 1.35; }
+	.thinking-list p { margin-top: .7rem; color: var(--ink-2); font-size: .9rem; line-height: 1.6; }
+	.thinking-list a:hover strong { color: var(--accent-indigo-deep); }
 	.home-cta {
 		border-top: 1px solid var(--line);
 		background:
@@ -450,16 +425,18 @@ const journey = th
 	.home-cta p { max-width: 46rem; margin-bottom: 2rem; font-size: 1.04rem; }
 	.home-cta__actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 	@media (max-width: 1000px) {
-		.hero-grid, .split-head, .philosophy-grid, .evidence-grid, .section-heading, .value-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-		.readiness-grid { grid-template-columns: 1fr; }
-		.journey-list { grid-template-columns: 1fr; }
+		.hero-grid, .orientation-grid, .mission-grid, .evidence-grid, .section-heading { grid-template-columns: 1fr; gap: 2.5rem; }
+		.orientation-paths a, .work-index a { grid-template-columns: 3rem 1fr; }
+		.orientation-paths p, .orientation-paths small, .work-index p { grid-column: 2; }
+		.orientation-paths small { justify-self: start; }
+		.thinking-list { grid-template-columns: 1fr; }
 	}
 	@media (max-width: 650px) {
 		.recognition-hero { min-height: auto; padding-block: 4.25rem 5.25rem; }
 		.recognition-hero__topography { inset: auto -42vw 2vh -34vw; width: 168vw; height: 22rem; opacity: .46; }
 		.decision-ledger div { grid-template-columns: 1fr; gap: .35rem; }
-		.signal-grid, .problem-grid, .work-grid, .cost-grid { grid-template-columns: 1fr; }
-		.value-ledger article { grid-template-columns: 1fr; gap: .4rem; }
+		.problem-grid { grid-template-columns: 1fr; }
+		.mission-notes article { grid-template-columns: 1fr; gap: .4rem; }
 		.founder-card { grid-template-columns: 1fr; }
 	}
 </style>

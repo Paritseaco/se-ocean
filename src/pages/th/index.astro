@@ -1,24 +1,25 @@
 ---
 import { getEmDashCollection } from "emdash";
 import HomePage from "../../components/HomePage.astro";
+import { getAllArticles } from "../../lib/articles";
 import { byOrder, isPublicContent } from "../../lib/cms-content";
 
 const lang = "th";
 const [
 	{ entries: rawProblems, cacheHint },
-	{ entries: rawGates },
 	{ entries: rawFormats },
 	{ entries: rawCases },
+	{ articles, cacheHint: articleCacheHint },
 ] = await Promise.all([
 	getEmDashCollection("problem_patterns", { status: "published", limit: 100, orderBy: { order: "asc" } }),
-	getEmDashCollection("decision_gates", { status: "published", limit: 100, orderBy: { order: "asc" } }),
 	getEmDashCollection("work_formats", { status: "published", limit: 100, orderBy: { order: "asc" } }),
 	getEmDashCollection("case_studies", { status: "published", limit: 10, orderBy: { order: "asc" } }),
+	getAllArticles(lang),
 ]);
 Astro.cache.set(cacheHint);
+Astro.cache.set(articleCacheHint);
 const problems = rawProblems.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
-const gates = rawGates.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 const formats = rawFormats.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 ---
-<HomePage lang={lang} problems={problems} gates={gates} formats={formats} caseStudies={caseStudies} />
+<HomePage lang={lang} problems={problems} formats={formats} caseStudies={caseStudies} articles={articles} />

@@ -92,8 +92,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["Every change has a cost. The wrong decision costs more.", "Cost of wrong decisions", "What buyers actually buy", "/decision-risk-self-assessment", "/apply"]],
-		["/th", ["ทุกการเปลี่ยนแปลงมีต้นทุน", "สิ่งที่ลูกค้าซื้อจริง", "Cost of wrong decisions", "/th/problems", "/th/apply"]],
+		["/", ["We help leaders understand what is really happening before they commit to change.", "The site begins by helping visitors organize uncertainty", "The work is buyable, but it is not presented as a catalog.", "Latest thinking", "/problems", "/apply"]],
+		["/th", ["ช่วยผู้นำเห็นภาพจริงก่อนลงการเปลี่ยนแปลงที่มีต้นทุนสูง", "เว็บนี้ไม่เริ่มจากการขายบริการ", "งานที่ซื้อได้ยังชัด", "Latest thinking", "/th/problems", "/th/apply"]],
 		["/problems", ["Start with what you are seeing", "Problems That Deserve A Decision Pause"]],
 		["/th/problems", ["เริ่มจากสิ่งที่คุณกำลังเห็น", "Decision Gates"]],
 		["/problems/same-problems-return", ["The Same Problems Keep Returning", "Decision Gate", "Boundary of this page"]],

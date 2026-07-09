@@ -1,6 +1,6 @@
 # SE Ocean Quiet Decision Topography UI/UX Plan
 
-Status: Phase 1 active
+Status: Phase 2 verified and deployed
 Date: 9 July 2026
 Reference direction: `https://www.governance.ai/`
 
@@ -104,6 +104,13 @@ Acceptance criteria:
 - fewer isolated card grids;
 - no service-catalog drift;
 - English and Thai homepages remain aligned.
+
+Implementation notes:
+
+- hero copy now states the institutional mission more directly;
+- repeated persuasion blocks have been collapsed into orientation, pattern recognition, philosophy, work model, evidence, and latest thinking sections;
+- English and Thai homepages now pass article data into the homepage for a publication-style thinking block;
+- work-format links remain visible, but the page presents them as responsible entry points rather than a service catalog.
 
 ### Phase 3: Global Navigation And Layout System
 
