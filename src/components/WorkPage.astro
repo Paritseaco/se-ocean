@@ -1,17 +1,356 @@
 ---
 import Base from "../layouts/Base.astro";
 import type { PracticeLang } from "../data/practices";
-interface Props { lang?: PracticeLang }
-const { lang = "en" } = Astro.props; const th = lang === "th"; const prefix = th ? "/th" : "";
-const work = [
-	{ id:"agensea", number:"01", title:"AgenSea", label:"Prototype", body: th ? "Prototype สำหรับ structural transparency ใน agency-client systems ออกแบบ product problem, assessment states, trust surfaces, data structures, user flows, governance rules และ platform architecture โดยไม่ลด legitimacy ให้เหลือ star rating" : "A structural-transparency prototype for agency-client systems. The work defines the product problem, assessment states, trust surfaces, data structures, user flows, governance rules, and platform architecture without reducing legitimacy to a star rating." },
-	{ id:"farm-fun", number:"02", title:"Farm Fun Village Organic", label: th ? "Strategic advisory" : "Strategic advisory", body: th ? "งานที่ปรึกษาเชื่อม agritech, food, wellness, consumer products, digital transformation, business-model development, commercialization, automation และ operating-system design" : "Advisory connecting agritech, food, wellness, consumer products, digital transformation, business-model development, commercialization, automation, and operating-system design." },
-	{ id:"search", number:"03", title:"Search & Growth Systems", label: th ? "Selected experience" : "Selected experience", body: th ? "ประสบการณ์ enterprise และ independent ใน technical SEO, information architecture, search intent, content systems, conversion, customer acquisition และ AI-mediated discovery" : "Enterprise and independent experience across technical SEO, information architecture, search intent, content systems, conversion, customer acquisition, and AI-mediated discovery." },
-];
+import OperatingCurrents from "./visual/OperatingCurrents.astro";
+
+interface Props {
+	lang?: PracticeLang;
+}
+
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const proofItems = th
+	? [
+		{
+			id: "agensea",
+			number: "01",
+			title: "AgenSea",
+			label: "Prototype",
+			body: "ต้นแบบด้าน structural transparency สำหรับระบบ agency-client ที่ออกแบบทั้งโจทย์ผลิตภัณฑ์ trust surface, data structure, user flow, governance rule และ platform architecture โดยไม่ลดความน่าเชื่อถือให้เหลือแค่ star rating",
+			shift: "จาก marketplace ที่จัดอันดับคนขาย ไปสู่ระบบที่ทำให้โครงสร้างความรับผิดชอบมองเห็นได้",
+		},
+		{
+			id: "farm-fun",
+			number: "02",
+			title: "Farm Fun Village Organic",
+			label: "Strategic advisory",
+			body: "งานที่ปรึกษาที่เชื่อม agritech, food, wellness, consumer product, digital transformation, business model, commercialization, automation และ operating-system design ให้เป็นภาพเดียวกัน",
+			shift: "จากไอเดียหลายทิศทาง ไปสู่การอ่านว่าระบบธุรกิจควรเดินด้วยตรรกะใด",
+		},
+		{
+			id: "search",
+			number: "03",
+			title: "Search & Growth Systems",
+			label: "Selected experience",
+			body: "ประสบการณ์ enterprise และ independent ใน technical SEO, information architecture, search intent, content systems, conversion, customer acquisition และ AI-mediated discovery",
+			shift: "จาก traffic tactic แยกชิ้น ไปสู่ discovery system ที่เชื่อม product, content และตลาด",
+		},
+	]
+	: [
+		{
+			id: "agensea",
+			number: "01",
+			title: "AgenSea",
+			label: "Prototype",
+			body: "A structural-transparency prototype for agency-client systems. The work defines the product problem, trust surfaces, data structures, user flows, governance rules, and platform architecture without reducing legitimacy to a star rating.",
+			shift: "From a vendor-ranking marketplace to a system where responsibility becomes visible.",
+		},
+		{
+			id: "farm-fun",
+			number: "02",
+			title: "Farm Fun Village Organic",
+			label: "Strategic advisory",
+			body: "Advisory connecting agritech, food, wellness, consumer products, digital transformation, business-model development, commercialization, automation, and operating-system design.",
+			shift: "From many promising directions to a clearer read of how the business system should move.",
+		},
+		{
+			id: "search",
+			number: "03",
+			title: "Search & Growth Systems",
+			label: "Selected experience",
+			body: "Enterprise and independent experience across technical SEO, information architecture, search intent, content systems, conversion, customer acquisition, and AI-mediated discovery.",
+			shift: "From isolated traffic tactics to discovery systems that connect product, content, and markets.",
+		},
+	];
+
+const readingFrame = th
+	? [
+		["ไม่ใช่ portfolio โชว์โลโก้", "หลายชิ้นยังอยู่ในฐานะ prototype หรือ advisory จึงต้องอ่านผ่าน judgment ที่เกิดขึ้น ไม่ใช่ตัวเลขที่อวดเกินจริง"],
+		["สิ่งที่ควรมอง", "ดูว่า SE Ocean อ่านระบบอย่างไร แยกสมมติฐานอย่างไร และทำให้ขอบเขตของการตัดสินใจชัดขึ้นตรงไหน"],
+		["สิ่งที่ไม่ควรสรุป", "อย่าสรุปว่างานทั้งหมดเป็น service package เดียวกัน หรือต้องจบด้วย implementation แบบเดียวกัน"],
+	]
+	: [
+		["Not a logo wall", "Several examples are prototypes or advisory work, so they should be read through judgment created, not inflated outcome metrics."],
+		["What to inspect", "Look at how SE Ocean reads the system, separates assumptions, and clarifies the boundary of a decision."],
+		["What not to infer", "Do not assume every example is the same service package or must end in the same implementation path."],
+	];
 ---
-<Base lang={lang} title={th ? "ผลงานที่เลือก" : "Selected Work"} description={th ? "Prototype, advisory และประสบการณ์เชิงระบบที่เป็นฐานของงาน SE Ocean" : "Prototypes, advisory, and systems experience informing SE Ocean's work."}>
-<section class="work-hero section"><div class="container"><h1>{th ? <>งานที่แสดงให้เห็น<br />วิธีคิด ไม่ใช่ตัวเลขที่แต่งขึ้น</> : <>Work that demonstrates<br />the method, not invented proof.</>}</h1><p>{th ? "ในช่วงสร้าง category ใหม่ SE Ocean แยก prototype, advisory และ client outcomes ออกจากกันอย่างชัดเจน" : "As the practice builds a new category, SE Ocean distinguishes prototypes, advisory, and verified client outcomes explicitly."}</p></div></section>
-{work.map((item) => <section class="work-item section" id={item.id}><div class="container work-grid"><span>{item.number}</span><div><p class="eyebrow">{item.label}</p><h2>{item.title}</h2></div><p>{item.body}</p></div></section>)}
-<section class="work-cta section"><div class="container"><h2>{th ? "มีระบบที่ต้องถูกมองให้ชัดก่อนสร้างหรือไม่" : "Does a system need to be seen clearly before it is built?"}</h2><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "ส่งบริบท" : "Apply"}</a></div></section>
+
+<Base
+	lang={lang}
+	title={th ? "งานที่เลือก" : "Selected Work"}
+	description={th ? "ต้นแบบ งานที่ปรึกษา และประสบการณ์เชิงระบบที่เป็นฐานของงาน SE Ocean" : "Prototypes, advisory, and systems experience informing SE Ocean's work."}
+>
+	<section class="work-hero section">
+		<OperatingCurrents class="work-hero__currents" />
+		<div class="container work-hero__grid">
+			<div>
+				<p class="eyebrow">{th ? "Selected work" : "Selected work"}</p>
+				<h1>{th ? "ดูงานผ่านวิธีอ่านระบบ ไม่ใช่ผ่านหลักฐานที่แต่งให้ใหญ่เกินจริง" : "Read the work through the way the system was understood."}</h1>
+				<p>{th ? "SE Ocean ยังสร้าง category ของตัวเองอยู่ จึงแยก prototype, advisory contribution และ verified outcome ออกจากกันชัดเจน เพื่อให้ความน่าเชื่อถือมาจากขอบเขต ไม่ใช่การเล่าเกินจริง" : "SE Ocean is still building its category, so prototypes, advisory contribution, and verified outcomes are kept distinct. Trust should come from boundaries, not overclaiming."}</p>
+			</div>
+			<aside class="work-hero__note">
+				<span>{th ? "วิธีอ่านหน้านี้" : "How to read this page"}</span>
+				<strong>{th ? "หลักฐานของ SE Ocean คือ judgment ที่ชัดขึ้น" : "The evidence is sharper judgment."}</strong>
+				<p>{th ? "บางงานเป็นต้นแบบ บางงานเป็น advisory บางงานเป็นประสบการณ์ที่หล่อหลอมวิธีคิด สิ่งที่ต้องดูคือการเปลี่ยนภาพของปัญหา" : "Some work is prototype, some is advisory, and some is experience that shaped the method. The important signal is how the problem frame changed."}</p>
+			</aside>
+		</div>
+	</section>
+
+	<section class="reading-frame section">
+		<div class="container reading-grid">
+			{readingFrame.map(([title, body], index) => (
+				<article>
+					<span>{String(index + 1).padStart(2, "0")}</span>
+					<h2>{title}</h2>
+					<p>{body}</p>
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="work-atlas section">
+		<div class="container">
+			<div class="atlas-head">
+				<p class="eyebrow">{th ? "Structural atlas" : "Structural atlas"}</p>
+				<h2>{th ? "แต่ละงานแสดงวิธีแปลงความคลุมเครือให้เป็นโครงสร้างที่ตัดสินใจต่อได้" : "Each work sample shows ambiguity becoming a structure that can be judged."}</h2>
+			</div>
+			<div class="work-rows">
+				{proofItems.map((item) => (
+					<article id={item.id} class="work-row">
+						<span class="work-row__number">{item.number}</span>
+						<div>
+							<p class="eyebrow">{item.label}</p>
+							<h3>{item.title}</h3>
+						</div>
+						<p>{item.body}</p>
+						<aside>
+							<span>{th ? "การเปลี่ยนมุมอ่าน" : "Frame shift"}</span>
+							<strong>{item.shift}</strong>
+						</aside>
+					</article>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="work-cta section">
+		<div class="container work-cta__grid">
+			<div>
+				<p class="eyebrow">{th ? "Next decision" : "Next decision"}</p>
+				<h2>{th ? "ถ้าระบบของคุณต้องถูกมองให้ชัดก่อนสร้างหรือเปลี่ยน" : "If your system needs to be seen clearly before it is built or changed"}</h2>
+			</div>
+			<div>
+				<p>{th ? "เริ่มจากการเล่าบริบทจริง ไม่ใช่เลือกแพ็กเกจจากหน้าเว็บ SE Ocean จะประเมินว่าโจทย์ควรเริ่มจาก Reality Mapping, Systems Architecture, Implementation Stewardship หรือควรถูกส่งต่อทางอื่น" : "Start by sharing the real context, not by selecting a package from a page. SE Ocean will assess whether the work should begin with Reality Mapping, Systems Architecture, Implementation Stewardship, or a different path."}</p>
+				<a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าบริบท" : "Share your context"}</a>
+			</div>
+		</div>
+	</section>
 </Base>
-<style>.work-hero{padding-block:5rem;border-bottom:1px solid var(--line)}.work-hero h1{max-width:54rem;font-size:3.25rem;line-height:1.08}.work-hero p{max-width:44rem;margin-top:1.5rem;color:var(--ink-2);font-size:1.05rem}.work-item{border-bottom:1px solid var(--line)}.work-item:nth-child(odd){background:var(--paper-2)}.work-grid{display:grid;grid-template-columns:3rem .8fr 1.2fr;gap:2rem;align-items:start}.work-grid>span{color:var(--accent-indigo);font-family:var(--font-mono);font-size:.72rem}.work-grid h2{font-size:2.25rem}.work-grid>p{color:var(--ink-2);font-size:1.02rem}.work-cta h2{max-width:48rem;font-size:2.6rem;margin-bottom:2rem}@media(max-width:850px){.work-grid{grid-template-columns:2rem 1fr}.work-grid>p{grid-column:2}}</style>
+
+<style>
+	.work-hero {
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		border-bottom: 1px solid var(--line-on-dark);
+		background:
+			radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--accent-indigo) 28%, transparent), transparent 30rem),
+			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
+		color: var(--topography-mist);
+	}
+
+	:global(.work-hero__currents) {
+		position: absolute;
+		inset: auto -14vw -4rem -10vw;
+		z-index: -1;
+		width: 128vw;
+		height: 24rem;
+		color: var(--topography-dot);
+		opacity: 0.34;
+		pointer-events: none;
+	}
+
+	.work-hero__grid,
+	.work-cta__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.12fr) minmax(18rem, 0.88fr);
+		gap: clamp(2rem, 6vw, 5rem);
+		align-items: end;
+	}
+
+	.work-hero .eyebrow {
+		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+	}
+
+	.work-hero h1 {
+		max-width: 16ch;
+		color: inherit;
+		font-size: clamp(2.45rem, 5.4vw, 4.45rem);
+		line-height: 1.04;
+		text-wrap: balance;
+	}
+
+	.work-hero p:not(.eyebrow) {
+		max-width: 50rem;
+		margin-top: 1.35rem;
+		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
+		font-size: 1.08rem;
+		line-height: 1.75;
+	}
+
+	.work-hero__note {
+		border-left: 1px solid color-mix(in srgb, var(--topography-mist) 34%, transparent);
+		padding-left: 1.25rem;
+	}
+
+	.work-hero__note span,
+	.work-row aside span {
+		color: var(--accent-amber-on-dark);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.work-hero__note strong {
+		display: block;
+		margin-top: 0.7rem;
+		color: var(--topography-mist);
+		font-size: 1.4rem;
+		line-height: 1.25;
+	}
+
+	.reading-frame {
+		border-bottom: 1px solid var(--line);
+		background: var(--paper-2);
+	}
+
+	.reading-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.reading-grid article {
+		background: var(--paper);
+		padding: clamp(1.1rem, 2.5vw, 1.35rem);
+	}
+
+	.reading-grid span,
+	.work-row__number {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+	}
+
+	.reading-grid h2 {
+		margin-top: 1.1rem;
+		font-size: clamp(1.22rem, 2vw, 1.55rem);
+		line-height: 1.16;
+	}
+
+	.reading-grid p {
+		margin-top: 0.8rem;
+		color: var(--ink-2);
+		font-size: 0.96rem;
+		line-height: 1.7;
+	}
+
+	.atlas-head {
+		display: grid;
+		grid-template-columns: 0.82fr 1.18fr;
+		gap: clamp(2rem, 6vw, 5rem);
+		margin-bottom: 2rem;
+	}
+
+	.atlas-head h2,
+	.work-cta h2 {
+		max-width: 48rem;
+		font-size: clamp(2rem, 3vw, 2.85rem);
+		line-height: 1.1;
+	}
+
+	.work-rows {
+		display: grid;
+		gap: 1px;
+		border-block: 1px solid var(--line);
+		background: var(--line);
+	}
+
+	.work-row {
+		display: grid;
+		grid-template-columns: 3.25rem minmax(12rem, 0.32fr) minmax(0, 1fr) minmax(16rem, 0.36fr);
+		gap: clamp(1rem, 3vw, 2rem);
+		align-items: start;
+		background: color-mix(in srgb, var(--paper) 91%, var(--paper-pure));
+		padding: clamp(1.2rem, 2.6vw, 1.6rem) 0;
+	}
+
+	.work-row h3 {
+		font-size: clamp(1.35rem, 3vw, 2rem);
+		line-height: 1.08;
+	}
+
+	.work-row > p {
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
+	.work-row aside {
+		border-left: 1px solid var(--line);
+		padding-left: 1rem;
+	}
+
+	.work-row aside span {
+		color: var(--accent-amber-readable);
+	}
+
+	.work-row aside strong {
+		display: block;
+		margin-top: 0.6rem;
+		color: var(--ink-1);
+		font-size: 0.98rem;
+		font-weight: 500;
+		line-height: 1.55;
+	}
+
+	.work-cta {
+		border-top: 1px solid var(--line);
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 38%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			var(--paper);
+	}
+
+	.work-cta p {
+		max-width: 44rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+	}
+
+	.work-cta .btn {
+		margin-top: 1.5rem;
+	}
+
+	@media (max-width: 950px) {
+		.work-hero__grid,
+		.work-cta__grid,
+		.atlas-head,
+		.reading-grid,
+		.work-row {
+			grid-template-columns: 1fr;
+		}
+
+		.work-row {
+			padding-inline: 1rem;
+		}
+
+		.work-row aside {
+			border-left: 0;
+			border-top: 1px solid var(--line);
+			padding: 1rem 0 0;
+		}
+	}
+</style>

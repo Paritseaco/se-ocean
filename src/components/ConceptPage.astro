@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 import type { DecisionLang, DecisionPage } from "../data/decision-architecture";
 import { BoundaryNote, Breadcrumbs, Button, Card, SectionHeader } from "./primitives";
 import { JourneyTimeline, NextDecision } from "./ux";
+import DecisionTopography from "./visual/DecisionTopography.astro";
 
 interface Props {
 	lang?: DecisionLang;
@@ -29,6 +30,7 @@ const structuredData = {
 
 <Base lang={lang} title={t(page.title)} description={t(page.description)} structuredData={structuredData}>
 	<section class:list={["concept-hero", "section", `is-${concept}`]}>
+		<DecisionTopography class="concept-hero__field" variant="section" />
 		<div class="container concept-hero__grid">
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
@@ -126,8 +128,30 @@ const structuredData = {
 
 <style>
 	.concept-hero {
-		border-bottom: 1px solid var(--line);
+		position: relative;
+		isolation: isolate;
+		overflow: clip;
+		border-bottom: 1px solid var(--line-on-dark);
 		padding-block: 5rem;
+		background:
+			radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--accent-indigo) 26%, transparent), transparent 28rem),
+			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
+		color: var(--topography-mist);
+	}
+
+	:global(.concept-hero__field) {
+		position: absolute;
+		inset: auto -24vw -8rem -14vw;
+		z-index: -1;
+		width: 140vw;
+		height: 22rem;
+		color: var(--topography-dot);
+		opacity: 0.34;
+		pointer-events: none;
+	}
+
+	:global(.concept-hero__field) :global(.decision-topography circle) {
+		fill: currentColor;
 	}
 
 	.concept-hero__grid,
@@ -141,6 +165,7 @@ const structuredData = {
 	.concept-hero h1 {
 		max-width: 18ch;
 		margin-top: 1rem;
+		color: inherit;
 		font-size: clamp(2.4rem, 5vw, 4.35rem);
 		line-height: 1.04;
 	}
@@ -148,9 +173,18 @@ const structuredData = {
 	.concept-hero p:not(.eyebrow) {
 		max-width: 50rem;
 		margin-top: 1.35rem;
-		color: var(--ink-2);
+		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
 		font-size: 1.08rem;
 		line-height: 1.75;
+	}
+
+	.concept-hero .eyebrow {
+		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+	}
+
+	.concept-hero :global(.breadcrumbs),
+	.concept-hero :global(.breadcrumbs a) {
+		color: color-mix(in srgb, var(--topography-mist) 68%, transparent);
 	}
 
 	.hero-actions {
@@ -161,7 +195,7 @@ const structuredData = {
 	}
 
 	.decision-state {
-		border-top: 1px solid var(--ink-2);
+		border-top: 1px solid color-mix(in srgb, var(--topography-mist) 34%, transparent);
 		padding-top: 1rem;
 	}
 
@@ -175,7 +209,7 @@ const structuredData = {
 
 	.decision-state p {
 		margin-top: 0.8rem;
-		color: var(--ink-2);
+		color: color-mix(in srgb, var(--topography-mist) 72%, transparent);
 		line-height: 1.7;
 	}
 

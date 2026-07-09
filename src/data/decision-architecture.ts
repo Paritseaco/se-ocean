@@ -591,11 +591,11 @@ export const standalonePages: Record<string, DecisionPage> = {
 		kicker: { en: "Evidence without hype", th: "หลักฐานโดยไม่โฆษณาเกินจริง" },
 		headline: {
 			en: "Work should show what decision became clearer, not invent proof.",
-			th: "ผลงานควรแสดงว่าการตัดสินใจใดชัดขึ้น ไม่ใช่สร้างหลักฐานที่เกินจริง",
+			th: "งานของเราคือช่วยให้คนตัดสินใจได้ดีขึ้น ไม่ใช่การเป็นผู้ตัดสินใจแทน",
 		},
 		lede: {
 			en: "SE Ocean separates prototypes, advisory contribution, and verified client outcomes. The useful question is what risk was reduced and what judgment improved.",
-			th: "SE Ocean แยกต้นแบบ บทบาทที่ปรึกษา และผลลัพธ์ที่ยืนยันได้ออกจากกัน คำถามสำคัญคือความเสี่ยงใดลดลง และ judgment ใดดีขึ้น",
+			th: "SE Ocean แยกต้นแบบ บทบาทที่ปรึกษา และผลลัพธ์ที่ยืนยันได้ออกจากกัน คำถามสำคัญคือความเสี่ยงใดลดลง และการตัดสินใจของคนในองค์กรชัดขึ้นอย่างไร",
 		},
 		decisionState: {
 			en: "The visitor is deciding whether this way of thinking is credible.",

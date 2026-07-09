@@ -988,19 +988,20 @@ const structuredData = {
 	.work-format-hero {
 		position: relative;
 		overflow: clip;
-		border-bottom: 1px solid var(--line);
+		border-bottom: 1px solid var(--line-on-dark);
 		padding-block: 5rem;
 		background:
-			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 40%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
-			linear-gradient(180deg, color-mix(in srgb, var(--line-soft) 36%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
-			linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 86%, var(--paper-2)) 100%);
+			radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--accent-indigo) 26%, transparent), transparent 30rem),
+			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
+		color: var(--topography-mist);
 	}
 
-	.work-format-hero__currents {
+	:global(.work-format-hero__currents) {
 		position: absolute;
 		inset: auto -18vw -4rem -10vw;
 		width: 132vw;
 		height: 20rem;
+		color: var(--topography-dot);
 		opacity: 0.34;
 		pointer-events: none;
 	}
@@ -1027,9 +1028,17 @@ const structuredData = {
 		max-width: 100%;
 	}
 
+	.work-format-hero__grid > *,
+	.commercial-panel,
+	.commercial-panel :global(.pricing-visibility),
+	.commercial-facts {
+		min-width: 0;
+	}
+
 	.work-format-hero h1 {
 		max-width: 18ch;
 		margin-top: 1rem;
+		color: inherit;
 		font-size: clamp(2.4rem, 5vw, 4.35rem);
 		line-height: 1.04;
 		text-wrap: balance;
@@ -1038,9 +1047,18 @@ const structuredData = {
 	.work-format-hero p:not(.eyebrow) {
 		max-width: 50rem;
 		margin-top: 1.35rem;
-		color: var(--ink-2);
+		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
 		font-size: 1.08rem;
 		line-height: 1.75;
+	}
+
+	.work-format-hero .eyebrow {
+		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+	}
+
+	.work-format-hero :global(.breadcrumbs),
+	.work-format-hero :global(.breadcrumbs a) {
+		color: color-mix(in srgb, var(--topography-mist) 68%, transparent);
 	}
 
 	.commercial-panel {
@@ -1049,16 +1067,17 @@ const structuredData = {
 	}
 
 	.commercial-panel {
-		border: 1px solid var(--line);
-		border-top-color: var(--ink-2);
-		background: color-mix(in srgb, var(--paper) 78%, var(--paper-pure));
+		border: 1px solid color-mix(in srgb, var(--topography-mist) 22%, transparent);
+		border-top-color: color-mix(in srgb, var(--topography-mist) 44%, transparent);
+		background: color-mix(in srgb, var(--topography-depth-soft) 70%, transparent);
 		padding: 1rem;
-		box-shadow: 0 24px 70px -58px rgba(24, 32, 31, 0.42);
+		box-shadow: 0 24px 70px -58px rgba(0, 0, 0, 0.74);
+		backdrop-filter: blur(12px);
 	}
 
 	.commercial-panel :global(.pricing-visibility) {
 		border-radius: var(--radius-md);
-		background: color-mix(in srgb, var(--paper) 82%, var(--paper-pure));
+		background: color-mix(in srgb, var(--paper) 94%, var(--paper-pure));
 		box-shadow: none;
 	}
 
@@ -1066,6 +1085,7 @@ const structuredData = {
 		margin: 0;
 		color: var(--ink-2);
 		line-height: 1.7;
+		overflow-wrap: anywhere;
 	}
 
 	.commercial-facts {
@@ -1096,6 +1116,7 @@ const structuredData = {
 		color: var(--ink-2);
 		font-size: 0.94rem;
 		line-height: 1.6;
+		overflow-wrap: anywhere;
 	}
 
 	.decision-brief {

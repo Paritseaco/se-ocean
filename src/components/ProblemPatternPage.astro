@@ -288,22 +288,25 @@ const structuredData = {
 	.problem-hero {
 		position: relative;
 		overflow: clip;
-		border-bottom: 1px solid var(--line);
+		border-bottom: 1px solid var(--line-on-dark);
 		padding-block: 4.5rem;
-		background: color-mix(in srgb, var(--paper) 88%, var(--paper-2));
+		background:
+			radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--accent-indigo) 26%, transparent), transparent 30rem),
+			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
+		color: var(--topography-mist);
 	}
 
-	.problem-hero__field {
+	:global(.problem-hero__field) {
 		position: absolute;
 		inset: auto -24vw -8rem -12vw;
 		width: 132vw;
 		height: 18rem;
-		color: var(--accent-indigo-deep);
-		opacity: 0.18;
+		color: var(--topography-dot);
+		opacity: 0.32;
 		pointer-events: none;
 	}
 
-	.problem-hero__field :global(.decision-topography circle) {
+	:global(.problem-hero__field) :global(.decision-topography circle) {
 		fill: currentColor;
 	}
 
@@ -320,6 +323,7 @@ const structuredData = {
 	.problem-hero h1 {
 		max-width: 18ch;
 		margin-top: 1rem;
+		color: inherit;
 		font-size: clamp(2.35rem, 5vw, 4.25rem);
 		line-height: 1.04;
 	}
@@ -327,13 +331,13 @@ const structuredData = {
 	.problem-hero p:not(.eyebrow) {
 		max-width: 52rem;
 		margin-top: 1.3rem;
-		color: var(--ink-2);
+		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
 		font-size: clamp(1.02rem, 2vw, 1.12rem);
 		line-height: 1.75;
 	}
 
 	.decision-state {
-		border-top: 1px solid var(--ink-2);
+		border-top: 1px solid color-mix(in srgb, var(--topography-mist) 34%, transparent);
 		padding-top: 1rem;
 	}
 
@@ -346,8 +350,17 @@ const structuredData = {
 
 	.decision-state p {
 		margin-top: 0.8rem;
-		color: var(--ink-2);
+		color: color-mix(in srgb, var(--topography-mist) 72%, transparent);
 		line-height: 1.7;
+	}
+
+	.problem-hero .eyebrow {
+		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+	}
+
+	.problem-hero :global(.breadcrumbs),
+	.problem-hero :global(.breadcrumbs a) {
+		color: color-mix(in srgb, var(--topography-mist) 68%, transparent);
 	}
 
 	.problem-main {

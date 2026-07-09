@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { Image } from "astro:assets";
 import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
-import { BoundaryNote, Card, SectionHeader } from "./primitives";
+import { BoundaryNote, Card, PageHero, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import type { PracticeLang } from "../data/practices";
 
@@ -18,19 +18,23 @@ const prefix = th ? "/th" : "";
 	title={th ? "เกี่ยวกับ SE Ocean" : "About SE Ocean"}
 	description={th ? "SE Ocean เป็น independent organizational decision practice ที่ช่วยองค์กรสร้างความจริงร่วมก่อนการเปลี่ยนแปลงสำคัญ" : "SE Ocean is an independent organizational decision practice helping organizations create shared reality before significant change."}
 >
-	<section class="about-hero section">
-		<div class="container about-hero-grid">
-			<div>
-				<p class="eyebrow">{th ? "Practice identity" : "Practice identity"}</p>
-				<h1>{th ? "SE Ocean ช่วยองค์กรตัดสินใจด้วยความเข้าใจจริง ก่อนเริ่มเปลี่ยนแปลง" : "SE Ocean helps organizations judge reality before significant change begins."}</h1>
-				<p>{th ? "งานของ SE Ocean อยู่ตรงช่วงที่องค์กรเห็นแรงเสียดทานซ้ำ ๆ แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน เราช่วยสร้าง shared organizational reality, ปกป้อง organizational integrity และทำให้การตัดสินใจสำคัญไม่เริ่มจากสมมติฐานที่ผิด" : "SE Ocean works when an organization sees recurring friction but is not yet confident where the real cause lives. The practice creates shared organizational reality, protects organizational integrity, and helps major decisions avoid starting from the wrong assumption."}</p>
-			</div>
+	<PageHero
+		eyebrow={th ? "Practice identity" : "Practice identity"}
+		title={th ? "SE Ocean ช่วยองค์กรอ่านความจริง ก่อนเริ่มการเปลี่ยนแปลงสำคัญ" : "SE Ocean helps organizations judge reality before significant change begins."}
+		lede={th ? "งานของ SE Ocean อยู่ตรงช่วงที่องค์กรเห็นแรงเสียดทานซ้ำ ๆ แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน เราช่วยสร้างภาพจริงร่วมกัน ปกป้องความสอดคล้องขององค์กร และทำให้การตัดสินใจสำคัญไม่เริ่มจากสมมติฐานที่ผิด" : "SE Ocean works when an organization sees recurring friction but is not yet confident where the real cause lives. The practice creates shared organizational reality, protects organizational integrity, and helps major decisions avoid starting from the wrong assumption."}
+		kicker={th ? "ไม่แทนอำนาจผู้นำ ไม่ขายคำตอบเร็วเกินบริบท คุณค่าคือ judgment ที่ดีขึ้น" : "Does not replace leadership authority. Does not sell answers before context. The value is better judgment."}
+		tone="dark"
+		showField
+	/>
+
+	<section class="identity-boundary section">
+		<div class="container">
 			<BoundaryNote
 				title={th ? "ขอบเขตของความรับผิดชอบ" : "Responsibility boundary"}
 				items={[
 					th ? "SE Ocean ไม่แทนที่อำนาจตัดสินใจของผู้นำ" : "SE Ocean does not replace leadership authority.",
-					th ? "เราไม่ขาย implementation ทั่วไป, coaching คลุมเครือ หรือคำตอบเร็วเกินบริบท" : "We do not sell generic implementation, vague coaching, or answers before context.",
-					th ? "คุณค่าคือ better organizational judgment ไม่ใช่รายงานที่เพิ่มขึ้น" : "The value is better organizational judgment, not more reports.",
+					th ? "เราไม่ขาย implementation ทั่วไป coaching คลุมเครือ หรือคำตอบเร็วเกินบริบท" : "We do not sell generic implementation, vague coaching, or answers before context.",
+					th ? "คุณค่าคือการตัดสินใจขององค์กรที่ดีขึ้น ไม่ใช่รายงานที่เพิ่มขึ้น" : "The value is better organizational judgment, not more reports.",
 				]}
 			/>
 		</div>
@@ -98,12 +102,12 @@ const prefix = th ? "/th" : "";
 </Base>
 
 <style>
-	.about-hero {
+	.identity-boundary {
 		border-bottom: 1px solid var(--line);
-		padding-block: 5rem;
+		background: var(--paper-2);
+		padding-block: 2rem;
 	}
 
-	.about-hero-grid,
 	.split,
 	.founder-grid {
 		display: grid;
@@ -112,13 +116,6 @@ const prefix = th ? "/th" : "";
 		align-items: start;
 	}
 
-	.about-hero h1 {
-		max-width: 18ch;
-		font-size: clamp(2.4rem, 5vw, 4.35rem);
-		line-height: 1.04;
-	}
-
-	.about-hero p:not(.eyebrow),
 	.founder-grid p {
 		max-width: 52rem;
 		margin-top: 1.35rem;
@@ -179,7 +176,6 @@ const prefix = th ? "/th" : "";
 	}
 
 	@media (max-width: 900px) {
-		.about-hero-grid,
 		.split,
 		.founder-grid {
 			grid-template-columns: 1fr;

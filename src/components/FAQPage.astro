@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BoundaryNote, Card } from "./primitives";
+import { BoundaryNote, Card, PageHero } from "./primitives";
 import { FAQBlock, NextDecision } from "./ux";
 import { byOrder } from "../lib/cms-content";
 
@@ -42,13 +42,14 @@ const structuredData = {
 	description={isThai ? "คำถามเรื่อง fit, process, boundaries, pricing และขั้นตอนถัดไปของ SE Ocean" : "Questions about fit, process, boundaries, pricing, and next steps with SE Ocean."}
 	structuredData={structuredData}
 >
-	<section class="faq-hero section">
-		<div class="container">
-			<p class="eyebrow">{isThai ? "FAQ" : "FAQ"}</p>
-			<h1>{isThai ? "คำตอบควรช่วยให้ตัดสินใจดีขึ้น ไม่ใช่เร่งให้ติดต่อ" : "Answers should improve judgment, not rush contact."}</h1>
-			<p>{isThai ? "หน้านี้มีไว้เพื่อลดความไม่ชัดเจนเรื่อง fit, ขอบเขต และความคาดหวัง ก่อนคุณเล่าบริบทให้ SE Ocean" : "This page exists to reduce uncertainty about fit, boundaries, and expectations before you share context with SE Ocean."}</p>
-		</div>
-	</section>
+	<PageHero
+		eyebrow={isThai ? "FAQ" : "FAQ"}
+		title={isThai ? "คำตอบควรช่วยให้ตัดสินใจดีขึ้น ไม่ใช่เร่งให้ติดต่อ" : "Answers should improve judgment, not rush contact."}
+		lede={isThai ? "หน้านี้มีไว้เพื่อลดความไม่ชัดเจนเรื่อง fit ขอบเขต และความคาดหวัง ก่อนคุณเล่าบริบทให้ SE Ocean" : "This page exists to reduce uncertainty about fit, boundaries, and expectations before you share context with SE Ocean."}
+		kicker={isThai ? "อ่านเพื่อรู้ว่าเมื่อไรควรคุย เมื่อไรควรหยุด และอะไรยังเป็นความรับผิดชอบขององค์กร" : "Read to know when to talk, when to pause, and what remains the organization's responsibility."}
+		tone="dark"
+		showField
+	/>
 
 	<section class="faq-body section">
 		<div class="container faq-grid">
@@ -99,25 +100,6 @@ const structuredData = {
 </Base>
 
 <style>
-	.faq-hero {
-		border-bottom: 1px solid var(--line);
-		padding-block: 5rem;
-	}
-
-	.faq-hero h1 {
-		max-width: 20ch;
-		font-size: clamp(2.4rem, 5vw, 4.35rem);
-		line-height: 1.04;
-	}
-
-	.faq-hero p {
-		max-width: 50rem;
-		margin-top: 1.35rem;
-		color: var(--ink-2);
-		font-size: 1.08rem;
-		line-height: 1.75;
-	}
-
 	.faq-grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);

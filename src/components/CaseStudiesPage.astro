@@ -71,8 +71,10 @@ const structuredData = {
 	<PageHero
 		eyebrow={isThai ? "Evidence without hype" : "Evidence without hype"}
 		title={isThai ? "นี่ไม่ใช่ case study แบบอวดผลลัพธ์ แต่คือ Proof of Judgment" : "These are not outcome trophies. They are proof of judgment."}
-		lede={isThai ? "งานของ SE Ocean มักเกิดก่อนหรือระหว่างการตัดสินใจที่มีต้นทุนสูง จึงไม่ควรพิสูจน์ด้วยตัวเลขที่อ้างเกินจริง แต่ควรแสดงว่าสมมติฐานใดถูกทดสอบ ความเสี่ยงใดชัดขึ้น และการตัดสินใจใดปลอดภัยขึ้น" : "SE Ocean often works before or during expensive decisions, so evidence should not overclaim downstream outcomes. It should show which assumption was tested, what risk became visible, and what decision became safer."}
-		kicker={isThai ? "Structural Atlas: situation, assumption, risk, visibility, better decision" : "Structural Atlas: situation, assumption, risk, visibility, better decision"}
+		lede={isThai ? "งานของ SE Ocean มักเกิดก่อนหรือระหว่างการตัดสินใจที่มีต้นทุนสูง หลักฐานจึงควรแสดงว่าสมมติฐานใดถูกทดสอบ ความเสี่ยงใดชัดขึ้น และการตัดสินใจใดปลอดภัยขึ้น ไม่ใช่ตัวเลขที่กล่าวอ้างเกินจริง" : "SE Ocean often works before or during expensive decisions. Evidence should show which assumption was tested, what risk became visible, and what decision became safer, not inflated downstream metrics."}
+		kicker={isThai ? "Structural Atlas: สถานการณ์ สมมติฐาน ความเสี่ยง สิ่งที่ชัดขึ้น การตัดสินใจที่ดีขึ้น" : "Structural Atlas: situation, assumption, risk, visibility, better decision"}
+		tone="dark"
+		showField
 	/>
 
 	<section class="proof-frame section">
@@ -149,7 +151,9 @@ const structuredData = {
 <style>
 	.case-grid {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
 		margin-top: 2rem;
 	}
 
@@ -165,9 +169,8 @@ const structuredData = {
 	.case-card {
 		display: grid;
 		gap: 1.1rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-xl);
-		background: var(--paper-pure);
+		grid-template-columns: minmax(12rem, 0.34fr) minmax(0, 1fr);
+		background: color-mix(in srgb, var(--paper) 90%, var(--paper-pure));
 		padding: clamp(1.25rem, 3vw, 1.75rem);
 	}
 
@@ -182,6 +185,7 @@ const structuredData = {
 	.case-card h2 {
 		margin: 0;
 		font-size: clamp(1.45rem, 3vw, var(--text-h3));
+		line-height: 1.12;
 	}
 
 	.case-card h2 a {
@@ -217,15 +221,22 @@ const structuredData = {
 	}
 
 	.case-card__sections {
+		grid-column: 1 / -1;
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
 		gap: 1rem;
 	}
 
+	.case-card :global(.boundary-note) {
+		grid-column: 1 / -1;
+	}
+
 	.artifact-proof {
 		border-top: 1px solid var(--line);
 		border-bottom: 1px solid var(--line);
-		background: var(--paper-2);
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			var(--paper-2);
 	}
 
 	.artifact-grid {
@@ -272,6 +283,7 @@ const structuredData = {
 	}
 
 	@media (max-width: 1000px) {
+		.case-card,
 		.artifact-grid {
 			grid-template-columns: 1fr;
 			gap: 2rem;

@@ -10,16 +10,24 @@ const prefix = th ? "/th" : "";
 <Base lang={lang} title={th ? "บทความและมุมมอง" : "Insights"} description={th ? "บทวิเคราะห์ด้านระบบ การตัดสินใจ AI workflow search และ structural coherence" : "Analysis on decision systems, operating models, AI workflows, search, growth, and structural coherence."}>
 <PageHero
 	eyebrow={th ? "Insights" : "Insights"}
-	title={th ? "การมองให้ชัดก่อนสร้างคำตอบ" : "See the system clearly before prescribing an answer."}
-	lede={th ? "งานเขียนที่ใช้ตั้งชื่อแรงตึงเชิงโครงสร้างและทดสอบวิธีคิดกับสถานการณ์จริง" : "Writing that names structural tensions and tests the method against real operating situations."}
-	kicker={th ? "Publication archive for decision judgment, systems, AI workflow, search, and structural coherence" : "Publication archive for decision judgment, systems, AI workflow, search, and structural coherence"}
+	title={th ? "อ่านเพื่อเห็นระบบ ก่อนรีบสร้างคำตอบ" : "Read until the system becomes visible."}
+	lede={th ? "บทความของ SE Ocean มีไว้ตั้งชื่อแรงตึงที่มองเห็นยาก แยกอาการออกจากโครงสร้าง และทดสอบวิธีคิดกับสถานการณ์จริง" : "SE Ocean writing names hard-to-see structural tensions, separates symptoms from systems, and tests the method against real operating situations."}
+	kicker={th ? "คลังบทความด้าน decision judgment, systems, AI workflow, search และ structural coherence" : "Publication archive for decision judgment, systems, AI workflow, search, and structural coherence"}
+	tone="dark"
+	showField
 />
 <section class="articles section">
-	<div class="container">
+	<div class="container articles-grid">
+		<aside class="archive-note">
+			<span>{th ? "Reading path" : "Reading path"}</span>
+			<strong>{th ? "ไม่ต้องเริ่มจากบทความล่าสุด เริ่มจาก tension ที่ใกล้กับการตัดสินใจของคุณ" : "Start from the tension closest to your decision, not necessarily from the latest post."}</strong>
+			<p>{th ? "ถ้ายังไม่รู้ว่าจะอ่านอะไร ให้เริ่มจาก problem patterns หรือ search ก่อน" : "If you do not know what to read, begin with problem patterns or search."}</p>
+			<a href={`${prefix}/search`}>{th ? "ค้นหา" : "Search"} →</a>
+		</aside>
 		{articles.length === 0 ? (
 			<div class="empty-state">
-				<h2>{th ? "ยังไม่มีบทความภาษาไทย" : "English insights are in preparation."}</h2>
-				<p>{th ? "บทความที่เผยแพร่จะปรากฏที่นี่" : "Published English analysis will appear here."}</p>
+				<h2>{th ? "บทความภาษาไทยกำลังจัดลำดับใหม่" : "English insights are in preparation."}</h2>
+				<p>{th ? "เมื่อบทความพร้อมเผยแพร่ หน้านี้จะแสดงเป็น archive ที่อ่านตามเรื่องและสถานะการตัดสินใจได้ ไม่ใช่เพียงรายการข่าวล่าสุด" : "Published English analysis will appear here as an archive organized around judgment, systems, and decision context."}</p>
 			</div>
 		) : (
 			<ArchiveList
@@ -36,6 +44,58 @@ const prefix = th ? "/th" : "";
 </section>
 </Base>
 <style>
+	.articles {
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			var(--paper);
+	}
+
+	.articles-grid {
+		display: grid;
+		grid-template-columns: minmax(14rem, 0.32fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.archive-note {
+		position: sticky;
+		top: 6rem;
+		border-left: 1px solid var(--line);
+		padding-left: 1.1rem;
+	}
+
+	.archive-note span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	.archive-note strong {
+		display: block;
+		margin-top: 0.75rem;
+		color: var(--ink-1);
+		font-size: 1.08rem;
+		line-height: 1.42;
+	}
+
+	.archive-note p {
+		margin-top: 0.8rem;
+		color: var(--ink-2);
+		font-size: 0.94rem;
+		line-height: 1.68;
+	}
+
+	.archive-note a {
+		display: inline-block;
+		margin-top: 1rem;
+		color: var(--accent-indigo-deep);
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		text-decoration: none;
+		text-transform: uppercase;
+	}
+
 	.empty-state {
 		border: 1px solid var(--line);
 		background: var(--paper-2);
@@ -50,5 +110,15 @@ const prefix = th ? "/th" : "";
 	.empty-state p {
 		margin-top: 0.75rem;
 		color: var(--ink-2);
+	}
+
+	@media (max-width: 900px) {
+		.articles-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.archive-note {
+			position: static;
+		}
 	}
 </style>

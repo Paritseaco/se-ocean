@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BoundaryNote, Card, SectionHeader } from "./primitives";
+import { BoundaryNote, Card, PageHero, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import type { PracticeLang } from "../data/practices";
 
@@ -46,13 +46,17 @@ const priceArchitecture = th
 	title={th ? "Commercial Terms" : "Commercial Terms"}
 	description={th ? "ขอบเขตเชิงพาณิชย์ของ SE Ocean: pricing visibility, scope, proposal, stopping points และสิ่งที่ไม่ควรคาดหวัง" : "SE Ocean commercial boundaries: pricing visibility, scope, proposal logic, stopping points, and expectations."}
 >
-	<section class="terms-hero section">
-		<div class="container terms-grid">
-			<div>
-				<p class="eyebrow">{th ? "Commercial clarity" : "Commercial clarity"}</p>
-				<h1>{th ? "ขอบเขตเชิงพาณิชย์ควรชัดก่อน commitment" : "Commercial boundaries should be clear before commitment."}</h1>
-				<p>{th ? "หน้านี้อธิบายวิธีที่ SE Ocean คิดเรื่องราคา scope และการหยุดงาน เพื่อป้องกัน expectation mismatch และไม่ทำให้เว็บไซต์กลายเป็น sales funnel" : "This page explains how SE Ocean handles pricing, scope, and stopping points so expectations stay clear and the website does not become a sales funnel."}</p>
-			</div>
+	<PageHero
+		eyebrow={th ? "Commercial clarity" : "Commercial clarity"}
+		title={th ? "ขอบเขตเชิงพาณิชย์ต้องชัด ก่อนมี commitment" : "Commercial boundaries should be clear before commitment."}
+		lede={th ? "หน้านี้อธิบายวิธีที่ SE Ocean คิดเรื่องราคา ขอบเขตงาน และจุดหยุด เพื่อป้องกันความคาดหวังผิดทาง และไม่ทำให้เว็บไซต์กลายเป็น sales funnel" : "This page explains how SE Ocean handles pricing, scope, and stopping points so expectations stay clear and the website does not become a sales funnel."}
+		kicker={th ? "การเล่าบริบทไม่ใช่การซื้อบริการ ไม่ใช่การขอ proposal อัตโนมัติ และไม่ใช่คำมั่นว่า SE Ocean จะรับงาน" : "Sharing context is not buying a service, an automatic proposal request, or a promise that SE Ocean will accept the work."}
+		tone="dark"
+		showField
+	/>
+
+	<section class="terms-intake-boundary section">
+		<div class="container">
 			<BoundaryNote
 				title={th ? "สิ่งที่การส่งบริบทไม่ใช่" : "What sharing context is not"}
 				items={[
@@ -134,31 +138,17 @@ const priceArchitecture = th
 </Base>
 
 <style>
-	.terms-hero {
+	.terms-intake-boundary {
 		border-bottom: 1px solid var(--line);
-		padding-block: 5rem;
+		background: var(--paper-2);
+		padding-block: 2rem;
 	}
 
-	.terms-grid,
 	.split {
 		display: grid;
 		grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
 		gap: clamp(2rem, 6vw, 5rem);
 		align-items: start;
-	}
-
-	.terms-hero h1 {
-		max-width: 19ch;
-		font-size: clamp(2.4rem, 5vw, 4.35rem);
-		line-height: 1.04;
-	}
-
-	.terms-hero p:not(.eyebrow) {
-		max-width: 50rem;
-		margin-top: 1.35rem;
-		color: var(--ink-2);
-		font-size: 1.08rem;
-		line-height: 1.75;
 	}
 
 	.terms-card-grid {
@@ -228,7 +218,6 @@ const priceArchitecture = th
 	}
 
 	@media (max-width: 900px) {
-		.terms-grid,
 		.split {
 			grid-template-columns: 1fr;
 		}

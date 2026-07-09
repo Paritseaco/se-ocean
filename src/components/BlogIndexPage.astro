@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import type { UnifiedArticle } from "../lib/articles";
 import { SITE_NAME, absoluteUrl, type SiteLang } from "../lib/site";
+import { PageHero } from "./primitives";
 
 interface Props { lang: SiteLang; articles: UnifiedArticle[] }
 const { lang, articles } = Astro.props;
@@ -58,15 +59,14 @@ const structuredData = [
 ---
 
 <Base lang={lang} title={title} description={description} structuredData={structuredData} languageAlternatePath={th ? "/blog" : "/th/blog"}>
-	<section class="blog-hero section">
-		<div class="container blog-hero-shell">
-			<p class="eyebrow-label">SE Ocean Insights</p>
-			<h1>{th ? <>แนวคิดและมุมมอง<br />จากสนามจริง</> : <>See the system clearly<br />before prescribing an answer.</>}</h1>
-			<p>
-				{th ? "งานเขียนที่ใช้ตั้งชื่อแรงตึงเชิงโครงสร้างและทดสอบวิธีคิดกับสถานการณ์จริง" : "Writing that names structural tensions and tests the method against real operating situations."}
-			</p>
-		</div>
-	</section>
+	<PageHero
+		eyebrow="SE Ocean Insights"
+		title={th ? "แนวคิดที่ช่วยให้เห็นระบบ ก่อนรีบเลือกคำตอบ" : "See the system clearly before prescribing an answer."}
+		lede={th ? "งานเขียนที่ตั้งชื่อแรงตึงเชิงโครงสร้าง แยกอาการออกจากระบบ และทดสอบวิธีคิดกับสถานการณ์จริง" : "Writing that names structural tensions, separates symptoms from systems, and tests the method against real operating situations."}
+		kicker={th ? "คลังบทความที่อ่านตามโจทย์และการตัดสินใจ ไม่ใช่ตามความใหม่เพียงอย่างเดียว" : "An archive to read by question and decision context, not only by recency."}
+		tone="dark"
+		showField
+	/>
 
 	<section class="section blog-list-section">
 		<div class="container">
@@ -94,38 +94,17 @@ const structuredData = [
 </Base>
 
 <style>
-	.blog-hero {
-		padding-top: clamp(3.5rem, 7vw, 5.5rem);
-		padding-bottom: clamp(2.5rem, 5vw, 4rem);
-	}
-
-	.blog-hero-shell {
-		display: grid;
-		gap: 1rem;
-		max-width: 48rem;
-	}
-
-	.blog-hero h1 {
-		font-size: clamp(32px, 5vw, 46px);
-		line-height: 1.15;
-		margin: 0;
-	}
-
-	.blog-hero p:not(.eyebrow-label) {
-		color: var(--ink-2);
-		font-size: 1.08rem;
-		line-height: 1.78;
-		margin: 0;
-	}
-
 	.blog-list-section {
-		background: var(--bg-soft);
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			var(--bg-soft);
 	}
 
 	.article-grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-		gap: 1.1rem;
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
 	}
 
 	.empty-state {
@@ -138,20 +117,17 @@ const structuredData = [
 
 	.article-card {
 		display: grid;
-		background: #fff;
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-xl);
+		grid-template-columns: minmax(16rem, 0.38fr) minmax(0, 1fr);
+		background: color-mix(in srgb, var(--paper) 90%, var(--paper-pure));
 		overflow: hidden;
 		transition:
-			border-color var(--transition-fast),
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
+			background var(--transition-fast),
+			color var(--transition-fast);
 	}
 
 	.article-card:hover {
-		border-color: var(--brand);
-		box-shadow: var(--shadow-card-hover);
-		transform: translateY(-2px);
+		background: var(--paper-pure);
+		color: var(--accent-indigo-deep);
 	}
 
 	.article-image-wrap {
@@ -174,7 +150,7 @@ const structuredData = [
 
 	.article-kicker,
 	.article-meta {
-		color: var(--brand);
+		color: var(--accent-amber-readable);
 		font-size: 0.78rem;
 		font-weight: 500;
 		margin: 0;
@@ -198,5 +174,11 @@ const structuredData = [
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.45rem;
+	}
+
+	@media (max-width: 760px) {
+		.article-card {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>

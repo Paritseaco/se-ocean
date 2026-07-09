@@ -34,8 +34,9 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 	<PageHero
 		eyebrow={isThai ? "Problems" : "Problems"}
 		title={isThai ? "เริ่มจากสิ่งที่คุณกำลังเห็น ไม่ใช่สิ่งที่เราขาย" : "Start with what you are seeing, not with what we sell."}
-		lede={isThai ? "หน้านี้ไม่ได้บอกว่าคุณควรซื้ออะไร แต่ช่วยจัดระเบียบความไม่แน่ใจ: ปัญหาแบบไหนกำลังเกิดขึ้น และองค์กรอาจกำลังรีบตัดสินใจเรื่องใดก่อนเข้าใจความจริงร่วมกัน" : "This page does not ask you to choose a service. It organizes uncertainty: what pattern is appearing, and what decision may be premature before the organization shares reality."}
-		kicker={isThai ? "Recognition -> decision risk -> better next question" : "Recognition -> decision risk -> better next question"}
+		lede={isThai ? "หน้านี้ไม่ได้บอกว่าควรซื้ออะไร แต่ช่วยตั้งชื่อรูปแบบที่กำลังเกิดขึ้น เพื่อดูว่าการตัดสินใจไหนอาจเร็วเกินไปก่อนองค์กรเห็นความจริงร่วมกัน" : "This page does not ask you to choose a service. It names the pattern that is appearing, then shows which decision may be premature before the organization shares reality."}
+		kicker={isThai ? "สังเกต pattern -> เห็นความเสี่ยง -> ตั้งคำถามถัดไปให้ดีขึ้น" : "Recognition -> decision risk -> better next question"}
+		tone="dark"
 		showField
 	/>
 
@@ -114,6 +115,12 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 </Base>
 
 <style>
+	.problem-list {
+		background:
+			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
+			var(--paper);
+	}
+
 	.category-stack {
 		display: grid;
 		gap: 2.5rem;
@@ -133,30 +140,29 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 	.problem-grid,
 	.gate-list {
 		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 1rem;
+		gap: 1px;
+		border: 1px solid var(--line);
+		background: var(--line);
 	}
 
 	.problem-card {
+		position: relative;
 		display: grid;
-		align-content: start;
-		min-height: 18rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-xl);
-		background: var(--paper-pure);
-		padding: 1.35rem;
+		grid-template-columns: minmax(8rem, 0.36fr) minmax(0, 1fr) auto;
+		gap: clamp(1rem, 3vw, 2rem);
+		align-items: baseline;
+		background: color-mix(in srgb, var(--paper) 88%, var(--paper-pure));
+		padding: clamp(1rem, 2.4vw, 1.35rem);
 		text-decoration: none;
 		transition:
-			border-color var(--transition-fast),
-			transform var(--transition-fast),
-			box-shadow var(--transition-fast);
+			background var(--transition-fast),
+			color var(--transition-fast);
 	}
 
 	.problem-card:hover,
 	.problem-card:focus-visible {
-		border-color: var(--accent-indigo);
-		box-shadow: var(--shadow-soft);
-		transform: translateY(-2px);
+		background: var(--paper-pure);
+		color: var(--accent-indigo-deep);
 	}
 
 	.problem-card span {
@@ -167,23 +173,21 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 	}
 
 	.problem-card h3 {
-		margin-top: 1rem;
-		font-size: 1.45rem;
+		font-size: clamp(1.16rem, 2vw, 1.45rem);
+		line-height: 1.18;
 	}
 
 	.problem-card p {
-		margin-top: 0.8rem;
 		color: var(--ink-2);
 		font-size: 0.92rem;
 		line-height: 1.7;
 	}
 
 	.problem-card b {
-		align-self: end;
-		margin-top: 2rem;
 		color: var(--accent-indigo-deep);
 		font-size: 0.85rem;
 		font-weight: 500;
+		white-space: nowrap;
 	}
 
 	.decision-gates {
@@ -200,9 +204,17 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 
 	@media (max-width: 900px) {
 		.split,
-		.problem-grid,
 		.gate-list {
 			grid-template-columns: 1fr;
+		}
+
+		.problem-card {
+			grid-template-columns: 1fr;
+			gap: 0.75rem;
+		}
+
+		.problem-card b {
+			white-space: normal;
 		}
 	}
 </style>

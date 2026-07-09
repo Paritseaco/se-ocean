@@ -100,7 +100,7 @@ const navMenus = isThai
 	? [
 		{
 			label: "เริ่มต้น",
-			lede: "จัดรูปความไม่แน่ใจก่อนเลือกทางแก้",
+			lede: "ทำความไม่แน่ใจให้เห็นเป็นรูป ก่อนเลือกว่าจะเปลี่ยนอะไร",
 			href: "/th/problems",
 			links: [
 				["ดูปัญหาทั้งหมด", "/th/problems"],
@@ -109,11 +109,11 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "วิธีทำงาน",
-			lede: "เลือกจุดเริ่มจาก decision state",
+			label: "งาน",
+			lede: "เลือกจุดเริ่มจากสถานะของการตัดสินใจ",
 			href: "/th/how-we-work",
 			links: [
-				["How We Work", "/th/how-we-work"],
+				["วิธีเริ่มงาน", "/th/how-we-work"],
 				["Reality Mapping", "/th/work-with-us/reality-mapping"],
 				["Systems Architecture", "/th/work-with-us/systems-architecture"],
 				["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"],
@@ -122,7 +122,7 @@ const navMenus = isThai
 		},
 		{
 			label: "หลักฐาน",
-			lede: "อ่านวิธีคิดและ proof of judgment",
+			lede: "อ่านหลักฐานแบบมีขอบเขต และวิธีคิดที่อยู่เบื้องหลัง",
 			href: "/th/case-studies",
 			links: [
 				["กรณีศึกษา", "/th/case-studies"],
@@ -178,9 +178,9 @@ const utilityNav = isThai
 	];
 const footerGroups = isThai
 	? [
-		{ title: "Start", text: "เริ่มจาก pattern และ risk", links: [["ปัญหา", "/th/problems"], ["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"], ["วิธีคิด", "/th/how-we-think"], ["FAQ", "/th/faq"]] },
-		{ title: "Work", text: "รูปแบบงานตาม decision state", links: [["Reality Mapping", "/th/work-with-us/reality-mapping"], ["Systems Architecture", "/th/work-with-us/systems-architecture"], ["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/th/work-with-us/strategic-advisory"]] },
-		{ title: "Evidence", text: "หลักฐานและบทความแบบไม่ hype", links: [["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["ค้นหา", "/th/search"], ["เกี่ยวกับ", "/th/about"], ["Commercial Terms", "/th/commercial-terms"]] },
+		{ title: "เริ่มต้น", text: "เริ่มจากรูปแบบปัญหาและความเสี่ยง", links: [["ปัญหา", "/th/problems"], ["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"], ["วิธีคิด", "/th/how-we-think"], ["FAQ", "/th/faq"]] },
+		{ title: "งาน", text: "รูปแบบงานตามสถานะการตัดสินใจ", links: [["Reality Mapping", "/th/work-with-us/reality-mapping"], ["Systems Architecture", "/th/work-with-us/systems-architecture"], ["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/th/work-with-us/strategic-advisory"]] },
+		{ title: "หลักฐาน", text: "กรณีศึกษาและบทความแบบไม่กล่าวอ้างเกินจริง", links: [["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["ค้นหา", "/th/search"], ["เกี่ยวกับ", "/th/about"], ["Commercial Terms", "/th/commercial-terms"]] },
 	]
 	: [
 		{ title: "Start", text: "Begin with patterns and risk", links: [["Problems", "/problems"], ["Decision Risk Self-Assessment", "/decision-risk-self-assessment"], ["How We Think", "/how-we-think"], ["FAQ", "/faq"]] },
@@ -271,7 +271,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 			<div class="container footer-grid">
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
-					<p>{isThai ? "Shared organizational reality before change begins. เริ่มจากภาพจริงก่อนตัดสินใจเปลี่ยนคน ระบบ หรือเทคโนโลยี" : "Shared organizational reality before change begins. Start with the real pattern before changing people, systems, or technology."}</p>
+					<p>{isThai ? "สร้างภาพจริงร่วมกันก่อนเริ่มการเปลี่ยนแปลงสำคัญ ไม่ว่าจะเป็นคน ระบบ เทคโนโลยี หรือโครงสร้าง" : "Shared organizational reality before change begins. Start with the real pattern before changing people, systems, or technology."}</p>
 					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"}</a>
 				</div>
 				{footerGroups.map((group) => (
@@ -291,7 +291,13 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	* { box-sizing: border-box; }
 	html { scroll-behavior: smooth; }
 	body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: 1.025rem; line-height: 1.7; }
-	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); }
+	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); line-height: 1.82; }
+	body.lang-th h1,
+	body.lang-th h2,
+	body.lang-th h3 {
+		line-height: 1.22;
+		overflow-wrap: anywhere;
+	}
 	a { color: inherit; }
 	img, svg { max-width: 100%; }
 	h1, h2, h3, h4 { margin: 0; color: var(--ink-1); font-family: var(--font-heading); font-weight: 500; letter-spacing: 0; }

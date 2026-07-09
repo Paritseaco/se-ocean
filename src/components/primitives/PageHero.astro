@@ -51,7 +51,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 		color: var(--topography-mist);
 	}
 
-	.page-hero__field {
+	:global(.page-hero__field) {
 		position: absolute;
 		inset: auto -28vw -12vh -18vw;
 		width: 146vw;
@@ -61,7 +61,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 		pointer-events: none;
 	}
 
-	.page-hero__field :global(.decision-topography circle) {
+	:global(.page-hero__field) :global(.decision-topography circle) {
 		fill: currentColor;
 	}
 

@@ -1,7 +1,7 @@
 # SE Ocean Quiet Decision Topography UI/UX Plan
 
-Status: Phase 6 verified and deployed
-Date: 9 July 2026
+Status: Phase 7 verified locally
+Date: 10 July 2026
 Reference direction: `https://www.governance.ai/`
 
 ## 1. Design Thesis
@@ -214,6 +214,51 @@ QA notes:
 - captured visual QA screenshots at `/tmp/seocean-phase6-home-desktop.png`, `/tmp/seocean-phase6-case-studies-desktop.png`, `/tmp/seocean-phase6-problems-mobile.png`, and `/tmp/seocean-phase6-apply-mobile.png`;
 - production admin still redirects to login and private/admin paths remain outside public route checks;
 - remaining non-blocking item: Vite still reports the existing chunk-size advisory during build/deploy, but it does not fail typecheck, build, smoke, or deployment.
+
+### Phase 7: Page-Level Mood And Thai Alignment
+
+Goal: make the redesign visible beyond the homepage and correct the gap where many route families still felt like the old site with a new header.
+
+Why this phase exists:
+
+- Phase 1-6 established the direction but were too conservative at the page-template level;
+- the homepage visual field exposed a real scoped-CSS bug where the child SVG class was not being positioned by parent scoped styles, pushing first-viewport content too low;
+- core pages such as Problems, Work, Case Studies, Insights, About, Terms, FAQ, Search, Blog, Method, and Concept routes needed stronger mood-and-tone parity;
+- Thai routes need Thai-first UX wording, not direct structural mirroring from English.
+
+Scope:
+
+- fix child-component visual fields with `:global(...)` selectors where `DecisionTopography` and `OperatingCurrents` receive class names from parents;
+- convert high-traffic page heroes to the integrated dark visual field where appropriate;
+- replace isolated card-grid surfaces with atlas rows, archive notes, evidence rows, and structural lists;
+- rewrite Thai navigation, footer, and selected page copy so it reads naturally while preserving the same meaning and boundaries;
+- keep CMS schema, form payloads, Apply submission behavior, and business architecture unchanged.
+
+Acceptance criteria:
+
+- homepage first viewport no longer has content pushed below the fold by the topography SVG;
+- non-home route families visibly share the Quiet Decision Topography mood and tone;
+- Thai pages feel intentionally written for Thai readers while preserving facts, prices, exclusions, and decision logic;
+- tests, smoke, visual QA, production checks, commit, and deploy pass before the phase is considered complete.
+
+Implementation notes:
+
+- fixed scoped CSS selectors for child visual components by using `:global(...)` on parent-owned classes passed into `DecisionTopography` and `OperatingCurrents`;
+- moved Problems, Concept pages, Case Studies, Insights, Blog, About, Commercial Terms, FAQ, Search, problem detail, and work format detail toward integrated dark hero fields or atlas/archive structures;
+- replaced several rigid card-grid surfaces with row-based problem atlases, structural proof rows, archive notes, and stronger page-level rhythm;
+- updated Thai navigation/footer language and selected Thai page copy so the page reads as Thai-first UX;
+- corrected the Thai evidence headline to: `งานของเราคือช่วยให้คนตัดสินใจได้ดีขึ้น ไม่ใช่การเป็นผู้ตัดสินใจแทน`;
+- added Thai responsive safety around heading wrapping and work-format commercial panels.
+
+Local QA notes:
+
+- `git diff --check` passed;
+- `npx emdash seed seed/seed.json --validate` passed;
+- `npm run typecheck` passed with 0 errors, 0 warnings, 0 hints;
+- `npm run build` passed with the existing non-blocking Vite chunk-size advisory;
+- `npm run test:smoke` passed: 42 pages/files, 1 knowledge registry, 9 redirects, 1 admin redirect, 4 API contracts;
+- local preview route checks returned 200 for the Phase 7 route set across English and Thai;
+- screenshot checks were captured for homepage, Problems, How We Work, work format detail, problem detail, Case Studies, About, and Thai mobile work-format surfaces.
 
 ## 6. Release Rule Per Phase
 

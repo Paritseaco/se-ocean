@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { Button, EmptyState } from "./primitives";
+import { Button, EmptyState, PageHero } from "./primitives";
 import type { SearchItem, SearchOption } from "../lib/search-index";
 import type { SiteLang } from "../lib/site";
 
@@ -53,19 +53,14 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 ---
 
 <Base lang={lang} title={title} description={description}>
-	<section class="search-hero section">
-		<div class="container search-hero-grid">
-			<div>
-				<p class="eyebrow">{th ? "Search" : "Search"}</p>
-				<h1>{th ? "ค้นหาจากสิ่งที่คุณกำลังพยายามตัดสินใจ" : "Search from the decision you are trying to make."}</h1>
-				<p>{description}</p>
-			</div>
-			<div class="search-boundary">
-				<h2>{th ? "ขอบเขต" : "Boundary"}</h2>
-				<p>{th ? "ผลลัพธ์นี้แสดงเฉพาะ public canonical content ไม่รวม admin, submissions, proposals, booking หรือหน้าเก่าที่ถูก redirect" : "Results include public canonical content only. Admin, submissions, proposals, booking, and redirected legacy pages are excluded."}</p>
-			</div>
-		</div>
-	</section>
+	<PageHero
+		eyebrow={th ? "Search" : "Search"}
+		title={th ? "ค้นหาจากการตัดสินใจที่คุณกำลังเผชิญ" : "Search from the decision you are trying to make."}
+		lede={description}
+		kicker={th ? "แสดงเฉพาะ public canonical content ไม่รวม admin, submissions, proposals, booking หรือหน้าเก่าที่ถูก redirect" : "Public canonical content only. Admin, submissions, proposals, booking, and redirected legacy pages are excluded."}
+		tone="dark"
+		showField
+	/>
 
 	<section class="section">
 		<div class="container search-layout">
@@ -145,46 +140,6 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 </Base>
 
 <style>
-	.search-hero {
-		border-bottom: 1px solid var(--line);
-	}
-
-	.search-hero-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
-		gap: clamp(2rem, 5vw, 4rem);
-		align-items: end;
-	}
-
-	.search-hero h1 {
-		max-width: 14ch;
-		font-size: clamp(2.5rem, 7vw, 4.7rem);
-		line-height: 0.98;
-	}
-
-	.search-hero p {
-		max-width: 46rem;
-		margin-top: 1.3rem;
-		color: var(--ink-2);
-		font-size: 1.05rem;
-	}
-
-	.search-boundary {
-		border: 1px solid var(--line-soft);
-		border-radius: var(--radius-xl);
-		background: var(--paper-2);
-		padding: clamp(1.2rem, 3vw, 1.6rem);
-	}
-
-	.search-boundary h2 {
-		font-size: 1.1rem;
-	}
-
-	.search-boundary p {
-		margin-top: 0.65rem;
-		font-size: 0.92rem;
-	}
-
 	.search-layout {
 		display: grid;
 		grid-template-columns: minmax(16rem, 0.38fr) minmax(0, 1fr);
