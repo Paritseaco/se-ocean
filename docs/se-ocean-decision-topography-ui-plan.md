@@ -1,6 +1,6 @@
 # SE Ocean Quiet Decision Topography UI/UX Plan
 
-Status: Phase 4 verified and deployed
+Status: Phase 5 verified and deployed
 Date: 9 July 2026
 Reference direction: `https://www.governance.ai/`
 
@@ -178,6 +178,13 @@ Acceptance criteria:
 - user understands they are sharing context, not buying instantly;
 - validation, storage, notifications, and admin visibility remain intact;
 - Thai and English microcopy remain aligned.
+
+Implementation notes:
+
+- Apply now uses the shared `PageHero` and frames the page as context submission / fit review rather than a conversion endpoint;
+- the left rail explains review sequence, fit/scope/boundary checks, and enough-context prompts;
+- the form intro tells visitors they can choose "Not sure" and that the decision at risk matters more than selecting a service name;
+- field names, submit endpoint, payload shape, hidden language/timezone fields, and success redirect remain unchanged.
 
 ### Phase 6: Production QA And Design Hardening
 
