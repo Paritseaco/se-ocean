@@ -1,6 +1,6 @@
 # SE Ocean Quiet Decision Topography UI/UX Plan
 
-Status: Phase 5 verified and deployed
+Status: Phase 6 verified and deployed
 Date: 9 July 2026
 Reference direction: `https://www.governance.ai/`
 
@@ -205,6 +205,15 @@ Acceptance criteria:
 - production homepage and affected routes return expected content;
 - visual QA evidence is captured;
 - no private/admin/booking routes become indexed.
+
+QA notes:
+
+- release gate passed across the redesign train: seed validation, typecheck, build, and smoke tests;
+- production route QA passed for homepage, Problems, problem detail, How We Work, work format detail, Case Studies, Insights, Apply, Thai homepage, Thai Problems, and Thai Apply;
+- headless Chrome QA checked 16 route/viewport combinations at 1440px desktop and 390px mobile with zero horizontal overflow;
+- captured visual QA screenshots at `/tmp/seocean-phase6-home-desktop.png`, `/tmp/seocean-phase6-case-studies-desktop.png`, `/tmp/seocean-phase6-problems-mobile.png`, and `/tmp/seocean-phase6-apply-mobile.png`;
+- production admin still redirects to login and private/admin paths remain outside public route checks;
+- remaining non-blocking item: Vite still reports the existing chunk-size advisory during build/deploy, but it does not fail typecheck, build, smoke, or deployment.
 
 ## 6. Release Rule Per Phase
 
