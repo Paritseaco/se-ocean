@@ -6,7 +6,7 @@ const tiers = [
 	{
 		id: "quick",
 		name: "Quick Read",
-		price: "฿200",
+		price: "USD 6",
 		duration: "1–3 questions",
 		format: "Pattern analysis + audio reply",
 		fit: "For people with a focused question who want a specific answer",
@@ -22,7 +22,7 @@ const tiers = [
 	{
 		id: "session",
 		name: "Life Decision Session",
-		price: "฿990",
+		price: "USD 30",
 		duration: "60 minutes",
 		format: "Phone or video call",
 		fit: "For general life consultation — things you're stuck on, or anything you want to slowly clarify",
@@ -38,7 +38,7 @@ const tiers = [
 	{
 		id: "deep",
 		name: "Deep Session",
-		price: "฿1,500",
+		price: "USD 45",
 		duration: "Video call + written summary",
 		format: "Deep video session",
 		fit: "For complex situations, major decisions, or recurring life patterns you want to understand at depth",
@@ -62,12 +62,12 @@ const readingStructuredData = {
 	url: absoluteUrl("/en/reading"),
 	inLanguage: "en",
 	description:
-		"Strategic Life Navigation by Parit Ritchai — deep situation reading through intuition, pattern analysis, and strategy. Three tiers: Quick Read ฿200, Life Decision Session 60-min ฿990, Deep Session ฿1,500.",
+		"Strategic Life Navigation by Parit Ritchai — deep situation reading through intuition, pattern analysis, and strategy. Three tiers: Quick Read USD 6, Life Decision Session 60-min USD 30, Deep Session USD 45.",
 	offers: tiers.map((t) => ({
 		"@type": "Offer",
 		name: t.name,
 		price: t.price.replace(/[^\d]/g, ""),
-		priceCurrency: "THB",
+		priceCurrency: "USD",
 		availability: "https://schema.org/InStock",
 	})),
 };
@@ -76,7 +76,7 @@ const readingStructuredData = {
 <Base
 	lang="en"
 	title="Strategic Life Navigation — deep situation reading by Parit Ritchai"
-	description="Strategic Life Navigation by Parit Ritchai — reads your actual situation through intuition, pattern analysis, and strategy. Three tiers from ฿200."
+	description="Strategic Life Navigation by Parit Ritchai — reads your actual situation through intuition, pattern analysis, and strategy. Three tiers from USD 6."
 	structuredData={readingStructuredData}
 >
 	<section class="reading-hero section">

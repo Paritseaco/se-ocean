@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Breadcrumbs, Card, PricingVisibility, RelatedLinks, SectionHeader } from "./primitives";
+import { localizeDisplayPrice } from "../lib/display-pricing";
 import { NextDecision, RealityCheck } from "./ux";
 import OperatingCurrents from "./visual/OperatingCurrents.astro";
 import { asStringArray, byOrder, caseStudyHref } from "../lib/cms-content";
@@ -452,7 +453,10 @@ const offerOptionsByFormat: FormatCopyMap<OfferOption[]> = {
 		],
 	},
 };
-const offerOptions = offerOptionsByFormat[lang]?.[formatKey] ?? [];
+const offerOptions = (offerOptionsByFormat[lang]?.[formatKey] ?? []).map((option) => ({
+	...option,
+	price: localizeDisplayPrice(option.price, lang),
+}));
 const entryLadderByLang: Record<"en" | "th", EntryLadderStep[]> = {
 	en: [
 		{
@@ -494,7 +498,7 @@ const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 	en: {
 		"reality-mapping": {
 			duration: "Decision Readiness Review for one live decision, or 2-4 week scoped Reality Mapping",
-			pricingNote: "Decision Readiness Review starts at THB 25,000. Scoped Reality Mapping usually ranges from THB 175,000-350,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
+			pricingNote: "Decision Readiness Review starts at USD 750. Scoped Reality Mapping usually ranges from USD 5,000-10,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
 			deliverables: [
 				"System Reality Map",
 				"Problem and decision framing memo",
@@ -504,7 +508,7 @@ const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 		},
 		"systems-architecture": {
 			duration: "4-8 weeks for a defined function, workflow, or operating layer",
-			pricingNote: "Most architecture engagements range from THB 350,000-875,000. Smaller architecture reviews may be scoped below this; cross-functional redesigns require a proposal after context review.",
+			pricingNote: "Most architecture engagements range from USD 10,000-25,000. Smaller architecture reviews may be scoped below this; cross-functional redesigns require a proposal after context review.",
 			deliverables: [
 				"Target operating model or decision architecture",
 				"Role, responsibility, and decision-rights design",
@@ -514,7 +518,7 @@ const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 		},
 		"implementation-stewardship": {
 			duration: "Runs alongside the implementation programme",
-			pricingNote: "Usually priced as 15-20% of the build budget, with a THB 175,000 minimum. Final scope depends on implementation risk, number of specialists, review cadence, and acceptance responsibility.",
+			pricingNote: "Usually priced as 15-20% of the build budget, with a USD 5,000 minimum. Final scope depends on implementation risk, number of specialists, review cadence, and acceptance responsibility.",
 			deliverables: [
 				"Design authority and decision log",
 				"Architecture review rhythm",
@@ -524,7 +528,7 @@ const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 		},
 		"strategic-advisory": {
 			duration: "Single decision session, project advisory, or 3-month retainer",
-			pricingNote: "Single decision advisory starts from THB 40,000. Ongoing strategic advisory is usually THB 100,000-200,000 per month with a 3-month minimum when continuity is required.",
+			pricingNote: "Single decision advisory starts from USD 1,200. Ongoing strategic advisory is usually USD 3,000-6,000 per month with a 3-month minimum when continuity is required.",
 			deliverables: [
 				"Decision review session or advisory cadence",
 				"Decision memo with trade-offs and risks",
@@ -617,7 +621,10 @@ const focusedTracksByFormat: FormatCopyMap<FocusedTrack[]> = {
 		],
 	},
 };
-const focusedTracks = focusedTracksByFormat[lang]?.[formatKey] ?? [];
+const focusedTracks = (focusedTracksByFormat[lang]?.[formatKey] ?? []).map((track) => ({
+	...track,
+	budget: localizeDisplayPrice(track.budget, lang),
+}));
 const heroLeadByFormat: FormatCopyMap<string> = {
 	en: {
 		"reality-mapping": "For organizations about to spend money, time, authority, or trust on a major change, but not yet confident the visible problem is the real problem.",
@@ -638,7 +645,7 @@ const outcomes = asStringArray(data.outcomes);
 const boundaries = asStringArray(data.boundaries);
 const deliverables = asStringArray(data.deliverables);
 const effectiveDeliverables = deliverables.length > 0 ? deliverables : commercialCopy?.deliverables ?? [];
-const pricingNote = data.pricing_note || commercialCopy?.pricingNote;
+const pricingNote = localizeDisplayPrice(data.pricing_note || commercialCopy?.pricingNote || "", lang);
 const pricingNoteAttrs = data.pricing_note ? format.edit?.pricing_note : undefined;
 const typicalDuration = data.typical_duration || commercialCopy?.duration;
 const typicalDurationAttrs = data.typical_duration ? format.edit?.typical_duration : undefined;

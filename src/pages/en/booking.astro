@@ -29,7 +29,7 @@ const cfg = validService ? SERVICE_CONFIG[validService] : null;
 				</h1>
 				{cfg && (
 					<p class="bk-meta">
-						<span class="bk-price">฿{cfg.price.toLocaleString()}</span>
+						<span class="bk-price">USD {(cfg.priceUsd ?? 750).toLocaleString()}</span>
 						<span class="bk-dur">· {cfg.duration} min</span>
 					</p>
 				)}
