@@ -1,0 +1,43 @@
+---
+interface Props {
+	variant?: "hero" | "section";
+	class?: string;
+}
+
+const { variant = "hero", class: className } = Astro.props;
+const rowCount = variant === "hero" ? 30 : 20;
+const columnCount = variant === "hero" ? 64 : 52;
+const viewBox = variant === "hero" ? "0 0 1600 620" : "0 0 1600 360";
+const midRow = (rowCount - 1) / 2;
+const points = Array.from({ length: rowCount }, (_, row) => {
+	return Array.from({ length: columnCount }, (_, col) => {
+		const x = (col / (columnCount - 1)) * 1600;
+		const rowOffset = (row - midRow) * (variant === "hero" ? 9.4 : 7.5);
+		const primaryWave = Math.sin(x / 136 + row * 0.24) * (variant === "hero" ? 72 : 38);
+		const secondaryWave = Math.sin(x / 318 - row * 0.12) * (variant === "hero" ? 96 : 42);
+		const compression = Math.cos((col / (columnCount - 1)) * Math.PI * 2.2) * (variant === "hero" ? 26 : 12);
+		const yBase = variant === "hero" ? 320 : 176;
+		const y = yBase + rowOffset + primaryWave + secondaryWave + compression;
+		const distanceFromCenter = Math.abs(row - midRow) / midRow;
+		const edgeFade = Math.min(col, columnCount - 1 - col) / 10;
+		const opacity = Math.max(0.08, Math.min(0.72, (0.74 - distanceFromCenter * 0.34) * Math.min(1, edgeFade)));
+		const radius = variant === "hero" ? (col % 7 === 0 ? 1.45 : 1.05) : 0.95;
+		return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), opacity: Number(opacity.toFixed(2)), radius };
+	});
+}).flat();
+---
+
+<svg
+	class:list={["decision-topography", `decision-topography--${variant}`, className]}
+	viewBox={viewBox}
+	preserveAspectRatio="none"
+	aria-hidden="true"
+	focusable="false"
+>
+	<g>
+		{points.map((point) => (
+			<circle cx={point.x} cy={point.y} r={point.radius} opacity={point.opacity} />
+		))}
+	</g>
+</svg>
+

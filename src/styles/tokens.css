@@ -43,6 +43,12 @@
 	--accent-indigo-soft: #d9e8e7;
 	--accent-indigo-deep: #10464d;
 
+	/* Quiet Decision Topography */
+	--topography-depth: #0d202b;
+	--topography-depth-soft: #142b35;
+	--topography-dot: #b7c9e8;
+	--topography-mist: #d8e2ed;
+
 	/* Signal orange, used only for friction points and small markers. */
 	--accent-amber: #d2611f;
 	--accent-amber-readable: #a83f08;
