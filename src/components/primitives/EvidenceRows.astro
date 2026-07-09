@@ -1,0 +1,70 @@
+---
+export interface EvidenceRow {
+	label: string;
+	title: string;
+	body?: string;
+}
+
+interface Props {
+	rows: EvidenceRow[];
+}
+
+const { rows } = Astro.props;
+---
+
+<div class="evidence-rows">
+	{rows.map((row, index) => (
+		<article>
+			<span>{row.label || String(index + 1).padStart(2, "0")}</span>
+			<h3>{row.title}</h3>
+			{row.body && <p>{row.body}</p>}
+		</article>
+	))}
+</div>
+
+<style>
+	.evidence-rows {
+		display: grid;
+		border-block: 1px solid var(--line);
+	}
+
+	article {
+		display: grid;
+		grid-template-columns: 7rem minmax(10rem, 0.75fr) minmax(0, 1fr);
+		gap: 1.5rem;
+		align-items: start;
+		border-bottom: 1px solid var(--line-soft);
+		padding: 1.15rem 0;
+	}
+
+	article:last-child {
+		border-bottom: 0;
+	}
+
+	span {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0;
+		font-size: 1.04rem;
+		line-height: 1.4;
+	}
+
+	p {
+		margin: 0;
+		color: var(--ink-2);
+		font-size: 0.95rem;
+		line-height: 1.7;
+	}
+
+	@media (max-width: 760px) {
+		article {
+			grid-template-columns: 1fr;
+			gap: 0.55rem;
+		}
+	}
+</style>

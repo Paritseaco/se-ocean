@@ -1,6 +1,6 @@
 # SE Ocean Quiet Decision Topography UI/UX Plan
 
-Status: Phase 2 verified and deployed
+Status: Phase 3 verified and deployed
 Date: 9 July 2026
 Reference direction: `https://www.governance.ai/`
 
@@ -128,6 +128,14 @@ Acceptance criteria:
 - first-time visitors can choose a path without needing insider terminology;
 - high-intent buyers still find work formats, terms, and Apply quickly;
 - mobile navigation remains scrollable and accessible.
+
+Implementation notes:
+
+- global navigation now groups the site into Start, Work, Evidence, and Trust/utility paths instead of a row of unrelated page links;
+- dropdowns name the reader's job first, then expose problem patterns, work formats, case evidence, insights, and search;
+- footer now mirrors the same IA as a quiet site map: Start, Work, Evidence;
+- shared layout primitives have been added for `PageHero`, `ArchiveList`, `ComparisonTable`, and `EvidenceRows` so Phase 4 templates can share rhythm instead of rebuilding local card systems;
+- Problems hub now uses the shared `PageHero` with integrated decision topography as the first canonical route-family adoption.
 
 ### Phase 4: Problems, Work, And Evidence Templates
 

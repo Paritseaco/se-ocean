@@ -83,21 +83,6 @@ const schemaGraph = [
 ];
 
 const prefix = isThai ? "/th" : "";
-const nav = isThai
-	? [
-		{ href: "/th/how-we-think", label: "วิธีคิด" },
-		{ href: "/th/how-we-work", label: "วิธีทำงาน" },
-		{ href: "/th/case-studies", label: "กรณีศึกษา" },
-		{ href: "/th/insights", label: "บทความ" },
-		{ href: "/th/about", label: "เกี่ยวกับ" },
-	]
-	: [
-		{ href: "/how-we-think", label: "How We Think" },
-		{ href: "/how-we-work", label: "How We Work" },
-		{ href: "/case-studies", label: "Case Studies" },
-		{ href: "/insights", label: "Insights" },
-		{ href: "/about", label: "About" },
-	];
 const situations = isThai
 	? [
 		["ปัญหาเดิมกลับมาอีก", "/th/problems/same-problems-return"],
@@ -111,17 +96,98 @@ const situations = isThai
 		["Workflows create activity but not progress", "/problems/workflow-creates-activity"],
 		["Leaders become decision bottlenecks", "/problems/leaders-become-bottlenecks"],
 	];
-const footerGroups = isThai
+const navMenus = isThai
 	? [
-		{ title: "Decision", links: [["ปัญหา", "/th/problems"], ["วิธีคิด", "/th/how-we-think"], ["วิธีทำงาน", "/th/how-we-work"], ["FAQ", "/th/faq"]] },
-		{ title: "Work With Us", links: [["Reality Mapping", "/th/work-with-us/reality-mapping"], ["Systems Architecture", "/th/work-with-us/systems-architecture"], ["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/th/work-with-us/strategic-advisory"]] },
-		{ title: "Evidence", links: [["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["ค้นหา", "/th/search"], ["เกี่ยวกับ", "/th/about"], ["FAQ", "/th/faq"], ["Commercial Terms", "/th/commercial-terms"]] },
+		{
+			label: "เริ่มต้น",
+			lede: "จัดรูปความไม่แน่ใจก่อนเลือกทางแก้",
+			href: "/th/problems",
+			links: [
+				["ดูปัญหาทั้งหมด", "/th/problems"],
+				...situations,
+				["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"],
+			],
+		},
+		{
+			label: "วิธีทำงาน",
+			lede: "เลือกจุดเริ่มจาก decision state",
+			href: "/th/how-we-work",
+			links: [
+				["How We Work", "/th/how-we-work"],
+				["Reality Mapping", "/th/work-with-us/reality-mapping"],
+				["Systems Architecture", "/th/work-with-us/systems-architecture"],
+				["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"],
+				["Strategic Advisory", "/th/work-with-us/strategic-advisory"],
+			],
+		},
+		{
+			label: "หลักฐาน",
+			lede: "อ่านวิธีคิดและ proof of judgment",
+			href: "/th/case-studies",
+			links: [
+				["กรณีศึกษา", "/th/case-studies"],
+				["บทความ", "/th/insights"],
+				["วิธีคิด", "/th/how-we-think"],
+				["ค้นหา", "/th/search"],
+			],
+		},
 	]
 	: [
-		{ title: "Decision", links: [["Problems", "/problems"], ["How We Think", "/how-we-think"], ["How We Work", "/how-we-work"], ["FAQ", "/faq"]] },
-		{ title: "Work With Us", links: [["Reality Mapping", "/work-with-us/reality-mapping"], ["Systems Architecture", "/work-with-us/systems-architecture"], ["Implementation Stewardship", "/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/work-with-us/strategic-advisory"]] },
-		{ title: "Evidence", links: [["Case Studies", "/case-studies"], ["Insights", "/insights"], ["Search", "/search"], ["About", "/about"], ["FAQ", "/faq"], ["Commercial Terms", "/commercial-terms"]] },
+		{
+			label: "Start",
+			lede: "Organize uncertainty before choosing a fix",
+			href: "/problems",
+			links: [
+				["All problem patterns", "/problems"],
+				...situations,
+				["Decision Risk Self-Assessment", "/decision-risk-self-assessment"],
+			],
+		},
+		{
+			label: "Work",
+			lede: "Choose the start from the decision state",
+			href: "/how-we-work",
+			links: [
+				["How We Work", "/how-we-work"],
+				["Reality Mapping", "/work-with-us/reality-mapping"],
+				["Systems Architecture", "/work-with-us/systems-architecture"],
+				["Implementation Stewardship", "/work-with-us/implementation-stewardship"],
+				["Strategic Advisory", "/work-with-us/strategic-advisory"],
+			],
+		},
+		{
+			label: "Evidence",
+			lede: "Read the thinking and proof of judgment",
+			href: "/case-studies",
+			links: [
+				["Case Studies", "/case-studies"],
+				["Insights", "/insights"],
+				["How We Think", "/how-we-think"],
+				["Search", "/search"],
+			],
+		},
 	];
+const utilityNav = isThai
+	? [
+		{ href: "/th/about", label: "เกี่ยวกับ" },
+		{ href: "/th/commercial-terms", label: "เงื่อนไข" },
+	]
+	: [
+		{ href: "/about", label: "About" },
+		{ href: "/commercial-terms", label: "Terms" },
+	];
+const footerGroups = isThai
+	? [
+		{ title: "Start", text: "เริ่มจาก pattern และ risk", links: [["ปัญหา", "/th/problems"], ["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"], ["วิธีคิด", "/th/how-we-think"], ["FAQ", "/th/faq"]] },
+		{ title: "Work", text: "รูปแบบงานตาม decision state", links: [["Reality Mapping", "/th/work-with-us/reality-mapping"], ["Systems Architecture", "/th/work-with-us/systems-architecture"], ["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/th/work-with-us/strategic-advisory"]] },
+		{ title: "Evidence", text: "หลักฐานและบทความแบบไม่ hype", links: [["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["ค้นหา", "/th/search"], ["เกี่ยวกับ", "/th/about"], ["Commercial Terms", "/th/commercial-terms"]] },
+	]
+	: [
+		{ title: "Start", text: "Begin with patterns and risk", links: [["Problems", "/problems"], ["Decision Risk Self-Assessment", "/decision-risk-self-assessment"], ["How We Think", "/how-we-think"], ["FAQ", "/faq"]] },
+		{ title: "Work", text: "Work formats by decision state", links: [["Reality Mapping", "/work-with-us/reality-mapping"], ["Systems Architecture", "/work-with-us/systems-architecture"], ["Implementation Stewardship", "/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/work-with-us/strategic-advisory"]] },
+		{ title: "Evidence", text: "Bounded proof and thinking", links: [["Case Studies", "/case-studies"], ["Insights", "/insights"], ["Search", "/search"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
+	];
+const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 ---
 
 <!doctype html>
@@ -173,15 +239,16 @@ const footerGroups = isThai
 					<span></span><span></span><span></span><span class="sr-only">{isThai ? "เปิดเมนู" : "Open menu"}</span>
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
-					<details class="nav-menu">
-						<summary>{isThai ? "ปัญหา" : "Problems"}</summary>
-						<div class="nav-menu-panel">
-							<p>{isThai ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</p>
-							{situations.map(([label, href], index) => <a href={href}><span>0{index + 1}</span>{label}</a>)}
-							<a href={`${prefix}/problems`}><span>{isThai ? "ทั้งหมด" : "All"}</span>{isThai ? "ดูปัญหาทั้งหมด" : "All problem patterns"}</a>
-						</div>
-					</details>
-					{nav.map((item) => <a href={item.href} class:list={["nav-link", pathname === item.href || pathname.startsWith(`${item.href}/`) ? "is-active" : ""]}>{item.label}</a>)}
+					{navMenus.map((menu) => (
+						<details class:list={["nav-menu", isActiveHref(menu.href) && "is-active"]}>
+							<summary>{menu.label}</summary>
+							<div class="nav-menu-panel">
+								<p>{menu.lede}</p>
+								{menu.links.map(([label, href], index) => <a href={href}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>)}
+							</div>
+						</details>
+					))}
+					{utilityNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]}>{item.label}</a>)}
 					<a href={alternatePath ?? (isThai ? "/" : "/th")} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
 					<a href={`${prefix}/apply`} class="nav-cta">{isThai ? "เล่าบริบท" : "Share your context"}</a>
 				</nav>
@@ -204,11 +271,11 @@ const footerGroups = isThai
 			<div class="container footer-grid">
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
-					<p>{isThai ? "Shared organizational reality before change begins." : "Shared organizational reality before change begins."}</p>
+					<p>{isThai ? "Shared organizational reality before change begins. เริ่มจากภาพจริงก่อนตัดสินใจเปลี่ยนคน ระบบ หรือเทคโนโลยี" : "Shared organizational reality before change begins. Start with the real pattern before changing people, systems, or technology."}</p>
 					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"}</a>
 				</div>
 				{footerGroups.map((group) => (
-					<div class="footer-group"><h2>{group.title}</h2>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+					<div class="footer-group"><h2>{group.title}</h2><p>{group.text}</p>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
 				))}
 			</div>
 			<div class="container footer-bottom">
@@ -243,33 +310,36 @@ const footerGroups = isThai
 	.skip-link:focus { transform: translateY(0); }
 	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 	.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); }
-	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; }
+	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; gap: 1.5rem; }
 	.site-logo { display: inline-flex; text-decoration: none; }
-	.nav-links { display: flex; align-items: center; gap: 1.4rem; }
+	.nav-links { display: flex; align-items: center; gap: 1.05rem; }
 	.nav-link, .lang-switch { color: var(--ink-2); font-size: .95rem; font-weight: 400; text-decoration: none; }
 	.nav-link:hover, .nav-link.is-active, .lang-switch:hover { color: var(--accent-indigo); }
 	.nav-menu { position: relative; }
-	.nav-menu summary { color: var(--ink-2); cursor: pointer; font-size: .95rem; list-style: none; }
+	.nav-menu summary { display: inline-flex; min-height: 2.25rem; align-items: center; color: var(--ink-2); cursor: pointer; font-size: .95rem; list-style: none; }
 	.nav-menu summary::-webkit-details-marker { display: none; }
 	.nav-menu summary::after { content: "+"; margin-left: .4rem; color: var(--accent-amber); }
 	.nav-menu[open] summary::after { content: "−"; }
-	.nav-menu-panel { position: absolute; top: calc(100% + 1.5rem); left: 0; display: grid; width: min(34rem, 80vw); border: 1px solid var(--line); background: var(--paper); box-shadow: 0 18px 45px rgba(24,32,31,.12); }
-	.nav-menu-panel p { padding: .9rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-	.nav-menu-panel a { display: grid; grid-template-columns: 2rem 1fr; gap: .65rem; padding: .85rem 1rem; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); font-size: .9rem; text-decoration: none; }
+	.nav-menu.is-active summary, .nav-menu summary:hover { color: var(--accent-indigo-deep); }
+	.nav-menu-panel { position: absolute; top: calc(100% + 1.15rem); left: 50%; display: grid; width: min(32rem, 84vw); transform: translateX(-50%); border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 96%, var(--paper-pure)); box-shadow: 0 18px 45px rgba(24,32,31,.12); }
+	.nav-menu-panel::before { content: ""; position: absolute; inset: -1.15rem 0 auto; height: 1.15rem; }
+	.nav-menu-panel p { padding: .9rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; line-height: 1.5; text-transform: uppercase; }
+	.nav-menu-panel a { display: grid; grid-template-columns: 2rem 1fr; gap: .65rem; padding: .82rem 1rem; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); font-size: .9rem; line-height: 1.45; text-decoration: none; }
 	.nav-menu-panel a:last-child { border-bottom: 0; }
 	.nav-menu-panel a:hover { background: var(--paper-2); color: var(--accent-indigo); }
 	.nav-menu-panel span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
-	.nav-cta { border: 1px solid var(--accent-indigo-deep); border-radius: 2px; background: var(--accent-indigo-deep); color: #fff; padding: .68rem 1rem; font-size: .9rem; font-weight: 500; text-decoration: none; }
+	.nav-cta { border: 1px solid var(--accent-indigo-deep); border-radius: 2px; background: var(--accent-indigo-deep); color: #fff; padding: .68rem .92rem; font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
 	.nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; flex-direction: column; gap: 4px; }
 	.nav-toggle:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
 	.nav-toggle span:not(.sr-only) { width: 20px; height: 1px; background: currentColor; }
 	.site-footer { border-top: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
-	.footer-grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
+	.footer-grid { display: grid; grid-template-columns: minmax(15rem, 1.35fr) repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
 	.footer-brand { display: grid; align-content: start; gap: 1rem; max-width: 21rem; }
 	.footer-brand p { color: var(--ink-on-dark-soft); font-size: .9rem; }
 	.footer-apply { color: #fff; font-size: .88rem; text-decoration: none; }
 	.footer-group { display: grid; align-content: start; gap: .65rem; }
 	.footer-group h2 { margin-bottom: .25rem; color: #fff; font-family: var(--font-body); font-size: .75rem; text-transform: uppercase; }
+	.footer-group p { margin: -.2rem 0 .25rem; color: var(--ink-on-dark-mute); font-size: .78rem; line-height: 1.55; }
 	.footer-group a { color: var(--ink-on-dark-soft); font-size: .9rem; text-decoration: none; }
 	.footer-group a:hover { color: #fff; }
 	.footer-bottom { display: flex; justify-content: space-between; border-top: 1px solid var(--line-on-dark); padding-block: 1.25rem; color: var(--ink-on-dark-mute); font-size: .75rem; }
@@ -286,10 +356,11 @@ const footerGroups = isThai
 	}
 	@media (max-width: 1050px) {
 		.nav-toggle { display: flex; }
-		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; max-height: calc(100vh - var(--header-height)); overflow-y: auto; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; }
+		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; max-height: calc(100vh - var(--header-height)); overflow-y: auto; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; gap: .35rem; }
 		.nav-links.is-open { display: flex; }
 		.nav-link, .lang-switch, .nav-cta, .nav-menu summary { padding: .65rem; }
-		.nav-menu-panel { position: static; width: 100%; margin-top: .25rem; box-shadow: none; }
+		.nav-menu-panel { position: static; width: 100%; margin-top: .25rem; transform: none; box-shadow: none; }
+		.nav-menu-panel::before { display: none; }
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	}
 	@media (max-width: 640px) {

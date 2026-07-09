@@ -1,0 +1,84 @@
+---
+export interface ArchiveItem {
+	href: string;
+	title: string;
+	body?: string;
+	meta?: string;
+	number?: string;
+}
+
+interface Props {
+	items: ArchiveItem[];
+	label?: string;
+}
+
+const { items, label = "Archive list" } = Astro.props;
+---
+
+<nav class="archive-list" aria-label={label}>
+	{items.map((item, index) => (
+		<a href={item.href}>
+			<span>{item.number ?? String(index + 1).padStart(2, "0")}</span>
+			<div>
+				{item.meta && <p>{item.meta}</p>}
+				<strong>{item.title}</strong>
+				{item.body && <small>{item.body}</small>}
+			</div>
+		</a>
+	))}
+</nav>
+
+<style>
+	.archive-list {
+		display: grid;
+		border-top: 1px solid var(--line);
+	}
+
+	a {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		gap: 1rem;
+		border-bottom: 1px solid var(--line);
+		padding: 1.05rem 0;
+		text-decoration: none;
+	}
+
+	a:hover strong,
+	a:focus-visible strong {
+		color: var(--accent-indigo-deep);
+	}
+
+	a:focus-visible {
+		outline: 2px solid var(--accent-indigo);
+		outline-offset: 3px;
+	}
+
+	span,
+	p {
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: uppercase;
+	}
+
+	p {
+		margin: 0 0 0.35rem;
+	}
+
+	strong {
+		display: block;
+		color: var(--ink-1);
+		font-size: clamp(1.05rem, 2vw, 1.28rem);
+		font-weight: 500;
+		line-height: 1.35;
+	}
+
+	small {
+		display: block;
+		max-width: 52rem;
+		margin-top: 0.4rem;
+		color: var(--ink-2);
+		font-size: 0.94rem;
+		line-height: 1.65;
+	}
+</style>

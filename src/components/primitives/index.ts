@@ -1,9 +1,13 @@
 export { default as Alert } from "./Alert.astro";
+export { default as ArchiveList } from "./ArchiveList.astro";
 export { default as BoundaryNote } from "./BoundaryNote.astro";
 export { default as Breadcrumbs } from "./Breadcrumbs.astro";
 export { default as Button } from "./Button.astro";
 export { default as Card } from "./Card.astro";
+export { default as ComparisonTable } from "./ComparisonTable.astro";
+export { default as EvidenceRows } from "./EvidenceRows.astro";
 export { default as EmptyState } from "./EmptyState.astro";
+export { default as PageHero } from "./PageHero.astro";
 export { default as PortableContent } from "./PortableContent.astro";
 export { default as PricingVisibility } from "./PricingVisibility.astro";
 export { default as RelatedLinks } from "./RelatedLinks.astro";

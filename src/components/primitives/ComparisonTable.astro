@@ -1,0 +1,84 @@
+---
+export interface ComparisonRow {
+	label: string;
+	current?: string;
+	better?: string;
+	note?: string;
+}
+
+interface Props {
+	rows: ComparisonRow[];
+	currentLabel?: string;
+	betterLabel?: string;
+}
+
+const { rows, currentLabel = "Common move", betterLabel = "Better question" } = Astro.props;
+---
+
+<div class="comparison-table" role="table">
+	<div class="comparison-table__head" role="row">
+		<span role="columnheader"></span>
+		<strong role="columnheader">{currentLabel}</strong>
+		<strong role="columnheader">{betterLabel}</strong>
+	</div>
+	{rows.map((row) => (
+		<div class="comparison-table__row" role="row">
+			<span role="rowheader">{row.label}</span>
+			<p role="cell">{row.current}</p>
+			<p role="cell">{row.better}</p>
+			{row.note && <small>{row.note}</small>}
+		</div>
+	))}
+</div>
+
+<style>
+	.comparison-table {
+		border: 1px solid var(--line);
+		background: var(--paper-pure);
+	}
+
+	.comparison-table__head,
+	.comparison-table__row {
+		display: grid;
+		grid-template-columns: 0.72fr 1fr 1fr;
+		gap: 1px;
+		background: var(--line-soft);
+	}
+
+	.comparison-table__head > *,
+	.comparison-table__row > * {
+		margin: 0;
+		background: var(--paper-pure);
+		padding: 0.95rem;
+	}
+
+	.comparison-table__head strong,
+	.comparison-table__row span {
+		color: var(--ink-1);
+		font-size: 0.84rem;
+		font-weight: 500;
+	}
+
+	.comparison-table__row p,
+	.comparison-table__row small {
+		color: var(--ink-2);
+		font-size: 0.92rem;
+		line-height: 1.65;
+	}
+
+	.comparison-table__row small {
+		grid-column: 1 / -1;
+		border-top: 1px solid var(--line-soft);
+		background: var(--paper-2);
+	}
+
+	@media (max-width: 760px) {
+		.comparison-table__head {
+			display: none;
+		}
+
+		.comparison-table__row {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

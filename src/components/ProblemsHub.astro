@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { Card, EmptyState, SectionHeader } from "./primitives";
+import { Card, EmptyState, PageHero, SectionHeader } from "./primitives";
 import { DecisionGate } from "./ux";
 import { asStringArray, byOrder } from "../lib/cms-content";
 
@@ -31,13 +31,13 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 	title={isThai ? "ปัญหาที่ควรหยุดคิดก่อนเปลี่ยนองค์กร" : "Problems That Deserve A Decision Pause"}
 	description={isThai ? "ปัญหาและ decision gates สำหรับองค์กรที่ยังไม่มั่นใจว่ากำลังแก้ปัญหาถูกจุด" : "Decision gates for organizations facing recurring problems, AI adoption, workflow friction, and leadership bottlenecks."}
 >
-	<section class="problems-hero section">
-		<div class="container">
-			<p class="eyebrow">{isThai ? "Problems" : "Problems"}</p>
-			<h1>{isThai ? "เริ่มจากสิ่งที่คุณกำลังเห็น ไม่ใช่สิ่งที่เราขาย" : "Start with what you are seeing, not with what we sell."}</h1>
-			<p>{isThai ? "หน้านี้ไม่ได้บอกว่าคุณควรซื้ออะไร แต่ช่วยจัดระเบียบความไม่แน่ใจ: ปัญหาแบบไหนกำลังเกิดขึ้น และองค์กรอาจกำลังรีบตัดสินใจเรื่องใดก่อนเข้าใจความจริงร่วมกัน" : "This page does not ask you to choose a service. It organizes uncertainty: what pattern is appearing, and what decision may be premature before the organization shares reality."}</p>
-		</div>
-	</section>
+	<PageHero
+		eyebrow={isThai ? "Problems" : "Problems"}
+		title={isThai ? "เริ่มจากสิ่งที่คุณกำลังเห็น ไม่ใช่สิ่งที่เราขาย" : "Start with what you are seeing, not with what we sell."}
+		lede={isThai ? "หน้านี้ไม่ได้บอกว่าคุณควรซื้ออะไร แต่ช่วยจัดระเบียบความไม่แน่ใจ: ปัญหาแบบไหนกำลังเกิดขึ้น และองค์กรอาจกำลังรีบตัดสินใจเรื่องใดก่อนเข้าใจความจริงร่วมกัน" : "This page does not ask you to choose a service. It organizes uncertainty: what pattern is appearing, and what decision may be premature before the organization shares reality."}
+		kicker={isThai ? "Recognition -> decision risk -> better next question" : "Recognition -> decision risk -> better next question"}
+		showField
+	/>
 
 	<section class="problem-list section">
 		<div class="container">
@@ -114,25 +114,6 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 </Base>
 
 <style>
-	.problems-hero {
-		border-bottom: 1px solid var(--line);
-		padding-block: 5rem;
-	}
-
-	.problems-hero h1 {
-		max-width: 18ch;
-		font-size: clamp(2.5rem, 5vw, 4.25rem);
-		line-height: 1.04;
-	}
-
-	.problems-hero p {
-		max-width: 50rem;
-		margin-top: 1.5rem;
-		color: var(--ink-2);
-		font-size: 1.08rem;
-		line-height: 1.75;
-	}
-
 	.category-stack {
 		display: grid;
 		gap: 2.5rem;
@@ -222,12 +203,6 @@ const categories = [...new Set(sortedProblems.map((problem) => problem.data.cate
 		.problem-grid,
 		.gate-list {
 			grid-template-columns: 1fr;
-		}
-	}
-
-	@media (max-width: 640px) {
-		.problems-hero {
-			padding-block: 3.5rem;
 		}
 	}
 </style>
