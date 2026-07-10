@@ -1,6 +1,8 @@
 # SE Ocean Product Architecture
 
-Status: Phase 2 draft for founder review  
+Status: Historical Phase 2 architecture; portfolio tables superseded
+
+> Superseded on 10 July 2026 by `docs/se-ocean-positioning-and-service-strategy-2026.md` for commercial naming, service depth, entry/exit rules, pricing, and public interfaces. Preserve this document as architectural history.
 Depends on: `docs/se-ocean-business-architecture.md`  
 Scope: Product and commercial architecture only  
 Last updated: 27 June 2026

@@ -5,19 +5,18 @@ import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
 import DecisionTopography from "./visual/DecisionTopography.astro";
 import {
 	problemPages as fallbackProblemPages,
-	workFormats as fallbackWorkFormats,
 	type DecisionLang,
 } from "../data/decision-architecture";
+import { coreServicePathway, publicPositioning, servicePath } from "../data/service-pathway";
 import { asStringArray, byOrder } from "../lib/cms-content";
 
 interface Props {
 	lang?: DecisionLang;
 	problems?: any[];
-	formats?: any[];
 	caseStudies?: any[];
 	articles?: any[];
 }
-const { lang = "en", problems = [], formats = [], caseStudies = [], articles = [] } = Astro.props;
+const { lang = "en", problems = [], caseStudies = [], articles = [] } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
@@ -30,40 +29,24 @@ const problemCards = problems.length > 0
 		bodyAttrs: asStringArray(problem.data.organizational_signals)[0] ? undefined : problem.edit?.situation,
 	}))
 	: fallbackProblemPages.map((problem) => ({ slug: problem.slug, title: t(problem.title), body: t(problem.description), titleAttrs: undefined, bodyAttrs: undefined }));
-const workCards = formats.length > 0
-	? formats.toSorted(byOrder).map((format) => ({
-		slug: format.id,
-		title: format.data.name,
-		titleAttrs: format.edit?.name,
-		body: t({
-			en: format.id === "reality-mapping"
-				? "Test whether the organization is solving the right problem before committing another major change."
-				: format.id === "systems-architecture"
-					? "Design the change only after reality is clear, so one fix does not damage another part of the system."
-					: format.id === "implementation-stewardship"
-						? "Protect the original decision logic while specialists build, configure, or implement the change."
-						: "Use external judgment for complex decisions without surrendering leadership responsibility.",
-			th: format.id === "reality-mapping"
-				? "ตรวจสอบก่อนว่าองค์กรเห็นปัญหาครบพอหรือยัง ก่อนลงการเปลี่ยนแปลงใหญ่อีกครั้ง"
-				: format.id === "systems-architecture"
-					? "ออกแบบการเปลี่ยนแปลงหลังเห็นความจริงชัด เพื่อไม่ให้การแก้จุดหนึ่งสร้างปัญหาใหม่อีกจุด"
-					: format.id === "implementation-stewardship"
-						? "รักษาตรรกะการตัดสินใจเดิมระหว่างที่ผู้เชี่ยวชาญลงมือสร้าง ตั้งค่า หรือ implement"
-						: "ใช้มุมมองภายนอกกับการตัดสินใจซับซ้อน โดยไม่ยกอำนาจผู้นำออกไป",
-		}),
-	}))
-	: fallbackWorkFormats.map((format) => ({ slug: format.slug, title: t(format.title), body: t(format.headline), titleAttrs: undefined }));
+const workCards = coreServicePathway.map((service) => ({
+	slug: service.slug,
+	title: service.name[lang],
+	titleAttrs: undefined,
+	body: service.short[lang],
+	href: servicePath(service.slug, lang),
+}));
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const orientationPaths = th
 	? [
 		["01", "เริ่มจาก pattern", "ดูว่าปัญหาที่เห็นเป็นอาการเดี่ยว หรือเป็นแรงเสียดทานที่เกิดซ้ำในระบบ", `${prefix}/problems`, "ปัญหา"],
 		["02", "เข้าใจวิธีคิด", "อ่านกรอบ shared reality ก่อนเลือกการเปลี่ยนแปลงหรือเครื่องมือ", `${prefix}/how-we-think`, "วิธีคิด"],
-		["03", "ดูจุดเริ่มงาน", "เทียบสถานะการตัดสินใจกับรูปแบบงานที่ควรเริ่มจริง", `${prefix}/how-we-work`, "วิธีทำงาน"],
+		["03", "เลือกความลึกที่รับผิดชอบ", "เริ่มจาก Problem First Read แล้วลงลึกเท่าที่หลักฐานของระบบต้องการ", `${prefix}/services`, "บริการ"],
 	]
 	: [
 		["01", "Recognize the pattern", "See whether the visible issue is isolated, or part of a recurring system pattern.", `${prefix}/problems`, "Problems"],
 		["02", "Understand the lens", "Read the shared-reality logic before choosing another intervention or tool.", `${prefix}/how-we-think`, "Thinking"],
-		["03", "Find the work fit", "Compare the decision state with the responsible way to begin work.", `${prefix}/how-we-work`, "Work model"],
+		["03", "Choose the responsible depth", "Begin with a Problem First Read and deepen only as the system evidence requires.", `${prefix}/services`, "Services"],
 	];
 const latestThinking = articles.length > 0
 	? articles.slice(0, 3).map((article) => ({
@@ -86,12 +69,12 @@ const latestThinking = articles.length > 0
 const missionNotes = th
 	? [
 		["Reality before intervention", "ตรวจสอบภาพจริงก่อนเพิ่มคน ซื้อระบบ ใช้ AI หรือเปลี่ยนโครงสร้าง"],
-		["Judgment before service", "เลือกจุดเริ่มงานจากความเสี่ยงของการตัดสินใจ ไม่ใช่จากชื่อบริการ"],
+		["Narrow start, real depth", "เริ่มจากปัญหาหนึ่งเรื่อง แล้วลงลึกโดยไม่ลดความซับซ้อนของงาน"],
 		["Boundaries before proof", "แสดงหลักฐานและขอบเขตของงานโดยไม่กล่าวอ้างเกินจริง"],
 	]
 	: [
 		["Reality before intervention", "Test the real situation before adding people, systems, AI, workflows, or structure."],
-		["Judgment before service", "Select the starting point from the decision risk, not from a service menu."],
+		["Narrow start, real depth", "Begin with one problem, then deepen without flattening the complexity of the work."],
 		["Boundaries before proof", "Show evidence and limits without overstating outcomes."],
 	];
 const decisionLedger = th
@@ -109,19 +92,19 @@ const decisionLedger = th
 
 <Base
 	lang={lang}
-	title={th ? "SE Ocean — ตรวจสอบภาพจริงก่อนตัดสินใจเปลี่ยนองค์กร" : "SE Ocean — Prevent Costly Wrong Decisions"}
-	description={th ? "SE Ocean ช่วยองค์กรตรวจสอบก่อนลงคน เวลา เงิน เทคโนโลยี หรือโครงสร้าง ว่ามองเห็นปัญหาครบพอสำหรับการตัดสินใจหรือยัง" : "SE Ocean helps organizations test whether they are solving the right problem before committing people, time, money, technology, or structural change."}
+		title={th ? "SE Ocean — เริ่มจากปัญหายากหนึ่งเรื่อง" : "SE Ocean — Start With One Difficult Problem"}
+		description={publicPositioning.lede[lang]}
 >
 	<section class="recognition-hero section">
 		<DecisionTopography class="recognition-hero__topography" />
 		<div class="container hero-grid">
 			<div>
 				<p class="eyebrow">SE Ocean</p>
-				<h1>{th ? "ช่วยผู้นำเห็นภาพจริงก่อนลงการเปลี่ยนแปลงที่มีต้นทุนสูง" : "We help leaders understand what is really happening before they commit to change."}</h1>
-				<p>{th ? "SE Ocean ทำงานตรงรอยต่อของระบบ การตัดสินใจ เทคโนโลยี และมนุษย์ เพื่อให้การเปลี่ยนคน เครื่องมือ AI workflow หรือโครงสร้าง เริ่มจาก shared reality ไม่ใช่สมมติฐานที่ยังไม่ถูกทดสอบ" : "SE Ocean works where systems, decisions, technology, and human experience stop aligning, so consequential changes begin from shared reality rather than an untested assumption."}</p>
+				<h1>{publicPositioning.headline[lang]}</h1>
+				<p>{publicPositioning.lede[lang]}</p>
 				<div class="hero-actions" aria-label={th ? "เส้นทางหลักจากหน้าแรก" : "Primary homepage paths"}>
-					<a href={`${prefix}/problems`}>{th ? "เริ่มจาก pattern" : "Start with patterns"}</a>
-					<a href={`${prefix}/how-we-work`}>{th ? "ดูวิธีเริ่มงาน" : "See how work begins"}</a>
+					<a href={`${prefix}/services/problem-first-read`}>{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}</a>
+					<a href={`${prefix}/services`}>{th ? "ดูระดับความลึก" : "See the depth pathway"}</a>
 				</div>
 			</div>
 			<aside class="hero-question">
@@ -144,8 +127,8 @@ const decisionLedger = th
 		<div class="container orientation-grid">
 			<div class="orientation-copy">
 				<p class="eyebrow">{th ? "Orientation" : "Orientation"}</p>
-				<h2>{th ? "เว็บนี้ไม่เริ่มจากการขายบริการ แต่เริ่มจากการจัดรูปความไม่แน่ใจให้เห็นชัดขึ้น" : "The site begins by helping visitors organize uncertainty, not by selling a service first."}</h2>
-				<p>{th ? "ถ้าปัญหาเดิมกลับมาอีกหลังเปลี่ยนคน เครื่องมือ หรือ process จุดเริ่มที่รับผิดชอบคือการดู pattern และ decision risk ก่อนเลือก intervention" : "When the same problems return after new people, tools, or processes, the responsible starting point is to read the pattern and the decision risk before choosing an intervention."}</p>
+				<h2>{th ? "ไม่ต้องเข้าใจชื่อ service ก่อน เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "You do not need to choose the right service first. Start from what is happening now."}</h2>
+				<p>{th ? "SE Ocean ช่วยแยกสิ่งที่เห็นออกจากสิ่งที่อาจกำลังสร้างปัญหา แล้วกำหนดว่าควรหยุด ตรวจลึก ออกแบบ หรือกำกับ implementation ต่อหรือไม่" : "SE Ocean separates what is visible from what may be producing it, then determines whether the responsible next step is to stop, investigate, design, or steward implementation."}</p>
 			</div>
 			<div class="orientation-paths">
 				{orientationPaths.map(([num, title, body, href, label]) => (
@@ -203,19 +186,19 @@ const decisionLedger = th
 		<div class="container">
 			<div class="section-heading">
 				<p class="eyebrow">{th ? "How We Work" : "How We Work"}</p>
-				<h2>{th ? "งานที่ซื้อได้ยังชัด แต่ไม่ได้ถูกเสนอเหมือน catalog" : "The work is buyable, but it is not presented as a catalog."}</h2>
-				<p>{th ? "จุดเริ่มที่เหมาะขึ้นกับว่าปัญหายังไม่ชัด ต้องการ shared reality ต้องออกแบบ intervention หรือต้องมี judgment คอยรักษาทิศระหว่าง implement" : "The responsible starting point depends on whether the problem is unclear, shared reality is missing, an intervention must be designed, or judgment must be protected during implementation."}</p>
+				<h2>{th ? "หนึ่งแกนงานที่ลึกขึ้นตามหลักฐาน" : "One body of work that deepens with the evidence."}</h2>
+				<p>{th ? "นี่คือ ladder of commitment ไม่ใช่ ladder of sophistication จุดเริ่มแคบแต่ไม่ตื้น และงานถัดไปเกิดจาก decision gate ใหม่ ไม่ใช่ automatic upsell" : "This is a ladder of commitment, not sophistication. The start is narrow, not shallow, and later work requires a new decision justification rather than an automatic upsell."}</p>
 			</div>
 			<div class="work-index">
-				{workCards.map((format, index) => (
-					<a href={`${prefix}/work-with-us/${format.slug}`}>
+	{workCards.map((format, index) => (
+					<a href={format.href}>
 						<span>0{index + 1}</span>
-						<strong {...format.titleAttrs}>{format.title}</strong>
+						<strong>{format.title}</strong>
 						<p>{format.body}</p>
 					</a>
 				))}
 			</div>
-			<a class="text-link" href={`${prefix}/how-we-work`}>{th ? "ดูวิธีทำงานทั้งหมด" : "See how we work"} →</a>
+			<a class="text-link" href={`${prefix}/services`}>{th ? "ดูระดับงานทั้งหมด" : "Explore the full service pathway"} →</a>
 		</div>
 	</section>
 
@@ -251,11 +234,11 @@ const decisionLedger = th
 
 	<section class="home-cta section">
 		<div class="container">
-			<h2>{th ? "ถ้าการตัดสินใจครั้งนี้อิงภาพที่ยังไม่ครบ ต้นทุนจะสูงแค่ไหน" : "If this decision is wrong, what will it cost?"}</h2>
-			<p>{th ? "เล่าบริบทจริงเพื่อประเมินว่าควรเริ่มจาก Reality Mapping, Systems Architecture, งาน stewardship หรือควรหยุดและเปลี่ยนคำถามก่อน" : "Share the real context so SE Ocean can assess whether the next responsible step is Reality Mapping, Systems Architecture, stewardship, or stopping to ask a better question first."}</p>
+			<h2>{th ? "เริ่มจากปัญหาที่กำลังเกิดขึ้นจริงหนึ่งเรื่อง" : "Start with one problem that is happening now."}</h2>
+			<p>{th ? "เล่าบริบทเท่าที่จำเป็นเพื่อประเมินว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับ implementation" : "Share only the context needed to assess whether the responsible next step is to stop, begin with a Problem First Read, investigate the system, design, or steward implementation."}</p>
 			<div class="home-cta__actions">
 				<a class="btn btn-primary btn-lg" href={`${prefix}/decision-risk-self-assessment`}>{th ? "ทำ Decision Risk Self-Assessment" : "Take the Decision Risk Self-Assessment"} →</a>
-				<a class="btn btn-secondary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าบริบท" : "Start a conversation"} →</a>
+				<a class="btn btn-secondary btn-lg" href={`${prefix}/apply?interest=problem-first-read`}>{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"} →</a>
 			</div>
 		</div>
 	</section>

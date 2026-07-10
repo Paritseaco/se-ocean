@@ -1,0 +1,8 @@
+---
+import ServicePathPage from "../../../components/ServicePathPage.astro";
+import { getService } from "../../../data/service-pathway";
+
+const service = getService(Astro.params.slug);
+if (!service || service.kind === "advisory") return Astro.redirect("/th/services", 302);
+---
+<ServicePathPage lang="th" service={service} />

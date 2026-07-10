@@ -1,6 +1,8 @@
 # SE Ocean Repositioning Strategy 2026
 
-Status: Active strategic and commercial source of truth
+Status: Historical strategy; category and service tables superseded
+
+> Superseded on 10 July 2026 by `docs/se-ocean-positioning-and-service-strategy-2026.md`. Preserve this document as history; use the new document for public positioning, target customer, services, prices, claims, and migration decisions.
 
 Last updated: 20 June 2026
 

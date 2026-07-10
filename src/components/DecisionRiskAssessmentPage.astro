@@ -24,8 +24,8 @@ const copy = isThai
 		calculate: "ดู Risk Pattern",
 		incomplete: "กรุณาตอบให้ครบทุกข้อก่อนดูผล",
 		resultEyebrow: "Risk Pattern",
-		leadTitle: "อยากให้ SE Ocean review ผลนี้ต่อหรือไม่",
-		leadBody: "ส่งผลลัพธ์พร้อมบริบทสั้น ๆ ได้ ระบบจะบันทึกเป็น lead และเราจะประเมินว่าควรเริ่มจาก Decision Readiness Review, Reality Mapping หรือควรส่งต่อทางอื่น",
+		leadTitle: "อยากเริ่มจากปัญหานี้หนึ่งเรื่องหรือไม่",
+		leadBody: "ส่งผลลัพธ์พร้อมบริบทสั้น ๆ ได้ เราจะประเมินว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ หรือส่งต่อทางอื่น",
 		name: "ชื่อ",
 		email: "อีเมล",
 		country: "ประเทศ",
@@ -35,7 +35,7 @@ const copy = isThai
 		submit: "ส่งผลลัพธ์ให้ SE Ocean review",
 		submitError: "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง",
 		submitSuccess: "ส่งผลลัพธ์แล้ว Ref:",
-		nextCta: "ถ้าผลนี้ตรงกับสถานการณ์จริง ขั้นถัดไปคือเล่าบริบทเพื่อประเมินความเหมาะสม",
+		nextCta: "ผลลัพธ์เป็นเพียง pattern เบื้องต้น อ่าน checklist ที่เกี่ยวข้องก่อนตัดสินใจว่าจะเล่าบริบทหรือไม่",
 	}
 	: {
 		title: "Decision Risk Self-Assessment",
@@ -50,8 +50,8 @@ const copy = isThai
 		calculate: "Show Risk Pattern",
 		incomplete: "Please answer every question before viewing the result.",
 		resultEyebrow: "Risk Pattern",
-		leadTitle: "Want SE Ocean to review this result?",
-		leadBody: "Send the result with brief context. It will be captured as a lead so we can assess whether the right next step is a Decision Readiness Review, Reality Mapping, or a referral elsewhere.",
+		leadTitle: "Want to start with this one problem?",
+		leadBody: "Send the result with brief context. We will assess whether the responsible next step is to stop, begin with a Problem First Read, investigate the system, or refer elsewhere.",
 		name: "Name",
 		email: "Email",
 		country: "Country",
@@ -61,7 +61,7 @@ const copy = isThai
 		submit: "Send result for SE Ocean review",
 		submitError: "Submission failed. Please try again.",
 		submitSuccess: "Result submitted. Ref:",
-		nextCta: "If this result reflects your real situation, the next step is to share context for fit review.",
+		nextCta: "This is an initial pattern, not a diagnosis. Read the related checklist before deciding whether to share context.",
 	};
 
 const questions = isThai
@@ -93,22 +93,22 @@ const questions = isThai
 const results = isThai
 	? {
 		people: {
-			title: "People Assumption Risk",
+			title: "Role and Authority Misread Risk",
 			body: "องค์กรอาจกำลังอธิบายปัญหาเป็นเรื่องคนก่อนเห็นระบบงานครบ ทั้งที่ข้อจำกัดจริงอาจอยู่ที่อำนาจ การส่งต่องาน หรือความชัดเจนของบทบาท",
 			next: "ก่อนเปลี่ยนคนอีกครั้ง ควรตรวจว่าคนกำลังแบกรับระบบที่ออกแบบให้ทำงานดีได้ยากหรือไม่",
 		},
 		workflow: {
-			title: "Workflow Reality Risk",
+			title: "Workflow and Handoff Risk",
 			body: "กิจกรรมเพิ่มขึ้น แต่การตัดสินใจและความคืบหน้าไม่ชัดขึ้น ความเสี่ยงอาจอยู่ที่การไหลของงาน ข้อมูล owner หรือ exception",
 			next: "ควรดู workflow ตามที่เกิดขึ้นจริง ไม่ใช่เฉพาะ process ที่เขียนไว้",
 		},
 		systems: {
-			title: "Tool / AI Misread Risk",
+			title: "Tool or AI Substitution Risk",
 			body: "องค์กรอาจกำลังใช้เครื่องมือ ระบบ หรือ AI เพื่อแก้ปัญหาที่ยังนิยามไม่ชัด ซึ่งเสี่ยงฝังความสับสนเดิมให้แก้ยากขึ้น",
 			next: "ก่อนซื้อหรือ automate ควรตรวจว่ากระบวนการ อำนาจตรวจทาน และ accountability พร้อมหรือยัง",
 		},
 		structure: {
-			title: "Structure Without Decision Logic Risk",
+			title: "Reorganization Misread Risk",
 			body: "การเปลี่ยนโครงสร้างอาจไม่แก้ปัญหา หากตรรกะการตัดสินใจ อำนาจ และ escalation ยังเหมือนเดิม",
 			next: "ควรแยกให้ออกว่าปัญหาอยู่ที่โครงสร้างจริง หรืออยู่ที่สิทธิ์ตัดสินใจที่ไม่ชัด",
 		},
@@ -120,22 +120,22 @@ const results = isThai
 	}
 	: {
 		people: {
-			title: "People Assumption Risk",
+			title: "Role and Authority Misread Risk",
 			body: "The organization may be naming the problem as people too quickly, while the real constraint may sit in work design, authority, or role clarity.",
 			next: "Before replacing people again, test whether capable people are absorbing a system that makes good work difficult.",
 		},
 		workflow: {
-			title: "Workflow Reality Risk",
+			title: "Workflow and Handoff Risk",
 			body: "Activity is increasing, but decisions and progress are not becoming clearer. The risk may sit in work flow, information, owners, or exceptions.",
 			next: "Read the workflow as it actually happens, not only as the process is documented.",
 		},
 		systems: {
-			title: "Tool / AI Misread Risk",
+			title: "Tool or AI Substitution Risk",
 			body: "The organization may be using software, systems, or AI to solve a problem that has not yet been defined clearly, hard-coding confusion.",
 			next: "Before buying or automating, test whether the workflow, review authority, and accountability are ready.",
 		},
 		structure: {
-			title: "Structure Without Decision Logic Risk",
+			title: "Reorganization Misread Risk",
 			body: "A new structure may not solve the problem if decision logic, authority, and escalation remain unchanged.",
 			next: "Separate whether the issue is truly structure, or unclear decision rights inside the current structure.",
 		},
@@ -196,6 +196,10 @@ const resultPayload = { results, copy };
 					<p id="result-body"></p>
 					<p id="result-next" class="result-next"></p>
 					<dl id="score-list" class="score-list"></dl>
+					<div class="result-links">
+						<a href={`${prefix}/problems`}>{isThai ? "อ่าน checklist และ decision gates ที่เกี่ยวข้อง" : "Read the related checklists and decision gates"} →</a>
+						<a href={`${prefix}/services/problem-first-read`}>{isThai ? "ดูขอบเขต Problem First Read" : "Review the Problem First Read boundary"} →</a>
+					</div>
 					<form id="assessment-lead-form" class="lead-form">
 						<h3>{copy.leadTitle}</h3>
 						<p>{copy.leadBody}</p>
@@ -259,7 +263,7 @@ const resultPayload = { results, copy };
 			`Recommended next question: ${detail.next}`,
 		].join("\n");
 		if (situationInput) situationInput.value = latestSummary;
-		if (desiredOutcomeInput) desiredOutcomeInput.value = `Review ${detail.title} and assess whether Decision Readiness Review or Reality Mapping is appropriate.`;
+		if (desiredOutcomeInput) desiredOutcomeInput.value = `Review ${detail.title} and assess whether to stop, begin with Problem First Read, or investigate the relevant system.`;
 		empty.hidden = true;
 		result.hidden = false;
 	});
@@ -449,6 +453,24 @@ const resultPayload = { results, copy };
 	.score-list dd {
 		color: var(--accent-indigo-deep);
 		font-family: var(--font-mono);
+	}
+
+	.result-links {
+		display: grid;
+		gap: 0.65rem;
+		border-top: 1px solid var(--line);
+		padding-top: 1rem;
+	}
+
+	.result-links a {
+		color: var(--accent-indigo-deep);
+		font-size: 0.92rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.result-links a:hover {
+		text-decoration: underline;
 	}
 
 	.lead-form {

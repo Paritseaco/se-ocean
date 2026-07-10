@@ -29,11 +29,14 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 ${concepts}
 
 ## Commercial model
-- Public pages are decision-first, not a service catalogue. No referral is required.
-- The first conversion is sharing context so SE Ocean can assess fit, scope, and the responsible starting point.
-- Work formats are decision-state support, not a service catalogue.
+- Start with one difficult problem and go as deep as the system requires.
+- The public pathway is Problem First Read, System Diagnostic, System Architecture, and Implementation Stewardship, with Strategic Decision Advisory as a parallel path.
+- This is a ladder of commitment, not sophistication. It is not a mandatory funnel or automatic upsell.
+- Problem First Read is a paid standalone first step. It produces hypotheses, evidence gaps, and written direction, not a full diagnosis or root-cause claim.
+- The first conversion is sharing one-problem context so SE Ocean can assess fit and the responsible starting depth.
+- AI, automation, search, discovery, KPI, and governance are specialist applications inside diagnostic or architecture work.
 
-## Public work formats
+## Public service pathway
 ${workFormats}
 
 ## Paritsea relationship

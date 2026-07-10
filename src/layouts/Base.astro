@@ -109,15 +109,16 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "งาน",
-			lede: "เลือกจุดเริ่มจากสถานะของการตัดสินใจ",
-			href: "/th/how-we-work",
+			label: "บริการ",
+			lede: "เริ่มจากขอบเขตเล็ก แล้วลงลึกเท่าที่หลักฐานต้องการ",
+			href: "/th/services",
 			links: [
 				["วิธีเริ่มงาน", "/th/how-we-work"],
-				["Reality Mapping", "/th/work-with-us/reality-mapping"],
-				["Systems Architecture", "/th/work-with-us/systems-architecture"],
-				["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"],
-				["Strategic Advisory", "/th/work-with-us/strategic-advisory"],
+				["Problem First Read", "/th/services/problem-first-read"],
+				["System Diagnostic", "/th/services/system-diagnostic"],
+				["System Architecture", "/th/services/system-architecture"],
+				["Implementation Stewardship", "/th/services/implementation-stewardship"],
+				["Strategic Decision Advisory", "/th/advisory/strategic-decisions"],
 			],
 		},
 		{
@@ -144,15 +145,16 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "Work",
-			lede: "Choose the start from the decision state",
-			href: "/how-we-work",
+			label: "Services",
+			lede: "Begin narrowly, then deepen with the evidence",
+			href: "/services",
 			links: [
 				["How We Work", "/how-we-work"],
-				["Reality Mapping", "/work-with-us/reality-mapping"],
-				["Systems Architecture", "/work-with-us/systems-architecture"],
-				["Implementation Stewardship", "/work-with-us/implementation-stewardship"],
-				["Strategic Advisory", "/work-with-us/strategic-advisory"],
+				["Problem First Read", "/services/problem-first-read"],
+				["System Diagnostic", "/services/system-diagnostic"],
+				["System Architecture", "/services/system-architecture"],
+				["Implementation Stewardship", "/services/implementation-stewardship"],
+				["Strategic Decision Advisory", "/advisory/strategic-decisions"],
 			],
 		},
 		{
@@ -179,12 +181,12 @@ const utilityNav = isThai
 const footerGroups = isThai
 	? [
 		{ title: "เริ่มต้น", text: "เริ่มจากรูปแบบปัญหาและความเสี่ยง", links: [["ปัญหา", "/th/problems"], ["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"], ["วิธีคิด", "/th/how-we-think"], ["FAQ", "/th/faq"]] },
-		{ title: "งาน", text: "รูปแบบงานตามสถานะการตัดสินใจ", links: [["Reality Mapping", "/th/work-with-us/reality-mapping"], ["Systems Architecture", "/th/work-with-us/systems-architecture"], ["Implementation Stewardship", "/th/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/th/work-with-us/strategic-advisory"]] },
+		{ title: "บริการ", text: "หนึ่งเส้นทางที่ลึกขึ้นตามหลักฐาน", links: [["Problem First Read", "/th/services/problem-first-read"], ["System Diagnostic", "/th/services/system-diagnostic"], ["System Architecture", "/th/services/system-architecture"], ["Implementation Stewardship", "/th/services/implementation-stewardship"], ["Strategic Decision Advisory", "/th/advisory/strategic-decisions"]] },
 		{ title: "หลักฐาน", text: "กรณีศึกษาและบทความแบบไม่กล่าวอ้างเกินจริง", links: [["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["ค้นหา", "/th/search"], ["เกี่ยวกับ", "/th/about"], ["Commercial Terms", "/th/commercial-terms"]] },
 	]
 	: [
 		{ title: "Start", text: "Begin with patterns and risk", links: [["Problems", "/problems"], ["Decision Risk Self-Assessment", "/decision-risk-self-assessment"], ["How We Think", "/how-we-think"], ["FAQ", "/faq"]] },
-		{ title: "Work", text: "Work formats by decision state", links: [["Reality Mapping", "/work-with-us/reality-mapping"], ["Systems Architecture", "/work-with-us/systems-architecture"], ["Implementation Stewardship", "/work-with-us/implementation-stewardship"], ["Strategic Advisory", "/work-with-us/strategic-advisory"]] },
+		{ title: "Services", text: "One pathway that deepens with the evidence", links: [["Problem First Read", "/services/problem-first-read"], ["System Diagnostic", "/services/system-diagnostic"], ["System Architecture", "/services/system-architecture"], ["Implementation Stewardship", "/services/implementation-stewardship"], ["Strategic Decision Advisory", "/advisory/strategic-decisions"]] },
 		{ title: "Evidence", text: "Bounded proof and thinking", links: [["Case Studies", "/case-studies"], ["Insights", "/insights"], ["Search", "/search"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
 	];
 const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -250,7 +252,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 					))}
 					{utilityNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]}>{item.label}</a>)}
 					<a href={alternatePath ?? (isThai ? "/" : "/th")} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
-					<a href={`${prefix}/apply`} class="nav-cta">{isThai ? "เล่าบริบท" : "Share your context"}</a>
+					<a href={`${prefix}/apply?interest=problem-first-read`} class="nav-cta">{isThai ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}</a>
 				</nav>
 			</div>
 		</header>
@@ -272,7 +274,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
 					<p>{isThai ? "สร้างภาพจริงร่วมกันก่อนเริ่มการเปลี่ยนแปลงสำคัญ ไม่ว่าจะเป็นคน ระบบ เทคโนโลยี หรือโครงสร้าง" : "Shared organizational reality before change begins. Start with the real pattern before changing people, systems, or technology."}</p>
-					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าบริบทเพื่อหาจุดเริ่มต้น" : "Share your context"}</a>
+					<a href={`${prefix}/apply?interest=problem-first-read`} class="footer-apply">{isThai ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}</a>
 				</div>
 				{footerGroups.map((group) => (
 					<div class="footer-group"><h2>{group.title}</h2><p>{group.text}</p>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>

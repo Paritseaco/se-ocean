@@ -39,12 +39,17 @@ ${concepts}
 - Case Studies: ${SITE_URL}/case-studies
 - FAQ: ${SITE_URL}/faq
 
-[Work formats]
+[Service pathway]
 ${workFormats}
 
 [Access and pricing]
-- Public pages are decision-first, not a service catalog.
-- The first conversion is sharing context, not buying a package.
+- Start with one difficult problem and go as deep as the system requires.
+- Problem First Read is a paid standalone first step, not a full diagnosis or root-cause claim.
+- System Diagnostic, System Architecture, and Implementation Stewardship deepen only when evidence justifies the next commitment.
+- Strategic Decision Advisory is a parallel path for a defined consequential decision.
+- AI, automation, search, discovery, KPI, and governance are specialist applications, not primary service pillars.
+- Stop, self-handle, and referral can be successful outcomes. Deeper work is never automatic.
+- The first conversion is sharing one-problem context, not buying a package or requesting an automatic proposal.
 - Application: ${registry.contact.apply}
 
 [Paritsea]

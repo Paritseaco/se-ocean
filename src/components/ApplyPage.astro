@@ -3,22 +3,23 @@ import Base from "../layouts/Base.astro";
 import { PageHero } from "./primitives";
 import { type PracticeLang } from "../data/practices";
 import { countryOptions } from "../data/countries";
-import { applyPageCopy, inquiryInterestOptions } from "../lib/microcopy";
+import { applyPageCopy, inquiryDecisionStateOptions, inquiryInterestValues } from "../lib/microcopy";
 interface Props { lang?: PracticeLang }
 const { lang = "en" } = Astro.props; const th = lang === "th";
-const initialInterest = Astro.url.searchParams.get("interest") ?? "not-sure";
+const requestedInterest = Astro.url.searchParams.get("interest") ?? "not-sure";
+const initialInterest = inquiryInterestValues.has(requestedInterest) ? requestedInterest : "not-sure";
 const countries = countryOptions(lang);
 const copy = applyPageCopy[lang];
-const interests = inquiryInterestOptions[lang];
+const decisionStates = inquiryDecisionStateOptions[lang];
 const reviewNotes = th
 	? [
 		["01", "Fit", "ดูว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือควรแนะนำทางอื่น"],
-		["02", "Scope", "แยกว่าควรเริ่มจาก review สั้น ๆ, mapping, architecture, stewardship หรือ advisory"],
+		["02", "Depth", "แยกว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับ implementation"],
 		["03", "Boundary", "ตรวจ conflict, confidentiality และสิ่งที่ไม่ควรรับงาน"],
 	]
 	: [
 		["01", "Fit", "Assess whether SE Ocean is the responsible starting point or whether another path is better."],
-		["02", "Scope", "Separate a short review, mapping, architecture, stewardship, or advisory start."],
+		["02", "Depth", "Separate whether to stop, begin with a Problem First Read, investigate, design, or steward implementation."],
 		["03", "Boundary", "Check conflicts, confidentiality, and work that should not be accepted."],
 	];
 ---
@@ -57,9 +58,10 @@ const reviewNotes = th
 			<header class="form-intro">
 				<p class="eyebrow">{th ? "Fit review" : "Fit review"}</p>
 				<h2>{th ? "เล่าบริบทเท่าที่จำเป็น" : "Share only the context needed for review."}</h2>
-				<p>{th ? "ถ้ายังไม่รู้ว่าควรเลือกบริการไหน ให้เลือก 'ยังไม่แน่ใจ' ได้เลย จุดสำคัญคือ decision ที่กำลังเสี่ยง ไม่ใช่ชื่อบริการ" : "If you do not know which service fits, choose 'Not sure.' The useful signal is the decision at risk, not the service name."}</p>
+				<p>{th ? "ไม่ต้องเลือก service ให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง" : "You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk."}</p>
 			</header>
 			<input type="hidden" name="language" value={lang} />
+			<input type="hidden" name="interest" value={initialInterest} />
 			<div class="two">
 				<label>{copy.labels.name}<input name="name" autocomplete="name" maxlength="160" required /></label>
 				<label>{copy.labels.email}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label>
@@ -70,11 +72,11 @@ const reviewNotes = th
 			</div>
 			<div class="two">
 				<label>{copy.labels.country}<select name="country" autocomplete="country" required><option value="">{copy.labels.selectCountry}</option>{countries.map((country) => <option value={country.code}>{country.label}</option>)}</select></label>
-				<label>{copy.labels.interest}<select name="interest" required>{interests.map(([value, label]) => <option value={value} selected={initialInterest === value}>{label}</option>)}</select></label>
+				<label>{copy.labels.interest}<select name="decision_state" required>{decisionStates.map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
 			</div>
 			<input type="hidden" name="timezone" value="" />
-			<label for="situation">{copy.labels.situation}</label>
-			<textarea id="situation" name="situation" rows="7" maxlength="3000" placeholder={copy.situationPlaceholder} required></textarea>
+			<label for="problem_context">{copy.labels.situation}</label>
+			<textarea id="problem_context" name="problem_context" rows="7" maxlength="3000" placeholder={copy.situationPlaceholder} required></textarea>
 			<div class="two optional-row">
 				<label>{copy.labels.teamSize}<select name="team_size"><option value="">-</option><option>Solo</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label>
 				<label>{copy.labels.timeline}<select name="timeline"><option value="">-</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label>

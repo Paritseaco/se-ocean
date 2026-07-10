@@ -473,10 +473,42 @@ Future implications:
 
 Phase 8 must use these appendices when defining CMS schema, content migration, search, related-content components, internal linking, `llms.txt`, `ai.txt`, structured data, and knowledge governance.
 
+### ADR-013: Adopt One Evidence-Gated Service Family
+
+Date: 10 July 2026
+Status: Approved
+
+Reason:
+
+The previous portfolio made the entry point difficult to understand and required buyers to learn internal work-format language. Simplifying the start must not make SE Ocean shallow or look like generic consulting.
+
+Approved solution:
+
+- Use **Problem First Read** as a paid standalone entry for one difficult problem.
+- Use one public depth path: Problem First Read, System Diagnostic, System Architecture, and Implementation Stewardship.
+- Keep Strategic Decision Advisory as a parallel path for a defined consequential decision.
+- Treat progression as an evidence-gated commitment decision, not a mandatory funnel or automatic upsell.
+- Keep AI, automation, search, discovery, KPI, and governance as specialist applications inside diagnostic or architecture work.
+- Migrate canonical commercial routes to `/services/*` and `/advisory/strategic-decisions`, preserving legacy redirects and records.
+- Use `docs/se-ocean-positioning-and-service-strategy-2026.md` as the commercial source of truth.
+
+Affected phases:
+
+- Product Architecture
+- Information Architecture
+- Communication Architecture
+- Implementation
+- Optimization
+
+Future implications:
+
+All public copy, structured content, pricing, Apply interfaces, search, sitemap, machine-readable knowledge, validation, and measurement must preserve the difference between hypotheses and diagnosis. Stop, self-handle, referral, and no-change outcomes remain valid. Analytics remains deferred under TDR-024 and must never receive free-text inquiry context or PII.
+
 ## 5. Change Log
 
 | Date | Phase | What changed | Why it changed | Impact | Approval status |
 | --- | --- | --- | --- | --- | --- |
+| 10 July 2026 | Product and commercial architecture | Approved Problem First Read and one evidence-gated service family. | Make the start understandable without reducing SE Ocean's depth. | Supersedes earlier category and service tables; migrates public routes, prices, interfaces, and machine-readable surfaces. | Approved |
 | 27 June 2026 | Phase 1 | Created Business Architecture. | Needed business foundation before website work. | Established philosophy, promise, outcomes, principles, boundaries. | Approved |
 | 27 June 2026 | Phase 1 | Added Decision Gates, Decision States, First Principles. | Needed permanent strategic principles before IA. | Strengthened future decision rules. | Approved |
 | 27 June 2026 | Phase 1 | Added Strategic Advantage, Core Capabilities, Evidence of Thinking. | Needed clearer explanation of why SE Ocean is different. | Made capability and evidence logic constitutional. | Approved |

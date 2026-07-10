@@ -15,6 +15,11 @@ export interface ArticleFaq {
 	answer: string;
 }
 
+export interface ArticleRelatedLink {
+	href: string;
+	label: string;
+}
+
 export interface Article {
 	slug: string;
 	title: string;
@@ -32,6 +37,8 @@ export interface Article {
 	summary: string[];
 	sections: ArticleSection[];
 	faqs: ArticleFaq[];
+	language?: "th" | "en";
+	relatedLinks?: ArticleRelatedLink[];
 }
 
 export const ARTICLE_SLUG_MAX_LENGTH = 60;
@@ -40,6 +47,313 @@ export const ARTICLE_SLUG_MAX_WORDS = 5;
 const articleSlugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const articles: Article[] = [
+	{
+		slug: "recurring-organizational-problems",
+		language: "en",
+		title: "Why Recurring Problems Survive New Tools and Reorganizations",
+		seoTitle: "Why Recurring Problems Survive Change",
+		description:
+			"Recurring organizational problems usually persist because decision rights, handoffs, or exception rules remain unchanged beneath the visible fix.",
+		excerpt:
+			"When the same problem returns after new tools, people, or a reorganization, the useful question is not who failed. It is what the system still requires people to work around.",
+		kicker: "Structural Diagnosis",
+		publishedAt: "2026-07-10T09:00:00+07:00",
+		updatedAt: "2026-07-10T09:00:00+07:00",
+		readingTime: "7 min",
+		targetKeyword: "recurring organizational problems",
+		secondaryKeywords: [
+			"recurring business problems",
+			"organizational root cause analysis",
+			"decision bottlenecks",
+		],
+		image: "/articles/recurring-organizational-problems.svg",
+		imageAlt: "Decision loop diagram showing why recurring organizational problems return",
+		summary: [
+			"A recurring problem is often evidence that the visible fix changed activity, while the decision path, ownership, or exception rule beneath it stayed intact.",
+			"The fastest useful diagnosis follows one real case from trigger to outcome, including every override, wait, and handoff that the formal process leaves out.",
+			"Do not redesign the whole organization first. Test one critical path, make the decision owner and acceptance condition explicit, then see whether the loop actually stops.",
+		],
+		sections: [
+			{
+				heading: "Recurring organizational problems are usually system signals",
+				paragraphs: [
+					"A problem that returns after a new tool, a new hire, or a reorganization is not automatically a people problem. It often means the intervention changed the visible layer of work while the system still asks people to compensate for an unresolved decision, unclear ownership, or broken handoff.",
+					"The pattern matters more than the latest incident. If experienced people keep creating workarounds, leaders keep becoming the final approver, or teams keep reopening the same conversation, the organization has not yet changed the condition that produces the problem.",
+				],
+			},
+			{
+				heading: "Follow the loop, not the org chart",
+				paragraphs: [
+					"Start with one recent example that everyone agrees was costly, slow, or confusing. Trace it from the moment the work was triggered to the moment the outcome was accepted. Ask what information was needed, who could decide, who actually decided, and what happened when the case did not fit the rule.",
+					"This is different from reviewing an org chart or an ideal process. The useful map includes the unofficial escalation, the chat message that unblocks the work, the person who quietly repairs the data, and the point where nobody is authorized to accept a trade-off.",
+				],
+				bullets: [
+					"What triggers the work and what counts as a completed outcome?",
+					"Which decision changes cost, risk, customer impact, or priority?",
+					"Who has the authority to make that decision in the normal case?",
+					"What exception pushes the work outside the stated process?",
+					"Who owns the result after the handoff, not only the task before it?",
+				],
+			},
+			{
+				heading: "A practical example: the customer exception that keeps escalating",
+				paragraphs: [
+					"Imagine a customer team promises a delivery change, operations can technically make it, and finance must approve the commercial exception. On paper, each team owns a clear step. In practice, nobody owns the decision across all three consequences, so a senior leader is pulled in whenever time, margin, and customer commitment conflict.",
+					"Adding a ticketing tool may make the delay more visible, but it does not decide who can accept the trade-off. Reorganizing customer success and operations may move the meeting, but it does not create a decision right. The loop stops only when the organization defines the decision boundary, the accountable owner, the evidence needed, and the escalation condition.",
+				],
+				table: {
+					headers: ["Visible response", "What remains unchanged", "What to test instead"],
+					rows: [
+						["Add a new tracker", "No one can accept the trade-off", "Name the decision owner and threshold"],
+						["Hire a coordinator", "The coordinator still needs leader approval", "Move authority with the responsibility"],
+						["Rewrite the process", "Exceptions still have no route", "Define exception and escalation rules"],
+					],
+				},
+			},
+			{
+				heading: "Test a smaller structural change before investing heavily",
+				paragraphs: [
+					"A responsible change begins with a narrow, observable test. Choose one recurring decision path, write the current rule and workaround in plain language, then make one structural change: assign a decision owner, clarify an acceptance condition, or define the exception route. Run that change long enough to see real cases, not only an optimistic workshop scenario.",
+					"This approach protects the organization from implementing a confident-looking solution that cannot carry the work. It also creates evidence: the next decision can be based on whether the loop changed, rather than on whether the intervention felt active.",
+				],
+			},
+			{
+				heading: "Common mistakes when recurring problems are diagnosed",
+				paragraphs: [
+					"The common failure is treating recurrence as a demand for more effort. More meetings, dashboards, roles, or software can be useful after the operating logic is clear. Before then, they often add another layer for people to work around.",
+				],
+				bullets: [
+					"Starting from a solution category before defining the decision that keeps failing.",
+					"Calling a handoff problem a communication problem without identifying the missing owner.",
+					"Measuring activity, such as tickets closed, while leaving outcome acceptance undefined.",
+					"Using a reorganization to avoid a decision about authority and accountability.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "Why do the same business problems return after a reorganization?",
+				answer: "A reorganization changes reporting lines, but recurrence continues when the decision rights, handoffs, and exception rules that produce the issue have not changed. Trace a real case before changing the structure again.",
+			},
+			{
+				question: "How do you find the root cause of a recurring organizational problem?",
+				answer: "Follow one recent case end to end. Map the trigger, decisions, owners, handoffs, exceptions, and outcome acceptance. The root cause is often where responsibility and authority stop matching.",
+			},
+			{
+				question: "Should we buy a new tool when a problem keeps returning?",
+				answer: "Only after the underlying workflow and decision logic are clear. A tool can make work visible or faster, but it cannot create missing authority, ownership, or exception rules by itself.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/problems/same-problems-return", label: "Explore the recurring-problems pattern" },
+			{ href: "/services/system-diagnostic", label: "See how System Diagnostic works" },
+			{ href: "/how-we-work", label: "Read the SE Ocean working method" },
+		],
+	},
+	{
+		slug: "ai-accountability-undefined",
+		language: "en",
+		title: "AI Adoption Fails When Accountability Is Undefined",
+		seoTitle: "AI Adoption Fails Without Accountability",
+		description:
+			"AI adoption creates operational risk when teams automate or delegate work before defining decision rights, human review, exceptions, and acceptance conditions.",
+		excerpt:
+			"AI can accelerate a workflow, but it cannot answer who owns a harmful output, an exception, or the decision to act. That accountability has to be designed first.",
+		kicker: "AI Workflow Governance",
+		publishedAt: "2026-07-10T09:10:00+07:00",
+		updatedAt: "2026-07-10T09:10:00+07:00",
+		readingTime: "7 min",
+		targetKeyword: "AI accountability in organizations",
+		secondaryKeywords: [
+			"AI workflow governance",
+			"AI decision rights",
+			"human AI accountability",
+		],
+		image: "/articles/ai-accountability-undefined.svg",
+		imageAlt: "AI workflow governance diagram showing human accountability around an AI system",
+		summary: [
+			"AI does not remove accountability; it makes unclear accountability more consequential because work can travel faster and appear more credible.",
+			"Before deploying an AI workflow, define the decision being supported, the human owner, the information boundary, the exception route, and the condition for accepting the result.",
+			"The safest first use cases are bounded, reviewable, and reversible. High-impact decisions need a clear human authority rather than a vague promise of oversight.",
+		],
+		sections: [
+			{
+				heading: "AI changes the speed of a decision, not who should own it",
+				paragraphs: [
+					"AI adoption fails when an organization treats a system output as if it were a decision owner. A model can summarize, classify, draft, recommend, or route work. It cannot hold the business, legal, customer, or human consequences of acting on its output.",
+					"When accountability is undefined, the team often discovers the gap only after an error. People assume someone else reviewed the output, an exception has no path, or an automated recommendation becomes the default simply because it arrived quickly. The system then amplifies ambiguity rather than reducing it.",
+				],
+			},
+			{
+				heading: "Define five boundaries before an AI workflow goes live",
+				paragraphs: [
+					"A useful governance conversation is concrete. It does not begin with an abstract policy about responsible AI. It begins with one workflow and the conditions under which an output can influence a real decision.",
+				],
+				bullets: [
+					"Decision boundary: what decision is the workflow informing, and what is it never allowed to decide?",
+					"Accountable owner: which named role accepts the outcome and can stop the workflow?",
+					"Information boundary: what data is permitted, sensitive, uncertain, or excluded?",
+					"Exception boundary: what signals a case that needs human judgment or escalation?",
+					"Acceptance boundary: what evidence must be present before the output is acted on?",
+				],
+			},
+			{
+				heading: "A practical example: an AI assistant for customer-response drafts",
+				paragraphs: [
+					"An AI assistant that drafts customer responses can be a sensible first use case. The task is bounded, a human can review the result, and the action is reversible before sending. But the workflow still needs rules: which product claims may appear, which customer signals require escalation, who can approve an exception, and how feedback changes the prompt or knowledge source.",
+					"Without those rules, the team may gain speed while quietly losing control of tone, promises, and customer commitments. The relevant measure is not only drafting time. It is whether the organization can explain why a response was sent and who was accountable for its content.",
+				],
+				table: {
+					headers: ["Weak control", "Why it fails", "Accountable control"],
+					rows: [
+						["A human is in the loop", "No one knows when review is required", "Named reviewer plus clear escalation triggers"],
+						["The model uses approved data", "No boundary for sensitive or stale information", "Allowed sources, exclusions, and update owner"],
+						["We monitor quality", "Quality has no acceptance condition", "Defined checks before an output can act"],
+					],
+				},
+			},
+			{
+				heading: "Start where human review can be meaningful",
+				paragraphs: [
+					"A strong first deployment gives people enough context and authority to disagree with the system. If a reviewer has no time, no access to the source information, or no right to stop the output, the review is ceremonial. That is not governance.",
+					"Choose a workflow where a human can inspect the output, understand the consequence, and change course. Capture exceptions as design evidence. The pattern of exceptions is often more valuable than the average accuracy score because it shows where the organization needs judgment, policy, or a different workflow.",
+				],
+			},
+			{
+				heading: "Common mistakes in AI accountability",
+				paragraphs: [
+					"The recurring error is asking whether the model is capable before asking whether the organization is ready to carry its output. Capability matters, but the operating environment decides whether an AI workflow becomes useful, unsafe, or ignored.",
+				],
+				bullets: [
+					"Deploying an assistant before naming the accountable business owner.",
+					"Treating a generic review step as governance without clear review triggers.",
+					"Measuring adoption while ignoring exceptions, reversals, and downstream harm.",
+					"Giving an AI system access to information that no human role is accountable for governing.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "What does AI accountability mean in an organization?",
+				answer: "It means a named human role owns the decision affected by the AI workflow, can review or stop it, and is accountable for the rules, exceptions, and acceptance conditions around its outputs.",
+			},
+			{
+				question: "Can a human in the loop make an AI workflow safe?",
+				answer: "Only if the human has enough context, time, authority, and a clear trigger for review. A generic approval step without those conditions is ceremonial rather than meaningful oversight.",
+			},
+			{
+				question: "Which AI use cases should an organization start with?",
+				answer: "Start with bounded, reviewable, and reversible work such as drafting, retrieval, classification, or preparation. Avoid delegating high-impact decisions until accountability and exception routes are demonstrably clear.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/problems/ai-adoption-unclear", label: "Explore the AI-accountability problem pattern" },
+			{ href: "/services/system-architecture", label: "See System Architecture" },
+			{ href: "/decision-risk-self-assessment", label: "Take the Decision Risk Self-Assessment" },
+		],
+	},
+	{
+		slug: "decision-path-before-workflow",
+		language: "en",
+		title: "Find the Decision Path Before Redesigning a Workflow",
+		seoTitle: "Find the Decision Path Before Workflow Redesign",
+		description:
+			"Workflow redesign works when it exposes the decisions, owners, evidence, and exceptions that determine progress before automating or rearranging tasks.",
+		excerpt:
+			"A workflow shows the sequence of tasks. A decision path reveals the choices that alter cost, risk, priority, or customer impact. Redesign needs both.",
+		kicker: "Operating Model Design",
+		publishedAt: "2026-07-10T09:20:00+07:00",
+		updatedAt: "2026-07-10T09:20:00+07:00",
+		readingTime: "6 min",
+		targetKeyword: "workflow redesign decision path",
+		secondaryKeywords: [
+			"decision path mapping",
+			"workflow bottlenecks",
+			"operating model design",
+		],
+		image: "/articles/decision-path-before-workflow.svg",
+		imageAlt: "Workflow and decision path diagram for operating model redesign",
+		summary: [
+			"A workflow can look orderly while hiding the decisions that create delay, rework, and escalation.",
+			"Mapping the decision path makes authority, evidence, acceptance, and exceptions visible before a team invests in process automation or a new operating model.",
+			"Start with one consequential path and redesign only after the organization can explain what moves the work forward and who can accept the outcome.",
+		],
+		sections: [
+			{
+				heading: "A workflow is not the same as a decision path",
+				paragraphs: [
+					"A workflow describes tasks in sequence: receive, review, approve, deliver. That is useful, but it can conceal the choices that actually govern progress. A decision path asks what changes priority, cost, risk, scope, or customer commitment; what evidence is needed; and who can accept the consequence.",
+					"When those decisions are invisible, a team may redesign task order without reducing the real bottleneck. The new workflow can be cleaner on a diagram while work still waits for an undocumented approval or returns because the acceptance condition was never agreed.",
+				],
+			},
+			{
+				heading: "Map the five elements that move work forward",
+				paragraphs: [
+					"Choose one path that matters: a customer commitment, a product change, a hiring decision, or an operational exception. Then map what causes work to begin and every point where a choice changes the next move.",
+				],
+				bullets: [
+					"Trigger: what starts this work, and what information arrives with it?",
+					"Decision: what choice changes the outcome, not just the next task?",
+					"Authority: who can make that choice, and under what threshold?",
+					"Evidence: what information is enough to make the decision responsibly?",
+					"Acceptance and exception: what makes the result complete, and what route exists when the rule does not fit?",
+				],
+			},
+			{
+				heading: "A practical example: campaign approval that never becomes a real decision",
+				paragraphs: [
+					"Consider a campaign workflow. Creative prepares assets, marketing reviews the message, legal checks claims, and a senior executive approves the final spend. The task sequence may be documented, yet the work keeps returning because nobody has defined which claims are pre-approved, what evidence is required for a spend exception, or who can choose speed over additional review.",
+					"The result is not simply a slow workflow. It is a missing decision architecture. Mapping the path reveals whether the delay belongs in creative review, legal risk, budget authority, or an undefined trade-off between them. Only then can the workflow be redesigned with integrity.",
+				],
+				table: {
+					headers: ["Workflow symptom", "Hidden decision", "Design response"],
+					rows: [
+						["Repeated review rounds", "What counts as an acceptable claim?", "Set acceptance criteria and evidence"],
+						["Executive approvals pile up", "What can be delegated safely?", "Define threshold-based authority"],
+						["Work restarts after handoff", "Who owns the outcome across teams?", "Assign outcome ownership, not only task ownership"],
+					],
+				},
+			},
+			{
+				heading: "Redesign one consequential path before the entire system",
+				paragraphs: [
+					"Organizations often try to fix every workflow at once because the pain feels widespread. A more reliable move is to choose the path with the highest consequence or most repeated escalation. It creates a manageable boundary for discovering where decision rights and work design are misaligned.",
+					"After the decision path is clear, redesign can be specific: remove a duplicate review, move authority to the role carrying the outcome, create an explicit exception route, or automate a rule that is now stable. The goal is not a more elaborate process. It is dependable progress with accountable judgment.",
+				],
+			},
+			{
+				heading: "Common mistakes in workflow redesign",
+				paragraphs: [
+					"Workflow redesign becomes performative when it documents activity without revealing the decision logic. Teams then work hard on diagrams, tools, and handoffs while the consequential choices still happen informally.",
+				],
+				bullets: [
+					"Mapping ideal steps instead of tracing a recent real case.",
+					"Assigning task owners without assigning outcome acceptance.",
+					"Automating a handoff before the decision rule behind it is stable.",
+					"Treating every exception as a performance failure instead of useful design evidence.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "What is a decision path in workflow redesign?",
+				answer: "It is the sequence of consequential choices that move work forward, including the authority, evidence, acceptance conditions, and exceptions around each choice. It sits beneath the visible task sequence.",
+			},
+			{
+				question: "Why do workflow improvements fail to reduce delays?",
+				answer: "They often improve task order while leaving the real decision bottleneck untouched. Work still waits when authority, evidence requirements, or exception routes remain unclear.",
+			},
+			{
+				question: "Should workflow redesign start with automation?",
+				answer: "No. Start by making the decision path stable and observable. Automation is most useful after the rules, owners, and exceptions are clear enough to repeat safely.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/problems/workflow-creates-activity", label: "Explore the workflow-activity problem pattern" },
+			{ href: "/services/system-architecture", label: "See System Architecture" },
+			{ href: "/how-we-work", label: "Read how SE Ocean works" },
+		],
+	},
 	{
 		slug: "wrong-business-problem",
 		title: "ปัญหาธุรกิจแก้ไม่ตรงจุด: วิธีแยกอาการออกจากสาเหตุจริง",

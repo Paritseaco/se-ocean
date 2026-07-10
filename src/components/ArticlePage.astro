@@ -173,6 +173,16 @@ const structuredData = [
 						</section>
 					))}
 
+					{article.relatedLinks && article.relatedLinks.length > 0 && (
+						<section class="article-connections" aria-labelledby="continue-exploring">
+							<p class="eyebrow-label">Continue exploring</p>
+							<h2 id="continue-exploring">Take the next question to the right place.</h2>
+							<ul>
+								{article.relatedLinks.map((link) => <li><a href={link.href}>{link.label} →</a></li>)}
+							</ul>
+						</section>
+					)}
+
 					<section class="article-cta">
 						<p class="eyebrow-label">Next Step</p>
 						<h2>{th ? "ถ้าอยากเห็นภาพชัดขึ้น — เริ่มจากเล่าบริบทให้ฟัง" : "Need a clearer view? Start with the real context."}</h2>
@@ -329,6 +339,7 @@ const structuredData = [
 
 	.summary-box,
 	.content-section,
+	.article-connections,
 	.article-cta,
 	.faq-section {
 		background: var(--paper-pure);
@@ -362,6 +373,18 @@ const structuredData = [
 	.article-content ul {
 		margin: 0;
 		padding-left: 1.2rem;
+	}
+
+	.article-connections ul {
+		display: grid;
+		gap: 0.72rem;
+		list-style: none;
+		padding: 0;
+	}
+
+	.article-connections a {
+		color: var(--accent-indigo-deep);
+		font-weight: 500;
 	}
 
 	.article-content li + li {

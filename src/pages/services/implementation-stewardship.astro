@@ -1,5 +1,7 @@
 ---
-import PracticePage from "../../components/PracticePage.astro";
-import { getPractice } from "../../data/practices";
+import ServicePathPage from "../../components/ServicePathPage.astro";
+import { getService } from "../../data/service-pathway";
+const service = getService("implementation-stewardship");
+if (!service) return Astro.redirect("/services", 302);
 ---
-<PracticePage lang="en" practice={getPractice("implementation-stewardship")} />
+<ServicePathPage lang="en" service={service} />

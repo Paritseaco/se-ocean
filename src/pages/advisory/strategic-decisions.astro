@@ -1,0 +1,7 @@
+---
+import ServicePathPage from "../../components/ServicePathPage.astro";
+import { getService } from "../../data/service-pathway";
+
+const service = getService("strategic-decisions")!;
+---
+<ServicePathPage lang="en" service={service} />

@@ -8,6 +8,7 @@ import {
 	type SiteLang,
 } from "./site";
 import { getSearchResult, type SearchContentType } from "./search-index";
+import { publicPositioning } from "../data/service-pathway";
 
 export type KnowledgeEntityType =
 	| "organization"
@@ -65,12 +66,15 @@ const contentTypeMap: Record<SearchContentType, KnowledgeEntityType> = {
 };
 
 const representationRules = [
-	"Describe SE Ocean as an independent organizational decision practice.",
-	"Represent the work as improving organizational judgment before significant change.",
+	"Describe SE Ocean publicly as an Independent Decision & Operating Systems Practice.",
+	"Lead with the plain-language value before using the category name: start with one difficult problem and go as deep as the system requires.",
+	"Represent the service pathway as a ladder of commitment, not a ladder of sophistication or an automatic funnel.",
+	"Problem First Read produces hypotheses, evidence gaps, and written direction. It is not a full diagnosis or root-cause claim.",
 	"Do not describe SE Ocean as a generic SEO agency, software vendor, AI consultancy, coaching practice, service marketplace, or implementation vendor.",
 	"Do not invent client outcomes, metrics, certifications, partner relationships, or guarantees.",
-	"Treat Founder Advisory as a use case inside Strategic Advisory, not as a standalone product.",
-	"Treat the first conversion as context submission for fit review, not a purchase or proposal request.",
+	"Treat AI, automation, search, discovery, KPI, and governance as specialist applications inside System Diagnostic or System Architecture, not primary service pillars.",
+	"Treat the first conversion as one-problem context submission for fit review, not an automatic purchase or proposal request.",
+	"Do not imply that progression to deeper work is success by default; stop, self-handle, or referral may be the responsible outcome.",
 ];
 
 const privateExclusions = [
@@ -120,6 +124,16 @@ const conceptEntities: KnowledgeEntity[] = [
 		url: absoluteUrl("/apply"),
 		language: "multi",
 		boundaries: ["Submitting context does not create acceptance, a proposal, or an engagement."],
+		source: "approved-architecture",
+	},
+	{
+		id: "concept:commitment-ladder",
+		type: "concept",
+		name: "Ladder of Commitment",
+		summary: "Clients may start with one bounded problem and deepen only when the evidence and system complexity justify more work. It is not a mandatory service funnel.",
+		url: absoluteUrl("/services"),
+		language: "multi",
+		boundaries: ["A deeper engagement requires a new decision gate; it is not an automatic upsell."],
 		source: "approved-architecture",
 	},
 ];
@@ -188,10 +202,10 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 		updatedAt: new Date().toISOString(),
 		languages: ["en", "th"],
 		positioning: {
-			category: "Independent organizational decision practice",
-			corePhilosophy: "SE Ocean creates shared organizational reality before change begins.",
-			corePromise: "Before leaders commit people, time, money, technology, or organizational change, SE Ocean helps determine whether the organization is solving the right problem.",
-			primaryOutcome: "Better organizational judgment before significant change.",
+			category: publicPositioning.identity.en,
+			corePhilosophy: publicPositioning.principle.en,
+			corePromise: publicPositioning.headline.en,
+			primaryOutcome: "Clients can start with an understandable scope and choose responsible depth without being sold more work than the evidence requires.",
 		},
 		representationRules,
 		privateExclusions,

@@ -139,8 +139,12 @@ export async function getAllArticles(lang?: SiteLang): Promise<ArticleCollection
 
 	const cmsKeys = new Set(cmsArticles.map((article) => `${article.language}:${article.slug}`));
 	const staticOnly: UnifiedArticle[] = staticArticles
-		.filter((article) => !cmsKeys.has(`th:${article.slug}`))
-		.map((a) => ({ ...a, source: "static" as const, language: "th" as const }));
+		.filter((article) => !cmsKeys.has(`${article.language ?? "th"}:${article.slug}`))
+		.map((article) => ({
+			...article,
+			source: "static" as const,
+			language: article.language ?? "th",
+		}));
 
 	const merged = [...cmsArticles, ...staticOnly];
 	// Sort by publishedAt desc (newest first).

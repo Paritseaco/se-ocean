@@ -1,11 +1,34 @@
 import type { APIRoute } from "astro";
 import { getRuntimeEnv } from "../../lib/booking-service";
 import { ensureInquiryStorage, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
-import { inquiryInterestValues } from "../../lib/microcopy";
+import { inquiryDecisionStateValues, inquiryInterestValues } from "../../lib/microcopy";
 
 const RATE_LIMIT = 4;
 const RATE_WINDOW = 3600;
 const ALLOWED_INTERESTS = inquiryInterestValues;
+const WORK_FORMAT_BACKWARD_MAP: Record<string, string> = {
+	"problem-first-read": "problem-first-read",
+	"system-clarity-review": "problem-first-read",
+	"decision-readiness-review": "problem-first-read",
+	"business-clarity": "problem-first-read",
+	"problem-clarity-sprint": "problem-first-read",
+	"system-diagnostic": "system-diagnostic",
+	"decision-operating-system-diagnostic": "system-diagnostic",
+	"systems-diagnosis": "system-diagnostic",
+	"reality-mapping": "system-diagnostic",
+	"system-architecture": "system-architecture",
+	"systems-architecture": "system-architecture",
+	"operating-model-workflow-architecture": "system-architecture",
+	"workflow-architecture": "system-architecture",
+	"ai-workflow-architecture": "system-architecture",
+	"ai-decision-readiness": "system-architecture",
+	"search-discovery-systems": "system-architecture",
+	"implementation-stewardship": "implementation-stewardship",
+	"strategic-decisions": "strategic-decisions",
+	"strategic-systems": "strategic-decisions",
+	"strategic-advisory": "strategic-decisions",
+	"founder-pattern": "strategic-decisions",
+};
 
 const clean = (value: unknown, max: number) => String(value ?? "").trim().slice(0, max);
 const json = (body: unknown, status: number) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
@@ -68,13 +91,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		name: clean(body.name, 160), email: clean(body.email, 320), organization: clean(body.organization, 200),
 		role: clean(body.role, 160), website: clean(body.website, 300), country: clean(body.country, 100),
 		timezone: clean(body.timezone, 100), team_size: clean(body.team_size, 50), interest: clean(body.interest, 100),
-		situation: clean(body.situation, 3000), tried: clean(body.tried, 2000), decision_owner: clean(body.decision_owner, 1000),
+		decision_state: clean(body.decision_state, 100),
+		situation: clean(body.problem_context ?? body.situation, 3000), tried: clean(body.tried, 2000), decision_owner: clean(body.decision_owner, 1000),
 		desired_outcome: clean(body.desired_outcome, 2000), timeline: clean(body.timeline, 100), budget: clean(body.budget, 100),
 		language: clean(body.language, 2) === "th" ? "th" : "en",
 	};
 	if (!data.name || !data.email || !data.country || !data.interest || !data.situation) return json({ error: "required_fields" }, 400);
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ error: "invalid_email" }, 400);
 	if (!ALLOWED_INTERESTS.has(data.interest)) return json({ error: "invalid_interest" }, 400);
+	if (data.decision_state && !inquiryDecisionStateValues.has(data.decision_state)) return json({ error: "invalid_decision_state" }, 400);
+	const relatedWorkFormat = WORK_FORMAT_BACKWARD_MAP[data.interest] ?? null;
 
 	const env = getRuntimeEnv(locals) ?? {};
 	const kv = env.SESSION as { get(k: string): Promise<string | null>; put(k: string, v: string, o: { expirationTtl: number }): Promise<void> } | undefined;
@@ -93,18 +119,18 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	try {
 		await ensureInquiryStorage(db);
 		await db.prepare(`INSERT INTO engagement_inquiries
-			(ref,name,email,organization,role,website,country,timezone,team_size,interest,situation,tried,decision_owner,desired_outcome,timeline,budget,language,status,notification_status,created_at)
-			VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new','pending',?)`)
+			(ref,name,email,organization,role,website,country,timezone,team_size,interest,decision_state,related_work_format,situation,tried,decision_owner,desired_outcome,timeline,budget,language,status,notification_status,created_at)
+			VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'new','pending',?)`)
 			.bind(ref, data.name, data.email, data.organization || null, data.role || null, data.website || null,
-				data.country || null, data.timezone || null, data.team_size || null, data.interest, data.situation,
+				data.country || null, data.timezone || null, data.team_size || null, data.interest, data.decision_state || null, relatedWorkFormat, data.situation,
 				data.tried || null, data.decision_owner || null, data.desired_outcome || data.situation, data.timeline || null,
 				data.budget || null, data.language, createdAt).run();
 		await db.prepare(`INSERT OR IGNORE INTO ec_engagement_inquiries
-			(id,slug,status,created_at,updated_at,published_at,locale,ref,name,email,organization,role,website,country,timezone,team_size,interest,situation,tried,decision_owner,desired_outcome,timeline,budget,language,inquiry_status,notification_status,submitted_at)
-			VALUES (?,?,'published',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+			(id,slug,status,created_at,updated_at,published_at,locale,ref,name,email,organization,role,website,country,timezone,team_size,interest,decision_state,related_work_format,situation,tried,decision_owner,desired_outcome,timeline,budget,language,inquiry_status,notification_status,submitted_at)
+			VALUES (?,?,'published',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
 			.bind(ref, ref, createdAt, createdAt, createdAt, data.language, ref, data.name, data.email,
 				data.organization || null, data.role || null, data.website || null, data.country || null,
-				data.timezone || null, data.team_size || null, data.interest, data.situation,
+				data.timezone || null, data.team_size || null, data.interest, data.decision_state || null, relatedWorkFormat, data.situation,
 				data.tried || null, data.decision_owner || null,
 				data.desired_outcome || data.situation, data.timeline || null, data.budget || null,
 				data.language, "new", "pending", createdAt).run();
@@ -115,7 +141,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
 	const message = [`New SE Ocean context submission`, `Ref: ${ref}`, `Name: ${data.name}`, `Email: ${data.email}`,
 		data.organization ? `Organization: ${data.organization}` : "", data.role ? `Role: ${data.role}` : "",
-		`Interest: ${data.interest}`, `Country: ${data.country}`, `Language: ${data.language}`,
+		`Interest: ${data.interest}`, data.decision_state ? `Decision state: ${data.decision_state}` : "", `Country: ${data.country}`, `Language: ${data.language}`,
 		`Situation: ${data.situation.slice(0, 700)}`].filter(Boolean).join("\n");
 	const notification = await sendTelegramNotification(env, message);
 	try {

@@ -2,6 +2,7 @@ import { getEmDashCollection } from "emdash";
 import type { CacheHint } from "emdash";
 import { getAllArticles } from "./articles";
 import { asStringArray, byOrder, caseStudyHref, isPublicContent } from "./cms-content";
+import { servicePath, servicePathway } from "../data/service-pathway";
 import type { SiteLang } from "./site";
 
 export type SearchContentType =
@@ -187,7 +188,6 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 		pagesResult,
 		problemsResult,
 		gatesResult,
-		workResult,
 		casesResult,
 		faqsResult,
 		articleResult,
@@ -195,7 +195,6 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 		collection("pages"),
 		collection("problem_patterns"),
 		collection("decision_gates"),
-		collection("work_formats"),
 		collection("case_studies"),
 		collection("faqs"),
 		getAllArticles(lang),
@@ -258,24 +257,21 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			[entry.data.related_problem, entry.data.related_work_format],
 		));
 
-	const workFormats = (workResult.entries as CmsEntry[])
-		.filter((entry) => isPublicContent(entry, lang))
-		.toSorted(byOrder)
-		.map((entry) => createItem(
+	const workFormats = servicePathway.map((service) => createItem(
 			lang,
 			"work-format",
-			entry.id,
-			entry.data.name || entry.data.title,
-			entry.data.purpose || entry.data.description,
-			`${prefix}/work-with-us/${entry.id}`,
+			service.slug,
+			service.name[lang],
+			service.short[lang],
+			servicePath(service.slug, lang),
 			{
-				decisionStage: normalize(entry.data.decision_state) || undefined,
-				topicCluster: normalize(entry.data.layer) || undefined,
+				decisionStage: service.decisionState[lang],
+				topicCluster: service.kind === "advisory" ? "Strategic Decision Advisory" : "Decision and Operating Systems",
 			},
 			[
-				...asStringArray(entry.data.outcomes),
-				...asStringArray(entry.data.boundaries),
-				entry.data.pricing_visibility,
+				...service.deliverables[lang],
+				...service.boundaries[lang],
+				service.price[lang],
 			],
 		));
 

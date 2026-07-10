@@ -360,11 +360,11 @@
 			"label": "Primary Navigation",
 			"items": [
 				{ "type": "custom", "label": "Problems", "url": "/problems" },
-				{ "type": "custom", "label": "How We Think", "url": "/how-we-think" },
+				{ "type": "custom", "label": "Services", "url": "/services" },
 				{ "type": "custom", "label": "How We Work", "url": "/how-we-work" },
 				{ "type": "custom", "label": "Case Studies", "url": "/case-studies" },
 				{ "type": "custom", "label": "Insights", "url": "/insights" },
-				{ "type": "custom", "label": "Start a Conversation", "url": "/apply" }
+				{ "type": "custom", "label": "Start With One Problem", "url": "/apply?interest=problem-first-read" }
 			]
 		}
 	],
@@ -1509,16 +1509,16 @@
 		]		,
 		"work_formats": [
 				{
-						"id": "work-format-reality-mapping-en",
-						"slug": "reality-mapping",
+						"id": "work-format-problem-first-read-en",
+						"slug": "problem-first-read",
 						"status": "published",
 						"locale": "en",
 						"data": {
 								"language": "en",
-								"name": "Reality Mapping",
-								"layer": "core-engagement",
-								"decision_state": "unsure-what-is-happening",
-								"purpose": "Reality Mapping creates shared organizational reality so leaders can determine whether they are solving the right problem before committing major resources.",
+								"name": "Problem First Read",
+								"layer": "paid-entry",
+								"decision_state": "one-difficult-problem",
+								"purpose": "A bounded paid first step for one difficult problem, producing hypotheses, evidence gaps, and responsible written direction without claiming a full diagnosis.",
 								"who_it_is_for": "The organization is not yet confident that the visible problem is the real problem.",
 								"who_it_is_not_for": "Organizations looking for generic implementation, reassurance, or a service catalog.",
 								"prerequisites": "Use this when leaders are considering change but cannot yet explain what is actually causing the pattern.",
@@ -1528,16 +1528,16 @@
 								],
 								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
 								"deliverables": [
-										"System Reality Map",
-										"Problem and decision framing memo",
-										"Cost-of-wrong-decision risk notes",
-										"Recommended next decision, pause, or referral"
+										"Problem First Read Note, 3-5 pages",
+										"Observable symptoms and decision at risk",
+										"Hypotheses, supporting and contradicting evidence, and unknowns",
+										"Stop, self-handle, refer, or deepen recommendation"
 								],
-								"boundaries": [],
+								"boundaries": ["Not a full diagnosis, root-cause claim, or implementation plan."],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
-								"typical_duration": "Decision Readiness Review for one live decision, or 2-4 week scoped Reality Mapping",
-								"pricing_visibility": "public-starting-price-or-private-range",
-								"pricing_note": "Decision Readiness Review starts at USD 750. Scoped Reality Mapping usually ranges from USD 5,000-10,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
+								"typical_duration": "Pre-read, one 90-minute session, and written direction within 3 business days",
+								"pricing_visibility": "public-fixed-fee",
+								"pricing_note": "USD 750 fixed fee. Standalone work and not automatically credited against later work.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1548,7 +1548,7 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/work-with-us/reality-mapping",
+								"canonical_path": "/services/problem-first-read",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
@@ -1557,17 +1557,17 @@
 						}
 				},
 				{
-						"id": "work-format-reality-mapping-th",
-						"slug": "reality-mapping",
+						"id": "work-format-problem-first-read-th",
+						"slug": "problem-first-read",
 						"status": "published",
 						"locale": "th",
-						"translationOf": "work-format-reality-mapping-en",
+						"translationOf": "work-format-problem-first-read-en",
 						"data": {
 								"language": "th",
-								"name": "Reality Mapping",
-								"layer": "core-engagement",
-								"decision_state": "unsure-what-is-happening",
-								"purpose": "Reality Mapping สร้างความเข้าใจร่วมขององค์กร เพื่อให้ผู้นำตัดสินใจได้ว่าเห็นปัญหาครบพอหรือยัง ก่อนลงทรัพยากรสำคัญ",
+								"name": "Problem First Read",
+								"layer": "paid-entry",
+								"decision_state": "one-difficult-problem",
+								"purpose": "จุดเริ่มแบบ paid ที่มีขอบเขตสำหรับปัญหายากหนึ่งเรื่อง ให้สมมติฐาน ช่องว่างหลักฐาน และทิศทางที่รับผิดชอบโดยไม่อ้าง full diagnosis",
 								"who_it_is_for": "องค์กรยังไม่มั่นใจว่าสิ่งที่มองเห็นคือปัญหาจริง",
 								"who_it_is_not_for": "องค์กรที่ต้องการ implementation ทั่วไป ความมั่นใจแบบไม่ตรวจบริบท หรือ catalog บริการ",
 								"prerequisites": "ใช้เมื่อผู้นำกำลังจะเปลี่ยนบางอย่าง แต่ยังอธิบายไม่ได้ว่ารูปแบบที่เกิดขึ้นมีสาเหตุจากอะไรจริง",
@@ -1577,16 +1577,16 @@
 								],
 								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
 								"deliverables": [
-										"System Reality Map",
-										"บันทึกกรอบปัญหาและการตัดสินใจ",
-										"ประเด็นความเสี่ยงจากภาพปัญหาที่ยังไม่ครบ",
-										"คำแนะนำว่าจะตัดสินใจต่อ หยุดก่อน หรือส่งต่อทางไหน"
+										"Problem First Read Note 3-5 หน้า",
+										"Observable symptoms และ decision at risk",
+										"Hypotheses หลักฐานสนับสนุน/ขัดแย้ง และ unknowns",
+										"คำแนะนำให้หยุด ทำต่อเอง ส่งต่อ หรือตรวจลึก"
 								],
-								"boundaries": [],
+								"boundaries": ["ไม่ใช่ full diagnosis, root-cause claim หรือ implementation plan"],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
-								"typical_duration": "Decision Readiness Review สำหรับการตัดสินใจจริงหนึ่งเรื่อง หรือ Reality Mapping แบบ scoped 2-4 สัปดาห์",
-								"pricing_visibility": "public-starting-price-or-private-range",
-								"pricing_note": "Decision Readiness Review เริ่มที่ THB 25,000 ส่วน Reality Mapping แบบ scoped มักอยู่ที่ THB 175,000-350,000 ตามการเข้าถึงข้อมูล ความลึกของ stakeholder และความจำเป็นต้อง observe onsite",
+								"typical_duration": "pre-read, session 90 นาที และ written direction ภายใน 3 วันทำการ",
+								"pricing_visibility": "public-fixed-fee",
+								"pricing_note": "THB 25,000 fixed fee เป็นงาน standalone และไม่หักงานถัดไปโดยอัตโนมัติ",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
@@ -1597,7 +1597,7 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/th/work-with-us/reality-mapping",
+								"canonical_path": "/th/services/problem-first-read",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
@@ -1606,17 +1606,17 @@
 						}
 				},
 				{
-						"id": "work-format-systems-architecture-en",
-						"slug": "systems-architecture",
+						"id": "work-format-system-diagnostic-en",
+						"slug": "system-diagnostic",
 						"status": "published",
 						"locale": "en",
 						"data": {
 								"language": "en",
-								"name": "Systems Architecture",
+								"name": "System Diagnostic",
 								"layer": "core-engagement",
-								"decision_state": "understand-reality",
-								"purpose": "Systems Architecture translates shared reality into operating models, workflows, decision rights, AI boundaries, and implementation priorities.",
-								"who_it_is_for": "The organization understands enough to design change but needs to protect the whole system.",
+								"decision_state": "investigate-relevant-system",
+								"purpose": "Evidence-led investigation of the authority, workflow, handoffs, exceptions, information, technology, and human load producing a consequential problem.",
+								"who_it_is_for": "The problem matters, but the system producing it is not yet visible with enough confidence to redesign.",
 								"who_it_is_not_for": "Organizations looking for generic implementation, reassurance, or a service catalog.",
 								"prerequisites": "The work considers consequences across authority, responsibility, information, technology, human load, and governance.",
 								"outcomes": [
@@ -1625,18 +1625,18 @@
 								],
 								"organizational_capability_created": "Improved organizational judgment before, during, or after significant change.",
 								"deliverables": [
-										"Target operating model or decision architecture",
-										"Role, responsibility, and decision-rights design",
-										"Workflow, escalation, and information architecture",
-										"Implementation sequence and specialist brief"
+										"Current System Map and Problem and Decision Map",
+										"Authority, responsibility, workflow, handoff, and exception analysis",
+										"Human-load and workaround patterns",
+										"Evidence-backed problem definition and Structural Tension Register"
 								],
 								"boundaries": [
 										"The work considers consequences across authority, responsibility, information, technology, human load, and governance."
 								],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
-								"typical_duration": "4-8 weeks for a defined function, workflow, or operating layer",
-								"pricing_visibility": "private-range-or-proposal-only",
-								"pricing_note": "Most architecture engagements range from USD 10,000-25,000. Smaller architecture reviews may be scoped below this; cross-functional redesigns require a proposal after context review.",
+								"typical_duration": "Focused: 5-7 business days. Cross-System: 2-4 weeks.",
+								"pricing_visibility": "public-range",
+								"pricing_note": "Focused Diagnostic USD 2,500-5,000. Cross-System Diagnostic USD 5,000-10,000.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1647,7 +1647,7 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/work-with-us/systems-architecture",
+								"canonical_path": "/services/system-diagnostic",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
@@ -1656,18 +1656,18 @@
 						}
 				},
 				{
-						"id": "work-format-systems-architecture-th",
-						"slug": "systems-architecture",
+						"id": "work-format-system-diagnostic-th",
+						"slug": "system-diagnostic",
 						"status": "published",
 						"locale": "th",
-						"translationOf": "work-format-systems-architecture-en",
+						"translationOf": "work-format-system-diagnostic-en",
 						"data": {
 								"language": "th",
-								"name": "Systems Architecture",
+								"name": "System Diagnostic",
 								"layer": "core-engagement",
-								"decision_state": "understand-reality",
-								"purpose": "Systems Architecture แปลงความเข้าใจร่วมให้เป็น operating model, workflow, สิทธิ์ตัดสินใจ, ขอบเขต AI และลำดับการนำไปใช้",
-								"who_it_is_for": "องค์กรเข้าใจพอจะออกแบบการเปลี่ยนแปลง แต่ต้องปกป้องระบบทั้งภาพรวม",
+								"decision_state": "investigate-relevant-system",
+								"purpose": "ตรวจหลักฐานของอำนาจ workflow, handoff, exception, ข้อมูล เทคโนโลยี และ human load ที่กำลังสร้างปัญหาสำคัญ",
+								"who_it_is_for": "องค์กรรู้ว่าปัญหาสำคัญ แต่ยังเห็นระบบที่สร้างปัญหาไม่ชัดพอจะออกแบบใหม่",
 								"who_it_is_not_for": "องค์กรที่ต้องการ implementation ทั่วไป ความมั่นใจแบบไม่ตรวจบริบท หรือ catalog บริการ",
 								"prerequisites": "งานนี้พิจารณาผลกระทบข้ามอำนาจ ความรับผิดชอบ ข้อมูล เทคโนโลยี ภาระของคน และการกำกับดูแล",
 								"outcomes": [
@@ -1676,18 +1676,18 @@
 								],
 								"organizational_capability_created": "judgment ขององค์กรที่ดีขึ้นก่อน ระหว่าง หรือหลังการเปลี่ยนแปลงสำคัญ",
 								"deliverables": [
-										"Target operating model หรือ decision architecture",
-										"แบบบทบาท ความรับผิดชอบ และสิทธิ์ตัดสินใจ",
-										"Workflow, escalation และ information architecture",
-										"ลำดับการนำไปใช้และ brief สำหรับ specialist"
+										"Current System Map และ Problem and Decision Map",
+										"Authority, responsibility, workflow, handoff และ exception analysis",
+										"Human-load และ workaround patterns",
+										"Evidence-backed problem definition และ Structural Tension Register"
 								],
 								"boundaries": [
 										"งานนี้พิจารณาผลกระทบข้ามอำนาจ ความรับผิดชอบ ข้อมูล เทคโนโลยี ภาระของคน และการกำกับดูแล"
 								],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
-								"typical_duration": "4-8 สัปดาห์ สำหรับ function, workflow หรือ operating layer ที่กำหนดขอบเขตแล้ว",
-								"pricing_visibility": "private-range-or-proposal-only",
-								"pricing_note": "งาน architecture ส่วนใหญ่อยู่ที่ THB 350,000-875,000 งาน review ขนาดเล็กอาจต่ำกว่านี้ ส่วน redesign ข้ามหลายฝ่ายต้องเสนอราคาหลังเห็นบริบทจริง",
+								"typical_duration": "Focused 5-7 วันทำการ; Cross-System 2-4 สัปดาห์",
+								"pricing_visibility": "public-range",
+								"pricing_note": "Focused Diagnostic THB 75,000-150,000; Cross-System Diagnostic THB 175,000-350,000",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
@@ -1698,12 +1698,109 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/th/work-with-us/systems-architecture",
+								"canonical_path": "/th/services/system-diagnostic",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
 								"update_rhythm": "Quarterly",
 								"order": 2
+						}
+				},
+				{
+						"id": "work-format-system-architecture-en",
+						"slug": "system-architecture",
+						"status": "published",
+						"locale": "en",
+						"data": {
+								"language": "en",
+								"name": "System Architecture",
+								"layer": "core-engagement",
+								"decision_state": "design-supported-change",
+								"purpose": "Translate a credible problem definition into an implementation-ready organizational system design.",
+								"who_it_is_for": "Organizations with credible evidence that identifies what should change.",
+								"who_it_is_not_for": "A disputed or weakly evidenced problem, generic best practices, or outsourced delivery.",
+								"prerequisites": "A credible diagnostic or equivalent internal evidence, a decision owner, and known implementation constraints.",
+								"outcomes": [
+										"A coherent intervention that changes only what the evidence justifies.",
+										"Accountable implementers can proceed with explicit requirements and acceptance criteria."
+								],
+								"organizational_capability_created": "A system design the organization and specialists can implement without guessing at decision logic.",
+								"deliverables": [
+										"Decision rights, authority, roles, and responsibility model",
+										"Workflow, handoff, escalation, information, and metric ownership",
+										"Human-AI responsibility boundaries when relevant",
+										"Implementation requirements, sequence, and acceptance criteria"
+								],
+								"boundaries": ["The client retains executive authority and accountable specialists retain technical delivery responsibility."],
+								"success_criteria": "Implementers can carry the design forward without rewriting its decision logic.",
+								"typical_duration": "4-8 weeks",
+								"pricing_visibility": "public-range",
+								"pricing_note": "USD 10,000-25,000",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "Architecture must not begin before the problem definition is credible.",
+								"entry_conditions": "The organization understands the problem well enough to design a coherent intervention.",
+								"decline_conditions": "Decline when evidence is insufficient or the request transfers delivery ownership to SE Ocean.",
+								"logical_next_engagements": [],
+								"stopping_point": "Stop when accountable implementers have clear requirements, boundaries, sequence, and acceptance criteria.",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/services/system-architecture",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 3
+						}
+				},
+				{
+						"id": "work-format-system-architecture-th",
+						"slug": "system-architecture",
+						"status": "published",
+						"locale": "th",
+						"translationOf": "work-format-system-architecture-en",
+						"data": {
+								"language": "th",
+								"name": "System Architecture",
+								"layer": "core-engagement",
+								"decision_state": "design-supported-change",
+								"purpose": "แปลง problem definition ที่น่าเชื่อถือให้เป็นแบบระบบองค์กรที่พร้อมนำไปใช้",
+								"who_it_is_for": "องค์กรที่มีหลักฐานน่าเชื่อถือว่าอะไรควรเปลี่ยน",
+								"who_it_is_not_for": "ปัญหาที่ยังถกเถียงหรือหลักฐานอ่อน การขอ best practice ทั่วไป หรือ outsourced delivery",
+								"prerequisites": "มี diagnostic ที่น่าเชื่อถือหรือหลักฐานภายในระดับเทียบเท่า decision owner และข้อจำกัด implementation ที่รู้แล้ว",
+								"outcomes": [
+										"Intervention ที่สอดคล้องและเปลี่ยนเฉพาะสิ่งที่หลักฐานรองรับ",
+										"ผู้รับผิดชอบ implementation เดินต่อได้ด้วย requirements และ acceptance criteria ที่ชัด"
+								],
+								"organizational_capability_created": "แบบระบบที่องค์กรและ specialist นำไปใช้ได้โดยไม่ต้องเดา decision logic",
+								"deliverables": [
+										"Decision rights, authority, roles และ responsibility model",
+										"Workflow, handoff, escalation, information และ metric ownership",
+										"Human-AI responsibility boundaries เมื่อเกี่ยวข้อง",
+										"Implementation requirements, sequence และ acceptance criteria"
+								],
+								"boundaries": ["ลูกค้าถือ executive authority และ specialist ที่รับผิดชอบถือ technical delivery"],
+								"success_criteria": "ผู้ implement นำแบบไปต่อได้โดยไม่เขียน decision logic ใหม่ระหว่างทาง",
+								"typical_duration": "4-8 สัปดาห์",
+								"pricing_visibility": "public-range",
+								"pricing_note": "THB 350,000-875,000",
+								"public_visibility": "public",
+								"standalone_purchase": true,
+								"standalone_risk": "Architecture ต้องไม่เริ่มก่อน problem definition น่าเชื่อถือพอ",
+								"entry_conditions": "องค์กรเข้าใจปัญหามากพอจะออกแบบ intervention ที่สอดคล้อง",
+								"decline_conditions": "ปฏิเสธเมื่อหลักฐานไม่พอหรือคำขอโยน delivery ownership ให้ SE Ocean",
+								"logical_next_engagements": [],
+								"stopping_point": "หยุดเมื่อผู้รับผิดชอบ implementation มี requirements, boundaries, sequence และ acceptance criteria ที่ชัด",
+								"related_problem_patterns": [],
+								"related_decision_gates": [],
+								"related_capabilities": [],
+								"canonical_path": "/th/services/system-architecture",
+								"lifecycle_status": "published",
+								"visibility": "public",
+								"review_owner": "Commercial owner",
+								"update_rhythm": "Quarterly",
+								"order": 3
 						}
 				},
 				{
@@ -1748,12 +1845,12 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/work-with-us/implementation-stewardship",
+								"canonical_path": "/services/implementation-stewardship",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
 								"update_rhythm": "Quarterly",
-								"order": 3
+								"order": 4
 						}
 				},
 				{
@@ -1799,22 +1896,22 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/th/work-with-us/implementation-stewardship",
+								"canonical_path": "/th/services/implementation-stewardship",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
 								"update_rhythm": "Quarterly",
-								"order": 3
+								"order": 4
 						}
 				},
 				{
-						"id": "work-format-strategic-advisory-en",
-						"slug": "strategic-advisory",
+						"id": "work-format-strategic-decisions-en",
+						"slug": "strategic-decisions",
 						"status": "published",
 						"locale": "en",
 						"data": {
 								"language": "en",
-								"name": "Strategic Advisory",
+								"name": "Strategic Decision Advisory",
 								"layer": "advisory-model",
 								"decision_state": "sustain-capability",
 								"purpose": "Strategic Advisory supports judgment when complexity returns. It does not replace leadership authority or become a permanent decision crutch.",
@@ -1836,9 +1933,9 @@
 										"Responsibility and authority remain inside the organization."
 								],
 								"success_criteria": "The next responsible organizational decision is clearer and boundaries are understood.",
-								"typical_duration": "Single decision session, project advisory, or 3-month retainer",
-								"pricing_visibility": "public-starting-structure-or-private-range",
-								"pricing_note": "Single decision advisory starts from USD 1,200. Ongoing strategic advisory is usually USD 3,000-6,000 per month with a 3-month minimum when continuity is required.",
+								"typical_duration": "Monthly, with a 3-month minimum when continuity is required and a necessity review every 90 days",
+								"pricing_visibility": "public-range",
+								"pricing_note": "USD 3,000-6,000 per month. Not coaching or unlimited access.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "The work may be used too early if the decision state is unclear.",
@@ -1849,23 +1946,23 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/work-with-us/strategic-advisory",
+								"canonical_path": "/advisory/strategic-decisions",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
 								"update_rhythm": "Quarterly",
-								"order": 4
+								"order": 5
 						}
 				},
 				{
-						"id": "work-format-strategic-advisory-th",
-						"slug": "strategic-advisory",
+						"id": "work-format-strategic-decisions-th",
+						"slug": "strategic-decisions",
 						"status": "published",
 						"locale": "th",
-						"translationOf": "work-format-strategic-advisory-en",
+						"translationOf": "work-format-strategic-decisions-en",
 						"data": {
 								"language": "th",
-								"name": "Strategic Advisory",
+								"name": "Strategic Decision Advisory",
 								"layer": "advisory-model",
 								"decision_state": "sustain-capability",
 								"purpose": "Strategic Advisory สนับสนุน judgment เมื่อความซับซ้อนกลับมา แต่ไม่แทนอำนาจผู้นำและไม่กลายเป็นไม้ค้ำการตัดสินใจถาวร",
@@ -1887,9 +1984,9 @@
 										"ความรับผิดชอบและอำนาจยังต้องอยู่ในองค์กร"
 								],
 								"success_criteria": "การตัดสินใจถัดไปชัดขึ้น และขอบเขตความรับผิดชอบถูกเข้าใจร่วมกัน",
-								"typical_duration": "single decision session, project advisory หรือ retainer ขั้นต่ำ 3 เดือน",
-								"pricing_visibility": "public-starting-structure-or-private-range",
-								"pricing_note": "single decision advisory เริ่มที่ THB 40,000 ส่วน ongoing strategic advisory โดยทั่วไปอยู่ที่ THB 100,000-200,000 ต่อเดือน และใช้ขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity",
+								"typical_duration": "รายเดือน ใช้ขั้นต่ำ 3 เดือนเมื่อ continuity จำเป็น และทบทวนความจำเป็นทุก 90 วัน",
+								"pricing_visibility": "public-range",
+								"pricing_note": "THB 100,000-200,000 ต่อเดือน ไม่ใช่ coaching หรือ unlimited access",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "อาจถูกใช้เป็นคำตอบเร็วเกินไปหาก decision state ยังไม่ชัด",
@@ -1900,12 +1997,12 @@
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
-								"canonical_path": "/th/work-with-us/strategic-advisory",
+								"canonical_path": "/th/advisory/strategic-decisions",
 								"lifecycle_status": "published",
 								"visibility": "public",
 								"review_owner": "Commercial owner",
 								"update_rhythm": "Quarterly",
-								"order": 4
+								"order": 5
 						}
 				}
 		]

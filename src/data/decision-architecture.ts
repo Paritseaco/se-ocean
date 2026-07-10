@@ -56,8 +56,8 @@ export const decisionPrinciples = [
 	{
 		title: { en: "Decision before work format", th: "การตัดสินใจก่อนรูปแบบงาน" },
 		body: {
-			en: "Reality Mapping and other formats appear only after the visitor understands the decision risk.",
-			th: "Reality Mapping และรูปแบบงานอื่นควรปรากฏหลังจากผู้เข้าชมเข้าใจความเสี่ยงของการตัดสินใจแล้ว",
+			en: "The public pathway begins with one problem and deepens only when the evidence justifies more work.",
+			th: "เส้นทางสาธารณะเริ่มจากปัญหาหนึ่งเรื่อง และลงลึกเมื่อหลักฐานรองรับว่าควรมีงานเพิ่มเท่านั้น",
 		},
 	},
 	{
@@ -161,8 +161,8 @@ export const problemPages: DecisionPage[] = [
 				},
 			},
 		],
-		ctaLabel: { en: "Start a conversation", th: "เล่าบริบท" },
-		ctaHref: { en: "/apply", th: "/th/apply" },
+		ctaLabel: { en: "Start with one problem", th: "เริ่มจากปัญหาหนึ่งเรื่อง" },
+		ctaHref: { en: "/apply?interest=problem-first-read", th: "/th/apply?interest=problem-first-read" },
 		secondaryCtaLabel: { en: "How SE Ocean thinks", th: "ดูวิธีคิดของ SE Ocean" },
 		secondaryCtaHref: { en: "/how-we-think", th: "/th/how-we-think" },
 	},
@@ -206,8 +206,8 @@ export const problemPages: DecisionPage[] = [
 		],
 		ctaLabel: { en: "Start a conversation", th: "เล่าบริบท" },
 		ctaHref: { en: "/apply", th: "/th/apply" },
-		secondaryCtaLabel: { en: "Explore Systems Architecture", th: "ดู Systems Architecture" },
-		secondaryCtaHref: { en: "/work-with-us/systems-architecture", th: "/th/work-with-us/systems-architecture" },
+		secondaryCtaLabel: { en: "Explore System Architecture", th: "ดู System Architecture" },
+		secondaryCtaHref: { en: "/services/system-architecture", th: "/th/services/system-architecture" },
 	},
 	{
 		slug: "workflow-creates-activity",
@@ -293,7 +293,7 @@ export const problemPages: DecisionPage[] = [
 		ctaLabel: { en: "Start a conversation", th: "เล่าบริบท" },
 		ctaHref: { en: "/apply", th: "/th/apply" },
 		secondaryCtaLabel: { en: "Strategic Advisory", th: "ดู Strategic Advisory" },
-		secondaryCtaHref: { en: "/work-with-us/strategic-advisory", th: "/th/work-with-us/strategic-advisory" },
+		secondaryCtaHref: { en: "/advisory/strategic-decisions", th: "/th/advisory/strategic-decisions" },
 	},
 ];
 
@@ -560,11 +560,11 @@ export const standalonePages: Record<string, DecisionPage> = {
 				],
 			},
 			{
-				kicker: { en: "Work formats", th: "รูปแบบการทำงาน" },
-				title: { en: "Work formats appear only when the decision state requires them.", th: "รูปแบบงานเกิดขึ้นเมื่อ decision state ต้องการ" },
+				kicker: { en: "Depth pathway", th: "ระดับความลึก" },
+				title: { en: "Begin narrowly. Deepen only when the evidence requires it.", th: "เริ่มจากขอบเขตเล็ก แล้วลงลึกเมื่อหลักฐานต้องการ" },
 				body: {
-					en: "Reality Mapping, Systems Architecture, Implementation Stewardship, and Strategic Advisory are not a catalog. They are different responses to different decision states.",
-					th: "Reality Mapping, Systems Architecture, Implementation Stewardship และ Strategic Advisory ไม่ใช่ catalog แต่เป็นการตอบสนองต่อ decision state ที่ต่างกัน",
+					en: "Problem First Read, System Diagnostic, System Architecture, and Implementation Stewardship are one body of work at different depths. Later work is never automatic.",
+					th: "Problem First Read, System Diagnostic, System Architecture และ Implementation Stewardship คือแกนงานเดียวกันในระดับความลึกที่ต่างกัน งานถัดไปไม่เกิดขึ้นอัตโนมัติ",
 				},
 			},
 			{
@@ -576,10 +576,10 @@ export const standalonePages: Record<string, DecisionPage> = {
 				},
 			},
 		],
-		ctaLabel: { en: "Start a conversation", th: "เล่าบริบท" },
-		ctaHref: { en: "/apply", th: "/th/apply" },
-		secondaryCtaLabel: { en: "Reality Mapping", th: "Reality Mapping" },
-		secondaryCtaHref: { en: "/work-with-us/reality-mapping", th: "/th/work-with-us/reality-mapping" },
+		ctaLabel: { en: "Start with one problem", th: "เริ่มจากปัญหาหนึ่งเรื่อง" },
+		ctaHref: { en: "/apply?interest=problem-first-read", th: "/th/apply?interest=problem-first-read" },
+		secondaryCtaLabel: { en: "Explore services", th: "ดูระดับบริการ" },
+		secondaryCtaHref: { en: "/services", th: "/th/services" },
 	},
 	"case-studies": {
 		slug: "case-studies",

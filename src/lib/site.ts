@@ -3,14 +3,14 @@ import { CANONICAL_ROUTES } from "./route-registry";
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
 export const SITE_DESCRIPTION_EN =
-	"SE Ocean helps organizations create shared reality before change begins, reducing the risk of solving the wrong problem.";
+	"SE Ocean helps leaders read complex organizational problems accurately, then diagnose, design, and steward change as deeply as the evidence requires.";
 export const SITE_DESCRIPTION_TH =
-	"SE Ocean ช่วยองค์กรสร้างความเข้าใจร่วมก่อนเริ่มการเปลี่ยนแปลง เพื่อลดความเสี่ยงของการแก้ปัญหาผิดจุด";
+	"SE Ocean ช่วยผู้นำอ่านปัญหาซับซ้อนให้แม่น แล้ววินิจฉัย ออกแบบ และกำกับการเปลี่ยนแปลงตามระดับหลักฐานที่มี";
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_EN;
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
 export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
 export const SITE_SOCIAL_IMAGE_ALT =
-	"SE Ocean branded decision map: shared reality before costly change.";
+	"SE Ocean decision and operating systems map for one difficult organizational problem.";
 export const CONTACT_EMAIL = "hello@seocean.co.th";
 
 export type SiteLang = "th" | "en";
@@ -56,15 +56,17 @@ export const ORGANIZATION_SCHEMA = {
 	url: SITE_URL,
 	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
 	description: SITE_DESCRIPTION_EN,
-	slogan: "Shared organizational reality before change begins.",
+	slogan: "Start with one difficult problem. Go as deep as the system requires.",
 	founder: {
 		"@type": "Person",
 		name: "Parit Ritchai",
 		alternateName: "ปาริศ ฤทธิ์ชัย",
 		jobTitle: "Founder, Executive Director & Strategic Systems Advisor",
+		sameAs: ["https://www.linkedin.com/in/parit-ritchai-8b3a80324/"],
 	},
 	areaServed: "Worldwide",
 	knowsAbout: [
+		"Complex organizational problem diagnosis",
 		"Decision systems",
 		"Shared organizational reality",
 		"Organizational integrity",

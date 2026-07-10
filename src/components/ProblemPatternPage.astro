@@ -4,17 +4,17 @@ import { BoundaryNote, Breadcrumbs, Card, RelatedLinks, SectionHeader } from "./
 import { DecisionGate, HiddenPattern, NextDecision, RealityCheck, RelatedProblems } from "./ux";
 import DecisionTopography from "./visual/DecisionTopography.astro";
 import { asStringArray, byOrder, caseStudyHref } from "../lib/cms-content";
+import { getService, servicePath, servicePathway } from "../data/service-pathway";
 
 interface Props {
 	lang?: "en" | "th";
 	problem: any;
 	problems?: any[];
 	gates?: any[];
-	formats?: any[];
 	caseStudies?: any[];
 }
 
-const { lang = "en", problem, problems = [], gates = [], formats = [], caseStudies = [] } = Astro.props;
+const { lang = "en", problem, problems = [], gates = [], caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const data = problem.data;
@@ -24,30 +24,6 @@ const relatedGateSlugs = asStringArray(data.related_decision_gates);
 const relatedProblemSlugs = asStringArray(data.related_problem_patterns);
 const relatedWorkSlugs = asStringArray(data.related_work_formats);
 const relatedCaseSlugs = asStringArray(data.related_case_studies);
-const formatPriceLabel = (visibility?: string) => {
-	if (isThai) {
-		if (visibility?.includes("public-starting")) return "มีราคาเริ่มต้นหรือช่วงราคาเบื้องต้น";
-		if (visibility?.includes("proposal-only")) return "เสนอราคาหลังเห็น scope จริง";
-		if (visibility?.includes("private-range")) return "แจ้งช่วงราคาหลังประเมินบริบท";
-		return "ประเมินราคาเมื่อเข้าใจบริบท";
-	}
-	if (visibility?.includes("public-starting")) return "Starting price or initial range";
-	if (visibility?.includes("proposal-only")) return "Proposal after scope is clear";
-	if (visibility?.includes("private-range")) return "Private range after context review";
-	return "Pricing depends on context";
-};
-const formatHelpCopy = (slug?: string) => {
-	if (isThai) {
-		if (slug === "systems-architecture") return "ออกแบบสิ่งที่ควรเปลี่ยนโดยไม่ทำให้ระบบส่วนอื่นเสีย";
-		if (slug === "implementation-stewardship") return "ปกป้องตรรกะการตัดสินใจระหว่างลงมือเปลี่ยนจริง";
-		if (slug === "strategic-advisory") return "ช่วยผู้นำตัดสินใจในเรื่องซับซ้อนโดยไม่ย้ายความรับผิดชอบออกจากองค์กร";
-		return "ตรวจว่าปัญหาจริงอยู่ตรงไหน ก่อนลงเงิน เวลา คน หรือระบบเพิ่ม";
-	}
-	if (slug === "systems-architecture") return "Design what should change without damaging the wider system.";
-	if (slug === "implementation-stewardship") return "Protect the decision logic while change is being implemented.";
-	if (slug === "strategic-advisory") return "Support complex leadership judgment without moving responsibility outside the organization.";
-	return "Test where the real problem lives before committing more money, time, people, or systems.";
-};
 const relatedGates = (relatedGateSlugs.length > 0
 	? gates.filter((gate) => relatedGateSlugs.includes(gate.id))
 	: gates.filter((gate) => (
@@ -77,23 +53,13 @@ const relatedProblems = (relatedProblemSlugs.length > 0
 		description: item.data.decision_risk || item.data.situation,
 		meta: item.data.category,
 	}));
-const relatedWorkEntries = (relatedWorkSlugs.length > 0
-	? formats.filter((item) => relatedWorkSlugs.includes(item.id))
-	: formats.filter((item) => (
-		asStringArray(item.data.related_problem_patterns).includes(problem.id) ||
-		item.data.decision_state === data.decision_stage
-	))
-).toSorted(byOrder).slice(0, 3);
-const recommendedFormat = relatedWorkEntries[0] ?? formats.toSorted(byOrder)[0];
-const recommendedOutcomes = recommendedFormat ? [
-	...asStringArray(recommendedFormat.data.outcomes),
-	...asStringArray(recommendedFormat.data.deliverables),
-].slice(0, 2) : [];
-const relatedWorkFormats = relatedWorkEntries.map((item) => ({
-	label: item.data.name,
-	href: `${prefix}/work-with-us/${item.id}`,
-	description: item.data.purpose,
-	meta: item.data.layer,
+const recommendedFormat = getService("problem-first-read")!;
+const recommendedOutcomes = recommendedFormat.deliverables[lang].slice(0, 2);
+const relatedWorkFormats = servicePathway.slice(0, 3).map((item) => ({
+	label: item.name[lang],
+	href: servicePath(item.slug, lang),
+	description: item.short[lang],
+	meta: item.kind === "advisory" ? (isThai ? "ทางคู่ขนาน" : "Parallel path") : `${isThai ? "ระดับ" : "Level"} ${item.level}`,
 }));
 const relatedCaseStudies = (relatedCaseSlugs.length > 0
 	? caseStudies.filter((item) => relatedCaseSlugs.includes(item.id))
@@ -154,14 +120,14 @@ const structuredData = {
 							<h2 id="service-brief-title">{isThai ? "จุดเริ่มต้นที่น่าจะเหมาะ" : "Likely starting point"}</h2>
 						</div>
 						<div class="service-brief__grid">
-							<a class="service-brief__primary" href={`${prefix}/work-with-us/${recommendedFormat.id}`}>
+							<a class="service-brief__primary" href={servicePath(recommendedFormat.slug, lang)}>
 								<span>{isThai ? "บริการ" : "Service"}</span>
-								<strong {...recommendedFormat.edit?.name}>{recommendedFormat.data.name}</strong>
-								<p>{formatHelpCopy(recommendedFormat.id)}</p>
+								<strong>{recommendedFormat.name[lang]}</strong>
+								<p>{recommendedFormat.short[lang]}</p>
 							</a>
 							<div>
 								<span>{isThai ? "ราคา" : "Pricing"}</span>
-								<strong>{formatPriceLabel(recommendedFormat.data.pricing_visibility)}</strong>
+								<strong>{recommendedFormat.price[lang]}</strong>
 								<p>{isThai ? "ยังไม่บังคับซื้อทันที เริ่มจากเล่าบริบทเพื่อดูว่าเหมาะหรือควรหยุดก่อน" : "No forced package. Start by sharing context so fit, scope, or a better pause can be assessed."}</p>
 							</div>
 							<div>

@@ -92,8 +92,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["We help leaders understand what is really happening before they commit to change.", "The site begins by helping visitors organize uncertainty", "The work is buyable, but it is not presented as a catalog.", "Latest thinking", "/problems", "/apply"]],
-		["/th", ["ช่วยผู้นำเห็นภาพจริงก่อนลงการเปลี่ยนแปลงที่มีต้นทุนสูง", "เว็บนี้ไม่เริ่มจากการขายบริการ", "งานที่ซื้อได้ยังชัด", "Latest thinking", "/th/problems", "/th/apply"]],
+		["/", ["Start with one difficult problem. Go as deep as the system requires.", "You do not need to choose the right service first", "One body of work that deepens with the evidence.", "Problem First Read", "Implementation Stewardship", "/services/problem-first-read"]],
+		["/th", ["เริ่มจากปัญหายากหนึ่งเรื่อง แล้วลงลึกเท่าที่ระบบจริงต้องการ", "ไม่ต้องเข้าใจชื่อ service ก่อน", "หนึ่งแกนงานที่ลึกขึ้นตามหลักฐาน", "Problem First Read", "Implementation Stewardship", "/th/services/problem-first-read"]],
 		["/problems", ["Start with what you are seeing", "Problems That Deserve A Decision Pause"]],
 		["/th/problems", ["เริ่มจากสิ่งที่คุณกำลังเห็น", "Decision Gates"]],
 		["/problems/same-problems-return", ["The Same Problems Keep Returning", "Decision Gate", "Boundary of this page"]],
@@ -104,14 +104,17 @@ try {
 		["/th/how-we-work", ["วิธีทำงาน", "Decision state"]],
 		["/learning", ["Learning &amp; Capability Building", "USD 1,500-3,000"], ["THB"]],
 		["/th/learning", ["Learning &amp; Capability Building", "THB 50,000-100,000"], ["USD"]],
-		["/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "Show Risk Pattern", "Want SE Ocean to review this result?"]],
-		["/th/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "ดู Risk Pattern", "อยากให้ SE Ocean review ผลนี้ต่อหรือไม่"]],
-		["/work-with-us/reality-mapping", ["Reality Mapping", "Decision Readiness Review", "Commercial options", "Onsite Reality Mapping", "USD 5,000-10,000", "Concrete outputs", "Stopping point"], ["THB"]],
-		["/work-with-us/systems-architecture", ["Systems Architecture", "Decision state", "Commercial options", "Focused Systems Architecture", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "USD 7,500-25,000", "Search &amp; Discovery Systems", "USD 5,000-20,000"], ["THB"]],
-		["/work-with-us/implementation-stewardship", ["Implementation Stewardship", "Commercial options", "15-20% of build budget", "Stopping point"]],
-		["/work-with-us/strategic-advisory", ["Strategic Advisory", "Budget signal", "Advisory Day", "USD 1,200", "USD 3,000-6,000 per month", "3-month retainer", "complexity returns"], ["THB"]],
-		["/th/work-with-us/reality-mapping", ["Reality Mapping", "Decision Readiness Review", "Commercial options", "Onsite Reality Mapping", "สัญญาณงบประมาณ", "THB 175,000-350,000", "สิ่งที่ลูกค้าควรได้กลับไป"]],
-		["/th/work-with-us/systems-architecture", ["Systems Architecture", "Focused tracks", "AI Adoption &amp; Human-AI Workflow Architecture", "THB 250,000-875,000", "Search &amp; Discovery Systems", "THB 175,000-700,000"]],
+		["/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "Show Risk Pattern", "Want to start with this one problem?", "This is an initial pattern, not a diagnosis"]],
+		["/th/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "ดู Risk Pattern", "อยากเริ่มจากปัญหานี้หนึ่งเรื่องหรือไม่", "ผลลัพธ์เป็นเพียง pattern เบื้องต้น"]],
+		["/services", ["Start with one difficult problem", "A ladder of commitment", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
+		["/th/services", ["เริ่มจากปัญหายากหนึ่งเรื่อง", "ทำให้การเริ่มต้นง่ายขึ้น", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
+		["/services/problem-first-read", ["Problem First Read", "USD 750", "90-minute", "Not a full organizational diagnosis", "Stop, proceed internally, refer elsewhere"]],
+		["/th/services/problem-first-read", ["Problem First Read", "THB 25,000", "90 นาที", "ไม่ใช่การวินิจฉัยทั้งองค์กร", "หยุด เดินต่อภายใน ส่งต่อ"]],
+		["/services/system-diagnostic", ["System Diagnostic", "Focused Diagnostic", "Cross-System Diagnostic", "USD 2,500–5,000", "Evidence-backed problem definition"]],
+		["/th/services/system-diagnostic", ["System Diagnostic", "Focused Diagnostic", "Cross-System Diagnostic", "THB 75,000–150,000", "Evidence-backed problem definition"]],
+		["/services/system-architecture", ["System Architecture", "USD 10,000–25,000", "Decision rights and authority model", "Acceptance criteria"]],
+		["/services/implementation-stewardship", ["Implementation Stewardship", "15–20% of build budget", "USD 5,000 minimum", "SE Ocean is not the technical delivery owner"]],
+		["/advisory/strategic-decisions", ["Strategic Decision Advisory", "USD 3,000–6,000 per month", "not coaching, reassurance, or unlimited access", "reviewed every 90 days"]],
 		["/case-studies", ["proof of judgment", "How to read the proof", "Artifact proof", "Evidence boundary"]],
 		["/th/case-studies", ["Proof of Judgment", "อ่านงานผ่านลำดับการตัดสินใจ", "Artifact proof", "หลักฐานที่ควรเห็น", "Evidence boundary"]],
 		["/case-studies/agensea", ["AgenSea", "Decision narrative", "Evidence boundary", "What was checked"]],
@@ -120,20 +123,20 @@ try {
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Practice identity", "Authority aligned with responsibility"]],
 		["/th/about", ["Practice identity", "Founder role"]],
-		["/apply", ["Tell us what is happening", "Decision Risk Self-Assessment", "What brings you here?", "not a purchase, proposal request, or commitment"]],
-		["/th/apply", ["เราเริ่มจากบริบทจริง", "ยังไม่แน่ใจ"]],
+		["/apply", ["Start with one problem that is happening now.", "You do not need to choose the right service", "Which statement is closest to where you are now?", "not a purchase, proposal request, or commitment"]],
+		["/th/apply", ["เริ่มจากปัญหาที่กำลังเกิดขึ้นจริงหนึ่งเรื่อง", "ไม่ต้องเลือก service ให้ถูก", "ข้อความใดใกล้กับสถานะตอนนี้ที่สุด"]],
 		["/apply/thanks?ref=smoke", ["Application received", "smoke", "not a purchase or a promise that a proposal will follow"]],
-		["/commercial-terms", ["Commercial Terms", "Price architecture", "USD 3,600 per advisory day", "Stopping after one engagement"], ["THB"]],
-		["/th/commercial-terms", ["Commercial Terms", "Price architecture", "THB 120,000 ต่อ advisory day", "หยุดหลัง engagement เดียว"]],
+		["/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "USD 750", "System Diagnostic", "USD 3,000–6,000 / month", "Stopping after one engagement"], ["THB"]],
+		["/th/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "THB 25,000", "System Diagnostic", "THB 100,000–200,000 / เดือน", "หยุดหลัง engagement เดียว"]],
 		["/search", ["Search from the decision", "Problem pattern", "Decision Gate"]],
 		["/th/search", ["ค้นหาจากการตัดสินใจที่คุณกำลังเผชิญ", "Decision Gate"]],
-		["/insights", ["Read until the system becomes visible", "English insights are in preparation."]],
+		["/insights", ["Read until the system becomes visible", "Why Recurring Problems Survive New Tools and Reorganizations"]],
 		["/th/insights", ["อ่านเพื่อเห็นระบบ", "ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
-		["/blog", ["See the system clearly", "English insights are in preparation."], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
+		["/blog", ["See the system clearly", "Why Recurring Problems Survive New Tools and Reorganizations"], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
-		["/sitemap.xml", ["https://seocean.co.th/search", "https://seocean.co.th/decision-risk-self-assessment", "https://seocean.co.th/th/search", "https://seocean.co.th/case-studies/agensea", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/services", "/booking", "_emdash"]],
-		["/llms.txt", ["Machine-readable registry", "Shared Organizational Reality", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
-		["/ai.txt", ["Machine-Readable-Registry", "Decision Gates", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/sitemap.xml", ["https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/services/system-diagnostic", "https://seocean.co.th/services/system-architecture", "https://seocean.co.th/th/services/problem-first-read", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/work-with-us", "/booking", "_emdash"]],
+		["/llms.txt", ["Machine-readable registry", "Independent Decision & Operating Systems Practice", "Problem First Read", "ladder of commitment", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/ai.txt", ["Machine-Readable-Registry", "Problem First Read", "System Diagnostic", "Stop, self-handle", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],
 	];
@@ -152,14 +155,17 @@ try {
 		if (privateLeakPattern.test(body)) throw new Error("knowledge.json: private data leak pattern found");
 	});
 
-	await expectRedirect("/services", "/how-we-work");
-	await expectRedirect("/services/system-clarity-review", "/work-with-us/reality-mapping");
-	await expectRedirect("/services/ai-workflow-architecture", "/work-with-us/systems-architecture");
-	await expectRedirect("/services/search-discovery-systems", "/work-with-us/systems-architecture");
-	await expectRedirect("/advisory/strategic-systems", "/work-with-us/strategic-advisory");
-	await expectRedirect("/th/services/search-discovery-systems", "/th/work-with-us/systems-architecture");
+	await expectRedirect("/work-with-us/reality-mapping", "/services/system-diagnostic");
+	await expectRedirect("/work-with-us/systems-architecture", "/services/system-architecture");
+	await expectRedirect("/work-with-us/implementation-stewardship", "/services/implementation-stewardship");
+	await expectRedirect("/work-with-us/strategic-advisory", "/advisory/strategic-decisions");
+	await expectRedirect("/services/system-clarity-review", "/services/problem-first-read");
+	await expectRedirect("/services/ai-workflow-architecture", "/services/system-architecture");
+	await expectRedirect("/services/search-discovery-systems", "/services/system-architecture");
+	await expectRedirect("/advisory/strategic-systems", "/advisory/strategic-decisions");
+	await expectRedirect("/th/services/search-discovery-systems", "/th/services/system-architecture");
 	await expectRedirect("/contact", "/apply");
-	await expectRedirect("/en/services/life-decision", "/work-with-us/strategic-advisory");
+	await expectRedirect("/en/services/life-decision", "/advisory/strategic-decisions");
 	await expectRedirect("/blog/wrong-business-problem", "/th/blog/wrong-business-problem");
 
 	const admin = await fetch(`${origin}/_emdash/admin`, { redirect: "manual" });
@@ -179,7 +185,8 @@ try {
 		organization: "SE Ocean QA",
 		country: "TH",
 		interest: "not-sure",
-		situation: "Smoke test context submission for local verification only.",
+		decision_state: "problem-recurring",
+		problem_context: "Smoke test context submission for local verification only.",
 		language: "en",
 	}, 201);
 	await expectPost("/api/inquiries", {
@@ -193,7 +200,7 @@ try {
 		language: "en",
 	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 9 redirects, 1 admin redirect, 4 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 12 redirects, 1 admin redirect, 4 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

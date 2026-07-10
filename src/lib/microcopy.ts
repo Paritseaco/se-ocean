@@ -4,28 +4,43 @@ export const inquiryInterestOptions: Record<Locale, Array<[value: string, label:
 	en: [
 		["not-sure", "Not sure — help me identify the right starting point"],
 		["decision-risk-self-assessment", "Decision Risk Self-Assessment"],
-		["decision-readiness-review", "Decision Readiness Review"],
-		["reality-mapping", "Reality Mapping"],
-		["systems-architecture", "Systems Architecture"],
+		["problem-first-read", "Problem First Read"],
+		["system-diagnostic", "System Diagnostic"],
+		["system-architecture", "System Architecture"],
 		["implementation-stewardship", "Implementation Stewardship"],
-		["strategic-advisory", "Strategic Advisory"],
-		["ai-decision-readiness", "AI decision readiness"],
-		["workflow-architecture", "Workflow or operating model decision"],
-		["search-discovery-systems", "Search, content, or discovery systems"],
+		["strategic-decisions", "Strategic Decision Advisory"],
 	],
 	th: [
 		["not-sure", "ยังไม่แน่ใจ ต้องการช่วยระบุจุดเริ่มต้น"],
 		["decision-risk-self-assessment", "Decision Risk Self-Assessment"],
-		["decision-readiness-review", "Decision Readiness Review"],
-		["reality-mapping", "Reality Mapping"],
-		["systems-architecture", "Systems Architecture"],
+		["problem-first-read", "Problem First Read"],
+		["system-diagnostic", "System Diagnostic"],
+		["system-architecture", "System Architecture"],
 		["implementation-stewardship", "Implementation Stewardship"],
-		["strategic-advisory", "Strategic Advisory"],
-		["ai-decision-readiness", "ความพร้อมก่อนตัดสินใจใช้ AI"],
-		["workflow-architecture", "การตัดสินใจเรื่อง workflow หรือ operating model"],
-		["search-discovery-systems", "Search, Content หรือ Discovery ไม่เชื่อมกัน"],
+		["strategic-decisions", "Strategic Decision Advisory"],
 	],
 };
+
+export const inquiryDecisionStateOptions: Record<Locale, Array<[value: string, label: string]>> = {
+	en: [
+		["problem-unclear", "One difficult problem is real, but we are not sure what it means"],
+		["problem-recurring", "The same problem keeps returning after previous fixes"],
+		["change-pending", "We are about to change people, workflow, technology, or structure"],
+		["evidence-ready", "We have credible evidence and need to design the change"],
+		["implementation-risk", "We have a design and need to protect it during implementation"],
+		["defined-strategic-decision", "A consequential strategic decision is already defined"],
+	],
+	th: [
+		["problem-unclear", "มีปัญหายากหนึ่งเรื่อง แต่ยังไม่แน่ใจว่ามันกำลังบอกอะไร"],
+		["problem-recurring", "ปัญหาเดิมกลับมาหลังการแก้ครั้งก่อน"],
+		["change-pending", "กำลังจะเปลี่ยนคน workflow เทคโนโลยี หรือโครงสร้าง"],
+		["evidence-ready", "มีหลักฐานน่าเชื่อถือแล้วและต้องออกแบบการเปลี่ยนแปลง"],
+		["implementation-risk", "มีแบบแล้วและต้องรักษาไม่ให้ผิดเพี้ยนระหว่าง implementation"],
+		["defined-strategic-decision", "มี consequential strategic decision ที่นิยามชัดแล้ว"],
+	],
+};
+
+export const inquiryDecisionStateValues = new Set(inquiryDecisionStateOptions.en.map(([value]) => value));
 
 const legacyInquiryInterestValues = [
 	"system-clarity-review",
@@ -35,6 +50,13 @@ const legacyInquiryInterestValues = [
 	"strategic-systems",
 	"founder-pattern",
 	"learning-capability-building",
+	"decision-readiness-review",
+	"reality-mapping",
+	"systems-architecture",
+	"strategic-advisory",
+	"ai-decision-readiness",
+	"workflow-architecture",
+	"search-discovery-systems",
 ];
 
 export const inquiryInterestValues = new Set([
@@ -45,15 +67,15 @@ export const inquiryInterestValues = new Set([
 export const applyPageCopy = {
 	en: {
 		title: "Share your context with SE Ocean",
-		description: "Share only the essential context so we can assess fit, scope, and the right starting point.",
-		heroTitle: "Tell us what is happening. We start from the real context.",
+		description: "Start with one difficult problem. Share only the context needed to decide the responsible depth.",
+		heroTitle: "Start with one problem that is happening now.",
 		heroBody:
-			"Use this as a low-commitment decision-risk check. No referral, polished brief, or proposal request is required. We review fit, scope, conflicts, and the right starting point within three business days.",
+			"You do not need to choose the right service first. Share one real problem or decision. We review whether the responsible next step is to stop, begin with a Problem First Read, investigate, design, or steward implementation.",
 		afterShare: "After you share",
 		nextSteps: [
-			"We look for the decision now at risk: people, workflow, system, AI, structure, or leadership judgment.",
+			"We read the problem, decision state, evidence available, and consequence of being wrong.",
 			"The result may be accepted, clarification needed, referred out, or declined.",
-			"If a Decision Readiness Review is appropriate, we send a private scheduling link.",
+			"If a Problem First Read or deeper scope is responsible, we explain why and send the relevant next step.",
 		],
 		contextPrompts: [
 			"What decision are you about to make?",
@@ -67,7 +89,7 @@ export const applyPageCopy = {
 			role: "Role (optional)",
 			country: "Country",
 			selectCountry: "Select country",
-			interest: "What brings you here?",
+			interest: "Which statement is closest to where you are now?",
 			situation: "Briefly tell us what is happening and what needs to become clear",
 			teamSize: "Team size (optional)",
 			timeline: "Timeline (optional)",
@@ -75,20 +97,20 @@ export const applyPageCopy = {
 		situationPlaceholder: "Example: We are about to hire a senior operator, but the same delivery problems returned after two previous hires. We are not sure whether this is people, workflow, authority, or something else.",
 		privacyNote:
 			"We use this information only to assess fit and respond. Sharing context is not a purchase, proposal request, or commitment.",
-		submit: "Share your context",
+		submit: "Start with one problem",
 		submitError: "Submission failed. Please try again or contact us by email.",
 	},
 	th: {
 		title: "เล่าบริบทให้ SE Ocean",
-		description: "เล่าสิ่งที่กำลังเกิดขึ้นด้วยข้อมูลเท่าที่จำเป็น เพื่อประเมิน fit, scope และจุดเริ่มต้น",
-		heroTitle: "เล่าสิ่งที่กำลังเกิด เราเริ่มจากบริบทจริง",
+		description: "เริ่มจากปัญหายากหนึ่งเรื่อง และเล่าบริบทเท่าที่จำเป็นเพื่อประเมินระดับความลึกที่รับผิดชอบ",
+		heroTitle: "เริ่มจากปัญหาที่กำลังเกิดขึ้นจริงหนึ่งเรื่อง",
 		heroBody:
-			"ใช้หน้านี้เป็นจุดตรวจความเสี่ยงของการตัดสินใจแบบไม่ผูกมัด ไม่ต้องมี referral ไม่ต้องเตรียม brief สมบูรณ์ และยังไม่ใช่การขอ proposal เราตรวจ fit, scope, conflict และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ",
+			"ไม่ต้องเลือก service ให้ถูกก่อน เล่าปัญหาหรือการตัดสินใจจริงหนึ่งเรื่อง เราจะประเมินว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับ implementation",
 		afterShare: "หลังส่งข้อมูล",
 		nextSteps: [
-			"เราอ่านว่าการตัดสินใจใดกำลังเสี่ยง: คน workflow ระบบ AI โครงสร้าง หรือ judgment ของผู้นำ",
+			"เราอ่านปัญหา decision state หลักฐานที่มี และ consequence หากสมมติฐานผิด",
 			"ผลลัพธ์อาจเป็น accepted, clarification needed, referred out หรือ declined",
-			"ถ้าเหมาะกับ Decision Readiness Review เราจะส่ง private scheduling link",
+			"ถ้าเหมาะกับ Problem First Read หรืองานที่ลึกกว่า เราจะอธิบายเหตุผลและส่งขั้นถัดไป",
 		],
 		contextPrompts: [
 			"ตอนนี้กำลังจะตัดสินใจเรื่องอะไร",
@@ -102,7 +124,7 @@ export const applyPageCopy = {
 			role: "บทบาท (ไม่บังคับ)",
 			country: "ประเทศ",
 			selectCountry: "เลือกประเทศ",
-			interest: "อะไรพาคุณมาที่นี่",
+			interest: "ข้อความใดใกล้กับสถานะตอนนี้ที่สุด",
 			situation: "เล่าสิ่งที่กำลังเกิดขึ้น และสิ่งที่ต้องการมองให้ชัด",
 			teamSize: "ขนาดทีม (ไม่บังคับ)",
 			timeline: "กรอบเวลา (ไม่บังคับ)",
@@ -110,7 +132,7 @@ export const applyPageCopy = {
 		situationPlaceholder: "ตัวอย่าง: กำลังจะรับหัวหน้าทีมใหม่ แต่ปัญหา delivery เดิมกลับมาหลังเปลี่ยนคนมาแล้วสองรอบ ยังไม่แน่ใจว่าเป็นปัญหาคน workflow อำนาจ หรืออย่างอื่น",
 		privacyNote:
 			"เราจะใช้ข้อมูลนี้เพื่อประเมิน fit และติดต่อกลับเท่านั้น การเล่าบริบทไม่ใช่การซื้อบริการ การขอ proposal หรือ commitment",
-		submit: "เล่าบริบท",
+		submit: "เริ่มจากปัญหาหนึ่งเรื่อง",
 		submitError: "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึงเรา",
 	},
 } as const;
@@ -120,7 +142,7 @@ export const inquiryStatusLabels = {
 	reviewing: "Reviewing",
 	needs_clarification: "Needs clarification",
 	accepted_for_conversation: "Accepted for conversation",
-	recommended_gateway: "Recommended Decision Readiness Review",
+	recommended_gateway: "Recommended Problem First Read",
 	referred: "Referred elsewhere",
 	declined: "Declined",
 	closed: "Closed",
