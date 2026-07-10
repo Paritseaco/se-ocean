@@ -134,6 +134,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
 				data.tried || null, data.decision_owner || null,
 				data.desired_outcome || data.situation, data.timeline || null, data.budget || null,
 				data.language, "new", "pending", createdAt).run();
+		// Older production databases may still have a legacy trigger that creates
+		// the EmDash row before the INSERT OR IGNORE above. Explicitly synchronize
+		// the new intake fields so the operator view never loses decision context.
+		await db.prepare(`UPDATE ec_engagement_inquiries
+			SET decision_state = ?, related_work_format = ?, updated_at = ?
+			WHERE ref = ?`)
+			.bind(data.decision_state || null, relatedWorkFormat, createdAt, ref).run();
 	} catch (error) {
 		console.error("Inquiry DB error", error);
 		return json({ error: "database_error" }, 503);
