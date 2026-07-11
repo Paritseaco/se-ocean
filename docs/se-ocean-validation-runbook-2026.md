@@ -1,8 +1,19 @@
 # SE Ocean Validation Runbook 2026
 
-สถานะ: เครื่องมือพร้อมรัน / human validation ยังไม่เริ่ม
+สถานะ: optional learning loop / ไม่ใช่เงื่อนไขก่อนเปิดตัว
 
-เอกสารนี้เป็น execution layer ของ [se-ocean-positioning-and-service-strategy-2026.md](./se-ocean-positioning-and-service-strategy-2026.md) ไม่ใช่หลักฐานว่ามีผู้ซื้อจริงเข้าร่วมแล้ว
+เอกสารนี้เป็น learning loop ภายหลังการเปิดตัวของ [se-ocean-positioning-and-service-strategy-2026.md](./se-ocean-positioning-and-service-strategy-2026.md) ไม่ใช่ launch gate และไม่ใช่หลักฐานว่ามีผู้ซื้อจริงเข้าร่วมแล้ว
+
+ช่วงเริ่มต้น SE Ocean ไม่จำเป็นต้องรอ case study, testimonial, ผลงานลูกค้า หรือข้อมูลจากลูกค้าจริง ความน่าเชื่อถือหลักมาจาก personal authority ภายใต้ single-authority model: วิธีมองปัญหา ความแม่นของการแยก observation / hypothesis / unknowns ความรับผิดชอบต่อข้อจำกัด และการไม่ยึดอำนาจการตัดสินใจของลูกค้า
+
+ก่อนมี client evidence ให้ใช้ authority artifacts แทน proof claims:
+
+- signed essays และ decision-gate notes ที่แสดงวิธีคิด
+- problem patterns ที่เขียนจาก observation ทั่วไปโดยไม่อ้างลูกค้า
+- synthetic system maps ที่ติดป้ายว่าเป็นตัวอย่างสมมติ
+- public boundaries ว่าอะไรยังไม่รู้ อะไรไม่รับ และเมื่อใดควรหยุดหรือส่งต่อ
+
+ห้ามสร้าง case study ปลอม ใช้ testimonial จำลอง หรือเขียน synthetic example ให้ดูเหมือนผลงานจริง
 
 ## สิ่งที่พร้อมแล้วใน product surface
 
@@ -13,7 +24,7 @@
 - Problem pages ที่แยก visible, possible tension, non-proof และ evidence question
 - Problem First Read ที่ระบุ participants, duration, fee, output note และ stopping point
 
-## Gate A: Problem-language interviews
+## Optional Loop A: Problem-language interviews
 
 ผู้เข้าร่วม: MD, COO หรือ decision owner อย่างน้อย 5 คน จากธุรกิจที่มีปัญหาข้ามทีม
 
@@ -32,7 +43,7 @@
 - อย่างน้อย 4 จาก 5 บอกว่าภาษาคม เคารพสิทธิ์ในการตัดสินใจ และไม่บังคับให้เปิดเผยเกินจำเป็น
 - ไม่มีผู้เข้าร่วมรู้สึกว่าต้องเปิดเผยข้อมูลลับ
 
-## Gate B: Narrative and commercial comprehension
+## Optional Loop B: Narrative and commercial comprehension
 
 ให้ผู้เข้าร่วมชุดใหม่ 5 คนดู homepage → problem page → Problem First Read โดยไม่มีคำอธิบายเพิ่ม
 
@@ -47,7 +58,7 @@
 
 ผ่านเมื่อ 4 จาก 5 ตอบแต่ละข้อได้ถูกทิศทาง และไม่เกิน 1 คนจัด SE Ocean เป็น HR consultant, generic consultant, coaching หรือ technology implementer
 
-## Gate C: Paid Problem First Read pilots
+## Optional Loop C: Paid Problem First Read pilots
 
 รัน 3 ราย อย่างน้อย 2 problem types และเก็บเวลา:
 
@@ -79,12 +90,13 @@
 
 ห้ามส่ง raw text, problem context, email, name, organization, decision narrative หรือ PII เข้า analytics ทุกกรณี ตัววัดจาก human interview และ pilot ต้องเก็บใน research log ที่ควบคุมสิทธิ์แยกจาก public analytics
 
-## Operating rhythm หลังผ่าน validation
+## Operating rhythm ระหว่าง authority-led launch
 
 - problem-language insight 1–2 ชิ้นต่อสัปดาห์
 - bilingual anchor article เดือนละ 1 ชิ้น
 - target-account outreach 8 รายต่อสัปดาห์
 - partner conversations 3 รายต่อสัปดาห์
+- authority artifact 1 ชิ้นต่อสัปดาห์ (essay, annotated pattern หรือ decision-gate note)
 - decision roundtable ทุก 6 สัปดาห์
 
-ห้ามเริ่ม paid ads หรือสรุปว่า conversion ดีขึ้นจนกว่า Gate A–C จะผ่าน
+ไม่จำเป็นต้องรอ Loop A–C เพื่อเปิดตัวหรือรับงาน ส่วน paid ads และการสรุป conversion ควรตัดสินจากคุณภาพของ message, delivery และข้อมูลที่มีจริงเมื่อเริ่มมี traffic

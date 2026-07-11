@@ -89,7 +89,7 @@ Thai and English must carry the same judgment. They do not need to be literal tr
 - a wrong intervention has material consequences;
 - the buyer is willing to examine evidence and retain executive authority.
 
-Primary geography is Thailand. The international beachhead is Singapore and distributed regional teams. Australia and the UK remain English-inbound and referral markets until English case evidence is sufficient.
+Primary geography is Thailand. The international beachhead is Singapore and distributed regional teams. Australia and the UK remain English-inbound and referral markets until English-language authority and market context are established. Case evidence is useful later, but is not a prerequisite for beginning the practice.
 
 ### 2.2 Private truths the buyer may not say directly
 
@@ -124,7 +124,18 @@ Do not present these as a pain-point checklist. Use them as respectful hypothese
 
 ## 3. Trust architecture
 
-SE Ocean earns trust through judgment before proof is available. Proof remains necessary, but it cannot do the work of recognition on its own.
+SE Ocean earns trust through the founder's visible judgment before a body of client proof exists. Proof can support the practice later, but it is not a launch gate and it cannot do the work of recognition on its own. The early authority system is transparent about what is observed, what is inferred, what remains unknown, and what responsibility SE Ocean is willing to hold.
+
+### Early-stage authority model — Personal authority inside a single-authority practice
+
+SE Ocean is a company, but its commercial trust initially forms around one accountable authority: the person whose sight, judgment, and responsibility define the practice. This is not founder mythology and it is not a claim to know everything. It is a clear buying reason:
+
+- the buyer can recognise how the authority sees a difficult situation;
+- the buyer can inspect the reasoning without needing a client logo or inflated outcome claim;
+- the buyer can see where the authority will refuse to overclaim, overreach, or take the decision away from them;
+- the buyer can commission a bounded piece of work before deciding whether deeper work is warranted.
+
+Until permissioned client evidence exists, credibility is built through **judgment artifacts**, not invented proof: signed essays, annotated problem patterns, decision-gate notes, public distinctions between observation and hypothesis, synthetic system maps labelled as examples, and explicit boundaries around what SE Ocean does not do. These artifacts demonstrate the quality and responsibility of the lens; they must never be presented as client outcomes or disguised case studies.
 
 The public journey must follow this sequence:
 
@@ -622,13 +633,13 @@ The guardrail is that recognition and conversion may not increase by overstating
 4. Update navigation, redirects, canonical URLs, sitemap, hreflang, schema, `llms.txt`, `ai.txt`, search, and knowledge registry.
 5. Preserve inquiry records, old references, backward mappings, and unrelated user article changes.
 
-### Later — expand from evidence
+### Later — expand from authority
 
 1. Publish remaining problem families only after language validation.
 2. Add the Problem Naming Tool, One-Problem Brief, and problem-specific assessments.
-3. Build bilingual case evidence by problem family.
-4. Begin paid distribution only after organic recognition and First Read delivery pass validation.
-5. Review market language, service comprehension, and problem taxonomy every 90 days.
+3. Build a bilingual authority library by problem family: essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples. Add client evidence only when permission exists.
+4. Begin paid distribution only after the message and First Read delivery are operationally stable; do not wait for case studies as a prerequisite.
+5. Review market language, service comprehension, authority artifacts, and problem taxonomy every 90 days.
 
 This sequence deliberately delays a full visual rebuild until the problem language is credible. A beautiful implementation of the wrong narrative would be expensive rework.
 
@@ -644,7 +655,7 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 - Scope, inputs, participants, duration, deliverables, price, evidence limits, and stopping point are explicit.
 - Deeper work opens through a decision gate, never an automatic upsell.
 - Thai and English carry the same judgment without literal translation.
-- Cases do not claim outcomes beyond evidence or reveal client vulnerability.
+- Public examples do not claim client outcomes without permissioned evidence, reveal client vulnerability, or imply that synthetic examples are real work.
 - Apply begins with problem and decision state; service choice is optional.
 - Legacy routes, pricing, metadata, records, and machine-readable surfaces migrate without loss.
 - Seed validation, typecheck, build, smoke tests, and browser QA pass before deployment.
@@ -660,7 +671,7 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 - Services become the answer to “what am I commissioning?” after the buyer recognizes the problem.
 - Product-led activation is a better problem definition and next evidence decision, not a form completion.
 - The public IA becomes problem-led; services move downstream under How We Work and search-accessible routes.
-- Full visual redesign begins after problem-language and narrative validation.
+- Full visual redesign can proceed from the approved problem language and founder-led authority system; external buyer validation is a later learning loop, not a launch dependency.
 
 ## Assumptions to validate
 
@@ -672,8 +683,8 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 
 ## Recommended next step
 
-Create the **page-by-page Message Architecture and Copy Skeleton** for the homepage, What’s Happening hub, one canonical problem page, How We Work, and Problem First Read. Validate that package with five target buyers before implementing the full visual rebuild.
+Create the **page-by-page Message Architecture and Copy Skeleton** for the homepage, What’s Happening hub, one canonical problem page, How We Work, and Problem First Read. Publish the first authority artifacts alongside it; buyer interviews can refine the system later but are not required to launch.
 
-STATUS: IMPLEMENTATION COMPLETE — EXTERNAL VALIDATION PENDING
+STATUS: IMPLEMENTATION COMPLETE — AUTHORITY-LED LAUNCH READY
 
-เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว ส่วน Problem-language interviews, Narrative / Commercial comprehension tests, paid Problem First Read pilots และ operating rhythm ยังต้องรันกับผู้ซื้อจริงตาม [Validation Runbook](./se-ocean-validation-runbook-2026.md) ก่อนจึงจะถือว่า strategy execution ครบถ้วน
+เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว การเริ่มต้นไม่ผูกกับ Problem-language interviews, case studies หรือ paid pilots กับผู้ซื้อจริง เอกสาร [Validation Runbook](./se-ocean-validation-runbook-2026.md) จึงเป็น learning loop สำหรับภายหลัง ไม่ใช่เงื่อนไขก่อนเปิดตัว
