@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import { coreServicePathway, servicePath, type ServiceLang } from "../data/service-pathway";
+
+interface Props { lang?: ServiceLang }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const trustSequence = th
+	? [
+		["01", "รู้สึกว่าถูกมองเห็น", "เริ่มจากสิ่งที่เกิดขึ้นจริง ไม่เริ่มจากชื่อบริการหรือสมมติฐานสำเร็จรูป"],
+		["02", "มีพื้นที่วางเรื่องยาก", "มองความเปราะบางโดยไม่รีบกล่าวโทษ เปิดเผย หรือบังคับให้ปกป้องตัวเอง"],
+		["03", "เห็นดุลยพินิจ", "แยกอาการ โครงสร้าง หลักฐาน สมมติฐาน และสิ่งที่ยังไม่รู้"],
+		["04", "รู้ว่าควรตรวจอะไรต่อ", "ให้คำถามหลักฐานและข้อสรุปที่ยังไม่ควรใช้ ก่อนชวนให้ติดต่อ"],
+		["05", "เข้าใจสิ่งที่กำลังซื้อ", "ระบุขอบเขต ข้อมูลตั้งต้น ระยะเวลา สิ่งส่งมอบ ราคา ข้อจำกัด และจุดจบ"],
+	]
+	: [
+		["01", "Felt recognition", "Begin with lived reality, not a service name or a ready-made hypothesis."],
+		["02", "Emotional containment", "Hold fragility without blame, exposure, or forcing anyone into a defence."],
+		["03", "Judgment", "Separate symptom, structure, evidence, hypothesis, and what remains unknown."],
+		["04", "Orientation", "Provide evidence questions and premature conclusions to avoid before inviting contact."],
+		["05", "Commercial contract", "State scope, inputs, duration, outputs, fee, limits, and stopping point."],
+	];
+---
+
+<Base lang={lang} title={th ? "วิธีที่ SE Ocean อยู่กับปัญหายากและพาไปถึงงานที่จับต้องได้" : "How SE Ocean holds difficult problems and carries them into concrete work"}>
+	<section class="work-hero"><div class="container work-hero__grid"><div><p class="eyebrow">{th ? "วิธีทำงาน" : "How we work"}</p><h1>{th ? "เราไม่ได้เริ่มจากการอธิบายว่าขายอะไร เราเริ่มจากทำให้สิ่งที่องค์กรกำลังแบกอยู่พูดออกมาได้อย่างแม่นและปลอดภัย" : "We do not begin by explaining what we sell. We begin by making what the organization is carrying precise and discussable."}</h1></div><aside><span>{th ? "หลักสำคัญ" : "Operating principle"}</span><strong>{th ? "ทำให้การเริ่มต้นง่าย ไม่ใช่ทำให้ความคิดตื้น" : "Make the start easier—not the thinking shallower."}</strong></aside></div></section>
+
+	<section class="sequence section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "ลำดับของความไว้วางใจ" : "The trust sequence"}</p><h2>{th ? "ลูกค้าต้องรู้สึกว่าถูกมองเห็น เห็นดุลยพินิจ และได้ทิศทาง ก่อนถูกขอให้ประเมินบริการ" : "A buyer should feel seen, encounter judgment, and receive orientation before evaluating an offer."}</h2></header><div class="sequence__list">{trustSequence.map(([number, title, body]) => <article><span>{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
+
+	<section class="discipline section"><div class="container discipline__grid"><header><p class="eyebrow">{th ? "วิธีอ่านปัญหา" : "The reading discipline"}</p><h2>{th ? "ความลึกอยู่ที่การไม่ทำให้สิ่งคนละชนิดปนกัน" : "Depth begins by refusing to mix different kinds of knowing."}</h2></header><div><article><span>{th ? "สิ่งที่สังเกต" : "Observation"}</span><p>{th ? "สิ่งที่เกิดขึ้นและตรวจสอบย้อนกลับได้" : "What happened and can be traced."}</p></article><article><span>{th ? "หลักฐาน" : "Evidence"}</span><p>{th ? "สิ่งที่สนับสนุนหรือขัดแย้งกับคำอธิบาย" : "What supports or contradicts an explanation."}</p></article><article><span>{th ? "สมมติฐาน" : "Hypothesis"}</span><p>{th ? "คำอธิบายที่มีเหตุผลแต่ยังต้องตรวจ" : "A plausible explanation that still needs testing."}</p></article><article><span>{th ? "การตีความ" : "Interpretation"}</span><p>{th ? "ความหมายที่ผู้ถือดุลยพินิจอ่านจากหลักฐาน" : "The meaning practice judgment draws from evidence."}</p></article><article><span>{th ? "คำแนะนำ" : "Recommendation"}</span><p>{th ? "การตัดสินใจถัดไปที่สมเหตุผลกับระดับความมั่นใจ" : "The next decision justified by the confidence available."}</p></article></div></div></section>
+
+	<section class="depth section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "เมื่อพร้อมเริ่มงาน" : "When work is justified"}</p><h2>{th ? "หนึ่งแกนงานที่ลึกขึ้นเมื่อหลักฐานต้องการ" : "One body of work that deepens when the evidence requires it."}</h2></header><div class="depth__list">{coreServicePathway.map((service) => <a href={servicePath(service.slug, lang)}><span>{service.level}</span><div><small>{service.name[lang]}</small><h3>{service.commission[lang]}</h3></div><p>{service.duration[lang]}<br />{service.price[lang]}</p><b aria-hidden="true">↗</b></a>)}</div></div></section>
+
+	<section class="authority section"><div class="container authority__grid"><div><p class="eyebrow">{th ? "ขอบเขตของอำนาจ" : "Authority boundary"}</p><h2>{th ? "SE Ocean ถือดุลยพินิจของงาน แต่ไม่รับอำนาจผู้นำไปจากองค์กร" : "SE Ocean holds practice judgment without taking leadership authority from the organization."}</h2></div><div><p>{th ? "ลูกค้าถือการตัดสินใจทางบริหาร ทีมผู้เชี่ยวชาญถือการลงมือทางเทคนิค และ SE Ocean ถือการวินิจฉัย ดุลยพินิจด้านแบบ และความตรงของเจตนาในขอบเขตที่ตกลงกัน" : "The client holds executive decisions. Specialist teams hold technical delivery. SE Ocean holds diagnosis, design judgment, and the integrity of intent within the agreed scope."}</p><ul><li>{th ? "ไม่เป็นผู้ปฏิบัติการแทนองค์กร" : "Not an outsourced operator"}</li><li>{th ? "ไม่ใช้คำวินิจฉัยเพื่อยืนยันทางแก้ที่ตัดสินใจไว้แล้ว" : "No diagnostic label for a pre-decided solution"}</li><li>{th ? "ไม่บังคับให้งานเดินต่อเมื่อหยุดหรือส่งต่อเหมาะกว่า" : "No forced continuation when stopping or referral is better"}</li></ul></div></div></section>
+
+	<section class="invitation section"><div class="container invitation__grid"><div><p class="eyebrow">{th ? "ก้าวแรก" : "The first step"}</p><h2>{th ? "ไม่ต้องรู้ว่าควรซื้อบริการใด" : "You do not need to know which service to buy."}</h2></div><div><p>{th ? "เริ่มจากสิ่งที่กำลังเกิด สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา เราจะช่วยประเมินว่าควรหยุด จัดการเอง ส่งต่อ หรือเริ่มงานในขอบเขตใด" : "Begin with what is happening, what has been tried, and the decision approaching. We will assess whether to stop, self-handle, refer, or begin within a bounded scope."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง" : "Bring one messy problem"} →</a></div></div></section>
+</Base>
+
+<style>
+	.work-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
+	.work-hero__grid { display: grid; min-height: min(76svh, 49rem); grid-template-columns: 1.25fr .75fr; gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: clamp(6rem, 11vw, 9rem) 4.5rem; }
+	.work-hero .eyebrow { color: #b8cbc8; }
+	.work-hero h1 { max-width: 20ch; color: #f3f6f3; font-size: clamp(2.6rem, 5.5vw, 5.1rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
+	.work-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
+	.work-hero aside span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.work-hero aside strong { display: block; margin-top: .8rem; color: rgba(243,246,243,.76); font-weight: 400; line-height: 1.7; }
+	.section-head { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; }
+	.section-head h2, .discipline h2, .authority h2, .invitation h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.sequence__list { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
+	.sequence__list article { padding: 1rem 1rem 1.2rem 0; border-bottom: 1px solid var(--line); }
+	.sequence__list article + article { border-left: 1px solid var(--line); padding-left: 1rem; }
+	.sequence__list span, .discipline article span, .depth__list > a > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.sequence__list h3 { margin-top: .8rem; font-size: 1.06rem; }
+	.sequence__list p { margin-top: .6rem; color: var(--ink-2); font-size: .86rem; line-height: 1.6; }
+	.discipline { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.discipline__grid, .authority__grid, .invitation__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.discipline h2, .authority h2 { color: var(--ink-on-dark); }
+	.discipline .eyebrow, .authority .eyebrow { color: var(--accent-amber-on-dark); }
+	.discipline__grid > div { border-top: 1px solid var(--line-on-dark); }
+	.discipline article { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-on-dark); }
+	.discipline article span { color: var(--accent-amber-on-dark); }
+	.discipline article p { color: var(--ink-on-dark-soft); }
+	.depth { background: var(--paper-2); }
+	.depth__list { border-top: 1px solid var(--line); }
+	.depth__list a { display: grid; grid-template-columns: 2.5rem 1fr 14rem 1.5rem; gap: 1.2rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+	.depth__list small { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
+	.depth__list h3 { margin-top: .45rem; font-size: 1rem; font-weight: 400; line-height: 1.6; }
+	.depth__list p { color: var(--ink-2); font-size: .82rem; }
+	.depth__list b { color: var(--accent-indigo); font-weight: 400; }
+	.authority { border-block: 1px solid var(--line-on-dark); background: #102329; }
+	.authority__grid > div:last-child > p { color: var(--ink-on-dark-soft); line-height: 1.8; }
+	.authority ul { margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--line-on-dark); list-style: none; }
+	.authority li { padding: .8rem 0; border-bottom: 1px solid var(--line-on-dark); color: var(--ink-on-dark-soft); }
+	.invitation { padding-block: clamp(6rem, 10vw, 9rem); }
+	.invitation__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
+	.invitation .btn { margin-top: 1.5rem; }
+	@media (max-width: 900px) { .work-hero__grid, .section-head, .discipline__grid, .authority__grid, .invitation__grid { grid-template-columns: 1fr; } .sequence__list { grid-template-columns: 1fr; } .sequence__list article + article { border-left: 0; padding-left: 0; } .depth__list a { grid-template-columns: 2rem 1fr; } .depth__list p { grid-column: 2; } .depth__list b { display: none; } }
+	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 5rem 4rem; } .work-hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); } .discipline article { grid-template-columns: 1fr; gap: .35rem; } }
+</style>

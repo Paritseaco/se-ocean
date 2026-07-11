@@ -3,9 +3,9 @@ import { CANONICAL_ROUTES } from "./route-registry";
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
 export const SITE_DESCRIPTION_EN =
-	"SE Ocean helps leaders read complex organizational problems accurately, then diagnose, design, and steward change as deeply as the evidence requires.";
+	"SE Ocean helps leaders name and test complex organizational problems people can feel but cannot yet explain together, then carry that understanding into responsible system change.";
 export const SITE_DESCRIPTION_TH =
-	"SE Ocean ช่วยผู้นำอ่านปัญหาซับซ้อนให้แม่น แล้ววินิจฉัย ออกแบบ และกำกับการเปลี่ยนแปลงตามระดับหลักฐานที่มี";
+	"SE Ocean ช่วยผู้นำตั้งชื่อและตรวจสอบปัญหาองค์กรที่ทุกคนรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้ แล้วพาความเข้าใจนั้นไปสู่การเปลี่ยนระบบอย่างรับผิดชอบ";
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_EN;
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
 export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
@@ -56,7 +56,7 @@ export const ORGANIZATION_SCHEMA = {
 	url: SITE_URL,
 	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
 	description: SITE_DESCRIPTION_EN,
-	slogan: "Start with one difficult problem. Go as deep as the system requires.",
+	slogan: "Give language to what the organization is living through. Go as deep as the system requires.",
 	founder: {
 		"@type": "Person",
 		name: "Parit Ritchai",

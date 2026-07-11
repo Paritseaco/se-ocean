@@ -92,29 +92,29 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["Start with one difficult problem. Go as deep as the system requires.", "You do not need to choose the right service first", "One body of work that deepens with the evidence.", "Problem First Read", "Implementation Stewardship", "/services/problem-first-read"]],
-		["/th", ["เริ่มจากปัญหายากหนึ่งเรื่อง แล้วลงลึกเท่าที่ระบบจริงต้องการ", "ไม่ต้องเข้าใจชื่อ service ก่อน", "หนึ่งแกนงานที่ลึกขึ้นตามหลักฐาน", "Problem First Read", "Implementation Stewardship", "/th/services/problem-first-read"]],
-		["/problems", ["Start with what you are seeing", "Problems That Deserve A Decision Pause"]],
-		["/th/problems", ["เริ่มจากสิ่งที่คุณกำลังเห็น", "Decision Gates"]],
-		["/problems/same-problems-return", ["The Same Problems Keep Returning", "Decision Gate", "Boundary of this page"]],
-		["/th/problems/same-problems-return", ["ปัญหาเดิมกลับมาอีก", "Decision Gate"]],
+		["/", ["Something in the organization is not working", "Start with the situation. You do not need a service name.", "May be producing it", "Problem First Read", "Bring one messy problem"]],
+		["/th", ["บางอย่างในองค์กรไม่ทำงาน", "เริ่มจากสถานการณ์ ไม่ต้องเริ่มจากชื่อบริการ", "สิ่งที่อาจกำลังสร้างมัน", "Problem First Read", "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง"]],
+		["/problems", ["Sometimes everyone knows there is a problem", "Eight recurring realities", "Work moves. Decisions do not."]],
+		["/th/problems", ["บางครั้งทุกคนรู้ว่ามีปัญหา", "แปดความจริงที่พบบ่อย", "งานเดิน แต่การตัดสินใจไม่เดิน"]],
+		["/problems/decisions-do-not-move", ["Work moves. Decisions do not.", "What this does not yet prove", "Evidence worth checking", "This is the work you can actually commission"]],
+		["/th/problems/decisions-do-not-move", ["งานเดิน แต่การตัดสินใจไม่เดิน", "สิ่งที่ยังพิสูจน์ไม่ได้", "หลักฐานที่ควรตรวจก่อน", "นี่คืองานที่คุณสามารถว่าจ้างได้จริง"]],
 		["/how-we-think", ["shared organizational reality", "Thinking comes before method."]],
 		["/th/how-we-think", ["Shared Organizational Reality", "วิธีคิดมาก่อนวิธีทำงาน"]],
-		["/how-we-work", ["How We Work", "Decision state"]],
-		["/th/how-we-work", ["วิธีทำงาน", "Decision state"]],
+		["/how-we-work", ["We do not begin by explaining what we sell", "The trust sequence", "The reading discipline", "Authority boundary"]],
+		["/th/how-we-work", ["เราไม่ได้เริ่มจากการอธิบายว่าขายอะไร", "ลำดับของความไว้วางใจ", "วิธีอ่านปัญหา", "ขอบเขตของอำนาจ"]],
 		["/learning", ["Learning &amp; Capability Building", "USD 1,500-3,000"], ["THB"]],
 		["/th/learning", ["Learning &amp; Capability Building", "THB 50,000-100,000"], ["USD"]],
 		["/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "Show Risk Pattern", "Want to start with this one problem?", "This is an initial pattern, not a diagnosis"]],
 		["/th/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "ดู Risk Pattern", "อยากเริ่มจากปัญหานี้หนึ่งเรื่องหรือไม่", "ผลลัพธ์เป็นเพียง pattern เบื้องต้น"]],
-		["/services", ["Start with one difficult problem", "A ladder of commitment", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
-		["/th/services", ["เริ่มจากปัญหายากหนึ่งเรื่อง", "ทำให้การเริ่มต้นง่ายขึ้น", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
-		["/services/problem-first-read", ["Problem First Read", "USD 750", "90-minute", "Not a full organizational diagnosis", "Stop, proceed internally, refer elsewhere"]],
+		["/services", ["Once the situation is recognizable", "Work you can actually commission", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
+		["/th/services", ["เมื่อเข้าใจเบื้องต้นแล้วว่าสิ่งใดกำลังเกิดขึ้น", "งานที่คุณว่าจ้างได้จริง", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
+		["/services/problem-first-read", ["Problem First Read", "USD 750", "90 minutes", "Not a full organizational diagnosis", "Stop, proceed internally, refer elsewhere"]],
 		["/th/services/problem-first-read", ["Problem First Read", "THB 25,000", "90 นาที", "ไม่ใช่การวินิจฉัยทั้งองค์กร", "หยุด เดินต่อภายใน ส่งต่อ"]],
 		["/services/system-diagnostic", ["System Diagnostic", "Focused Diagnostic", "Cross-System Diagnostic", "USD 2,500–5,000", "Evidence-backed problem definition"]],
 		["/th/services/system-diagnostic", ["System Diagnostic", "Focused Diagnostic", "Cross-System Diagnostic", "THB 75,000–150,000", "Evidence-backed problem definition"]],
 		["/services/system-architecture", ["System Architecture", "USD 10,000–25,000", "Decision rights and authority model", "Acceptance criteria"]],
 		["/services/implementation-stewardship", ["Implementation Stewardship", "15–20% of build budget", "USD 5,000 minimum", "SE Ocean is not the technical delivery owner"]],
-		["/advisory/strategic-decisions", ["Strategic Decision Advisory", "USD 3,000–6,000 per month", "not coaching, reassurance, or unlimited access", "reviewed every 90 days"]],
+		["/advisory/strategic-decisions", ["Strategic Decision Advisory", "USD 3,000–6,000 per month", "Unlimited access or outsourced decision authority", "reviewed every 90 days"]],
 		["/case-studies", ["proof of judgment", "How to read the proof", "Artifact proof", "Evidence boundary"]],
 		["/th/case-studies", ["Proof of Judgment", "อ่านงานผ่านลำดับการตัดสินใจ", "Artifact proof", "หลักฐานที่ควรเห็น", "Evidence boundary"]],
 		["/case-studies/agensea", ["AgenSea", "Decision narrative", "Evidence boundary", "What was checked"]],
@@ -123,8 +123,8 @@ try {
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Practice identity", "Authority aligned with responsibility"]],
 		["/th/about", ["Practice identity", "Founder role"]],
-		["/apply", ["Start with one problem that is happening now.", "You do not need to choose the right service", "Which statement is closest to where you are now?", "not a purchase, proposal request, or commitment"]],
-		["/th/apply", ["เริ่มจากปัญหาที่กำลังเกิดขึ้นจริงหนึ่งเรื่อง", "ไม่ต้องเลือก service ให้ถูก", "ข้อความใดใกล้กับสถานะตอนนี้ที่สุด"]],
+		["/apply", ["You do not need a clean brief. Bring one messy problem.", "What happens after you share", "Which statement is closest to where you are now?", "A purchase, proposal request, or commitment"]],
+		["/th/apply", ["ไม่ต้องเตรียมโจทย์ให้เรียบร้อย", "หลังจากส่งบริบท", "ข้อความใดใกล้กับสถานการณ์ตอนนี้ที่สุด", "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด"]],
 		["/apply/thanks?ref=smoke", ["Application received", "smoke", "not a purchase or a promise that a proposal will follow"]],
 		["/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "USD 750", "System Diagnostic", "USD 3,000–6,000 / month", "Stopping after one engagement"], ["THB"]],
 		["/th/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "THB 25,000", "System Diagnostic", "THB 100,000–200,000 / เดือน", "หยุดหลัง engagement เดียว"]],
@@ -134,9 +134,9 @@ try {
 		["/th/insights", ["อ่านเพื่อเห็นระบบ", "ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/blog", ["See the system clearly", "Why Recurring Problems Survive New Tools and Reorganizations"], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
-		["/sitemap.xml", ["https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/services/system-diagnostic", "https://seocean.co.th/services/system-architecture", "https://seocean.co.th/th/services/problem-first-read", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/work-with-us", "/booking", "_emdash"]],
-		["/llms.txt", ["Machine-readable registry", "Independent Decision & Operating Systems Practice", "Problem First Read", "ladder of commitment", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
-		["/ai.txt", ["Machine-Readable-Registry", "Problem First Read", "System Diagnostic", "Stop, self-handle", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/sitemap.xml", ["https://seocean.co.th/problems/decisions-do-not-move", "https://seocean.co.th/th/problems/decisions-do-not-move", "https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/th/services/problem-first-read", "hreflang=\"x-default\"", "xmlns:xhtml"], ["/work-with-us", "/booking", "_emdash"]],
+		["/llms.txt", ["Machine-readable registry", "felt recognition", "human judgment", "Problem First Read", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/ai.txt", ["Machine-Readable-Registry", "Felt Recognition", "Problem First Read", "Stop, self-handle", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],
 	];
@@ -165,6 +165,10 @@ try {
 	await expectRedirect("/advisory/strategic-systems", "/advisory/strategic-decisions");
 	await expectRedirect("/th/services/search-discovery-systems", "/th/services/system-architecture");
 	await expectRedirect("/contact", "/apply");
+	await expectRedirect("/problems/same-problems-return", "/problems/different-explanations-same-problem");
+	await expectRedirect("/problems/ai-adoption-unclear", "/problems/tools-accelerate-confusion");
+	await expectRedirect("/th/problems/workflow-creates-activity", "/th/problems/decisions-do-not-move");
+	await expectRedirect("/th/problems/leaders-become-bottlenecks", "/th/problems/leaders-hold-every-exception");
 	await expectRedirect("/en/services/life-decision", "/advisory/strategic-decisions");
 	await expectRedirect("/blog/wrong-business-problem", "/th/blog/wrong-business-problem");
 
@@ -200,7 +204,7 @@ try {
 		language: "en",
 	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 12 redirects, 1 admin redirect, 4 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 16 redirects, 1 admin redirect, 4 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

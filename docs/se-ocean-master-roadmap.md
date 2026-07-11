@@ -504,10 +504,46 @@ Future implications:
 
 All public copy, structured content, pricing, Apply interfaces, search, sitemap, machine-readable knowledge, validation, and measurement must preserve the difference between hypotheses and diagnosis. Stop, self-handle, referral, and no-change outcomes remain valid. Analytics remains deferred under TDR-024 and must never receive free-text inquiry context or PII.
 
+### ADR-014: Adopt Problem Language and Human Judgment as the Public Narrative Spine
+
+Date: 11 July 2026
+
+Status: Approved
+
+Reason:
+
+SE Ocean's services are unfamiliar enough that category, deliverable, and benefit language alone do not create understanding. Target buyers often experience fragile cross-system problems before they have a shared name for them. An offer-first website can be commercially clear while still failing to make the buyer feel accurately seen or demonstrate the judgment required for difficult work.
+
+Approved solution:
+
+- Begin public communication with recognizable organizational reality rather than service names, category language, or price.
+- Use the trust sequence **Felt Recognition → Emotional Containment → Judgment → Orientation → Concrete Commercial Contract**.
+- Treat human judgment—the ability to stay with complex and fragile reality without collapsing it into a premature answer—as the primary credibility mechanism.
+- Keep the evidence-gated service family from ADR-013, but introduce it only after the buyer understands the problem and receives useful orientation.
+- Use a problem-led primary IA: What’s Happening, Evidence, How We Work, Insights, About, and Bring One Messy Problem.
+- Require problem pages to distinguish what is visible, what may be producing it, what is not yet proven, the decision at risk, and evidence worth checking.
+- Prevent emotional manipulation: no claim to know the reader personally, no manufactured urgency, and no direct jump from a vulnerable recognition statement to a sales CTA.
+- Use `docs/se-ocean-positioning-and-service-strategy-2026.md` as the source of truth for problem language, public positioning, service communication, product-led activation, and validation.
+
+Affected phases:
+
+- Product Architecture
+- Information Architecture
+- UX Architecture
+- Communication Architecture
+- Experience Design System
+- Implementation
+- Optimization
+
+Future implications:
+
+The homepage, problem library, case evidence, Apply flow, navigation, content model, structured data, search, and machine-readable surfaces require a problem-led migration. Full visual implementation must follow problem-language and narrative validation. Service scope, pricing, evidence gates, legacy records, and privacy boundaries from ADR-013 remain in force.
+
 ## 5. Change Log
 
 | Date | Phase | What changed | Why it changed | Impact | Approval status |
 | --- | --- | --- | --- | --- | --- |
+| 11 July 2026 | Positioning, communication, and product-led architecture | Adopted Problem Language and Human Judgment as the public narrative spine. | Novel services require buyers to recognize and name their lived reality before evaluating an offer. | Rebuilds the public journey, IA, problem content, service communication, validation, and visual sequence while preserving the approved service family. | Approved |
 | 10 July 2026 | Product and commercial architecture | Approved Problem First Read and one evidence-gated service family. | Make the start understandable without reducing SE Ocean's depth. | Supersedes earlier category and service tables; migrates public routes, prices, interfaces, and machine-readable surfaces. | Approved |
 | 27 June 2026 | Phase 1 | Created Business Architecture. | Needed business foundation before website work. | Established philosophy, promise, outcomes, principles, boundaries. | Approved |
 | 27 June 2026 | Phase 1 | Added Decision Gates, Decision States, First Principles. | Needed permanent strategic principles before IA. | Strengthened future decision rules. | Approved |

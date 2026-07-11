@@ -187,13 +187,22 @@
 				{ "slug": "language", "label": "Language (en or th)", "type": "string", "required": true },
 				{ "slug": "title", "label": "Title", "type": "string", "required": true },
 				{ "slug": "category", "label": "Pattern category", "type": "string", "required": true },
+				{ "slug": "problem_language_version", "label": "Problem language version", "type": "string" },
+				{ "slug": "private_truth", "label": "Private truth", "type": "text" },
 				{ "slug": "situation", "label": "Situation", "type": "text", "required": true },
+				{ "slug": "things_people_say", "label": "Things people say", "type": "json" },
+				{ "slug": "visible_signals", "label": "What is visible", "type": "json" },
+				{ "slug": "possible_tensions", "label": "What may be producing it", "type": "json" },
+				{ "slug": "not_yet_proven", "label": "What this does not yet prove", "type": "json" },
 				{ "slug": "common_response", "label": "Common response", "type": "text" },
 				{ "slug": "hidden_pattern", "label": "Hidden pattern", "type": "text" },
 				{ "slug": "decision_risk", "label": "Decision risk", "type": "text" },
 				{ "slug": "decision_stage", "label": "Decision stage", "type": "string" },
 				{ "slug": "maturity_level", "label": "Information maturity level", "type": "string" },
 				{ "slug": "decision_questions", "label": "Decision questions", "type": "json" },
+				{ "slug": "evidence_questions", "label": "Evidence questions", "type": "json" },
+				{ "slug": "wrong_action_cost", "label": "Cost of the wrong explanation", "type": "text" },
+				{ "slug": "recommended_start", "label": "Recommended responsible start", "type": "string" },
 				{ "slug": "organizational_signals", "label": "Organizational signals", "type": "json" },
 				{ "slug": "related_decision_gates", "label": "Related decision gates", "type": "json" },
 				{ "slug": "related_work_formats", "label": "Related work formats", "type": "json" },
@@ -359,12 +368,12 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "Problems", "url": "/problems" },
-				{ "type": "custom", "label": "Services", "url": "/services" },
+				{ "type": "custom", "label": "What’s Happening", "url": "/problems" },
+				{ "type": "custom", "label": "Evidence", "url": "/case-studies" },
 				{ "type": "custom", "label": "How We Work", "url": "/how-we-work" },
-				{ "type": "custom", "label": "Case Studies", "url": "/case-studies" },
 				{ "type": "custom", "label": "Insights", "url": "/insights" },
-				{ "type": "custom", "label": "Start With One Problem", "url": "/apply?interest=problem-first-read" }
+				{ "type": "custom", "label": "About", "url": "/about" },
+				{ "type": "custom", "label": "Bring One Messy Problem", "url": "/apply" }
 			]
 		}
 	],
@@ -935,10 +944,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "recurring-problems",
 								"canonical_path": "/problems/same-problems-return",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/problems/different-explanations-same-problem",
 								"order": 1
 						}
 				},
@@ -970,10 +980,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "recurring-problems",
 								"canonical_path": "/th/problems/same-problems-return",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/th/problems/different-explanations-same-problem",
 								"order": 1
 						}
 				},
@@ -1002,10 +1013,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "ai-readiness",
 								"canonical_path": "/problems/ai-adoption-unclear",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/problems/tools-accelerate-confusion",
 								"order": 2
 						}
 				},
@@ -1035,10 +1047,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "ai-readiness",
 								"canonical_path": "/th/problems/ai-adoption-unclear",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/th/problems/tools-accelerate-confusion",
 								"order": 2
 						}
 				},
@@ -1067,10 +1080,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "execution-friction",
 								"canonical_path": "/problems/workflow-creates-activity",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/problems/decisions-do-not-move",
 								"order": 3
 						}
 				},
@@ -1100,10 +1114,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "execution-friction",
 								"canonical_path": "/th/problems/workflow-creates-activity",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/th/problems/decisions-do-not-move",
 								"order": 3
 						}
 				},
@@ -1133,10 +1148,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "decision-bottlenecks",
 								"canonical_path": "/problems/leaders-become-bottlenecks",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/problems/leaders-hold-every-exception",
 								"order": 4
 						}
 				},
@@ -1167,10 +1183,11 @@
 								"related_case_studies": [],
 								"seo_cluster": "decision-bottlenecks",
 								"canonical_path": "/th/problems/leaders-become-bottlenecks",
-								"lifecycle_status": "published",
-								"visibility": "public",
+								"lifecycle_status": "superseded",
+								"visibility": "private",
 								"review_owner": "Strategy owner",
 								"update_rhythm": "Quarterly",
+								"archive_redirect_to": "/th/problems/leaders-hold-every-exception",
 								"order": 4
 						}
 				}

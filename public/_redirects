@@ -6,6 +6,10 @@
 /approach /how-we-work 301
 /contact /apply 301
 /start /problems 301
+/problems/same-problems-return /problems/different-explanations-same-problem 301
+/problems/ai-adoption-unclear /problems/tools-accelerate-confusion 301
+/problems/workflow-creates-activity /problems/decisions-do-not-move 301
+/problems/leaders-become-bottlenecks /problems/leaders-hold-every-exception 301
 
 /services/life-decision /advisory/strategic-decisions 301
 /services/business-clarity /services/problem-first-read 301
@@ -37,6 +41,10 @@
 /th/advisory /th/advisory/strategic-decisions 301
 /th/method /th/how-we-work 301
 /th/work /th/case-studies 301
+/th/problems/same-problems-return /th/problems/different-explanations-same-problem 301
+/th/problems/ai-adoption-unclear /th/problems/tools-accelerate-confusion 301
+/th/problems/workflow-creates-activity /th/problems/decisions-do-not-move 301
+/th/problems/leaders-become-bottlenecks /th/problems/leaders-hold-every-exception 301
 /th/services/life-decision /th/advisory/strategic-decisions 301
 /th/services/business-clarity /th/services/problem-first-read 301
 /th/services/complex-navigation /th/advisory/strategic-decisions 301

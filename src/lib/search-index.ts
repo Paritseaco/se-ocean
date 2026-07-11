@@ -1,8 +1,9 @@
 import { getEmDashCollection } from "emdash";
 import type { CacheHint } from "emdash";
 import { getAllArticles } from "./articles";
-import { asStringArray, byOrder, caseStudyHref, isPublicContent } from "./cms-content";
+import { byOrder, caseStudyHref, isPublicContent } from "./cms-content";
 import { servicePath, servicePathway } from "../data/service-pathway";
+import { problemLanguagePatterns } from "../data/problem-language";
 import type { SiteLang } from "./site";
 
 export type SearchContentType =
@@ -186,14 +187,12 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 	const prefix = prefixFor(lang);
 	const [
 		pagesResult,
-		problemsResult,
 		gatesResult,
 		casesResult,
 		faqsResult,
 		articleResult,
 	] = await Promise.all([
 		collection("pages"),
-		collection("problem_patterns"),
 		collection("decision_gates"),
 		collection("case_studies"),
 		collection("faqs"),
@@ -217,25 +216,25 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			[entry.data.route_path],
 		));
 
-	const problems = (problemsResult.entries as CmsEntry[])
-		.filter((entry) => isPublicContent(entry, lang))
-		.toSorted(byOrder)
-		.map((entry) => createItem(
+	const problems = problemLanguagePatterns.map((pattern) => createItem(
 			lang,
 			"problem-pattern",
-			entry.id,
-			entry.data.title,
-			entry.data.situation || entry.data.hidden_pattern,
-			`${prefix}/problems/${entry.id}`,
+			pattern.slug,
+			pattern.title[lang],
+			pattern.privateTruth[lang],
+			`${prefix}/problems/${pattern.slug}`,
 			{
-				decisionStage: normalize(entry.data.decision_stage) || undefined,
-				problemCategory: normalize(entry.data.category) || undefined,
-				topicCluster: normalize(entry.data.seo_cluster) || normalize(entry.data.category) || undefined,
+				decisionStage: lang === "th" ? "การมองเห็นปัญหา" : "Recognition",
+				problemCategory: pattern.category[lang],
+				topicCluster: pattern.category[lang],
 			},
 			[
-				...asStringArray(entry.data.organizational_signals),
-				...asStringArray(entry.data.decision_questions),
-				entry.data.hidden_pattern,
+				pattern.scene[lang],
+				...pattern.thingsPeopleSay[lang],
+				...pattern.visible[lang],
+				...pattern.possibleTensions[lang],
+				...pattern.notYetProven[lang],
+				...pattern.evidenceQuestions[lang],
 			],
 		));
 

@@ -1,220 +1,137 @@
 ---
 import Base from "../layouts/Base.astro";
-import { Card, EmptyState, PageHero, SectionHeader } from "./primitives";
-import { DecisionGate } from "./ux";
+import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { asStringArray, byOrder } from "../lib/cms-content";
 
 interface Props {
-	lang?: "en" | "th";
+	lang?: ProblemLanguageLang;
 	problems?: any[];
 	gates?: any[];
 }
 
 const { lang = "en", problems = [], gates = [] } = Astro.props;
-const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
-const sortedProblems = problems.toSorted(byOrder);
-const sortedGates = gates.toSorted(byOrder).slice(0, 6);
-const categoryLabels: Record<string, { en: string; th: string }> = {
-	"recurring-problems": { en: "Recurring Problems", th: "ปัญหาที่เกิดซ้ำ" },
-	"decision-bottlenecks": { en: "Decision Bottlenecks", th: "คอขวดการตัดสินใจ" },
-	"structural-misalignment": { en: "Structural Misalignment", th: "โครงสร้างไม่สอดคล้อง" },
-	"execution-friction": { en: "Execution Friction", th: "แรงเสียดทานในการทำงาน" },
-	"organizational-complexity": { en: "Organizational Complexity", th: "ความซับซ้อนขององค์กร" },
-	"ai-readiness": { en: "AI Readiness", th: "ความพร้อมก่อนใช้ AI" },
-};
-const categories = [...new Set(sortedProblems.map((problem) => problem.data.category))];
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const cmsBySlug = new Map(problems.toSorted(byOrder).map((problem) => [problem.id, problem]));
+const patterns = problemLanguagePatterns.map((pattern) => {
+	const cms = cmsBySlug.get(pattern.slug);
+	const cmsSignals = asStringArray(cms?.data?.organizational_signals);
+	return {
+		...pattern,
+		titleText: cms?.data?.problem_language_version === "v2" ? cms.data.title : pattern.title[lang],
+		truthText: cms?.data?.problem_language_version === "v2" ? cmsSignals[0] || cms.data.situation : pattern.privateTruth[lang],
+	};
+});
+const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
 ---
 
 <Base
 	lang={lang}
-	title={isThai ? "ปัญหาที่ควรหยุดคิดก่อนเปลี่ยนองค์กร" : "Problems That Deserve A Decision Pause"}
-	description={isThai ? "ปัญหาและ decision gates สำหรับองค์กรที่ยังไม่มั่นใจว่ากำลังแก้ปัญหาถูกจุด" : "Decision gates for organizations facing recurring problems, AI adoption, workflow friction, and leadership bottlenecks."}
+	title={th ? "สิ่งที่องค์กรกำลังเจอ แต่ยังเรียกชื่อไม่ได้" : "Organizational realities that are difficult to name"}
+	description={th ? "ภาษาสำหรับปัญหาองค์กรที่ผู้นำมองเห็นและรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้" : "Language for organizational problems leaders can see and feel but cannot yet explain together."}
 >
-	<PageHero
-		eyebrow={isThai ? "Problems" : "Problems"}
-		title={isThai ? "เริ่มจากสิ่งที่คุณกำลังเห็น ไม่ใช่สิ่งที่เราขาย" : "Start with what you are seeing, not with what we sell."}
-		lede={isThai ? "หน้านี้ไม่ได้บอกว่าควรซื้ออะไร แต่ช่วยตั้งชื่อรูปแบบที่กำลังเกิดขึ้น เพื่อดูว่าการตัดสินใจไหนอาจเร็วเกินไปก่อนองค์กรเห็นความจริงร่วมกัน" : "This page does not ask you to choose a service. It names the pattern that is appearing, then shows which decision may be premature before the organization shares reality."}
-		kicker={isThai ? "สังเกต pattern -> เห็นความเสี่ยง -> ตั้งคำถามถัดไปให้ดีขึ้น" : "Recognition -> decision risk -> better next question"}
-		tone="dark"
-		showField
-	/>
-
-	<section class="problem-list section">
-		<div class="container">
-			<SectionHeader
-				eyebrow={isThai ? "Organizational signals" : "Organizational signals"}
-				title={isThai ? "รูปแบบที่มักบอกว่าองค์กรยังไม่ได้แก้ที่ต้นเหตุ" : "Patterns that often mean the real problem has not been named."}
-				lede={isThai ? "เลือก pattern ที่ใกล้กับสิ่งที่กำลังเกิดขึ้น เพื่อดูว่าการตัดสินใจไหนควรถูกหยุดทบทวนก่อน" : "Choose the pattern closest to what is happening, then inspect which decision may need a pause."}
-			/>
-
-			{sortedProblems.length === 0 ? (
-				<EmptyState
-					title={isThai ? "ยังไม่มี problem patterns ที่เผยแพร่" : "No published problem patterns yet"}
-					body={isThai ? "เมื่อมีเนื้อหาใน CMS หน้านี้จะแสดง pattern โดยอัตโนมัติ" : "When CMS content is published, this page will render the pattern set automatically."}
-				/>
-			) : (
-				<div class="category-stack">
-					{categories.map((category) => (
-						<section class="category-section" aria-labelledby={`category-${category}`}>
-							<h2 id={`category-${category}`}>{categoryLabels[category]?.[lang] ?? category}</h2>
-							<div class="problem-grid">
-								{sortedProblems.filter((problem) => problem.data.category === category).map((problem) => {
-									const signals = asStringArray(problem.data.organizational_signals);
-									return (
-										<a class="problem-card" href={`${prefix}/problems/${problem.id}`}>
-											<span>{problem.data.decision_stage || (isThai ? "Decision Risk" : "Decision Risk")}</span>
-											<h3 {...problem.edit?.title}>{problem.data.title}</h3>
-											<p {...(!signals[0] ? problem.edit?.situation : undefined)}>{signals[0] || problem.data.situation}</p>
-											<b>{isThai ? "อ่านเพื่อหยุดคิดก่อนตัดสินใจ" : "Read before deciding"} →</b>
-										</a>
-									);
-								})}
-							</div>
-						</section>
-					))}
-				</div>
-			)}
+	<section class="problems-hero">
+		<div class="container problems-hero__grid">
+			<div>
+				<p class="eyebrow">{th ? "สิ่งที่กำลังเกิดขึ้น" : "What’s happening"}</p>
+				<h1>{th ? "บางครั้งทุกคนรู้ว่ามีปัญหา แต่ไม่มีคำอธิบายใดพูดออกมาได้โดยไม่ทำให้ใครบางคนต้องปกป้องตัวเอง" : "Sometimes everyone knows there is a problem, but no explanation can be said without making someone defend themselves."}</h1>
+			</div>
+			<aside>
+				<p>{th ? "หน้านี้ไม่ได้วินิจฉัยองค์กรของคุณ" : "This page does not diagnose your organization."}</p>
+				<strong>{th ? "มันช่วยหาภาษาที่ใกล้กับสิ่งที่เกิดขึ้น เพื่อให้คุณรู้ว่าควรมองอะไรต่อ และยังไม่ควรสรุปอะไร" : "It helps find language close to the lived reality, so you can see what to inspect next—and what not to conclude."}</strong>
+			</aside>
 		</div>
 	</section>
 
-	<section id="decision-gates" class="decision-gates section">
-		<div class="container split">
-			<SectionHeader
-				eyebrow={isThai ? "Decision Gates" : "Decision Gates"}
-				title={isThai ? "ก่อนเปลี่ยนอะไร ถามก่อนว่ากำลังแก้ถูกปัญหาหรือไม่" : "Before changing anything, ask whether the organization is solving the right problem."}
-				lede={isThai ? "Decision Gates คือจุดหยุดคิดก่อน commit คน เวลา เงิน เทคโนโลยี หรือการเปลี่ยนแปลงองค์กร" : "Decision Gates are pauses before committing people, time, money, technology, or organizational change."}
-			/>
-			<div class="gate-list">
-				{sortedGates.map((gate) => (
-					<Card
-						title={gate.data.title}
-						body={gate.data.question}
-						eyebrow={gate.data.trigger}
-						titleAttrs={gate.edit?.title}
-						bodyAttrs={gate.edit?.question}
-						eyebrowAttrs={gate.edit?.trigger}
-						href={`${prefix}/problems#decision-gates`}
-					/>
+	<section class="how-to-read section">
+		<div class="container how-to-read__grid">
+			<header><p class="eyebrow">{th ? "วิธีใช้หน้านี้" : "How to use this page"}</p><h2>{th ? "ไม่ต้องหาหมวดที่ตรงทุกคำ" : "You do not need a perfect match."}</h2></header>
+			<ol>
+				<li><span>01</span><p>{th ? "เลือกประโยคที่ทำให้หยุดคิด แม้ยังอธิบายเหตุผลไม่ได้" : "Choose the sentence that creates a pause, even if you cannot explain why yet."}</p></li>
+				<li><span>02</span><p>{th ? "ดูว่าสิ่งที่มองเห็นอาจเกิดจากแรงตึงแบบใดบ้าง" : "See which different system tensions could produce the same visible pattern."}</p></li>
+				<li><span>03</span><p>{th ? "เก็บคำถามหลักฐานไว้ใช้ก่อนตัดสินใจเปลี่ยนอะไร" : "Keep the evidence questions before deciding what to change."}</p></li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="pattern-library section">
+		<div class="container">
+			<header class="library-head"><p class="eyebrow">{th ? "แปดความจริงที่พบบ่อย" : "Eight recurring realities"}</p><h2>{th ? "สิ่งที่เห็นอาจเป็นเพียงจุดที่ปัญหาปรากฏ ไม่ใช่จุดที่มันถูกสร้าง" : "Where a problem appears may not be where it is produced."}</h2></header>
+			<div class="pattern-list">
+				{patterns.map((pattern) => (
+					<a href={`${prefix}/problems/${pattern.slug}`}>
+						<span>{String(pattern.order).padStart(2, "0")}</span>
+						<div class="pattern-list__main"><small>{pattern.category[lang]}</small><h3>{pattern.titleText}</h3><p>“{pattern.truthText}”</p></div>
+						<div class="pattern-list__risk"><small>{th ? "การตัดสินใจที่กำลังเสี่ยง" : "Decision at risk"}</small><p>{pattern.decisionAtRisk[lang]}</p></div>
+						<b aria-hidden="true">↗</b>
+					</a>
 				))}
+			</div>
+	</section>
+
+	<section class="shared-question section">
+		<div class="container shared-question__grid">
+			<header><p class="eyebrow">{th ? "ก่อนลงมือเปลี่ยน" : "Before changing anything"}</p><h2>{th ? "คำถามที่รับผิดชอบกว่าอาจไม่ใช่ “จะแก้อย่างไร” แต่คือ “เรารู้พอแล้วหรือยังว่ากำลังแก้อะไร”" : "The more responsible question may not be “How do we fix it?” but “Do we know enough about what we are fixing?”"}</h2></header>
+			<div class="gate-questions">
+				{gateQuestions.length > 0 ? gateQuestions.map((gate, index) => (
+					<article><span>{String(index + 1).padStart(2, "0")}</span><div><small>{gate.data.trigger}</small><p>{gate.data.question}</p></div></article>
+				)) : [
+					th ? "คนเป็นต้นเหตุจริง หรือกำลังแบกระบบที่ทำให้งานดีเกิดขึ้นยาก" : "Are people the cause, or are they absorbing a system that makes good work difficult?",
+					th ? "โครงสร้างใหม่จะเปลี่ยนอำนาจจริง หรือแค่เปลี่ยนเส้นรายงาน" : "Will a new structure change real authority, or only redraw reporting lines?",
+					th ? "งานชัดพอให้ใช้ AI โดยยังตรวจสอบและถือความรับผิดชอบได้หรือยัง" : "Is the work clear enough to automate while preserving review and accountability?",
+				].map((question, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></article>)}
 			</div>
 		</div>
 	</section>
 
-	<section class="problems-cta section">
-		<div class="container">
-			<DecisionGate
-				eyebrow={isThai ? "ถ้ายังไม่เข้าหมวดไหน" : "If nothing fits cleanly"}
-				title={isThai ? "นั่นอาจเป็นข้อมูลสำคัญ" : "That may be the useful signal."}
-				body={isThai ? "เล่าบริบทจริงขององค์กร เราจะดูว่าควรเริ่มจากการเข้าใจ reality, ออกแบบสิ่งที่ควรเปลี่ยน หรือแนะนำเส้นทางอื่น" : "Share the real organizational context. We will assess whether the responsible start is understanding reality, designing change, or a different path entirely."}
-				actionLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
-				actionHref={`${prefix}/apply`}
-			/>
+	<section class="quiet-invitation section">
+		<div class="container quiet-invitation__grid">
+			<div><p class="eyebrow">{th ? "ถ้ายังไม่มีหน้าใดตรง" : "If nothing fits cleanly"}</p><h2>{th ? "นั่นอาจเป็นข้อมูลสำคัญ ไม่ใช่ความล้มเหลวในการอธิบาย" : "That may be useful information—not a failure to explain."}</h2></div>
+			<div><p>{th ? "คุณไม่จำเป็นต้องบีบปัญหาให้เข้าหมวด เล่าเพียงสิ่งที่เกิดขึ้น สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา" : "You do not need to force the problem into a category. Share what is happening, what has been tried, and which decision is approaching."}</p><a href={`${prefix}/apply`}>{th ? "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง" : "Bring one messy problem"} →</a></div>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.problem-list {
-		background:
-			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
-			var(--paper);
-	}
-
-	.category-stack {
-		display: grid;
-		gap: 2.5rem;
-		margin-top: 2rem;
-	}
-
-	.category-section {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.category-section h2 {
-		margin: 0;
-		font-size: clamp(1.35rem, 3vw, var(--text-h3));
-	}
-
-	.problem-grid,
-	.gate-list {
-		display: grid;
-		gap: 1px;
-		border: 1px solid var(--line);
-		background: var(--line);
-	}
-
-	.problem-card {
-		position: relative;
-		display: grid;
-		grid-template-columns: minmax(8rem, 0.36fr) minmax(0, 1fr) auto;
-		gap: clamp(1rem, 3vw, 2rem);
-		align-items: baseline;
-		background: color-mix(in srgb, var(--paper) 88%, var(--paper-pure));
-		padding: clamp(1rem, 2.4vw, 1.35rem);
-		text-decoration: none;
-		transition:
-			background var(--transition-fast),
-			color var(--transition-fast);
-	}
-
-	.problem-card:hover,
-	.problem-card:focus-visible {
-		background: var(--paper-pure);
-		color: var(--accent-indigo-deep);
-	}
-
-	.problem-card span {
-		color: var(--accent-amber);
-		font-family: var(--font-mono);
-		font-size: 0.7rem;
-		text-transform: uppercase;
-	}
-
-	.problem-card h3 {
-		font-size: clamp(1.16rem, 2vw, 1.45rem);
-		line-height: 1.18;
-	}
-
-	.problem-card p {
-		color: var(--ink-2);
-		font-size: 0.92rem;
-		line-height: 1.7;
-	}
-
-	.problem-card b {
-		color: var(--accent-indigo-deep);
-		font-size: 0.85rem;
-		font-weight: 500;
-		white-space: nowrap;
-	}
-
-	.decision-gates {
-		border-block: 1px solid var(--line);
-		background: var(--paper-2);
-	}
-
-	.split {
-		display: grid;
-		grid-template-columns: 0.85fr 1.15fr;
-		gap: clamp(2rem, 6vw, 5rem);
-		align-items: start;
-	}
-
+	.problems-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
+	.problems-hero__grid { display: grid; min-height: min(76svh, 48rem); grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: clamp(6rem, 11vw, 9rem) 4rem; }
+	.problems-hero .eyebrow { color: #b8cbc8; }
+	.problems-hero h1 { max-width: 20ch; color: #f3f6f3; font-size: clamp(2.6rem, 5.4vw, 5rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+	.problems-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
+	.problems-hero aside p { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
+	.problems-hero aside strong { display: block; margin-top: .9rem; color: rgba(243,246,243,.78); font-size: 1rem; font-weight: 400; line-height: 1.75; }
+	.how-to-read { border-bottom: 1px solid var(--line); }
+	.how-to-read__grid, .shared-question__grid, .quiet-invitation__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.how-to-read h2, .library-head h2, .shared-question h2, .quiet-invitation h2 { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.how-to-read ol, .gate-questions { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.how-to-read li, .gate-questions article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+	.how-to-read li span, .gate-questions span, .pattern-list > a > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
+	.how-to-read li p { color: var(--ink-2); }
+	.pattern-library { background: var(--paper-2); }
+	.library-head { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; }
+	.pattern-list { border-top: 1px solid var(--line); }
+	.pattern-list > a { display: grid; grid-template-columns: 2.5rem minmax(15rem, .95fr) minmax(14rem, .72fr) 1.5rem; gap: clamp(1rem, 3vw, 2rem); align-items: start; padding: 1.35rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+	.pattern-list small { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
+	.pattern-list h3 { margin-top: .35rem; font-size: clamp(1.3rem, 2.4vw, 1.9rem); font-weight: 400; line-height: 1.2; }
+	.pattern-list__main p { margin-top: .55rem; color: var(--ink-2); font-size: .92rem; }
+	.pattern-list__risk p { margin-top: .45rem; color: var(--ink-2); font-size: .86rem; line-height: 1.65; }
+	.pattern-list b { color: var(--accent-indigo); font-weight: 400; }
+	.pattern-list > a:hover h3 { color: var(--accent-indigo-deep); }
+	.shared-question { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.shared-question h2 { color: var(--ink-on-dark); }
+	.shared-question .eyebrow { color: var(--accent-amber-on-dark); }
+	.gate-questions { border-top-color: var(--line-on-dark); }
+	.gate-questions article { border-bottom-color: var(--line-on-dark); }
+	.gate-questions small { color: #b8cbc8; font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; }
+	.gate-questions p { margin-top: .35rem; color: var(--ink-on-dark-soft); line-height: 1.65; }
+	.quiet-invitation { padding-block: clamp(6rem, 10vw, 9rem); }
+	.quiet-invitation__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
+	.quiet-invitation a { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
 	@media (max-width: 900px) {
-		.split,
-		.gate-list {
-			grid-template-columns: 1fr;
-		}
-
-		.problem-card {
-			grid-template-columns: 1fr;
-			gap: 0.75rem;
-		}
-
-		.problem-card b {
-			white-space: normal;
-		}
+		.problems-hero__grid, .how-to-read__grid, .shared-question__grid, .quiet-invitation__grid, .library-head { grid-template-columns: 1fr; }
+		.pattern-list > a { grid-template-columns: 2rem 1fr; }
+		.pattern-list__risk { grid-column: 2; }
+		.pattern-list b { display: none; }
 	}
+	@media (max-width: 620px) { .problems-hero__grid { min-height: auto; padding-block: 5rem 4rem; } .problems-hero h1 { font-size: clamp(2.45rem, 12vw, 3.8rem); } }
 </style>

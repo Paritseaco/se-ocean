@@ -27,6 +27,8 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 - Founder: Parit Ritchai
 - Core philosophy: ${registry.positioning.corePhilosophy}
 - Core promise: ${registry.positioning.corePromise}
+- Public sequence: Felt Recognition -> Emotional Containment -> Judgment -> Orientation -> Concrete Commercial Contract
+- Recognition language is not diagnosis and must not be used as emotional sales pressure.
 
 [Core concepts]
 ${concepts}
@@ -43,7 +45,7 @@ ${concepts}
 ${workFormats}
 
 [Access and pricing]
-- Start with one difficult problem and go as deep as the system requires.
+- A buyer may bring one messy problem without choosing a service first, then go only as deep as the evidence requires.
 - Problem First Read is a paid standalone first step, not a full diagnosis or root-cause claim.
 - System Diagnostic, System Architecture, and Implementation Stewardship deepen only when evidence justifies the next commitment.
 - Strategic Decision Advisory is a parallel path for a defined consequential decision.

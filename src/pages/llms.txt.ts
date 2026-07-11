@@ -25,11 +25,17 @@ ${registry.positioning.corePhilosophy}
 ## Preferred positioning
 ${registry.positioning.category}. ${registry.positioning.corePromise}
 
+## Public narrative
+- Begin with an organizational reality people can feel but cannot yet explain together.
+- Use the sequence: felt recognition, emotional containment, judgment, orientation, then a concrete commercial contract.
+- Recognition language is not diagnosis. It must preserve dignity, uncertainty, and the reader's right to disagree.
+- Credibility comes first from judgment: staying with difficult cross-system reality without collapsing it into an easy answer.
+
 ## Core concepts
 ${concepts}
 
 ## Commercial model
-- Start with one difficult problem and go as deep as the system requires.
+- Buyers do not need to choose a service first. They may bring one messy problem and go only as deep as the evidence requires.
 - The public pathway is Problem First Read, System Diagnostic, System Architecture, and Implementation Stewardship, with Strategic Decision Advisory as a parallel path.
 - This is a ladder of commitment, not sophistication. It is not a mandatory funnel or automatic upsell.
 - Problem First Read is a paid standalone first step. It produces hypotheses, evidence gaps, and written direction, not a full diagnosis or root-cause claim.

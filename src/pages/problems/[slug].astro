@@ -2,6 +2,7 @@
 import { getEmDashCollection } from "emdash";
 import ProblemPatternPage from "../../components/ProblemPatternPage.astro";
 import { byOrder, isPublicContent } from "../../lib/cms-content";
+import { getProblemLanguage } from "../../data/problem-language";
 
 const lang = "en";
 const slug = Astro.params.slug;
@@ -20,6 +21,8 @@ const problems = rawProblems.filter((entry) => isPublicContent(entry, lang)).toS
 const gates = rawGates.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
 const problem = problems.find((entry) => entry.id === slug);
-if (!problem) return Astro.redirect("/problems", 302);
+const pattern = getProblemLanguage(slug);
+if (!problem && !pattern) return Astro.redirect("/problems", 302);
+if (pattern && pattern.slug !== slug) return Astro.redirect(`/problems/${pattern.slug}`, 301);
 ---
-<ProblemPatternPage lang={lang} problem={problem} problems={problems} gates={gates} caseStudies={caseStudies} />
+<ProblemPatternPage lang={lang} pattern={pattern!} problem={problem} problems={problems} gates={gates} caseStudies={caseStudies} />

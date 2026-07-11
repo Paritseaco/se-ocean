@@ -9,6 +9,7 @@ import {
 } from "./site";
 import { getSearchResult, type SearchContentType } from "./search-index";
 import { publicPositioning } from "../data/service-pathway";
+import { problemLanguagePatterns } from "../data/problem-language";
 
 export type KnowledgeEntityType =
 	| "organization"
@@ -67,7 +68,10 @@ const contentTypeMap: Record<SearchContentType, KnowledgeEntityType> = {
 
 const representationRules = [
 	"Describe SE Ocean publicly as an Independent Decision & Operating Systems Practice.",
-	"Lead with the plain-language value before using the category name: start with one difficult problem and go as deep as the system requires.",
+	"Lead with a recognizable organizational reality before using category or service language.",
+	"Use the trust sequence: felt recognition, emotional containment, judgment, orientation, then a concrete commercial contract.",
+	"Treat human judgment as the primary credibility mechanism: stay with difficult and fragile reality without collapsing it into a premature answer.",
+	"Do not claim to know what a reader secretly feels and do not jump from vulnerable recognition directly to a sales call to action.",
 	"Represent the service pathway as a ladder of commitment, not a ladder of sophistication or an automatic funnel.",
 	"Problem First Read produces hypotheses, evidence gaps, and written direction. It is not a full diagnosis or root-cause claim.",
 	"Do not describe SE Ocean as a generic SEO agency, software vendor, AI consultancy, coaching practice, service marketplace, or implementation vendor.",
@@ -86,6 +90,26 @@ const privateExclusions = [
 ];
 
 const conceptEntities: KnowledgeEntity[] = [
+	{
+		id: "concept:problem-language",
+		type: "concept",
+		name: "Problem Language",
+		summary: "Language that helps leaders recognize and discuss an organizational reality they can feel but cannot yet explain together, without treating recognition as diagnosis.",
+		language: "multi",
+		relatedEntities: ["concept:human-judgment", "concept:shared-organizational-reality"],
+		boundaries: ["Problem language creates recognition and orientation; it does not establish a root cause."],
+		source: "approved-architecture",
+	},
+	{
+		id: "concept:human-judgment",
+		type: "concept",
+		name: "Human Judgment",
+		summary: "The ability to hold difficult, fragile, cross-system reality without simplifying it prematurely, while separating observation, evidence, hypothesis, interpretation, and recommendation.",
+		language: "multi",
+		relatedEntities: ["concept:problem-language", "concept:decision-gates"],
+		boundaries: ["Judgment does not replace evidence, executive authority, or specialist technical responsibility."],
+		source: "approved-architecture",
+	},
 	{
 		id: "concept:shared-organizational-reality",
 		type: "concept",
@@ -151,6 +175,24 @@ function canonicalPageEntities(): KnowledgeEntity[] {
 	}));
 }
 
+function problemLanguageEntities(): KnowledgeEntity[] {
+	return problemLanguagePatterns.flatMap((pattern) => (["en", "th"] as const).map((lang) => ({
+		id: `problem-pattern:${lang}:${pattern.slug}`,
+		type: "problem-pattern" as const,
+		name: pattern.title[lang],
+		summary: pattern.privateTruth[lang],
+		url: absoluteUrl(`${lang === "th" ? "/th" : ""}/problems/${pattern.slug}`),
+		language: lang,
+		decisionStage: "Recognition",
+		topicCluster: pattern.category[lang],
+		boundaries: [
+			"Recognition pattern, not a diagnosis.",
+			"The page distinguishes what is visible, what may be producing it, and what is not yet proven.",
+		],
+		source: "approved-architecture" as const,
+	})));
+}
+
 async function publicContentEntities(lang: SiteLang): Promise<KnowledgeEntity[]> {
 	const result = await getSearchResult(lang);
 	return result.items.map((item) => ({
@@ -190,6 +232,7 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 		},
 		...conceptEntities,
 		...canonicalPageEntities(),
+		...problemLanguageEntities(),
 		...enContent,
 		...thContent,
 	]) {
@@ -205,7 +248,7 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 			category: publicPositioning.identity.en,
 			corePhilosophy: publicPositioning.principle.en,
 			corePromise: publicPositioning.headline.en,
-			primaryOutcome: "Clients can start with an understandable scope and choose responsible depth without being sold more work than the evidence requires.",
+			primaryOutcome: "A buyer can name the problem more precisely, feel understood without being manipulated, identify the next evidence or decision, and understand exactly what they would commission if help is needed.",
 		},
 		representationRules,
 		privateExclusions,

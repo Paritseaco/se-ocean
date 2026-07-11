@@ -21,6 +21,8 @@ export type ServicePathwayItem = {
 	headline: LocalizedText;
 	lede: LocalizedText;
 	decisionState: LocalizedText;
+	feltSituation: LocalizedText;
+	commission: LocalizedText;
 	duration: LocalizedText;
 	price: LocalizedText;
 	for: LocalizedList;
@@ -44,16 +46,16 @@ export const publicPositioning = {
 		th: "การวินิจฉัยปัญหาองค์กรที่ซับซ้อน การออกแบบระบบ และการกำกับให้การนำแบบไปใช้ไม่ผิดเพี้ยน",
 	},
 	headline: {
-		en: "Start with one difficult problem. Go as deep as the system requires.",
-		th: "เริ่มจากปัญหายากหนึ่งเรื่อง แล้วลงลึกเท่าที่ระบบจริงต้องการ",
+		en: "Give language to what the organization is living through. Go as deep as the system requires.",
+		th: "ให้ภาษากับสิ่งที่องค์กรกำลังเผชิญ แล้วลงลึกเท่าที่ระบบจริงต้องการ",
 	},
 	lede: {
-		en: "SE Ocean helps leaders read complex organizational problems accurately before changing people, teams, workflows, technology, or structure, then diagnoses, designs, and stewards the change supported by the evidence.",
-		th: "SE Ocean ช่วยผู้นำอ่านปัญหาซับซ้อนให้แม่นก่อนเปลี่ยนคน ทีม workflow เทคโนโลยี หรือโครงสร้าง จากนั้นจึงวินิจฉัย ออกแบบ และกำกับการเปลี่ยนแปลงตามระดับหลักฐานที่มี",
+		en: "SE Ocean helps leaders name and test complex organizational problems people can feel but cannot yet explain together, then carries that understanding into responsible decisions, system design, and implementation boundaries.",
+		th: "SE Ocean ช่วยผู้นำตั้งชื่อและตรวจสอบปัญหาองค์กรที่ทุกคนรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้ แล้วพาความเข้าใจนั้นไปสู่การตัดสินใจ แบบระบบ และขอบเขตการนำไปใช้ที่รับผิดชอบ",
 	},
 	principle: {
-		en: "A ladder of commitment, not a ladder of sophistication.",
-		th: "ทำให้การเริ่มต้นง่ายขึ้น ไม่ใช่ลดความลึกของงาน",
+		en: "Make the start easier, not the thinking shallower. A ladder of commitment, not sophistication.",
+		th: "ทำให้การเริ่มต้นง่ายขึ้น ไม่ใช่ลดความลึกของความคิด",
 	},
 } satisfies Record<string, LocalizedText>;
 
@@ -79,6 +81,14 @@ export const servicePathway: ServicePathwayItem[] = [
 		decisionState: {
 			en: "One problem is real, but the organization is not yet confident what it means or what should happen next.",
 			th: "ปัญหาหนึ่งเรื่องเกิดขึ้นจริง แต่องค์กรยังไม่มั่นใจว่ามันกำลังบอกอะไรและควรทำอะไรต่อ",
+		},
+		feltSituation: {
+			en: "I know something is wrong, but I may be making a consequential decision from an incomplete picture—and there is no safe place to say that yet.",
+			th: "ฉันรู้ว่าบางอย่างไม่ถูก แต่กลัวว่ากำลังตัดสินใจเรื่องสำคัญจากภาพที่ไม่ครบ และยังไม่มีพื้นที่ปลอดภัยพอจะพูดแบบนั้น",
+		},
+		commission: {
+			en: "A disciplined first read of one live problem, ending in a written note that separates symptoms, hypotheses, evidence gaps, premature conclusions, and the next responsible decision.",
+			th: "การอ่านปัญหาจริงหนึ่งเรื่องอย่างมีวินัย พร้อมบันทึกที่แยกอาการ สมมติฐาน ช่องว่างของหลักฐาน สิ่งที่ยังไม่ควรสรุป และการตัดสินใจถัดไปที่รับผิดชอบ",
 		},
 		duration: { en: "Pre-read + 90 minutes + note within 3 business days", th: "Pre-read + 90 นาที + note ภายใน 3 วันทำการ" },
 		price: { en: "USD 750 fixed fee", th: "THB 25,000 fixed fee" },
@@ -132,6 +142,14 @@ export const servicePathway: ServicePathwayItem[] = [
 		decisionState: {
 			en: "The organization knows the problem matters but still cannot explain the system producing it with enough confidence to redesign.",
 			th: "องค์กรรู้ว่าปัญหานี้สำคัญ แต่ยังอธิบายระบบที่สร้างปัญหาได้ไม่มั่นใจพอจะเริ่มออกแบบใหม่",
+		},
+		feltSituation: {
+			en: "Everyone has a reasonable explanation, but no explanation accounts for the whole thing.",
+			th: "ทุกคนมีคำอธิบายที่สมเหตุผล แต่ไม่มีคำอธิบายใดอธิบายสิ่งที่เกิดขึ้นได้ทั้งหมด",
+		},
+		commission: {
+			en: "Evidence work across people, work, authority, handoffs, exceptions, and information, ending in an evidence-backed problem definition and system map.",
+			th: "การตรวจหลักฐานข้ามคน งาน อำนาจ จุดส่งต่องาน ข้อยกเว้น และข้อมูล เพื่อให้ได้นิยามปัญหาและแผนที่ระบบที่มีหลักฐานรองรับ",
 		},
 		duration: { en: "5 business days to 4 weeks, depending on scope", th: "5 วันทำการถึง 4 สัปดาห์ ตามขอบเขต" },
 		price: { en: "USD 2,500–10,000", th: "THB 75,000–350,000" },
@@ -205,6 +223,14 @@ export const servicePathway: ServicePathwayItem[] = [
 			en: "The organization understands the problem well enough to design a coherent intervention.",
 			th: "องค์กรเข้าใจปัญหามากพอจะออกแบบ intervention ที่สอดคล้องทั้งระบบ",
 		},
+		feltSituation: {
+			en: "We know what is not working, but every fix to one part seems to damage another.",
+			th: "เรารู้แล้วว่าอะไรไม่ทำงาน แต่ทุกครั้งที่แก้ส่วนหนึ่ง อีกส่วนกลับเสียตามไปด้วย",
+		},
+		commission: {
+			en: "The concrete design of the justified system change: decision rights, roles, workflow, ownership, escalation, implementation requirements, and acceptance criteria.",
+			th: "แบบที่จับต้องได้ของการเปลี่ยนระบบซึ่งหลักฐานรองรับ ครอบคลุมอำนาจตัดสินใจ บทบาท ขั้นตอนการทำงาน เจ้าของข้อมูล การยกระดับปัญหา ข้อกำหนดสำหรับการลงมือ และเกณฑ์ตรวจรับงาน",
+		},
 		duration: { en: "4–8 weeks", th: "4–8 สัปดาห์" },
 		price: { en: "USD 10,000–25,000", th: "THB 350,000–875,000" },
 		for: {
@@ -262,6 +288,14 @@ export const servicePathway: ServicePathwayItem[] = [
 			en: "A coherent design exists, but implementation choices could distort its intent, accountability, or human requirements.",
 			th: "มีแบบที่สอดคล้องแล้ว แต่การตัดสินใจระหว่าง implementation อาจทำให้เจตนา accountability หรือ human requirements ผิดเพี้ยน",
 		},
+		feltSituation: {
+			en: "I am concerned that the approved design will be changed one practical decision at a time until its original intent is gone.",
+			th: "ฉันกลัวว่าแบบที่อนุมัติจะถูกเปลี่ยนทีละนิดจากเหตุผลที่ดูทำได้จริง จนสุดท้ายไม่เหลือเจตนาเดิม",
+		},
+		commission: {
+			en: "Independent design authority during delivery, with architecture reviews, a decision log, change control, acceptance decisions, and capability handover.",
+			th: "ผู้ถือดุลยพินิจด้านแบบที่เป็นอิสระระหว่างการลงมือ พร้อมการทบทวนแบบ บันทึกการตัดสินใจ การควบคุมการเปลี่ยนแปลง การตรวจรับ และการส่งต่อความสามารถให้ทีม",
+		},
 		duration: { en: "Runs with the implementation programme", th: "ดำเนินไปพร้อม implementation programme" },
 		price: { en: "15–20% of build budget, USD 5,000 minimum", th: "15–20% ของ build budget, ขั้นต่ำ THB 175,000" },
 		for: {
@@ -314,6 +348,14 @@ export const servicePathway: ServicePathwayItem[] = [
 		decisionState: {
 			en: "The decision is already defined and leaders need independent challenge, trade-off analysis, and bounded continuity.",
 			th: "การตัดสินใจถูกนิยามแล้ว และผู้นำต้องการ independent challenge, trade-off analysis และ continuity แบบมีขอบเขต",
+		},
+		feltSituation: {
+			en: "The decision remains mine, but I should not have to hold every layer of the complexity alone.",
+			th: "การตัดสินใจนี้ยังเป็นความรับผิดชอบของฉัน แต่ฉันไม่ควรต้องถือความซับซ้อนทุกชั้นอยู่คนเดียว",
+		},
+		commission: {
+			en: "Bounded external judgment around a defined consequential decision, with trade-offs, risks, decision records, review cadence, and an explicit exit point.",
+			th: "ดุลยพินิจภายนอกแบบมีขอบเขตสำหรับการตัดสินใจสำคัญที่นิยามแล้ว พร้อมทางเลือกที่ต้องแลก ความเสี่ยง บันทึกการตัดสินใจ รอบทบทวน และจุดจบที่ชัด",
 		},
 		duration: { en: "Project advisory or 3-month minimum when continuity is required", th: "Project advisory หรือขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity" },
 		price: { en: "USD 3,000–6,000 per month", th: "THB 100,000–200,000 ต่อเดือน" },

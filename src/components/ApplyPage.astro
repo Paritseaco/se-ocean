@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import { PageHero } from "./primitives";
 import { type PracticeLang } from "../data/practices";
 import { countryOptions } from "../data/countries";
 import { applyPageCopy, inquiryDecisionStateOptions, inquiryInterestValues } from "../lib/microcopy";
@@ -13,9 +12,9 @@ const copy = applyPageCopy[lang];
 const decisionStates = inquiryDecisionStateOptions[lang];
 const reviewNotes = th
 	? [
-		["01", "Fit", "ดูว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือควรแนะนำทางอื่น"],
-		["02", "Depth", "แยกว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับ implementation"],
-		["03", "Boundary", "ตรวจ conflict, confidentiality และสิ่งที่ไม่ควรรับงาน"],
+		["01", "ความเหมาะสม", "ดูว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือควรแนะนำทางอื่น"],
+		["02", "ระดับงาน", "แยกว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับการนำไปใช้"],
+		["03", "ขอบเขต", "ตรวจผลประโยชน์ขัดกัน การรักษาความลับ และสิ่งที่ไม่ควรรับงาน"],
 	]
 	: [
 		["01", "Fit", "Assess whether SE Ocean is the responsible starting point or whether another path is better."],
@@ -24,12 +23,9 @@ const reviewNotes = th
 	];
 ---
 <Base lang={lang} title={copy.title} description={copy.description}>
-<PageHero
-	eyebrow={th ? "Context submission" : "Context submission"}
-	title={copy.heroTitle}
-	lede={copy.heroBody}
-	kicker={th ? "ไม่ใช่ checkout, ไม่ใช่ proposal request, ไม่ใช่ commitment" : "Not checkout, not a proposal request, not a commitment"}
-/>
+<section class="apply-hero">
+	<div class="container apply-hero__grid"><div><a href={`${th ? "/th" : ""}/problems`}>← {th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"}</a><p class="eyebrow">{th ? "เล่าบริบทเท่าที่ปลอดภัย" : "Share only what feels safe"}</p><h1>{copy.heroTitle}</h1><p>{copy.heroBody}</p></div><aside><span>{th ? "นี่ไม่ใช่" : "This is not"}</span><strong>{th ? "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด" : "A purchase, proposal request, or commitment"}</strong></aside></div>
+</section>
 <section class="apply-body section">
 	<div class="container apply-grid">
 		<aside class="review-rail">
@@ -111,6 +107,15 @@ form?.addEventListener("submit", async (event) => {
 </script>
 </Base>
 <style>
+	.apply-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
+	.apply-hero__grid { display: grid; min-height: min(70svh, 46rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: 3rem 4.5rem; }
+	.apply-hero a { display: inline-block; margin-bottom: clamp(4rem, 10vw, 8rem); color: rgba(243,246,243,.68); font-size: .82rem; text-decoration: none; }
+	.apply-hero .eyebrow { color: #b8cbc8; }
+	.apply-hero h1 { max-width: 19ch; color: #f3f6f3; font-size: clamp(2.7rem, 5.6vw, 5.1rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
+	.apply-hero__grid > div > p:last-child { max-width: 48rem; margin-top: 1.8rem; color: rgba(243,246,243,.72); line-height: 1.8; }
+	.apply-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
+	.apply-hero aside span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.apply-hero aside strong { display: block; margin-top: .75rem; color: rgba(243,246,243,.75); font-weight: 400; line-height: 1.7; }
 	.apply-body {
 		background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 84%, var(--paper-2)) 100%);
 	}
@@ -344,6 +349,7 @@ form?.addEventListener("submit", async (event) => {
 	}
 
 	@media (max-width: 900px) {
+		.apply-hero__grid,
 		.apply-grid,
 		.two {
 			grid-template-columns: 1fr;
@@ -357,4 +363,5 @@ form?.addEventListener("submit", async (event) => {
 			position: static;
 		}
 	}
+	@media (max-width: 620px) { .apply-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .apply-hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); } }
 </style>

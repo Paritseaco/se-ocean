@@ -1,60 +1,265 @@
-# SE Ocean Positioning and Service Strategy 2026
+# SE Ocean Problem Language, Positioning, Service and Product-led Strategy 2026
 
-Status: Approved commercial source of truth
-Effective: 10 July 2026
+Status: Approved commercial and communication source of truth
+
+Effective: 11 July 2026
+
 Languages: English at root; Thai at `/th`
 
-This document supersedes earlier category and service-portfolio tables. Earlier strategy documents remain as historical records.
+This document replaces the 10 July 2026 edition of the SE Ocean Positioning and Service Strategy. It preserves the approved service depth, boundaries, and price corridors, while changing the public narrative from **offer-first** to **problem recognition, human judgment, and then a concrete commercial contract**.
 
-## 1. Strategic position
+## 0. Strategic reset
 
-Internal strategic category: **Decision Risk Practice**
-Public identity: **Independent Decision & Operating Systems Practice**
-Plain-language descriptor: **Complex organizational problem diagnosis, system design, and implementation stewardship**
+The first question the website must answer is not “What does SE Ocean sell?” It is:
 
-English public promise:
+> **What difficult reality can SE Ocean help this leader see, name, and act on?**
 
-> **Start with one difficult problem. Go as deep as the system requires.**
+SE Ocean works with situations in which leaders can feel that something is wrong but cannot yet translate it into a shared problem. Work may still be moving. People may still be capable. The strategy may still look reasonable on paper. Yet decisions keep returning to the same people, informal work keeps the organization together, and each function explains the problem differently.
 
-SE Ocean helps leaders read complex organizational problems accurately before changing people, teams, workflows, technology, or structure, then diagnoses, designs, and stewards the change supported by the evidence.
+The website must give language to that experience before introducing a category, method, service, or fee.
 
-Thai public promise:
+The service architecture remains the operating truth of the business. It is no longer the opening narrative of the website.
 
-> **เริ่มจากปัญหายากหนึ่งเรื่อง แล้วลงลึกเท่าที่ระบบจริงต้องการ**
+Operating principles:
 
-SE Ocean ช่วยผู้นำอ่านปัญหาซับซ้อนให้แม่นก่อนเปลี่ยนคน ทีม workflow เทคโนโลยี หรือโครงสร้าง จากนั้นจึงวินิจฉัย ออกแบบ และกำกับการเปลี่ยนแปลงตามระดับหลักฐานที่มี
+> **Make the problem recognizable before making the service understandable.**
 
-Operating principle:
+> **Make the start narrow, not the thinking shallow.**
 
 > **A ladder of commitment, not a ladder of sophistication.**
 
-The entry point is narrow, not shallow. Later work requires a new decision gate and is never an automatic upsell.
+### 0.1 Two-layer communication architecture
 
-## 2. Primary customer and triggers
+> เราไม่ได้เริ่มจากการอธิบายปัญหา ไม่ได้เริ่มจากการพิสูจน์ว่าเราเก่ง และไม่ได้เริ่มจากรายการสิ่งที่จะส่งมอบ
+>
+> เราเริ่มจากการพูดแทนสิ่งที่ลูกค้ารู้สึก เห็น และแบกรับอยู่ แต่ยังไม่มีภาษาที่ปลอดภัยพอจะเรียกชื่อมัน
 
-Primary buyer: MD, COO, or another named organizational decision owner. Primary commercial focus is organizations of roughly 30–300 people, without excluding other sizes when consequence and structural depth fit.
+หลังจากลูกค้ารู้สึกว่า “คนนี้มองเห็นสิ่งที่ฉันกำลังเจอ” เราจึงค่อยตอบว่า “ถ้าเริ่มทำงานด้วยกัน คุณกำลังซื้ออะไร และจะได้อะไรกลับไปจริง”
 
-The strongest fit has all or most of these conditions:
+เว็บไซต์ใหม่จึงต้องมีสองชั้นที่ทำงานต่อกัน ไม่ใช่เลือกอย่างใดอย่างหนึ่ง:
 
-- the problem crosses teams, people, workflow, information, technology, or authority;
-- the consequence of a wrong decision is material;
-- generic advice or a single-function specialist cannot responsibly explain the system;
-- leadership is willing to provide relevant evidence and retain decision authority;
-- the work needs diagnosis, system design, or design integrity during implementation.
+1. **Felt Recognition & Judgment** — ทำให้ลูกค้าเห็นว่า SE Ocean เข้าใจสิ่งที่เกิดขึ้นใต้คำอธิบายทางการ อยู่กับความคลุมเครือโดยไม่รีบหาคนผิด และกล้าบอกว่ายังไม่รู้เมื่อหลักฐานยังไม่พอ
+2. **Concrete Commercial Clarity** — เปลี่ยนโหมดอย่างชัดเจนเพื่อบอกขอบเขต สิ่งที่ต้องเปิดให้ดู ผู้เข้าร่วม ระยะเวลา สิ่งส่งมอบ การตัดสินใจที่งานรองรับ สิ่งที่ไม่รวม จุดจบของงาน ราคา และเงื่อนไขของงานถัดไป
 
-Public recognition triggers:
+Concrete Commercial Clarity ไม่ได้ลดความซับซ้อน แต่สร้าง **commercial container** ที่แข็งแรงพอจะรองรับความซับซ้อนได้
 
-- the same problem keeps returning;
-- teams work harder without visible progress;
-- every consequential decision returns to leadership;
-- the organization is replacing people or restructuring;
-- the organization is buying a system or adopting AI;
-- functions explain the same problem differently;
-- an approved design may be distorted during implementation.
+## 1. The problem SE Ocean solves
+
+### 1.1 Core problem
+
+Organizations often act on the first explanation that sounds practical because the real problem has no shared language. They replace people, add process, restructure, buy technology, or introduce AI before knowing what is producing the difficulty.
+
+SE Ocean helps leaders:
+
+1. name the organizational problem they can feel but cannot yet explain together;
+2. separate what is visible from what may be producing it;
+3. establish what the evidence supports, contradicts, or does not yet prove;
+4. make the next decision without pretending to know more than is known;
+5. design and protect the system change when deeper intervention is justified.
+
+### 1.2 Thai public statement
+
+> **บางปัญหาไม่ได้ขาดคำตอบ แต่อองค์กรยังไม่มีภาษาที่แม่นพอจะเห็นว่ากำลังเกิดอะไรขึ้น**
+
+SE Ocean ช่วยผู้นำตั้งชื่อและพิสูจน์ปัญหาที่องค์กรกำลังเจอ แต่ยังอธิบายร่วมกันไม่ได้ เพื่อหยุดการเปลี่ยนคน ซื้อเครื่องมือ หรือปรับโครงสร้างผิดจุด แล้วเปลี่ยนความเข้าใจนั้นให้เป็นการตัดสินใจ แบบระบบ และการเปลี่ยนแปลงที่จับต้องได้
+
+Supporting statement:
+
+> **SE Ocean พูดแทนสิ่งที่องค์กรกำลังเผชิญแต่ยังไม่มีภาษาร่วมกัน อดทนอยู่กับความซับซ้อนโดยไม่รีบทำให้มันง่าย แล้วเปลี่ยนความเข้าใจนั้นให้เป็นการตัดสินใจ แบบระบบ และการเปลี่ยนแปลงที่จับต้องได้**
+
+### 1.3 English public statement
+
+> **Some organizational problems do not lack answers. They lack language precise enough to see what is actually happening.**
+
+SE Ocean helps leaders name and test problems the organization can feel but cannot yet explain together—before replacing people, buying tools, or restructuring the wrong part of the system. We turn that understanding into a responsible decision, a concrete system design, and change that can hold in practice.
+
+Supporting statement:
+
+> **SE Ocean gives language to organizational realities people can feel but cannot yet explain together, stays with the complexity without collapsing it into an easy answer, and turns that understanding into concrete decisions, system designs, and implementation boundaries.**
+
+Thai and English must carry the same judgment. They do not need to be literal translations.
+
+## 2. Primary customer and the reality they carry
+
+### 2.1 Primary buyer
+
+- MD, COO, founder-operator, or another named organizational decision owner;
+- primarily organizations of roughly 30–300 people, without excluding other sizes when consequence and structural depth fit;
+- the problem crosses people, teams, workflow, information, technology, incentives, or authority;
+- a wrong intervention has material consequences;
+- the buyer is willing to examine evidence and retain executive authority.
 
 Primary geography is Thailand. The international beachhead is Singapore and distributed regional teams. Australia and the UK remain English-inbound and referral markets until English case evidence is sufficient.
 
-## 3. Differentiation and evidence discipline
+### 2.2 Private truths the buyer may not say directly
+
+The buyer may be thinking:
+
+- “ทุกคนมีหน้าที่ แต่ไม่มีใครตัดสินใจได้จริง”
+- “งานเดินได้เพราะมีคนคอยตาม ไม่ใช่เพราะระบบทำงาน”
+- “ทีมทำงานหนักขึ้น แต่ทุกเรื่องยังกลับมารอฉัน”
+- “เราเปลี่ยนโครงสร้างแล้ว แต่การตัดสินใจยังกลับมาที่เดิม”
+- “ระบบใหม่ไม่ได้แก้ความสับสน แค่ทำให้มันเกิดเร็วขึ้น”
+- “แต่ละฝ่ายพูดถึงปัญหาเดียวกันเหมือนเป็นคนละเรื่อง”
+- “บนกระดาษทุกอย่างมี owner แต่ตอนเกิด exception ไม่มีใครถือผลลัพธ์”
+- “ฉันรู้ว่ามีบางอย่างผิด แต่ยังไม่รู้ว่าควรเรียกมันว่าอะไร”
+- “ถ้าฉันพูดสิ่งที่สงสัยออกไปเร็วเกินไป มันอาจกลายเป็นการกล่าวโทษคน”
+- “ฉันไม่ต้องการคำแนะนำเพิ่ม ฉันต้องการรู้ว่ากำลังมองอะไรไม่เห็น”
+
+These are recognition statements, not diagnostic claims. They must preserve dignity and leave room for the buyer to disagree.
+
+Long-form recognition may reveal a private truth more gently:
+
+> “คุณอาจรู้ว่าบางอย่างไม่ทำงาน แต่ยังพูดไม่ได้ชัดว่าปัญหาอยู่ตรงไหน เพราะทุกคำอธิบายกระทบคน ความสัมพันธ์ และการตัดสินใจที่เกิดขึ้นไปแล้ว”
+
+> “บางครั้งทุกคนรู้ว่ามีปัญหา แต่ไม่มีคำอธิบายใดที่พูดออกมาได้โดยไม่ทำให้ใครบางคนต้องปกป้องตัวเอง”
+
+> “ทีมอาจไม่ได้ขาดความสามารถ แต่กำลังทำงานอยู่ในระบบที่ต้องอาศัยคนบางคนคอยช่วย แก้ และรับผิดชอบในสิ่งที่ไม่มีใครมอบอำนาจให้เขาอย่างเป็นทางการ”
+
+> “ในห้องประชุมทุกคนอาจเห็นด้วย แต่เมื่อกลับไปทำงานจริง แต่ละคนกำลังแก้ปัญหาคนละเรื่อง”
+
+> “คุณอาจไม่ได้ลังเลเพราะไม่กล้าตัดสินใจ แต่อาจรู้ว่าข้อมูลที่อยู่ตรงหน้ายังไม่สามารถรองรับผลที่คุณต้องรับผิดชอบ”
+
+Do not present these as a pain-point checklist. Use them as respectful hypotheses that make a fragile reality discussable without exposing or blaming the reader.
+
+## 3. Trust architecture
+
+SE Ocean earns trust through judgment before proof is available. Proof remains necessary, but it cannot do the work of recognition on its own.
+
+The public journey must follow this sequence:
+
+```text
+Felt Recognition
+  ↓
+Emotional Containment
+  ↓
+Judgment
+  ↓
+Orientation
+  ↓
+Concrete Commercial Contract
+```
+
+### 3.1 Felt Recognition — “นี่แหละ สิ่งที่กำลังเกิดขึ้น”
+
+Begin with scenes, contradictions, and sentences buyers already live with. Do not begin with the SE Ocean category or service names.
+
+### 3.2 Emotional Containment — “เรื่องนี้พูดได้โดยไม่ถูกรีบตัดสิน”
+
+Show that fragility, uncertainty, and incomplete explanations can be held without dramatizing them. The reader must not feel exposed, blamed, or pushed into disclosing confidential detail.
+
+### 3.3 Judgment — “คนนี้เห็นความต่างที่สำคัญ”
+
+Demonstrate how SE Ocean distinguishes symptom from structure, declared authority from actual authority, isolated error from recurring pattern, and a plausible hypothesis from a proven cause.
+
+### 3.4 Orientation — “ตอนนี้ฉันรู้ว่าควรมองอะไรต่อ”
+
+Give the reader useful distinctions, evidence questions, and consequences of acting too early. Value must exist before a commercial CTA.
+
+### 3.5 Concrete Commercial Contract — “ฉันรู้ว่ากำลังซื้ออะไร”
+
+Only after recognition and orientation should the site explain the commissioned work: scope, inputs, participants, process, outputs, time, fee, limits, and the decision enabled.
+
+Recognition must never jump directly to a sales CTA. That would turn empathy into emotional leverage.
+
+## 4. Human judgment as the primary credibility system
+
+SE Ocean's credibility is the buyer's belief that:
+
+> **This is a practice that can stay present with difficult, fragile, and cross-system reality without breaking it into a convenient answer.**
+
+In the buyer's language:
+
+> **“คนนี้ไม่ได้รู้ทุกอย่าง แต่เขาจะไม่ทำให้สิ่งที่ยากพังเพราะรีบทำให้มันง่าย”**
+
+Public communication demonstrates this judgment by:
+
+- naming tensions precisely without diagnosing unseen people;
+- acknowledging what a pattern may mean and what it does not yet prove;
+- showing competing hypotheses rather than one dramatic explanation;
+- recognizing human load, fear, loyalty, informal care, and political reality without turning them into spectacle;
+- making practical consequences clear without becoming emotionally cold;
+- recommending stop, self-handle, referral, or no change when appropriate;
+- keeping executive authority with the client.
+
+### 4.1 Anti-manipulation safeguards
+
+- Do not claim to know what the reader secretly feels.
+- Use “you may be seeing” and “this can look like” when evidence is absent.
+- Do not manufacture urgency from shame, fear, or organizational vulnerability.
+- Do not imply that disagreement proves denial.
+- Do not use anonymized cases whose details could identify a client.
+- Never place a service CTA immediately after a vulnerable recognition statement.
+- Always provide a useful orientation or evidence question before inviting contact.
+
+## 5. Problem Language Architecture
+
+### 5.1 Canonical problem families
+
+The public problem library begins with eight recognizable realities:
+
+1. **งานเดิน แต่การตัดสินใจไม่เดิน**
+
+   Meetings happen and tasks move, but consequential decisions wait, return, or reopen.
+
+2. **องค์กรพึ่งคนที่คอยช่วยแก้เงียบ ๆ**
+
+   The system appears functional because particular people absorb ambiguity, chase work, translate between teams, and catch exceptions.
+
+3. **ผู้นำกลายเป็นคนจัดการข้อยกเว้นทุกเรื่อง**
+
+   Formal delegation exists, but anything unclear or consequential returns upward.
+
+4. **เครื่องมือใหม่ทำให้ความสับสนเดิมเร็วขึ้น**
+
+   Technology or AI accelerates a workflow whose ownership, authority, or information logic was never clear.
+
+5. **โครงสร้างเปลี่ยน แต่อำนาจไม่เปลี่ยน**
+
+   Reporting lines move while real permission, escalation, and consequence remain where they were.
+
+6. **ทุกฝ่ายเห็นปัญหาเดียวกันคนละแบบ**
+
+   Each explanation is reasonable within its function, yet none explains the whole system.
+
+7. **มีแบบที่ดี แต่การนำไปใช้กำลังเขียนมันใหม่**
+
+   Local delivery decisions gradually remove the intent, boundaries, or trade-offs of the approved design.
+
+8. **การเติบโตกำลังเปิดเผยหนี้ของระบบที่เคยซ่อนอยู่**
+
+   Informal coordination that worked at a smaller scale becomes delay, overload, inconsistency, or decision concentration.
+
+These are market-entry hypotheses, not a permanent taxonomy. They must be tested with buyers and revised from observed language.
+
+### 5.2 Required structure for every problem page
+
+Each problem page must contain:
+
+1. **The lived scene** — what a normal week, meeting, or exception feels like.
+2. **Things people say** — buyer language, not consultant terminology.
+3. **What is visible** — observable symptoms only.
+4. **What may be producing it** — two or more plausible system tensions.
+5. **What this does not yet prove** — conclusions that would be premature.
+6. **The decision currently at risk** — the intervention being considered too early.
+7. **Evidence worth checking** — documents, decision paths, handoffs, exceptions, or stakeholder accounts.
+8. **The cost of the wrong explanation** — practical and human consequences.
+9. **A bounded example** — case evidence, system map, or anonymized pattern with evidence labels.
+10. **The responsible next action** — stop, self-handle, refer, First Read, or deeper work.
+
+At least 70% of the reading journey should serve recognition, judgment, and orientation before presenting a service.
+
+## 6. Positioning and category hierarchy
+
+Category language supports evaluation after the buyer recognizes the problem. It must not be asked to create recognition.
+
+- Internal strategic category: **Decision Risk Practice**
+- Public identity: **Independent Decision & Operating Systems Practice**
+- Plain-language descriptor: **Complex organizational problem diagnosis, system design, and implementation stewardship**
+
+Do not use “organizational consultant” as the primary category. Do not lead the homepage with “Decision & Operating Systems” before explaining its relevance in buyer language.
+
+### 6.1 Differentiation
 
 SE Ocean:
 
@@ -62,17 +267,17 @@ SE Ocean:
 - separates observation, evidence, hypothesis, interpretation, and recommendation;
 - reads declared and actual authority, workflow, exceptions, human load, and technology together;
 - works across problems that do not belong to one function;
-- can continue from diagnosis into architecture and implementation stewardship;
-- leaves executive authority with the client and technical delivery with accountable specialists;
-- recommends stopping, self-handling, referral, or no change when evidence supports it.
+- can carry work from problem definition into system architecture and implementation integrity;
+- does not take executive authority from the client or become an outsourced operator;
+- is willing to say that no change, a stop, or another specialist is the responsible answer.
 
-No public content or deliverable may claim more certainty than the evidence supports. Case evidence must distinguish verified outcomes, client reports, professional interpretation, and untested hypotheses.
+The actual alternatives are premature internal action, generic advice, single-function specialists, technology-first implementation, and leaving the leader to integrate incompatible explanations alone.
 
-## 4. Public service architecture
+## 7. Service architecture: what the client actually commissions
+
+The service path remains evidence-gated and non-mandatory:
 
 ```text
-Decision Risk Self-Assessment
-  ↓
 Problem First Read
   ↓ when the real system is not yet visible
 System Diagnostic
@@ -84,16 +289,22 @@ Implementation Stewardship
 Parallel: Strategic Decision Advisory
 ```
 
-This is not a mandatory funnel. A client with credible evidence or an implementation-ready design may start deeper.
+Every service page must answer two different questions in order:
 
-### Decision Risk Self-Assessment
+1. **What situation can SE Ocean help hold and understand?**
+2. **What work is the client actually commissioning and receiving?**
 
-- free; 3–5 minutes;
-- reveals an initial risk pattern but does not diagnose;
-- connects to a relevant checklist before a commercial CTA;
-- CTA: **Start with one problem / เริ่มจากปัญหาหนึ่งเรื่อง**.
+### 7.1 Service communication matrix
 
-### Problem First Read — อ่านปัญหาก่อนตัดสินใจ
+| Service | The situation the buyer may recognize | What the client commissions | Concrete result |
+| --- | --- | --- | --- |
+| Problem First Read | “รู้ว่าบางอย่างไม่ถูก แต่กลัวว่ากำลังตัดสินใจจากภาพไม่ครบ และยังไม่มีพื้นที่พูดแบบนั้น” | A disciplined first read of one real problem or consequential decision | A written note separating symptoms, hypotheses, evidence gaps, premature conclusions, and the next responsible decision |
+| System Diagnostic | “ทุกคนมีคำอธิบายที่สมเหตุผล แต่ไม่มีคำอธิบายใดอธิบายทั้งหมด” | Evidence work across people, work, authority, handoffs, exceptions, and information | An evidence-backed problem definition and system map showing what should change, wait, or remain untouched |
+| System Architecture | “รู้ว่าอะไรไม่ทำงาน แต่แก้ส่วนหนึ่งแล้วอีกส่วนเสีย” | Design of the justified system change | Concrete decision rights, roles, workflow, ownership, escalation, implementation requirements, and acceptance criteria |
+| Implementation Stewardship | “กลัวว่าแบบที่อนุมัติจะถูกเปลี่ยนทีละนิดจนไม่เหลือเจตนาเดิม” | Independent design authority during delivery | Reviews, change control, acceptance decisions, and a handover that preserve design intent |
+| Strategic Decision Advisory | “การตัดสินใจเป็นของฉัน แต่ไม่ควรต้องถือความซับซ้อนทั้งหมดคนเดียว” | Bounded external judgment around a defined consequential decision | Clear trade-offs, risks, decision records, and an explicit exit or review point |
+
+### 7.2 Problem First Read — อ่านปัญหาก่อนตัดสินใจ
 
 Paid standalone entry for one real problem or consequential decision.
 
@@ -103,13 +314,11 @@ Paid standalone entry for one real problem or consequential decision.
 - fixed fee: THB 25,000 / USD 750;
 - not automatically credited against later work.
 
-The 3–5 page **Problem First Read Note** contains observable symptoms, decision at risk, preliminary system tensions, problem hypotheses, supporting and contradicting evidence, unknowns, evidence gaps, premature conclusions to avoid, and a stop/self-handle/refer/deepen recommendation.
+The 3–5 page **Problem First Read Note** contains observable symptoms, the decision at risk, preliminary system tensions, competing hypotheses, supporting and contradicting evidence, unknowns, evidence gaps, conclusions to avoid, and a stop/self-handle/refer/deepen recommendation.
 
-It may promise clearer hypotheses, evidence needs, and a responsible next decision. It must not promise a root cause, organization-wide diagnosis, implementation plan, or later engagement.
+It may promise a more disciplined reading, clearer evidence needs, and a responsible next decision. It must not promise a root cause, organization-wide diagnosis, implementation plan, or later engagement.
 
-### System Diagnostic — ตรวจระบบเพื่อหาว่าปัญหาจริงอยู่ตรงไหน
-
-One service name with two scopes:
+### 7.3 System Diagnostic — ตรวจระบบเพื่อหาว่าปัญหาจริงอยู่ตรงไหน
 
 | Scope | Boundary | Duration | Price |
 | --- | --- | --- | --- |
@@ -118,7 +327,7 @@ One service name with two scopes:
 
 Outputs may include Current System Map, Problem and Decision Map, authority and responsibility gaps, workflow/handoff/exception analysis, human-load and workaround patterns, an evidence-backed problem definition, Structural Tension Register, and what should change, wait, or remain untouched.
 
-### System Architecture — ออกแบบระบบที่ต้องเปลี่ยน
+### 7.4 System Architecture — ออกแบบระบบที่ต้องเปลี่ยน
 
 - begins only when the problem definition has sufficient evidence;
 - duration: 4–8 weeks;
@@ -127,82 +336,342 @@ Outputs may include Current System Map, Problem and Decision Map, authority and 
 
 Context-dependent outputs include decision rights, authority model, roles, workflow, handoffs, escalation, information and metric ownership, human-AI responsibility boundaries, target operating model, implementation requirements, acceptance criteria, and sequence.
 
-### Implementation Stewardship — กำกับให้การเปลี่ยนแปลงไม่หลุดจากแบบ
+### 7.5 Implementation Stewardship — กำกับให้การเปลี่ยนแปลงไม่หลุดจากแบบ
 
 - SE Ocean holds design authority; the client team or specialist holds technical delivery;
 - price: 15–20% of implementation budget, minimum THB 175,000 / USD 5,000;
 - outputs: decision and change log, architecture reviews, scope and responsibility boundaries, acceptance reviews, exception and change-control decisions, and capability handover.
 
-### Strategic Decision Advisory
+### 7.6 Strategic Decision Advisory
 
 - parallel path for a defined consequential decision that does not require a full diagnostic;
 - not coaching and not unlimited access;
 - THB 100,000–200,000 / USD 3,000–6,000 per month;
-- three-month minimum when continuity is necessary;
+- three-month minimum only when continuity is necessary;
 - necessity reviewed every 90 days.
 
-## 5. Entry, exit, and expansion rules
+### 7.7 Entry, exit, and expansion rules
 
 1. The client starts from a problem or decision state, not a required service choice.
 2. Each engagement is standalone with explicit inputs, outputs, evidence limits, and stopping point.
-3. Deeper work opens only when the existing evidence supports a new decision gate.
+3. Deeper work opens only when evidence supports a new decision gate.
 4. Stop, self-handle, refer, and no-change outcomes are valid.
 5. The client retains executive authority; SE Ocean does not become an outsourced operator.
 6. Diagnostic and architecture work may decline when evidence access, an accountable owner, or an honest decision context is absent.
 
-## 6. Specialist application rule
+AI, automation, search, discovery, KPI, performance, governance, operating-model, and workflow questions are applications inside System Diagnostic or System Architecture. They are not competing primary pillars. **Reality Mapping** may remain an internal diagnostic method name but is not a public service prerequisite. Founder Pattern, personal decisions, and Hybrid Coaching remain outside the primary SE Ocean journey.
 
-AI, automation, search, discovery, KPI, performance, governance, operating-model, and workflow questions are applications inside System Diagnostic or System Architecture. They are not competing primary pillars. **Reality Mapping** may remain an internal diagnostic method name but is not a public service prerequisite.
+## 8. Website narrative and information architecture
 
-Founder Pattern, personal/life decisions, and Hybrid Coaching are outside the primary SE Ocean journey.
+### 8.1 Primary navigation
 
-## 7. Product-led journey and touchpoints
+- **What’s Happening** — recognition-led problem library;
+- **Evidence** — bounded cases, system maps, and evidence discipline;
+- **How We Work** — judgment, method, boundaries, and service depth;
+- **Insights** — problem language and decision-gate content;
+- **About** — independence, practice philosophy, and authority boundaries;
+- **Bring One Messy Problem** — primary CTA.
 
-| Stage | Buyer decision | Primary touchpoint | CTA |
+“Services” may remain as a secondary or search-accessible route during migration, but must not dominate the primary navigation or opening narrative.
+
+### 8.2 Homepage sequence
+
+1. **A lived contradiction** — no service name, category, or price above the fold.
+2. **Recognition field** — several sentences the buyer may already be living.
+3. **A humane interpretation** — why capable people and reasonable decisions can still produce this reality.
+4. **Judgment demonstration** — what the pattern may mean and what it does not prove.
+5. **Problem pathways** — choose what is happening, not a service.
+6. **Evidence** — one bounded case, system map, or decision trace.
+7. **How SE Ocean works** — observation to evidence to design and stewardship.
+8. **Concrete service depth** — reveal what can be commissioned and received.
+9. **Boundaries** — what SE Ocean does not do and when it recommends stopping.
+10. **CTA** — bring one messy problem without choosing a service first.
+
+The homepage must show that SE Ocean can work through Architecture and Stewardship, but it should reveal depth as a consequence of the problem—not as a card catalogue.
+
+### 8.3 Problem pages
+
+Use the ten-part Problem Language Architecture in section 5.2. Do not place “Likely starting point,” a service name, or a price immediately after the hero.
+
+### 8.4 Evidence pages
+
+Cases are organized by the reality the client faced, not by service purchased. Every case separates:
+
+- what was observed;
+- what evidence established;
+- what remained uncertain;
+- what decision changed;
+- what SE Ocean did and did not own;
+- verified outcome, client-reported change, and professional interpretation.
+
+### 8.5 Service pages
+
+Every service page must state:
+
+- the situation it can responsibly hold;
+- the decision at risk;
+- the work being commissioned;
+- required inputs and participants;
+- process and duration;
+- named deliverables;
+- the decision the work enables;
+- what it cannot establish;
+- fee or price corridor;
+- stop and referral conditions.
+
+### 8.6 Apply experience
+
+The form begins with:
+
+- What is happening now?
+- What decision are you considering?
+- What have you already tried?
+- What makes the issue consequential now?
+
+Service choice is not required. Preserve backward mapping for legacy `interest` values and existing inquiry records. Analytics must never receive free-text problem context or PII.
+
+## 9. Product-led marketing system
+
+For SE Ocean, product-led does not mean self-serve professional services. It means the buyer experiences useful judgment before a sales conversation.
+
+### 9.1 Activation moment
+
+The buyer is activated when they can:
+
+1. name the problem more precisely than before;
+2. distinguish a visible symptom from at least one plausible system tension;
+3. identify one conclusion that is not yet supported;
+4. identify the next evidence or decision worth pursuing.
+
+A service-page view, assessment completion, or inquiry submission is not activation by itself.
+
+### 9.2 Product-led surfaces
+
+- **Problem Naming Tool** — helps a leader translate a lived situation into observable statements without diagnosing;
+- **What this may mean / what this does not prove** — reusable content and assessment pattern;
+- **Evidence Checklists** — what to inspect before changing people, structure, workflow, technology, or AI;
+- **One-Problem Brief** — printable or shareable preparation tool for internal alignment;
+- **Anonymized System Maps** — show how SE Ocean reads authority, work, handoffs, exceptions, and human load;
+- **Decision Gate Articles** — clarify what must be true before a consequential intervention;
+- **Small MD/COO Roundtables** — one real scenario, no public disclosure requirement, no pitch-led format;
+- **Partner Referral Briefs** — explain when SE Ocean should enter before a specialist implementation;
+- **Assessment Results** — provide an evidence plan and relevant problem page before any commercial CTA.
+
+### 9.3 Customer journey
+
+| Stage | Buyer question | Experience | Responsible next action |
 | --- | --- | --- | --- |
-| Recognition | Is this more complex than it appears? | Insight, problem page, LinkedIn, referral | Explore the pattern |
-| Self-read | Where might decision risk sit? | Decision Risk Self-Assessment | View checklist |
-| Safe start | What should we hypothesize or inspect next? | Problem First Read | Start with one problem |
-| Evidence | Where does the problem actually sit? | System Diagnostic | Investigate the relevant system |
-| Design | What should change, and how? | System Architecture | Design the intervention |
-| Carry-through | Is implementation preserving intent? | Implementation Stewardship | Review the milestone |
-| Independence | Can the client hold the logic? | Handover and 30/90-day review | Stop, refer, or advisory |
+| Recognition | “Is this what I am living through?” | Lived language, problem page, referral, insight | Explore the pattern |
+| Containment | “Can this be examined without blame or exposure?” | Humane framing and explicit uncertainty | Continue privately or share a bounded brief |
+| Judgment | “Can SE Ocean see distinctions that matter?” | Competing hypotheses, evidence labels, system maps | Test an evidence question |
+| Orientation | “What should I not decide too quickly?” | Checklist, Decision Gate article, assessment | Prepare one problem |
+| Safe start | “What exactly would I buy first?” | Problem First Read contract | Commission one bounded read |
+| Evidence | “Where does the problem actually sit?” | System Diagnostic | Investigate the relevant system |
+| Design | “What should change, and how?” | System Architecture | Design the justified intervention |
+| Carry-through | “Is implementation preserving intent?” | Implementation Stewardship | Review a milestone |
+| Independence | “Can we hold this logic ourselves?” | Handover and 30/90-day review | Stop, refer, or advisory |
 
-Public product-led surfaces are the self-assessment, problem checklists, Decision Gate articles, anonymized system maps, bounded case evidence, “what this may be / what this does not yet prove” content, MD/COO roundtables, and partner referral briefs.
+## 10. Content and distribution
 
-## 8. Operating rhythm
+### 10.1 Core content formats
 
-- one or two problem-led insights per week;
+- **Things leaders say when…** — language from lived organizational moments;
+- **What this may mean / what it does not prove** — disciplined interpretation;
+- **Before you replace / restructure / automate…** — decision-gate guidance;
+- **The invisible work holding this together** — human-load and workaround patterns;
+- **One problem, several plausible explanations** — judgment without false certainty;
+- **How a good design gets rewritten during implementation** — stewardship evidence;
+- **System map notes** — anonymized reading of decisions, authority, workflow, and exceptions.
+
+Content must show depth through the quality of attention and distinction, not through difficult terminology.
+
+### 10.2 Operating rhythm
+
+- one or two problem-language insights per week;
 - one bilingual anchor article per month;
-- eight personalized target-account outreaches per week;
+- eight personalized target-account outreaches per week, using an observed problem hypothesis rather than a service pitch;
 - three partner conversations per week;
 - one small decision roundtable every six weeks;
-- use First Read patterns and permissioned case evidence as the primary content source;
-- do not use paid ads before service comprehension and First Read delivery pass validation.
+- First Read patterns and permissioned case evidence as the primary content source;
+- no paid ads before recognition, service comprehension, and First Read delivery pass validation.
 
-## 9. Validation
+## 11. Experience and visual direction
 
-Run three paid Problem First Read pilots across at least two problem types. All three clients must explain what became clearer; at least two must distinguish the work from generic consultation; every note must separate evidence, hypotheses, unknowns, and recommendation; no note may make an unsupported root-cause claim; delivery time must fit the price.
+The visual system must support the psychological movement from unspoken experience to shared clarity.
 
-Run an unassisted comprehension test with five target buyers. At least four must identify the right start, understand that First Read is not a full diagnosis, and recognize SE Ocean's deeper capability. No more than one may classify the practice as HR consulting, generic business consulting, or coaching.
+- Use editorial pacing, human-scale typography, and meaningful quiet rather than repeated dark heroes and equal-weight card grids.
+- Let lived statements occupy space without turning them into dramatic testimonials.
+- Show connections, tension, handoffs, and exceptions through restrained system diagrams.
+- Use progressive disclosure: recognition first, analytical depth second, commercial detail third.
+- Preserve the existing “quiet institutional” character: calm, exact, spacious, and substantial.
+- Introduce warmth through language, rhythm, materials, and humane observation—not decorative friendliness.
+- Avoid stock-office imagery, staged vulnerability, generic transformation graphics, and motion that makes complexity feel theatrical.
+- Maintain accessibility, legibility, performance, and reduced-motion behavior.
 
-## 10. Measurement and privacy
+The site should feel like a composed room in which a difficult problem can be laid out carefully—not a consulting catalogue and not a therapy space.
+
+## 12. Language system
+
+### 12.1 Thai
+
+- Lead with natural Thai and retain English only for exact service names or terms whose precision would be lost.
+- Prefer concrete language: อำนาจตัดสินใจ, ขั้นตอนการทำงาน, จุดส่งต่องาน, ข้อยกเว้น, ภาระที่คนแบกไว้, ขอบเขตงาน, การนำไปใช้จริง.
+- Do not stack Thai and English synonyms to sound expert.
+- Use short lived statements for recognition and fuller prose for interpretation.
+- Preserve uncertainty explicitly: “อาจ,” “ยังไม่ยืนยัน,” “ต้องตรวจ,” and “ยังสรุปไม่ได้.”
+
+### 12.2 English
+
+- Write for regional decision owners, not for an academic systems audience.
+- Prefer concrete organizational reality over abstract consulting nouns.
+- Preserve the same evidence limits and emotional dignity as Thai.
+- Do not flatten the Thai insight into generic phrases such as “unlock performance” or “drive transformation.”
+
+### 12.3 Restricted language
+
+Avoid leading with: transformation, clarity, optimization, alignment, holistic, end-to-end, tailored solutions, unlock potential, future-ready, or general “complexity” claims without an observable situation.
+
+## 13. Validation plan
+
+### 13.1 Problem-language interviews
+
+Test the eight problem families with at least five target buyers before full website implementation.
+
+Pass criteria:
+
+- at least 4 of 5 find one lived statement that closely matches something they have experienced;
+- at least 4 of 5 can explain what problem SE Ocean helps with without repeating an internal category;
+- at least 4 of 5 say the language is precise without feeling invasive or accusatory;
+- no participant feels pressured to disclose confidential information;
+- observed buyer language is recorded and used to revise the canonical problem library.
+
+### 13.2 Narrative comprehension test
+
+Test homepage and one problem-page prototype without explanation.
+
+- within 5–10 seconds, at least 4 of 5 understand that the page begins from an organizational reality rather than a service;
+- at least 4 of 5 recognize that SE Ocean can handle work deeper than advice;
+- at least 4 of 5 can identify the responsible next action;
+- no more than 1 of 5 classifies SE Ocean as HR consulting, generic business consulting, coaching, or a technology implementer;
+- no service name or price appears above the fold.
+
+### 13.3 Commercial comprehension test
+
+After the recognition journey, at least 4 of 5 target buyers must correctly explain:
+
+- what they would commission first;
+- what information they must provide;
+- what SE Ocean would do;
+- what written or designed output they receive;
+- what the work cannot prove;
+- how and when deeper work becomes relevant.
+
+### 13.4 Paid First Read pilots
+
+Run three paid pilots across at least two problem types. All three clients must explain what became clearer; at least two must distinguish the work from generic consultation; every note must separate evidence, hypotheses, unknowns, and recommendation; no note may make an unsupported root-cause claim; delivery time must fit the price.
+
+If a test fails, revise language, pre-read, scope, or price. Do not make the work shallower to improve comprehension.
+
+## 14. Measurement
 
 Primary outcome:
 
-> Clients can start with an understandable scope and choose responsible depth without being sold more work than necessary.
+> **A buyer can name the problem more precisely, feel understood without being manipulated, identify the responsible next evidence or decision, and understand exactly what they would commission if help is needed.**
 
-Measure service comprehension, assessment-to-First-Read rate, First Read completion and satisfaction, evidence/hypothesis separation, client-reported clarity, next-outcome distribution, time to responsible next decision, qualified pipeline, collected revenue, case permission, and referral rate.
+Measure:
 
-Inquiry data must accept `decision_state` and `problem_context` without requiring a service choice. Preserve legacy interests and records through backward mapping. Analytics must never receive free-text context or PII. Analytics remain deferred under TDR-024 until a separate decision gate is approved.
+- recognition rate: target buyers who find a lived statement that matches;
+- problem-language adoption: buyers who reuse the language accurately in their own explanation;
+- judgment comprehension: buyers who distinguish “may mean” from “does not prove”;
+- orientation completion: users who reach an evidence question, checklist, or One-Problem Brief;
+- commercial comprehension after recognition;
+- assessment-to-First-Read rate, without treating higher conversion as automatically better;
+- First Read completion, client-reported clarity, and evidence/hypothesis separation;
+- stop, self-handle, referral, diagnostic, architecture, and no-change distribution;
+- time from first contact to a responsible next decision;
+- qualified pipeline, collected revenue, case permission, and referral rate;
+- emotional safety: participants reporting pressure, exposure, accusation, or manipulative urgency.
 
-## 11. Acceptance
+The guardrail is that recognition and conversion may not increase by overstating certainty, urgency, or intimacy.
 
-- entry is easy because scope, fee, duration, and output are clear—not because the work is shallow;
-- the homepage shows depth from First Read through Stewardship;
-- every service states what it can answer, cannot answer, and evidence required;
-- deeper work opens from a decision gate, never an automatic upsell;
-- Thai and English carry the same promise without requiring literal translation;
-- legacy routes, pricing, metadata, sitemap, hreflang, schema, `llms.txt`, `ai.txt`, and knowledge registry point to the new architecture;
-- seed validation, typecheck, build, and smoke tests pass before deployment;
+## 15. Implementation roadmap
+
+### Now — validate the narrative foundation
+
+1. Establish a dedicated **Problem Language & Human Judgment Architecture** workstream covering:
+   - private truths the buyer may not say directly;
+   - sentences heard in meetings;
+   - responsibilities people carry without authority to name or resolve them;
+   - fears beneath replacing people, systems, or structure;
+   - language that reflects reality without assigning blame;
+   - what SE Ocean is willing and able to hold with the client;
+   - what must not yet be concluded;
+   - the transition from emotional recognition to commercial clarity;
+   - the purchase contract of every service.
+2. Build the eight problem-language records with lived statements, hypotheses, non-claims, evidence questions, and decisions at risk.
+3. Interview five target buyers and revise the language from what they actually say.
+4. Write the homepage and one problem-page copy skeleton in Thai and English.
+5. Prototype three visual interpretations of the same narrative before selecting a direction.
+6. Test recognition, judgment, emotional safety, and commercial comprehension.
+
+### Next — rebuild the public experience
+
+1. Migrate primary IA to What’s Happening, Evidence, How We Work, Insights, About, and Bring One Messy Problem.
+2. Implement the homepage, problem hub, first three problem pages, evidence model, and revised Apply flow.
+3. Rewrite service pages using the situation-plus-commission contract.
+4. Update navigation, redirects, canonical URLs, sitemap, hreflang, schema, `llms.txt`, `ai.txt`, search, and knowledge registry.
+5. Preserve inquiry records, old references, backward mappings, and unrelated user article changes.
+
+### Later — expand from evidence
+
+1. Publish remaining problem families only after language validation.
+2. Add the Problem Naming Tool, One-Problem Brief, and problem-specific assessments.
+3. Build bilingual case evidence by problem family.
+4. Begin paid distribution only after organic recognition and First Read delivery pass validation.
+5. Review market language, service comprehension, and problem taxonomy every 90 days.
+
+This sequence deliberately delays a full visual rebuild until the problem language is credible. A beautiful implementation of the wrong narrative would be expensive rework.
+
+## 16. Full acceptance criteria
+
+- A target buyer can answer “What difficult problem can SE Ocean help with?” from the opening experience.
+- The website gives language to lived reality without claiming to know the reader personally.
+- Recognition is followed by judgment and orientation before a commercial CTA.
+- No service name, category, or price dominates above the homepage fold.
+- The homepage demonstrates depth through Architecture and Stewardship without becoming a service catalogue.
+- Every problem page distinguishes observation, plausible explanation, evidence, and non-proof.
+- Every service states the situation it can hold and the concrete work being commissioned.
+- Scope, inputs, participants, duration, deliverables, price, evidence limits, and stopping point are explicit.
+- Deeper work opens through a decision gate, never an automatic upsell.
+- Thai and English carry the same judgment without literal translation.
+- Cases do not claim outcomes beyond evidence or reveal client vulnerability.
+- Apply begins with problem and decision state; service choice is optional.
+- Legacy routes, pricing, metadata, records, and machine-readable surfaces migrate without loss.
+- Seed validation, typecheck, build, smoke tests, and browser QA pass before deployment.
 - Apply, admin, storage, and notification flows remain operational after migration.
+
+## Decisions made
+
+- Public communication begins with the difficult reality SE Ocean can help name, not the service it sells.
+- Human judgment is the primary trust mechanism; proof supports it but does not replace it.
+- The trust sequence is Recognition → Emotional Containment → Judgment → Orientation → Concrete Commercial Contract.
+- Vulnerability may be named with dignity, but never used as emotional leverage.
+- The service family, scopes, prices, evidence gates, and standalone entry remain approved.
+- Services become the answer to “what am I commissioning?” after the buyer recognizes the problem.
+- Product-led activation is a better problem definition and next evidence decision, not a form completion.
+- The public IA becomes problem-led; services move downstream under How We Work and search-accessible routes.
+- Full visual redesign begins after problem-language and narrative validation.
+
+## Assumptions to validate
+
+- [Assumption] MDs, COOs, and decision owners will recognize the eight initial problem families as more useful than service or category language.
+- [Assumption] Buyers will interpret humane recognition as evidence of judgment rather than as coaching or therapy when uncertainty and boundaries are explicit.
+- [Assumption] Problem First Read at THB 25,000 / USD 750 remains commercially viable after the richer preparation and writing standard is tested.
+- [Assumption] Singapore and distributed regional buyers respond to the English language architecture without requiring a different category anchor.
+- [Assumption] A problem-led IA will improve qualified understanding even if it reduces immediate service-page clicks.
+
+## Recommended next step
+
+Create the **page-by-page Message Architecture and Copy Skeleton** for the homepage, What’s Happening hub, one canonical problem page, How We Work, and Problem First Read. Validate that package with five target buyers before implementing the full visual rebuild.
+
+STATUS: DONE

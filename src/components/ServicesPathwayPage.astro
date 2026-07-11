@@ -1,150 +1,98 @@
 ---
 import Base from "../layouts/Base.astro";
-import {
-	coreServicePathway,
-	publicPositioning,
-	servicePath,
-	servicePathway,
-	type ServiceLang,
-} from "../data/service-pathway";
+import { coreServicePathway, getService, servicePath, type ServiceLang } from "../data/service-pathway";
 
 interface Props { lang?: ServiceLang }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
-const advisory = servicePathway.find((service) => service.kind === "advisory")!;
+const advisory = getService("strategic-decisions")!;
 ---
 
 <Base
 	lang={lang}
-	title={th ? "บริการของ SE Ocean" : "Services"}
-	description={publicPositioning.lede[lang]}
+	title={th ? "งานที่ว่าจ้างได้จาก SE Ocean" : "Work you can commission from SE Ocean"}
+	description={th ? "ขอบเขต สิ่งส่งมอบ ระยะเวลา ราคา และจุดจบของงานแต่ละระดับ โดยลงลึกเมื่อหลักฐานรองรับเท่านั้น" : "Scope, outputs, duration, price, and stopping point for each depth of SE Ocean work."}
 >
-	<section class="pathway-hero section">
-		<div class="container pathway-hero__grid">
-			<div>
-				<p class="eyebrow">{publicPositioning.identity[lang]}</p>
-				<h1>{publicPositioning.headline[lang]}</h1>
-				<p class="hero-lede">{publicPositioning.lede[lang]}</p>
-				<div class="hero-actions">
-					<a class="btn btn-primary btn-lg" href={`${prefix}/services/problem-first-read`}>{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"} →</a>
-					<a class="btn btn-secondary btn-lg" href={`${prefix}/decision-risk-self-assessment`}>{th ? "ทำแบบประเมินก่อน" : "Take the self-assessment"}</a>
-				</div>
-			</div>
-			<aside class="principle-card">
-				<span>{th ? "หลักการของ service" : "Service principle"}</span>
-				<strong>{publicPositioning.principle[lang]}</strong>
-				<p>{th ? "ลูกค้าเริ่มด้วยขอบเขตที่เข้าใจได้ แล้วค่อยลงลึกเมื่อหลักฐานและความซับซ้อนของระบบเรียกร้อง ไม่ใช่เพราะ funnel บังคับ" : "Begin with a legible commitment. Deepen only when evidence and system complexity require it, never because a funnel demands it."}</p>
-			</aside>
+	<section class="work-hero">
+		<div class="container work-hero__grid">
+			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{th ? "งานที่คุณว่าจ้างได้จริง" : "Work you can actually commission"}</p><h1>{th ? "เมื่อเข้าใจเบื้องต้นแล้วว่าสิ่งใดกำลังเกิดขึ้น คุณควรรู้ทันทีว่ากำลังซื้ออะไร" : "Once the situation is recognizable, you should know exactly what you are buying."}</h1></div>
+			<aside><p>{th ? "ทุกระดับเป็นงาน standalone" : "Every depth stands alone."}</p><strong>{th ? "งานถัดไปเกิดขึ้นเมื่อหลักฐานรองรับ ไม่ใช่เพราะเส้นทางนี้ต้องพาไปให้สุด" : "Later work opens when the evidence supports it—not because the pathway must continue."}</strong></aside>
 		</div>
 	</section>
 
-	<section class="orientation section">
-		<div class="container orientation__grid">
-			<header>
-				<p class="eyebrow">{th ? "ไม่ต้องเลือก service ให้ถูกก่อน" : "No service diagnosis required"}</p>
-				<h2>{th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start from what is happening now."}</h2>
-			</header>
-			<ul>
-				{(th
-					? ["ปัญหาเดิมกลับมา", "ทีมทำงานมากขึ้นแต่ไม่คืบหน้า", "ทุก decision กลับมาที่ผู้นำ", "กำลังเปลี่ยนคนหรือ restructure", "กำลังซื้อระบบหรือใช้ AI", "หลายฝ่ายอธิบายปัญหาคนละแบบ", "มีแบบแล้วแต่กลัว implementation ทำให้ผิดเจตนา"]
-					: ["The same problem keeps returning", "The team is busier but progress is not improving", "Every decision returns to leadership", "People or structure are about to change", "Software or AI is about to be introduced", "Different teams explain the problem differently", "A good design may drift during implementation"]
-				).map((item) => <li>{item}</li>)}
-			</ul>
+	<section class="contract-rules section">
+		<div class="container contract-rules__grid">
+			<header><p class="eyebrow">{th ? "Commercial clarity" : "Commercial clarity"}</p><h2>{th ? "ขอบเขตที่ชัดไม่ทำให้งานตื้น มันทำให้ความซับซ้อนถูกถือไว้อย่างรับผิดชอบ" : "A clear boundary does not make the work shallow. It makes complexity holdable."}</h2></header>
+			<ul><li>{th ? "รู้ว่าต้องเปิดข้อมูลและให้ใครเข้าร่วม" : "Know what information and participation are required."}</li><li>{th ? "รู้ว่าจะได้รับเอกสาร แบบ หรือการตัดสินใจอะไร" : "Know which note, design, or decision artifact you receive."}</li><li>{th ? "รู้ว่างานตอบอะไรไม่ได้และจบเมื่อใด" : "Know what the work cannot establish and when it stops."}</li><li>{th ? "รู้ราคา ก่อนตัดสินใจลงลึก" : "Know the price before committing to greater depth."}</li></ul>
 		</div>
 	</section>
 
-	<section class="depth-path section">
+	<section class="commission-list section">
 		<div class="container">
-			<header class="section-head">
-				<p class="eyebrow">{th ? "ระดับความลึก" : "Depth pathway"}</p>
-				<h2>{th ? "หนึ่งแกนงานที่ลึกขึ้นตามหลักฐาน" : "One body of work that deepens with the evidence."}</h2>
-				<p>{th ? "นี่ไม่ใช่ mandatory funnel ลูกค้าที่มีหลักฐานหรือแบบที่น่าเชื่อถือแล้วสามารถเริ่มจากระดับที่เหมาะสมได้" : "This is not a mandatory funnel. Organizations with credible evidence or an existing design can begin at the responsible depth."}</p>
-			</header>
-			<ol class="pathway-list">
-				{coreServicePathway.map((service, index) => (
-					<li>
-						<a href={servicePath(service.slug, lang)}>
-							<div class="pathway-index"><span>{service.level}</span>{index < coreServicePathway.length - 1 && <i aria-hidden="true"></i>}</div>
-							<div class="pathway-copy">
-								<p class="eyebrow">{service.name[lang]}{th && ` · ${service.thaiName}`}</p>
-								<h3>{service.headline[lang]}</h3>
-								<p>{service.short[lang]}</p>
-							</div>
-							<aside>
-								<span>{th ? "ระยะเวลา" : "Duration"}</span><strong>{service.duration[lang]}</strong>
-								<span>{th ? "สัญญาณงบประมาณ" : "Budget signal"}</span><strong>{service.price[lang]}</strong>
-								<b>{th ? "ดูรายละเอียด" : "View the work"} →</b>
-							</aside>
-						</a>
-					</li>
+			<header class="section-head"><p class="eyebrow">{th ? "หนึ่งแกนงาน หลายระดับความลึก" : "One body of work, several depths"}</p><h2>{th ? "เริ่มให้แคบ แล้วลงลึกเท่าที่ระบบจริงต้องการ" : "Begin narrowly. Go only as deep as the real system requires."}</h2></header>
+			<div class="commission-list__items">
+				{coreServicePathway.map((service) => (
+					<a href={servicePath(service.slug, lang)}>
+						<span>{service.level}</span>
+						<div class="commission-list__situation"><small>{th ? "สถานการณ์ที่งานนี้ช่วยถือ" : "The situation this work can hold"}</small><blockquote>“{service.feltSituation[lang]}”</blockquote></div>
+						<div class="commission-list__contract"><small>{service.name[lang]}</small><h3>{service.commission[lang]}</h3><p>{service.duration[lang]} · {service.price[lang]}</p></div>
+						<b aria-hidden="true">↗</b>
+					</a>
 				))}
-			</ol>
-		</div>
-	</section>
-
-	<section class="advisory-band section">
-		<div class="container advisory-band__grid">
-			<div>
-				<p class="eyebrow">{th ? "ทางคู่ขนาน" : "Parallel path"}</p>
-				<h2>{advisory.name[lang]}</h2>
-				<p>{advisory.lede[lang]}</p>
-			</div>
-			<div>
-				<strong>{advisory.decisionState[lang]}</strong>
-				<a href={servicePath(advisory.slug, lang)}>{th ? "ดูขอบเขต Advisory" : "Review the advisory boundary"} →</a>
 			</div>
 		</div>
 	</section>
 
-	<section class="boundary-band section">
-		<div class="container boundary-band__grid">
-			<div>
-				<p class="eyebrow">{th ? "ความลึกโดยไม่ขายเกิน" : "Depth without forced progression"}</p>
-				<h2>{th ? "การหยุด ส่งต่อ หรือไม่เปลี่ยนอะไร อาจเป็นผลลัพธ์ที่ถูกต้อง" : "Stopping, referring, or changing nothing can be the right result."}</h2>
-			</div>
-			<div>
-				<p>{th ? "ทุกระดับต้องระบุสิ่งที่ตอบได้ สิ่งที่ยังตอบไม่ได้ และจุดหยุด งานถัดไปเกิดจาก decision gate ใหม่ ไม่ใช่เพราะงานก่อนหน้าจบ" : "Every level states what it can answer, what remains unknown, and where it should stop. Later work requires a new decision justification, not sales momentum."}</p>
-				<a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=problem-first-read`}>{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"} →</a>
-			</div>
+	<section class="advisory section">
+		<div class="container advisory__grid">
+			<div><p class="eyebrow">{th ? "ทางคู่ขนาน" : "Parallel path"}</p><h2>{advisory.name[lang]}</h2><blockquote>“{advisory.feltSituation[lang]}”</blockquote></div>
+			<div><p>{advisory.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? "ดูขอบเขต Advisory" : "Review the advisory commission"} →</a></div>
 		</div>
+	</section>
+
+	<section class="stop-logic section">
+		<div class="container stop-logic__grid"><div><p class="eyebrow">{th ? "เส้นทางนี้ไม่ใช่ funnel บังคับ" : "This is not a mandatory funnel"}</p><h2>{th ? "หยุด จัดการเอง หรือส่งต่อ เป็นผลลัพธ์ที่ถูกต้องได้" : "Stop, self-handle, or refer can be the correct result."}</h2></div><div><p>{th ? "SE Ocean ไม่ได้วัดความสำเร็จจากการพาลูกค้าไปสู่งานที่ใหญ่ที่สุด แต่วัดจากการที่ลูกค้าตัดสินใจลงลึกเท่าที่มีเหตุผลรองรับ" : "SE Ocean does not measure success by moving a client into the largest engagement. Success is choosing only the depth that the evidence can justify."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง" : "Bring one messy problem"} →</a></div></div>
 	</section>
 </Base>
 
 <style>
-	.pathway-hero { background: var(--topography-depth); color: var(--topography-mist); }
-	.pathway-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: end; }
-	.pathway-hero h1 { max-width: 15ch; color: inherit; font-size: clamp(2.8rem, 6vw, 5.7rem); line-height: .98; text-wrap: balance; }
-	.pathway-hero .eyebrow { color: var(--accent-amber-on-dark); }
-	.hero-lede { max-width: 52rem; margin-top: 1.5rem; color: color-mix(in srgb, var(--topography-mist) 76%, transparent); font-size: 1.12rem; line-height: 1.75; }
-	.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-	.principle-card { display: grid; gap: .8rem; border-left: 1px solid color-mix(in srgb, var(--topography-mist) 32%, transparent); padding-left: 1.25rem; }
-	.principle-card span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-	.principle-card strong { color: inherit; font-size: 1.45rem; line-height: 1.3; }
-	.principle-card p { margin: 0; color: color-mix(in srgb, var(--topography-mist) 70%, transparent); line-height: 1.65; }
-	.orientation { border-bottom: 1px solid var(--line); background: var(--paper-2); }
-	.orientation__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 5rem); }
-	.orientation h2, .section-head h2, .advisory-band h2, .boundary-band h2 { max-width: 18ch; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; }
-	.orientation ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
-	.orientation li { border: 1px solid var(--line); background: var(--paper); padding: 1rem; color: var(--ink-2); line-height: 1.5; }
-	.section-head { max-width: 58rem; margin-bottom: 2.5rem; }
-	.section-head p:last-child { max-width: 48rem; margin-top: 1rem; color: var(--ink-2); line-height: 1.7; }
-	.pathway-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink-2); }
-	.pathway-list a { display: grid; grid-template-columns: 4rem minmax(0, 1fr) minmax(15rem, .42fr); gap: clamp(1rem, 3vw, 2.5rem); padding: 1.5rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-	.pathway-index { display: grid; grid-template-rows: auto 1fr; justify-items: center; color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; }
-	.pathway-index i { width: 1px; height: 100%; margin-top: .75rem; background: var(--line); }
-	.pathway-copy h3 { max-width: 27ch; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
-	.pathway-copy > p:last-child { max-width: 50rem; margin-top: .6rem; color: var(--ink-2); line-height: 1.65; }
-	.pathway-list aside { display: grid; grid-template-columns: 1fr; align-content: start; gap: .35rem; }
-	.pathway-list aside span { color: var(--ink-3); font-family: var(--font-mono); font-size: .64rem; text-transform: uppercase; }
-	.pathway-list aside strong { margin-bottom: .45rem; color: var(--accent-indigo-deep); font-size: .88rem; line-height: 1.45; }
-	.pathway-list aside b { margin-top: .6rem; color: var(--ink-1); font-size: .8rem; }
-	.advisory-band { border-block: 1px solid var(--line); background: var(--paper-2); }
-	.advisory-band__grid, .boundary-band__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 6rem); align-items: end; }
-	.advisory-band p:not(.eyebrow), .boundary-band p { max-width: 45rem; margin-top: 1rem; color: var(--ink-2); line-height: 1.7; }
-	.advisory-band__grid > div:last-child { display: grid; gap: 1.5rem; border-left: 1px solid var(--line); padding-left: 1.25rem; }
-	.advisory-band a { color: var(--accent-indigo-deep); font-weight: 600; }
-	.boundary-band__grid > div:last-child { display: grid; gap: 1.5rem; justify-items: start; }
-	@media (max-width: 900px) { .pathway-hero__grid, .orientation__grid, .advisory-band__grid, .boundary-band__grid { grid-template-columns: 1fr; } .pathway-list a { grid-template-columns: 2.5rem 1fr; } .pathway-list aside { grid-column: 2; } }
-	@media (max-width: 620px) { .orientation ul { grid-template-columns: 1fr; } .pathway-list a { grid-template-columns: 1fr; } .pathway-index { display: block; } .pathway-list aside { grid-column: 1; } }
+	.work-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
+	.work-hero__grid { display: grid; min-height: min(76svh, 49rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: 3rem 4.5rem; }
+	.work-hero a { display: inline-block; margin-bottom: clamp(4rem, 10vw, 8rem); color: rgba(243,246,243,.68); font-size: .82rem; text-decoration: none; }
+	.work-hero .eyebrow { color: #b8cbc8; }
+	.work-hero h1 { max-width: 19ch; color: #f3f6f3; font-size: clamp(2.7rem, 5.6vw, 5.2rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
+	.work-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
+	.work-hero aside p { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.work-hero aside strong { display: block; margin-top: .8rem; color: rgba(243,246,243,.72); font-weight: 400; line-height: 1.75; }
+	.contract-rules__grid, .advisory__grid, .stop-logic__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.contract-rules h2, .section-head h2, .advisory h2, .stop-logic h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.contract-rules ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.contract-rules li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+	.commission-list { border-block: 1px solid var(--line); background: var(--paper-2); }
+	.section-head { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; }
+	.commission-list__items { border-top: 1px solid var(--line); }
+	.commission-list__items > a { display: grid; grid-template-columns: 2.5rem minmax(13rem, .8fr) minmax(15rem, 1.2fr) 1.5rem; gap: clamp(1rem, 3vw, 2rem); padding: 1.4rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+	.commission-list__items > a > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.commission-list__items small { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
+	.commission-list__situation blockquote { margin: .6rem 0 0; color: var(--ink-1); font-size: 1rem; line-height: 1.65; }
+	.commission-list__contract h3 { margin-top: .6rem; font-size: 1rem; font-weight: 400; line-height: 1.65; }
+	.commission-list__contract p { margin-top: .7rem; color: var(--ink-2); font-size: .82rem; }
+	.commission-list__items b { color: var(--accent-indigo); font-weight: 400; }
+	.commission-list__items a:hover h3 { color: var(--accent-indigo-deep); }
+	.advisory { padding-block: clamp(6rem, 10vw, 9rem); }
+	.advisory blockquote { margin: 1.5rem 0 0; color: var(--ink-2); font-size: 1.15rem; line-height: 1.7; }
+	.advisory__grid > div:last-child > p, .stop-logic__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
+	.advisory dl { margin: 1.6rem 0 0; border-top: 1px solid var(--line); }
+	.advisory dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+	.advisory dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
+	.advisory dd { margin: 0; }
+	.advisory a { display: inline-block; margin-top: 1.2rem; color: var(--accent-indigo-deep); text-decoration: none; }
+	.stop-logic { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.stop-logic h2 { color: var(--ink-on-dark); }
+	.stop-logic .eyebrow { color: var(--accent-amber-on-dark); }
+	.stop-logic__grid > div:last-child > p { color: var(--ink-on-dark-soft); }
+	.stop-logic .btn { margin-top: 1.5rem; border-color: #fff; background: #fff; color: #102329; }
+	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .commission-list__items > a { grid-template-columns: 2rem 1fr; } .commission-list__contract { grid-column: 2; } .commission-list__items b { display: none; } }
+	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .work-hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); } }
 </style>

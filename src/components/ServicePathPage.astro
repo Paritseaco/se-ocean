@@ -1,12 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import {
-	coreServicePathway,
-	publicPositioning,
-	servicePath,
-	type ServiceLang,
-	type ServicePathwayItem,
-} from "../data/service-pathway";
+import { coreServicePathway, servicePath, type ServiceLang, type ServicePathwayItem } from "../data/service-pathway";
 
 interface Props { lang?: ServiceLang; service: ServicePathwayItem }
 const { lang = "en", service } = Astro.props;
@@ -16,175 +10,101 @@ const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
 	name: service.name[lang],
-	description: service.short[lang],
+	description: service.commission[lang],
 	provider: { "@type": "Organization", name: "SE Ocean", url: "https://seocean.co.th" },
 	areaServed: "Worldwide",
 };
 ---
 
-<Base lang={lang} title={service.name[lang]} description={service.short[lang]} structuredData={structuredData}>
-	<section class="service-hero section">
-		<div class="container service-hero__grid">
-			<div>
-				<p class="eyebrow">{service.kind === "advisory" ? (th ? "ทางคู่ขนาน" : "Parallel path") : `${th ? "ระดับ" : "Level"} ${service.level}`}</p>
-				<h1>{service.name[lang]}</h1>
-				{th && <p class="thai-name">{service.thaiName}</p>}
-				<h2>{service.headline[lang]}</h2>
-				<p class="service-lede">{service.lede[lang]}</p>
-			</div>
-			<aside class="signal-card">
-				<span>{th ? "Decision state" : "Decision state"}</span>
-				<strong>{service.decisionState[lang]}</strong>
-				<dl>
-					<div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div>
-					<div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div>
-				</dl>
-			</aside>
+<Base lang={lang} title={service.name[lang]} description={service.commission[lang]} structuredData={structuredData}>
+	<section class="situation-hero">
+		<div class="container situation-hero__grid">
+			<div><a href={`${prefix}/services`}>← {th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</a><p class="eyebrow">{th ? "สถานการณ์ที่เราช่วยถือและทำความเข้าใจ" : "The situation we can help hold and understand"}</p><h1>“{service.feltSituation[lang]}”</h1><p class="situation-hero__note">{th ? "ประโยคนี้เป็นพื้นที่เริ่มต้น ไม่ใช่การสรุปแทนคุณ เราจะยังไม่ถือว่าปัญหาอยู่ตรงไหนจนกว่าหลักฐานจะรองรับ" : "This is a place to begin, not a conclusion made for you. We do not decide where the problem sits until the evidence supports it."}</p></div>
+			<aside><span>{th ? "สถานะการตัดสินใจ" : "Decision state"}</span><strong>{service.decisionState[lang]}</strong></aside>
 		</div>
 	</section>
 
-	{service.kind !== "advisory" && (
-		<nav class="depth-nav" aria-label={th ? "ระดับงาน" : "Service depth"}>
-			<div class="container">
-				{coreServicePathway.map((item) => (
-					<a class:list={{ active: item.slug === service.slug }} href={servicePath(item.slug, lang)}><span>{item.level}</span>{item.name[lang]}</a>
-				))}
-			</div>
-		</nav>
-	)}
-
-	<section class="fit-section section">
-		<div class="container fit-grid">
-			<article>
-				<p class="eyebrow">{th ? "เหมาะเมื่อ" : "Use this when"}</p>
-				<h2>{th ? "ขอบเขตนี้ตรงกับสถานการณ์" : "The situation fits this depth."}</h2>
-				<ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul>
-			</article>
-			<article class="fit-no">
-				<p class="eyebrow">{th ? "ไม่เหมาะเมื่อ" : "Not for"}</p>
-				<h2>{th ? "งานนี้ไม่ควรถูกใช้เป็นคำตอบเร็ว" : "This should not become a shortcut."}</h2>
-				<ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul>
-			</article>
+	<section class="commission-intro section">
+		<div class="container commission-intro__grid">
+			<header><p class="eyebrow">{th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning"}</p><h2>{service.name[lang]}</h2>{th && <p class="thai-name">{service.thaiName}</p>}</header>
+			<div><p class="commission-copy">{service.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl></div>
 		</div>
 	</section>
 
-	{service.scopes && (
-		<section class="scope-section section">
-			<div class="container">
-				<header class="section-head"><p class="eyebrow">{th ? "สองขอบเขตใน service เดียว" : "Two scopes, one diagnostic family"}</p><h2>{th ? "เพิ่มความลึกโดยไม่เพิ่มชื่อ service" : "Change the depth without multiplying the catalogue."}</h2></header>
-				<div class="scope-grid">
-					{service.scopes.map((scope) => (
-						<article>
-							<h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p>
-							<dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{scope.participants[lang]}</dd></div>}</dl>
-						</article>
-					))}
-				</div>
-			</div>
-		</section>
-	)}
+	{service.kind !== "advisory" && <nav class="depth-nav" aria-label={th ? "ระดับงาน" : "Service depth"}><div class="container">{coreServicePathway.map((item) => <a class:list={{ active: item.slug === service.slug }} href={servicePath(item.slug, lang)}><span>{item.level}</span>{item.name[lang]}</a>)}</div></nav>}
 
-	<section class="evidence-section section">
-		<div class="container evidence-grid">
-			<div>
-				<p class="eyebrow">{th ? "สิ่งที่ต้องมี" : "Inputs and evidence"}</p>
-				<h2>{th ? "ความลึกเริ่มจากหลักฐาน ไม่ใช่ศัพท์เฉพาะ" : "Depth begins with evidence, not terminology."}</h2>
-				<p>{th ? "SE Ocean แยก observation, evidence, hypothesis, interpretation และ recommendation ตลอดการทำงาน" : "SE Ocean separates observation, evidence, hypothesis, interpretation, and recommendation throughout the work."}</p>
-			</div>
-			<ul>{service.inputs[lang].map((item) => <li>{item}</li>)}</ul>
+	<section class="fit section">
+		<div class="container fit__grid"><article><p class="eyebrow">{th ? "งานนี้มีประโยชน์เมื่อ" : "This work is useful when"}</p><ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul></article><article><p class="eyebrow">{th ? "ไม่ควรใช้เป็นทางลัดเมื่อ" : "This should not become a shortcut when"}</p><ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul></article></div>
+	</section>
+
+	{service.scopes && <section class="scopes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "ขอบเขตใน service เดียว" : "Scopes within one service"}</p><h2>{th ? "เพิ่มความลึกโดยไม่บังคับให้ลูกค้าเรียนรู้ชื่อใหม่" : "Change the depth without multiplying the catalogue."}</h2></header><div class="scopes__grid">{service.scopes.map((scope) => <article><h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{scope.participants[lang]}</dd></div>}</dl></article>)}</div></div></section>}
+
+	<section class="contract-details section">
+		<div class="container contract-details__grid">
+			<article><span>01</span><h2>{th ? "สิ่งที่ต้องเปิดให้ดู" : "What we need access to"}</h2><ul>{service.inputs[lang].map((item) => <li>{item}</li>)}</ul></article>
+			<article><span>02</span><h2>{th ? "สิ่งที่คุณได้รับ" : "What you receive"}</h2><ul>{service.deliverables[lang].map((item) => <li>{item}</li>)}</ul></article>
+			<article><span>03</span><h2>{th ? "สิ่งที่ไม่รวมอยู่ในงาน" : "What the work does not include"}</h2><ul>{service.boundaries[lang].map((item) => <li>{item}</li>)}</ul></article>
 		</div>
 	</section>
 
-	<section class="outputs-section section">
-		<div class="container">
-			<header class="section-head"><p class="eyebrow">{th ? "ผลลัพธ์ที่จับต้องได้" : "Concrete outputs"}</p><h2>{th ? "สิ่งที่ควรมีอยู่เมื่อจบขอบเขตนี้" : "What should exist when this scope ends."}</h2></header>
-			<div class="outputs-grid">{service.deliverables[lang].map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div>
-		</div>
-	</section>
+	{service.specialistApplications && <section class="applications section"><div class="container applications__grid"><header><p class="eyebrow">{th ? "บริบทที่นำงานนี้ไปใช้ได้" : "Specialist applications"}</p><h2>{th ? "AI, workflow, KPI และ governance เป็นบริบทของปัญหา ไม่ใช่เสาหลักที่แยกจากกัน" : "AI, workflow, KPI, and governance are applications of the work—not competing service pillars."}</h2></header><ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul></div></section>}
 
-	{service.specialistApplications && (
-		<section class="specialist-section section">
-			<div class="container specialist-grid">
-				<div><p class="eyebrow">{th ? "Specialist applications" : "Specialist applications"}</p><h2>{th ? "AI, search และ workflow เป็นบริบทของระบบ ไม่ใช่ service ที่แย่งกันนำแบรนด์" : "AI, search, and workflow are system contexts, not competing service pillars."}</h2></div>
-				<ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul>
-			</div>
-		</section>
-	)}
-
-	<section class="boundary-section section">
-		<div class="container boundary-grid">
-			<div>
-				<p class="eyebrow">{th ? "สิ่งที่งานนี้ยังตอบไม่ได้" : "Boundaries"}</p>
-				<h2>{th ? "ความไม่แน่ชัดต้องถูกเขียนไว้ ไม่ใช่ซ่อนไว้" : "Uncertainty should be written down, not hidden."}</h2>
-				<ul>{service.boundaries[lang].map((item) => <li>{item}</li>)}</ul>
-			</div>
-			<aside>
-				<span>{th ? "Stopping point" : "Stopping point"}</span>
-				<strong>{service.stoppingPoint[lang]}</strong>
-				<span>{th ? "การตัดสินใจถัดไป" : "Next decision"}</span>
-				<p>{service.nextDecision[lang]}</p>
-			</aside>
-		</div>
-	</section>
-
-	<section class="next-section section">
-		<div class="container next-grid">
-			<div><p class="eyebrow">{publicPositioning.identity[lang]}</p><h2>{service.slug === "problem-first-read" ? (th ? "เริ่มจากปัญหาที่กำลังเกิดขึ้นจริงหนึ่งเรื่อง" : "Start with one problem that is happening now.") : (th ? "ไม่ต้องเลือก depth ให้ถูกเอง" : "You do not have to diagnose the right depth yourself.")}</h2></div>
-			<div><p>{th ? "เล่าบริบทเท่าที่จำเป็น SE Ocean จะประเมินว่าควรหยุด เริ่มจาก First Read ตรวจลึก ออกแบบ หรือกำกับ implementation" : "Share only the context needed. SE Ocean will assess whether the responsible next step is to stop, begin with a First Read, investigate, design, or steward implementation."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=${service.slug}`}>{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"} →</a></div>
-		</div>
+	<section class="next-decision section">
+		<div class="container next-decision__grid"><div><p class="eyebrow">{th ? "การตัดสินใจที่งานนี้รองรับ" : "The decision this work enables"}</p><h2>{service.nextDecision[lang]}</h2></div><div><p>{th ? "งานถัดไปไม่ถูกหักราคาและไม่เกิดขึ้นอัตโนมัติ แต่ละระดับต้องมีเหตุผลและขอบเขตใหม่ของตัวเอง" : "Later work is not automatically credited or opened. Every additional depth requires its own justification and boundary."}</p><div><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=${service.slug}`}>{th ? "เล่าปัญหาเพื่อประเมินความเหมาะสม" : "Share the problem for fit review"} →</a><a href={`${prefix}/problems`}>{th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"} →</a></div></div></div>
 	</section>
 </Base>
 
 <style>
-	.service-hero { background: var(--topography-depth); color: var(--topography-mist); }
-	.service-hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: end; }
-	.service-hero .eyebrow { color: var(--accent-amber-on-dark); }
-	.service-hero h1 { color: inherit; font-size: clamp(3rem, 7vw, 6rem); line-height: .96; }
-	.thai-name { margin-top: .7rem; color: var(--accent-amber-on-dark); font-size: 1.05rem; }
-	.service-hero h2 { max-width: 24ch; margin-top: 1.5rem; color: inherit; font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.18; }
-	.service-lede { max-width: 50rem; margin-top: 1rem; color: color-mix(in srgb, var(--topography-mist) 76%, transparent); line-height: 1.75; }
-	.signal-card { display: grid; gap: .8rem; border-left: 1px solid color-mix(in srgb, var(--topography-mist) 35%, transparent); padding-left: 1.25rem; }
-	.signal-card > span, .boundary-section aside span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
-	.signal-card > strong { color: inherit; font-size: 1.15rem; line-height: 1.5; }
-	.signal-card dl, .scope-grid dl { display: grid; gap: .75rem; margin: .7rem 0 0; }
-	.signal-card dl div, .scope-grid dl div { display: grid; gap: .2rem; border-top: 1px solid color-mix(in srgb, var(--topography-mist) 20%, transparent); padding-top: .65rem; }
-	.signal-card dt, .scope-grid dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; }
-	.signal-card dd { margin: 0; color: var(--topography-mist); line-height: 1.5; }
-	.depth-nav { position: sticky; top: 0; z-index: 4; overflow-x: auto; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(14px); }
-	.depth-nav .container { display: flex; min-width: max-content; padding-block: .65rem; }
-	.depth-nav a { display: flex; gap: .45rem; align-items: center; padding: .55rem .85rem; color: var(--ink-2); font-size: .78rem; text-decoration: none; }
-	.depth-nav a span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .62rem; }
-	.depth-nav a.active { background: var(--paper-2); color: var(--ink-1); font-weight: 700; }
-	.fit-grid, .evidence-grid, .specialist-grid, .boundary-grid, .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 7vw, 6rem); }
-	.fit-grid article { border-top: 3px solid var(--accent-indigo-deep); padding-top: 1rem; }
-	.fit-grid .fit-no { border-top-color: var(--accent-amber-readable); }
-	.fit-grid h2, .section-head h2, .evidence-grid h2, .specialist-grid h2, .boundary-grid h2, .next-grid h2 { max-width: 21ch; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; }
-	.fit-grid ul, .evidence-grid ul, .specialist-grid ul, .boundary-grid ul { display: grid; gap: .65rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
-	.fit-grid li, .evidence-grid li, .specialist-grid li, .boundary-grid li { position: relative; padding: .8rem 0 .8rem 1.1rem; border-bottom: 1px solid var(--line); color: var(--ink-2); line-height: 1.55; }
-	.fit-grid li::before, .evidence-grid li::before, .specialist-grid li::before, .boundary-grid li::before { content: ""; position: absolute; left: 0; top: 1.25rem; width: .35rem; height: .35rem; border-radius: 50%; background: var(--accent-amber-readable); }
-	.scope-section, .specialist-section { border-block: 1px solid var(--line); background: var(--paper-2); }
-	.section-head { max-width: 60rem; margin-bottom: 2rem; }
-	.scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-	.scope-grid article { border: 1px solid var(--line); background: var(--paper); padding: clamp(1.1rem, 3vw, 1.5rem); }
-	.scope-grid h3 { font-size: 1.45rem; }
-	.scope-grid p { margin-top: .7rem; color: var(--ink-2); line-height: 1.65; }
-	.scope-grid dd { margin: 0; color: var(--accent-indigo-deep); font-weight: 600; }
-	.evidence-section { background: var(--paper); }
-	.evidence-grid > div > p:last-child { max-width: 44rem; margin-top: 1rem; color: var(--ink-2); line-height: 1.7; }
-	.outputs-section { border-top: 1px solid var(--line); }
-	.outputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1px; border: 1px solid var(--line); background: var(--line); }
-	.outputs-grid article { min-height: 9rem; background: var(--paper); padding: 1rem; }
-	.outputs-grid span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .64rem; }
-	.outputs-grid p { margin-top: 1.2rem; color: var(--ink-1); line-height: 1.55; }
-	.boundary-section { background: var(--topography-depth); color: var(--topography-mist); }
-	.boundary-section h2 { color: inherit; }
-	.boundary-section li { border-color: color-mix(in srgb, var(--topography-mist) 20%, transparent); color: color-mix(in srgb, var(--topography-mist) 75%, transparent); }
-	.boundary-section aside { display: grid; gap: .8rem; border-left: 1px solid color-mix(in srgb, var(--topography-mist) 30%, transparent); padding-left: 1.25rem; }
-	.boundary-section aside strong { color: inherit; font-size: 1.2rem; line-height: 1.5; }
-	.boundary-section aside p { margin: 0 0 1rem; color: color-mix(in srgb, var(--topography-mist) 75%, transparent); line-height: 1.65; }
-	.next-grid { align-items: end; }
-	.next-grid > div:last-child { display: grid; gap: 1.5rem; justify-items: start; }
-	.next-grid p { color: var(--ink-2); line-height: 1.7; }
-	@media (max-width: 900px) { .service-hero__grid, .fit-grid, .evidence-grid, .specialist-grid, .boundary-grid, .next-grid { grid-template-columns: 1fr; } }
-	@media (max-width: 680px) { .scope-grid { grid-template-columns: 1fr; } }
+	.situation-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
+	.situation-hero__grid { display: grid; min-height: min(74svh, 48rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: 3rem 4.5rem; }
+	.situation-hero a { display: inline-block; margin-bottom: clamp(4rem, 10vw, 8rem); color: rgba(243,246,243,.68); font-size: .82rem; text-decoration: none; }
+	.situation-hero .eyebrow { color: #b8cbc8; }
+	.situation-hero h1 { max-width: 19ch; color: #f3f6f3; font-size: clamp(2.5rem, 5.2vw, 4.8rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
+	.situation-hero__note { max-width: 46rem; margin-top: 1.8rem; color: rgba(243,246,243,.7); line-height: 1.75; }
+	.situation-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
+	.situation-hero aside span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.situation-hero aside strong { display: block; margin-top: .8rem; color: rgba(243,246,243,.74); font-weight: 400; line-height: 1.75; }
+	.commission-intro { padding-block: clamp(6rem, 10vw, 9rem); }
+	.commission-intro__grid, .applications__grid, .next-decision__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.commission-intro h2, .section-head h2, .applications h2, .next-decision h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.thai-name { margin-top: .65rem; color: var(--ink-2); }
+	.commission-copy { color: var(--ink-2); font-size: 1.08rem; line-height: 1.85; }
+	.commission-intro dl { margin: 2rem 0 0; border-top: 1px solid var(--line); }
+	.commission-intro dl div, .scopes dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
+	.commission-intro dt, .scopes dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
+	.commission-intro dd, .scopes dd { margin: 0; color: var(--ink-2); line-height: 1.6; }
+	.depth-nav { position: sticky; z-index: 10; top: var(--header-height); border-block: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); }
+	.depth-nav .container { display: grid; grid-template-columns: repeat(4, 1fr); }
+	.depth-nav a { display: flex; gap: .6rem; padding: .8rem .6rem; border-right: 1px solid var(--line); color: var(--ink-2); font-size: .78rem; text-decoration: none; }
+	.depth-nav a:first-child { border-left: 1px solid var(--line); }
+	.depth-nav a span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .66rem; }
+	.depth-nav a.active { background: var(--paper-2); color: var(--ink-1); }
+	.fit { background: var(--paper-2); }
+	.fit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+	.fit article { background: var(--paper); padding: clamp(1.2rem, 3vw, 2rem); }
+	.fit ul, .contract-details ul, .applications ul { display: grid; gap: .8rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+	.fit li, .contract-details li, .applications li { color: var(--ink-2); line-height: 1.65; }
+	.fit li::before, .contract-details li::before, .applications li::before { content: "—"; margin-right: .55rem; color: var(--accent-amber-readable); }
+	.scopes { border-block: 1px solid var(--line); }
+	.section-head { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; }
+	.scopes__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+	.scopes article { background: var(--paper); padding: 1.3rem; }
+	.scopes h3 { font-size: 1.35rem; }
+	.scopes article > p { margin-top: .75rem; color: var(--ink-2); }
+	.contract-details { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.contract-details__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-on-dark); }
+	.contract-details article { background: var(--paper-dark); padding: 1.3rem; }
+	.contract-details article > span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; }
+	.contract-details h2 { margin-top: .8rem; color: var(--ink-on-dark); font-size: 1.3rem; }
+	.contract-details li { color: var(--ink-on-dark-soft); }
+	.contract-details li::before { color: var(--accent-amber-on-dark); }
+	.applications { padding-block: clamp(6rem, 10vw, 9rem); }
+	.applications ul { margin-top: 0; border-top: 1px solid var(--line); }
+	.applications li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.next-decision { border-top: 1px solid var(--line); background: var(--paper-2); }
+	.next-decision__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
+	.next-decision__grid > div:last-child > div { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1.5rem; }
+	.next-decision__grid > div:last-child > div > a:not(.btn) { color: var(--accent-indigo-deep); text-decoration: none; }
+	@media (max-width: 900px) { .situation-hero__grid, .commission-intro__grid, .section-head, .applications__grid, .next-decision__grid, .fit__grid, .scopes__grid, .contract-details__grid { grid-template-columns: 1fr; } .depth-nav { position: static; } .depth-nav .container { grid-template-columns: 1fr 1fr; } }
+	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .situation-hero h1 { font-size: clamp(2.4rem, 12vw, 3.9rem); } .commission-intro dl div, .scopes dl div { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } }
 </style>
