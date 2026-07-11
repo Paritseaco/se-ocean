@@ -15,6 +15,29 @@
 
 ห้ามสร้าง case study ปลอม ใช้ testimonial จำลอง หรือเขียน synthetic example ให้ดูเหมือนผลงานจริง
 
+## Proof-building protocol เมื่อเริ่มมีงานจริง
+
+ไม่ต้องขอรีวิวตรง ๆ เป็นค่าเริ่มต้น เพราะงานของ SE Ocean อาจเกี่ยวข้องกับความเปราะบางและความลับขององค์กร ให้ใช้ลำดับความไว้วางใจนี้แทน:
+
+1. **Private reference** — ขออนุญาตให้ผู้ซื้อที่ผ่านงานแล้วคุยกับ prospective buyer แบบส่วนตัว โดยไม่เผยแพร่ชื่อหรือปัญหา
+2. **Anonymous artifact** — ขอใช้ decision trace, system-map excerpt หรือหลักการที่เปลี่ยนวิธีทำงาน โดยลบชื่อและรายละเอียดระบุตัวตน
+3. **Client reflection** — ขอคำสะท้อนว่าอะไรชัดขึ้นหรือทำงานได้ดีขึ้น ไม่ขอให้ลูกค้าประกาศว่าเคย “มีปัญหา”
+4. **Attributed testimonial / case study** — ทำเมื่อ client ต้องการเปิดเผยและอนุมัติข้อความอย่างชัดเจน
+5. **Outcome evidence** — เพิ่มตัวเลขหรือการเปลี่ยนแปลงที่ client ยืนยันได้ พร้อมระบุขอบเขตว่าเป็น client-reported, observed หรือ independently verified
+
+บทสนทนาปิดงานควรใช้ถ้อยคำประมาณนี้: “ถ้าปลอดภัยและเป็นประโยชน์ เราอยากบันทึกว่าอะไรชัดขึ้นหรือทำงานได้ดีขึ้น คุณเลือกได้ว่าจะใช้เป็นข้อมูลส่วนตัว ตัวอย่างนิรนาม คำสะท้อนแบบไม่ระบุชื่อ หรือไม่ใช้เลยก็ได้” การให้ proof ต้องแยกจากการส่งมอบและไม่กระทบความสัมพันธ์หรือสิทธิ์ในการหยุดงาน
+
+เมื่อมี client evidence ให้เก็บ consent scope, approved wording, expiry / review date, anonymity level และสิ่งที่ห้ามเปิดเผยไว้ใน proof register แยกจาก public analytics
+
+## Technology adoption product track
+
+เมื่อมี demand จากองค์กรที่นำ AI หรือเครื่องมือใหม่เข้ามาใช้ ให้พัฒนาเป็นสองรูปแบบภายใต้ positioning เดิม:
+
+- **Human-Centered Technology Adoption Kit** — template / framework แบบซื้อครั้งเดียวสำหรับ role-impact mapping, use-case / non-use-case, human-AI responsibility, workflow experiment และ review log
+- **Applied Adoption Lab** — training + working session กับ workflow จริงขององค์กร มี 30-day experiment และ human review rules ไม่ใช่คอร์สเครื่องมือทั่วไปหรือการบังคับใช้
+
+เกณฑ์ก่อนสร้างเป็น product เต็มรูปแบบคือมี authority artifact ที่อธิบาย method ได้ชัด มีขอบเขตความรับผิดชอบ และพบ pattern ซ้ำจากงานหรือบทสนทนาหลายบริบท โดยไม่ต้องเปิดเผยตัวตนขององค์กร
+
 ## สิ่งที่พร้อมแล้วใน product surface
 
 - Problem Language library 8 รูปแบบ

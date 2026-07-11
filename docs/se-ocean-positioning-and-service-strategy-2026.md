@@ -361,7 +361,7 @@ Context-dependent outputs include decision rights, authority model, roles, workf
 - three-month minimum only when continuity is necessary;
 - necessity reviewed every 90 days.
 
-### 7.7 Entry, exit, and expansion rules
+### 7.8 Entry, exit, and expansion rules
 
 1. The client starts from a problem or decision state, not a required service choice.
 2. Each engagement is standalone with explicit inputs, outputs, evidence limits, and stopping point.
@@ -371,6 +371,35 @@ Context-dependent outputs include decision rights, authority model, roles, workf
 6. Diagnostic and architecture work may decline when evidence access, an accountable owner, or an honest decision context is absent.
 
 AI, automation, search, discovery, KPI, performance, governance, operating-model, and workflow questions are applications inside System Diagnostic or System Architecture. They are not competing primary pillars. **Reality Mapping** may remain an internal diagnostic method name but is not a public service prerequisite. Founder Pattern, personal decisions, and Hybrid Coaching remain outside the primary SE Ocean journey.
+
+### 7.7 Technology adoption and human adaptation applications
+
+Technology adoption is a future growth lane inside the same decision-and-operating-systems practice. It is not “AI implementation” or generic training. The problem SE Ocean addresses is what happens when an organization introduces a tool to improve performance, but the people, roles, decision rights, workflow, and expectations around the tool have not changed together.
+
+Typical signals:
+
+- people resist because the tool changes the meaning of competent work or threatens role identity;
+- a tool is purchased but no one has defined when it should be used, by whom, with what human review;
+- leaders respond to resistance with mandates, while employees create workarounds or quiet non-use;
+- the organization expects productivity gains without redesigning responsibility, learning time, escalation, or quality standards;
+- AI is asked to replace judgment where the real need is to improve human judgment and reduce avoidable load.
+
+The method is **human-centered adoption design**:
+
+1. read the existing work, authority, incentives, human load, and decision consequences;
+2. identify where the technology changes the work rather than merely speeding it up;
+3. define use cases, non-use cases, human review boundaries, and role transitions;
+4. co-design a small operating experiment with the people who carry the work;
+5. observe actual use, workarounds, quality, trust, and decision effects;
+6. revise the operating agreement, training, governance, and implementation sequence.
+
+Two future product formats may be offered without changing the core positioning:
+
+**Human-Centered Technology Adoption Kit** — a reusable, paid self-serve framework containing adoption diagnostic prompts, role-impact map, use-case / non-use-case canvas, human-AI responsibility matrix, workflow experiment sheet, review checklist, and implementation decision log. It is a method product, not a promise of diagnosis. It must be clearly labelled as a general framework and never imply that a template has read the buyer's organization.
+
+**Applied Adoption Lab** — a bounded training and working session for a real tool and existing workflow. Participants bring one live adoption problem. The work includes role and workflow mapping, use-case decisions, practice with the tool, human review rules, resistance / learning signals, and a 30-day operating experiment. It is not a generic “AI training” course, a motivation session, or a mandate to use a tool. It can be delivered by SE Ocean with an internal owner or technical specialist responsible for delivery.
+
+These formats remain specialist applications until repeated demand, delivery quality, and the method's boundaries are established. They may be sold as self-serve or training products, but the decision to move into diagnostic, architecture, or stewardship remains evidence-led.
 
 ## 8. Website narrative and information architecture
 
@@ -414,6 +443,22 @@ Cases are organized by the reality the client faced, not by service purchased. E
 - what decision changed;
 - what SE Ocean did and did not own;
 - verified outcome, client-reported change, and professional interpretation.
+
+### 8.4.1 Proof architecture for a confidential practice
+
+SE Ocean should build proof gradually without asking a client to publicly confess weakness. Proof is an optional permission layer after useful work, not a condition of receiving help.
+
+**Stage 0 — authority before clients:** signed essays, annotated patterns, decision-gate notes, synthetic system maps, and public reasoning. These show the lens and must not be presented as client evidence.
+
+**Stage 1 — private proof:** permission to use a client as a confidential reference, a private referral, or a short learning debrief shared only with a qualified buyer. This is often the most appropriate first proof for sensitive work.
+
+**Stage 2 — artifact-led proof:** a client-approved decision trace, system map excerpt, implementation principle, or “what changed in how we decide” note with the organization and identifying details removed. The emphasis is on the work and decision, not on exposing the original problem.
+
+**Stage 3 — attributed proof:** an optional client quote, named testimonial, or co-authored case study when the client actively wants attribution. Ask for a reflection on the value of the work, not a confession of failure.
+
+**Stage 4 — outcome proof:** verified or client-reported changes in decision quality, adoption, cycle time, handoff reliability, human load, or implementation integrity, with the measurement boundary stated clearly.
+
+The request should happen as a separate, low-pressure close-out conversation: “Would it be useful and safe for us to document what became clearer or more workable? You can choose private reference, anonymous artifact, attributed quote, or nothing.” Never make publication a condition of delivery, and never ask for a positive review before the client has had time to observe the change.
 
 ### 8.5 Service pages
 
@@ -503,8 +548,9 @@ Content must show depth through the quality of attention and distinction, not th
 - eight personalized target-account outreaches per week, using an observed problem hypothesis rather than a service pitch;
 - three partner conversations per week;
 - one small decision roundtable every six weeks;
-- First Read patterns and permissioned case evidence as the primary content source;
-- no paid ads before recognition, service comprehension, and First Read delivery pass validation.
+- authority artifacts as the always-on content source;
+- permissioned client evidence as it becomes available, without replacing the authority layer;
+- no paid ads before recognition, service comprehension, and First Read delivery are operationally stable.
 
 ## 11. Experience and visual direction
 
@@ -601,6 +647,7 @@ Measure:
 - stop, self-handle, referral, diagnostic, architecture, and no-change distribution;
 - time from first contact to a responsible next decision;
 - qualified pipeline, collected revenue, case permission, and referral rate;
+- proof progression: private reference, anonymous artifact, attributed quote, and outcome evidence (tracked separately, never forced);
 - emotional safety: participants reporting pressure, exposure, accusation, or manipulative urgency.
 
 The guardrail is that recognition and conversion may not increase by overstating certainty, urgency, or intimacy.
