@@ -199,6 +199,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "partner-referral-brief",
+		path: "/partners/referral-brief",
+		thPath: "/th/partners/referral-brief",
+		title: "Partner Referral Brief — SE Ocean",
+		description: "When and how advisors, specialists, and implementation teams can introduce SE Ocean without exposing client vulnerability or pre-diagnosing the problem.",
+		priority: .74,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "technology-adoption",
 		path: "/technology-adoption",
 		thPath: "/th/technology-adoption",

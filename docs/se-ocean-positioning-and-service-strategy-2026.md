@@ -554,6 +554,8 @@ Content must show depth through the quality of attention and distinction, not th
 - permissioned client evidence as it becomes available, without replacing the authority layer;
 - no paid ads before recognition, service comprehension, and First Read delivery are operationally stable.
 
+Implementation status (12 July 2026): the bilingual Partner Referral Brief is now a public, printable distribution asset. It gives advisors, specialists, and implementation teams permission-safe introduction language, referral and non-referral criteria, and a non-automatic handoff into the existing problem-led journey.
+
 ## 11. Experience and visual direction
 
 The visual system must support the psychological movement from unspoken experience to shared clarity.

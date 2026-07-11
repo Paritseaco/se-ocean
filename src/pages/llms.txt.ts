@@ -56,6 +56,7 @@ ${pages}
 
 Additional authority pages:
 - Authority and proof: ${SITE_URL}/authority
+- Partner referral brief: ${SITE_URL}/partners/referral-brief
 - Human-centered technology adoption: ${SITE_URL}/technology-adoption
 - Technology Adoption Kit: ${SITE_URL}/technology-adoption/kit
 - Applied Adoption Lab: ${SITE_URL}/technology-adoption/lab

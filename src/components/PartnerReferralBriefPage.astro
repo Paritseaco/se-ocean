@@ -1,0 +1,148 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props { lang?: "en" | "th" }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+
+const copy = th ? {
+	title: "เมื่อคุณเห็นว่าลูกค้ากำลังจะลงมือกับปัญหาที่ยังอธิบายไม่ตรงกัน",
+	lede: "SE Ocean ควรถูกแนะนำเข้ามาก่อนการเปลี่ยนคน โครงสร้าง workflow หรือเทคโนโลยี เมื่อความเสี่ยงไม่ได้อยู่ที่การลงมืออย่างเดียว แต่อยู่ที่การยังอ่านปัญหาไม่แม่นพอ",
+	aside: "สำหรับที่ปรึกษา ผู้เชี่ยวชาญ และทีม implementation ที่เห็นว่าลูกค้าต้องการการอ่านปัญหาและขอบเขตการตัดสินใจที่เป็นอิสระ ก่อนเริ่มสร้างหรือเปลี่ยนระบบ",
+	sentences: [
+		"ทุกฝ่ายพูดมีเหตุผล แต่เรายังไม่รู้ว่าปัญหาจริงอยู่ตรงไหน",
+		"เรากำลังจะเปลี่ยนคนหรือ restructure แต่ยังมีบางอย่างที่อธิบายไม่ลงตัว",
+		"เครื่องมือพร้อมแล้ว แต่ไม่มีใครกำหนดว่าใครใช้ ตอนไหน และใครยังต้องรับผิดชอบ",
+		"แบบที่อนุมัติดี แต่ฉันกลัวว่า implementation จะค่อย ๆ เปลี่ยนเจตนาเดิม",
+		"เรามอบหมายงานแล้ว แต่เรื่องที่คลุมเครือทุกเรื่องยังกลับมาที่ผู้นำ",
+		"ทีม specialist พร้อมสร้าง แต่ brief ยังรวมคำอธิบายหลายแบบที่ขัดกันอยู่",
+	],
+	referWhen: [
+		"ปัญหาข้ามคน งาน อำนาจ ข้อมูล หรือเทคโนโลยีมากกว่าหนึ่งด้าน",
+		"การตัดสินใจมี consequence สูง และการแก้ผิดจุดจะสร้างต้นทุนหรือความเสียหายต่อเนื่อง",
+		"งานของคุณต้องอาศัย problem definition, decision rights หรือ implementation boundary ที่ชัดขึ้น",
+		"ลูกค้าต้องการสายตาอิสระ แต่ยังคงถืออำนาจตัดสินใจและทีมลงมือของตนเอง",
+	],
+	notWhen: [
+		"ต้องการให้ยืนยันทางแก้ที่ตัดสินใจไว้แล้ว",
+		"ต้องการหาคนหรือทีมที่ควรถูกกล่าวโทษ",
+		"ต้องการคอร์สทั่วไป ผู้รับเหมาลงมือ หรือ outsourced operator",
+		"ไม่สามารถเปิดหลักฐานหรือการเข้าถึงที่จำเป็นต่อขอบเขตงานได้",
+	],
+	intro: "ฉันคิดว่า SE Ocean อาจช่วยอ่านปัญหานี้ก่อนที่ทีมจะตัดสินใจลงมือเพิ่มเติม ทั้งสองฝ่ายอนุญาตให้ฉันเชื่อมต่อกันแล้ว บริบทที่เปิดเผยได้ตอนนี้คือ: [หนึ่งถึงสองประโยคที่ตกลงกัน] การคุยครั้งแรกมีไว้เพื่อดูว่า SE Ocean เหมาะหรือไม่ และก้าวถัดไปที่รับผิดชอบคืออะไร ไม่ใช่ข้อผูกมัดว่าจะต้องว่าจ้างหรือได้รับ proposal",
+	steps: [
+		["ส่งต่อเท่าที่ได้รับอนุญาต", "ไม่ต้องสรุปแทนลูกค้าหรือส่งข้อมูลลับ เริ่มจากสิ่งที่กำลังเกิดขึ้นและการตัดสินใจที่ใกล้เข้ามา"],
+		["SE Ocean ตรวจ fit และขอบเขต", "เราจะบอกว่าสิ่งใดช่วยได้ สิ่งใดยังไม่ควรสรุป และต้องมีหลักฐานหรือผู้เกี่ยวข้องใดก่อนเริ่ม"],
+		["เลือกก้าวที่รับผิดชอบ", "ผลอาจเป็นหยุด จัดการเอง ส่งต่อ เริ่ม Problem First Read หรือเริ่มงานลึกกว่าเมื่อมีหลักฐานพร้อมอยู่แล้ว"],
+	],
+} : {
+	title: "When a client is about to act on a problem no one can yet explain together",
+	lede: "Introduce SE Ocean before changing people, structure, workflow, or technology when the risk is not delivery alone, but acting on an insufficient reading of the problem.",
+	aside: "For advisors, specialists, and implementation teams who can see that a client needs an independent problem read and clearer decision boundaries before building or changing the system.",
+	sentences: [
+		"Every function has a reasonable explanation, but we still do not know where the problem sits.",
+		"We are about to replace people or restructure, but something in the explanation does not hold together.",
+		"The tool is ready, but no one has defined who uses it, when, or who remains accountable.",
+		"The approved design is sound, but implementation may slowly rewrite its intent.",
+		"Work has been delegated, but every ambiguous exception still returns to leadership.",
+		"The specialist team is ready to build, but the brief still contains competing explanations.",
+	],
+	referWhen: [
+		"The problem crosses people, work, authority, information, or technology boundaries.",
+		"The decision has material consequences and solving the wrong part would create continuing cost or damage.",
+		"Your work depends on a clearer problem definition, decision rights, or implementation boundary.",
+		"The client wants an independent reading while retaining executive authority and its own delivery team.",
+	],
+	notWhen: [
+		"The client wants validation for a solution already chosen.",
+		"The request is to identify a person or team to blame.",
+		"The need is generic training, technical delivery, or an outsourced operator.",
+		"Necessary evidence or access cannot be made available within the agreed scope.",
+	],
+	intro: "I think SE Ocean may help read this problem before the team commits to further action. Both sides have agreed to this introduction. The context we have permission to share is: [one or two agreed sentences]. The first conversation is to determine fit and the responsible next step; it is not a commitment to engage or a request for an automatic proposal.",
+	steps: [
+		["Share only what is permitted", "Do not diagnose for the client or forward confidential material. Begin with what is happening and the decision approaching."],
+		["SE Ocean checks fit and boundaries", "We state what we can help with, what cannot yet be concluded, and which evidence or participation would be necessary."],
+		["Choose the responsible next step", "The result may be to stop, self-handle, refer elsewhere, begin a Problem First Read, or start deeper when credible evidence already exists."],
+	],
+};
+---
+
+<Base lang={lang} title={th ? "คู่มือแนะนำงานให้ SE Ocean" : "Partner Referral Brief"} description={copy.lede}>
+	<section class="referral-hero section">
+		<div class="container referral-hero__grid">
+			<div><p class="eyebrow">Partner Referral Brief</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p></div>
+			<aside><span>01</span><p>{copy.aside}</p><button class="print-button" type="button" data-print>{th ? "พิมพ์ / บันทึก PDF" : "Print / save PDF"}</button></aside>
+		</div>
+	</section>
+
+	<section class="recognition section">
+		<div class="container recognition__grid">
+			<header><p class="eyebrow">{th ? "ประโยคที่ควรหยุดฟัง" : "Sentences worth pausing on"}</p><h2>{th ? "ลูกค้าไม่จำเป็นต้องพูดชื่อ service ถูก แต่สถานการณ์เหล่านี้อาจบอกว่าควรชะลอการลงมือ" : "The client does not need the right service language. These situations may signal that action should pause."}</h2></header>
+			<div class="sentence-list">{copy.sentences.map((sentence, index) => <blockquote><span>{String(index + 1).padStart(2, "0")}</span><p>“{sentence}”</p></blockquote>)}</div>
+		</div>
+	</section>
+
+	<section class="fit section">
+		<div class="container fit__grid">
+			<article><p class="eyebrow">{th ? "ควรแนะนำเมื่อ" : "Refer when"}</p><h2>{th ? "การอ่านปัญหาให้แม่น จะช่วยให้งานของทุกฝ่ายรับผิดชอบขึ้น" : "A more accurate problem read would make everyone’s work more responsible."}</h2><ul>{copy.referWhen.map((item) => <li>{item}</li>)}</ul></article>
+			<article class="fit__not"><p class="eyebrow">{th ? "ยังไม่ควรแนะนำเมื่อ" : "Do not refer when"}</p><h2>{th ? "สิ่งที่ต้องการไม่ตรงกับ authority และขอบเขตของ SE Ocean" : "The request conflicts with SE Ocean’s authority and boundaries."}</h2><ul>{copy.notWhen.map((item) => <li>{item}</li>)}</ul></article>
+		</div>
+	</section>
+
+	<section class="intro-template section">
+		<div class="container intro-template__grid">
+			<header><p class="eyebrow">{th ? "ข้อความแนะนำตัวอย่าง" : "A permission-safe introduction"}</p><h2>{th ? "เชื่อมต่อกันโดยไม่เล่าปัญหาแทนลูกค้า" : "Make the connection without narrating the client’s problem for them."}</h2></header>
+			<div><blockquote>{copy.intro}</blockquote><p>{th ? "ส่งต่อเฉพาะข้อความที่ทุกฝ่ายอนุญาตแล้ว ลูกค้าสามารถแก้ เพิ่ม หรือลบบริบทก่อนส่งได้เสมอ" : "Share only wording every party has permitted. The client may revise, add, or remove context before the introduction is sent."}</p></div>
+		</div>
+	</section>
+
+	<section class="next-step section">
+		<div class="container"><header><p class="eyebrow">{th ? "หลังการแนะนำ" : "After the introduction"}</p><h2>{th ? "ไม่มี automatic proposal และไม่มีการบังคับให้เดินต่อ" : "No automatic proposal and no forced progression."}</h2></header><ol>{copy.steps.map(([title, body], index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><div class="next-step__actions"><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "ส่งบริบทหนึ่งเรื่อง" : "Share one problem context"} →</a><a href={`${prefix}/services/problem-first-read`}>{th ? "ดู Problem First Read" : "Review Problem First Read"} →</a></div></div>
+	</section>
+</Base>
+
+<script>
+	document.querySelector<HTMLButtonElement>("[data-print]")?.addEventListener("click", () => window.print());
+</script>
+
+<style>
+	.referral-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.referral-hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+	.referral-hero h1 { max-width: 20ch; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.08; letter-spacing: -.04em; }
+	.lede { max-width: 48rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1.08rem; line-height: 1.8; }
+	.referral-hero aside { border-top: 2px solid var(--accent-indigo-deep); padding-top: 1rem; }
+	.referral-hero aside span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
+	.referral-hero aside p { margin-top: 1.5rem; color: var(--ink-2); line-height: 1.75; }
+	.print-button { margin-top: 1.5rem; border: 1px solid var(--ink-1); background: transparent; padding: .7rem 1rem; color: var(--ink-1); cursor: pointer; font: inherit; font-size: .82rem; }
+	.recognition { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+	.recognition__grid { display: grid; grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.28fr); gap: clamp(3rem, 8vw, 7rem); }
+	.recognition h2, .fit h2, .intro-template h2, .next-step h2 { margin-top: .8rem; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.15; }
+	.sentence-list { border-top: 1px solid var(--line); }
+	.sentence-list blockquote { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; margin: 0; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+	.sentence-list span, .next-step li > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.sentence-list p { color: var(--ink-1); font-size: 1.05rem; line-height: 1.65; }
+	.fit { border-bottom: 1px solid var(--line); }
+	.fit__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+	.fit article { border-top: 2px solid var(--accent-indigo-deep); background: var(--paper-pure); padding: clamp(1.5rem, 3vw, 2.25rem); }
+	.fit__not { border-top-color: var(--accent-amber-readable) !important; background: var(--paper-2) !important; }
+	.fit h2 { min-height: 7rem; font-size: clamp(1.55rem, 2.3vw, 2.1rem); }
+	.fit ul { margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.fit li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); line-height: 1.65; }
+	.intro-template { border-bottom: 1px solid var(--line); background: var(--paper-dark); color: var(--ink-on-dark); }
+	.intro-template__grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 8vw, 7rem); }
+	.intro-template .eyebrow { color: var(--accent-amber-on-dark); }
+	.intro-template h2 { color: var(--ink-on-dark); }
+	.intro-template blockquote { margin: 0; border-top: 1px solid var(--accent-amber-on-dark); padding-top: 1.5rem; color: var(--ink-on-dark); font-size: 1.08rem; line-height: 1.8; }
+	.intro-template__grid > div > p { margin-top: 1.5rem; color: var(--ink-on-dark-soft); font-size: .85rem; line-height: 1.7; }
+	.next-step header { display: grid; grid-template-columns: .55fr 1.45fr; gap: 2rem; }
+	.next-step ol { margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.next-step li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+	.next-step h3 { font-size: 1.15rem; font-weight: 500; }
+	.next-step li p { max-width: 52rem; margin-top: .5rem; color: var(--ink-2); line-height: 1.7; }
+	.next-step__actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 2rem; }
+	.next-step__actions > a:not(.btn) { color: var(--accent-indigo-deep); text-decoration: none; }
+	@media (max-width: 800px) { .referral-hero__grid, .recognition__grid, .fit__grid, .intro-template__grid, .next-step header { grid-template-columns: 1fr; } .fit h2 { min-height: 0; } }
+	@media print { .site-header, .site-footer, .print-button, .next-step__actions { display: none !important; } .section { padding-block: 1.5rem !important; } .referral-hero__grid, .recognition__grid, .fit__grid, .intro-template__grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .intro-template { background: #fff; color: #000; } .intro-template h2, .intro-template blockquote, .intro-template__grid > div > p { color: #000; } .fit article, .fit__not { background: #fff !important; } }
+</style>

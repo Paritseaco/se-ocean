@@ -112,6 +112,8 @@ try {
 		["/th/one-problem-brief", ["One-Problem Brief", "เคยลองอะไรมาแล้ว", "กำลังจะตัดสินใจเรื่องใด", "พิมพ์ / บันทึก PDF"]],
 		["/authority", ["Credibility before the case studies", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
 		["/th/authority", ["ความน่าเชื่อถือก่อนมี case study", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
+		["/partners/referral-brief", ["Partner Referral Brief", "Sentences worth pausing on", "Refer when", "A permission-safe introduction", "No automatic proposal"]],
+		["/th/partners/referral-brief", ["Partner Referral Brief", "ประโยคที่ควรหยุดฟัง", "ควรแนะนำเมื่อ", "ข้อความแนะนำตัวอย่าง", "ไม่มี automatic proposal"]],
 		["/blog/before-you-adopt-ai", ["Before You Ask People to Adopt AI", "The tool is not the adoption problem", "review boundary"]],
 		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],
