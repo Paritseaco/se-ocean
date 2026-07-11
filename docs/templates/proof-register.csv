@@ -1,0 +1,2 @@
+proof_id,engagement_ref,client_display_name,permission_level,artifact_or_claim,evidence_label,approved_wording,approved_channels,anonymity_requirements,prohibited_details,consent_record_location,approved_at,review_or_expiry_date,status,owner,notes
+example_001,private_ref,Anonymous,no_public_use,Internal learning only,client_reported,,internal,Remove all identifiers,Do not mention organization or decision,,2026-07-12,2026-10-12,draft,Parit Ritchai,Synthetic example row - replace before use

@@ -401,6 +401,8 @@ Two future product formats may be offered without changing the core positioning:
 
 These formats remain specialist applications until repeated demand, delivery quality, and the method's boundaries are established. They may be sold as self-serve or training products, but the decision to move into diagnostic, architecture, or stewardship remains evidence-led.
 
+Implementation status (12 July 2026): public Kit and Lab contracts are available in Thai and English, a no-storage browser workbook provides the working preview, and inquiry routing preserves the two product intents separately. Checkout remains intentionally deferred until payment, access, versioning, support, and refund rules are commercially approved.
+
 ## 8. Website narrative and information architecture
 
 ### 8.1 Primary navigation

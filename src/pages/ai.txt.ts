@@ -44,6 +44,8 @@ ${concepts}
 - FAQ: ${SITE_URL}/faq
 - Authority and proof: ${SITE_URL}/authority
 - Human-centered technology adoption: ${SITE_URL}/technology-adoption
+- Technology Adoption Kit: ${SITE_URL}/technology-adoption/kit
+- Applied Adoption Lab: ${SITE_URL}/technology-adoption/lab
 
 [Service pathway]
 ${workFormats}
@@ -55,6 +57,7 @@ ${workFormats}
 - Strategic Decision Advisory is a parallel path for a defined consequential decision.
 - AI, automation, search, discovery, KPI, and governance are specialist applications, not primary service pillars.
 - Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
+- The browser-based working preview stores no answers on SE Ocean systems and is not a diagnosis.
 - Stop, self-handle, and referral can be successful outcomes. Deeper work is never automatic.
 - The first conversion is sharing one-problem context, not buying a package or requesting an automatic proposal.
 - Application: ${registry.contact.apply}

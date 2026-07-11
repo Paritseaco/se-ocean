@@ -36,6 +36,8 @@
 - **Human-Centered Technology Adoption Kit** — template / framework แบบซื้อครั้งเดียวสำหรับ role-impact mapping, use-case / non-use-case, human-AI responsibility, workflow experiment และ review log
 - **Applied Adoption Lab** — training + working session กับ workflow จริงขององค์กร มี 30-day experiment และ human review rules ไม่ใช่คอร์สเครื่องมือทั่วไปหรือการบังคับใช้
 
+สถานะ implementation: มี public product page แยก Kit / Lab, Working Preview ที่ไม่ส่งคำตอบออกจาก browser, inquiry mapping และ delivery curriculum แล้ว ส่วน checkout/download automation รอ commercial decision เรื่องราคา payment access support versioning และ refund
+
 เกณฑ์ก่อนสร้างเป็น product เต็มรูปแบบคือมี authority artifact ที่อธิบาย method ได้ชัด มีขอบเขตความรับผิดชอบ และพบ pattern ซ้ำจากงานหรือบทสนทนาหลายบริบท โดยไม่ต้องเปิดเผยตัวตนขององค์กร
 
 ## สิ่งที่พร้อมแล้วใน product surface

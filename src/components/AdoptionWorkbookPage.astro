@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const t = th ? {
+	title: "Technology Adoption Working Preview",
+	lede: "ใช้กับเครื่องมือหนึ่งอย่างและ workflow จริงหนึ่งเรื่อง เพื่อทำให้สิ่งที่จะเปลี่ยน บทบาทมนุษย์ และการทดลอง 30 วันชัดขึ้น",
+	privacy: "ข้อมูลทั้งหมดอยู่ใน browser หน้านี้ไม่ส่งหรือบันทึกคำตอบไปยัง SE Ocean",
+	print: "พิมพ์ / บันทึก PDF",
+	reset: "ล้างแบบฟอร์ม",
+	sections: [
+		["01", "Change brief", "เครื่องมือกำลังเข้ามาช่วยงานอะไร และเหตุใดจึงสำคัญตอนนี้", ["เครื่องมือหรือเทคโนโลยี", "workflow ที่จะเปลี่ยน", "ผลที่ต้องการให้ดีขึ้น", "สิ่งที่ไม่ควรเสียไประหว่างเปลี่ยน"]],
+		["02", "Role impact map", "แยกสิ่งที่บทบาทเดิมจะหยุด เริ่ม และยังต้องรับผิดชอบ", ["บทบาทที่ได้รับผล", "งานที่อาจหยุดทำ", "งานหรือ judgment ที่ต้องเพิ่ม", "ความรับผิดชอบที่ยังเป็นของมนุษย์"]],
+		["03", "Use / non-use boundary", "ทำให้การใช้และไม่ใช้มีเหตุผลที่ตรวจสอบได้", ["ใช้เมื่อ", "ไม่ใช้เมื่อ", "ต้องมีคนตรวจเมื่อ", "เงื่อนไขที่ต้องหยุดและ escalate"]],
+		["04", "30-day experiment", "ทดลองให้เล็กพอที่จะเห็นพฤติกรรมจริงก่อนบังคับใช้หรือขยายผล", ["สมมติฐานที่กำลังทดสอบ", "เจ้าของการทดลอง", "สัญญาณคุณภาพและ trust", "วันที่และเงื่อนไขทบทวน"]],
+	],
+	boundary: "นี่เป็น working preview ไม่ใช่ diagnosis และไม่ยืนยันว่าเครื่องมือนี้เหมาะกับองค์กรของคุณ Full Kit เพิ่ม responsibility matrix, decision log, review checklist, worked example และ versioning guide",
+	cta: "ดูขอบเขตของ Full Kit",
+} : {
+	title: "Technology Adoption Working Preview",
+	lede: "Use one tool and one real workflow to clarify what should change, what remains human, and what a responsible 30-day experiment needs to test.",
+	privacy: "Everything stays in your browser. This page does not send or save your answers to SE Ocean.",
+	print: "Print / save PDF",
+	reset: "Reset workbook",
+	sections: [
+		["01", "Change brief", "Name the work the tool is entering and why the change matters now.", ["Tool or technology", "Workflow being changed", "Outcome that should improve", "What must not be lost in the change"]],
+		["02", "Role impact map", "Separate what a role may stop, begin, and remain accountable for.", ["Role affected", "Work that may stop", "Work or judgment that must grow", "Responsibility that remains human"]],
+		["03", "Use / non-use boundary", "Make use and non-use conditions explicit and reviewable.", ["Use when", "Do not use when", "Human review is required when", "Stop and escalate when"]],
+		["04", "30-day experiment", "Keep the experiment small enough to observe real behavior before mandate or scale.", ["Hypothesis being tested", "Experiment owner", "Quality and trust signals", "Review date and decision condition"]],
+	],
+	boundary: "This is a working preview, not a diagnosis or a claim that the tool fits your organization. The Full Kit adds the responsibility matrix, decision log, review checklist, worked example, and versioning guide.",
+	cta: "See the Full Kit boundary",
+};
+---
+<Base lang={lang} title={t.title} description={t.lede} robots="noindex,follow">
+	<section class="workbook-hero section"><div class="container workbook-hero__grid"><div><p class="eyebrow">Human-centered technology adoption</p><h1>{t.title}</h1><p>{t.lede}</p></div><aside><span>{th ? "Private by default" : "Private by default"}</span><p>{t.privacy}</p></aside></div></section>
+	<form class="workbook" data-workbook>
+		<div class="container workbook-actions"><p>{th ? "Working preview · 4 worksheets" : "Working preview · 4 worksheets"}</p><div><button type="button" class="btn btn-secondary" data-print>{t.print}</button><button type="reset" class="text-button">{t.reset}</button></div></div>
+		{t.sections.map(([number, title, description, prompts]) => (
+			<section class="worksheet section"><div class="container worksheet__grid"><header><span>{number}</span><h2>{title}</h2><p>{description}</p></header><div class="worksheet__fields">{(prompts as string[]).map((prompt, index) => <label><span>{String(index + 1).padStart(2, "0")}</span><strong>{prompt}</strong><textarea rows="4" autocomplete="off"></textarea></label>)}</div></div></section>
+		))}
+		<section class="workbook-boundary section"><div class="container workbook-boundary__grid"><p>{t.boundary}</p><a href={`${prefix}/technology-adoption/kit`}>{t.cta} →</a></div></section>
+	</form>
+	<script is:inline>
+		(() => {
+			const form = document.querySelector("[data-workbook]");
+			document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+			form?.addEventListener("reset", () => requestAnimationFrame(() => form.querySelector("textarea")?.focus()));
+		})();
+	</script>
+</Base>
+<style>
+.workbook-hero{border-bottom:1px solid var(--line);background:var(--paper-dark);color:#fff}.workbook-hero__grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(3rem,8vw,7rem);align-items:center}.workbook-hero h1{color:#fff;font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.08}.workbook-hero__grid>div>p:last-child{max-width:46rem;margin-top:1.2rem;color:var(--ink-on-dark-soft);line-height:1.8}.workbook-hero aside{border-top:2px solid var(--accent-amber-on-dark);padding-top:1rem}.workbook-hero aside span{color:var(--accent-amber-on-dark);font-size:.72rem}.workbook-hero aside p{margin-top:1rem;color:var(--ink-on-dark-soft);line-height:1.7}.workbook-actions{display:flex;justify-content:space-between;align-items:center;padding-block:1.25rem;border-bottom:1px solid var(--line)}.workbook-actions p{color:var(--ink-3);font-size:.8rem}.workbook-actions>div{display:flex;gap:1rem;align-items:center}.text-button{border:0;background:transparent;color:var(--ink-2);cursor:pointer;text-decoration:underline}.worksheet{border-bottom:1px solid var(--line)}.worksheet:nth-of-type(even){background:var(--paper-2)}.worksheet__grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(3rem,8vw,7rem)}.worksheet header>span{color:var(--accent-amber-readable);font-family:var(--font-mono);font-size:.72rem}.worksheet h2{margin-top:1rem;font-size:clamp(1.8rem,3vw,2.6rem)}.worksheet header p{margin-top:1rem;color:var(--ink-2);line-height:1.75}.worksheet__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.worksheet__fields label{display:grid;align-content:start;gap:.55rem;padding:1rem;border-top:1px solid var(--accent-indigo-deep);background:color-mix(in srgb,var(--paper-pure) 72%,transparent)}.worksheet__fields label>span{color:var(--accent-amber-readable);font-family:var(--font-mono);font-size:.68rem}.worksheet__fields strong{min-height:3rem;font-size:.92rem;font-weight:500;line-height:1.5}.worksheet textarea{width:100%;resize:vertical;border:1px solid var(--line);border-radius:0;background:#fff;padding:.8rem;color:var(--ink-1);font:inherit;line-height:1.6}.worksheet textarea:focus{outline:2px solid var(--accent-indigo);outline-offset:2px}.workbook-boundary{background:var(--accent-indigo-soft)}.workbook-boundary__grid{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}.workbook-boundary p{max-width:52rem;line-height:1.8}.workbook-boundary a{color:var(--accent-indigo-deep);text-decoration:none}@media(max-width:800px){.workbook-hero__grid,.worksheet__grid,.workbook-boundary__grid{grid-template-columns:1fr}.worksheet__fields{grid-template-columns:1fr}.workbook-actions{align-items:flex-start;gap:1rem;flex-direction:column}.workbook-actions>div{flex-wrap:wrap}}@media print{.site-header,.site-footer,.workbook-actions,.workbook-boundary{display:none!important}.workbook-hero{background:#fff;color:#000}.workbook-hero h1,.workbook-hero__grid>div>p:last-child,.workbook-hero aside p{color:#000}.worksheet{break-inside:avoid;page-break-inside:avoid;padding-block:1.25rem}.worksheet textarea{min-height:7rem}.container{width:100%!important}.section{padding-block:1.5rem!important}}
+</style>
