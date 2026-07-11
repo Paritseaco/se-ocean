@@ -23,6 +23,8 @@ const WORK_FORMAT_BACKWARD_MAP: Record<string, string> = {
 	"ai-workflow-architecture": "system-architecture",
 	"ai-decision-readiness": "system-architecture",
 	"search-discovery-systems": "system-architecture",
+	"technology-adoption-kit": "technology-adoption",
+	"applied-adoption-lab": "technology-adoption",
 	"implementation-stewardship": "implementation-stewardship",
 	"strategic-decisions": "strategic-decisions",
 	"strategic-systems": "strategic-decisions",

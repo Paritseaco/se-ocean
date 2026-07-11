@@ -1,0 +1,61 @@
+---
+import Base from "../layouts/Base.astro";
+import { absoluteUrl } from "../lib/site";
+
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const schema = {
+	"@context": "https://schema.org",
+	"@type": "ItemList",
+	name: th ? "Human-Centered Technology Adoption" : "Human-Centered Technology Adoption",
+	url: absoluteUrl(`${prefix}/technology-adoption`),
+	itemListElement: [
+		{ "@type": "ListItem", position: 1, name: "Human-Centered Technology Adoption Kit", url: absoluteUrl(`${prefix}/technology-adoption#kit`) },
+		{ "@type": "ListItem", position: 2, name: "Applied Adoption Lab", url: absoluteUrl(`${prefix}/technology-adoption#lab`) },
+	],
+};
+const copy = th ? {
+	title: "นำเทคโนโลยีเข้ามา โดยไม่ทำให้คนรู้สึกว่าตัวเองถูกทิ้งไว้ข้างหลัง",
+	lede: "เครื่องมือใหม่ไม่ได้เปลี่ยนแค่วิธีทำงาน มันเปลี่ยนบทบาท ความรับผิดชอบ และความหมายของการทำงานที่คนคุ้นเคย เราช่วยองค์กรออกแบบการเปลี่ยนผ่านให้เทคโนโลยีช่วยมนุษย์ทำงานและตัดสินใจได้ดีขึ้น",
+	cta: "เล่าการเปลี่ยนแปลงที่กำลังเกิดขึ้น",
+	problemTitle: "เมื่อการต่อต้านไม่ใช่ปัญหาของคน",
+	problemBody: "คนอาจไม่ได้ต่อต้านเพราะไม่อยากพัฒนา แต่อาจยังไม่เห็นว่าเครื่องมือนี้เข้ามาอยู่ตรงไหนของงาน ใครยังถือความรับผิดชอบ อะไรต้องตรวจโดยมนุษย์ และบทบาทของเขาจะเปลี่ยนอย่างไร",
+	signals: ["ซื้อเครื่องมือแล้ว แต่ไม่มีใครกำหนดวิธีใช้ในงานจริง", "บังคับใช้แล้ว แต่คนสร้างวิธีเลี่ยงหรือใช้แบบเงียบ ๆ", "ผู้นำคาดหวัง performance แต่ไม่ได้ออกแบบเวลาเรียนรู้และเกณฑ์คุณภาพ", "AI เร่งงานบางส่วน แต่เพิ่มความสับสนเรื่องอำนาจและความรับผิดชอบ"],
+	methodTitle: "เราไม่ได้เริ่มจากเครื่องมือ เราเริ่มจากงานที่คนต้องรับผิดชอบ",
+	method: ["อ่าน workflow, authority, human load และ decision consequence ที่มีอยู่", "กำหนด use case, non-use case และจุดที่ต้องมี human review", "ออกแบบ role transition และ operating agreement ร่วมกับคนที่ทำงานจริง", "ทดลองในขอบเขตเล็ก สังเกต adoption, workaround, quality และ trust แล้วค่อยขยาย"],
+	kitTitle: "Human-Centered Technology Adoption Kit",
+	kitBody: "ชุด template และ framework แบบซื้อครั้งเดียว สำหรับทีมที่ต้องการเริ่มออกแบบเองโดยไม่ต้องจ้างเราในทุกขั้น",
+	kitItems: ["Role-impact map", "Use-case / non-use-case canvas", "Human–AI responsibility matrix", "Workflow experiment sheet", "Review checklist และ implementation decision log"],
+	labTitle: "Applied Adoption Lab",
+	labBody: "training + working session ที่นำเครื่องมือจริงและ workflow จริงเข้ามาทำงานร่วมกัน ไม่ใช่คอร์ส AI ทั่วไปและไม่ใช่การสั่งให้ทุกคนใช้เครื่องมือ",
+	labItems: ["นำปัญหาการนำไปใช้จริงหนึ่งเรื่องเข้ามา", "ทำ role และ workflow mapping", "กำหนด human review rules และขอบเขตความรับผิดชอบ", "วาง 30-day operating experiment พร้อมเกณฑ์ทบทวน"],
+	boundary: "Kit ช่วยให้คุณเริ่มคิดเองได้ ส่วน Lab ช่วยให้ทีมออกแบบและทดลองกับระบบจริง หากปัญหาลึกถึง authority, workflow หรือ operating model เราจะบอกตรง ๆ ว่าควรต่อด้วย Diagnostic หรือ Architecture หรือไม่",
+	}: {
+	title: "Bring technology in without leaving people behind",
+	lede: "New tools change more than workflow. They change roles, responsibility, and what competent work feels like. We help organizations design adoption so technology improves human work and judgment instead of asking people to disappear into the tool.",
+	cta: "Share what is changing",
+	problemTitle: "Resistance is not always a people problem",
+	problemBody: "People may not be resisting progress. They may not yet see where the tool belongs in the work, who still carries accountability, what requires human review, or how their role is expected to change.",
+	signals: ["A tool has been bought, but no one has defined how it belongs in real work.", "Mandates produce quiet workarounds or non-use.", "Leaders expect performance gains without designing learning time or quality standards.", "AI accelerates tasks while making authority and accountability less clear."],
+	methodTitle: "We do not start with the tool. We start with the work people must carry.",
+	method: ["Read the existing workflow, authority, human load, and decision consequences.", "Define use cases, non-use cases, and where human review remains necessary.", "Design role transitions and operating agreements with the people doing the work.", "Run a small experiment, observe adoption, workarounds, quality, and trust, then decide what deserves to scale."],
+	kitTitle: "Human-Centered Technology Adoption Kit",
+	kitBody: "A paid, reusable framework for teams that want to begin the work themselves instead of hiring us for every step.",
+	kitItems: ["Role-impact map", "Use-case / non-use-case canvas", "Human–AI responsibility matrix", "Workflow experiment sheet", "Review checklist and implementation decision log"],
+	labTitle: "Applied Adoption Lab",
+	labBody: "A training and working session built around one real tool and one real workflow. It is not generic AI training and it is not a mandate to use the tool.",
+	labItems: ["Bring one live adoption problem", "Map roles and workflow", "Set human review rules and responsibility boundaries", "Leave with a 30-day operating experiment and review criteria"],
+	boundary: "The Kit helps you begin the thinking yourself. The Lab helps a team design and test the change in its real system. If the issue reaches authority, workflow, or operating-model depth, we will say whether Diagnostic or Architecture is the responsible next step.",
+};
+---
+<Base lang={lang} title={copy.title} description={copy.lede} structuredData={schema}>
+	<section class="adoption-hero section"><div class="container adoption-hero-grid"><div><p class="eyebrow">{th ? "Human-centered technology adoption" : "Human-centered technology adoption"}</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{copy.cta} <span aria-hidden="true">→</span></a></div><aside class="adoption-aside"><span>01</span><p>{th ? "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ judgment ได้ดีขึ้น" : "Technology helps people when the system around it lets them use judgment better."}</p></aside></div></section>
+	<section class="adoption-section section"><div class="container split"><p class="section-number">02</p><div><h2>{copy.problemTitle}</h2><p class="body-copy">{copy.problemBody}</p><ul class="signal-list">{copy.signals.map((signal) => <li>{signal}</li>)}</ul></div></div></section>
+	<section class="adoption-section adoption-section--quiet section"><div class="container split"><p class="section-number">03</p><div><h2>{copy.methodTitle}</h2><ol class="method-list">{copy.method.map((step, i) => <li><span>{String(i + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></div></div></section>
+	<section class="adoption-products section"><div class="container"><div class="section-intro"><p class="eyebrow">{th ? "สองรูปแบบที่เริ่มได้" : "Two ways to begin"}</p><h2>{th ? "เริ่มด้วยกรอบคิด หรือทำงานกับระบบจริง" : "Start with a framework, or work inside the real system"}</h2></div><div class="product-grid"><article id="kit" class="product-card"><p class="section-number">04A</p><h3>{copy.kitTitle}</h3><p>{copy.kitBody}</p><ul>{copy.kitItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/apply?interest=technology-adoption-kit`}>{th ? "สนใจ Kit" : "Ask about the Kit"} <span aria-hidden="true">→</span></a></article><article id="lab" class="product-card product-card--dark"><p class="section-number">04B</p><h3>{copy.labTitle}</h3><p>{copy.labBody}</p><ul>{copy.labItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/apply?interest=applied-adoption-lab`}>{th ? "เล่าบริบทของคุณ" : "Share your context"} <span aria-hidden="true">→</span></a></article></div></div></section>
+	<section class="adoption-boundary section"><div class="container boundary-grid"><p class="eyebrow">{th ? "ขอบเขต" : "Boundary"}</p><p>{copy.boundary}</p></div></section>
+</Base>
+<style>
+.adoption-hero{padding-top:clamp(4.5rem,9vw,8rem);border-bottom:1px solid var(--line)}.adoption-hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(15rem,.65fr);gap:4rem;align-items:end}.adoption-hero h1{max-width:48rem;font-size:clamp(2.6rem,6vw,5.5rem);line-height:1.02;letter-spacing:-.055em}.lede{max-width:46rem;margin-top:1.5rem;color:var(--ink-2);font-size:1.15rem;line-height:1.8}.adoption-hero .btn{margin-top:2rem}.adoption-aside{border-top:1px solid var(--ink-2);padding-top:1rem}.adoption-aside span,.section-number{color:var(--accent-indigo);font-family:var(--font-mono);font-size:.72rem}.adoption-aside p{margin-top:4rem;font-size:1.1rem;line-height:1.6}.adoption-section{border-bottom:1px solid var(--line)}.adoption-section--quiet{background:var(--paper-2)}.split{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.split h2,.section-intro h2{max-width:48rem;font-size:clamp(2rem,4vw,3.25rem);line-height:1.08;letter-spacing:-.035em}.body-copy{max-width:52rem;margin-top:1.25rem;color:var(--ink-2);font-size:1.08rem;line-height:1.8}.signal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:2rem;background:var(--line);border:1px solid var(--line);list-style:none}.signal-list li{padding:1.1rem;background:var(--paper);line-height:1.6}.method-list{display:grid;gap:0;margin-top:1.5rem;padding:0;list-style:none}.method-list li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--line)}.method-list p{line-height:1.65}.adoption-products{background:var(--paper)}.section-intro{max-width:58rem}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.5rem}.product-card{display:flex;min-height:25rem;flex-direction:column;padding:2rem;border:1px solid var(--line);background:var(--paper-2)}.product-card h3{margin-top:3rem;font-size:1.65rem;line-height:1.15}.product-card>p:not(.section-number){margin-top:1rem;color:var(--ink-2);line-height:1.7}.product-card ul{display:grid;gap:.7rem;margin:1.5rem 0 2rem;padding-left:1.1rem;color:var(--ink-2);line-height:1.55}.product-card .text-link{margin-top:auto;color:var(--accent-indigo-deep);font-size:.9rem;text-decoration:none}.product-card--dark{border-color:var(--paper-dark);background:var(--paper-dark);color:var(--ink-on-dark)}.product-card--dark>p:not(.section-number),.product-card--dark ul{color:var(--ink-on-dark-soft)}.product-card--dark .text-link{color:#fff}.adoption-boundary{background:var(--paper-2)}.boundary-grid{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.boundary-grid>p:last-child{max-width:58rem;font-size:1.15rem;line-height:1.8;color:var(--ink-2)}@media(max-width:760px){.adoption-hero-grid,.product-grid{grid-template-columns:1fr}.adoption-aside{margin-top:2rem}.adoption-aside p{margin-top:1.5rem}.split,.boundary-grid{grid-template-columns:1fr;gap:1rem}.signal-list{grid-template-columns:1fr}.product-card{min-height:auto}.product-card h3{margin-top:2rem}}
+</style>

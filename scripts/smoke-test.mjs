@@ -110,6 +110,10 @@ try {
 		["/th/problem-naming-tool", ["เรียกชื่อปัญหาโดยไม่ต้องวินิจฉัย", "ตอนนี้เกิดอะไรขึ้น", "สิ่งที่อาจกำลังสร้างมัน", "ข้อมูลไม่ถูกส่งออกจากหน้านี้"]],
 		["/one-problem-brief", ["One-Problem Brief", "What has already been tried?", "Which decision is approaching?", "Print / save PDF"]],
 		["/th/one-problem-brief", ["One-Problem Brief", "เคยลองอะไรมาแล้ว", "กำลังจะตัดสินใจเรื่องใด", "พิมพ์ / บันทึก PDF"]],
+		["/authority", ["Credibility before the case studies", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
+		["/th/authority", ["ความน่าเชื่อถือก่อนมี case study", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
+		["/technology-adoption", ["Bring technology in without leaving people behind", "Resistance is not always a people problem", "Human-Centered Technology Adoption Kit", "Applied Adoption Lab", "30-day operating experiment"]],
+		["/th/technology-adoption", ["นำเทคโนโลยีเข้ามา โดยไม่ทำให้คนรู้สึกว่าตัวเองถูกทิ้งไว้ข้างหลัง", "เมื่อการต่อต้านไม่ใช่ปัญหาของคน", "Human-Centered Technology Adoption Kit", "Applied Adoption Lab", "30-day operating experiment"]],
 		["/services", ["Once you know what needs examining", "Commissionable work", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
 		["/th/services", ["เมื่อรู้ว่าต้องตรวจอะไรต่อ", "งานที่ว่าจ้างได้", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],
 		["/services/problem-first-read", ["Problem First Read", "USD 750", "90 minutes", "Participants", "3–5 page Problem First Read Note", "Not a full organizational diagnosis", "Stop, proceed internally, refer elsewhere"]],
@@ -198,6 +202,16 @@ try {
 		language: "en",
 	}, 201);
 	await expectPost("/api/inquiries", {
+		name: "Adoption Smoke Test",
+		email: "adoption-smoke@example.com",
+		organization: "SE Ocean QA",
+		country: "TH",
+		interest: "applied-adoption-lab",
+		decision_state: "change-pending",
+		problem_context: "Smoke test technology adoption inquiry for local verification only.",
+		language: "en",
+	}, 201);
+	await expectPost("/api/inquiries", {
 		name: "Assessment Smoke Test",
 		email: "assessment-smoke@example.com",
 		organization: "SE Ocean QA",
@@ -208,7 +222,7 @@ try {
 		language: "en",
 	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 16 redirects, 1 admin redirect, 4 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 16 redirects, 1 admin redirect, 5 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

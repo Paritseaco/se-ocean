@@ -29,6 +29,8 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 - Core promise: ${registry.positioning.corePromise}
 - Public sequence: Felt Recognition -> Agency-preserving Clarity -> Judgment -> Orientation -> Concrete Commercial Contract
 - Recognition language is not diagnosis and must not be used as emotional sales pressure.
+- Early credibility is authority-led: signed essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples may precede client proof.
+- Client proof grows by permission: private reference, anonymous artifact, client reflection, attributed case study, then outcome evidence.
 
 [Core concepts]
 ${concepts}
@@ -40,6 +42,8 @@ ${concepts}
 - Search: ${SITE_URL}/search
 - Case Studies: ${SITE_URL}/case-studies
 - FAQ: ${SITE_URL}/faq
+- Authority and proof: ${SITE_URL}/authority
+- Human-centered technology adoption: ${SITE_URL}/technology-adoption
 
 [Service pathway]
 ${workFormats}
@@ -50,6 +54,7 @@ ${workFormats}
 - System Diagnostic, System Architecture, and Implementation Stewardship deepen only when evidence justifies the next commitment.
 - Strategic Decision Advisory is a parallel path for a defined consequential decision.
 - AI, automation, search, discovery, KPI, and governance are specialist applications, not primary service pillars.
+- Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
 - Stop, self-handle, and referral can be successful outcomes. Deeper work is never automatic.
 - The first conversion is sharing one-problem context, not buying a package or requesting an automatic proposal.
 - Application: ${registry.contact.apply}

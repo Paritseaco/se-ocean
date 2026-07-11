@@ -30,6 +30,8 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 - Use the sequence: felt recognition, agency-preserving clarity, judgment, orientation, then a concrete commercial contract.
 - Recognition language is not diagnosis. It must preserve dignity, uncertainty, and the reader's right to disagree.
 - Credibility comes first from judgment: staying with difficult cross-system reality without collapsing it into an easy answer.
+- Early credibility is founder-led: essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples may precede client proof.
+- Client proof grows by permission from private reference to anonymous artifact, client reflection, attributed case study, and bounded outcome evidence.
 
 ## Core concepts
 ${concepts}
@@ -41,6 +43,7 @@ ${concepts}
 - Problem First Read is a paid standalone first step. It produces hypotheses, evidence gaps, and written direction, not a full diagnosis or root-cause claim.
 - The first conversion is sharing one-problem context so SE Ocean can assess fit and the responsible starting depth.
 - AI, automation, search, discovery, KPI, and governance are specialist applications inside diagnostic or architecture work.
+- Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
 
 ## Public service pathway
 ${workFormats}
@@ -50,6 +53,10 @@ Paritsea and SE Ocean were both founded by Parit Ritchai. Paritsea is an indepen
 
 ## Core pages
 ${pages}
+
+Additional authority pages:
+- Authority and proof: ${SITE_URL}/authority
+- Human-centered technology adoption: ${SITE_URL}/technology-adoption
 
 ## Contact
 - Application: ${registry.contact.apply}
