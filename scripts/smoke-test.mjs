@@ -112,6 +112,8 @@ try {
 		["/th/one-problem-brief", ["One-Problem Brief", "เคยลองอะไรมาแล้ว", "กำลังจะตัดสินใจเรื่องใด", "พิมพ์ / บันทึก PDF"]],
 		["/authority", ["Credibility before the case studies", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
 		["/th/authority", ["ความน่าเชื่อถือก่อนมี case study", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
+		["/blog/before-you-adopt-ai", ["Before You Ask People to Adopt AI", "The tool is not the adoption problem", "review boundary"]],
+		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
 		["/technology-adoption", ["Bring technology in without leaving people behind", "Resistance is not always a people problem", "Human-Centered Technology Adoption Kit", "Applied Adoption Lab", "30-day operating experiment"]],
 		["/th/technology-adoption", ["นำเทคโนโลยีเข้ามา โดยไม่ทำให้คนรู้สึกว่าตัวเองถูกทิ้งไว้ข้างหลัง", "เมื่อการต่อต้านไม่ใช่ปัญหาของคน", "Human-Centered Technology Adoption Kit", "Applied Adoption Lab", "30-day operating experiment"]],
 		["/services", ["Once you know what needs examining", "Commissionable work", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory"]],

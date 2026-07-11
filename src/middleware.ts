@@ -10,7 +10,7 @@ import {
 	startGitHubAdminAuth,
 } from "./lib/github-admin-auth";
 
-const legacyThaiArticleSlugs = new Set(staticArticles.map((article) => article.slug));
+const legacyThaiArticleSlugs = new Set(staticArticles.filter((article) => article.language !== "en").map((article) => article.slug));
 const publicSlashlessPaths = new Set(
 	[
 		...CANONICAL_ROUTES.flatMap((route) => [route.path, route.thPath]),
