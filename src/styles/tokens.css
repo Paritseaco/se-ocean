@@ -4,21 +4,21 @@
    ========================================================== */
 
 :root {
-	/* Systems Atlas ink: graphite with a restrained green undertone. */
-	--ink-1: #18201f;
-	--ink-2: #4d5a58;
-	--ink-3: #75817f;
-	--ink-4: #a8b0ae;
-	--ink-5: #dce1df;
+	/* Quiet field-note palette: warm paper, botanical ink, one rust signal. */
+	--ink-1: #252925;
+	--ink-2: #555b55;
+	--ink-3: #747b74;
+	--ink-4: #a6aca4;
+	--ink-5: #dedfd9;
 	/* Back-compat: legacy CI cyan-ink kept for service-page accents */
 	--ink-cool-1: #0f2340;
 
 	/* Mineral surfaces. Pure white is reserved for form controls. */
-	--paper: #f7f8f6;
-	--paper-2: #eef1ef;
-	--paper-3: #dde3e0;
-	--paper-pure: #ffffff; /* explicit white when needed inside cards */
-	--paper-dark: #16201f;
+	--paper: #f4f1e9;
+	--paper-2: #ebe8df;
+	--paper-3: #deddd3;
+	--paper-pure: #fbfaf6;
+	--paper-dark: #26312c;
 
 	/* ── Paritsea cream surface (Soul Pattern Reading only) ──
 	   Demoted from primary brand surface to a per-context register
@@ -39,9 +39,9 @@
 	--accent-warm-soft: #f0d9cf;
 
 	/* Structural teal for primary actions, labels, and links. */
-	--accent-indigo: #155f68;
-	--accent-indigo-soft: #d9e8e7;
-	--accent-indigo-deep: #10464d;
+	--accent-indigo: #356356;
+	--accent-indigo-soft: #dce6de;
+	--accent-indigo-deep: #274a40;
 
 	/* Quiet Decision Topography */
 	--topography-depth: #0d202b;
@@ -50,10 +50,10 @@
 	--topography-mist: #d8e2ed;
 
 	/* Signal orange, used only for friction points and small markers. */
-	--accent-amber: #d2611f;
-	--accent-amber-readable: #a83f08;
-	--accent-amber-on-dark: #f2dfd2;
-	--accent-amber-soft: #f2dfd2;
+	--accent-amber: #a9583f;
+	--accent-amber-readable: #884531;
+	--accent-amber-on-dark: #e5c5b9;
+	--accent-amber-soft: #ead9d1;
 
 	/* ── Legacy brand — Cyan / Teal ──────────────────────
 	   Kept for per-service-page accents (Diagnosis, Automation, etc.)
@@ -67,8 +67,8 @@
 	--indigo-soft: #e0f4f7;
 
 	/* Mineral hairlines. */
-	--line: #cfd7d4;
-	--line-soft: #e2e7e5;
+	--line: #cbc9bf;
+	--line-soft: #dfddd4;
 	--line-on-dark: rgba(255, 255, 255, 0.12);
 	/* Back-compat: legacy cool line for any v1 component still using it */
 	--line-cool: #e3e8f0;
@@ -85,21 +85,21 @@
 	--gradient-dark: linear-gradient(135deg, #0a1628 0%, #0f2340 100%);
 
 	/* ── Typography ──────────────────────────────────────── */
-	--font-en: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-	--font-th: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
-	--font-serif: "IBM Plex Serif", Georgia, serif;
-	/* Sans-first in both languages; retained alias for older components. */
-	--font-serif-display: var(--font-en);
-	--font-num: "IBM Plex Sans", system-ui, sans-serif;
+	--font-en: "Manrope", system-ui, -apple-system, sans-serif;
+	--font-th: "Anuphan", system-ui, -apple-system, sans-serif;
+	--font-serif: "Newsreader", Georgia, serif;
+	--font-serif-th: "Noto Serif Thai", "Th Sarabun New", serif;
+	--font-serif-display: var(--font-serif);
+	--font-num: "Manrope", system-ui, sans-serif;
 	--font-mono: "IBM Plex Mono", "Fira Code", ui-monospace, monospace;
 	--font-body: var(--font-en);
-	--font-heading: var(--font-en);
+	--font-heading: var(--font-serif);
 
 	/* ── Type Scale (CI spec) ───────────────────────────── */
-	--text-display: 3.25rem;
-	--text-h1:      2.875rem;
-	--text-h2:      2.125rem;
-	--text-h3:      1.625rem;
+	--text-display: 3rem;
+	--text-h1:      2.625rem;
+	--text-h2:      1.875rem;
+	--text-h3:      1.4rem;
 	--text-body-lg: 1.125rem;                       /* 18px */
 	--text-body:    1.0625rem;                      /* 17px */
 	--text-label:   0.875rem;                       /* 14px */
@@ -114,8 +114,8 @@
 
 	/* ── Layout ──────────────────────────────────────────── */
 	--max-prose: 42rem;
-	--max-site: 74rem;
-	--header-height: 76px;
+	--max-site: 78rem;
+	--header-height: 70px;
 
 	/* ── Shadows (CI dramatic hover lift) ────────────────── */
 	--shadow-card: 0 4px 12px rgba(15, 35, 64, 0.06),

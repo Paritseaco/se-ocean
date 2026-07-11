@@ -66,9 +66,9 @@ export const inquiryInterestValues = new Set([
 
 export const applyPageCopy = {
 	en: {
-		title: "Bring one messy problem to SE Ocean",
+		title: "Share what is happening with SE Ocean",
 		description: "Share one organizational problem without choosing a service first. SE Ocean will review the responsible next step.",
-		heroTitle: "You do not need a clean brief. Bring one messy problem.",
+		heroTitle: "Start with what is happening. You do not need to diagnose it first.",
 		heroBody:
 			"Tell us what is happening, what has already been tried, and which decision is approaching. You do not need to decide whether this is people, workflow, technology, structure, or a service category.",
 		afterShare: "What happens after you share",
@@ -98,19 +98,19 @@ export const applyPageCopy = {
 		situationPlaceholder: "Example: We are about to hire a senior operator, but the same delivery problems returned after two previous hires. We are not sure whether this is people, workflow, authority, or something else.",
 		privacyNote:
 			"We use this information only to assess fit and respond. Sharing context is not a purchase, proposal request, or commitment.",
-		submit: "Bring this problem",
+		submit: "Share this context",
 		submitError: "Submission failed. Please try again or contact us by email.",
 	},
 	th: {
-		title: "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง",
+		title: "เล่าสิ่งที่กำลังเกิดขึ้น",
 		description: "เล่าปัญหาองค์กรหนึ่งเรื่องโดยไม่ต้องเลือกบริการก่อน SE Ocean จะประเมินว่าก้าวถัดไปที่รับผิดชอบคืออะไร",
-		heroTitle: "ไม่ต้องเตรียมโจทย์ให้เรียบร้อย นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง",
+		heroTitle: "เริ่มจากสิ่งที่เกิดขึ้น ไม่ต้องวินิจฉัยปัญหามาก่อน",
 		heroBody:
-			"เล่าว่าเกิดอะไรขึ้น เคยลองอะไร และกำลังจะตัดสินใจเรื่องใด คุณยังไม่ต้องสรุปว่าปัญหาอยู่ที่คน ขั้นตอน เทคโนโลยี โครงสร้าง หรือบริการชื่อใด",
-		afterShare: "หลังจากส่งบริบท",
+			"เล่าว่าเกิดอะไรขึ้น เคยลองอะไร และกำลังจะตัดสินใจเรื่องใด ยังไม่ต้องสรุปว่าปัญหาอยู่ที่คน ขั้นตอน เทคโนโลยี หรือโครงสร้าง",
+		afterShare: "หลังจากเราได้รับข้อมูล",
 		nextSteps: [
-			"เราอ่านสถานการณ์ การตัดสินใจที่กำลังเสี่ยง หลักฐานที่มี และผลหากคำอธิบายปัจจุบันผิด",
-			"เราอาจขอข้อมูลเพิ่มเท่าที่จำเป็น ชวนคุย แนะนำผู้เชี่ยวชาญอื่น หรือปฏิเสธงาน",
+			"เราดูว่าสถานการณ์คืออะไร มีหลักฐานแค่ไหน และถ้าคำอธิบายปัจจุบันผิดจะเกิดอะไรขึ้น",
+			"เราอาจขอข้อมูลเพิ่ม ชวนคุย แนะนำผู้เชี่ยวชาญอื่น หรือบอกตรง ๆ ว่าไม่ควรเริ่มงาน",
 			"หากควรเริ่มงาน เราจะอธิบายขอบเขต สิ่งส่งมอบ ราคา ข้อจำกัด และจุดจบก่อนให้คุณตัดสินใจ",
 		],
 		contextPrompts: [
@@ -133,8 +133,8 @@ export const applyPageCopy = {
 		},
 		situationPlaceholder: "ตัวอย่าง: กำลังจะรับหัวหน้าทีมใหม่ แต่ปัญหาการส่งมอบงานเดิมกลับมาหลังเปลี่ยนคนมาแล้วสองรอบ ยังไม่แน่ใจว่าอยู่ที่คน ขั้นตอน อำนาจตัดสินใจ หรือสิ่งอื่น",
 		privacyNote:
-			"เราจะใช้ข้อมูลนี้เพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น การเล่าบริบทไม่ใช่การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด",
-		submit: "ส่งปัญหานี้ให้พิจารณา",
+			"เราใช้ข้อมูลนี้เพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น การส่งข้อมูลไม่ใช่การซื้อบริการหรือข้อผูกมัด",
+		submit: "ส่งบริบทให้เราดู",
 		submitError: "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึงเรา",
 	},
 } as const;

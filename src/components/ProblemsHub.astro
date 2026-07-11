@@ -34,7 +34,7 @@ const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
 		<div class="container problems-hero__grid">
 			<div>
 				<p class="eyebrow">{th ? "สิ่งที่กำลังเกิดขึ้น" : "What’s happening"}</p>
-				<h1>{th ? "บางครั้งทุกคนรู้ว่ามีปัญหา แต่ไม่มีคำอธิบายใดพูดออกมาได้โดยไม่ทำให้ใครบางคนต้องปกป้องตัวเอง" : "Sometimes everyone knows there is a problem, but no explanation can be said without making someone defend themselves."}</h1>
+				<h1>{th ? "ทุกคนเห็นว่ามีปัญหา แต่แต่ละคนกำลังเห็นคนละส่วน" : "Everyone sees the problem. Each person may be seeing a different part of it."}</h1>
 			</div>
 			<aside>
 				<p>{th ? "หน้านี้ไม่ได้วินิจฉัยองค์กรของคุณ" : "This page does not diagnose your organization."}</p>
@@ -87,22 +87,21 @@ const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
 	<section class="quiet-invitation section">
 		<div class="container quiet-invitation__grid">
 			<div><p class="eyebrow">{th ? "ถ้ายังไม่มีหน้าใดตรง" : "If nothing fits cleanly"}</p><h2>{th ? "นั่นอาจเป็นข้อมูลสำคัญ ไม่ใช่ความล้มเหลวในการอธิบาย" : "That may be useful information—not a failure to explain."}</h2></div>
-			<div><p>{th ? "คุณไม่จำเป็นต้องบีบปัญหาให้เข้าหมวด เล่าเพียงสิ่งที่เกิดขึ้น สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา" : "You do not need to force the problem into a category. Share what is happening, what has been tried, and which decision is approaching."}</p><a href={`${prefix}/apply`}>{th ? "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง" : "Bring one messy problem"} →</a></div>
+			<div><p>{th ? "คุณไม่จำเป็นต้องบีบปัญหาให้เข้าหมวด เล่าเพียงสิ่งที่เกิดขึ้น สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา" : "You do not need to force the problem into a category. Share what is happening, what has been tried, and which decision is approaching."}</p><a href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.problems-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
-	.problems-hero__grid { display: grid; min-height: min(76svh, 48rem); grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: clamp(6rem, 11vw, 9rem) 4rem; }
-	.problems-hero .eyebrow { color: #b8cbc8; }
-	.problems-hero h1 { max-width: 20ch; color: #f3f6f3; font-size: clamp(2.6rem, 5.4vw, 5rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
-	.problems-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
-	.problems-hero aside p { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
-	.problems-hero aside strong { display: block; margin-top: .9rem; color: rgba(243,246,243,.78); font-size: 1rem; font-weight: 400; line-height: 1.75; }
+	.problems-hero { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
+	.problems-hero__grid { display: grid; min-height: min(62svh, 40rem); grid-template-columns: minmax(0, 1.3fr) minmax(18rem, .7fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(5rem, 8vw, 7rem); }
+	.problems-hero h1 { max-width: 19ch; color: var(--ink-1); font-size: clamp(2.8rem, 4.6vw, 4.2rem); line-height: 1.08; text-wrap: balance; }
+	.problems-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.25rem; }
+	.problems-hero aside p { color: var(--accent-amber-readable); font-size: .72rem; }
+	.problems-hero aside strong { display: block; margin-top: .8rem; color: var(--ink-2); font-size: .96rem; font-weight: 400; line-height: 1.7; }
 	.how-to-read { border-bottom: 1px solid var(--line); }
 	.how-to-read__grid, .shared-question__grid, .quiet-invitation__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.how-to-read h2, .library-head h2, .shared-question h2, .quiet-invitation h2 { font-size: clamp(2rem, 4vw, 3.6rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.how-to-read h2, .library-head h2, .shared-question h2, .quiet-invitation h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
 	.how-to-read ol, .gate-questions { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
 	.how-to-read li, .gate-questions article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 	.how-to-read li span, .gate-questions span, .pattern-list > a > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
@@ -117,13 +116,12 @@ const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
 	.pattern-list__risk p { margin-top: .45rem; color: var(--ink-2); font-size: .86rem; line-height: 1.65; }
 	.pattern-list b { color: var(--accent-indigo); font-weight: 400; }
 	.pattern-list > a:hover h3 { color: var(--accent-indigo-deep); }
-	.shared-question { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
-	.shared-question h2 { color: var(--ink-on-dark); }
-	.shared-question .eyebrow { color: var(--accent-amber-on-dark); }
-	.gate-questions { border-top-color: var(--line-on-dark); }
-	.gate-questions article { border-bottom-color: var(--line-on-dark); }
+	.shared-question { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
+	.shared-question h2 { color: var(--ink-1); }
+	.gate-questions { border-top-color: var(--line); }
+	.gate-questions article { border-bottom-color: var(--line); }
 	.gate-questions small { color: #b8cbc8; font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; }
-	.gate-questions p { margin-top: .35rem; color: var(--ink-on-dark-soft); line-height: 1.65; }
+	.gate-questions p { margin-top: .35rem; color: var(--ink-2); line-height: 1.65; }
 	.quiet-invitation { padding-block: clamp(6rem, 10vw, 9rem); }
 	.quiet-invitation__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
 	.quiet-invitation a { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
@@ -133,5 +131,5 @@ const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
 		.pattern-list__risk { grid-column: 2; }
 		.pattern-list b { display: none; }
 	}
-	@media (max-width: 620px) { .problems-hero__grid { min-height: auto; padding-block: 5rem 4rem; } .problems-hero h1 { font-size: clamp(2.45rem, 12vw, 3.8rem); } }
+	@media (max-width: 620px) { .problems-hero__grid { min-height: auto; padding-block: 4.5rem; } .problems-hero h1 { font-size: clamp(2.35rem, 10.5vw, 3.15rem); } }
 </style>

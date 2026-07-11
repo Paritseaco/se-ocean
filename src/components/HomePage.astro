@@ -21,8 +21,8 @@ const latestThinking = articles.slice(0, 3);
 const judgmentExample = problemLanguagePatterns.find((pattern) => pattern.slug === "different-explanations-same-problem")!;
 
 const pageTitle = th
-	? "SE Ocean — ตั้งชื่อปัญหาที่องค์กรรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้"
-	: "SE Ocean — Name the organizational problem people can feel but cannot yet explain";
+	? "SE Ocean — อ่านปัญหาซับซ้อน ก่อนองค์กรแก้ผิดจุด"
+	: "SE Ocean — Read the difficult problem before changing the wrong thing";
 const pageDescription = th
 	? "SE Ocean ช่วยผู้นำตั้งชื่อและตรวจสอบปัญหาองค์กรที่ซับซ้อน ก่อนเปลี่ยนคน ซื้อเครื่องมือ หรือปรับโครงสร้างผิดจุด"
 	: "SE Ocean helps leaders name and test complex organizational problems before changing people, buying tools, or restructuring the wrong part of the system.";
@@ -33,15 +33,15 @@ const pageDescription = th
 		<div class="felt-hero__field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 		<div class="container felt-hero__grid">
 			<div class="felt-hero__copy">
-				<p class="eyebrow">SE Ocean · {th ? "Problem language & human judgment" : "Problem language & human judgment"}</p>
-				<h1>{th ? "บางอย่างในองค์กรไม่ทำงาน แต่ยังไม่มีคำอธิบายใดพูดออกมาได้ครบ" : "Something in the organization is not working. No explanation says the whole thing yet."}</h1>
-				<p class="felt-hero__lede">{th ? "บางคำอธิบายกระทบคน บางคำอธิบายทำให้การตัดสินใจที่ผ่านมาเหมือนผิด และบางสิ่งยังเปราะบางเกินกว่าจะพูดตรง ๆ เราช่วยทำให้สิ่งที่เห็น สิ่งที่รู้สึก และสิ่งที่ยังไม่แน่ใจ วางอยู่บนโต๊ะเดียวกันได้โดยไม่รีบหาคนผิด" : "Some explanations implicate people. Others make past decisions look wrong. Some realities still feel too fragile to say directly. We help place what is visible, what is felt, and what remains uncertain on the same table—without rushing to blame."}</p>
-				<a class="hero-path" href="#recognition">{th ? "ดูว่านี่ใกล้กับสิ่งที่กำลังเกิดขึ้นหรือไม่" : "See whether this is close to what is happening"}<span aria-hidden="true">↓</span></a>
+				<p class="eyebrow">SE Ocean · {th ? "การอ่านปัญหาและออกแบบระบบ" : "Organizational diagnosis and system design"}</p>
+				<h1>{th ? "งานยังเดินอยู่ แต่คุณรู้ว่ามันไม่ควรเดินต่อแบบเดิม" : "The work is still moving. You know it cannot keep moving like this."}</h1>
+				<p class="felt-hero__lede">{th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology."}</p>
+				<a class="hero-path" href="#recognition">{th ? "ฟังว่าประโยคไหนใกล้กับสิ่งที่คุณเจอ" : "Find the sentence closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
 			</div>
 			<aside class="felt-hero__aside">
-				<p>{th ? "สิ่งที่ผู้นำอาจยังพูดไม่ได้ตรง ๆ" : "What a leader may not be ready to say directly"}</p>
-				<blockquote>{th ? "ฉันไม่ได้ต้องการคำแนะนำเพิ่ม ฉันต้องการรู้ว่ากำลังมองอะไรไม่เห็น" : "I do not need more advice. I need to know what I may not be seeing."}</blockquote>
-				<small>{th ? "นี่คือสมมติฐานเพื่อให้เริ่มมอง ไม่ใช่คำวินิจฉัย" : "A hypothesis for recognition—not a diagnosis."}</small>
+				<p>{th ? "ปัญหาที่เราเข้าไปช่วย" : "The problem we help with"}</p>
+				<blockquote>{th ? "องค์กรกำลังจะลงมือกับคำอธิบายที่ยังไม่จริงพอ" : "The organization is about to act on an explanation that is not yet true enough."}</blockquote>
+				<small>{th ? "เราช่วยแยกสิ่งที่เกิดขึ้นจริง ออกจากสิ่งที่คาดว่าเป็นต้นเหตุ" : "We separate what is happening from what is assumed to be causing it."}</small>
 			</aside>
 		</div>
 	</section>
@@ -50,8 +50,8 @@ const pageDescription = th
 		<div class="container recognition-stream__grid">
 			<header>
 				<p class="eyebrow">{th ? "อาจคุ้นกับประโยคเหล่านี้" : "These may sound familiar"}</p>
-				<h2>{th ? "ปัญหาไม่ได้เริ่มตอนทุกอย่างหยุด มันอาจเริ่มตอนงานยังเดินได้เพราะคนกำลังแบกสิ่งที่ระบบไม่ถือ" : "The problem may begin before anything stops—while people are still carrying what the system does not."}</h2>
-				<p>{th ? "ไม่ใช่ทุกประโยคต้องตรงกับองค์กรของคุณ เลือกเพียงประโยคที่ทำให้คุณหยุดคิด" : "Not every sentence needs to fit. Keep only the one that makes you pause."}</p>
+				<h2>{th ? "ปัญหาหลายอย่างซ่อนอยู่ในงานที่ยังพอเดินได้" : "Many serious problems hide inside work that still appears to function."}</h2>
+				<p>{th ? "ลองดูว่ามีประโยคไหนที่คุณเคยคิด แต่ยังไม่เคยพูดออกมาตรง ๆ" : "Notice whether one of these is something you have thought but not said plainly."}</p>
 			</header>
 			<div class="truth-lines">
 				{homepagePrivateTruths.map((truth, index) => (
@@ -64,12 +64,12 @@ const pageDescription = th
 	<section class="containment section">
 		<div class="container containment__grid">
 			<div class="containment__statement">
-				<p class="eyebrow">{th ? "เรื่องนี้พูดได้โดยไม่ต้องรีบปกป้องตัวเอง" : "This can be examined without forcing a defence"}</p>
-				<h2>{th ? "คนเก่ง ทีมที่ตั้งใจ และการตัดสินใจที่เคยสมเหตุผล ยังสร้างระบบที่ทำให้ทุกคนติดอยู่ได้" : "Capable people, committed teams, and once-reasonable decisions can still produce a system that holds everyone in place."}</h2>
+				<p class="eyebrow">{th ? "ไม่ต้องเริ่มจากการหาคนผิด" : "The work does not begin with blame"}</p>
+				<h2>{th ? "คนที่ตั้งใจดีอาจติดอยู่ในระบบที่ทำให้การทำสิ่งที่ถูกต้องยากเกินไป" : "Good people can be caught inside a system that makes the right action unnecessarily difficult."}</h2>
 			</div>
 			<div class="containment__notes">
-				<p>{th ? "เราไม่ถือว่าความคลุมเครือคือความล้มเหลว ไม่ใช้ความเปราะบางเป็นแรงกดดันให้ติดต่อ และไม่สรุปแรงจูงใจของคนที่ยังไม่ได้ฟัง" : "We do not treat uncertainty as failure, use vulnerability to pressure contact, or infer the motives of people we have not heard."}</p>
-				<p>{th ? "สิ่งแรกที่ต้องทำจึงไม่ใช่เลือกทางแก้ แต่คือหาภาษาที่แม่นพอให้หลายฝ่ายมองสิ่งเดียวกัน โดยยังแยกได้ว่าอะไรเกิดขึ้นจริง อะไรเป็นการตีความ และอะไรยังไม่รู้" : "The first task is not choosing a fix. It is finding language precise enough for several people to examine the same reality while keeping observation, interpretation, and uncertainty distinct."}</p>
+				<p>{th ? "เราไม่สรุปแรงจูงใจของคนที่ยังไม่ได้ฟัง และไม่ใช้เรื่องเปราะบางเป็นแรงกดดันให้ติดต่อ" : "We do not infer motives before listening or use a fragile situation to pressure contact."}</p>
+				<p>{th ? "สิ่งแรกคือทำให้หลายฝ่ายมองเหตุการณ์เดียวกันได้ โดยยังแยกออกว่าอะไรเกิดขึ้นจริง อะไรเป็นการตีความ และอะไรยังไม่รู้" : "The first task is to let several parties examine the same events while keeping fact, interpretation, and uncertainty distinct."}</p>
 			</div>
 		</div>
 	</section>
@@ -78,7 +78,7 @@ const pageDescription = th
 		<div class="container">
 			<header class="editorial-head">
 				<p class="eyebrow">{th ? "สิ่งที่อาจกำลังเกิดขึ้น" : "What may be happening"}</p>
-				<h2>{th ? "เริ่มจากสถานการณ์ ไม่ต้องเริ่มจากชื่อบริการ" : "Start with the situation. You do not need a service name."}</h2>
+				<h2>{th ? "ปัญหาของคุณอาจมีหน้าตาแบบนี้" : "Your problem may look more like this."}</h2>
 				<p>{th ? "แต่ละหน้าจะช่วยแยกสิ่งที่มองเห็น สิ่งที่อาจกำลังสร้างมัน สิ่งที่ยังพิสูจน์ไม่ได้ และการตัดสินใจที่ไม่ควรรีบทำ" : "Each path separates what is visible, what may be producing it, what is not yet proven, and which decision should not be rushed."}</p>
 			</header>
 			<div class="problem-index">
@@ -97,7 +97,7 @@ const pageDescription = th
 		<div class="container judgment__grid">
 			<header>
 				<p class="eyebrow">{th ? "ความน่าเชื่อถือจากดุลยพินิจ" : "Credibility through judgment"}</p>
-				<h2>{th ? "เราไม่จำเป็นต้องรู้ทุกอย่าง แต่ต้องไม่ทำให้สิ่งที่ยากพังเพราะรีบทำให้มันง่าย" : "We do not need to know everything. We do need to avoid breaking what is difficult by simplifying it too soon."}</h2>
+				<h2>{th ? "ความน่าเชื่อถืออยู่ที่รู้ว่าอะไรพูดได้แล้ว และอะไรยังพูดไม่ได้" : "Judgment means knowing what can be said now—and what the evidence does not yet allow."}</h2>
 				<p>{th ? "ความลึกไม่ได้แสดงด้วยศัพท์ยาก แต่แสดงด้วยความสามารถในการเห็นความต่างที่เปลี่ยนการตัดสินใจ" : "Depth is not difficult language. It is the ability to see distinctions that materially change the decision."}</p>
 			</header>
 			<div class="judgment__case">
@@ -146,7 +146,7 @@ const pageDescription = th
 		<div class="container">
 			<header class="editorial-head">
 				<p class="eyebrow">{th ? "เมื่อพร้อมรู้ว่ากำลังซื้ออะไร" : "When you are ready for commercial clarity"}</p>
-				<h2>{th ? "นี่คืองานที่คุณสามารถว่าจ้างและได้รับจริง" : "This is the work you can actually commission and receive."}</h2>
+				<h2>{th ? "เมื่อเห็นปัญหาชัดขึ้น นี่คืองานที่ว่าจ้างได้" : "Once the problem is clearer, this is the work you can commission."}</h2>
 				<p>{th ? "แต่ละระดับมีขอบเขต ข้อมูลตั้งต้น ระยะเวลา สิ่งส่งมอบ ราคา และจุดจบของตัวเอง งานถัดไปไม่เกิดขึ้นอัตโนมัติ" : "Each depth has its own scope, inputs, duration, outputs, price, and stopping point. Later work is never automatic."}</p>
 			</header>
 			<div class="commercial__path">
@@ -169,40 +169,38 @@ const pageDescription = th
 
 	<section class="invitation section">
 		<div class="container invitation__grid">
-			<div><p class="eyebrow">{th ? "ไม่ต้องเตรียม brief ที่สมบูรณ์" : "No perfect brief required"}</p><h2>{th ? "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง" : "Bring one messy problem."}</h2></div>
-			<div><p>{th ? "เล่าเท่าที่ปลอดภัยว่าเกิดอะไรขึ้น เคยลองอะไร และกำลังจะตัดสินใจเรื่องใด เราจะประเมินว่าควรหยุด จัดการเอง ส่งต่อ หรือเริ่มงานในขอบเขตใด" : "Share only what is safe: what is happening, what has been tried, and which decision is approaching. We will assess whether the responsible next step is to stop, self-handle, refer, or begin within a bounded scope."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "นำปัญหาหนึ่งเรื่องมาให้เราดู" : "Bring one problem"} →</a></div>
+			<div><p class="eyebrow">{th ? "เริ่มโดยไม่ต้องรู้ชื่อบริการ" : "Begin without choosing a service"}</p><h2>{th ? "เล่าสิ่งที่กำลังเกิดขึ้นหนึ่งเรื่อง" : "Tell us what is happening."}</h2></div>
+			<div><p>{th ? "เล่าเท่าที่ปลอดภัยว่าเกิดอะไรขึ้น เคยลองอะไร และกำลังจะตัดสินใจเรื่องใด เราจะบอกตรง ๆ ว่าควรคุยต่อ จัดการเอง ส่งต่อ หรือยังไม่ควรลงมือ" : "Share only what is safe: what is happening, what has been tried, and which decision is approaching. We will say plainly whether to continue, self-handle, refer, or wait."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.felt-hero { position: relative; min-height: calc(92svh - var(--header-height)); overflow: hidden; border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
-	.felt-hero__field { position: absolute; inset: 0; opacity: .64; pointer-events: none; }
-	.felt-hero__field::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 80% 28%, rgba(169, 201, 201, .14), transparent 28rem), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size: auto, 6rem 6rem, 6rem 6rem; mask-image: linear-gradient(to bottom, #000 30%, transparent 92%); }
-	.felt-hero__field i { position: absolute; width: .5rem; height: .5rem; border: 1px solid rgba(229, 238, 235, .48); border-radius: 50%; }
+	.felt-hero { position: relative; min-height: min(78svh, 46rem); overflow: hidden; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
+	.felt-hero__field { position: absolute; inset: 0; opacity: .72; pointer-events: none; }
+	.felt-hero__field::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 78% 34%, rgba(53,99,86,.1), transparent 25rem), linear-gradient(90deg, rgba(37,41,37,.045) 1px, transparent 1px); background-size: auto, 8rem 8rem; mask-image: linear-gradient(to right, transparent 12%, #000 56%, transparent 100%); }
+	.felt-hero__field i { position: absolute; width: .42rem; height: .42rem; border: 1px solid rgba(53,99,86,.38); border-radius: 50%; }
 	.felt-hero__field i:nth-child(1) { top: 21%; left: 64%; } .felt-hero__field i:nth-child(2) { top: 43%; left: 78%; } .felt-hero__field i:nth-child(3) { top: 70%; left: 58%; } .felt-hero__field i:nth-child(4) { top: 58%; left: 88%; }
-	.felt-hero__grid { position: relative; display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: clamp(6rem, 12vw, 10rem) 5rem; }
-	.felt-hero .eyebrow { color: #b8cbc8; }
-	.felt-hero h1 { max-width: 18ch; color: #f3f6f3; font-size: clamp(2.8rem, 6.4vw, 5.8rem); font-weight: 400; letter-spacing: -.045em; line-height: .98; text-wrap: balance; }
-	.felt-hero__lede { max-width: 48rem; margin-top: 2rem; color: rgba(239,245,242,.74); font-size: clamp(1.03rem, 1.5vw, 1.22rem); line-height: 1.78; }
-	.hero-path { display: inline-flex; gap: .8rem; align-items: center; margin-top: 2.2rem; color: #f0e1d6; font-size: .92rem; text-decoration: none; }
-	.hero-path span { color: #e88c50; }
-	.felt-hero__aside { align-self: end; padding: 1.25rem 0 0 1.4rem; border-top: 1px solid rgba(255,255,255,.22); border-left: 1px solid rgba(255,255,255,.12); }
-	.felt-hero__aside > p, .felt-hero__aside small { color: rgba(239,245,242,.58); font-family: var(--font-mono); font-size: .7rem; line-height: 1.6; text-transform: uppercase; }
-	.felt-hero__aside blockquote { margin: 1.25rem 0; color: #f3f6f3; font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.45; }
+	.felt-hero__grid { position: relative; display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.28fr) minmax(18rem, .72fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(5rem, 8vw, 7.5rem); }
+	.felt-hero h1 { max-width: 19ch; color: var(--ink-1); font-size: clamp(3rem, 5vw, 4.55rem); line-height: 1.04; text-wrap: balance; }
+	.felt-hero__lede { max-width: 44rem; margin-top: 1.6rem; color: var(--ink-2); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.75; }
+	.hero-path { display: inline-flex; gap: .8rem; align-items: center; margin-top: 1.8rem; border-bottom: 1px solid var(--accent-indigo); color: var(--accent-indigo-deep); padding-bottom: .2rem; font-size: .88rem; font-weight: 600; text-decoration: none; }
+	.hero-path span { color: var(--accent-amber); }
+	.felt-hero__aside { align-self: center; border-top: 1px solid var(--ink-1); background: color-mix(in srgb, var(--paper-2) 75%, transparent); padding: 1.35rem; }
+	.felt-hero__aside > p, .felt-hero__aside small { color: var(--ink-3); font-size: .72rem; line-height: 1.6; }
+	.felt-hero__aside blockquote { margin: 1.15rem 0; color: var(--ink-1); font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.45; }
 	.recognition-stream { padding-block: clamp(6rem, 11vw, 10rem); }
 	.recognition-stream__grid, .containment__grid, .judgment__grid, .orientation__grid, .evidence__grid, .invitation__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.recognition-stream h2, .containment h2, .judgment h2, .orientation h2, .evidence h2, .commercial h2, .thinking h2, .invitation h2 { font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+	.recognition-stream h2, .containment h2, .judgment h2, .orientation h2, .evidence h2, .commercial h2, .thinking h2, .invitation h2 { font-size: clamp(1.9rem, 3.2vw, 3.05rem); line-height: 1.14; text-wrap: balance; }
 	.recognition-stream header > p:last-child, .containment__notes p, .judgment header > p:last-child, .editorial-head > p:last-child, .evidence__grid > div > p, .invitation__grid > div > p { margin-top: 1.25rem; color: var(--ink-2); line-height: 1.8; }
 	.truth-lines { border-top: 1px solid var(--line); }
 	.truth-lines article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 	.truth-lines span, .problem-index > a > span, .orientation__paths span, .commercial__path > a > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
 	.truth-lines p { max-width: 40rem; color: var(--ink-1); font-size: clamp(1.08rem, 2vw, 1.35rem); line-height: 1.55; }
-	.containment { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
-	.containment h2 { color: var(--ink-on-dark); }
-	.containment .eyebrow { color: var(--accent-amber-on-dark); }
+	.containment { border-block: 1px solid var(--line); background: var(--paper-2); color: var(--ink-1); }
+	.containment h2 { color: var(--ink-1); }
 	.containment__notes { display: grid; gap: 1.5rem; padding-top: .2rem; }
-	.containment__notes p { margin: 0; color: var(--ink-on-dark-soft); font-size: 1.04rem; }
+	.containment__notes p { margin: 0; color: var(--ink-2); font-size: 1rem; }
 	.problem-field { background: var(--paper-2); }
 	.editorial-head { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; }
 	.editorial-head .eyebrow { grid-column: 1; }
@@ -238,16 +236,15 @@ const pageDescription = th
 	.practice-note h3 { margin-top: .45rem; font-size: 1.4rem; }
 	.practice-note span { display: block; margin-top: .5rem; color: var(--ink-2); font-size: .88rem; line-height: 1.6; }
 	.practice-note a { margin-top: .8rem; }
-	.commercial { border-block: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
-	.commercial h2 { color: var(--ink-on-dark); }
-	.commercial .eyebrow { color: var(--accent-amber-on-dark); }
-	.commercial .editorial-head > p:last-child { color: var(--ink-on-dark-soft); }
-	.commercial__path { border-top: 1px solid var(--line-on-dark); }
-	.commercial__path > a { border-bottom-color: var(--line-on-dark); }
-	.commercial__path small { color: #b8cbc8; font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-	.commercial__path h3 { margin-top: .35rem; color: #f3f6f3; font-size: clamp(1.12rem, 2vw, 1.5rem); font-weight: 400; }
-	.commercial__path p { margin-top: .45rem; color: var(--ink-on-dark-soft); font-size: .85rem; }
-	.commercial__path > a:hover h3, .commercial__method { color: #fff; }
+	.commercial { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
+	.commercial h2 { color: var(--ink-1); }
+	.commercial .editorial-head > p:last-child { color: var(--ink-2); }
+	.commercial__path { border-top: 1px solid var(--line); }
+	.commercial__path > a { border-bottom-color: var(--line); }
+	.commercial__path small { color: var(--ink-3); font-size: .7rem; }
+	.commercial__path h3 { margin-top: .35rem; color: var(--ink-1); font-size: clamp(1.12rem, 2vw, 1.5rem); }
+	.commercial__path p { margin-top: .45rem; color: var(--ink-2); font-size: .85rem; }
+	.commercial__path > a:hover h3, .commercial__method { color: var(--accent-indigo-deep); }
 	.thinking { background: var(--paper-2); }
 	.thinking__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
 	.thinking__grid a { padding: 1.2rem 1.2rem 1.2rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
@@ -269,8 +266,8 @@ const pageDescription = th
 	}
 	@media (max-width: 620px) {
 		.felt-hero { min-height: auto; }
-		.felt-hero__grid { padding-block: 5rem 4rem; }
-		.felt-hero h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
+		.felt-hero__grid { padding-block: 4.5rem; }
+		.felt-hero h1 { font-size: clamp(2.5rem, 11vw, 3.35rem); }
 		.problem-index > a, .commercial__path > a { grid-template-columns: 2rem 1fr; }
 		.problem-index b, .commercial__path b { display: none; }
 		.practice-note { grid-template-columns: 1fr; }

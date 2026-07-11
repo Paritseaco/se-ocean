@@ -16,14 +16,14 @@ const advisory = getService("strategic-decisions")!;
 >
 	<section class="work-hero">
 		<div class="container work-hero__grid">
-			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{th ? "งานที่คุณว่าจ้างได้จริง" : "Work you can actually commission"}</p><h1>{th ? "เมื่อเข้าใจเบื้องต้นแล้วว่าสิ่งใดกำลังเกิดขึ้น คุณควรรู้ทันทีว่ากำลังซื้ออะไร" : "Once the situation is recognizable, you should know exactly what you are buying."}</h1></div>
-			<aside><p>{th ? "ทุกระดับเป็นงาน standalone" : "Every depth stands alone."}</p><strong>{th ? "งานถัดไปเกิดขึ้นเมื่อหลักฐานรองรับ ไม่ใช่เพราะเส้นทางนี้ต้องพาไปให้สุด" : "Later work opens when the evidence supports it—not because the pathway must continue."}</strong></aside>
+			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</p><h1>{th ? "เมื่อรู้ว่าต้องตรวจอะไรต่อ คุณควรรู้ว่ากำลังจ่ายให้กับอะไร" : "Once you know what needs examining, you should know exactly what the work includes."}</h1></div>
+			<aside><p>{th ? "แต่ละระดับจบในตัวเอง" : "Every depth stands alone."}</p><strong>{th ? "งานถัดไปเริ่มเมื่อหลักฐานรองรับ ไม่ใช่เพราะต้องเดินตามเส้นทางให้ครบ" : "Later work opens when the evidence supports it—not because the pathway must continue."}</strong></aside>
 		</div>
 	</section>
 
 	<section class="contract-rules section">
 		<div class="container contract-rules__grid">
-			<header><p class="eyebrow">{th ? "Commercial clarity" : "Commercial clarity"}</p><h2>{th ? "ขอบเขตที่ชัดไม่ทำให้งานตื้น มันทำให้ความซับซ้อนถูกถือไว้อย่างรับผิดชอบ" : "A clear boundary does not make the work shallow. It makes complexity holdable."}</h2></header>
+			<header><p class="eyebrow">{th ? "ขอบเขตงานที่ชัด" : "Commercial clarity"}</p><h2>{th ? "ขอบเขตที่ชัดไม่ทำให้งานตื้น แต่ทำให้รู้ว่าใครรับผิดชอบอะไร" : "A clear boundary does not make the work shallow. It makes complexity holdable."}</h2></header>
 			<ul><li>{th ? "รู้ว่าต้องเปิดข้อมูลและให้ใครเข้าร่วม" : "Know what information and participation are required."}</li><li>{th ? "รู้ว่าจะได้รับเอกสาร แบบ หรือการตัดสินใจอะไร" : "Know which note, design, or decision artifact you receive."}</li><li>{th ? "รู้ว่างานตอบอะไรไม่ได้และจบเมื่อใด" : "Know what the work cannot establish and when it stops."}</li><li>{th ? "รู้ราคา ก่อนตัดสินใจลงลึก" : "Know the price before committing to greater depth."}</li></ul>
 		</div>
 	</section>
@@ -52,21 +52,20 @@ const advisory = getService("strategic-decisions")!;
 	</section>
 
 	<section class="stop-logic section">
-		<div class="container stop-logic__grid"><div><p class="eyebrow">{th ? "เส้นทางนี้ไม่ใช่ funnel บังคับ" : "This is not a mandatory funnel"}</p><h2>{th ? "หยุด จัดการเอง หรือส่งต่อ เป็นผลลัพธ์ที่ถูกต้องได้" : "Stop, self-handle, or refer can be the correct result."}</h2></div><div><p>{th ? "SE Ocean ไม่ได้วัดความสำเร็จจากการพาลูกค้าไปสู่งานที่ใหญ่ที่สุด แต่วัดจากการที่ลูกค้าตัดสินใจลงลึกเท่าที่มีเหตุผลรองรับ" : "SE Ocean does not measure success by moving a client into the largest engagement. Success is choosing only the depth that the evidence can justify."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "นำปัญหาที่ยังยุ่งมาหนึ่งเรื่อง" : "Bring one messy problem"} →</a></div></div>
+		<div class="container stop-logic__grid"><div><p class="eyebrow">{th ? "ไม่จำเป็นต้องเดินต่อทุกระดับ" : "No mandatory progression"}</p><h2>{th ? "หยุด จัดการเอง หรือส่งต่อ อาจเป็นคำตอบที่ถูกต้อง" : "Stop, self-handle, or refer can be the correct result."}</h2></div><div><p>{th ? "SE Ocean ไม่ได้วัดความสำเร็จจากการพาลูกค้าไปสู่งานที่ใหญ่ที่สุด แต่วัดจากการที่ลูกค้าตัดสินใจลงลึกเท่าที่มีเหตุผลรองรับ" : "SE Ocean does not measure success by moving a client into the largest engagement. Success is choosing only the depth that the evidence can justify."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div></div>
 	</section>
 </Base>
 
 <style>
-	.work-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
-	.work-hero__grid { display: grid; min-height: min(76svh, 49rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: 3rem 4.5rem; }
-	.work-hero a { display: inline-block; margin-bottom: clamp(4rem, 10vw, 8rem); color: rgba(243,246,243,.68); font-size: .82rem; text-decoration: none; }
-	.work-hero .eyebrow { color: #b8cbc8; }
-	.work-hero h1 { max-width: 19ch; color: #f3f6f3; font-size: clamp(2.7rem, 5.6vw, 5.2rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
-	.work-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
-	.work-hero aside p { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-	.work-hero aside strong { display: block; margin-top: .8rem; color: rgba(243,246,243,.72); font-weight: 400; line-height: 1.75; }
+	.work-hero { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
+	.work-hero__grid { display: grid; min-height: min(62svh, 41rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: 4.5rem; }
+	.work-hero a { display: inline-block; margin-bottom: 3.5rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.work-hero h1 { max-width: 20ch; color: var(--ink-1); font-size: clamp(2.75rem, 4.6vw, 4.15rem); line-height: 1.08; text-wrap: balance; }
+	.work-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.2rem; }
+	.work-hero aside p { color: var(--accent-amber-readable); font-size: .7rem; }
+	.work-hero aside strong { display: block; margin-top: .8rem; color: var(--ink-2); font-weight: 400; line-height: 1.7; }
 	.contract-rules__grid, .advisory__grid, .stop-logic__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.contract-rules h2, .section-head h2, .advisory h2, .stop-logic h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.contract-rules h2, .section-head h2, .advisory h2, .stop-logic h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
 	.contract-rules ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
 	.contract-rules li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
 	.commission-list { border-block: 1px solid var(--line); background: var(--paper-2); }
@@ -88,11 +87,10 @@ const advisory = getService("strategic-decisions")!;
 	.advisory dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
 	.advisory dd { margin: 0; }
 	.advisory a { display: inline-block; margin-top: 1.2rem; color: var(--accent-indigo-deep); text-decoration: none; }
-	.stop-logic { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
-	.stop-logic h2 { color: var(--ink-on-dark); }
-	.stop-logic .eyebrow { color: var(--accent-amber-on-dark); }
-	.stop-logic__grid > div:last-child > p { color: var(--ink-on-dark-soft); }
-	.stop-logic .btn { margin-top: 1.5rem; border-color: #fff; background: #fff; color: #102329; }
+	.stop-logic { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
+	.stop-logic h2 { color: var(--ink-1); }
+	.stop-logic__grid > div:last-child > p { color: var(--ink-2); }
+	.stop-logic .btn { margin-top: 1.5rem; }
 	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .commission-list__items > a { grid-template-columns: 2rem 1fr; } .commission-list__contract { grid-column: 2; } .commission-list__items b { display: none; } }
-	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .work-hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); } }
+	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .work-hero h1 { font-size: clamp(2.3rem, 10.5vw, 3.15rem); } }
 </style>

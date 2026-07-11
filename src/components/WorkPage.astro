@@ -154,11 +154,9 @@ const readingFrame = th
 		position: relative;
 		isolation: isolate;
 		overflow: clip;
-		border-bottom: 1px solid var(--line-on-dark);
-		background:
-			radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--accent-indigo) 28%, transparent), transparent 30rem),
-			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
-		color: var(--topography-mist);
+		border-bottom: 1px solid var(--line);
+		background: radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--accent-indigo) 10%, transparent), transparent 30rem), var(--paper);
+		color: var(--ink-1);
 	}
 
 	:global(.work-hero__currents) {
@@ -167,8 +165,8 @@ const readingFrame = th
 		z-index: -1;
 		width: 128vw;
 		height: 24rem;
-		color: var(--topography-dot);
-		opacity: 0.34;
+		color: var(--accent-indigo);
+		opacity: 0.14;
 		pointer-events: none;
 	}
 
@@ -181,33 +179,33 @@ const readingFrame = th
 	}
 
 	.work-hero .eyebrow {
-		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+		color: var(--accent-indigo-deep);
 	}
 
 	.work-hero h1 {
 		max-width: 16ch;
 		color: inherit;
-		font-size: clamp(2.45rem, 5.4vw, 4.45rem);
-		line-height: 1.04;
+		font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+		line-height: 1.08;
 		text-wrap: balance;
 	}
 
 	.work-hero p:not(.eyebrow) {
 		max-width: 50rem;
 		margin-top: 1.35rem;
-		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
+		color: var(--ink-2);
 		font-size: 1.08rem;
 		line-height: 1.75;
 	}
 
 	.work-hero__note {
-		border-left: 1px solid color-mix(in srgb, var(--topography-mist) 34%, transparent);
+		border-left: 1px solid var(--line);
 		padding-left: 1.25rem;
 	}
 
 	.work-hero__note span,
 	.work-row aside span {
-		color: var(--accent-amber-on-dark);
+		color: var(--accent-amber-readable);
 		font-family: var(--font-mono);
 		font-size: 0.7rem;
 		text-transform: uppercase;
@@ -216,7 +214,7 @@ const readingFrame = th
 	.work-hero__note strong {
 		display: block;
 		margin-top: 0.7rem;
-		color: var(--topography-mist);
+		color: var(--ink-1);
 		font-size: 1.4rem;
 		line-height: 1.25;
 	}

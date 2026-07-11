@@ -385,8 +385,8 @@ export const homepagePrivateTruths: ProblemLocalizedText[] = [
 		th: "ระบบใหม่ไม่ได้แก้ความสับสน แค่ทำให้มันเกิดเร็วขึ้น",
 	},
 	{
-		en: "We know something is wrong. We do not yet have a safe name for it.",
-		th: "เรารู้ว่ามีบางอย่างผิด แต่ยังไม่มีภาษาที่ปลอดภัยพอจะเรียกชื่อมัน",
+		en: "We know something is wrong. Saying it plainly would put someone on the defensive.",
+		th: "เรารู้ว่ามีบางอย่างผิด แต่ถ้าพูดตรงเกินไป ใครบางคนจะต้องรีบปกป้องตัวเอง",
 	},
 ];
 

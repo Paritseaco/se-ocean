@@ -131,12 +131,10 @@ const structuredData = {
 		position: relative;
 		isolation: isolate;
 		overflow: clip;
-		border-bottom: 1px solid var(--line-on-dark);
+		border-bottom: 1px solid var(--line);
 		padding-block: 5rem;
-		background:
-			radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--accent-indigo) 26%, transparent), transparent 28rem),
-			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
-		color: var(--topography-mist);
+		background: radial-gradient(circle at 16% 14%, color-mix(in srgb, var(--accent-indigo) 10%, transparent), transparent 28rem), var(--paper);
+		color: var(--ink-1);
 	}
 
 	:global(.concept-hero__field) {
@@ -145,8 +143,8 @@ const structuredData = {
 		z-index: -1;
 		width: 140vw;
 		height: 22rem;
-		color: var(--topography-dot);
-		opacity: 0.34;
+		color: var(--accent-indigo);
+		opacity: 0.14;
 		pointer-events: none;
 	}
 
@@ -166,25 +164,25 @@ const structuredData = {
 		max-width: 18ch;
 		margin-top: 1rem;
 		color: inherit;
-		font-size: clamp(2.4rem, 5vw, 4.35rem);
-		line-height: 1.04;
+		font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+		line-height: 1.08;
 	}
 
 	.concept-hero p:not(.eyebrow) {
 		max-width: 50rem;
 		margin-top: 1.35rem;
-		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
+		color: var(--ink-2);
 		font-size: 1.08rem;
 		line-height: 1.75;
 	}
 
 	.concept-hero .eyebrow {
-		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+		color: var(--accent-indigo-deep);
 	}
 
 	.concept-hero :global(.breadcrumbs),
 	.concept-hero :global(.breadcrumbs a) {
-		color: color-mix(in srgb, var(--topography-mist) 68%, transparent);
+		color: var(--ink-3);
 	}
 
 	.hero-actions {

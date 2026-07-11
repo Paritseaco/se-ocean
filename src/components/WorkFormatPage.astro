@@ -995,12 +995,10 @@ const structuredData = {
 	.work-format-hero {
 		position: relative;
 		overflow: clip;
-		border-bottom: 1px solid var(--line-on-dark);
+		border-bottom: 1px solid var(--line);
 		padding-block: 5rem;
-		background:
-			radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--accent-indigo) 26%, transparent), transparent 30rem),
-			linear-gradient(180deg, var(--topography-depth) 0%, #0a1822 100%);
-		color: var(--topography-mist);
+		background: radial-gradient(circle at 18% 16%, color-mix(in srgb, var(--accent-indigo) 10%, transparent), transparent 30rem), var(--paper);
+		color: var(--ink-1);
 	}
 
 	:global(.work-format-hero__currents) {
@@ -1008,8 +1006,8 @@ const structuredData = {
 		inset: auto -18vw -4rem -10vw;
 		width: 132vw;
 		height: 20rem;
-		color: var(--topography-dot);
-		opacity: 0.34;
+		color: var(--accent-indigo);
+		opacity: 0.14;
 		pointer-events: none;
 	}
 
@@ -1046,26 +1044,26 @@ const structuredData = {
 		max-width: 18ch;
 		margin-top: 1rem;
 		color: inherit;
-		font-size: clamp(2.4rem, 5vw, 4.35rem);
-		line-height: 1.04;
+		font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+		line-height: 1.08;
 		text-wrap: balance;
 	}
 
 	.work-format-hero p:not(.eyebrow) {
 		max-width: 50rem;
 		margin-top: 1.35rem;
-		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
+		color: var(--ink-2);
 		font-size: 1.08rem;
 		line-height: 1.75;
 	}
 
 	.work-format-hero .eyebrow {
-		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+		color: var(--accent-indigo-deep);
 	}
 
 	.work-format-hero :global(.breadcrumbs),
 	.work-format-hero :global(.breadcrumbs a) {
-		color: color-mix(in srgb, var(--topography-mist) 68%, transparent);
+		color: var(--ink-3);
 	}
 
 	.commercial-panel {
@@ -1074,9 +1072,9 @@ const structuredData = {
 	}
 
 	.commercial-panel {
-		border: 1px solid color-mix(in srgb, var(--topography-mist) 22%, transparent);
-		border-top-color: color-mix(in srgb, var(--topography-mist) 44%, transparent);
-		background: color-mix(in srgb, var(--topography-depth-soft) 70%, transparent);
+		border: 1px solid var(--line);
+		border-top-color: var(--ink-1);
+		background: var(--paper-2);
 		padding: 1rem;
 		box-shadow: 0 24px 70px -58px rgba(0, 0, 0, 0.74);
 		backdrop-filter: blur(12px);

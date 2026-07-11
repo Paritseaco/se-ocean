@@ -46,9 +46,9 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark {
-		border-bottom-color: var(--line-on-dark);
-		background: var(--topography-depth);
-		color: var(--topography-mist);
+		border-bottom-color: var(--line);
+		background: var(--paper-3);
+		color: var(--ink-1);
 	}
 
 	:global(.page-hero__field) {
@@ -56,8 +56,8 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 		inset: auto -28vw -12vh -18vw;
 		width: 146vw;
 		height: 26rem;
-		color: var(--topography-dot);
-		opacity: 0.38;
+		color: var(--accent-indigo);
+		opacity: 0.16;
 		pointer-events: none;
 	}
 
@@ -77,8 +77,8 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 		max-width: 17ch;
 		margin: 0;
 		color: inherit;
-		font-size: clamp(2.45rem, 5.4vw, 4.45rem);
-		line-height: 1.04;
+		font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+		line-height: 1.08;
 		text-wrap: balance;
 	}
 
@@ -87,7 +87,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark .eyebrow {
-		color: color-mix(in srgb, var(--topography-mist) 72%, var(--accent-amber-on-dark));
+		color: var(--accent-indigo-deep);
 	}
 
 	.page-hero__lede {
@@ -99,7 +99,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark .page-hero__lede {
-		color: color-mix(in srgb, var(--topography-mist) 74%, transparent);
+		color: var(--ink-2);
 	}
 
 	aside {
@@ -112,7 +112,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark aside {
-		color: color-mix(in srgb, var(--topography-mist) 68%, transparent);
+		color: var(--ink-2);
 	}
 
 	.page-hero__links {

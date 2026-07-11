@@ -55,18 +55,17 @@ const structuredData = {
 </Base>
 
 <style>
-	.situation-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
-	.situation-hero__grid { display: grid; min-height: min(74svh, 48rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: 3rem 4.5rem; }
-	.situation-hero a { display: inline-block; margin-bottom: clamp(4rem, 10vw, 8rem); color: rgba(243,246,243,.68); font-size: .82rem; text-decoration: none; }
-	.situation-hero .eyebrow { color: #b8cbc8; }
-	.situation-hero h1 { max-width: 19ch; color: #f3f6f3; font-size: clamp(2.5rem, 5.2vw, 4.8rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.04; text-wrap: balance; }
-	.situation-hero__note { max-width: 46rem; margin-top: 1.8rem; color: rgba(243,246,243,.7); line-height: 1.75; }
-	.situation-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
-	.situation-hero aside span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-	.situation-hero aside strong { display: block; margin-top: .8rem; color: rgba(243,246,243,.74); font-weight: 400; line-height: 1.75; }
+	.situation-hero { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
+	.situation-hero__grid { display: grid; min-height: min(64svh, 42rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: 4.5rem; }
+	.situation-hero a { display: inline-block; margin-bottom: 3.5rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.situation-hero h1 { max-width: 20ch; color: var(--ink-1); font-size: clamp(2.65rem, 4.4vw, 4rem); line-height: 1.08; text-wrap: balance; }
+	.situation-hero__note { max-width: 44rem; margin-top: 1.4rem; color: var(--ink-2); font-size: .95rem; line-height: 1.75; }
+	.situation-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.2rem; }
+	.situation-hero aside span { color: var(--accent-amber-readable); font-size: .7rem; }
+	.situation-hero aside strong { display: block; margin-top: .75rem; color: var(--ink-2); font-weight: 400; line-height: 1.7; }
 	.commission-intro { padding-block: clamp(6rem, 10vw, 9rem); }
 	.commission-intro__grid, .applications__grid, .next-decision__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.commission-intro h2, .section-head h2, .applications h2, .next-decision h2 { font-size: clamp(2rem, 4.2vw, 3.8rem); font-weight: 400; letter-spacing: -.035em; line-height: 1.1; text-wrap: balance; }
+	.commission-intro h2, .section-head h2, .applications h2, .next-decision h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
 	.thai-name { margin-top: .65rem; color: var(--ink-2); }
 	.commission-copy { color: var(--ink-2); font-size: 1.08rem; line-height: 1.85; }
 	.commission-intro dl { margin: 2rem 0 0; border-top: 1px solid var(--line); }
@@ -91,13 +90,12 @@ const structuredData = {
 	.scopes article { background: var(--paper); padding: 1.3rem; }
 	.scopes h3 { font-size: 1.35rem; }
 	.scopes article > p { margin-top: .75rem; color: var(--ink-2); }
-	.contract-details { border-block: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark); }
-	.contract-details__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-on-dark); }
-	.contract-details article { background: var(--paper-dark); padding: 1.3rem; }
-	.contract-details article > span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; }
-	.contract-details h2 { margin-top: .8rem; color: var(--ink-on-dark); font-size: 1.3rem; }
-	.contract-details li { color: var(--ink-on-dark-soft); }
-	.contract-details li::before { color: var(--accent-amber-on-dark); }
+	.contract-details { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
+	.contract-details__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); }
+	.contract-details article { background: var(--paper-3); padding: 1.3rem; }
+	.contract-details article > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.contract-details h2 { margin-top: .8rem; color: var(--ink-1); font-size: 1.3rem; }
+	.contract-details li { color: var(--ink-2); }
 	.applications { padding-block: clamp(6rem, 10vw, 9rem); }
 	.applications ul { margin-top: 0; border-top: 1px solid var(--line); }
 	.applications li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
@@ -106,5 +104,5 @@ const structuredData = {
 	.next-decision__grid > div:last-child > div { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1.5rem; }
 	.next-decision__grid > div:last-child > div > a:not(.btn) { color: var(--accent-indigo-deep); text-decoration: none; }
 	@media (max-width: 900px) { .situation-hero__grid, .commission-intro__grid, .section-head, .applications__grid, .next-decision__grid, .fit__grid, .scopes__grid, .contract-details__grid { grid-template-columns: 1fr; } .depth-nav { position: static; } .depth-nav .container { grid-template-columns: 1fr 1fr; } }
-	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .situation-hero h1 { font-size: clamp(2.4rem, 12vw, 3.9rem); } .commission-intro dl div, .scopes dl div { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } }
+	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .situation-hero h1 { font-size: clamp(2.25rem, 10.5vw, 3.05rem); } .commission-intro dl div, .scopes dl div { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } }
 </style>

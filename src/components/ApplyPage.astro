@@ -107,15 +107,14 @@ form?.addEventListener("submit", async (event) => {
 </script>
 </Base>
 <style>
-	.apply-hero { border-bottom: 1px solid var(--line-on-dark); background: #102329; color: var(--ink-on-dark); }
-	.apply-hero__grid { display: grid; min-height: min(70svh, 46rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; padding-block: 3rem 4.5rem; }
-	.apply-hero a { display: inline-block; margin-bottom: clamp(4rem, 10vw, 8rem); color: rgba(243,246,243,.68); font-size: .82rem; text-decoration: none; }
-	.apply-hero .eyebrow { color: #b8cbc8; }
-	.apply-hero h1 { max-width: 19ch; color: #f3f6f3; font-size: clamp(2.7rem, 5.6vw, 5.1rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; text-wrap: balance; }
-	.apply-hero__grid > div > p:last-child { max-width: 48rem; margin-top: 1.8rem; color: rgba(243,246,243,.72); line-height: 1.8; }
-	.apply-hero aside { border-top: 1px solid rgba(255,255,255,.24); padding-top: 1rem; }
-	.apply-hero aside span { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-	.apply-hero aside strong { display: block; margin-top: .75rem; color: rgba(243,246,243,.75); font-weight: 400; line-height: 1.7; }
+	.apply-hero { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
+	.apply-hero__grid { display: grid; min-height: min(58svh, 38rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: 4rem; }
+	.apply-hero a { display: inline-block; margin-bottom: 3rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.apply-hero h1 { max-width: 20ch; color: var(--ink-1); font-size: clamp(2.6rem, 4.3vw, 3.9rem); line-height: 1.08; text-wrap: balance; }
+	.apply-hero__grid > div > p:last-child { max-width: 46rem; margin-top: 1.4rem; color: var(--ink-2); line-height: 1.75; }
+	.apply-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.2rem; }
+	.apply-hero aside span { color: var(--accent-amber-readable); font-size: .7rem; }
+	.apply-hero aside strong { display: block; margin-top: .7rem; color: var(--ink-2); font-weight: 400; line-height: 1.7; }
 	.apply-body {
 		background: linear-gradient(180deg, var(--paper) 0%, color-mix(in srgb, var(--paper) 84%, var(--paper-2)) 100%);
 	}

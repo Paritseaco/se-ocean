@@ -43,7 +43,7 @@ export const publicPositioning = {
 	},
 	descriptor: {
 		en: "Complex organizational problem diagnosis, system design, and implementation stewardship.",
-		th: "การวินิจฉัยปัญหาองค์กรที่ซับซ้อน การออกแบบระบบ และการกำกับให้การนำแบบไปใช้ไม่ผิดเพี้ยน",
+		th: "อ่านปัญหาองค์กรที่ซับซ้อน ออกแบบระบบที่ต้องเปลี่ยน และดูแลให้งานที่สร้างจริงยังตรงกับแบบ",
 	},
 	headline: {
 		en: "Give language to what the organization is living through. Go as deep as the system requires.",
@@ -51,7 +51,7 @@ export const publicPositioning = {
 	},
 	lede: {
 		en: "SE Ocean helps leaders name and test complex organizational problems people can feel but cannot yet explain together, then carries that understanding into responsible decisions, system design, and implementation boundaries.",
-		th: "SE Ocean ช่วยผู้นำตั้งชื่อและตรวจสอบปัญหาองค์กรที่ทุกคนรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้ แล้วพาความเข้าใจนั้นไปสู่การตัดสินใจ แบบระบบ และขอบเขตการนำไปใช้ที่รับผิดชอบ",
+		th: "SE Ocean ช่วยผู้นำอ่านปัญหาที่ทุกคนรู้สึกได้แต่ยังอธิบายร่วมกันไม่ได้ แล้วพาความเข้าใจนั้นไปสู่การตัดสินใจ แบบระบบ และขอบเขตการลงมือที่ชัดเจน",
 	},
 	principle: {
 		en: "Make the start easier, not the thinking shallower. A ladder of commitment, not sophistication.",
@@ -68,7 +68,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		thaiName: "อ่านปัญหาก่อนตัดสินใจ",
 		short: {
 			en: "A bounded paid first step for one difficult problem or live decision.",
-			th: "จุดเริ่มต้นแบบมีค่าใช้จ่ายสำหรับปัญหายากหรือการตัดสินใจจริงหนึ่งเรื่อง",
+			th: "งานเริ่มต้นแบบมีขอบเขต สำหรับปัญหายากหรือการตัดสินใจจริงหนึ่งเรื่อง",
 		},
 		headline: {
 			en: "Separate what is visible from what may be producing it.",
@@ -76,41 +76,41 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		lede: {
 			en: "A pre-read, focused 90-minute session, and written direction that identifies problem hypotheses, evidence gaps, and the responsible next decision without pretending one conversation is a full diagnosis.",
-			th: "การอ่านข้อมูลล่วงหน้า session เจาะจง 90 นาที และ written direction ที่ระบุสมมติฐานของปัญหา ช่องว่างของหลักฐาน และการตัดสินใจถัดไป โดยไม่อ้างว่าการคุยครั้งเดียวคือการวินิจฉัยเต็มรูปแบบ",
+			th: "เราอ่านข้อมูลล่วงหน้า คุยเจาะปัญหา 90 นาที และส่งบันทึกที่ระบุสมมติฐาน ช่องว่างของหลักฐาน และการตัดสินใจถัดไป โดยไม่อ้างว่าการคุยครั้งเดียวคือการวินิจฉัยเต็มรูปแบบ",
 		},
 		decisionState: {
 			en: "One problem is real, but the organization is not yet confident what it means or what should happen next.",
 			th: "ปัญหาหนึ่งเรื่องเกิดขึ้นจริง แต่องค์กรยังไม่มั่นใจว่ามันกำลังบอกอะไรและควรทำอะไรต่อ",
 		},
 		feltSituation: {
-			en: "I know something is wrong, but I may be making a consequential decision from an incomplete picture—and there is no safe place to say that yet.",
-			th: "ฉันรู้ว่าบางอย่างไม่ถูก แต่กลัวว่ากำลังตัดสินใจเรื่องสำคัญจากภาพที่ไม่ครบ และยังไม่มีพื้นที่ปลอดภัยพอจะพูดแบบนั้น",
+			en: "I know something is wrong, and I may be making an important decision from an incomplete picture.",
+			th: "ฉันรู้ว่ามีบางอย่างผิด และกลัวว่าการตัดสินใจครั้งนี้กำลังตั้งอยู่บนภาพที่ไม่ครบ",
 		},
 		commission: {
 			en: "A disciplined first read of one live problem, ending in a written note that separates symptoms, hypotheses, evidence gaps, premature conclusions, and the next responsible decision.",
-			th: "การอ่านปัญหาจริงหนึ่งเรื่องอย่างมีวินัย พร้อมบันทึกที่แยกอาการ สมมติฐาน ช่องว่างของหลักฐาน สิ่งที่ยังไม่ควรสรุป และการตัดสินใจถัดไปที่รับผิดชอบ",
+			th: "การอ่านปัญหาจริงหนึ่งเรื่อง พร้อมบันทึกที่แยกสิ่งที่เห็น สมมติฐาน ช่องว่างของหลักฐาน สิ่งที่ยังสรุปไม่ได้ และการตัดสินใจที่ควรทำต่อ",
 		},
-		duration: { en: "Pre-read + 90 minutes + note within 3 business days", th: "Pre-read + 90 นาที + note ภายใน 3 วันทำการ" },
-		price: { en: "USD 750 fixed fee", th: "THB 25,000 fixed fee" },
+		duration: { en: "Pre-read + 90 minutes + note within 3 business days", th: "อ่านข้อมูลล่วงหน้า + คุย 90 นาที + ส่งบันทึกภายใน 3 วันทำการ" },
+		price: { en: "USD 750 fixed fee", th: "25,000 บาท ราคาคงที่" },
 		for: {
 			en: ["A recurring or consequential problem that is difficult to name", "A live decision about people, workflow, technology, or structure", "A leader who needs a disciplined first read before committing more resources"],
-			th: ["ปัญหาที่เกิดซ้ำหรือมีผลสูงแต่ยังเรียกชื่อได้ยาก", "การตัดสินใจจริงเรื่องคน workflow เทคโนโลยี หรือโครงสร้าง", "ผู้นำที่ต้องการ first read อย่างมีวินัยก่อนลงทรัพยากรเพิ่ม"],
+			th: ["ปัญหาที่เกิดซ้ำหรือมีผลสูงแต่ยังเรียกชื่อได้ยาก", "การตัดสินใจจริงเรื่องคน ขั้นตอนการทำงาน เทคโนโลยี หรือโครงสร้าง", "ผู้นำที่ต้องการอ่านสถานการณ์ให้ชัดก่อนลงทรัพยากรเพิ่ม"],
 		},
 		notFor: {
 			en: ["A request for a guaranteed root cause", "Free scoping or validation for a decision already made", "A complete implementation plan from one session"],
-			th: ["คำขอ root cause แบบรับประกัน", "การขอ scope ฟรีหรือขอให้ยืนยันการตัดสินใจที่ทำไปแล้ว", "การคาดหวัง implementation plan ที่สมบูรณ์จาก session เดียว"],
+			th: ["การขอคำยืนยันว่าเจอต้นเหตุแน่นอน", "การขอประเมินขอบเขตฟรีหรือขอให้ยืนยันการตัดสินใจที่ทำไปแล้ว", "การคาดหวังแผนลงมือที่สมบูรณ์จากการคุยครั้งเดียว"],
 		},
 		inputs: {
 			en: ["What is happening now", "What has already been tried", "The decision under consideration", "Up to three relevant documents or workflow artifacts"],
-			th: ["สิ่งที่กำลังเกิดขึ้น", "สิ่งที่เคยลอง", "การตัดสินใจที่กำลังพิจารณา", "เอกสารหรือ workflow ที่เกี่ยวข้องไม่เกิน 3 ชิ้น"],
+			th: ["สิ่งที่กำลังเกิดขึ้น", "สิ่งที่เคยลอง", "การตัดสินใจที่กำลังพิจารณา", "เอกสารหรือขั้นตอนการทำงานที่เกี่ยวข้องไม่เกิน 3 ชิ้น"],
 		},
 		deliverables: {
 			en: ["Observable symptoms", "Decision currently at risk", "Preliminary system tensions", "Problem hypotheses", "Supporting and contradicting evidence", "Unknowns and evidence gaps", "What should not be concluded yet", "Stop, self-handle, refer, or deepen recommendation"],
-			th: ["Observable symptoms", "Decision currently at risk", "Preliminary system tensions", "Problem hypotheses", "หลักฐานที่สนับสนุนและขัดแย้ง", "Unknowns และ evidence gaps", "สิ่งที่ยังไม่ควรสรุป", "คำแนะนำให้หยุด ทำต่อเอง ส่งต่อ หรือตรวจลึก"],
+			th: ["สิ่งที่สังเกตได้", "การตัดสินใจที่กำลังเสี่ยง", "แรงตึงในระบบที่ควรตรวจ", "สมมติฐานของปัญหา", "หลักฐานที่สนับสนุนและขัดแย้ง", "สิ่งที่ยังไม่รู้และหลักฐานที่ยังขาด", "สิ่งที่ยังไม่ควรสรุป", "คำแนะนำให้หยุด ทำต่อเอง ส่งต่อ หรือตรวจลึก"],
 		},
 		boundaries: {
 			en: ["Not a full organizational diagnosis", "Not a root-cause claim", "Not an implementation plan", "Later work is separate and never automatic"],
-			th: ["ไม่ใช่การวินิจฉัยทั้งองค์กร", "ไม่อ้างว่าได้ root cause แล้ว", "ไม่ใช่ implementation plan", "งานถัดไปเป็น scope แยกและไม่เกิดขึ้นอัตโนมัติ"],
+			th: ["ไม่ใช่การวินิจฉัยทั้งองค์กร", "ไม่อ้างว่าเจอต้นเหตุแล้ว", "ไม่ใช่แผนลงมือฉบับสมบูรณ์", "งานถัดไปมีขอบเขตแยกและไม่เกิดขึ้นอัตโนมัติ"],
 		},
 		stoppingPoint: {
 			en: "Stop when the client has enough orientation to decide what evidence or action is responsible next.",
