@@ -30,14 +30,19 @@ const advisory = getService("strategic-decisions")!;
 
 	<section class="commission-list section">
 		<div class="container">
-			<header class="section-head"><p class="eyebrow">{th ? "หนึ่งแกนงาน หลายระดับความลึก" : "One body of work, several depths"}</p><h2>{th ? "เริ่มให้แคบ แล้วลงลึกเท่าที่ระบบจริงต้องการ" : "Begin narrowly. Go only as deep as the real system requires."}</h2></header>
+			<header class="section-head"><div><p class="eyebrow">{th ? "หนึ่งแกนงาน หลายระดับความลึก" : "One body of work, several depths"}</p><h2>{th ? "เริ่มให้แคบ แล้วลงลึกเท่าที่ระบบจริงต้องการ" : "Begin narrowly. Go only as deep as the real system requires."}</h2></div><p class="section-head__guide">{th ? "ไม่ต้องไล่จาก 01 — เริ่มจากประโยคที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วดูว่างานในระดับนั้นให้อะไร" : "You do not have to begin at 01. Start with the sentence closest to what is happening, then see what that depth of work provides."}</p></header>
 			<div class="commission-list__items">
 				{coreServicePathway.map((service) => (
 					<a href={servicePath(service.slug, lang)}>
-						<span>{service.level}</span>
-						<div class="commission-list__situation"><small>{th ? "สถานการณ์ที่งานนี้ช่วยถือ" : "The situation this work can hold"}</small><blockquote>“{service.feltSituation[lang]}”</blockquote></div>
-						<div class="commission-list__contract"><small>{service.name[lang]}</small><h3>{service.commission[lang]}</h3><p>{service.duration[lang]} · {service.price[lang]}</p></div>
-						<b aria-hidden="true">↗</b>
+						<header class="commission-list__identity">
+							<span>{service.level}</span>
+							<div><small>{service.name[lang]}</small><h3>{th ? service.thaiName : service.short[lang]}</h3></div>
+							<b>{th ? "ดูขอบเขตงาน" : "View the commission"}<i aria-hidden="true">↗</i></b>
+						</header>
+						<div class="commission-list__body">
+							<div class="commission-list__situation"><small>{th ? "เริ่มที่นี่ เมื่อคุณกำลังคิดว่า" : "Begin here when you are thinking"}</small><blockquote>“{service.feltSituation[lang]}”</blockquote></div>
+							<div class="commission-list__contract"><small>{th ? "สิ่งที่ว่าจ้างและได้รับ" : "What you commission and receive"}</small><p>{service.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
+						</div>
 					</a>
 				))}
 			</div>
@@ -69,16 +74,28 @@ const advisory = getService("strategic-decisions")!;
 	.contract-rules ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
 	.contract-rules li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
 	.commission-list { border-block: 1px solid var(--line); background: var(--paper-2); }
-	.section-head { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; }
-	.commission-list__items { border-top: 1px solid var(--line); }
-	.commission-list__items > a { display: grid; grid-template-columns: 2.5rem minmax(13rem, .8fr) minmax(15rem, 1.2fr) 1.5rem; gap: clamp(1rem, 3vw, 2rem); padding: 1.4rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
-	.commission-list__items > a > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.section-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(2rem, 8vw, 7rem); margin-bottom: 3rem; align-items: end; }
+	.section-head h2 { max-width: 20ch; margin-top: .8rem; }
+	.section-head__guide { max-width: 34rem; margin: 0; padding: 1rem 0 0 1.25rem; border-top: 1px solid var(--ink-1); color: var(--ink-2); line-height: 1.7; }
+	.commission-list__items { display: grid; gap: 1rem; }
+	.commission-list__items > a { display: block; border: 1px solid var(--line); background: var(--paper); color: inherit; text-decoration: none; transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease; }
+	.commission-list__items > a:hover { border-color: var(--accent-indigo); box-shadow: 0 1rem 2.5rem rgb(30 47 41 / .07); transform: translateY(-2px); }
+	.commission-list__identity { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; padding: 1.2rem 1.4rem; border-bottom: 1px solid var(--line); }
+	.commission-list__identity > span { align-self: start; color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; line-height: 1.5; }
 	.commission-list__items small { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
-	.commission-list__situation blockquote { margin: .6rem 0 0; color: var(--ink-1); font-size: 1rem; line-height: 1.65; }
-	.commission-list__contract h3 { margin-top: .6rem; font-size: 1rem; font-weight: 400; line-height: 1.65; }
-	.commission-list__contract p { margin-top: .7rem; color: var(--ink-2); font-size: .82rem; }
-	.commission-list__items b { color: var(--accent-indigo); font-weight: 400; }
-	.commission-list__items a:hover h3 { color: var(--accent-indigo-deep); }
+	.commission-list__identity h3 { margin-top: .25rem; color: var(--ink-1); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 500; line-height: 1.35; }
+	.commission-list__identity b { display: flex; gap: .8rem; align-items: center; color: var(--accent-indigo-deep); font-size: .78rem; font-weight: 500; }
+	.commission-list__identity i { display: grid; width: 2.25rem; height: 2.25rem; border: 1px solid currentColor; border-radius: 50%; place-items: center; font-size: 1rem; font-style: normal; transition: background 180ms ease, color 180ms ease; }
+	.commission-list__items > a:hover .commission-list__identity i { background: var(--accent-indigo-deep); color: var(--paper); }
+	.commission-list__body { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); }
+	.commission-list__situation, .commission-list__contract { padding: clamp(1.4rem, 3vw, 2.25rem); }
+	.commission-list__situation { background: var(--paper-3); }
+	.commission-list__situation blockquote { max-width: 34ch; margin: .9rem 0 0; color: var(--ink-1); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55; }
+	.commission-list__contract { border-left: 1px solid var(--line); }
+	.commission-list__contract > p { max-width: 58ch; margin-top: .9rem; color: var(--ink-1); font-size: .98rem; line-height: 1.75; }
+	.commission-list__contract dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+	.commission-list__contract dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; }
+	.commission-list__contract dd { margin: .35rem 0 0; color: var(--ink-2); font-size: .82rem; line-height: 1.5; }
 	.advisory { padding-block: clamp(6rem, 10vw, 9rem); }
 	.advisory blockquote { margin: 1.5rem 0 0; color: var(--ink-2); font-size: 1.15rem; line-height: 1.7; }
 	.advisory__grid > div:last-child > p, .stop-logic__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
@@ -91,6 +108,6 @@ const advisory = getService("strategic-decisions")!;
 	.stop-logic h2 { color: var(--ink-1); }
 	.stop-logic__grid > div:last-child > p { color: var(--ink-2); }
 	.stop-logic .btn { margin-top: 1.5rem; }
-	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .commission-list__items > a { grid-template-columns: 2rem 1fr; } .commission-list__contract { grid-column: 2; } .commission-list__items b { display: none; } }
-	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } }
+	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .section-head__guide { padding-left: 0; } .commission-list__body { grid-template-columns: 1fr; } .commission-list__contract { border-top: 1px solid var(--line); border-left: 0; } }
+	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-list__identity { grid-template-columns: 2rem minmax(0, 1fr); padding: 1rem; } .commission-list__identity b { grid-column: 2; justify-self: start; } .commission-list__situation, .commission-list__contract { padding: 1.25rem 1rem; } .commission-list__contract dl { grid-template-columns: 1fr; } }
 </style>
