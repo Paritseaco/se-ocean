@@ -27,7 +27,7 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 - Founder: Parit Ritchai
 - Core philosophy: ${registry.positioning.corePhilosophy}
 - Core promise: ${registry.positioning.corePromise}
-- Public sequence: Felt Recognition -> Emotional Containment -> Judgment -> Orientation -> Concrete Commercial Contract
+- Public sequence: Felt Recognition -> Agency-preserving Clarity -> Judgment -> Orientation -> Concrete Commercial Contract
 - Recognition language is not diagnosis and must not be used as emotional sales pressure.
 
 [Core concepts]

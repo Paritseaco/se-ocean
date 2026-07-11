@@ -27,7 +27,7 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 
 ## Public narrative
 - Begin with an organizational reality people can feel but cannot yet explain together.
-- Use the sequence: felt recognition, emotional containment, judgment, orientation, then a concrete commercial contract.
+- Use the sequence: felt recognition, agency-preserving clarity, judgment, orientation, then a concrete commercial contract.
 - Recognition language is not diagnosis. It must preserve dignity, uncertainty, and the reader's right to disagree.
 - Credibility comes first from judgment: staying with difficult cross-system reality without collapsing it into an easy answer.
 

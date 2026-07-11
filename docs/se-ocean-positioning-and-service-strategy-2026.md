@@ -38,7 +38,7 @@ Operating principles:
 
 เว็บไซต์ใหม่จึงต้องมีสองชั้นที่ทำงานต่อกัน ไม่ใช่เลือกอย่างใดอย่างหนึ่ง:
 
-1. **Felt Recognition & Judgment** — ทำให้ลูกค้าเห็นว่า SE Ocean เข้าใจสิ่งที่เกิดขึ้นใต้คำอธิบายทางการ อยู่กับความคลุมเครือโดยไม่รีบหาคนผิด และกล้าบอกว่ายังไม่รู้เมื่อหลักฐานยังไม่พอ
+1. **Felt Recognition, Judgment & Agency** — ช่วยลูกค้ามองความจริงให้ชัดโดยไม่รีบตัดสินหรือยัดเยียดคำตอบ วิเคราะห์ปัญหาและช่วยหาทางออกเมื่อเหมาะสม พร้อมทำให้ลูกค้าตัดสินใจได้ดีขึ้นโดยไม่ขโมยอำนาจการตัดสินใจไปจากเขา
 2. **Concrete Commercial Clarity** — เปลี่ยนโหมดอย่างชัดเจนเพื่อบอกขอบเขต สิ่งที่ต้องเปิดให้ดู ผู้เข้าร่วม ระยะเวลา สิ่งส่งมอบ การตัดสินใจที่งานรองรับ สิ่งที่ไม่รวม จุดจบของงาน ราคา และเงื่อนไขของงานถัดไป
 
 Concrete Commercial Clarity ไม่ได้ลดความซับซ้อน แต่สร้าง **commercial container** ที่แข็งแรงพอจะรองรับความซับซ้อนได้
@@ -131,7 +131,7 @@ The public journey must follow this sequence:
 ```text
 Felt Recognition
   ↓
-Emotional Containment
+Agency-preserving clarity
   ↓
 Judgment
   ↓
@@ -144,9 +144,9 @@ Concrete Commercial Contract
 
 Begin with scenes, contradictions, and sentences buyers already live with. Do not begin with the SE Ocean category or service names.
 
-### 3.2 Emotional Containment — “เรื่องนี้พูดได้โดยไม่ถูกรีบตัดสิน”
+### 3.2 Agency-preserving clarity — “มองเรื่องนี้ให้ชัดได้ โดยการตัดสินใจยังเป็นของคุณ”
 
-Show that fragility, uncertainty, and incomplete explanations can be held without dramatizing them. The reader must not feel exposed, blamed, or pushed into disclosing confidential detail.
+Show that fragility, uncertainty, and incomplete explanations can be examined without dramatizing or taking control away from the client. The reader should know that SE Ocean will not assign a conclusion, take executive authority, or push for confidential detail before it is needed.
 
 ### 3.3 Judgment — “คนนี้เห็นความต่างที่สำคัญ”
 
@@ -166,19 +166,19 @@ Recognition must never jump directly to a sales CTA. That would turn empathy int
 
 SE Ocean's credibility is the buyer's belief that:
 
-> **This is a practice that can stay present with difficult, fragile, and cross-system reality without breaking it into a convenient answer.**
+> **This is a practice that can look clearly at difficult, fragile, and cross-system reality without forcing it into a convenient answer—and can help me decide without deciding for me.**
 
 In the buyer's language:
 
-> **“คนนี้ไม่ได้รู้ทุกอย่าง แต่เขาจะไม่ทำให้สิ่งที่ยากพังเพราะรีบทำให้มันง่าย”**
+> **“คนนี้ไม่ได้รู้ทุกอย่าง แต่เขาจะช่วยให้ฉันเห็นสิ่งที่สำคัญขึ้น โดยไม่เอาสิทธิ์ตัดสินใจไปจากฉัน”**
 
 Public communication demonstrates this judgment by:
 
-- naming tensions precisely without diagnosing unseen people;
+- naming tensions precisely without turning people or systems into a premature verdict;
 - acknowledging what a pattern may mean and what it does not yet prove;
 - showing competing hypotheses rather than one dramatic explanation;
 - recognizing human load, fear, loyalty, informal care, and political reality without turning them into spectacle;
-- making practical consequences clear without becoming emotionally cold;
+- making practical consequences and possible ways forward clear without taking agency away;
 - recommending stop, self-handle, referral, or no change when appropriate;
 - keeping executive authority with the client.
 
@@ -462,7 +462,7 @@ A service-page view, assessment completion, or inquiry submission is not activat
 | Stage | Buyer question | Experience | Responsible next action |
 | --- | --- | --- | --- |
 | Recognition | “Is this what I am living through?” | Lived language, problem page, referral, insight | Explore the pattern |
-| Containment | “Can this be examined without blame or exposure?” | Humane framing and explicit uncertainty | Continue privately or share a bounded brief |
+| Agency-preserving clarity | “Can this be examined while the decision remains mine?” | Humane framing, explicit uncertainty, and preserved authority | Continue privately or share a bounded brief |
 | Judgment | “Can SE Ocean see distinctions that matter?” | Competing hypotheses, evidence labels, system maps | Test an evidence question |
 | Orientation | “What should I not decide too quickly?” | Checklist, Decision Gate article, assessment | Prepare one problem |
 | Safe start | “What exactly would I buy first?” | Problem First Read contract | Commission one bounded read |
@@ -603,7 +603,7 @@ The guardrail is that recognition and conversion may not increase by overstating
    - sentences heard in meetings;
    - responsibilities people carry without authority to name or resolve them;
    - fears beneath replacing people, systems, or structure;
-   - language that reflects reality without assigning blame;
+   - language that reflects reality without assigning a verdict or taking agency away;
    - what SE Ocean is willing and able to hold with the client;
    - what must not yet be concluded;
    - the transition from emotional recognition to commercial clarity;
@@ -654,7 +654,7 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 
 - Public communication begins with the difficult reality SE Ocean can help name, not the service it sells.
 - Human judgment is the primary trust mechanism; proof supports it but does not replace it.
-- The trust sequence is Recognition → Emotional Containment → Judgment → Orientation → Concrete Commercial Contract.
+- The trust sequence is Recognition → Agency-preserving clarity → Judgment → Orientation → Concrete Commercial Contract.
 - Vulnerability may be named with dignity, but never used as emotional leverage.
 - The service family, scopes, prices, evidence gates, and standalone entry remain approved.
 - Services become the answer to “what am I commissioning?” after the buyer recognizes the problem.
@@ -674,4 +674,6 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 
 Create the **page-by-page Message Architecture and Copy Skeleton** for the homepage, What’s Happening hub, one canonical problem page, How We Work, and Problem First Read. Validate that package with five target buyers before implementing the full visual rebuild.
 
-STATUS: DONE
+STATUS: IMPLEMENTATION COMPLETE — EXTERNAL VALIDATION PENDING
+
+เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว ส่วน Problem-language interviews, Narrative / Commercial comprehension tests, paid Problem First Read pilots และ operating rhythm ยังต้องรันกับผู้ซื้อจริงตาม [Validation Runbook](./se-ocean-validation-runbook-2026.md) ก่อนจึงจะถือว่า strategy execution ครบถ้วน

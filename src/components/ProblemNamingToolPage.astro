@@ -1,0 +1,151 @@
+---
+import Base from "../layouts/Base.astro";
+import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
+
+interface Props {
+	lang?: ProblemLanguageLang;
+	mode?: "tool" | "brief";
+}
+
+const { lang = "en", mode = "tool" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const isBrief = mode === "brief";
+const title = isBrief
+	? (th ? "One-Problem Brief — เตรียมปัญหาหนึ่งเรื่องให้พูดร่วมกันได้" : "One-Problem Brief — Prepare one problem for a better conversation")
+	: (th ? "เรียกชื่อปัญหาโดยไม่ต้องวินิจฉัย" : "Name the problem without diagnosing it");
+const description = isBrief
+	? (th ? "แบบเตรียมข้อมูลสั้น ๆ สำหรับปัญหาหนึ่งเรื่อง ใช้ในองค์กรหรือส่งให้ SE Ocean พิจารณาได้ โดยไม่ต้องเลือกบริการก่อน" : "A short preparation sheet for one difficult problem. Use it internally or share it with SE Ocean without choosing a service first.")
+	: (th ? "เลือกภาษาที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วแยกสิ่งที่เห็นออกจากสิ่งที่ยังต้องตรวจ" : "Find language close to what is happening, then separate what is visible from what still needs checking.");
+---
+
+<Base lang={lang} title={title} description={description}>
+	<section class="naming-hero">
+		<div class="container naming-hero__grid">
+			<div>
+				<a class="back-link" href={`${prefix}/problems`}>← {th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"}</a>
+				<p class="eyebrow">{isBrief ? (th ? "เครื่องมือเตรียมการคุย" : "Conversation preparation") : (th ? "Problem Naming Tool" : "Problem Naming Tool")}</p>
+				<h1>{isBrief ? (th ? "เขียนปัญหาหนึ่งเรื่องให้คนอื่นเห็นภาพเดียวกัน" : "Put one problem into words others can examine with you.") : (th ? "บางปัญหาไม่ได้ขาดคำตอบ แต่อาจยังไม่มีชื่อที่แม่นพอ" : "Some problems do not lack answers. They lack a name precise enough to examine.")}</h1>
+				<p>{isBrief ? (th ? "ใช้แบบนี้ก่อนประชุม ก่อนส่งบริบท หรือก่อนตัดสินใจว่าจะขอความช่วยเหลือจากใคร" : "Use this before a meeting, before sharing context, or before deciding who should help.") : (th ? "เครื่องมือนี้ไม่ได้บอกว่าคุณมีปัญหาอะไร แต่ช่วยให้คุณเริ่มจากสิ่งที่เห็น สิ่งที่ได้ยิน และการตัดสินใจที่กำลังจะมาถึง" : "This tool does not diagnose your organization. It helps you start with what you see, what you hear, and the decision approaching.")}</p>
+			</div>
+			<aside><strong>{th ? "ข้อมูลไม่ถูกส่งออกจากหน้านี้" : "Nothing is sent from this page."}</strong><span>{th ? "สิ่งที่เขียนจะอยู่ใน browser จนกว่าคุณจะเลือกส่งเอง" : "What you write stays in this browser until you choose to share it."}</span></aside>
+		</div>
+	</section>
+
+	<section class="naming-workspace section">
+		<div class="container naming-workspace__grid">
+			<form id="problem-naming-form" class="naming-form" data-mode={mode}>
+				{!isBrief && <fieldset>
+					<legend>{th ? "ประโยคไหนใกล้กับสิ่งที่กำลังเกิดขึ้น" : "Which sentence is closest to what is happening?"}</legend>
+					<p class="field-note">{th ? "เลือกได้มากกว่าหนึ่งข้อ หรือข้ามไปเขียนเองก็ได้" : "Choose more than one, or skip this and write your own account."}</p>
+					<div class="pattern-options">
+						{problemLanguagePatterns.map((pattern) => <label class="pattern-option"><input type="checkbox" name="pattern" value={pattern.slug} /><span><small>{String(pattern.order).padStart(2, "0")} · {pattern.category[lang]}</small><strong>{pattern.title[lang]}</strong><em>{pattern.privateTruth[lang]}</em></span></label>)}
+					</div>
+				</fieldset>}
+				<label>{th ? "ตอนนี้เกิดอะไรขึ้น" : "What is happening now?"}<textarea name="visible" rows="5" placeholder={th ? "เขียนสิ่งที่เกิดขึ้นจริง ไม่ต้องอธิบายว่าใครผิด" : "Describe what is happening. You do not need to explain who is at fault."} required></textarea></label>
+				<label>{th ? "เคยลองอะไรมาแล้ว" : "What has already been tried?"}<textarea name="tried" rows="4" placeholder={th ? "เช่น เปลี่ยนคน เพิ่มประชุม ซื้อระบบ ปรับโครงสร้าง หรือรอให้สถานการณ์ดีขึ้น" : "For example: changed people, added meetings, bought a system, restructured, or waited."} required></textarea></label>
+				<label>{th ? "กำลังจะตัดสินใจเรื่องใด" : "Which decision is approaching?"}<textarea name="decision" rows="4" placeholder={th ? "อะไรที่กำลังจะถูกเปลี่ยน อนุมัติ หยุด หรือเร่ง" : "What is about to be changed, approved, stopped, or accelerated?"} required></textarea></label>
+				<div class="form-actions"><button class="btn btn-primary btn-lg" type="submit">{isBrief ? (th ? "สร้าง One-Problem Brief" : "Create the One-Problem Brief") : (th ? "ช่วยเรียกชื่อปัญหา" : "Help name the problem")} →</button><button class="text-button" type="reset">{th ? "เริ่มใหม่" : "Start again"}</button></div>
+			</form>
+
+			<aside class="naming-result" aria-live="polite">
+				<div id="naming-empty"><p class="eyebrow">{th ? "พื้นที่สำหรับการมองครั้งแรก" : "A first reading"}</p><h2>{th ? "ผลลัพธ์จะปรากฏตรงนี้" : "Your working note will appear here."}</h2><p>{th ? "เราไม่กำลังหา root cause เรากำลังหาภาษาที่ช่วยให้การตัดสินใจถัดไปรับผิดชอบขึ้น" : "We are not looking for a root cause. We are finding language that makes the next decision more responsible."}</p></div>
+				<div id="naming-result" hidden>
+					<div class="result-toolbar"><p class="eyebrow">{isBrief ? "One-Problem Brief" : (th ? "บันทึกตั้งต้น" : "Working note")}</p><button id="print-brief" class="text-button" type="button">{th ? "พิมพ์ / บันทึก PDF" : "Print / save PDF"}</button></div>
+					<h2 id="result-heading"></h2>
+					<div class="result-block"><span>{th ? "สิ่งที่เห็น" : "What is visible"}</span><p id="result-visible"></p></div>
+					<div class="result-block"><span>{th ? "สิ่งที่อาจกำลังสร้างมัน" : "What may be producing it"}</span><p id="result-possible"></p></div>
+					<div class="result-block"><span>{th ? "สิ่งที่ยังพิสูจน์ไม่ได้" : "What this does not yet prove"}</span><p id="result-not-proven"></p></div>
+					<div class="result-block"><span>{th ? "คำถามหลักฐานถัดไป" : "Evidence question"}</span><p id="result-question"></p></div>
+					<div class="result-block result-block--decision"><span>{th ? "การตัดสินใจที่ควรระวัง" : "Decision at risk"}</span><p id="result-decision"></p></div>
+					<div class="result-footer"><p>{th ? "นี่เป็นภาษาตั้งต้น ไม่ใช่คำวินิจฉัย หากต้องการให้เราช่วยอ่านต่อ" : "This is a working language, not a diagnosis. If you want help reading it further,"} <a href={`${prefix}/apply`}>{th ? "ส่งบริบทให้เราดู" : "share the context with us"} →</a></p><a class="brief-link" href={`${prefix}/one-problem-brief`}>{th ? "เปิดแบบ One-Problem Brief ฉบับเต็ม" : "Open the full One-Problem Brief"} →</a></div>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<script is:inline define:vars={{ patterns: problemLanguagePatterns, lang, isBrief }}>
+		const form = document.getElementById("problem-naming-form");
+		const empty = document.getElementById("naming-empty");
+		const output = document.getElementById("naming-result");
+		const get = (id) => document.getElementById(id);
+		const selected = () => [...document.querySelectorAll('input[name="pattern"]:checked')].map((input) => patterns.find((pattern) => pattern.slug === input.value)).filter(Boolean);
+		form?.addEventListener("submit", (event) => {
+			event.preventDefault();
+			const data = new FormData(form);
+			const picked = selected();
+			const first = picked[0];
+			const visible = String(data.get("visible") || "").trim();
+			const tried = String(data.get("tried") || "").trim();
+			const decision = String(data.get("decision") || "").trim();
+			const chosenTitle = first ? first.title[lang] : (lang === "th" ? "ปัญหาหนึ่งเรื่องที่ยังต้องอ่านให้ชัด" : "One problem that still needs a clearer reading");
+			const possible = first ? first.possibleTensions[lang][0] : (lang === "th" ? "สิ่งที่เกิดขึ้นอาจไม่ได้ถูกสร้างตรงจุดที่เห็น" : "What is visible may not be where the problem is produced.");
+			const notProven = first ? first.notYetProven[lang][0] : (lang === "th" ? "ยังสรุปไม่ได้ว่าคนหรือทางแก้ที่ชัดที่สุดคือต้นเหตุ" : "It does not yet prove that the most visible person or fix is the cause.");
+			const question = first ? first.evidenceQuestions[lang][0] : (lang === "th" ? "เหตุการณ์จริงหนึ่งเรื่องจะช่วยแยกสิ่งที่เกิดจากสิ่งที่คาดได้อย่างไร" : "Which real case would help separate what happened from what is assumed?");
+			const risk = first ? first.decisionAtRisk[lang] : decision;
+			get("result-heading").textContent = chosenTitle;
+			get("result-visible").textContent = visible + (tried ? ` ${lang === "th" ? "สิ่งที่เคยลอง:" : "Tried:"} ${tried}` : "");
+			get("result-possible").textContent = possible;
+			get("result-not-proven").textContent = notProven;
+			get("result-question").textContent = question;
+			get("result-decision").textContent = risk;
+			empty.hidden = true;
+			output.hidden = false;
+			output.scrollIntoView({ behavior: "smooth", block: "start" });
+		});
+		document.getElementById("print-brief")?.addEventListener("click", () => window.print());
+		form?.addEventListener("reset", () => {
+			window.setTimeout(() => {
+				empty.hidden = false;
+				output.hidden = true;
+			}, 0);
+		});
+	</script>
+</Base>
+
+<style>
+	.naming-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.naming-hero__grid, .naming-workspace__grid { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(18rem, .78fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+	.naming-hero__grid { min-height: min(58svh, 38rem); padding-block: 4.5rem; }
+	.back-link { display: inline-block; margin-bottom: 3.2rem; color: var(--ink-3); font-size: .84rem; text-decoration: none; }
+	.naming-hero h1 { max-width: 18ch; font-size: clamp(2.6rem, 4.5vw, 4.1rem); line-height: 1.08; }
+	.naming-hero p:not(.eyebrow):not(.back-link) { max-width: 46rem; margin-top: 1.4rem; color: var(--ink-2); line-height: 1.75; }
+	.naming-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.2rem; }
+	.naming-hero aside strong, .naming-hero aside span { display: block; }
+	.naming-hero aside strong { font-family: var(--font-heading); font-size: 1.45rem; font-weight: 400; }
+	.naming-hero aside span { margin-top: .7rem; color: var(--ink-2); font-size: .88rem; line-height: 1.65; }
+	.naming-workspace { background: var(--paper-2); }
+	.naming-workspace__grid { align-items: start; }
+	.naming-form, .naming-result { border-top: 1px solid var(--ink-1); padding-top: 1.2rem; }
+	.naming-form { display: grid; gap: 1.4rem; }
+	.naming-form fieldset { margin: 0; padding: 0; border: 0; }
+	.naming-form legend { font-family: var(--font-heading); font-size: 1.6rem; }
+	.field-note { margin-top: .35rem; color: var(--ink-3); font-size: .88rem; }
+	.pattern-options { display: grid; gap: .55rem; margin-top: 1.15rem; }
+	.pattern-option { display: grid; grid-template-columns: 1rem 1fr; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+	.pattern-option input { margin-top: .3rem; accent-color: var(--accent-indigo); }
+	.pattern-option span { display: grid; gap: .2rem; }
+	.pattern-option small { color: var(--accent-amber-readable); font-size: .7rem; }
+	.pattern-option strong { font-family: var(--font-heading); font-size: 1.08rem; font-weight: 400; }
+	.pattern-option em { color: var(--ink-2); font-size: .86rem; font-style: normal; line-height: 1.55; }
+	.naming-form > label { display: grid; gap: .45rem; color: var(--ink-2); font-size: .9rem; }
+	.naming-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 2px; background: var(--paper-pure); padding: .85rem; color: var(--ink-1); font: inherit; resize: vertical; }
+	.naming-form textarea:focus { outline: 2px solid var(--accent-indigo-soft); border-color: var(--accent-indigo); }
+	.form-actions, .result-toolbar, .result-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+	.text-button { border: 0; border-bottom: 1px solid var(--accent-indigo); background: transparent; color: var(--accent-indigo-deep); padding: .25rem 0; font: inherit; font-size: .88rem; cursor: pointer; }
+	.naming-result { min-height: 20rem; }
+	.naming-result h2 { font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.15; }
+	.naming-result > div > p:not(.eyebrow) { margin-top: .9rem; color: var(--ink-2); line-height: 1.7; }
+	.result-toolbar { justify-content: space-between; }
+	.result-block { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.result-block span { color: var(--accent-amber-readable); font-size: .74rem; font-weight: 600; }
+	.result-block p { margin-top: .4rem; color: var(--ink-2); line-height: 1.7; }
+	.result-block--decision { border-top: 1px solid var(--ink-1); }
+	.result-footer { margin-top: 1.2rem; justify-content: space-between; }
+	.result-footer p { max-width: 28rem; color: var(--ink-2); font-size: .88rem; line-height: 1.6; }
+	.result-footer a { color: var(--accent-indigo-deep); text-decoration: none; }
+	.brief-link { white-space: nowrap; font-size: .88rem; }
+	@media print { .site-header, .site-footer, .naming-hero, .naming-form, .result-toolbar button, .result-footer .brief-link { display: none !important; } .naming-workspace { padding: 0; background: #fff; } .naming-workspace__grid { display: block; } .naming-result { border: 0; } }
+	@media (max-width: 900px) { .naming-hero__grid, .naming-workspace__grid { grid-template-columns: 1fr; } }
+	@media (max-width: 640px) { .naming-hero__grid { min-height: auto; padding-block: 3.5rem; } .naming-hero h1 { font-size: 2.25rem; } .naming-hero aside { margin-top: 1rem; } }
+</style>

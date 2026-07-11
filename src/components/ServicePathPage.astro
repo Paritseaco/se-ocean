@@ -26,8 +26,8 @@ const structuredData = {
 
 	<section class="commission-intro section">
 		<div class="container commission-intro__grid">
-			<header><p class="eyebrow">{th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning"}</p><h2>{service.name[lang]}</h2>{th && <p class="thai-name">{service.thaiName}</p>}</header>
-			<div><p class="commission-copy">{service.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl></div>
+				<header><p class="eyebrow">{th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning"}</p><h2>{service.name[lang]}</h2>{th && <p class="thai-name">{service.thaiName}</p>}</header>
+				<div><p class="commission-copy">{service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
 		</div>
 	</section>
 
@@ -72,6 +72,7 @@ const structuredData = {
 	.commission-intro dl div, .scopes dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
 	.commission-intro dt, .scopes dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
 	.commission-intro dd, .scopes dd { margin: 0; color: var(--ink-2); line-height: 1.6; }
+	.output-note { margin-top: 1rem; border-left: 2px solid var(--accent-amber); padding-left: .9rem; color: var(--ink-2); font-size: .9rem; line-height: 1.65; }
 	.depth-nav { position: sticky; z-index: 10; top: var(--header-height); border-block: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); }
 	.depth-nav .container { display: grid; grid-template-columns: repeat(4, 1fr); }
 	.depth-nav a { display: flex; gap: .6rem; padding: .8rem .6rem; border-right: 1px solid var(--line); color: var(--ink-2); font-size: .78rem; text-decoration: none; }

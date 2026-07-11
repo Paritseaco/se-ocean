@@ -1,0 +1,90 @@
+# SE Ocean Validation Runbook 2026
+
+สถานะ: เครื่องมือพร้อมรัน / human validation ยังไม่เริ่ม
+
+เอกสารนี้เป็น execution layer ของ [se-ocean-positioning-and-service-strategy-2026.md](./se-ocean-positioning-and-service-strategy-2026.md) ไม่ใช่หลักฐานว่ามีผู้ซื้อจริงเข้าร่วมแล้ว
+
+## สิ่งที่พร้อมแล้วใน product surface
+
+- Problem Language library 8 รูปแบบ
+- Problem Naming Tool: `/problem-naming-tool` และ `/th/problem-naming-tool`
+- One-Problem Brief: `/one-problem-brief` และ `/th/one-problem-brief`
+- Decision Risk Self-Assessment
+- Problem pages ที่แยก visible, possible tension, non-proof และ evidence question
+- Problem First Read ที่ระบุ participants, duration, fee, output note และ stopping point
+
+## Gate A: Problem-language interviews
+
+ผู้เข้าร่วม: MD, COO หรือ decision owner อย่างน้อย 5 คน จากธุรกิจที่มีปัญหาข้ามทีม
+
+วิธีรัน:
+
+1. ให้เปิด homepage โดยไม่อธิบาย SE Ocean ล่วงหน้า
+2. ขอให้เลือกหนึ่งประโยคที่ใกล้กับสิ่งที่เคยเจอ
+3. ถามว่า “คุณเรียกสิ่งนี้ว่าอะไรในที่ทำงานของคุณ”
+4. ให้เปิด problem page ที่เลือก และถามว่าส่วนใดตรง / ไม่ตรง / รุกล้ำเกินไป
+5. บันทึกคำของผู้เข้าร่วม ไม่บันทึกชื่อองค์กรหรือบริบทลับใน analytics
+
+ผ่านเมื่อ:
+
+- อย่างน้อย 4 จาก 5 พบ lived statement ที่ตรงกับประสบการณ์
+- อย่างน้อย 4 จาก 5 อธิบายได้ว่า SE Ocean ช่วยเรื่องอะไรโดยไม่ท่องชื่อ category
+- อย่างน้อย 4 จาก 5 บอกว่าภาษาคม เคารพสิทธิ์ในการตัดสินใจ และไม่บังคับให้เปิดเผยเกินจำเป็น
+- ไม่มีผู้เข้าร่วมรู้สึกว่าต้องเปิดเผยข้อมูลลับ
+
+## Gate B: Narrative and commercial comprehension
+
+ให้ผู้เข้าร่วมชุดใหม่ 5 คนดู homepage → problem page → Problem First Read โดยไม่มีคำอธิบายเพิ่ม
+
+บันทึกคำตอบ 6 ข้อ:
+
+- หน้านี้เริ่มจากอะไร
+- SE Ocean ช่วยปัญหาแบบไหน
+- ควรทำอะไรต่อ
+- ถ้าเริ่มงาน จะกำลังซื้ออะไร
+- ต้องเตรียมข้อมูลอะไร
+- งานนี้พิสูจน์อะไรไม่ได้
+
+ผ่านเมื่อ 4 จาก 5 ตอบแต่ละข้อได้ถูกทิศทาง และไม่เกิน 1 คนจัด SE Ocean เป็น HR consultant, generic consultant, coaching หรือ technology implementer
+
+## Gate C: Paid Problem First Read pilots
+
+รัน 3 ราย อย่างน้อย 2 problem types และเก็บเวลา:
+
+- pre-read
+- session 90 นาที
+- analysis
+- เขียน 3–5 page note
+- clarification และ follow-up
+
+หลังส่ง note ให้ถาม:
+
+- อะไรชัดขึ้น
+- อะไรยังไม่ควรสรุป
+- งานนี้ต่างจาก consultation ทั่วไปอย่างไร
+- ก้าวถัดไปที่รับผิดชอบคืออะไร
+
+ผ่านเมื่อทั้ง 3 รายอธิบายความชัดเจนที่เพิ่มขึ้นได้, อย่างน้อย 2 รายเห็นความต่างจาก consultation ทั่วไป, และ note ทุกฉบับแยก evidence, hypothesis, unknowns และ recommendation
+
+## Privacy-safe measurement contract
+
+อนุญาตให้วัดเฉพาะ event และ route ต่อไปนี้:
+
+- `problem_pattern_viewed`
+- `problem_naming_completed`
+- `one_problem_brief_printed`
+- `assessment_completed`
+- `problem_first_read_viewed`
+- `inquiry_submitted`
+
+ห้ามส่ง raw text, problem context, email, name, organization, decision narrative หรือ PII เข้า analytics ทุกกรณี ตัววัดจาก human interview และ pilot ต้องเก็บใน research log ที่ควบคุมสิทธิ์แยกจาก public analytics
+
+## Operating rhythm หลังผ่าน validation
+
+- problem-language insight 1–2 ชิ้นต่อสัปดาห์
+- bilingual anchor article เดือนละ 1 ชิ้น
+- target-account outreach 8 รายต่อสัปดาห์
+- partner conversations 3 รายต่อสัปดาห์
+- decision roundtable ทุก 6 สัปดาห์
+
+ห้ามเริ่ม paid ads หรือสรุปว่า conversion ดีขึ้นจนกว่า Gate A–C จะผ่าน

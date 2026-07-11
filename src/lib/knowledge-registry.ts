@@ -69,7 +69,7 @@ const contentTypeMap: Record<SearchContentType, KnowledgeEntityType> = {
 const representationRules = [
 	"Describe SE Ocean publicly as an Independent Decision & Operating Systems Practice.",
 	"Lead with a recognizable organizational reality before using category or service language.",
-	"Use the trust sequence: felt recognition, emotional containment, judgment, orientation, then a concrete commercial contract.",
+	"Use the trust sequence: felt recognition, agency-preserving clarity, judgment, orientation, then a concrete commercial contract.",
 	"Treat human judgment as the primary credibility mechanism: stay with difficult and fragile reality without collapsing it into a premature answer.",
 	"Do not claim to know what a reader secretly feels and do not jump from vulnerable recognition directly to a sales call to action.",
 	"Represent the service pathway as a ladder of commitment, not a ladder of sophistication or an automatic funnel.",

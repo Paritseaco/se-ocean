@@ -25,6 +25,8 @@ export type ServicePathwayItem = {
 	commission: LocalizedText;
 	duration: LocalizedText;
 	price: LocalizedText;
+	participants: LocalizedText;
+	outputNote?: LocalizedText;
 	for: LocalizedList;
 	notFor: LocalizedList;
 	inputs: LocalizedList;
@@ -92,6 +94,8 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		duration: { en: "Pre-read + 90 minutes + note within 3 business days", th: "อ่านข้อมูลล่วงหน้า + คุย 90 นาที + ส่งบันทึกภายใน 3 วันทำการ" },
 		price: { en: "USD 750 fixed fee", th: "25,000 บาท ราคาคงที่" },
+		participants: { en: "Decision owner + no more than 1–2 necessary participants", th: "ผู้ถือการตัดสินใจและผู้เกี่ยวข้องที่จำเป็นไม่เกิน 1–2 คน" },
+		outputNote: { en: "A 3–5 page Problem First Read Note delivered within three business days.", th: "Problem First Read Note ความยาว 3–5 หน้า ส่งภายใน 3 วันทำการ" },
 		for: {
 			en: ["A recurring or consequential problem that is difficult to name", "A live decision about people, workflow, technology, or structure", "A leader who needs a disciplined first read before committing more resources"],
 			th: ["ปัญหาที่เกิดซ้ำหรือมีผลสูงแต่ยังเรียกชื่อได้ยาก", "การตัดสินใจจริงเรื่องคน ขั้นตอนการทำงาน เทคโนโลยี หรือโครงสร้าง", "ผู้นำที่ต้องการอ่านสถานการณ์ให้ชัดก่อนลงทรัพยากรเพิ่ม"],
@@ -153,6 +157,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		duration: { en: "5 business days to 4 weeks, depending on scope", th: "5 วันทำการถึง 4 สัปดาห์ ตามขอบเขต" },
 		price: { en: "USD 2,500–10,000", th: "THB 75,000–350,000" },
+		participants: { en: "2–4 relevant stakeholders for a focused scope; broader participation by evidence plan", th: "ผู้เกี่ยวข้อง 2–4 คนสำหรับขอบเขต focused และเพิ่มตามแผนหลักฐานเมื่อเป็นงานข้ามระบบ" },
 		for: {
 			en: ["Problems that survived previous fixes", "Conflicting explanations across teams", "A change decision that requires evidence across authority, workflow, information, people, or technology"],
 			th: ["ปัญหาที่ยังอยู่หลังการแก้ครั้งก่อน", "หลายทีมอธิบายปัญหาคนละแบบ", "การตัดสินใจเปลี่ยนแปลงที่ต้องใช้หลักฐานข้ามอำนาจ workflow ข้อมูล คน หรือเทคโนโลยี"],
@@ -233,6 +238,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		duration: { en: "4–8 weeks", th: "4–8 สัปดาห์" },
 		price: { en: "USD 10,000–25,000", th: "THB 350,000–875,000" },
+		participants: { en: "Decision owner, internal sponsor, and relevant system owners", th: "ผู้ถือการตัดสินใจ ผู้สนับสนุนภายใน และเจ้าของระบบที่เกี่ยวข้อง" },
 		for: {
 			en: ["A credible diagnosis or equivalent internal evidence already exists", "The change crosses roles, workflow, authority, information, or technology", "Specialist builders need an implementation-ready design"],
 			th: ["มี diagnostic ที่น่าเชื่อถือหรือหลักฐานภายในระดับเทียบเท่าแล้ว", "การเปลี่ยนแปลงข้ามบทบาท workflow อำนาจ ข้อมูล หรือเทคโนโลยี", "ทีม specialist ต้องการแบบที่พร้อมนำไปสร้าง"],
@@ -298,6 +304,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		duration: { en: "Runs with the implementation programme", th: "ดำเนินไปพร้อม implementation programme" },
 		price: { en: "15–20% of build budget, USD 5,000 minimum", th: "15–20% ของ build budget, ขั้นต่ำ THB 175,000" },
+		participants: { en: "SE Ocean design authority, client delivery owners, and implementation specialists", th: "SE Ocean ในฐานะผู้ถืออำนาจด้านแบบ เจ้าของงานฝั่งลูกค้า และ specialist ที่ลงมือสร้าง" },
 		for: {
 			en: ["Multiple specialists or teams must interpret one design", "Governance, human, or decision requirements can be lost during build", "The client needs independent acceptance logic"],
 			th: ["หลาย specialist หรือหลายทีมต้องตีความแบบเดียวกัน", "เงื่อนไข governance, human หรือ decision อาจหายไประหว่าง build", "ลูกค้าต้องการ acceptance logic ที่เป็นอิสระ"],
@@ -359,6 +366,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		duration: { en: "Project advisory or 3-month minimum when continuity is required", th: "Project advisory หรือขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity" },
 		price: { en: "USD 3,000–6,000 per month", th: "THB 100,000–200,000 ต่อเดือน" },
+		participants: { en: "Decision owner and only the people necessary to hold the defined decision", th: "ผู้ถือการตัดสินใจและผู้เกี่ยวข้องเท่าที่จำเป็นต่อการตัดสินใจนั้น" },
 		for: {
 			en: ["A defined high-consequence decision", "Executive trade-offs crossing strategy, operations, people, or technology", "A bounded need for recurring external judgment"],
 			th: ["High-consequence decision ที่นิยามได้ชัด", "Executive trade-off ที่ข้ามกลยุทธ์ งาน คน หรือเทคโนโลยี", "ความต้องการ external judgment แบบเกิดซ้ำและมีขอบเขต"],
