@@ -99,7 +99,7 @@ const situations = isThai
 const navMenus = isThai
 	? [
 		{
-			label: "สิ่งที่กำลังเกิดขึ้น",
+			label: "ปัญหาที่เราช่วยอ่าน",
 			lede: "หาภาษาที่ใกล้กับความจริง ก่อนรีบเลือกคำอธิบายหรือทางแก้",
 			href: "/th/problems",
 			links: [
@@ -111,7 +111,7 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "หลักฐาน",
+			label: "วิธีคิดและความน่าเชื่อถือ",
 			lede: "ดูว่าดุลยพินิจและหลักฐานเปลี่ยนการตัดสินใจอย่างไร โดยไม่กล่าวอ้างเกินจริง",
 			href: "/th/case-studies",
 			links: [
@@ -123,7 +123,7 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "วิธีทำงาน",
+			label: "งานที่เริ่มได้",
 			lede: "เมื่อเข้าใจปัญหาแล้ว ดูว่าสามารถว่าจ้างอะไร ได้อะไร และงานจบตรงไหน",
 			href: "/th/how-we-work",
 			links: [
@@ -138,7 +138,7 @@ const navMenus = isThai
 	]
 	: [
 		{
-			label: "What’s happening",
+			label: "Problems we help read",
 			lede: "Find language close to the reality before choosing an explanation or fix",
 			href: "/problems",
 			links: [
@@ -150,7 +150,7 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "Evidence",
+			label: "Judgment and credibility",
 			lede: "See how judgment and evidence changed a decision without inflated claims",
 			href: "/case-studies",
 			links: [
@@ -162,7 +162,7 @@ const navMenus = isThai
 			],
 		},
 		{
-			label: "How we work",
+			label: "Ways to begin",
 			lede: "After the problem is understood, see what can be commissioned, received, and stopped",
 			href: "/how-we-work",
 			links: [
@@ -299,11 +299,13 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	* { box-sizing: border-box; }
 	html { scroll-behavior: smooth; }
 	body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: 1rem; line-height: 1.72; text-rendering: optimizeLegibility; }
-	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-serif-th); line-height: 1.78; }
+	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); line-height: 1.75; }
 	body.lang-th h1,
 	body.lang-th h2,
 	body.lang-th h3 {
-		line-height: 1.28;
+		line-height: 1.22;
+		font-weight: 500;
+		letter-spacing: -.032em;
 		overflow-wrap: break-word;
 	}
 	a { color: inherit; }
@@ -311,8 +313,8 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	h1, h2, h3, h4 { margin: 0; color: var(--ink-1); font-family: var(--font-heading); font-weight: 400; letter-spacing: -.018em; }
 	body.lang-en h1, body.lang-en .display-serif { font-family: var(--font-heading); }
 	p { margin: 0; }
-	.container { width: min(calc(100% - 4rem), var(--max-site)); margin-inline: auto; }
-	.section { padding: clamp(4.5rem, 7vw, 7rem) 0; }
+	.container { width: min(calc(100% - 4rem), 76rem); margin-inline: auto; }
+	.section { padding: clamp(3.75rem, 6vw, 5.75rem) 0; }
 	.body-shell .eyebrow { margin: 0 0 1rem; color: var(--accent-indigo-deep); font-family: var(--font-body); font-size: .78rem; font-weight: 600; letter-spacing: .025em; text-transform: none; }
 	.btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid var(--ink-1); border-radius: 2px; padding: .78rem 1.2rem; font-size: .95rem; font-weight: 500; text-decoration: none; transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base); }
 	.btn:hover { transform: translateY(-2px); }
@@ -323,17 +325,17 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	.skip-link { position: fixed; z-index: 100; top: .5rem; left: .5rem; transform: translateY(-150%); background: #fff; padding: .6rem; }
 	.skip-link:focus { transform: translateY(0); }
 	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
-	.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(16px); }
+	.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 76%, transparent); background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(18px); }
 	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; gap: 1.5rem; }
 	.site-logo { display: inline-flex; text-decoration: none; }
-	.nav-links { display: flex; align-items: center; gap: 1.15rem; }
+	.nav-links { display: flex; align-items: center; gap: .95rem; }
 	.nav-link, .lang-switch { color: var(--ink-2); font-size: .95rem; font-weight: 400; text-decoration: none; }
 	.nav-link:hover, .nav-link.is-active, .lang-switch:hover { color: var(--accent-indigo); }
 	.nav-menu { position: relative; }
-	.nav-menu summary { display: inline-flex; min-height: 2.25rem; align-items: center; color: var(--ink-2); cursor: pointer; font-size: .95rem; list-style: none; }
+	.nav-menu summary { display: inline-flex; min-height: 2.25rem; align-items: center; color: var(--ink-2); cursor: pointer; font-size: .88rem; list-style: none; }
 	.nav-menu summary::-webkit-details-marker { display: none; }
-	.nav-menu summary::after { content: "·"; margin-left: .42rem; color: var(--accent-amber); }
-	.nav-menu[open] summary::after { content: "−"; }
+	.nav-menu summary::after { content: "⌄"; margin-left: .38rem; color: var(--accent-amber); font-size: .72rem; }
+	.nav-menu[open] summary::after { content: "⌃"; }
 	.nav-menu.is-active summary, .nav-menu summary:hover { color: var(--accent-indigo-deep); }
 	.nav-menu-panel { position: absolute; top: calc(100% + 1.15rem); left: 50%; display: grid; width: min(32rem, 84vw); transform: translateX(-50%); border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 96%, var(--paper-pure)); box-shadow: 0 18px 45px rgba(24,32,31,.12); }
 	.nav-menu-panel::before { content: ""; position: absolute; inset: -1.15rem 0 auto; height: 1.15rem; }
@@ -378,9 +380,9 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	}
 	@media (max-width: 640px) {
-		.section { padding-block: 4.25rem; }
-		main section:first-child h1 { font-size: 2.25rem !important; line-height: 1.14; }
-		body.lang-th main section:first-child h1 { font-size: 2.15rem !important; line-height: 1.28; }
+		.section { padding-block: 3.5rem; }
+		main section:first-child h1 { font-size: 2.15rem !important; line-height: 1.12; }
+		body.lang-th main section:first-child h1 { font-size: 2rem !important; line-height: 1.2; }
 		.container, .nav-shell { width: min(calc(100% - 2rem), var(--max-site)); }
 		.footer-grid { grid-template-columns: 1fr; }
 		.footer-bottom { align-items: flex-start; gap: 1rem; flex-direction: column; }

@@ -1,0 +1,21 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#E9E5DA"/>
+  <g stroke="#B9B5AA" stroke-width="2">
+    <path d="M120 210H1080"/>
+    <path d="M120 420H1080"/>
+  </g>
+  <g fill="#F7F3EA" stroke="#335F52" stroke-width="2">
+    <circle cx="210" cy="210" r="34"/><circle cx="470" cy="210" r="34"/><circle cx="730" cy="210" r="34"/><circle cx="990" cy="210" r="34"/>
+  </g>
+  <path d="M210 420H470L600 344L730 420H990" stroke="#A9583F" stroke-width="4"/>
+  <g fill="#26312C">
+    <circle cx="210" cy="420" r="14"/><circle cx="470" cy="420" r="14"/><circle cx="600" cy="344" r="22"/><circle cx="730" cy="420" r="14"/><circle cx="990" cy="420" r="14"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#535B55" font-size="16" text-anchor="middle">
+    <text x="210" y="157">TASK</text><text x="470" y="157">HANDOFF</text><text x="730" y="157">REVIEW</text><text x="990" y="157">DONE</text>
+    <text x="600" y="302" fill="#7F4939" font-weight="700">DECISION</text>
+  </g>
+  <text x="120" y="102" fill="#335F52" font-family="Arial, sans-serif" font-size="18" letter-spacing="1.4">WORKFLOW</text>
+  <text x="120" y="376" fill="#A9583F" font-family="Arial, sans-serif" font-size="18" letter-spacing="1.4">DECISION PATH</text>
+  <text x="120" y="574" fill="#535B55" font-family="Arial, sans-serif" font-size="20">The sequence shows activity. The decision path shows where consequence changes.</text>
+</svg>

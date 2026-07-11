@@ -175,8 +175,8 @@ const structuredData = [
 
 					{article.relatedLinks && article.relatedLinks.length > 0 && (
 						<section class="article-connections" aria-labelledby="continue-exploring">
-							<p class="eyebrow-label">Continue exploring</p>
-							<h2 id="continue-exploring">Take the next question to the right place.</h2>
+							<p class="eyebrow-label">{th ? "อ่านต่อจากคำถามนี้" : "Continue exploring"}</p>
+							<h2 id="continue-exploring">{th ? "พาคำถามถัดไปยังจุดที่เหมาะสม" : "Take the next question to the right place."}</h2>
 							<ul>
 								{article.relatedLinks.map((link) => <li><a href={link.href}>{link.label} →</a></li>)}
 							</ul>
@@ -184,7 +184,7 @@ const structuredData = [
 					)}
 
 					<section class="article-cta">
-						<p class="eyebrow-label">Next Step</p>
+					<p class="eyebrow-label">{th ? "ก้าวถัดไป" : "Next step"}</p>
 						<h2>{th ? "ถ้าอยากเห็นภาพชัดขึ้น — เริ่มจากเล่าบริบทให้ฟัง" : "Need a clearer view? Start with the real context."}</h2>
 						<p>
 							{th ? "เราจะช่วยประเมินว่าควรเริ่มที่จุดไหน และก้าวแรกที่ใช้ได้จริงคืออะไร" : "We assess the right starting point and the first practical move."}
@@ -511,5 +511,80 @@ const structuredData = [
 		.article-sidebar {
 			display: none;
 		}
+	}
+
+	/* 2026 editorial reset — a field note, not a stack of cards. */
+	.article-hero {
+		padding-block: clamp(3.75rem, 7vw, 6.25rem);
+		background:
+			radial-gradient(circle at 76% 24%, rgba(211, 229, 219, .1), transparent 25rem),
+			var(--paper-dark);
+	}
+	.article-hero-grid {
+		grid-template-columns: minmax(0, 1.08fr) minmax(24rem, .92fr);
+		gap: clamp(3rem, 7vw, 6rem);
+		align-items: center;
+	}
+	.article-hero h1,
+	.article-hero .article-excerpt { color: #fff; }
+	.article-hero .article-excerpt { color: var(--ink-on-dark-soft); max-width: 42rem; }
+	.article-hero .article-back,
+	.article-hero .eyebrow-label { color: var(--accent-amber-on-dark); }
+	.article-hero .article-meta { color: var(--ink-on-dark-mute); }
+	.article-hero-image {
+		border: 1px solid rgba(255,255,255,.18);
+		border-radius: 0;
+		background: var(--paper-2);
+		box-shadow: 1.25rem 1.25rem 0 rgba(0,0,0,.14);
+	}
+	.article-hero-image img { display: block; }
+	.article-body-wrap { background: var(--paper); }
+	.article-body-grid {
+		grid-template-columns: 13rem minmax(0, 43rem);
+		gap: clamp(2.5rem, 6vw, 5rem);
+		justify-content: center;
+	}
+	.sidebar-box {
+		border: 0;
+		border-top: 2px solid var(--accent-indigo-deep);
+		border-radius: 0;
+		background: transparent;
+		padding: 1rem 0;
+	}
+	.summary-box {
+		border: 0;
+		border-left: 3px solid var(--accent-amber);
+		border-radius: 0;
+		background: var(--accent-indigo-soft);
+	}
+	.content-section,
+	.article-connections,
+	.faq-section {
+		border: 0;
+		border-top: 1px solid var(--line);
+		border-radius: 0;
+		background: transparent;
+		padding: clamp(1.75rem, 3vw, 2.5rem) 0;
+	}
+	.article-content { gap: 0; }
+	.article-content p,
+	.article-content li { font-size: 1.04rem; line-height: 1.86; }
+	.article-cta {
+		margin-top: 1.5rem;
+		border: 0;
+		border-radius: 0;
+		background: var(--paper-dark);
+		padding: clamp(1.75rem, 4vw, 2.75rem);
+	}
+	.related-section { border-top: 1px solid var(--line); background: var(--paper-2); }
+	.related-card { border-radius: 0; background: var(--paper); transition: transform var(--transition-base), border-color var(--transition-base); }
+	.related-card:hover { transform: translateY(-4px); border-color: var(--accent-indigo); }
+	@media (max-width: 840px) {
+		.article-hero { padding-block: 3.5rem; }
+		.article-hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+		.article-hero-image { box-shadow: .75rem .75rem 0 rgba(0,0,0,.14); }
+		.article-body-grid { grid-template-columns: 1fr; }
+		.article-content p,
+		.article-content li { font-size: 1rem; }
 	}
 </style>

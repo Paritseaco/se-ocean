@@ -1,0 +1,17 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#E8E4D9"/>
+  <rect x="96" y="86" width="1008" height="458" fill="#F7F3EA" stroke="#C8C3B7"/>
+  <path d="M208 315H490M710 315H992" stroke="#335F52" stroke-width="2" stroke-dasharray="8 10"/>
+  <circle cx="196" cy="315" r="68" fill="#26312C"/>
+  <rect x="490" y="235" width="220" height="160" fill="#D8E4DD" stroke="#335F52" stroke-width="2"/>
+  <circle cx="1004" cy="315" r="68" fill="#F3DED5" stroke="#A9583F" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="196" y="309" fill="#FFFFFF" font-size="21" font-weight="700">OWNER</text>
+    <text x="196" y="338" fill="#CFDAD4" font-size="16">accepts consequence</text>
+    <text x="600" y="302" fill="#26312C" font-size="22" font-weight="700">AI OUTPUT</text>
+    <text x="600" y="335" fill="#535B55" font-size="16">requires a review rule</text>
+    <text x="1004" y="309" fill="#26312C" font-size="21" font-weight="700">EXCEPTION</text>
+    <text x="1004" y="338" fill="#7F4939" font-size="16">needs a route</text>
+  </g>
+  <text x="96" y="586" fill="#535B55" font-family="Arial, sans-serif" font-size="20">Automation can move the work. Accountability still needs a name.</text>
+</svg>

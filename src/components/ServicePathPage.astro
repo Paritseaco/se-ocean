@@ -56,14 +56,14 @@ const structuredData = {
 
 <style>
 	.situation-hero { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
-	.situation-hero__grid { display: grid; min-height: min(64svh, 42rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: 4.5rem; }
-	.situation-hero a { display: inline-block; margin-bottom: 3.5rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
-	.situation-hero h1 { max-width: 20ch; color: var(--ink-1); font-size: clamp(2.65rem, 4.4vw, 4rem); line-height: 1.08; text-wrap: balance; }
+	.situation-hero__grid { display: grid; min-height: min(52svh, 35rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: 4rem; }
+	.situation-hero a { display: inline-block; margin-bottom: 2.25rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.situation-hero h1 { max-width: 22ch; color: var(--ink-1); font-size: clamp(2.3rem, 3.9vw, 3.45rem); line-height: 1.1; text-wrap: balance; }
 	.situation-hero__note { max-width: 44rem; margin-top: 1.4rem; color: var(--ink-2); font-size: .95rem; line-height: 1.75; }
-	.situation-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.2rem; }
+	.situation-hero aside { border-top: 2px solid var(--accent-indigo-deep); background: var(--paper-2); padding: 1.2rem; }
 	.situation-hero aside span { color: var(--accent-amber-readable); font-size: .7rem; }
 	.situation-hero aside strong { display: block; margin-top: .75rem; color: var(--ink-2); font-weight: 400; line-height: 1.7; }
-	.commission-intro { padding-block: clamp(6rem, 10vw, 9rem); }
+	.commission-intro { padding-block: clamp(4.5rem, 8vw, 7rem); }
 	.commission-intro__grid, .applications__grid, .next-decision__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
 	.commission-intro h2, .section-head h2, .applications h2, .next-decision h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
 	.thai-name { margin-top: .65rem; color: var(--ink-2); }
@@ -97,7 +97,7 @@ const structuredData = {
 	.contract-details article > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
 	.contract-details h2 { margin-top: .8rem; color: var(--ink-1); font-size: 1.3rem; }
 	.contract-details li { color: var(--ink-2); }
-	.applications { padding-block: clamp(6rem, 10vw, 9rem); }
+	.applications { padding-block: clamp(4.5rem, 8vw, 7rem); }
 	.applications ul { margin-top: 0; border-top: 1px solid var(--line); }
 	.applications li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
 	.next-decision { border-top: 1px solid var(--line); background: var(--paper-2); }
@@ -105,5 +105,5 @@ const structuredData = {
 	.next-decision__grid > div:last-child > div { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1.5rem; }
 	.next-decision__grid > div:last-child > div > a:not(.btn) { color: var(--accent-indigo-deep); text-decoration: none; }
 	@media (max-width: 900px) { .situation-hero__grid, .commission-intro__grid, .section-head, .applications__grid, .next-decision__grid, .fit__grid, .scopes__grid, .contract-details__grid { grid-template-columns: 1fr; } .depth-nav { position: static; } .depth-nav .container { grid-template-columns: 1fr 1fr; } }
-	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 4rem; } .situation-hero h1 { font-size: clamp(2.25rem, 10.5vw, 3.05rem); } .commission-intro dl div, .scopes dl div { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } }
+	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .situation-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-intro dl div, .scopes dl div { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } }
 </style>

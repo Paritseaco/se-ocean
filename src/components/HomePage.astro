@@ -36,12 +36,12 @@ const pageDescription = th
 				<p class="eyebrow">SE Ocean · {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start with what is actually happening"}</p>
 				<h1>{th ? "งานยังเดินอยู่ แต่คุณรู้ว่ามันไม่ควรเดินต่อแบบเดิม" : "The work is still moving. You know it cannot keep moving like this."}</h1>
 				<p class="felt-hero__lede">{th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology."}</p>
-				<a class="hero-path" href="#recognition">{th ? "ฟังว่าประโยคไหนใกล้กับสิ่งที่คุณเจอ" : "Find the sentence closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
+				<a class="hero-path" href="#recognition">{th ? "ดูว่าปัญหาของคุณใกล้กับรูปแบบไหน" : "Find the pattern closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
 			</div>
 			<aside class="felt-hero__aside">
 				<p>{th ? "ปัญหาที่เราเข้าไปช่วย" : "The problem we help with"}</p>
-				<blockquote>{th ? "องค์กรกำลังจะลงมือกับคำอธิบายที่ยังไม่จริงพอ" : "The organization is about to act on an explanation that is not yet true enough."}</blockquote>
-				<small>{th ? "เราช่วยแยกสิ่งที่เกิดขึ้นจริง ออกจากสิ่งที่คาดว่าเป็นต้นเหตุ" : "We separate what is happening from what is assumed to be causing it."}</small>
+				<blockquote>{th ? "องค์กรกำลังแก้สิ่งที่เห็น แต่ต้นเหตุอาจอยู่ข้ามทีม workflow อำนาจ และเทคโนโลยี" : "The organization is fixing what is visible while the cause may cross teams, workflow, authority, and technology."}</blockquote>
+				<small>{th ? "เราช่วยตั้งปัญหาให้ถูก ตรวจหลักฐาน และออกแบบการเปลี่ยนแปลงที่รับผิดชอบ" : "We frame the right problem, test the evidence, and design a responsible change."}</small>
 			</aside>
 		</div>
 	</section>
@@ -176,20 +176,20 @@ const pageDescription = th
 </Base>
 
 <style>
-	.felt-hero { position: relative; min-height: min(78svh, 46rem); overflow: hidden; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
+	.felt-hero { position: relative; min-height: min(68svh, 41rem); overflow: hidden; border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
 	.felt-hero__field { position: absolute; inset: 0; opacity: .72; pointer-events: none; }
-	.felt-hero__field::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 78% 34%, rgba(53,99,86,.1), transparent 25rem), linear-gradient(90deg, rgba(37,41,37,.045) 1px, transparent 1px); background-size: auto, 8rem 8rem; mask-image: linear-gradient(to right, transparent 12%, #000 56%, transparent 100%); }
+	.felt-hero__field::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 78% 34%, rgba(53,99,86,.11), transparent 25rem), repeating-radial-gradient(ellipse at 78% 42%, transparent 0 4.8rem, rgba(53,99,86,.07) 4.85rem 4.95rem); mask-image: linear-gradient(to right, transparent 10%, #000 60%, transparent 100%); }
 	.felt-hero__field i { position: absolute; width: .42rem; height: .42rem; border: 1px solid rgba(53,99,86,.38); border-radius: 50%; }
 	.felt-hero__field i:nth-child(1) { top: 21%; left: 64%; } .felt-hero__field i:nth-child(2) { top: 43%; left: 78%; } .felt-hero__field i:nth-child(3) { top: 70%; left: 58%; } .felt-hero__field i:nth-child(4) { top: 58%; left: 88%; }
-	.felt-hero__grid { position: relative; display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.28fr) minmax(18rem, .72fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(5rem, 8vw, 7.5rem); }
-	.felt-hero h1 { max-width: 19ch; color: var(--ink-1); font-size: clamp(3rem, 5vw, 4.55rem); line-height: 1.04; text-wrap: balance; }
+	.felt-hero__grid { position: relative; display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.28fr) minmax(18rem, .72fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(4rem, 7vw, 6rem); }
+	.felt-hero h1 { max-width: 20ch; color: var(--ink-1); font-size: clamp(2.7rem, 4.5vw, 4rem); line-height: 1.06; text-wrap: balance; }
 	.felt-hero__lede { max-width: 44rem; margin-top: 1.6rem; color: var(--ink-2); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.75; }
 	.hero-path { display: inline-flex; gap: .8rem; align-items: center; margin-top: 1.8rem; border-bottom: 1px solid var(--accent-indigo); color: var(--accent-indigo-deep); padding-bottom: .2rem; font-size: .88rem; font-weight: 600; text-decoration: none; }
 	.hero-path span { color: var(--accent-amber); }
-	.felt-hero__aside { align-self: center; border-top: 1px solid var(--ink-1); background: color-mix(in srgb, var(--paper-2) 75%, transparent); padding: 1.35rem; }
+	.felt-hero__aside { align-self: center; border-top: 2px solid var(--accent-indigo-deep); background: color-mix(in srgb, var(--paper-2) 82%, transparent); padding: 1.35rem; }
 	.felt-hero__aside > p, .felt-hero__aside small { color: var(--ink-3); font-size: .72rem; line-height: 1.6; }
 	.felt-hero__aside blockquote { margin: 1.15rem 0; color: var(--ink-1); font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.45; }
-	.recognition-stream { padding-block: clamp(6rem, 11vw, 10rem); }
+	.recognition-stream { padding-block: clamp(4.5rem, 8vw, 7rem); }
 	.recognition-stream__grid, .containment__grid, .judgment__grid, .orientation__grid, .evidence__grid, .invitation__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(3rem, 9vw, 8rem); align-items: start; }
 	.recognition-stream h2, .containment h2, .judgment h2, .orientation h2, .evidence h2, .commercial h2, .thinking h2, .invitation h2 { font-size: clamp(1.9rem, 3.2vw, 3.05rem); line-height: 1.14; text-wrap: balance; }
 	.recognition-stream header > p:last-child, .containment__notes p, .judgment header > p:last-child, .editorial-head > p:last-child, .evidence__grid > div > p, .invitation__grid > div > p { margin-top: 1.25rem; color: var(--ink-2); line-height: 1.8; }

@@ -66,7 +66,7 @@ export const articles: Article[] = [
 			"organizational root cause analysis",
 			"decision bottlenecks",
 		],
-		image: "/articles/recurring-organizational-problems.svg",
+		image: "/articles/decision-path-before-workflow.svg",
 		imageAlt: "Decision loop diagram showing why recurring organizational problems return",
 		summary: [
 			"A recurring problem is often evidence that the visible fix changed activity, while the decision path, ownership, or exception rule beneath it stayed intact.",
@@ -799,7 +799,7 @@ export const articles: Article[] = [
 		readingTime: "6 min",
 		targetKeyword: "human centered AI adoption",
 		secondaryKeywords: ["AI adoption resistance", "human AI workflow", "technology change management"],
-		image: "/articles/recurring-organizational-problems.svg",
+		image: "/articles/before-ai-into-work.svg",
 		imageAlt: "A decision path showing human responsibility around an AI tool",
 		summary: [
 			"Resistance is often a signal that the organization has not explained what changes, what remains human, and who is accountable when the tool is wrong.",
@@ -831,7 +831,7 @@ export const articles: Article[] = [
 		readingTime: "6 นาที",
 		targetKeyword: "การนำ AI มาใช้ในองค์กร",
 		secondaryKeywords: ["คนต่อต้าน AI", "human AI workflow", "การเปลี่ยนแปลงเทคโนโลยี"],
-		image: "/articles/recurring-organizational-problems.svg",
+		image: "/articles/before-ai-into-work.svg",
 		imageAlt: "เส้นทางการตัดสินใจที่แสดงความรับผิดชอบของมนุษย์รอบเครื่องมือ AI",
 		summary: [
 			"การต่อต้านอาจกำลังบอกว่าองค์กรยังไม่อธิบายว่างานอะไรจะเปลี่ยน อะไรยังต้องเป็นของมนุษย์ และใครรับผิดชอบเมื่อเครื่องมือผิด",
