@@ -584,6 +584,34 @@
 				}
 			},
 			{
+				"id": "apply-en",
+				"slug": "apply-en",
+				"status": "published",
+				"data": {
+					"title": "Share the problem that is happening now",
+					"route_path": "/apply",
+					"canonical_path": "/apply",
+					"language": "en",
+					"visibility": "public",
+					"hero": {"eyebrow":"Share only what feels safe"},
+					"content_blocks": [{"key":"hero","title":"Begin with what is happening, not a polished brief.","body":"You do not need to choose the right service. Start with the situation, the evidence available, and the decision at risk."},{"key":"review","eyebrow":"After you share","items":[{"body":"We review whether SE Ocean is the responsible starting point."},{"body":"We separate the depth of work the evidence can support."},{"body":"We check boundaries, confidentiality, and fit before replying."}]},{"key":"prompts","items":[{"title":"What is happening now"},{"title":"What has already been tried"},{"title":"Which decision is approaching"},{"title":"What feels difficult to name"}]},{"key":"form","title":"Share only the context needed for review.","body":"You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk.","eyebrow":"What is happening in this situation?","note":"You can describe the pattern, what has been tried, and what decision is approaching. Do not include confidential personal information unless it is necessary."}]
+				}
+			},
+			{
+				"id": "apply-th",
+				"slug": "apply-th",
+				"status": "published",
+				"data": {
+					"title": "เล่าสิ่งที่กำลังเกิดขึ้นจริง",
+					"route_path": "/apply",
+					"canonical_path": "/th/apply",
+					"language": "th",
+					"visibility": "public",
+					"hero": {"eyebrow":"เล่าบริบทเท่าที่ปลอดภัย"},
+					"content_blocks": [{"key":"hero","title":"เริ่มจากสิ่งที่กำลังเกิดขึ้น ไม่ใช่ brief ที่เขียนมาสมบูรณ์แล้ว","body":"ไม่ต้องเลือก service ให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง"},{"key":"review","eyebrow":"หลังจากคุณเล่า","items":[{"body":"เราตรวจว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือไม่"},{"body":"เราแยกระดับงานที่หลักฐานรองรับ"},{"body":"เราตรวจขอบเขต ความลับ และความเหมาะสมก่อนตอบกลับ"}]},{"key":"prompts","items":[{"title":"ตอนนี้กำลังเกิดอะไรขึ้น"},{"title":"เคยลองอะไรมาแล้ว"},{"title":"กำลังจะตัดสินใจเรื่องใด"},{"title":"อะไรที่ยังเรียกชื่อได้ยาก"}]},{"key":"form","title":"เล่าบริบทเท่าที่จำเป็น","body":"ไม่ต้องเลือก service ให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง","eyebrow":"ตอนนี้เกิดอะไรขึ้นในสถานการณ์นี้","note":"เล่ารูปแบบปัญหา สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา ไม่ต้องใส่ข้อมูลส่วนบุคคลที่เป็นความลับเกินจำเป็น"}]
+				}
+			},
+			{
 				"id": "authority-th",
 				"slug": "authority-th",
 				"status": "published",
