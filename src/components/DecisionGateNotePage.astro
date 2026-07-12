@@ -1,12 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: "en" | "th" }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 
-const copy = th ? {
+const managed = await getManagedPageCopy("/decision-gates/before-restructure", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedVisible = blockByKey(managed.entry, "visible");
+const managedHypotheses = blockByKey(managed.entry, "hypotheses");
+const managedNot = blockByKey(managed.entry, "not");
+const managedQuestions = blockByKey(managed.entry, "questions");
+const managedGate = blockByKey(managed.entry, "gate");
+const managedNext = blockByKey(managed.entry, "next");
+const fallbackCopy = th ? {
 	title: "ก่อนปรับโครงสร้าง: ถ้าอำนาจตัดสินใจยังอยู่ที่เดิม การเปลี่ยน reporting line อาจยังไม่เปลี่ยนระบบ",
 	description: "Decision Gate Note แบบ synthetic สำหรับผู้นำที่กำลังพิจารณา restructure เมื่อการตัดสินใจสำคัญยังย้อนกลับมาที่เดิม",
 	label: "Synthetic Decision Gate Note · ไม่ใช่กรณีศึกษาลูกค้า",
@@ -42,6 +52,25 @@ const copy = th ? {
 	nextTitle: "The responsible next step",
 	next: "Choose one real decision path and map its authority, information, handoffs, and exceptions before changing the structure again. If the evidence is not ready, stop at the investigation rather than naming a person or redesigning the organization.",
 	links: [["Read the pattern: The structure changes. Authority does not.", "/problems/structure-changes-authority-does-not"], ["See how System Diagnostic works", "/services/system-diagnostic"], ["Prepare one difficult problem", "/one-problem-brief"]],
+};
+const copy = {
+	...fallbackCopy,
+	title: managed.entry?.data?.title || fallbackCopy.title,
+	description: managed.entry?.data?.seo_description || fallbackCopy.description,
+	label: managedHero?.eyebrow || fallbackCopy.label,
+	intro: managedHero?.body || fallbackCopy.intro,
+	visibleTitle: managedVisible?.eyebrow || fallbackCopy.visibleTitle,
+	visible: managedVisible?.items?.length ? managedVisible.items.map((item) => item.body || item.title || "") : fallbackCopy.visible,
+	hypothesisTitle: managedHypotheses?.eyebrow || fallbackCopy.hypothesisTitle,
+	hypotheses: managedHypotheses?.items?.length ? managedHypotheses.items.map((item) => [item.title || "", item.body || ""]) : fallbackCopy.hypotheses,
+	notTitle: managedNot?.eyebrow || fallbackCopy.notTitle,
+	not: managedNot?.items?.length ? managedNot.items.map((item) => item.body || item.title || "") : fallbackCopy.not,
+	questionsTitle: managedQuestions?.eyebrow || fallbackCopy.questionsTitle,
+	questions: managedQuestions?.items?.length ? managedQuestions.items.map((item) => item.body || item.title || "") : fallbackCopy.questions,
+	gateTitle: managedGate?.eyebrow || fallbackCopy.gateTitle,
+	gate: managedGate?.body || fallbackCopy.gate,
+	nextTitle: managedNext?.eyebrow || fallbackCopy.nextTitle,
+	next: managedNext?.title || fallbackCopy.next,
 };
 ---
 
