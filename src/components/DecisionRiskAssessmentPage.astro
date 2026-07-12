@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { countryOptions } from "../data/countries";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props {
 	lang?: "en" | "th";
@@ -10,7 +11,10 @@ const { lang = "en" } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const countries = countryOptions(lang);
-const copy = isThai
+const managed = await getManagedPageCopy("/decision-risk-self-assessment", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+	const copy = isThai
 	? {
 		title: "Decision Risk Self-Assessment",
 		description: "แบบประเมิน 10 ข้อเพื่อดูว่าการตัดสินใจครั้งถัดไปอาจอิงภาพที่ยังไม่ครบตรงไหน ก่อนเปลี่ยนคน ระบบ AI workflow หรือโครงสร้าง",
@@ -62,6 +66,14 @@ const copy = isThai
 		submitError: "Submission failed. Please try again.",
 		submitSuccess: "Result submitted. Ref:",
 		nextCta: "This is an initial pattern, not a diagnosis. Read the related checklist before deciding whether to share context.",
+		};
+	const resolvedCopy = {
+		...copy,
+		title: managed.entry?.data?.title || copy.title,
+		description: managed.entry?.data?.seo_description || copy.description,
+		eyebrow: managedHero?.eyebrow || copy.eyebrow,
+		heroTitle: managedHero?.title || copy.heroTitle,
+		heroBody: managedHero?.body || copy.heroBody,
 	};
 
 const questions = isThai
@@ -146,16 +158,16 @@ const results = isThai
 		},
 	};
 
-const resultPayload = { results, copy };
+const resultPayload = { results, copy: resolvedCopy };
 ---
 
-<Base lang={lang} title={copy.title} description={copy.description}>
+<Base lang={lang} title={resolvedCopy.title} description={resolvedCopy.description}>
 	<section class="assessment-hero section">
 		<div class="container assessment-hero__grid">
 			<div>
-				<p class="eyebrow">{copy.eyebrow}</p>
-				<h1>{copy.heroTitle}</h1>
-				<p>{copy.heroBody}</p>
+				<p class="eyebrow">{resolvedCopy.eyebrow}</p>
+				<h1>{resolvedCopy.heroTitle}</h1>
+				<p>{resolvedCopy.heroBody}</p>
 			</div>
 			<aside>
 				<strong>{isThai ? "ใช้เวลาประมาณ 3-5 นาที" : "Takes about 3-5 minutes"}</strong>
