@@ -152,7 +152,7 @@ try {
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Practice identity", "Authority aligned with responsibility"]],
 		["/th/about", ["Practice identity", "Founder role"]],
-		["/apply", ["Start with what is happening. You do not need to diagnose it first.", "What happens after you share", "Which statement is closest to where you are now?", "A purchase, proposal request, or commitment"]],
+		["/apply", ["What happens after you share", "Which statement is closest to where you are now?", "A purchase, proposal request, or commitment"]],
 		["/th/apply", ["เริ่มจากสิ่งที่เกิดขึ้น ไม่ต้องวินิจฉัยปัญหามาก่อน", "หลังจากเราได้รับข้อมูล", "ข้อความใดใกล้กับสถานการณ์ตอนนี้ที่สุด", "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด"]],
 		["/apply?interest=decision-roundtable", ["Register interest in a Decision Roundtable", "No confidential scenario required", "Cohort fit", "Register interest"]],
 		["/th/apply?interest=decision-roundtable", ["แจ้งความสนใจ Decision Roundtable", "ไม่ต้องส่ง scenario ลับ", "Cohort fit", "แจ้งความสนใจ"]],

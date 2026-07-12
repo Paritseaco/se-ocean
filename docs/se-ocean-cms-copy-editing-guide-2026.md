@@ -8,8 +8,13 @@ SE Ocean uses a CMS override with a code fallback. Editors can revise Thai or En
 
 | Journey | English record | Thai record |
 |---|---|---|
+| Homepage | `home-en` | `home-th` |
+| What’s Happening / Problems hub | `problems-en` | `problems-th` |
 | How We Work | `how-we-work-en` | `how-we-work-th` |
 | Services | `services-en` | `services-th` |
+| Decision Risk Self-Assessment | `assessment-en` | `assessment-th` |
+| Problem Naming Tool | `naming-tool-en` | `naming-tool-th` |
+| One-Problem Brief | `brief-en` | `brief-th` |
 | Technology Adoption | `technology-adoption-en` | `technology-adoption-th` |
 | Authority | `authority-en` | `authority-th` |
 | Apply | `apply-en` | `apply-th` |
@@ -19,6 +24,8 @@ SE Ocean uses a CMS override with a code fallback. Editors can revise Thai or En
 | Method | `method-en` | `method-th` |
 
 Service detail and Decision Gate records use the same route/language convention. Problem Pattern records are edited in the existing `problem_patterns` collection and override the static language fallback when `language` matches the route.
+
+For the homepage, problems hub, assessment, and naming tools, the CMS currently controls the page title, SEO description, and hero/entry copy. Interaction logic, assessment questions, tool output, and privacy boundaries remain code-controlled.
 
 ## Editing rule
 
