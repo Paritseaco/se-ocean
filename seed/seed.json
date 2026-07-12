@@ -474,6 +474,86 @@
 						"meta": "หรือ WhatsApp: +66991524594"
 					}
 				}
+			},
+			{
+				"id": "how-we-work-en",
+				"slug": "how-we-work-en",
+				"status": "published",
+				"data": {
+					"title": "How SE Ocean reads difficult problems and turns them into concrete work",
+					"route_path": "/how-we-work",
+					"canonical_path": "/how-we-work",
+					"language": "en",
+					"visibility": "public",
+					"hero": {"eyebrow": "How we work", "headline": "Begin with what is actually happening. Then decide how deep the work needs to go.", "principle": "Make the start easier without making the conclusion simplistic."},
+					"content_blocks": [
+						{"key": "trust", "eyebrow": "The trust sequence", "title": "A buyer should feel seen, encounter judgment, and receive orientation before evaluating an offer.", "items": [{"title": "Felt recognition", "body": "Begin with lived reality, not a service name or a ready-made hypothesis."}, {"title": "Agency-preserving clarity", "body": "Examine a fragile situation without imposing a conclusion or taking decision authority away."}, {"title": "Judgment", "body": "Separate symptom, structure, evidence, hypothesis, and what remains unknown."}, {"title": "Orientation", "body": "Provide evidence questions and premature conclusions to avoid before inviting contact."}, {"title": "Commercial contract", "body": "State scope, inputs, duration, outputs, fee, limits, and stopping point."}]},
+						{"key": "discipline", "eyebrow": "The reading discipline", "title": "Depth begins by refusing to mix different kinds of knowing.", "items": [{"title": "Observation", "body": "What happened and can be traced."}, {"title": "Evidence", "body": "What supports or contradicts an explanation."}, {"title": "Hypothesis", "body": "A plausible explanation that still needs testing."}, {"title": "Interpretation", "body": "The meaning practice judgment draws from evidence."}, {"title": "Recommendation", "body": "The next decision justified by the confidence available."}]},
+						{"key": "depth", "eyebrow": "When work is justified", "title": "One body of work that deepens when the evidence requires it.", "note": "You do not need to choose a service name. We start with the live situation and set the responsible scope together."},
+						{"key": "authority", "eyebrow": "Authority boundary", "title": "SE Ocean holds practice judgment without taking leadership authority from the organization.", "body": "The client holds executive decisions. Specialist teams hold technical delivery. SE Ocean holds diagnosis, design judgment, and the integrity of intent within the agreed scope.", "items": [{"title": "Not an outsourced operator"}, {"title": "No diagnostic label for a pre-decided solution"}, {"title": "No forced continuation when stopping or referral is better"}]},
+						{"key": "invitation", "eyebrow": "The first step", "title": "You do not need to know which service to buy.", "body": "Begin with what is happening, what has been tried, and the decision approaching. We will assess whether to stop, self-handle, refer, or begin within a bounded scope.", "cta_label": "Share what is happening", "cta_url": "/apply"}
+					]
+				}
+			},
+			{
+				"id": "how-we-work-th",
+				"slug": "how-we-work-th",
+				"status": "published",
+				"data": {
+					"title": "วิธีที่ SE Ocean อ่านปัญหาและพาไปถึงงานที่จับต้องได้",
+					"route_path": "/how-we-work",
+					"canonical_path": "/th/how-we-work",
+					"language": "th",
+					"visibility": "public",
+					"hero": {"eyebrow": "วิธีทำงาน", "headline": "เริ่มจากสิ่งที่เกิดขึ้นจริง แล้วค่อยตัดสินว่าต้องลงลึกแค่ไหน", "principle": "เริ่มให้ง่าย แต่ไม่สรุปให้ง่ายเกินจริง"},
+					"content_blocks": [
+						{"key": "trust", "eyebrow": "ลำดับของความไว้วางใจ", "title": "ลูกค้าต้องรู้สึกว่าถูกมองเห็น เห็นดุลยพินิจ และได้ทิศทาง ก่อนถูกขอให้ประเมินบริการ", "items": [{"title": "รู้สึกว่าถูกมองเห็น", "body": "เริ่มจากสิ่งที่เกิดขึ้นจริง ไม่เริ่มจากชื่อบริการหรือสมมติฐานสำเร็จรูป"}, {"title": "อำนาจการตัดสินใจยังเป็นของคุณ", "body": "มองเรื่องยากให้ชัดโดยไม่ยัดเยียดคำตอบ ไม่ตัดสินแทน และไม่บังคับให้เปิดเผยเกินจำเป็น"}, {"title": "เห็นดุลยพินิจ", "body": "แยกอาการ โครงสร้าง หลักฐาน สมมติฐาน และสิ่งที่ยังไม่รู้"}, {"title": "รู้ว่าควรตรวจอะไรต่อ", "body": "ให้คำถามหลักฐานและข้อสรุปที่ยังไม่ควรใช้ ก่อนชวนให้ติดต่อ"}, {"title": "เข้าใจสิ่งที่กำลังซื้อ", "body": "ระบุขอบเขต ข้อมูลตั้งต้น ระยะเวลา สิ่งส่งมอบ ราคา ข้อจำกัด และจุดจบ"}]},
+						{"key": "discipline", "eyebrow": "วิธีอ่านปัญหา", "title": "ความลึกอยู่ที่การไม่ทำให้สิ่งคนละชนิดปนกัน", "items": [{"title": "สิ่งที่สังเกต", "body": "สิ่งที่เกิดขึ้นและตรวจสอบย้อนกลับได้"}, {"title": "หลักฐาน", "body": "สิ่งที่สนับสนุนหรือขัดแย้งกับคำอธิบาย"}, {"title": "สมมติฐาน", "body": "คำอธิบายที่มีเหตุผลแต่ยังต้องตรวจ"}, {"title": "การตีความ", "body": "ความหมายที่ผู้ถือดุลยพินิจอ่านจากหลักฐาน"}, {"title": "คำแนะนำ", "body": "การตัดสินใจถัดไปที่สมเหตุผลกับระดับความมั่นใจ"}]},
+						{"key": "depth", "eyebrow": "เมื่อพร้อมเริ่มงาน", "title": "หนึ่งแกนงานที่ลึกขึ้นเมื่อหลักฐานต้องการ", "note": "คุณไม่จำเป็นต้องเลือกชื่อบริการเอง เราจะเริ่มจากสถานการณ์จริง แล้วกำหนดขอบเขตที่รับผิดชอบร่วมกัน"},
+						{"key": "authority", "eyebrow": "ขอบเขตของอำนาจ", "title": "SE Ocean ถือดุลยพินิจของงาน แต่ไม่รับอำนาจผู้นำไปจากองค์กร", "body": "ลูกค้าถือการตัดสินใจทางบริหาร ทีมผู้เชี่ยวชาญถือการลงมือทางเทคนิค และ SE Ocean ถือการวินิจฉัย ดุลยพินิจด้านแบบ และความตรงของเจตนาในขอบเขตที่ตกลงกัน", "items": [{"title": "ไม่เป็นผู้ปฏิบัติการแทนองค์กร"}, {"title": "ไม่ใช้คำวินิจฉัยเพื่อยืนยันทางแก้ที่ตัดสินใจไว้แล้ว"}, {"title": "ไม่บังคับให้งานเดินต่อเมื่อหยุดหรือส่งต่อเหมาะกว่า"}]},
+						{"key": "invitation", "eyebrow": "ก้าวแรก", "title": "ไม่ต้องรู้ว่าควรซื้อบริการใด", "body": "เริ่มจากสิ่งที่กำลังเกิด สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา เราจะช่วยประเมินว่าควรหยุด จัดการเอง ส่งต่อ หรือเริ่มงานในขอบเขตใด", "cta_label": "เล่าสิ่งที่กำลังเกิดขึ้น", "cta_url": "/th/apply"}
+					]
+				}
+			},
+			{
+				"id": "technology-adoption-en",
+				"slug": "technology-adoption-en",
+				"status": "published",
+				"data": {
+					"title": "Bring technology in without leaving people behind",
+					"route_path": "/technology-adoption",
+					"canonical_path": "/technology-adoption",
+					"language": "en",
+					"visibility": "public",
+					"hero": {"headline": "New tools change more than workflow. They change roles, responsibility, and what competent work feels like.", "principle": "Technology helps people when the system around it lets them use judgment better."},
+					"content_blocks": [
+						{"key":"problem","title":"Resistance is not always a people problem","body":"People may not be resisting progress. They may not yet see where the tool belongs in the work, who still carries accountability, what requires human review, or how their role is expected to change.","items":[{"title":"A tool has been bought, but no one has defined how it belongs in real work."},{"title":"Mandates produce quiet workarounds or non-use."},{"title":"Leaders expect performance gains without designing learning time or quality standards."},{"title":"AI accelerates tasks while making authority and accountability less clear."}]},
+						{"key":"method","title":"We do not start with the tool. We start with the work people must carry.","items":[{"body":"Read the existing workflow, authority, human load, and decision consequences."},{"body":"Define use cases, non-use cases, and where human review remains necessary."},{"body":"Design role transitions and operating agreements with the people doing the work."},{"body":"Run a small experiment, observe adoption, workarounds, quality, and trust, then decide what deserves to scale."}]},
+						{"key":"kit","title":"Human-Centered Technology Adoption Kit","body":"A paid, reusable framework for teams that want to begin the work themselves instead of hiring us for every step.","items":[{"title":"Role-impact map"},{"title":"Use-case / non-use-case canvas"},{"title":"Human–AI responsibility matrix"},{"title":"Workflow experiment sheet"},{"title":"Review checklist and implementation decision log"}]},
+						{"key":"lab","title":"Applied Adoption Lab","body":"A training and working session built around one real tool and one real workflow. It is not generic AI training and it is not a mandate to use the tool.","items":[{"title":"Bring one live adoption problem"},{"title":"Map roles and workflow"},{"title":"Set human review rules and responsibility boundaries"},{"title":"Leave with a 30-day operating experiment and review criteria"}]},
+						{"key":"boundary","body":"The Kit helps you begin the thinking yourself. The Lab helps a team design and test the change in its real system. If the issue reaches authority, workflow, or operating-model depth, we will say whether Diagnostic or Architecture is the responsible next step."}
+					]
+				}
+			},
+			{
+				"id": "technology-adoption-th",
+				"slug": "technology-adoption-th",
+				"status": "published",
+				"data": {
+					"title": "นำเทคโนโลยีเข้ามา โดยไม่ทำให้คนรู้สึกว่าตัวเองถูกทิ้งไว้ข้างหลัง",
+					"route_path": "/technology-adoption",
+					"canonical_path": "/th/technology-adoption",
+					"language": "th",
+					"visibility": "public",
+					"hero": {"headline": "เครื่องมือใหม่ไม่ได้เปลี่ยนแค่วิธีทำงาน มันเปลี่ยนบทบาท ความรับผิดชอบ และความหมายของการทำงานที่คนคุ้นเคย", "principle": "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ judgment ได้ดีขึ้น"},
+					"content_blocks": [
+						{"key":"problem","title":"เมื่อการต่อต้านไม่ใช่ปัญหาของคน","body":"คนอาจไม่ได้ต่อต้านเพราะไม่อยากพัฒนา แต่อาจยังไม่เห็นว่าเครื่องมือนี้เข้ามาอยู่ตรงไหนของงาน ใครยังถือความรับผิดชอบ อะไรต้องตรวจโดยมนุษย์ และบทบาทของเขาจะเปลี่ยนอย่างไร","items":[{"title":"ซื้อเครื่องมือแล้ว แต่ไม่มีใครกำหนดวิธีใช้ในงานจริง"},{"title":"บังคับใช้แล้ว แต่คนสร้างวิธีเลี่ยงหรือใช้แบบเงียบ ๆ"},{"title":"ผู้นำคาดหวัง performance แต่ไม่ได้ออกแบบเวลาเรียนรู้และเกณฑ์คุณภาพ"},{"title":"AI เร่งงานบางส่วน แต่เพิ่มความสับสนเรื่องอำนาจและความรับผิดชอบ"}]},
+						{"key":"method","title":"เราไม่ได้เริ่มจากเครื่องมือ เราเริ่มจากงานที่คนต้องรับผิดชอบ","items":[{"body":"อ่าน workflow, authority, human load และ decision consequence ที่มีอยู่"},{"body":"กำหนด use case, non-use case และจุดที่ต้องมี human review"},{"body":"ออกแบบ role transition และ operating agreement ร่วมกับคนที่ทำงานจริง"},{"body":"ทดลองในขอบเขตเล็ก สังเกต adoption, workaround, quality และ trust แล้วค่อยขยาย"}]},
+						{"key":"kit","title":"Human-Centered Technology Adoption Kit","body":"ชุด template และ framework แบบซื้อครั้งเดียว สำหรับทีมที่ต้องการเริ่มออกแบบเองโดยไม่ต้องจ้างเราในทุกขั้น","items":[{"title":"Role-impact map"},{"title":"Use-case / non-use-case canvas"},{"title":"Human–AI responsibility matrix"},{"title":"Workflow experiment sheet"},{"title":"Review checklist และ implementation decision log"}]},
+						{"key":"lab","title":"Applied Adoption Lab","body":"training + working session ที่นำเครื่องมือจริงและ workflow จริงเข้ามาทำงานร่วมกัน ไม่ใช่คอร์ส AI ทั่วไปและไม่ใช่การสั่งให้ทุกคนใช้เครื่องมือ","items":[{"title":"นำปัญหาการนำไปใช้จริงหนึ่งเรื่องเข้ามา"},{"title":"ทำ role และ workflow mapping"},{"title":"กำหนด human review rules และขอบเขตความรับผิดชอบ"},{"title":"วาง 30-day operating experiment พร้อมเกณฑ์ทบทวน"}]},
+						{"key":"boundary","body":"Kit ช่วยให้คุณเริ่มคิดเองได้ ส่วน Lab ช่วยให้ทีมออกแบบและทดลองกับระบบจริง หากปัญหาลึกถึง authority, workflow หรือ operating model เราจะบอกตรง ๆ ว่าควรต่อด้วย Diagnostic หรือ Architecture หรือไม่"}
+					]
+				}
 			}
 		],
 		"signals": [

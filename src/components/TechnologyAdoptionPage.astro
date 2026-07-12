@@ -1,10 +1,19 @@
 ---
 import Base from "../layouts/Base.astro";
 import { absoluteUrl } from "../lib/site";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const managed = await getManagedPageCopy("/technology-adoption", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = managed.entry?.data?.hero;
+const managedProblem = blockByKey(managed.entry, "problem");
+const managedMethod = blockByKey(managed.entry, "method");
+const managedKit = blockByKey(managed.entry, "kit");
+const managedLab = blockByKey(managed.entry, "lab");
+const managedBoundary = blockByKey(managed.entry, "boundary");
 const schema = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
@@ -15,7 +24,7 @@ const schema = {
 		{ "@type": "ListItem", position: 2, name: "Applied Adoption Lab", url: absoluteUrl(`${prefix}/technology-adoption#lab`) },
 	],
 };
-const copy = th ? {
+const fallbackCopy = th ? {
 	title: "นำเทคโนโลยีเข้ามา โดยไม่ทำให้คนรู้สึกว่าตัวเองถูกทิ้งไว้ข้างหลัง",
 	lede: "เครื่องมือใหม่ไม่ได้เปลี่ยนแค่วิธีทำงาน มันเปลี่ยนบทบาท ความรับผิดชอบ และความหมายของการทำงานที่คนคุ้นเคย เราช่วยองค์กรออกแบบการเปลี่ยนผ่านให้เทคโนโลยีช่วยมนุษย์ทำงานและตัดสินใจได้ดีขึ้น",
 	cta: "เล่าการเปลี่ยนแปลงที่กำลังเกิดขึ้น",
@@ -48,9 +57,27 @@ const copy = th ? {
 	labItems: ["Bring one live adoption problem", "Map roles and workflow", "Set human review rules and responsibility boundaries", "Leave with a 30-day operating experiment and review criteria"],
 	boundary: "The Kit helps you begin the thinking yourself. The Lab helps a team design and test the change in its real system. If the issue reaches authority, workflow, or operating-model depth, we will say whether Diagnostic or Architecture is the responsible next step.",
 };
+const copy = {
+	...fallbackCopy,
+	title: managed.entry?.data?.title || fallbackCopy.title,
+	lede: managedHero?.headline || fallbackCopy.lede,
+	cta: fallbackCopy.cta,
+	problemTitle: managedProblem?.title || fallbackCopy.problemTitle,
+	problemBody: managedProblem?.body || fallbackCopy.problemBody,
+	signals: managedProblem?.items?.length ? managedProblem.items.map((item) => item.title || "") : fallbackCopy.signals,
+	methodTitle: managedMethod?.title || fallbackCopy.methodTitle,
+	method: managedMethod?.items?.length ? managedMethod.items.map((item) => item.body || "") : fallbackCopy.method,
+	kitTitle: managedKit?.title || fallbackCopy.kitTitle,
+	kitBody: managedKit?.body || fallbackCopy.kitBody,
+	kitItems: managedKit?.items?.length ? managedKit.items.map((item) => item.title || "") : fallbackCopy.kitItems,
+	labTitle: managedLab?.title || fallbackCopy.labTitle,
+	labBody: managedLab?.body || fallbackCopy.labBody,
+	labItems: managedLab?.items?.length ? managedLab.items.map((item) => item.title || "") : fallbackCopy.labItems,
+	boundary: managedBoundary?.body || fallbackCopy.boundary,
+};
 ---
 <Base lang={lang} title={copy.title} description={copy.lede} structuredData={schema}>
-	<section class="adoption-hero section"><div class="container adoption-hero-grid"><div><p class="eyebrow">{th ? "Human-centered technology adoption" : "Human-centered technology adoption"}</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{copy.cta} <span aria-hidden="true">→</span></a></div><aside class="adoption-aside"><span>01</span><p>{th ? "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ judgment ได้ดีขึ้น" : "Technology helps people when the system around it lets them use judgment better."}</p></aside></div></section>
+	<section class="adoption-hero section"><div class="container adoption-hero-grid"><div><p class="eyebrow">{th ? "Human-centered technology adoption" : "Human-centered technology adoption"}</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{copy.cta} <span aria-hidden="true">→</span></a></div><aside class="adoption-aside"><span>01</span><p>{managedHero?.principle || (th ? "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ judgment ได้ดีขึ้น" : "Technology helps people when the system around it lets them use judgment better.")}</p></aside></div></section>
 	<section class="adoption-section section"><div class="container split"><p class="section-number">02</p><div><h2>{copy.problemTitle}</h2><p class="body-copy">{copy.problemBody}</p><ul class="signal-list">{copy.signals.map((signal) => <li>{signal}</li>)}</ul></div></div></section>
 	<section class="adoption-section adoption-section--quiet section"><div class="container split"><p class="section-number">03</p><div><h2>{copy.methodTitle}</h2><ol class="method-list">{copy.method.map((step, i) => <li><span>{String(i + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></div></div></section>
 	<section class="adoption-products section"><div class="container"><div class="section-intro"><p class="eyebrow">{th ? "สองรูปแบบที่เริ่มได้" : "Two ways to begin"}</p><h2>{th ? "เริ่มด้วยกรอบคิด หรือทำงานกับระบบจริง" : "Start with a framework, or work inside the real system"}</h2></div><div class="product-grid"><article id="kit" class="product-card"><p class="section-number">04A</p><h3>{copy.kitTitle}</h3><p>{copy.kitBody}</p><ul>{copy.kitItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/technology-adoption/kit`}>{th ? "ดูขอบเขตและสิ่งที่ได้รับ" : "See the scope and contents"} <span aria-hidden="true">→</span></a></article><article id="lab" class="product-card product-card--dark"><p class="section-number">04B</p><h3>{copy.labTitle}</h3><p>{copy.labBody}</p><ul>{copy.labItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/technology-adoption/lab`}>{th ? "ดูรูปแบบของ Lab" : "See how the Lab works"} <span aria-hidden="true">→</span></a></article></div></div></section>
