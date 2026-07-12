@@ -221,6 +221,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "decision-gate-before-restructure",
+		path: "/decision-gates/before-restructure",
+		thPath: "/th/decision-gates/before-restructure",
+		title: "Before You Restructure — Decision Gate Note — SE Ocean",
+		description: "A synthetic Decision Gate Note showing what to examine before changing structure when decision authority may not have moved.",
+		priority: .78,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "technology-adoption",
 		path: "/technology-adoption",
 		thPath: "/th/technology-adoption",

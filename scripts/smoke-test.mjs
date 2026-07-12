@@ -116,6 +116,8 @@ try {
 		["/th/partners/referral-brief", ["Partner Referral Brief", "ประโยคที่ควรหยุดฟัง", "ควรแนะนำเมื่อ", "ข้อความแนะนำตัวอย่าง", "ไม่มี automatic proposal"]],
 		["/decision-roundtable", ["Decision Roundtable", "6–8 people", "90 minutes", "Not recorded", "No automatic proposal"]],
 		["/th/decision-roundtable", ["Decision Roundtable", "6–8 คน", "90 นาที", "ไม่บันทึก", "ไม่มี automatic proposal"]],
+		["/decision-gates/before-restructure", ["Synthetic Decision Gate Note", "What is visible", "What may be happening", "What this does not yet prove", "Decision Gate"]],
+		["/th/decision-gates/before-restructure", ["Synthetic Decision Gate Note", "สิ่งที่มองเห็นได้", "สิ่งที่อาจกำลังเกิดขึ้น", "สิ่งนี้ยังไม่ได้พิสูจน์", "Decision Gate"]],
 		["/blog/before-you-adopt-ai", ["Before You Ask People to Adopt AI", "The tool is not the adoption problem", "review boundary"]],
 		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],

@@ -54,6 +54,8 @@
 
 เผยแพร่หนึ่ง format ที่เหมาะสม: short insight, annotated pattern, Decision Gate note, synthetic map หรือ anchor article เชื่อมไปยัง evidence question หรือ tool ก่อน commercial CTA
 
+Initial authority artifact: [Before You Restructure — Decision Gate Note](/decision-gates/before-restructure) ใช้ composite scenario ที่ติดป้ายชัดว่าไม่ใช่ client case และสาธิต observation → hypotheses → non-proof → evidence question → decision gate
+
 ## 5. Content gates
 
 Artifact เผยแพร่ได้เมื่อ:

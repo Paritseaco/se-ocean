@@ -558,6 +558,8 @@ Implementation status (12 July 2026): the bilingual Partner Referral Brief is no
 
 Decision Roundtable status (12 July 2026): the bilingual public invitation, dedicated inquiry intent, 90-minute facilitation protocol, privacy-safe session record, and authority-content production board are operational. A live date is deliberately not published until a specific room, language, and participant cohort are confirmed.
 
+Authority artifact status (12 July 2026): the first bilingual synthetic Decision Gate Note is public at `/decision-gates/before-restructure`. It demonstrates observation, competing hypotheses, non-proof, evidence questions, and a responsible next decision without claiming client experience.
+
 ## 11. Experience and visual direction
 
 The visual system must support the psychological movement from unspoken experience to shared clarity.

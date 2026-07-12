@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props { lang?: "en" | "th" }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+
+const copy = th ? {
+	title: "ก่อนปรับโครงสร้าง: ถ้าอำนาจตัดสินใจยังอยู่ที่เดิม การเปลี่ยน reporting line อาจยังไม่เปลี่ยนระบบ",
+	description: "Decision Gate Note แบบ synthetic สำหรับผู้นำที่กำลังพิจารณา restructure เมื่อการตัดสินใจสำคัญยังย้อนกลับมาที่เดิม",
+	label: "Synthetic Decision Gate Note · ไม่ใช่กรณีศึกษาลูกค้า",
+	intro: "บันทึกนี้ใช้สถานการณ์สมมติที่รวม pattern ทั่วไป เพื่อสาธิตวิธีอ่านของ SE Ocean ไม่ใช่ข้อมูลจากองค์กรใดองค์กรหนึ่ง และไม่ควรถูกใช้เป็นคำวินิจฉัยแทนการตรวจหลักฐานจริง",
+	visibleTitle: "สิ่งที่มองเห็นได้",
+	visible: ["มีการเสนอให้ปรับโครงสร้างเพราะการตัดสินใจสำคัญล่าช้าและต้องย้อนกลับมาขอความเห็นจากผู้นำ", "หลังปรับ reporting line แล้ว การอนุมัติ ข้อยกเว้น และคำถามที่มี consequence ยังกลับมาที่คนเดิม", "ทีมมีบทบาทใหม่บนกระดาษ แต่ยังไม่แน่ใจว่าใครมีสิทธิ์ตัดสินใจเมื่อข้อมูลไม่ครบหรือความเสี่ยงสูง"],
+	hypothesisTitle: "สิ่งที่อาจกำลังเกิดขึ้น",
+	hypotheses: [["อำนาจกับความรับผิดชอบไม่ตรงกัน", "โครงสร้างอาจเปลี่ยนชื่อบทบาท แต่ไม่ได้ย้าย permission, information หรือ consequence ที่ทำให้คนตัดสินใจได้จริง"], ["ระบบกำลังส่ง exception กลับขึ้นบน", "ทีมอาจถูกฝึกให้ส่งเรื่องที่คลุมเครือกลับไป เพราะไม่มีเกณฑ์ escalation หรือ acceptance ที่ชัด"], ["ปัญหาอาจอยู่ที่ข้อมูล ไม่ใช่ reporting line", "ผู้ตัดสินใจอาจยังไม่ได้รับข้อมูลในเวลาหรือรูปแบบที่พอจะรับ consequence ได้"]],
+	notTitle: "สิ่งนี้ยังไม่ได้พิสูจน์",
+	not: ["ไม่ได้พิสูจน์ว่าการ restructure ผิด หรือผู้นำไม่ยอมมอบอำนาจ", "ไม่ได้พิสูจน์ว่าทีมขาดความสามารถหรือไม่รับผิดชอบ", "ไม่ได้พิสูจน์ว่าต้องออกแบบ operating model ใหม่ทั้งองค์กร", "ไม่ได้พิสูจน์ว่ามี root cause เดียว"],
+	questionsTitle: "หลักฐานที่ควรตรวจ ก่อนเปลี่ยนโครงสร้างอีกครั้ง",
+	questions: ["ใน decision หนึ่งเรื่องล่าสุด ใครเป็นคนตัดสินใจจริง ใครมีข้อมูล และใครรับผลหากตัดสินใจผิด", "มี exception ประเภทใดที่ถูกส่งกลับขึ้นมา และเกณฑ์ใดทำให้คนรู้ว่าควร escalate", "บทบาทใหม่มี permission ที่ต่างจากเดิมตรงไหน หรือเปลี่ยนเพียง reporting line", "ข้อมูลใดมาถึงช้า ขาดเจ้าของ หรือไม่อยู่ในรูปที่ผู้ตัดสินใจใช้ได้", "ถ้าไม่เปลี่ยนโครงสร้าง มีการเปลี่ยน decision rule, handoff หรือ acceptance condition จุดใดที่ทดสอบได้"],
+	gateTitle: "Decision Gate",
+	gate: "อย่าใช้ restructure เพื่อแก้การตัดสินใจที่ยังไม่ได้อ่านให้เห็นว่าใครมีอำนาจ ใครถือข้อมูล ใครรับ consequence และ exception ถูกส่งต่ออย่างไร",
+	nextTitle: "ก้าวที่รับผิดชอบต่อไป",
+	next: "เลือก decision path หนึ่งเรื่องที่เกิดขึ้นจริง ทำแผนที่ authority, information, handoff และ exception ให้เห็นก่อน หากยังไม่มีหลักฐานพอ ควรหยุดไว้ที่การตรวจ ไม่รีบตั้งชื่อคนหรือออกแบบโครงสร้างใหม่",
+	links: [["อ่าน pattern ที่โครงสร้างเปลี่ยน แต่อำนาจไม่เปลี่ยน", "/th/problems/structure-changes-authority-does-not"], ["ดูวิธีทำ System Diagnostic", "/th/services/system-diagnostic"], ["เริ่มจากปัญหาหนึ่งเรื่อง", "/th/one-problem-brief"]],
+} : {
+	title: "Before You Restructure: A new reporting line may not change a system whose decision authority stays where it was",
+	description: "A synthetic Decision Gate Note for leaders considering restructuring when consequential decisions still return to the same place.",
+	label: "Synthetic Decision Gate Note · Not a client case",
+	intro: "This note uses a composite scenario to make SE Ocean’s reading method visible. It is not drawn from one organization and should not be treated as a diagnosis without examining real evidence.",
+	visibleTitle: "What is visible",
+	visible: ["A restructure is proposed because consequential decisions are slow and repeatedly return to leadership for approval.", "After reporting lines change, approvals, exceptions, and high-consequence questions still return to the same person.", "Teams have new roles on paper but cannot tell who may decide when information is incomplete or risk is high."],
+	hypothesisTitle: "What may be happening",
+	hypotheses: [["Authority and responsibility do not match", "The structure may rename roles without moving the permission, information, or consequence required to decide."], ["The system is sending exceptions upward", "Teams may have learned to escalate ambiguity because escalation triggers and acceptance conditions are unclear."], ["The information path is the constraint", "The decision owner may not receive the information in time or in a form that makes the consequence holdable."]],
+	notTitle: "What this does not yet prove",
+	not: ["It does not prove that the restructure was wrong or that a leader refuses to delegate.", "It does not prove that a team lacks capability or accountability.", "It does not prove that the whole operating model needs redesign.", "It does not prove there is one root cause."],
+	questionsTitle: "Evidence to examine before changing the structure again",
+	questions: ["In one recent decision, who actually decided, who held the information, and who carried the consequence if it was wrong?", "Which exceptions travelled upward, and what rule told people when escalation was required?", "What permission changed with the new role, beyond the reporting line?", "Which information arrived late, lacked an owner, or was not usable by the decision owner?", "If the structure stays still, which decision rule, handoff, or acceptance condition could be tested instead?"],
+	gateTitle: "Decision Gate",
+	gate: "Do not use a restructure to solve a decision path you have not yet read: who has authority, who holds information, who carries consequence, and how exceptions travel.",
+	nextTitle: "The responsible next step",
+	next: "Choose one real decision path and map its authority, information, handoffs, and exceptions before changing the structure again. If the evidence is not ready, stop at the investigation rather than naming a person or redesigning the organization.",
+	links: [["Read the pattern: The structure changes. Authority does not.", "/problems/structure-changes-authority-does-not"], ["See how System Diagnostic works", "/services/system-diagnostic"], ["Prepare one difficult problem", "/one-problem-brief"]],
+};
+---
+
+<Base lang={lang} title={copy.title} description={copy.description}>
+	<article class="gate-note">
+		<header class="gate-hero section"><div class="container gate-hero__grid"><div><a href={`${prefix}/problems`} class="back-link">← {th ? "กลับไปดูปัญหาที่เราช่วยอ่าน" : "Back to problems we help read"}</a><p class="eyebrow">{copy.label}</p><h1>{copy.title}</h1><p class="lede">{copy.intro}</p></div><aside><span>DECISION GATE</span><strong>{th ? "ก่อนเปลี่ยนโครงสร้าง ให้ตรวจว่าอำนาจตัดสินใจเปลี่ยนจริงหรือไม่" : "Before changing structure, check whether decision authority actually moved."}</strong></aside></div></header>
+
+		<section class="reading section"><div class="container reading__grid"><article><p class="eyebrow">{copy.visibleTitle}</p><h2>{th ? "เริ่มจากสิ่งที่เกิดขึ้น ไม่เริ่มจากคำอธิบาย" : "Begin with what is happening, not the first explanation."}</h2><ul>{copy.visible.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ul></article><article class="hypotheses"><p class="eyebrow">{copy.hypothesisTitle}</p><h2>{th ? "ถือหลายสมมติฐานไว้ก่อน" : "Hold more than one hypothesis."}</h2><div>{copy.hypotheses.map(([title, body], index) => <section><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></section>)}</div></article></div></section>
+
+		<section class="non-proof section"><div class="container non-proof__grid"><header><p class="eyebrow">{copy.notTitle}</p><h2>{th ? "ความระมัดระวังคือส่วนหนึ่งของ judgment" : "Restraint is part of judgment."}</h2></header><ul>{copy.not.map((item) => <li>{item}</li>)}</ul></div></section>
+
+		<section class="evidence section"><div class="container evidence__grid"><header><p class="eyebrow">{copy.questionsTitle}</p><h2>{th ? "เปลี่ยนคำถามให้กลายเป็นหลักฐานที่ตรวจได้" : "Turn the question into evidence you can examine."}</h2></header><ol>{copy.questions.map((question, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>)}</ol></div></section>
+
+		<section class="gate-callout section"><div class="container gate-callout__grid"><p class="eyebrow">{copy.gateTitle}</p><blockquote>“{copy.gate}”</blockquote></div></section>
+
+		<section class="next section"><div class="container next__grid"><div><p class="eyebrow">{copy.nextTitle}</p><h2>{copy.next}</h2></div><div class="next-links">{copy.links.map(([label, href]) => <a href={href}>{label} →</a>)}</div></div></section>
+	</article>
+</Base>
+
+<style>
+	.gate-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.gate-hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+	.back-link { display: inline-block; margin-bottom: 2rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.gate-hero h1 { max-width: 20ch; margin-top: .8rem; font-size: clamp(2.35rem, 4.3vw, 3.9rem); line-height: 1.1; letter-spacing: -.04em; }
+	.lede { max-width: 48rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1rem; line-height: 1.8; }
+	.gate-hero aside { border-top: 2px solid var(--accent-indigo-deep); padding-top: 1rem; }
+	.gate-hero aside span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.gate-hero aside strong { display: block; margin-top: 1.7rem; color: var(--ink-1); font-size: 1.15rem; font-weight: 500; line-height: 1.6; }
+	.reading { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+	.reading__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+	.reading article { background: var(--paper-pure); padding: clamp(1.5rem, 3vw, 2.25rem); }
+	.reading h2, .non-proof h2, .evidence h2, .next h2 { margin-top: .8rem; font-size: clamp(1.7rem, 2.7vw, 2.4rem); line-height: 1.15; }
+	.reading ul { margin: 2rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.reading li { display: grid; grid-template-columns: 2rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.reading li span, .hypotheses section > span, .evidence li > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.reading li p { color: var(--ink-2); line-height: 1.7; }
+	.hypotheses { border-top: 2px solid var(--accent-indigo-deep); }
+	.hypotheses > div { margin-top: 2rem; border-top: 1px solid var(--line); }
+	.hypotheses section { display: grid; grid-template-columns: 2rem 1fr; gap: .5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.hypotheses section h3, .hypotheses section p { grid-column: 2; }
+	.hypotheses section h3 { font-size: 1.05rem; font-weight: 500; }
+	.hypotheses section p { margin-top: -.2rem; color: var(--ink-2); line-height: 1.65; }
+	.non-proof { border-bottom: 1px solid var(--line); }
+	.non-proof__grid, .evidence__grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 8vw, 7rem); }
+	.non-proof ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.non-proof li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); line-height: 1.65; }
+	.evidence { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+	.evidence ol { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.evidence li { display: grid; grid-template-columns: 2rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.evidence li p { color: var(--ink-1); line-height: 1.7; }
+	.gate-callout { background: var(--paper-dark); color: var(--ink-on-dark); }
+	.gate-callout__grid { display: grid; grid-template-columns: .35fr 1.65fr; gap: 2rem; align-items: start; }
+	.gate-callout .eyebrow { color: var(--accent-amber-on-dark); }
+	.gate-callout blockquote { margin: 0; color: var(--ink-on-dark); font-size: clamp(1.4rem, 2.6vw, 2.3rem); line-height: 1.45; }
+	.next { border-bottom: 1px solid var(--line); }
+	.next__grid { display: grid; grid-template-columns: 1fr .8fr; gap: clamp(3rem, 8vw, 7rem); }
+	.next h2 { max-width: 30ch; color: var(--ink-1); }
+	.next-links { display: grid; align-content: start; gap: 0; border-top: 1px solid var(--line); }
+	.next-links a { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--accent-indigo-deep); text-decoration: none; line-height: 1.5; }
+	@media (max-width: 800px) { .gate-hero__grid, .reading__grid, .non-proof__grid, .evidence__grid, .gate-callout__grid, .next__grid { grid-template-columns: 1fr; } }
+</style>
