@@ -1,11 +1,12 @@
 ---
 import Base from "../layouts/Base.astro";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 const { lang = "en", offer = "kit" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const isKit = offer === "kit";
-const copy = isKit
+const fallbackCopy = isKit
 	? (th ? {
 		title: "Human-Centered Technology Adoption Kit",
 		lede: "ชุด working tools สำหรับทีมที่ต้องออกแบบการนำเทคโนโลยีไปใช้เอง โดยไม่ลดปัญหาให้เหลือเพียง training หรือการบังคับใช้",
@@ -44,6 +45,22 @@ const copy = isKit
 		cta: "Share the Lab context",
 		preview: "See the Working Preview used in the Lab",
 	});
+const managed = await getManagedPageCopy(`/technology-adoption/${isKit ? "kit" : "lab"}`, lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedWhen = blockByKey(managed.entry, "when");
+const managedReceive = blockByKey(managed.entry, "receive");
+const managedProcess = blockByKey(managed.entry, "process");
+const managedBoundary = blockByKey(managed.entry, "boundary");
+const copy = {
+	...fallbackCopy,
+	title: managed.entry?.data?.title || fallbackCopy.title,
+	lede: managedHero?.body || fallbackCopy.lede,
+	forWhen: managedWhen?.items?.length ? managedWhen.items.map((item) => item.title || "") : fallbackCopy.forWhen,
+	receive: managedReceive?.items?.length ? managedReceive.items.map((item) => item.title || "") : fallbackCopy.receive,
+	process: managedProcess?.items?.length ? managedProcess.items.map((item) => item.body || "") : fallbackCopy.process,
+	limit: managedBoundary?.body || fallbackCopy.limit,
+	};
 const interest = isKit ? "technology-adoption-kit" : "applied-adoption-lab";
 ---
 <Base lang={lang} title={copy.title} description={copy.lede}>
