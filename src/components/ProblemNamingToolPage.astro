@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props {
 	lang?: ProblemLanguageLang;
@@ -11,6 +12,9 @@ const { lang = "en", mode = "tool" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const isBrief = mode === "brief";
+const managed = await getManagedPageCopy(isBrief ? "/one-problem-brief" : "/problem-naming-tool", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
 const title = isBrief
 	? (th ? "One-Problem Brief — เตรียมปัญหาหนึ่งเรื่องให้พูดร่วมกันได้" : "One-Problem Brief — Prepare one problem for a better conversation")
 	: (th ? "เรียกชื่อปัญหาโดยไม่ต้องวินิจฉัย" : "Name the problem without diagnosing it");
@@ -19,14 +23,14 @@ const description = isBrief
 	: (th ? "เลือกภาษาที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วแยกสิ่งที่เห็นออกจากสิ่งที่ยังต้องตรวจ" : "Find language close to what is happening, then separate what is visible from what still needs checking.");
 ---
 
-<Base lang={lang} title={title} description={description}>
+<Base lang={lang} title={managed.entry?.data?.title || title} description={managed.entry?.data?.seo_description || description}>
 	<section class="naming-hero">
 		<div class="container naming-hero__grid">
 			<div>
 				<a class="back-link" href={`${prefix}/problems`}>← {th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"}</a>
-				<p class="eyebrow">{isBrief ? (th ? "เครื่องมือเตรียมการคุย" : "Conversation preparation") : (th ? "Problem Naming Tool" : "Problem Naming Tool")}</p>
-				<h1>{isBrief ? (th ? "เขียนปัญหาหนึ่งเรื่องให้คนอื่นเห็นภาพเดียวกัน" : "Put one problem into words others can examine with you.") : (th ? "บางปัญหาไม่ได้ขาดคำตอบ แต่อาจยังไม่มีชื่อที่แม่นพอ" : "Some problems do not lack answers. They lack a name precise enough to examine.")}</h1>
-				<p>{isBrief ? (th ? "ใช้แบบนี้ก่อนประชุม ก่อนส่งบริบท หรือก่อนตัดสินใจว่าจะขอความช่วยเหลือจากใคร" : "Use this before a meeting, before sharing context, or before deciding who should help.") : (th ? "เครื่องมือนี้ไม่ได้บอกว่าคุณมีปัญหาอะไร แต่ช่วยให้คุณเริ่มจากสิ่งที่เห็น สิ่งที่ได้ยิน และการตัดสินใจที่กำลังจะมาถึง" : "This tool does not diagnose your organization. It helps you start with what you see, what you hear, and the decision approaching.")}</p>
+				<p class="eyebrow">{managedHero?.eyebrow || (isBrief ? (th ? "เครื่องมือเตรียมการคุย" : "Conversation preparation") : (th ? "Problem Naming Tool" : "Problem Naming Tool") )}</p>
+				<h1>{managedHero?.title || (isBrief ? (th ? "เขียนปัญหาหนึ่งเรื่องให้คนอื่นเห็นภาพเดียวกัน" : "Put one problem into words others can examine with you.") : (th ? "บางปัญหาไม่ได้ขาดคำตอบ แต่อาจยังไม่มีชื่อที่แม่นพอ" : "Some problems do not lack answers. They lack a name precise enough to examine."))}</h1>
+				<p>{managedHero?.body || (isBrief ? (th ? "ใช้แบบนี้ก่อนประชุม ก่อนส่งบริบท หรือก่อนตัดสินใจว่าจะขอความช่วยเหลือจากใคร" : "Use this before a meeting, before sharing context, or before deciding who should help.") : (th ? "เครื่องมือนี้ไม่ได้บอกว่าคุณมีปัญหาอะไร แต่ช่วยให้คุณเริ่มจากสิ่งที่เห็น สิ่งที่ได้ยิน และการตัดสินใจที่กำลังจะมาถึง" : "This tool does not diagnose your organization. It helps you start with what you see, what you hear, and the decision approaching."))}</p>
 			</div>
 			<aside><strong>{th ? "ข้อมูลไม่ถูกส่งออกจากหน้านี้" : "Nothing is sent from this page."}</strong><span>{th ? "สิ่งที่เขียนจะอยู่ใน browser จนกว่าคุณจะเลือกส่งเอง" : "What you write stays in this browser until you choose to share it."}</span></aside>
 		</div>
