@@ -13,9 +13,27 @@ interface Props {
 	caseStudies?: any[];
 }
 
-const { lang = "en", pattern, caseStudies = [] } = Astro.props;
+const { lang = "en", pattern: fallbackPattern, problem, caseStudies = [] } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const cmsData = problem?.data as Record<string, unknown> | undefined;
+const cmsText = (key: string, fallback: string) => typeof cmsData?.[key] === "string" && String(cmsData[key]).trim() ? String(cmsData[key]) : fallback;
+const cmsList = (key: string, fallback: string[]) => Array.isArray(cmsData?.[key]) && cmsData[key].every((item) => typeof item === "string") ? cmsData[key] as string[] : fallback;
+const pattern: ProblemLanguagePattern = cmsData?.language === lang ? {
+	...fallbackPattern,
+	category: { ...fallbackPattern.category, [lang]: cmsText("category", fallbackPattern.category[lang]) },
+	title: { ...fallbackPattern.title, [lang]: cmsText("title", fallbackPattern.title[lang]) },
+	privateTruth: { ...fallbackPattern.privateTruth, [lang]: cmsText("private_truth", fallbackPattern.privateTruth[lang]) },
+	scene: { ...fallbackPattern.scene, [lang]: cmsText("situation", fallbackPattern.scene[lang]) },
+	thingsPeopleSay: { ...fallbackPattern.thingsPeopleSay, [lang]: cmsList("things_people_say", fallbackPattern.thingsPeopleSay[lang]) },
+	visible: { ...fallbackPattern.visible, [lang]: cmsList("visible_signals", fallbackPattern.visible[lang]) },
+	possibleTensions: { ...fallbackPattern.possibleTensions, [lang]: cmsList("possible_tensions", fallbackPattern.possibleTensions[lang]) },
+	notYetProven: { ...fallbackPattern.notYetProven, [lang]: cmsList("not_yet_proven", fallbackPattern.notYetProven[lang]) },
+	decisionAtRisk: { ...fallbackPattern.decisionAtRisk, [lang]: cmsText("decision_risk", fallbackPattern.decisionAtRisk[lang]) },
+	evidenceQuestions: { ...fallbackPattern.evidenceQuestions, [lang]: cmsList("evidence_questions", fallbackPattern.evidenceQuestions[lang]) },
+	wrongActionCost: { ...fallbackPattern.wrongActionCost, [lang]: cmsText("wrong_action_cost", fallbackPattern.wrongActionCost[lang]) },
+	recommendedStart: (cmsText("recommended_start", fallbackPattern.recommendedStart) as ProblemLanguagePattern["recommendedStart"]),
+} : fallbackPattern;
 const service = getService(pattern.recommendedStart)!;
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const relatedPatterns = problemLanguagePatterns
