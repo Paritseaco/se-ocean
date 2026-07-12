@@ -19,7 +19,7 @@ export type ManagedPageCopy = {
 		visibility?: string;
 		title?: string;
 		seo_description?: string;
-		hero?: { eyebrow?: string; headline?: string; principle?: string };
+		hero?: { eyebrow?: string; headline?: string; principle?: string; lede?: string };
 		content_blocks?: ManagedPageBlock[];
 		final_cta?: { headline?: string; body?: string; cta_label?: string; cta_url?: string };
 	};

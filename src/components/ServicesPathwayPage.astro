@@ -1,48 +1,59 @@
 ---
 import Base from "../layouts/Base.astro";
 import { coreServicePathway, getService, servicePath, type ServiceLang } from "../data/service-pathway";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: ServiceLang }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const advisory = getService("strategic-decisions")!;
+const managed = await getManagedPageCopy("/services", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = managed.entry?.data?.hero;
+const managedRules = blockByKey(managed.entry, "rules");
+const managedList = blockByKey(managed.entry, "list");
+const managedAdvisory = blockByKey(managed.entry, "advisory");
+const managedStop = blockByKey(managed.entry, "stop");
+const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => [service.slug, blockByKey(managed.entry, `service:${service.slug}`)]));
 ---
 
-<Base
+	<Base
 	lang={lang}
-	title={th ? "งานที่ว่าจ้างได้จาก SE Ocean" : "Work you can commission from SE Ocean"}
-	description={th ? "ขอบเขต สิ่งส่งมอบ ระยะเวลา ราคา และจุดจบของงานแต่ละระดับ โดยลงลึกเมื่อหลักฐานรองรับเท่านั้น" : "Scope, outputs, duration, price, and stopping point for each depth of SE Ocean work."}
+	title={managed.entry?.data?.title || (th ? "งานที่ว่าจ้างได้จาก SE Ocean" : "Work you can commission from SE Ocean")}
+	description={managed.entry?.data?.seo_description || (th ? "ขอบเขต สิ่งส่งมอบ ระยะเวลา ราคา และจุดจบของงานแต่ละระดับ โดยลงลึกเมื่อหลักฐานรองรับเท่านั้น" : "Scope, outputs, duration, price, and stopping point for each depth of SE Ocean work.")}
 >
 	<section class="work-hero">
 		<div class="container work-hero__grid">
-			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</p><h1>{th ? "เมื่อรู้ว่าต้องตรวจอะไรต่อ คุณควรรู้ว่ากำลังจ่ายให้กับอะไร" : "Once you know what needs examining, you should know exactly what the work includes."}</h1></div>
-			<aside><p>{th ? "แต่ละระดับจบในตัวเอง" : "Every depth stands alone."}</p><strong>{th ? "งานถัดไปเริ่มเมื่อหลักฐานรองรับ ไม่ใช่เพราะต้องเดินตามเส้นทางให้ครบ" : "Later work opens when the evidence supports it—not because the pathway must continue."}</strong></aside>
+			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "งานที่ว่าจ้างได้" : "Commissionable work")}</p><h1>{managedHero?.headline || (th ? "เมื่อรู้ว่าต้องตรวจอะไรต่อ คุณควรรู้ว่ากำลังจ่ายให้กับอะไร" : "Once you know what needs examining, you should know exactly what the work includes.")}</h1></div>
+			<aside><p>{managedHero?.principle || (th ? "แต่ละระดับจบในตัวเอง" : "Every depth stands alone.")}</p><strong>{managedHero?.lede || (th ? "งานถัดไปเริ่มเมื่อหลักฐานรองรับ ไม่ใช่เพราะต้องเดินตามเส้นทางให้ครบ" : "Later work opens when the evidence supports it—not because the pathway must continue.")}</strong></aside>
 		</div>
 	</section>
 
 	<section class="contract-rules section">
 		<div class="container contract-rules__grid">
-			<header><p class="eyebrow">{th ? "ขอบเขตงานที่ชัด" : "Commercial clarity"}</p><h2>{th ? "ขอบเขตที่ชัดไม่ทำให้งานตื้น แต่ทำให้รู้ว่าใครรับผิดชอบอะไร" : "A clear boundary does not make the work shallow. It makes complexity holdable."}</h2></header>
-			<ul><li>{th ? "รู้ว่าต้องเปิดข้อมูลและให้ใครเข้าร่วม" : "Know what information and participation are required."}</li><li>{th ? "รู้ว่าจะได้รับเอกสาร แบบ หรือการตัดสินใจอะไร" : "Know which note, design, or decision artifact you receive."}</li><li>{th ? "รู้ว่างานตอบอะไรไม่ได้และจบเมื่อใด" : "Know what the work cannot establish and when it stops."}</li><li>{th ? "รู้ราคา ก่อนตัดสินใจลงลึก" : "Know the price before committing to greater depth."}</li></ul>
+			<header><p class="eyebrow">{managedRules?.eyebrow || (th ? "ขอบเขตงานที่ชัด" : "Commercial clarity")}</p><h2>{managedRules?.title || (th ? "ขอบเขตที่ชัดไม่ทำให้งานตื้น แต่ทำให้รู้ว่าใครรับผิดชอบอะไร" : "A clear boundary does not make the work shallow. It makes complexity holdable.")}</h2></header>
+			<ul>{(managedRules?.items?.length ? managedRules.items : [{title: th ? "รู้ว่าต้องเปิดข้อมูลและให้ใครเข้าร่วม" : "Know what information and participation are required."}, {title: th ? "รู้ว่าจะได้รับเอกสาร แบบ หรือการตัดสินใจอะไร" : "Know which note, design, or decision artifact you receive."}, {title: th ? "รู้ว่างานตอบอะไรไม่ได้และจบเมื่อใด" : "Know what the work cannot establish and when it stops."}, {title: th ? "รู้ราคา ก่อนตัดสินใจลงลึก" : "Know the price before committing to greater depth."}]).map((item) => <li>{item.title}</li>)}</ul>
 		</div>
 	</section>
 
 	<section class="commission-list section">
 		<div class="container">
-			<header class="section-head"><div><p class="eyebrow">{th ? "หนึ่งแกนงาน หลายระดับความลึก" : "One body of work, several depths"}</p><h2>{th ? "เริ่มให้แคบ แล้วลงลึกเท่าที่ระบบจริงต้องการ" : "Begin narrowly. Go only as deep as the real system requires."}</h2></div><p class="section-head__guide">{th ? "ไม่ต้องไล่จาก 01 — เริ่มจากประโยคที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วดูว่างานในระดับนั้นให้อะไร" : "You do not have to begin at 01. Start with the sentence closest to what is happening, then see what that depth of work provides."}</p></header>
+			<header class="section-head"><div><p class="eyebrow">{managedList?.eyebrow || (th ? "หนึ่งแกนงาน หลายระดับความลึก" : "One body of work, several depths")}</p><h2>{managedList?.title || (th ? "เริ่มให้แคบ แล้วลงลึกเท่าที่ระบบจริงต้องการ" : "Begin narrowly. Go only as deep as the real system requires.")}</h2></div><p class="section-head__guide">{managedList?.body || (th ? "ไม่ต้องไล่จาก 01 — เริ่มจากประโยคที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วดูว่างานในระดับนั้นให้อะไร" : "You do not have to begin at 01. Start with the sentence closest to what is happening, then see what that depth of work provides.")}</p></header>
 			<div class="commission-list__items">
 				{coreServicePathway.map((service) => (
 					<a href={servicePath(service.slug, lang)}>
+						{(() => { const override = serviceOverrides[service.slug]; return <>
 						<header class="commission-list__identity">
 							<span>{service.level}</span>
-							<div><small>{service.name[lang]}</small><h3>{th ? service.thaiName : service.short[lang]}</h3></div>
+							<div><small>{override?.eyebrow || service.name[lang]}</small><h3>{override?.title || (th ? service.thaiName : service.short[lang])}</h3></div>
 							<b>{th ? "ดูขอบเขตงาน" : "View the commission"}<i aria-hidden="true">↗</i></b>
 						</header>
 						<div class="commission-list__body">
-							<div class="commission-list__situation"><small>{th ? "เริ่มที่นี่ เมื่อคุณกำลังคิดว่า" : "Begin here when you are thinking"}</small><blockquote>“{service.feltSituation[lang]}”</blockquote></div>
-							<div class="commission-list__contract"><small>{th ? "สิ่งที่ว่าจ้างและได้รับ" : "What you commission and receive"}</small><p>{service.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
+							<div class="commission-list__situation"><small>{th ? "เริ่มที่นี่ เมื่อคุณกำลังคิดว่า" : "Begin here when you are thinking"}</small><blockquote>“{override?.note || service.feltSituation[lang]}”</blockquote></div>
+							<div class="commission-list__contract"><small>{th ? "สิ่งที่ว่าจ้างและได้รับ" : "What you commission and receive"}</small><p>{override?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
 						</div>
+						</> })()}
 					</a>
 				))}
 			</div>
@@ -51,13 +62,13 @@ const advisory = getService("strategic-decisions")!;
 
 	<section class="advisory section">
 		<div class="container advisory__grid">
-			<div><p class="eyebrow">{th ? "ทางคู่ขนาน" : "Parallel path"}</p><h2>{advisory.name[lang]}</h2><blockquote>“{advisory.feltSituation[lang]}”</blockquote></div>
-			<div><p>{advisory.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? "ดูขอบเขต Advisory" : "Review the advisory commission"} →</a></div>
+			<div><p class="eyebrow">{managedAdvisory?.eyebrow || (th ? "ทางคู่ขนาน" : "Parallel path")}</p><h2>{managedAdvisory?.title || advisory.name[lang]}</h2><blockquote>“{managedAdvisory?.note || advisory.feltSituation[lang]}”</blockquote></div>
+			<div><p>{managedAdvisory?.body || advisory.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? "ดูขอบเขต Advisory" : "Review the advisory commission"} →</a></div>
 		</div>
 	</section>
 
 	<section class="stop-logic section">
-		<div class="container stop-logic__grid"><div><p class="eyebrow">{th ? "ไม่จำเป็นต้องเดินต่อทุกระดับ" : "No mandatory progression"}</p><h2>{th ? "หยุด จัดการเอง หรือส่งต่อ อาจเป็นคำตอบที่ถูกต้อง" : "Stop, self-handle, or refer can be the correct result."}</h2></div><div><p>{th ? "SE Ocean ไม่ได้วัดความสำเร็จจากการพาลูกค้าไปสู่งานที่ใหญ่ที่สุด แต่วัดจากการที่ลูกค้าตัดสินใจลงลึกเท่าที่มีเหตุผลรองรับ" : "SE Ocean does not measure success by moving a client into the largest engagement. Success is choosing only the depth that the evidence can justify."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div></div>
+		<div class="container stop-logic__grid"><div><p class="eyebrow">{managedStop?.eyebrow || (th ? "ไม่จำเป็นต้องเดินต่อทุกระดับ" : "No mandatory progression")}</p><h2>{managedStop?.title || (th ? "หยุด จัดการเอง หรือส่งต่อ อาจเป็นคำตอบที่ถูกต้อง" : "Stop, self-handle, or refer can be the correct result.")}</h2></div><div><p>{managedStop?.body || (th ? "SE Ocean ไม่ได้วัดความสำเร็จจากการพาลูกค้าไปสู่งานที่ใหญ่ที่สุด แต่วัดจากการที่ลูกค้าตัดสินใจลงลึกเท่าที่มีเหตุผลรองรับ" : "SE Ocean does not measure success by moving a client into the largest engagement. Success is choosing only the depth that the evidence can justify.")}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div></div>
 	</section>
 </Base>
 
