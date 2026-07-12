@@ -273,6 +273,20 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 					button.setAttribute("aria-expanded", String(!open));
 					panel.classList.toggle("is-open", !open);
 				});
+				const menus = [...panel.querySelectorAll(".nav-menu")];
+				const closeOtherMenus = (current) => {
+					menus.forEach((menu) => {
+						if (menu !== current) menu.removeAttribute("open");
+					});
+				};
+				menus.forEach((menu) => {
+					const summary = menu.querySelector("summary");
+					summary?.addEventListener("click", () => closeOtherMenus(menu));
+				});
+				document.addEventListener("click", (event) => {
+					if (!(event.target instanceof Node) || panel.contains(event.target)) return;
+					menus.forEach((menu) => menu.removeAttribute("open"));
+				});
 			})();
 		</script>
 		<main id="main-content"><slot /></main>
