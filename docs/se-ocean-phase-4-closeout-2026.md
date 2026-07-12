@@ -1,6 +1,6 @@
 # SE Ocean Phase 4 Closeout — Website Migration
 
-Status: In progress
+Status: Launch-ready — controlled verification continues post-launch
 
 ## Purpose
 
@@ -10,7 +10,7 @@ Close the website migration only when the public journey, CMS editing surface, a
 
 | Area | Current state | Closeout check |
 | --- | --- | --- |
-| Recognition journey | Partial pass — homepage, problem hub, mobile navigation, and Apply were browser-tested in Thai; homepage, problem hub, and Apply were route-tested in English. | Complete the remaining tool/assessment/Brief browser checks as a final pass. |
+| Recognition journey | Pass — Thai and English homepage, problem hub, assessment, naming tool, and One-Problem Brief were browser-checked. The naming tool and Brief were exercised with browser-only sample text and produced the expected working-note fields without transmission. | Recheck after changing tool logic or field labels. |
 | Commercial journey | Partial pass — Services and How We Work were browser-tested in Thai desktop; service details and Apply are covered by smoke tests. | Complete a targeted mobile scan of a service detail page. |
 | Founder-led authority | Pass — production Authority and Decision Gate pages retain clear `Synthetic` labels; no client proof is implied in the checked routes. | Keep this as a content review rule for new artifacts. |
 | Technology adoption | Pass — production workbook confirms no-storage/browser-only language in Thai and English. | Inquiry routing remains covered by the API contract and existing application mapping. |
@@ -20,10 +20,9 @@ Close the website migration only when the public journey, CMS editing surface, a
 
 ## Remaining closeout work
 
-1. Run browser QA on the primary Thai and English journey at desktop and mobile widths; fix only observed usability/accessibility failures.
-2. CMS record parity is complete. Optionally perform a founder-controlled safe publish/revert check on a non-critical field after choosing the exact copy to test.
-3. Perform final production parity checks for the canonical public routes, redirects, machine-readable files, Apply route, and admin login redirect.
-4. Record the results as passed, fixed, or deferred. A deferred item must name an owner and must not contradict an approved launch claim.
+1. CMS record parity is complete. Optionally perform a founder-controlled safe publish/revert check on a non-critical field after choosing the exact copy to test.
+2. Operational delivery remains a controlled verification: confirm Telegram notification delivery on the next real inquiry or an explicitly authorised test; do not create a live inquiry merely to satisfy a checklist.
+3. Record any later change as passed, fixed, or deferred. A deferred item must name an owner and must not contradict an approved launch claim.
 
 ## Explicitly outside Phase 4 closeout
 
