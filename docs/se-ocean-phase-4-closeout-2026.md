@@ -10,18 +10,18 @@ Close the website migration only when the public journey, CMS editing surface, a
 
 | Area | Current state | Closeout check |
 | --- | --- | --- |
-| Recognition journey | Implemented: homepage, problem hub, eight problem patterns, naming tool, assessment, One-Problem Brief | Browser QA English/Thai, desktop/mobile |
-| Commercial journey | Implemented: How We Work, Services, four depth pages, Apply | Verify copy, scope, price, boundaries, and stop/referral language |
-| Founder-led authority | Implemented: Authority, synthetic Decision Gate, synthetic System Map, insights | Confirm every synthetic artifact stays labelled and no client proof is implied |
-| Technology adoption | Implemented: landing page, Kit, Lab, browser-only workbook | Verify page hierarchy, no-storage promise, and inquiry routing |
-| CMS editing | Implemented for core narrative/entry/service pages with code fallback | Admin QA: route/language records exist and publish without losing fallback |
-| Public discoverability | Implemented: canonical, hreflang, sitemap, schema, `llms.txt`, `ai.txt`, knowledge registry, redirects | Run build + smoke + production route checks |
-| Operational flows | Implemented: Apply, D1 storage, admin redirect, Telegram notification path | Verify safe inquiry contract locally and production route/admin availability |
+| Recognition journey | Partial pass — homepage, problem hub, mobile navigation, and Apply were browser-tested in Thai; homepage, problem hub, and Apply were route-tested in English. | Complete the remaining tool/assessment/Brief browser checks as a final pass. |
+| Commercial journey | Partial pass — Services and How We Work were browser-tested in Thai desktop; service details and Apply are covered by smoke tests. | Complete a targeted mobile scan of a service detail page. |
+| Founder-led authority | Pass — production Authority and Decision Gate pages retain clear `Synthetic` labels; no client proof is implied in the checked routes. | Keep this as a content review rule for new artifacts. |
+| Technology adoption | Pass — production workbook confirms no-storage/browser-only language in Thai and English. | Inquiry routing remains covered by the API contract and existing application mapping. |
+| CMS editing | Pass — 28 primary journey records verified in production D1; each is public/published in English and Thai. Service-detail, adoption-offer, and Decision Gate pairs are also present. | A founder-controlled safe publish/revert check remains optional; it should use a non-critical field and must not overwrite approved live Thai copy incidentally. |
+| Public discoverability | Pass — build/smoke and production checks cover sitemap, redirects, `llms.txt`, `ai.txt`, knowledge registry, and admin redirect. | Recheck after any future IA or metadata migration. |
+| Operational flows | Partial pass — safe inquiry API contract passes locally; production Apply route and admin redirect are available. | Do not send a live test inquiry solely for QA because it would create an unnecessary operator notification. Verify delivery on the next real inquiry or an explicitly authorised controlled test. |
 
 ## Remaining closeout work
 
 1. Run browser QA on the primary Thai and English journey at desktop and mobile widths; fix only observed usability/accessibility failures.
-2. Verify CMS records in Admin for every route listed in the editing guide, including a safe publish/revert check on a non-critical field.
+2. CMS record parity is complete. Optionally perform a founder-controlled safe publish/revert check on a non-critical field after choosing the exact copy to test.
 3. Perform final production parity checks for the canonical public routes, redirects, machine-readable files, Apply route, and admin login redirect.
 4. Record the results as passed, fixed, or deferred. A deferred item must name an owner and must not contradict an approved launch claim.
 
