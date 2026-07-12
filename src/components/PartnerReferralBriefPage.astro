@@ -1,12 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: "en" | "th" }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const managed = await getManagedPageCopy("/partners/referral-brief", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedRecognition = blockByKey(managed.entry, "recognition");
+const managedBoundary = blockByKey(managed.entry, "boundary");
 
-const copy = th ? {
+const fallbackCopy = th ? {
 	title: "เมื่อคุณเห็นว่าลูกค้ากำลังจะลงมือกับปัญหาที่ยังอธิบายไม่ตรงกัน",
 	lede: "SE Ocean ควรถูกแนะนำเข้ามาก่อนการเปลี่ยนคน โครงสร้าง workflow หรือเทคโนโลยี เมื่อความเสี่ยงไม่ได้อยู่ที่การลงมืออย่างเดียว แต่อยู่ที่การยังอ่านปัญหาไม่แม่นพอ",
 	aside: "สำหรับที่ปรึกษา ผู้เชี่ยวชาญ และทีม implementation ที่เห็นว่าลูกค้าต้องการการอ่านปัญหาและขอบเขตการตัดสินใจที่เป็นอิสระ ก่อนเริ่มสร้างหรือเปลี่ยนระบบ",
@@ -66,6 +72,14 @@ const copy = th ? {
 		["SE Ocean checks fit and boundaries", "We state what we can help with, what cannot yet be concluded, and which evidence or participation would be necessary."],
 		["Choose the responsible next step", "The result may be to stop, self-handle, refer elsewhere, begin a Problem First Read, or start deeper when credible evidence already exists."],
 	],
+};
+const copy = {
+	...fallbackCopy,
+	title: managed.entry?.data?.title || fallbackCopy.title,
+	lede: managedHero?.body || fallbackCopy.lede,
+	aside: managedHero?.principle || fallbackCopy.aside,
+	sentences: managedRecognition?.items?.length ? managedRecognition.items.map((item) => item.body || item.title || "") : fallbackCopy.sentences,
+	notWhen: managedBoundary?.items?.length ? managedBoundary.items.map((item) => item.title || "") : fallbackCopy.notWhen,
 };
 ---
 
