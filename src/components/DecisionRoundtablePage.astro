@@ -1,12 +1,20 @@
 ---
 import Base from "../layouts/Base.astro";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: "en" | "th" }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const managed = await getManagedPageCopy("/decision-roundtable", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedRoom = blockByKey(managed.entry, "room");
+const managedAgenda = blockByKey(managed.entry, "agenda");
+const managedLeaves = blockByKey(managed.entry, "leaves");
+const managedNot = blockByKey(managed.entry, "not");
 
-const copy = th ? {
+const fallbackCopy = th ? {
 	title: "วงสนทนาสำหรับการตัดสินใจยากหนึ่งเรื่อง โดยไม่เปลี่ยนห้องให้เป็นเวทีขายบริการ",
 	lede: "Decision Roundtable เป็นวงเล็กสำหรับ MD, COO และผู้ถือการตัดสินใจที่ต้องการฝึกอ่านสถานการณ์ซับซ้อนผ่าน scenario หนึ่งเรื่อง แยกสิ่งที่เห็น สิ่งที่อาจเป็นไปได้ และสิ่งที่ยังต้องตรวจ ก่อนรีบเลือกทางแก้",
 	summary: [["6–8 คน", "ผู้ถือการตัดสินใจจากต่างบริบท"], ["90 นาที", "หนึ่ง scenario และหนึ่ง decision gate"], ["ไม่บันทึก", "ไม่มี pitch และไม่เผยรายชื่อผู้เข้าร่วม"]],
@@ -26,6 +34,15 @@ const copy = th ? {
 	leaves: ["A one-page Decision Gate Note for observations, hypotheses, evidence gaps, and the decision that should wait", "Language for discussing difficult reality without judging people or transferring blame to the system", "A worked example of preserving the decision owner’s agency amid incomplete information and competing views", "The right not to share private context, accept follow-up, or have remarks reused publicly"],
 	not: ["Not group consulting or a diagnosis of any participant’s organization", "Not a networking event for exchanging lists or selling services", "No remark becomes content, testimonial, or lead intelligence without explicit permission", "No promise that the room produces one answer or that anyone should commission SE Ocean afterward"],
 	cta: "Register interest for a future roundtable",
+};
+const copy = {
+	...fallbackCopy,
+	title: managed.entry?.data?.title || fallbackCopy.title,
+	lede: managedHero?.body || fallbackCopy.lede,
+	room: managedRoom?.items?.length ? managedRoom.items.map((item) => item.body || item.title || "") : fallbackCopy.room,
+	agenda: managedAgenda?.items?.length ? managedAgenda.items.map((item, index) => [item.title || String(index + 1), item.body || "", ""]) : fallbackCopy.agenda,
+	leaves: managedLeaves?.items?.length ? managedLeaves.items.map((item) => item.title || "") : fallbackCopy.leaves,
+	not: managedNot?.items?.length ? managedNot.items.map((item) => item.title || "") : fallbackCopy.not,
 };
 ---
 
