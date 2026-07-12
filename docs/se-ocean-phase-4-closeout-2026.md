@@ -2,6 +2,8 @@
 
 Status: Launch-ready — controlled verification continues post-launch
 
+Update (13 July 2026): `/about` was redesigned as a single-authority practice page and the legacy case-study routes were reframed as Practice Evidence. Both changes were browser-checked in production and are governed by [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
+
 ## Purpose
 
 Close the website migration only when the public journey, CMS editing surface, and operational interfaces agree with the approved authority-led strategy. This is not a buyer-research gate and does not require client proof.

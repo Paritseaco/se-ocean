@@ -27,6 +27,8 @@ Service detail and Decision Gate records use the same route/language convention.
 
 For the homepage, problems hub, assessment, and naming tools, the CMS currently controls the page title, SEO description, and hero/entry copy. Interaction logic, assessment questions, tool output, and privacy boundaries remain code-controlled.
 
+The About hero can be edited through the `about-*` records, but its single-authority signature, authority division, and founder-context visual treatment are code-controlled. The public evidence route currently uses a structured content model because its labels and boundaries must remain consistent with the [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
+
 ## Editing rule
 
 Edit the language directly. Do not translate the English sentence literally when the Thai sentence needs a different rhythm, emotional register, or level of explicitness. Preserve the decision intent, boundary, and non-claim even when the wording changes.

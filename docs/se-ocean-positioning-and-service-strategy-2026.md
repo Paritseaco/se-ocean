@@ -137,6 +137,8 @@ SE Ocean is a company, but its commercial trust initially forms around one accou
 
 Until permissioned client evidence exists, credibility is built through **judgment artifacts**, not invented proof: signed essays, annotated problem patterns, decision-gate notes, public distinctions between observation and hypothesis, synthetic system maps labelled as examples, and explicit boundaries around what SE Ocean does not do. These artifacts demonstrate the quality and responsibility of the lens; they must never be presented as client outcomes or disguised case studies.
 
+Founder practice contexts may also be shown, but only as contexts that shaped the lens—not as SE Ocean client evidence. The current public evidence model, route rules, and About-page authority model are recorded in [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
+
 The public journey must follow this sequence:
 
 ```text
@@ -451,6 +453,8 @@ Cases are organized by the reality the client faced, not by service purchased. E
 SE Ocean should build proof gradually without asking a client to publicly confess weakness. Proof is an optional permission layer after useful work, not a condition of receiving help.
 
 **Stage 0 — authority before clients:** signed essays, annotated patterns, decision-gate notes, synthetic system maps, and public reasoning. These show the lens and must not be presented as client evidence.
+
+**Stage 0.5 — founder practice contexts:** prior contexts that shaped the founder's practice may be named only with a clear `Founder practice context` or `Practice context` label. They do not prove a SE Ocean client outcome, must not be framed as “Proof of Judgment,” and cannot substitute for permissioned client evidence.
 
 **Stage 1 — private proof:** permission to use a client as a confidential reference, a private referral, or a short learning debrief shared only with a qualified buyer. This is often the most appropriate first proof for sensitive work.
 

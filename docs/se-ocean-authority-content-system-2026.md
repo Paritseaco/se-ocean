@@ -11,6 +11,7 @@
 | Source | ใช้ได้อย่างไร | Label ที่ต้องใช้ | สิ่งที่ห้ามอ้าง |
 | --- | --- | --- | --- |
 | Founder observation | เขียน pattern, distinction, decision question | Founder judgment / general observation | ห้ามทำให้ดูเป็น outcome หรือ market data |
+| Founder practice context | อธิบายบริบทที่หล่อหลอมวิธีอ่านหรือการออกแบบของผู้ก่อตั้ง | Founder practice context / Practice context | ห้ามเรียกว่า SE Ocean client case, proof of judgment หรือ outcome ของลูกค้า |
 | Synthetic scenario | ทำ system map หรือ competing hypotheses | Synthetic example | ห้ามทำให้ดูเป็น client case |
 | Public information | วิเคราะห์เฉพาะสิ่งที่เปิดเผยและ cite source | Public-source analysis | ห้ามคาดเดาข้อมูลภายใน |
 | Roundtable pattern | ใช้คำถามหรือ distinction ที่ anonymized แล้ว | Roundtable pattern — non-client, anonymized | ห้ามใช้ quote หรือตัวตนโดยไม่มี permission |

@@ -158,7 +158,7 @@ Implementation notes:
 
 - problem detail pages now use a low-opacity Reality Field behind the page hero, keeping recognition and decision risk as the first read;
 - work format pages now use an `OperatingCurrents` visual primitive behind the hero to signal directed implementation paths without turning the page into a decorative illustration;
-- case study index now uses the shared `PageHero` and `EvidenceRows` primitives, making the proof sequence feel like Structural Atlas evidence rather than a card grid;
+- Historical note — superseded 13 July 2026: the legacy case-study index route now presents **Practice Evidence**, separating founder practice contexts, method artifacts, and evidence boundaries. It must not use a “proof sequence” that makes pre-SE Ocean contexts appear to be client work.
 - insights index now uses the shared `PageHero` and `ArchiveList` primitives for a publication-style archive rhythm;
 - commercial details, boundaries, pricing signals, Apply paths, and existing CMS content remain unchanged.
 

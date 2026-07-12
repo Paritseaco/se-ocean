@@ -586,7 +586,9 @@ Storytelling rule:
 
 > The story is not "SE Ocean solved it." The story is "the organization could judge more clearly."
 
-## 16. Case Study Framework
+## 16. Permissioned Client Case Study Framework
+
+This framework applies only after genuine client work exists and the relevant permission level is approved. It does not apply to founder practice contexts, synthetic examples, or method artifacts. See [Public Evidence Model](./se-ocean-public-evidence-model-2026.md) for the current early-stage public route rules.
 
 Every case study should answer:
 
