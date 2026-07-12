@@ -124,4 +124,6 @@
 - authority artifact 1 ชิ้นต่อสัปดาห์ (essay, annotated pattern หรือ decision-gate note)
 - decision roundtable ทุก 6 สัปดาห์
 
+สถานะ implementation: มี public Decision Roundtable page ไทย/อังกฤษ, inquiry intent แยก, facilitation runbook, session record และ authority-content board แล้ว การประกาศวันจริงต้องเกิดเมื่อมี cohort 4–8 คนและ scenario ผ่าน privacy review เท่านั้น
+
 ไม่จำเป็นต้องรอ Loop A–C เพื่อเปิดตัวหรือรับงาน ส่วน paid ads และการสรุป conversion ควรตัดสินจากคุณภาพของ message, delivery และข้อมูลที่มีจริงเมื่อเริ่มมี traffic

@@ -1,0 +1,83 @@
+---
+import Base from "../layouts/Base.astro";
+
+interface Props { lang?: "en" | "th" }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+
+const copy = th ? {
+	title: "วงสนทนาสำหรับการตัดสินใจยากหนึ่งเรื่อง โดยไม่เปลี่ยนห้องให้เป็นเวทีขายบริการ",
+	lede: "Decision Roundtable เป็นวงเล็กสำหรับ MD, COO และผู้ถือการตัดสินใจที่ต้องการฝึกอ่านสถานการณ์ซับซ้อนผ่าน scenario หนึ่งเรื่อง แยกสิ่งที่เห็น สิ่งที่อาจเป็นไปได้ และสิ่งที่ยังต้องตรวจ ก่อนรีบเลือกทางแก้",
+	summary: [["6–8 คน", "ผู้ถือการตัดสินใจจากต่างบริบท"], ["90 นาที", "หนึ่ง scenario และหนึ่ง decision gate"], ["ไม่บันทึก", "ไม่มี pitch และไม่เผยรายชื่อผู้เข้าร่วม"]],
+	roomTitle: "คุณอาจต้องการห้องแบบนี้ เมื่อการประชุมปกติไม่เปิดพื้นที่ให้คำถามเหล่านี้",
+	room: ["ทุกคำอธิบายมีเหตุผล แต่ยังไม่มีคำอธิบายใดถือภาพรวมได้", "การตัดสินใจใกล้เข้ามา แต่ข้อมูลที่มีตอบเพียงส่วนเดียวของปัญหา", "การพูดถึงความเสี่ยงตรง ๆ อาจกระทบคน ความสัมพันธ์ หรือการตัดสินใจที่เกิดขึ้นไปแล้ว", "คุณต้องการเห็นว่าผู้นำคนอื่นแยก observation, hypothesis และ evidence อย่างไร โดยไม่ขอคำตอบสำเร็จรูป"],
+	agenda: [["00–15", "ตั้งขอบเขตของห้อง", "ตกลงว่าอะไรพูดได้ อะไรไม่ต้องเปิดเผย และคำตอบแบบใดที่ห้องนี้จะไม่ผลิต"], ["15–35", "อ่านสิ่งที่เกิดขึ้น", "แยก observation, consequence และ decision ที่กำลังเสี่ยงจากคำอธิบายที่ถูกเสนอมาแล้ว"], ["35–65", "สร้างสมมติฐานคู่แข่ง", "มองคำอธิบายมากกว่าหนึ่งแบบ พร้อมหลักฐานที่สนับสนุน ขัดแย้ง และยังขาด"], ["65–85", "วาง decision gate", "ระบุสิ่งที่ยังไม่ควรตัดสินใจ สิ่งที่ต้องตรวจ และขอบเขตที่แต่ละบทบาทต้องถือ"], ["85–90", "ปิดโดยไม่ขายต่อ", "แต่ละคนบันทึกคำถามหนึ่งข้อที่ต้องถือกลับไป ไม่มี offer หรือ proposal ในห้อง"]],
+	leaves: ["Decision Gate Note หนึ่งหน้า สำหรับบันทึกสิ่งที่เห็น สมมติฐาน หลักฐานที่ขาด และการตัดสินใจที่ควรรอ", "ภาษาที่ช่วยคุยเรื่องยากโดยไม่ตัดสินคนหรือย้ายความผิดให้ระบบ", "ตัวอย่างวิธีรักษา agency ของผู้ตัดสินใจ แม้มีหลายเสียงและข้อมูลไม่ครบ", "สิทธิ์ที่จะไม่แชร์บริบทส่วนตัว ไม่รับ follow-up และไม่ถูกนำคำพูดไปเผยแพร่"],
+	not: ["ไม่ใช่ group consultation หรือการวินิจฉัยองค์กรของผู้เข้าร่วม", "ไม่ใช่ networking event ที่แลกรายชื่อหรือขายบริการกัน", "ไม่ใช้คำพูดในห้องเป็น content, testimonial หรือ lead intelligence โดยไม่ได้รับอนุญาต", "ไม่รับรองว่าผู้เข้าร่วมจะได้คำตอบเดียวหรือควรจ้าง SE Ocean ต่อ"],
+	cta: "แจ้งความสนใจสำหรับวงถัดไป",
+} : {
+	title: "One difficult decision, examined without turning the room into a pitch",
+	lede: "The Decision Roundtable is a small room for MDs, COOs, and decision owners to read one complex scenario together—separating what is visible, what may be happening, and what still requires evidence before a solution is chosen.",
+	summary: [["6–8 people", "Decision owners from different contexts"], ["90 minutes", "One scenario and one decision gate"], ["Not recorded", "No pitch and no published participant list"]],
+	roomTitle: "You may need a room like this when ordinary meetings leave no space for these questions.",
+	room: ["Every explanation is reasonable, but none can yet hold the whole picture.", "The decision is approaching while the available information explains only one part of the problem.", "Naming the risk directly may affect people, relationships, or decisions already made.", "You want to see how other leaders separate observation, hypothesis, and evidence without asking for a ready-made answer."],
+	agenda: [["00–15", "Set the room boundary", "Agree what may be discussed, what need not be disclosed, and which kinds of answer this room will not produce."], ["15–35", "Read what is happening", "Separate observation, consequence, and the decision at risk from explanations already in circulation."], ["35–65", "Build competing hypotheses", "Hold more than one plausible explanation with supporting, contradicting, and missing evidence."], ["65–85", "Place the decision gate", "Name what should not yet be decided, what must be checked, and which boundary each role must hold."], ["85–90", "Close without a pitch", "Each person records one question to carry back. No offer or proposal is made in the room."]],
+	leaves: ["A one-page Decision Gate Note for observations, hypotheses, evidence gaps, and the decision that should wait", "Language for discussing difficult reality without judging people or transferring blame to the system", "A worked example of preserving the decision owner’s agency amid incomplete information and competing views", "The right not to share private context, accept follow-up, or have remarks reused publicly"],
+	not: ["Not group consulting or a diagnosis of any participant’s organization", "Not a networking event for exchanging lists or selling services", "No remark becomes content, testimonial, or lead intelligence without explicit permission", "No promise that the room produces one answer or that anyone should commission SE Ocean afterward"],
+	cta: "Register interest for a future roundtable",
+};
+---
+
+<Base lang={lang} title={th ? "Decision Roundtable สำหรับผู้นำ" : "Decision Roundtable for Organizational Leaders"} description={copy.lede}>
+	<section class="roundtable-hero section"><div class="container roundtable-hero__grid"><div><p class="eyebrow">Decision Roundtable</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=decision-roundtable`}>{copy.cta} →</a></div><aside>{copy.summary.map(([value, label], index) => <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{value}</strong><p>{label}</p></div>)}</aside></div></section>
+
+	<section class="room section"><div class="container room__grid"><header><p class="eyebrow">{th ? "สถานการณ์ที่เหมาะ" : "When the room is useful"}</p><h2>{copy.roomTitle}</h2></header><ul>{copy.room.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ul></div></section>
+
+	<section class="agenda section"><div class="container"><header><p class="eyebrow">{th ? "โครงสร้าง 90 นาที" : "The 90-minute structure"}</p><h2>{th ? "อยู่กับความยากให้นานพอ โดยไม่ปล่อยให้ห้องลอยหรือกลายเป็นการให้คำแนะนำทั่วไป" : "Stay with the difficulty long enough without letting the room drift into generic advice."}</h2></header><ol>{copy.agenda.map(([time, title, body], index) => <li><span>{String(index + 1).padStart(2, "0")}</span><time>{time}</time><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol></div></section>
+
+	<section class="takeaway section"><div class="container takeaway__grid"><article><p class="eyebrow">{th ? "สิ่งที่ถือกลับไป" : "What leaves the room"}</p><h2>{th ? "คำถามและขอบเขตที่ใช้ตัดสินใจต่อได้" : "Questions and boundaries that can travel back into the decision."}</h2><ul>{copy.leaves.map((item) => <li>{item}</li>)}</ul></article><article class="takeaway__not"><p class="eyebrow">{th ? "สิ่งที่ห้องนี้ไม่ทำ" : "What the room does not do"}</p><h2>{th ? "ความไว้วางใจไม่ถูกใช้เป็นช่องทางขาย" : "Trust is not converted into a sales mechanism."}</h2><ul>{copy.not.map((item) => <li>{item}</li>)}</ul></article></div></section>
+
+	<section class="roundtable-cta section"><div class="container roundtable-cta__grid"><div><p class="eyebrow">{th ? "วงถัดไป" : "A future room"}</p><h2>{th ? "แจ้งความสนใจได้โดยไม่ต้องส่ง scenario ลับหรือผูกมัดว่าจะเข้าร่วม" : "Register interest without sharing a confidential scenario or committing to attend."}</h2></div><div><p>{th ? "ไม่มี automatic proposal ตามมา ส่งเพียงบทบาท ประเทศ และเหตุผลสั้น ๆ ว่าห้องลักษณะนี้อาจมีประโยชน์อย่างไร เราจะติดต่อเมื่อมีวงที่เหมาะกับบริบทและภาษา" : "No automatic proposal follows. Share only your role, country, and why this kind of room may be useful. We will contact you when a future room fits the context and language."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=decision-roundtable`}>{copy.cta} →</a></div></div></section>
+</Base>
+
+<style>
+	.roundtable-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.roundtable-hero__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(18rem, .8fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+	.roundtable-hero h1 { max-width: 19ch; font-size: clamp(2.4rem, 4.4vw, 4rem); line-height: 1.08; letter-spacing: -.04em; }
+	.lede { max-width: 48rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1.08rem; line-height: 1.8; }
+	.roundtable-hero .btn { margin-top: 1.8rem; }
+	.roundtable-hero aside { border-top: 2px solid var(--accent-indigo-deep); }
+	.roundtable-hero aside div { display: grid; grid-template-columns: 2rem 7rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+	.roundtable-hero aside span, .room li span, .agenda li > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.roundtable-hero aside strong { color: var(--ink-1); font-size: .95rem; }
+	.roundtable-hero aside p { color: var(--ink-2); font-size: .85rem; line-height: 1.5; }
+	.room { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+	.room__grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(3rem, 8vw, 7rem); }
+	.room h2, .agenda h2, .takeaway h2, .roundtable-cta h2 { margin-top: .8rem; font-size: clamp(1.8rem, 3vw, 2.65rem); line-height: 1.15; }
+	.room ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.room li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+	.room li p { color: var(--ink-1); line-height: 1.7; }
+	.agenda { border-bottom: 1px solid var(--line); }
+	.agenda header { display: grid; grid-template-columns: .55fr 1.45fr; gap: 2rem; }
+	.agenda ol { margin: 2.5rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.agenda li { display: grid; grid-template-columns: 2.5rem 5rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+	.agenda time { color: var(--ink-3); font-family: var(--font-mono); font-size: .72rem; }
+	.agenda h3 { font-size: 1.15rem; font-weight: 500; }
+	.agenda li p { max-width: 52rem; margin-top: .45rem; color: var(--ink-2); line-height: 1.7; }
+	.takeaway { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+	.takeaway__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+	.takeaway article { border-top: 2px solid var(--accent-indigo-deep); background: var(--paper-pure); padding: clamp(1.5rem, 3vw, 2.25rem); }
+	.takeaway__not { border-top-color: var(--accent-amber-readable) !important; }
+	.takeaway h2 { min-height: 7rem; font-size: clamp(1.55rem, 2.3vw, 2.1rem); }
+	.takeaway ul { margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.takeaway li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); line-height: 1.65; }
+	.roundtable-cta { background: var(--paper-dark); color: var(--ink-on-dark); }
+	.roundtable-cta__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 8vw, 7rem); }
+	.roundtable-cta .eyebrow { color: var(--accent-amber-on-dark); }
+	.roundtable-cta h2 { color: var(--ink-on-dark); }
+	.roundtable-cta__grid > div:last-child > p { color: var(--ink-on-dark-soft); line-height: 1.8; }
+	.roundtable-cta .btn { margin-top: 1.5rem; border-color: var(--ink-on-dark); background: var(--ink-on-dark); color: var(--paper-dark); }
+	@media (max-width: 800px) { .roundtable-hero__grid, .room__grid, .agenda header, .takeaway__grid, .roundtable-cta__grid { grid-template-columns: 1fr; } .takeaway h2 { min-height: 0; } }
+	@media (max-width: 520px) { .roundtable-hero aside div { grid-template-columns: 2rem 1fr; } .roundtable-hero aside p { grid-column: 2; } .agenda li { grid-template-columns: 2rem 1fr; } .agenda time { grid-column: 2; } .agenda li div { grid-column: 2; } }
+</style>

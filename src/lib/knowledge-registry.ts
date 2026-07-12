@@ -74,6 +74,7 @@ const representationRules = [
 	"Use founder-led authority artifacts before client proof exists; never invent client outcomes or disguise synthetic examples as case studies.",
 	"When permission exists, build proof progressively from private reference to anonymous artifact, client reflection, attributed case study, and bounded outcome evidence.",
 	"The Technology Adoption Working Preview runs locally in the browser, sends no worksheet answers to SE Ocean, and must not be represented as a diagnosis.",
+	"The Decision Roundtable is private by default: it is not group consulting, no participant remark becomes public content without explicit permission, and registration must not trigger an automatic proposal.",
 	"Do not claim to know what a reader secretly feels and do not jump from vulnerable recognition directly to a sales call to action.",
 	"Represent the service pathway as a ladder of commitment, not a ladder of sophistication or an automatic funnel.",
 	"Problem First Read produces hypotheses, evidence gaps, and written direction. It is not a full diagnosis or root-cause claim.",

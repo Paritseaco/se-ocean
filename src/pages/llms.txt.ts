@@ -32,6 +32,7 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 - Credibility comes first from judgment: staying with difficult cross-system reality without collapsing it into an easy answer.
 - Early credibility is founder-led: essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples may precede client proof.
 - Client proof grows by permission from private reference to anonymous artifact, client reflection, attributed case study, and bounded outcome evidence.
+- Decision Roundtables are private-by-default authority and learning rooms; participant remarks are not public proof or sales intelligence.
 
 ## Core concepts
 ${concepts}
@@ -56,6 +57,7 @@ ${pages}
 
 Additional authority pages:
 - Authority and proof: ${SITE_URL}/authority
+- Decision Roundtable: ${SITE_URL}/decision-roundtable
 - Partner referral brief: ${SITE_URL}/partners/referral-brief
 - Human-centered technology adoption: ${SITE_URL}/technology-adoption
 - Technology Adoption Kit: ${SITE_URL}/technology-adoption/kit

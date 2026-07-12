@@ -210,6 +210,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "decision-roundtable",
+		path: "/decision-roundtable",
+		thPath: "/th/decision-roundtable",
+		title: "Decision Roundtable — SE Ocean",
+		description: "A private-by-default 90-minute room for 6–8 organizational decision owners to examine one difficult scenario without a pitch or automatic proposal.",
+		priority: .76,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "technology-adoption",
 		path: "/technology-adoption",
 		thPath: "/th/technology-adoption",

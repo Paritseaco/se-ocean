@@ -10,7 +10,54 @@ const initialInterest = inquiryInterestValues.has(requestedInterest) ? requested
 const countries = countryOptions(lang);
 const copy = applyPageCopy[lang];
 const decisionStates = inquiryDecisionStateOptions[lang];
-const reviewNotes = th
+const isRoundtable = initialInterest === "decision-roundtable";
+const modeCopy = isRoundtable
+	? (th ? {
+		title: "แจ้งความสนใจ Decision Roundtable",
+		description: "แจ้งความสนใจวงสนทนาสำหรับผู้ถือการตัดสินใจ โดยไม่ต้องส่ง scenario หรือข้อมูลลับ",
+		back: "กลับไปดู Decision Roundtable",
+		eyebrow: "ไม่ต้องส่ง scenario ลับ",
+		heroTitle: "เริ่มจากบทบาทและเหตุผลที่ห้องลักษณะนี้อาจมีประโยชน์",
+		heroBody: "ไม่ต้องเล่าชื่อองค์กร ปัญหาภายใน หรือข้อมูลของบุคคลอื่น การแจ้งความสนใจไม่ใช่การยืนยันที่นั่งและไม่ทำให้เกิดข้อเสนอขายอัตโนมัติ",
+		afterShare: "หลังจากแจ้งความสนใจ",
+		nextSteps: ["เราตรวจภาษา บทบาท และความเหมาะสมของ cohort", "เราจะติดต่อเมื่อมีวงที่เหมาะ ไม่ใช้ข้อมูลนี้เพื่อวินิจฉัยหรือเสนอ service", "คุณเลือกตอบรับหรือปฏิเสธคำเชิญได้โดยไม่มีข้อผูกมัด"],
+		contextPrompts: ["บทบาทที่คุณถือในการตัดสินใจ", "ประเทศและภาษาที่สะดวก", "เหตุผลสั้น ๆ ว่าห้องลักษณะนี้อาจมีประโยชน์", "ไม่ต้องส่งชื่อองค์กรหรือ scenario ลับ"],
+		formTitle: "แจ้งบริบทเท่าที่จำเป็นสำหรับจัด cohort",
+		formBody: "เราต้องการเพียงข้อมูลที่ช่วยจัดห้องให้เหมาะ ไม่ต้องพิสูจน์ว่าคุณมีปัญหาหรือเลือก service",
+		situation: "เหตุใด Decision Roundtable อาจมีประโยชน์กับบทบาทของคุณ",
+		placeholder: "ตัวอย่าง: ฉันถือการตัดสินใจข้ามหลายทีม และต้องการฝึกแยกสิ่งที่เห็นออกจากสมมติฐานก่อนอนุมัติการเปลี่ยนแปลง ไม่สะดวกเปิดเผย scenario ขององค์กรในขั้นนี้",
+		privacy: "เราใช้ข้อมูลนี้เพื่อพิจารณา cohort และติดต่อเรื่องวงในอนาคตเท่านั้น ไม่เผยรายชื่อและไม่สร้าง proposal อัตโนมัติ",
+		submit: "แจ้งความสนใจ",
+	} : {
+		title: "Register interest in a Decision Roundtable",
+		description: "Register interest in a small room for decision owners without submitting a confidential scenario.",
+		back: "Return to the Decision Roundtable",
+		eyebrow: "No confidential scenario required",
+		heroTitle: "Begin with your role and why this kind of room may be useful.",
+		heroBody: "Do not share organization names, internal problems, or another person’s information. Registering interest does not confirm a place or trigger an automatic sales proposal.",
+		afterShare: "After you register interest",
+		nextSteps: ["We review language, role, and cohort fit.", "We contact you when a suitable room is forming; this information is not used to diagnose or pitch a service.", "You may accept or decline an invitation without obligation."],
+		contextPrompts: ["The decision role you hold", "Country and preferred language", "Why this kind of room may be useful", "No organization name or confidential scenario is needed"],
+		formTitle: "Share only enough context to form the right cohort.",
+		formBody: "We need only the information required to compose the room. You do not need to prove a problem or choose a service.",
+		situation: "Why might a Decision Roundtable be useful in your role?",
+		placeholder: "Example: I hold decisions across several teams and want to practice separating observation from hypothesis before approving a change. I am not sharing an organizational scenario at this stage.",
+		privacy: "We use this information only to consider cohort fit and contact you about a future room. We do not publish the participant list or generate an automatic proposal.",
+		submit: "Register interest",
+	})
+	: {
+		title: copy.title, description: copy.description, back: th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening",
+		eyebrow: th ? "เล่าบริบทเท่าที่ปลอดภัย" : "Share only what feels safe", heroTitle: copy.heroTitle, heroBody: copy.heroBody,
+		afterShare: copy.afterShare, nextSteps: copy.nextSteps, contextPrompts: copy.contextPrompts,
+		formTitle: th ? "เล่าบริบทเท่าที่จำเป็น" : "Share only the context needed for review.",
+		formBody: th ? "ไม่ต้องเลือก service ให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง" : "You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk.",
+		situation: copy.labels.situation, placeholder: copy.situationPlaceholder, privacy: copy.privacyNote, submit: copy.submit,
+	};
+const reviewNotes = isRoundtable
+	? (th
+		? [["01", "Cohort fit", "ดูว่าบทบาท ภาษา และบริบทช่วยให้ห้องมีมุมมองที่พอดีหรือไม่"], ["02", "Privacy", "ตรวจว่าข้อมูลไม่เปิดเผย scenario หรือบุคคลเกินจำเป็น"], ["03", "Invitation", "ติดต่อเมื่อมีวงที่เหมาะ โดยไม่มี automatic proposal"]]
+		: [["01", "Cohort fit", "Check whether role, language, and context support a useful room."], ["02", "Privacy", "Ensure no scenario or person is exposed beyond what is necessary."], ["03", "Invitation", "Contact you when a suitable room forms, without an automatic proposal."]])
+	: th
 	? [
 		["01", "ความเหมาะสม", "ดูว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือควรแนะนำทางอื่น"],
 		["02", "ระดับงาน", "แยกว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับการนำไปใช้"],
@@ -22,16 +69,16 @@ const reviewNotes = th
 		["03", "Boundary", "Check conflicts, confidentiality, and work that should not be accepted."],
 	];
 ---
-<Base lang={lang} title={copy.title} description={copy.description}>
+<Base lang={lang} title={modeCopy.title} description={modeCopy.description}>
 <section class="apply-hero">
-	<div class="container apply-hero__grid"><div><a href={`${th ? "/th" : ""}/problems`}>← {th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"}</a><p class="eyebrow">{th ? "เล่าบริบทเท่าที่ปลอดภัย" : "Share only what feels safe"}</p><h1>{copy.heroTitle}</h1><p>{copy.heroBody}</p></div><aside><span>{th ? "นี่ไม่ใช่" : "This is not"}</span><strong>{th ? "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด" : "A purchase, proposal request, or commitment"}</strong></aside></div>
+	<div class="container apply-hero__grid"><div><a href={isRoundtable ? `${th ? "/th" : ""}/decision-roundtable` : `${th ? "/th" : ""}/problems`}>← {modeCopy.back}</a><p class="eyebrow">{modeCopy.eyebrow}</p><h1>{modeCopy.heroTitle}</h1><p>{modeCopy.heroBody}</p></div><aside><span>{th ? "นี่ไม่ใช่" : "This is not"}</span><strong>{th ? "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด" : "A purchase, proposal request, or commitment"}</strong></aside></div>
 </section>
 <section class="apply-body section">
 	<div class="container apply-grid">
 		<aside class="review-rail">
 			<div class="review-card">
-				<p class="eyebrow">{copy.afterShare}</p>
-				<ol>{copy.nextSteps.map((step, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
+				<p class="eyebrow">{modeCopy.afterShare}</p>
+				<ol>{modeCopy.nextSteps.map((step, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
 			</div>
 			<div class="review-card review-card--quiet">
 				<h2>{th ? "สิ่งที่เราตรวจ" : "What we review"}</h2>
@@ -47,14 +94,14 @@ const reviewNotes = th
 			</div>
 			<div class="context-prompts">
 				<h2>{th ? "เขียนแค่นี้ก็พอ" : "Enough context to begin"}</h2>
-				<ul>{copy.contextPrompts.map((prompt) => <li>{prompt}</li>)}</ul>
+				<ul>{modeCopy.contextPrompts.map((prompt) => <li>{prompt}</li>)}</ul>
 			</div>
 		</aside>
 		<form id="inquiry-form" class="inquiry-form" data-lang={lang}>
 			<header class="form-intro">
 				<p class="eyebrow">{th ? "Fit review" : "Fit review"}</p>
-				<h2>{th ? "เล่าบริบทเท่าที่จำเป็น" : "Share only the context needed for review."}</h2>
-				<p>{th ? "ไม่ต้องเลือก service ให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง" : "You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk."}</p>
+				<h2>{modeCopy.formTitle}</h2>
+				<p>{modeCopy.formBody}</p>
 			</header>
 			<input type="hidden" name="language" value={lang} />
 			<input type="hidden" name="interest" value={initialInterest} />
@@ -71,14 +118,14 @@ const reviewNotes = th
 				<label>{copy.labels.interest}<select name="decision_state" required>{decisionStates.map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
 			</div>
 			<input type="hidden" name="timezone" value="" />
-			<label for="problem_context">{copy.labels.situation}</label>
-			<textarea id="problem_context" name="problem_context" rows="7" maxlength="3000" placeholder={copy.situationPlaceholder} required></textarea>
+			<label for="problem_context">{modeCopy.situation}</label>
+			<textarea id="problem_context" name="problem_context" rows="7" maxlength="3000" placeholder={modeCopy.placeholder} required></textarea>
 			<div class="two optional-row">
 				<label>{copy.labels.teamSize}<select name="team_size"><option value="">-</option><option>Solo</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label>
 				<label>{copy.labels.timeline}<select name="timeline"><option value="">-</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label>
 			</div>
 			<div class="form-boundary">
-				<p class="privacy-note">{copy.privacyNote}</p>
+				<p class="privacy-note">{modeCopy.privacy}</p>
 				<p class="support-links">
 					<a href={`${th ? "/th" : ""}/decision-risk-self-assessment`}>Decision Risk Self-Assessment</a>
 					<span>/</span>
@@ -88,7 +135,7 @@ const reviewNotes = th
 				</p>
 			</div>
 			<p id="form-error" class="form-error" role="alert"></p>
-			<button class="btn btn-primary btn-lg" type="submit" data-error-message={copy.submitError}>{copy.submit} →</button>
+			<button class="btn btn-primary btn-lg" type="submit" data-error-message={copy.submitError}>{modeCopy.submit} →</button>
 		</form>
 	</div>
 </section>

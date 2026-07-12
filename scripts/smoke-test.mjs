@@ -114,6 +114,8 @@ try {
 		["/th/authority", ["ความน่าเชื่อถือก่อนมี case study", "Essays", "Decision-gate notes", "Synthetic system maps", "private reference"]],
 		["/partners/referral-brief", ["Partner Referral Brief", "Sentences worth pausing on", "Refer when", "A permission-safe introduction", "No automatic proposal"]],
 		["/th/partners/referral-brief", ["Partner Referral Brief", "ประโยคที่ควรหยุดฟัง", "ควรแนะนำเมื่อ", "ข้อความแนะนำตัวอย่าง", "ไม่มี automatic proposal"]],
+		["/decision-roundtable", ["Decision Roundtable", "6–8 people", "90 minutes", "Not recorded", "No automatic proposal"]],
+		["/th/decision-roundtable", ["Decision Roundtable", "6–8 คน", "90 นาที", "ไม่บันทึก", "ไม่มี automatic proposal"]],
 		["/blog/before-you-adopt-ai", ["Before You Ask People to Adopt AI", "The tool is not the adoption problem", "review boundary"]],
 		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],
@@ -146,6 +148,8 @@ try {
 		["/th/about", ["Practice identity", "Founder role"]],
 		["/apply", ["Start with what is happening. You do not need to diagnose it first.", "What happens after you share", "Which statement is closest to where you are now?", "A purchase, proposal request, or commitment"]],
 		["/th/apply", ["เริ่มจากสิ่งที่เกิดขึ้น ไม่ต้องวินิจฉัยปัญหามาก่อน", "หลังจากเราได้รับข้อมูล", "ข้อความใดใกล้กับสถานการณ์ตอนนี้ที่สุด", "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด"]],
+		["/apply?interest=decision-roundtable", ["Register interest in a Decision Roundtable", "No confidential scenario required", "Cohort fit", "Register interest"]],
+		["/th/apply?interest=decision-roundtable", ["แจ้งความสนใจ Decision Roundtable", "ไม่ต้องส่ง scenario ลับ", "Cohort fit", "แจ้งความสนใจ"]],
 		["/apply/thanks?ref=smoke", ["Application received", "smoke", "not a purchase or a promise that a proposal will follow"]],
 		["/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "USD 750", "System Diagnostic", "USD 3,000–6,000 / month", "Stopping after one engagement"], ["THB"]],
 		["/th/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "THB 25,000", "System Diagnostic", "THB 100,000–200,000 / เดือน", "หยุดหลัง engagement เดียว"]],
@@ -234,8 +238,18 @@ try {
 		desired_outcome: "Verify assessment lead capture interest.",
 		language: "en",
 	}, 201);
+	await expectPost("/api/inquiries", {
+		name: "Roundtable Smoke Test",
+		email: "roundtable-smoke@example.com",
+		organization: "SE Ocean QA",
+		country: "TH",
+		interest: "decision-roundtable",
+		decision_state: "problem-unclear",
+		problem_context: "Register interest in a future roundtable without sharing confidential context.",
+		language: "en",
+	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 16 redirects, 1 admin redirect, 5 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 16 redirects, 1 admin redirect, 6 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

@@ -31,6 +31,7 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 - Recognition language is not diagnosis and must not be used as emotional sales pressure.
 - Early credibility is authority-led: signed essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples may precede client proof.
 - Client proof grows by permission: private reference, anonymous artifact, client reflection, attributed case study, then outcome evidence.
+- Decision Roundtables are private-by-default authority and learning rooms, not group consulting or automatic sales events.
 
 [Core concepts]
 ${concepts}
@@ -43,6 +44,7 @@ ${concepts}
 - Case Studies: ${SITE_URL}/case-studies
 - FAQ: ${SITE_URL}/faq
 - Authority and proof: ${SITE_URL}/authority
+- Decision Roundtable: ${SITE_URL}/decision-roundtable
 - Partner referral brief: ${SITE_URL}/partners/referral-brief
 - Human-centered technology adoption: ${SITE_URL}/technology-adoption
 - Technology Adoption Kit: ${SITE_URL}/technology-adoption/kit

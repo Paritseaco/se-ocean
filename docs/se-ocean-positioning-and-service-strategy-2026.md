@@ -556,6 +556,8 @@ Content must show depth through the quality of attention and distinction, not th
 
 Implementation status (12 July 2026): the bilingual Partner Referral Brief is now a public, printable distribution asset. It gives advisors, specialists, and implementation teams permission-safe introduction language, referral and non-referral criteria, and a non-automatic handoff into the existing problem-led journey.
 
+Decision Roundtable status (12 July 2026): the bilingual public invitation, dedicated inquiry intent, 90-minute facilitation protocol, privacy-safe session record, and authority-content production board are operational. A live date is deliberately not published until a specific room, language, and participant cohort are confirmed.
+
 ## 11. Experience and visual direction
 
 The visual system must support the psychological movement from unspoken experience to shared clarity.
