@@ -17,18 +17,18 @@ const sortedCases = caseStudies.toSorted(byOrder);
 const hrefFor = (item: any) => caseStudyHref(item, lang);
 const proofFrame = isThai
 	? [
-		["01", "สถานการณ์", "กำลังจะตัดสินใจเรื่องอะไร และอะไรทำให้การตัดสินใจนี้แพงถ้าผิด"],
-		["02", "สมมติฐานแรก", "คนในองค์กรเชื่อว่าปัญหาอยู่ที่คน เครื่องมือ workflow โครงสร้าง หรือผู้นำ"],
-		["03", "ความเสี่ยง", "ถ้าสมมติฐานผิด จะเสียเงิน เวลา ความเชื่อมั่น หรือโอกาสอะไร"],
-		["04", "สิ่งที่เห็นชัดขึ้น", "ข้อมูลหรือ pattern ใดเปลี่ยนวิธีอ่านปัญหา"],
-		["05", "การตัดสินใจที่ดีขึ้น", "ควรทำต่อ หยุดก่อน เปลี่ยนคำถาม หรือส่งต่อผู้เชี่ยวชาญแบบไหน"],
+		["01", "บริบท", "การตัดสินใจแบบใดทำให้การอ่านปัญหาอย่างรับผิดชอบมีความหมาย"],
+		["02", "สิ่งที่เคยอ่านผิดได้", "คำอธิบายที่น่าเชื่อในตอนแรกอาจพาไปแก้ผิดจุดตรงไหน"],
+		["03", "วิธีอ่าน", "อะไรต้องแยกออกจากกันระหว่างสิ่งที่เห็น สมมติฐาน และช่องว่างของหลักฐาน"],
+		["04", "สิ่งที่กรอบนี้ทำให้เห็น", "ความต่างใดของระบบที่ควรถูกนำกลับไปใช้กับการตัดสินใจ"],
+		["05", "ขอบเขตของหลักฐาน", "สิ่งใดที่ตัวอย่างนี้แสดงได้ และสิ่งใดที่ยังสรุปแทนองค์กรอื่นไม่ได้"],
 	]
 	: [
-		["01", "Situation", "What decision was about to be made, and why being wrong would be expensive."],
-		["02", "First assumption", "Whether the organization believed the problem sat in people, tools, workflow, structure, or leadership."],
-		["03", "Decision risk", "What money, time, trust, or opportunity could be lost if the assumption was wrong."],
-		["04", "What became clearer", "The information or pattern that changed how the problem was read."],
-		["05", "Better decision", "Whether to proceed, pause, change the question, or involve a specialist differently."],
+		["01", "Context", "What kind of consequential decision made a responsible reading of the problem matter."],
+		["02", "What could be misread", "Where a credible first explanation could still lead to the wrong intervention."],
+		["03", "Reading discipline", "What must be separated between what is visible, hypothesis, and evidence gap."],
+		["04", "What this lens makes visible", "Which system distinction should travel back into a real decision."],
+		["05", "Evidence boundary", "What this example can demonstrate—and what it cannot conclude for another organization."],
 	];
 const artifactProofs = isThai
 	? [
@@ -46,7 +46,7 @@ const artifactProofs = isThai
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
-	name: isThai ? "กรณีศึกษา SE Ocean" : "SE Ocean case studies",
+	name: isThai ? "หลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean practice evidence",
 	itemListElement: sortedCases.map((item, index) => ({
 		"@type": "ListItem",
 		position: index + 1,
@@ -64,15 +64,15 @@ const structuredData = {
 
 <Base
 	lang={lang}
-	title={isThai ? "กรณีศึกษา" : "Case Studies"}
-	description={isThai ? "หลักฐานแบบมีขอบเขตของการตัดสินใจที่ชัดขึ้น โดยไม่กล่าวอ้างผลลัพธ์เกินจริง" : "Bounded evidence of clearer organizational decisions without overstating outcomes."}
+	title={isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence"}
+	description={isThai ? "บริบทงานและ artifact ที่เปิดให้ตรวจวิธีอ่านปัญหา โดยไม่อ้างว่าเป็น case study ของลูกค้า SE Ocean" : "Practice contexts and artifacts that make the reading discipline visible, without presenting them as SE Ocean client case studies."}
 	structuredData={structuredData}
 >
 	<PageHero
-		eyebrow={isThai ? "Evidence without hype" : "Evidence without hype"}
-		title={isThai ? "นี่ไม่ใช่ case study แบบอวดผลลัพธ์ แต่คือ Proof of Judgment" : "These are not outcome trophies. They are proof of judgment."}
-		lede={isThai ? "งานของ SE Ocean มักเกิดก่อนหรือระหว่างการตัดสินใจที่มีต้นทุนสูง หลักฐานจึงควรแสดงว่าสมมติฐานใดถูกทดสอบ ความเสี่ยงใดชัดขึ้น และการตัดสินใจใดปลอดภัยขึ้น ไม่ใช่ตัวเลขที่กล่าวอ้างเกินจริง" : "SE Ocean often works before or during expensive decisions. Evidence should show which assumption was tested, what risk became visible, and what decision became safer, not inflated downstream metrics."}
-		kicker={isThai ? "Structural Atlas: สถานการณ์ สมมติฐาน ความเสี่ยง สิ่งที่ชัดขึ้น การตัดสินใจที่ดีขึ้น" : "Structural Atlas: situation, assumption, risk, visibility, better decision"}
+		eyebrow={isThai ? "สิ่งที่เปิดให้ตรวจได้ตอนนี้" : "What can be examined now"}
+		title={isThai ? "ก่อนมี client case study นี่คือหลักฐานของวิธีมองและขอบเขตของงาน" : "Before client case studies, this is the evidence of how the work is read and bounded."}
+		lede={isThai ? "SE Ocean ยังไม่ใช้ชื่อองค์กรหรือผลลัพธ์ของลูกค้าเพื่อยืมความน่าเชื่อถือ หน้านี้จึงแยกบริบทการทำงานของผู้ก่อตั้งออกจาก method artifacts และบอกตรง ๆ ว่าแต่ละตัวอย่างพิสูจน์อะไรไม่ได้" : "SE Ocean does not borrow credibility from client names or outcomes. This page separates the founder's practice contexts from method artifacts and states plainly what each example cannot prove."}
+		kicker={isThai ? "Founder practice context · method artifact · evidence boundary" : "Founder practice context · method artifact · evidence boundary"}
 		tone="dark"
 		showField
 	/>
@@ -80,9 +80,9 @@ const structuredData = {
 	<section class="proof-frame section">
 		<div class="container">
 			<SectionHeader
-				eyebrow={isThai ? "How to read the proof" : "How to read the proof"}
-				title={isThai ? "อ่านงานผ่านลำดับการตัดสินใจ ไม่ใช่ผ่าน vanity metric" : "Read the work through decision quality, not vanity metrics."}
-				lede={isThai ? "ลูกค้าใหม่ควรเห็นว่า SE Ocean มองปัญหาอย่างไร ก่อนคาดหวังว่าทุกกรณีต้องมีตัวเลขผลลัพธ์แบบ agency หรือ software vendor" : "A new buyer should see how SE Ocean thinks before expecting every case to behave like agency or software-vendor proof."}
+				eyebrow={isThai ? "วิธีอ่านตัวอย่าง" : "How to read these examples"}
+				title={isThai ? "เห็นวิธีแยกปัญหา ไม่ใช่เอาเรื่องของคนอื่นมายืนยันปัญหาของคุณ" : "See the reading discipline—not another organization used to prove yours."}
+				lede={isThai ? "ตัวอย่างมีไว้ให้ตรวจวิธีตั้งคำถาม ขอบเขต และเหตุผลของการตัดสินใจ ไม่ได้มีไว้บอกว่าคำอธิบายเดียวกันต้องถูกกับองค์กรของคุณ" : "The examples make questions, boundaries, and decision logic inspectable. They do not say that the same explanation must be true for your organization."}
 			/>
 			<EvidenceRows rows={proofFrame.map(([label, title, body]) => ({ label, title, body }))} />
 		</div>
@@ -91,22 +91,22 @@ const structuredData = {
 	<section class="case-list section">
 		<div class="container">
 			<SectionHeader
-				eyebrow={isThai ? "Proof library" : "Proof library"}
-				title={isThai ? "ตัวอย่างงานที่แสดงว่าการอ่านปัญหาคมขึ้นตรงไหน" : "Selected work showing where judgment became sharper."}
+				eyebrow={isThai ? "Founder practice contexts" : "Founder practice contexts"}
+				title={isThai ? "บริบทงานก่อน SE Ocean ที่หล่อหลอมวิธีอ่าน ไม่ใช่รายชื่อ client case study" : "Pre-SE Ocean practice contexts that shaped the reading—not a list of client case studies."}
 			/>
 			<div class="case-grid">
 				{sortedCases.map((item) => (
 					<article class="case-card">
-						<p class="case-card__eyebrow">{isThai ? "Decision evidence" : "Decision evidence"}</p>
+						<p class="case-card__eyebrow">{isThai ? "Practice context" : "Practice context"}</p>
 						<h2 {...item.edit?.title}><a href={hrefFor(item)}>{item.data.title}</a></h2>
 						<p {...item.edit?.one_line_summary}>{item.data.one_line_summary || item.data.context}</p>
 						<div class="case-card__sections">
-							{item.data.misread_pattern && <Card eyebrow={isThai ? "Likely misread" : "Likely misread"} title={item.data.misread_pattern} titleAttrs={item.edit?.misread_pattern} tone="evidence" />}
-							{item.data.decision_risk && <Card eyebrow={isThai ? "Decision risk" : "Decision risk"} title={item.data.decision_risk} titleAttrs={item.edit?.decision_risk} tone="evidence" />}
-							{item.data.shared_reality_created && <Card eyebrow={isThai ? "What became visible" : "What became visible"} title={item.data.shared_reality_created} titleAttrs={item.edit?.shared_reality_created} tone="evidence" />}
-							{item.data.decision_improved && <Card eyebrow={isThai ? "Judgment improved" : "Judgment improved"} title={item.data.decision_improved} titleAttrs={item.edit?.decision_improved} tone="evidence" />}
+							{item.data.misread_pattern && <Card eyebrow={isThai ? "สิ่งที่อ่านผิดได้" : "What could be misread"} title={item.data.misread_pattern} titleAttrs={item.edit?.misread_pattern} tone="evidence" />}
+							{item.data.decision_risk && <Card eyebrow={isThai ? "ความเสี่ยงหากอ่านผิด" : "Decision risk if misread"} title={item.data.decision_risk} titleAttrs={item.edit?.decision_risk} tone="evidence" />}
+							{item.data.shared_reality_created && <Card eyebrow={isThai ? "สิ่งที่กรอบนี้ทำให้เห็น" : "What this lens made visible"} title={item.data.shared_reality_created} titleAttrs={item.edit?.shared_reality_created} tone="evidence" />}
+							{item.data.decision_improved && <Card eyebrow={isThai ? "สิ่งที่การตัดสินใจถือได้" : "What the decision could hold"} title={item.data.decision_improved} titleAttrs={item.edit?.decision_improved} tone="evidence" />}
 						</div>
-						<a class="case-card__link" href={hrefFor(item)}>{isThai ? "อ่านกรณีนี้" : "Read this case"} →</a>
+						<a class="case-card__link" href={hrefFor(item)}>{isThai ? "ดูขอบเขตของบริบทนี้" : "Review this context boundary"} →</a>
 						{item.data.boundaries && (
 							<BoundaryNote title={isThai ? "Evidence boundary" : "Evidence boundary"} body={item.data.boundaries} />
 						)}
@@ -120,8 +120,8 @@ const structuredData = {
 		<div class="container artifact-grid">
 			<div>
 				<p class="eyebrow">{isThai ? "Artifact proof" : "Artifact proof"}</p>
-				<h2>{isThai ? "หลักฐานที่ควรเห็น ไม่ใช่แค่คำบอกว่าเราเข้าใจ" : "The proof should be visible, not only claimed."}</h2>
-				<p>{isThai ? "เมื่องานไม่เหมาะกับการอวดตัวเลขเกินจริง สิ่งที่ควรแสดงคือ artifact ที่ทำให้การตัดสินใจดีขึ้น เช่น memo, map, boundary และช่องว่างของหลักฐาน" : "When the work should not overclaim numbers, the proof should be the artifacts that made decision quality better: memos, maps, boundaries, and evidence gaps."}</p>
+				<h2>{isThai ? "สิ่งที่ควรทำให้ตรวจได้ คือ method ไม่ใช่คำกล่าวอ้าง" : "What should be inspectable is the method, not the claim."}</h2>
+				<p>{isThai ? "ก่อนมีหลักฐานจากลูกค้าที่ได้รับอนุญาต สิ่งที่เปิดให้เห็นได้คือ artifact ที่ทำให้การอ่านปัญหาและการตัดสินใจมีวินัยขึ้น เช่น memo, map, boundary และช่องว่างของหลักฐาน" : "Before permissioned client evidence exists, the visible material is the artifact that disciplines problem reading and decision-making: memos, maps, boundaries, and evidence gaps."}</p>
 			</div>
 			<div class="artifact-list">
 				{artifactProofs.map(([title, body]) => (

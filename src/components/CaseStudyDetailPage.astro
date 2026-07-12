@@ -27,7 +27,7 @@ const relatedCases = caseStudies
 		label: item.data.title,
 		href: caseStudyHref(item, lang),
 		description: item.data.one_line_summary || item.data.context,
-		meta: item.data.proof_level || (isThai ? "กรณีศึกษา" : "Case study"),
+		meta: item.data.proof_level || (isThai ? "บริบทการทำงาน" : "Practice context"),
 	}));
 const alternateExists = allCaseStudies.some((item) => item.id === caseStudy.id && item.data.language !== lang);
 const languageAlternatePath = alternateExists ? `${isThai ? "" : "/th"}/case-studies/${caseStudy.id}` : null;
@@ -36,7 +36,7 @@ const pageTitle = data.seo_title || data.title;
 const pageDescription = data.description || data.one_line_summary || data.context;
 const breadcrumbs = [
 	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
-	{ label: isThai ? "กรณีศึกษา" : "Case Studies", href: `${prefix}/case-studies` },
+	{ label: isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence", href: `${prefix}/case-studies` },
 	{ label: data.title },
 ];
 const proofRows = [
@@ -56,14 +56,14 @@ const structuredData = [
 		url: absoluteUrl(canonicalPath),
 		inLanguage: lang,
 		about: [data.topic_cluster, data.proof_level].filter(Boolean),
-		isPartOf: { "@type": "CollectionPage", name: isThai ? "กรณีศึกษา SE Ocean" : "SE Ocean case studies", url: absoluteUrl(`${prefix}/case-studies`) },
+		isPartOf: { "@type": "CollectionPage", name: isThai ? "หลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean practice evidence", url: absoluteUrl(`${prefix}/case-studies`) },
 	},
 	{
 		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
 		itemListElement: [
 			{ "@type": "ListItem", position: 1, name: isThai ? "หน้าแรก" : "Home", item: absoluteUrl(prefix || "/") },
-			{ "@type": "ListItem", position: 2, name: isThai ? "กรณีศึกษา" : "Case Studies", item: absoluteUrl(`${prefix}/case-studies`) },
+			{ "@type": "ListItem", position: 2, name: isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence", item: absoluteUrl(`${prefix}/case-studies`) },
 			{ "@type": "ListItem", position: 3, name: data.title, item: absoluteUrl(canonicalPath) },
 		],
 	},
@@ -81,7 +81,7 @@ const structuredData = [
 		<div class="container case-detail-hero__grid">
 			<div>
 				<Breadcrumbs items={breadcrumbs} />
-				<p class="eyebrow">{isThai ? "Proof of judgment" : "Proof of judgment"}</p>
+				<p class="eyebrow">{isThai ? "Founder practice context" : "Founder practice context"}</p>
 				<h1 {...caseStudy.edit?.title}>{data.title}</h1>
 				<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
 			</div>
@@ -115,8 +115,8 @@ const structuredData = [
 			<article class="case-detail-main">
 				<section class="case-proof-table">
 					<SectionHeader
-						eyebrow={isThai ? "Decision narrative" : "Decision narrative"}
-						title={isThai ? "อ่าน case นี้ผ่านการตัดสินใจ ไม่ใช่ผ่านตัวเลขที่อวดเกินจริง" : "Read this case through the decision, not inflated outcome claims."}
+							eyebrow={isThai ? "บริบทการอ่านปัญหา" : "Problem-reading context"}
+							title={isThai ? "ตัวอย่างนี้มีไว้ให้ตรวจวิธีคิด ไม่ใช่ยืนยันปัญหาแทนองค์กรของคุณ" : "This example makes the reasoning inspectable; it does not prove another organization’s problem."}
 						lede={data.context}
 					/>
 					<div class="case-proof-table__rows">
@@ -131,8 +131,8 @@ const structuredData = [
 
 				<section class="case-check">
 					<SectionHeader
-						eyebrow={isThai ? "SE Ocean contribution" : "SE Ocean contribution"}
-						title={isThai ? "สิ่งที่ตรวจ ไม่ใช่แค่สิ่งที่แนะนำ" : "What was checked, not only what was advised."}
+							eyebrow={isThai ? "Practice contribution" : "Practice contribution"}
+							title={isThai ? "สิ่งที่ถูกตรวจในบริบทนี้ ไม่ใช่คำอ้างแทนงานของคุณ" : "What was examined in this context—not a claim about yours."}
 						lede={data.what_se_ocean_checked}
 					/>
 					<div class="case-check__grid">
@@ -154,7 +154,7 @@ const structuredData = [
 						)}
 						{data.decision_improved && (
 							<Card
-								eyebrow={isThai ? "Decision improved" : "Decision improved"}
+								eyebrow={isThai ? "สิ่งที่การตัดสินใจถือได้" : "What the decision could hold"}
 								title={data.decision_improved}
 								titleAttrs={caseStudy.edit?.decision_improved}
 								tone="evidence"
@@ -167,7 +167,7 @@ const structuredData = [
 					<section class="artifact-list-panel">
 						<SectionHeader
 							eyebrow={isThai ? "Artifacts" : "Artifacts"}
-							title={isThai ? "สิ่งที่ควรเขียนลง case เพื่อให้คนเห็นหลักฐาน" : "Artifacts that make the proof visible."}
+							title={isThai ? "Artifact ที่ทำให้วิธีอ่านตรวจสอบได้" : "Artifacts that make the method inspectable."}
 						/>
 						<ul>
 							{artifacts.map((item) => <li>{item}</li>)}
