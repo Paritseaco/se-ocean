@@ -59,6 +59,7 @@ Additional authority pages:
 - Authority and proof: ${SITE_URL}/authority
 - Decision Roundtable: ${SITE_URL}/decision-roundtable
 - Decision Gate Note — before restructure: ${SITE_URL}/decision-gates/before-restructure
+- Synthetic System Map: ${SITE_URL}/authority/synthetic-system-map
 - Partner referral brief: ${SITE_URL}/partners/referral-brief
 - Human-centered technology adoption: ${SITE_URL}/technology-adoption
 - Technology Adoption Kit: ${SITE_URL}/technology-adoption/kit

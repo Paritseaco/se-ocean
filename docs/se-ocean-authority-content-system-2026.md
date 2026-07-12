@@ -56,6 +56,8 @@
 
 Initial authority artifact: [Before You Restructure — Decision Gate Note](/decision-gates/before-restructure) ใช้ composite scenario ที่ติดป้ายชัดว่าไม่ใช่ client case และสาธิต observation → hypotheses → non-proof → evidence question → decision gate
 
+Second authority artifact: [Synthetic System Map — When a new tool makes old confusion faster](/authority/synthetic-system-map) แสดง flow ของ authority, workflow, human load และ exception โดยไม่ผูกกับองค์กรหรือ client outcome ใด
+
 ## 5. Content gates
 
 Artifact เผยแพร่ได้เมื่อ:

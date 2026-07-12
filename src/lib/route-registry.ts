@@ -232,6 +232,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "authority-synthetic-system-map",
+		path: "/authority/synthetic-system-map",
+		thPath: "/th/authority/synthetic-system-map",
+		title: "Synthetic System Map — SE Ocean",
+		description: "A clearly labelled composite map showing how a new tool can accelerate old confusion when authority, review, and exception boundaries remain undefined.",
+		priority: .76,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "technology-adoption",
 		path: "/technology-adoption",
 		thPath: "/th/technology-adoption",
