@@ -660,6 +660,14 @@ Measure:
 
 The guardrail is that recognition and conversion may not increase by overstating certainty, urgency, or intimacy.
 
+### 14.1 First-party event bridge (implemented)
+
+The site now emits a small, provider-neutral vocabulary to `window.dataLayer` so product-led measurement can begin without committing to an analytics vendor. Events contain only the current public path, language, and a controlled service/decision vocabulary. The bridge never reads or transmits names, email addresses, organization names, free-text problem context, or query-string values.
+
+Implemented events: `page_viewed`, `problem_path_opened`, `service_path_viewed`, `assessment_started`, `assessment_completed`, `first_read_started`, `apply_started`, `inquiry_submitted`, `roundtable_interest`, `adoption_offer_interest`, and `partner_referral_opened`.
+
+The next decision gate is provider selection and retention policy. Until that is approved, `window.dataLayer` is an intentionally local interface: no third-party script is loaded and no event is sent off-site. A provider adapter must preserve the allow-list, omit all free text/PII, and document consent, retention, and deletion behavior before production activation.
+
 ## 15. Implementation roadmap
 
 ### Now — validate the narrative foundation

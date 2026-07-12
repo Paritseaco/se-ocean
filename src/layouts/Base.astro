@@ -17,6 +17,7 @@ import {
 	type SiteLang,
 } from "../lib/site";
 import Logo from "../components/Logo.astro";
+import ProductLedAnalytics from "../components/ProductLedAnalytics.astro";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -292,6 +293,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 			</div>
 		</footer>
 		<EmDashBodyEnd page={pageCtx} />
+		<ProductLedAnalytics />
 	</body>
 </html>
 

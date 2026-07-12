@@ -1,0 +1,45 @@
+<!--
+	First-party measurement bridge. It records only public route vocabulary and
+	never reads form values, query strings, names, emails, or problem context.
+	A future analytics provider can consume window.dataLayer without changing
+	page components.
+-->
+<script is:inline>
+	(() => {
+		const allowed = new Set([
+			"page_viewed", "problem_path_opened", "service_path_viewed", "assessment_started",
+			"assessment_completed", "first_read_started", "apply_started", "inquiry_submitted",
+			"roundtable_interest", "adoption_offer_interest", "partner_referral_opened",
+		]);
+		const language = document.documentElement.lang === "th" ? "th" : "en";
+		const publicPath = location.pathname;
+		const layer = window.dataLayer = window.dataLayer || [];
+		const emit = (event, extra = {}) => {
+			if (!allowed.has(event)) return;
+			layer.push({ event, path: publicPath, language, ...extra });
+		};
+		emit("page_viewed");
+		if (/^\/(th\/)?services\//.test(publicPath)) emit("service_path_viewed", { service: publicPath.split("/").filter(Boolean).at(-1) });
+		if (/^\/(th\/)?problems\//.test(publicPath)) emit("problem_path_opened", { service: "problem-language" });
+		if (/^\/(th\/)?decision-risk-self-assessment$/.test(publicPath)) emit("assessment_started");
+		if (/^\/(th\/)?apply$/.test(publicPath)) emit("apply_started");
+		document.addEventListener("click", (event) => {
+			const link = event.target.closest?.("a[href]");
+			if (!link) return;
+			const href = new URL(link.href, location.origin);
+			if (href.origin !== location.origin) return;
+			const path = href.pathname;
+			if (/^\/(th\/)?services\/problem-first-read$/.test(path)) emit("first_read_started");
+			else if (/^\/(th\/)?apply$/.test(path)) emit("apply_started");
+			else if (/^\/(th\/)?decision-roundtable$/.test(path)) emit("roundtable_interest");
+			else if (/^\/(th\/)?technology-adoption\/(kit|lab)$/.test(path)) emit("adoption_offer_interest");
+			else if (/^\/(th\/)?partners\/(referral-brief|referral)$/.test(path)) emit("partner_referral_opened");
+		});
+		document.addEventListener("submit", (event) => {
+			const form = event.target;
+			if (!(form instanceof HTMLFormElement)) return;
+			if (form.id === "risk-assessment") emit("assessment_completed");
+			if (form.id === "inquiry-form" || form.id === "assessment-lead-form") emit("inquiry_submitted");
+		});
+	})();
+</script>
