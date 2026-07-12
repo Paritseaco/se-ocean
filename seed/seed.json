@@ -570,6 +570,34 @@
 				}
 			},
 			{
+				"id": "authority-en",
+				"slug": "authority-en",
+				"status": "published",
+				"data": {
+					"title": "Credibility before the case studies",
+					"route_path": "/authority",
+					"canonical_path": "/authority",
+					"language": "en",
+					"visibility": "public",
+					"hero": {"eyebrow":"Authority, not borrowed proof","headline":"SE Ocean begins with the founder's sight and judgment. We do not manufacture proof, and we do not ask people to expose a vulnerable organizational problem to prove that the work mattered.","principle":"Make the way of seeing visible before asking anyone to believe an outcome."},
+					"content_blocks": [{"key":"intro","body":"Complex work should not be made credible through logos or inflated language. We make the reasoning visible instead: what can be observed, what is hypothesized, what remains unknown, and what responsibility we are willing to hold."},{"key":"library","items":[{"title":"Essays","body":"Notes on realities leaders can see but cannot yet name"},{"title":"Decision-gate notes","body":"What to inspect before changing people, systems, or tools"},{"title":"Annotated patterns","body":"Problem patterns not attached to any one organization"},{"title":"Synthetic system maps","body":"Clearly labelled examples of how we read authority, workflow, and human load"}]},{"key":"proof","eyebrow":"When real work accumulates, proof can grow without putting the client on display","title":"Explore what is happening","body":"As real work accumulates, we will add evidence at the level each client chooses: private reference, anonymous artifact, client reflection, attributed case study, or outcome evidence with explicit permission."}]
+				}
+			},
+			{
+				"id": "authority-th",
+				"slug": "authority-th",
+				"status": "published",
+				"data": {
+					"title": "ความน่าเชื่อถือก่อนมี case study",
+					"route_path": "/authority",
+					"canonical_path": "/th/authority",
+					"language": "th",
+					"visibility": "public",
+					"hero": {"eyebrow":"Authority, not borrowed proof","headline":"SE Ocean เริ่มจากสายตาและ judgment ของผู้ก่อตั้ง ไม่สร้างหลักฐานจำลอง และไม่ขอให้ใครเปิดเผยความเปราะบางเพื่อพิสูจน์ว่าเคยมีปัญหา","principle":"ให้เห็นวิธีมอง ก่อนขอให้เชื่อผลลัพธ์"},
+					"content_blocks": [{"key":"intro","body":"งานที่ซับซ้อนไม่ควรถูกทำให้ดูน่าเชื่อถือด้วยโลโก้หรือคำโฆษณา เราจึงเปิดให้เห็นวิธีแยกสิ่งที่สังเกตได้ สมมติฐาน สิ่งที่ยังไม่รู้ และขอบเขตความรับผิดชอบ"},{"key":"library","items":[{"title":"Essays","body":"บทความที่อธิบายสิ่งที่ผู้นำกำลังเห็น แต่ยังเรียกชื่อไม่ได้"},{"title":"Decision-gate notes","body":"บันทึกว่าก่อนเปลี่ยนคน ระบบ หรือเครื่องมือ ควรตรวจอะไร"},{"title":"Annotated patterns","body":"ตัวอย่างรูปแบบปัญหาที่ไม่ผูกกับองค์กรใดองค์กรหนึ่ง"},{"title":"Synthetic system maps","body":"แผนผังสมมติที่ติดป้ายชัดเจน เพื่อให้เห็นวิธีอ่าน authority, workflow และ human load"}]},{"key":"proof","eyebrow":"เมื่อมีผลงานจริง หลักฐานจะค่อย ๆ เติบโตโดยไม่บังคับลูกค้า","title":"อ่านสิ่งที่กำลังเกิดขึ้น","body":"เมื่อมีงานจริง เราจะเพิ่มหลักฐานตามสิทธิ์ที่ลูกค้าเลือกได้ ตั้งแต่ private reference, anonymous artifact, client reflection ไปจนถึง case study หรือ outcome evidence ที่ได้รับอนุญาต"}]
+				}
+			},
+			{
 				"id": "services-th",
 				"slug": "services-th",
 				"status": "published",
