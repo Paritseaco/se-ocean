@@ -753,9 +753,9 @@ Architecture source:
 - Communication Architecture: trust before conversion and no unnecessary pressure.
 - Experience Design System: restraint.
 
-### 13.2 Events that may be measured later
+### 13.2 Events and provider boundary
 
-If analytics is approved, events should measure decision-support behavior, not manipulation:
+The current implementation exposes a local, provider-neutral event vocabulary. A network analytics provider remains deferred under TDR-024. If a provider is approved later, events must measure decision-support behavior, not manipulation:
 
 | Event | Why it matters | Architecture source |
 | --- | --- | --- |

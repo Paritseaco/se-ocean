@@ -104,7 +104,7 @@
 
 ## Privacy-safe measurement contract
 
-อนุญาตให้วัดเฉพาะ event และ route ต่อไปนี้:
+อนุญาตให้วัดเฉพาะ event และ route ต่อไปนี้ โดย event ถูกเก็บใน local `window.dataLayer` เท่านั้นจนกว่า TDR-024 จะอนุมัติ provider, consent และ retention:
 
 - `problem_pattern_viewed`
 - `problem_naming_completed`
@@ -112,6 +112,8 @@
 - `assessment_completed`
 - `problem_first_read_viewed`
 - `inquiry_submitted`
+
+Implementation vocabulary currently also includes `page_viewed`, `problem_path_opened`, `service_path_viewed`, `assessment_started`, `first_read_started`, `apply_started`, `roundtable_interest`, `adoption_offer_interest`, and `partner_referral_opened`. These carry only public path, language, and controlled route vocabulary.
 
 ห้ามส่ง raw text, problem context, email, name, organization, decision narrative หรือ PII เข้า analytics ทุกกรณี ตัววัดจาก human interview และ pilot ต้องเก็บใน research log ที่ควบคุมสิทธิ์แยกจาก public analytics
 
