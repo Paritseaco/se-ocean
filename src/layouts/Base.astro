@@ -282,6 +282,9 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 				menus.forEach((menu) => {
 					const summary = menu.querySelector("summary");
 					summary?.addEventListener("click", () => closeOtherMenus(menu));
+					menu.addEventListener("toggle", () => {
+						if (menu.hasAttribute("open")) closeOtherMenus(menu);
+					});
 				});
 				document.addEventListener("click", (event) => {
 					if (!(event.target instanceof Node) || panel.contains(event.target)) return;
