@@ -58,6 +58,8 @@ Initial authority artifact: [Before You Restructure — Decision Gate Note](/dec
 
 Second authority artifact: [Synthetic System Map — When a new tool makes old confusion faster](/authority/synthetic-system-map) แสดง flow ของ authority, workflow, human load และ exception โดยไม่ผูกกับองค์กรหรือ client outcome ใด
 
+Bilingual anchor article: [When Tools Make Old Confusion Faster](/blog/tools-make-confusion-faster) และ [เมื่อเครื่องมือทำให้ความสับสนเดิมเร็วขึ้น](/th/blog/tools-make-confusion-faster-th) นำ system map เดียวกันไปขยายเป็นบทความค้นพบได้ผ่าน Insights/SEO โดยติดป้าย synthetic ชัดเจน ไม่อ้าง client proof และเชื่อมกลับไปยัง problem pattern กับ technology adoption pathway
+
 ## 5. Content gates
 
 Artifact เผยแพร่ได้เมื่อ:

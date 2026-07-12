@@ -120,6 +120,8 @@ try {
 		["/th/decision-gates/before-restructure", ["Synthetic Decision Gate Note", "สิ่งที่มองเห็นได้", "สิ่งที่อาจกำลังเกิดขึ้น", "สิ่งนี้ยังไม่ได้พิสูจน์", "Decision Gate"]],
 		["/authority/synthetic-system-map", ["Synthetic System Map", "What this map may be showing", "What this does not prove", "Before measuring adoption"]],
 		["/th/authority/synthetic-system-map", ["Synthetic System Map", "สิ่งที่แผนผังนี้อาจกำลังบอก", "สิ่งที่ยังสรุปไม่ได้", "ก่อนวัด adoption"]],
+		["/blog/tools-make-confusion-faster", ["When Tools Make Old Confusion Faster", "Synthetic Decision Gate", "Speed is not the same as adoption", "View the Synthetic System Map"]],
+		["/th/blog/tools-make-confusion-faster-th", ["เมื่อเครื่องมือทำให้ความสับสนเดิมเร็วขึ้น", "Synthetic Decision Gate", "ความเร็วไม่เท่ากับการนำไปใช้ที่ดี", "ดู Synthetic System Map"]],
 		["/blog/before-you-adopt-ai", ["Before You Ask People to Adopt AI", "The tool is not the adoption problem", "review boundary"]],
 		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],

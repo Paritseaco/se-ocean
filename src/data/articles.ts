@@ -38,6 +38,7 @@ export interface Article {
 	sections: ArticleSection[];
 	faqs: ArticleFaq[];
 	language?: "th" | "en";
+	translationSlug?: string;
 	relatedLinks?: ArticleRelatedLink[];
 }
 
@@ -846,6 +847,76 @@ export const articles: Article[] = [
 		],
 		faqs: [{ question: "นี่คือการต่อต้าน AI หรือไม่", answer: "ไม่ใช่ แต่เป็นการใช้เทคโนโลยีในจุดที่ช่วยงานและ judgment ของมนุษย์ได้จริง พร้อมขอบเขตความรับผิดชอบที่ชัด" }, { question: "ควรเริ่มอย่างไร", answer: "เริ่มจาก workflow จริงหนึ่งเรื่อง owner หนึ่งคน use case หนึ่งเรื่อง non-use case หนึ่งเรื่อง และเงื่อนไขการตรวจสอบที่คนทำงานเข้าใจได้" }],
 		relatedLinks: [{ href: "/th/technology-adoption", label: "Human-centered technology adoption" }, { href: "/th/problems/tools-accelerate-confusion", label: "เครื่องมือใหม่ทำให้ความสับสนเดิมเร็วขึ้น" }],
+	},
+	{
+		slug: "tools-make-confusion-faster",
+		translationSlug: "tools-make-confusion-faster-th",
+		language: "en",
+		title: "When Tools Make Old Confusion Faster",
+		seoTitle: "When Tools Make Old Confusion Faster",
+		description: "A synthetic decision-gate note on technology adoption: examine authority, review, and exception boundaries before measuring usage.",
+		excerpt: "A new tool can accelerate work while leaving the decision path, human review, and exception logic exactly as unclear as before.",
+		kicker: "Synthetic Decision Gate · Technology Adoption",
+		publishedAt: "2026-07-12T09:00:00+07:00",
+		updatedAt: "2026-07-12T09:00:00+07:00",
+		readingTime: "7 min",
+		targetKeyword: "technology adoption workflow",
+		secondaryKeywords: ["technology adoption strategy", "human review workflow", "AI adoption resistance"],
+		image: "/articles/decision-path-before-workflow.svg",
+		imageAlt: "Synthetic system map showing a tool speeding up work while exceptions return to leadership",
+		summary: [
+			"A tool can make activity faster without making authority, review, or acceptance conditions clearer.",
+			"Quiet workarounds are evidence about the system’s boundaries, not proof that people refuse to change.",
+			"Before measuring adoption, define when to use the tool, when not to use it, who reviews the output, and where exceptions go.",
+		],
+		sections: [
+			{ heading: "Speed is not the same as adoption", paragraphs: ["A new tool often enters an organization with a simple promise: reduce time, increase consistency, or help the team keep up. The first visible measure is usually usage. But usage can increase while the underlying work becomes harder to govern.", "People may use the tool for routine cases and quietly avoid it when judgment, risk, or accountability becomes unclear. The result looks like partial adoption. It may actually be a system that has not defined where the tool belongs."] },
+			{ heading: "Trace five boundaries before measuring usage", paragraphs: ["A responsible technology adoption decision starts with one real workflow, not a feature list. Trace the boundaries that determine whether an output can travel safely into work."], bullets: ["Decision boundary: what decision does the tool support, and what must it never decide?", "Role boundary: which role remains accountable when the tool is wrong or incomplete?", "Review boundary: what signals require human review, and does the reviewer have time and authority to stop?", "Information boundary: which sources are permitted, excluded, stale, or uncertain?", "Exception boundary: where does a case go when it does not fit the use case?"] },
+			{ heading: "A synthetic example: the support assistant", paragraphs: ["Imagine a support team receives an assistant that drafts replies. Routine responses become faster, but complex cases still require a senior person. No one has defined which customer signals require escalation, who approves a promise about delivery or refund, or what happens when the assistant uses stale information.", "The team starts creating workarounds: copy the draft into a private document, ask a senior colleague in chat, or ignore the assistant for cases that feel risky. These behaviors are not enough to conclude that the tool failed. They are clues about missing review triggers, ownership, and acceptance conditions."] },
+			{ heading: "What to observe before the next scale decision", paragraphs: ["The next decision should not be based on logins alone. Observe a small operating experiment long enough to see the work that the formal rollout cannot show."], table: { headers: ["Observe", "Question", "Why it matters"], rows: [["Use and non-use", "When do people choose not to use the tool?", "Non-use may reveal a legitimate risk boundary."], ["Workarounds", "What do people add outside the official workflow?", "Workarounds show missing ownership or review."], ["Exceptions", "Which cases return to leadership?", "Exceptions reveal where authority has not moved."], ["Acceptance", "What makes an output safe to act on?", "Quality needs an accountable condition, not a vague review step."]] } },
+			{ heading: "Common mistakes in technology adoption", paragraphs: ["The recurring mistake is treating adoption as a compliance problem before understanding the work. A mandate may increase visible usage while pushing uncertainty into private workarounds."], bullets: ["Training people on features before naming the work and decision they are meant to improve.", "Calling a generic approval step human review without defining the trigger or reviewer’s authority.", "Measuring usage while ignoring reversals, rework, exceptions, and trust.", "Treating non-use as resistance before asking what risk the person is trying to hold."] },
+		],
+		faqs: [
+			{ question: "How do you improve technology adoption in a workflow?", answer: "Start with one real workflow, define the use and non-use boundaries, name the accountable role, set human review triggers, and run a small experiment before scaling." },
+			{ question: "Is non-use always a sign of resistance?", answer: "No. Non-use may be a responsible response to unclear risk, missing information, or a lack of authority to review the output. Treat it as evidence to examine." },
+			{ question: "What should be measured before expanding a new tool?", answer: "Observe use, non-use, workarounds, exceptions, rework, quality, trust, and whether people can explain who remains accountable for the outcome." },
+		],
+		relatedLinks: [{ href: "/authority/synthetic-system-map", label: "View the Synthetic System Map" }, { href: "/technology-adoption", label: "Explore human-centered technology adoption" }, { href: "/problems/tools-accelerate-confusion", label: "Read the problem pattern" }],
+	},
+	{
+		slug: "tools-make-confusion-faster-th",
+		translationSlug: "tools-make-confusion-faster",
+		language: "th",
+		title: "เมื่อเครื่องมือทำให้ความสับสนเดิมเร็วขึ้น",
+		seoTitle: "นำเทคโนโลยีมาใช้ เมื่อเครื่องมือทำให้ความสับสนเร็วขึ้น",
+		description: "บันทึก Decision Gate แบบ synthetic ว่าก่อนวัด adoption ควรตรวจอำนาจ การตรวจสอบ และขอบเขตของข้อยกเว้นอย่างไร",
+		excerpt: "เครื่องมือใหม่อาจทำให้งานเร็วขึ้น แต่ไม่ได้ทำให้เส้นทางการตัดสินใจ การตรวจโดยมนุษย์ และกติกาข้อยกเว้นชัดขึ้นเอง",
+		kicker: "Synthetic Decision Gate · Technology Adoption",
+		publishedAt: "2026-07-12T09:00:00+07:00",
+		updatedAt: "2026-07-12T09:00:00+07:00",
+		readingTime: "7 นาที",
+		targetKeyword: "การนำเทคโนโลยีมาใช้ใน workflow",
+		secondaryKeywords: ["การนำ AI มาใช้ในองค์กร", "human review workflow", "คนต่อต้านเทคโนโลยี"],
+		image: "/articles/decision-path-before-workflow.svg",
+		imageAlt: "แผนผังระบบสมมติที่แสดงเครื่องมือทำให้งานเร็วขึ้น แต่ข้อยกเว้นกลับไปที่ผู้นำ",
+		summary: [
+			"เครื่องมืออาจทำให้กิจกรรมเร็วขึ้น โดยที่อำนาจ การตรวจสอบ และเงื่อนไขการยอมรับผลลัพธ์ยังไม่ชัด",
+			"workaround ที่เกิดขึ้นเงียบ ๆ เป็นหลักฐานเกี่ยวกับขอบเขตของระบบ ไม่ใช่หลักฐานว่าคนไม่ยอมเปลี่ยน",
+			"ก่อนวัด adoption ต้องกำหนดว่าใช้เมื่อใด ไม่ใช้เมื่อใด ใครตรวจผลลัพธ์ และข้อยกเว้นไปที่ไหน",
+		],
+		sections: [
+			{ heading: "ความเร็วไม่เท่ากับการนำไปใช้ที่ดี", paragraphs: ["เครื่องมือใหม่มักเข้ามาพร้อมคำสัญญาว่าจะลดเวลา เพิ่มความสม่ำเสมอ หรือช่วยให้ทีมทำงานทัน สิ่งที่ถูกวัดก่อนจึงมักเป็นจำนวนผู้ใช้ แต่จำนวนผู้ใช้อาจเพิ่มขึ้นทั้งที่งานกำลังควบคุมยากขึ้น", "คนอาจใช้เครื่องมือกับกรณีปกติ แต่เลี่ยงเมื่อเจอ judgment ความเสี่ยง หรือความรับผิดชอบที่ไม่ชัด สิ่งที่ดูเหมือน adoption ไม่สมบูรณ์ อาจเป็นระบบที่ยังไม่ได้กำหนดว่าเครื่องมือนี้ควรอยู่ตรงไหน"] },
+			{ heading: "ตรวจขอบเขตห้าเรื่องก่อนวัด usage", paragraphs: ["การนำเทคโนโลยีมาใช้อย่างรับผิดชอบควรเริ่มจาก workflow จริงหนึ่งเรื่อง ไม่ใช่รายการ feature ให้ตรวจขอบเขตที่ทำให้ผลลัพธ์เดินเข้าสู่งานได้อย่างปลอดภัย"], bullets: ["Decision boundary: เครื่องมือช่วยการตัดสินใจอะไร และไม่ควรตัดสินใจอะไร", "Role boundary: ใครยังรับผิดชอบเมื่อผลลัพธ์ผิดหรือไม่ครบ", "Review boundary: สัญญาณใดต้องให้คนตรวจ และคนตรวจมีเวลาและอำนาจหยุดงานหรือไม่", "Information boundary: ข้อมูลใดใช้ได้ ข้อมูลใดห้ามใช้ ล้าสมัย หรือยังไม่แน่ใจ", "Exception boundary: เมื่อกรณีไม่ตรง use case งานจะถูกส่งไปที่ใคร"] },
+			{ heading: "ตัวอย่างสมมติ: ผู้ช่วยตอบลูกค้า", paragraphs: ["สมมติว่าทีม support ได้ผู้ช่วยร่างคำตอบ งานปกติเร็วขึ้น แต่กรณีซับซ้อนยังต้องมี senior ช่วย ไม่มีใครกำหนดว่าสัญญาณใดต้อง escalate ใครอนุมัติคำสัญญาเรื่องส่งของหรือคืนเงิน และทำอย่างไรเมื่อผู้ช่วยใช้ข้อมูลเก่า", "ทีมจึงสร้าง workaround เช่น คัดลอกร่างไปไว้ในเอกสารส่วนตัว ถาม senior ในแชต หรือไม่ใช้ผู้ช่วยเมื่อรู้สึกว่าเสี่ยง พฤติกรรมเหล่านี้ยังสรุปไม่ได้ว่าเครื่องมือใช้ไม่ได้ แต่อาจชี้ว่าขาด trigger ของการตรวจสอบ เจ้าของความรับผิดชอบ และเงื่อนไขการยอมรับผลลัพธ์"] },
+			{ heading: "ควรสังเกตอะไร ก่อนตัดสินใจขยายผล", paragraphs: ["การตัดสินใจถัดไปไม่ควรดูจาก login อย่างเดียว ทดลองระบบเล็ก ๆ นานพอที่จะเห็นงานที่ rollout ทางการมักไม่แสดง"], table: { headers: ["สิ่งที่สังเกต", "คำถาม", "เหตุผลที่สำคัญ"], rows: [["ใช้และไม่ใช้", "คนเลือกไม่ใช้เมื่อใด", "การไม่ใช้อาจเผยขอบเขตความเสี่ยงที่สมเหตุผล"], ["Workaround", "คนเพิ่มอะไรนอก workflow ทางการ", "workaround ชี้เจ้าของหรือการตรวจที่ยังขาด"], ["Exception", "กรณีใดกลับไปที่ผู้นำ", "ข้อยกเว้นเผยว่า authority ยังไม่ย้าย"], ["Acceptance", "อะไรทำให้ผลลัพธ์พร้อมนำไปใช้", "คุณภาพต้องมีเงื่อนไขที่มีเจ้าของ ไม่ใช่คำว่าตรวจแล้ว"]] } },
+			{ heading: "ความผิดพลาดที่พบบ่อย", paragraphs: ["ความผิดพลาดซ้ำ ๆ คือมอง adoption เป็นปัญหาการทำตาม ก่อนเข้าใจงานจริง การบังคับอาจเพิ่ม usage ที่มองเห็น แต่ผลักความไม่แน่ใจไปอยู่ใน workaround ส่วนตัว"], bullets: ["สอน feature ก่อนตั้งชื่องานและ decision ที่ต้องการปรับปรุง", "เรียกขั้นตอนอนุมัติทั่วไปว่า human review โดยไม่กำหนด trigger หรืออำนาจของผู้ตรวจ", "วัด usage แต่ไม่ดูการแก้งานซ้ำ ข้อยกเว้น คุณภาพ และ trust", "เรียกการไม่ใช้ว่า resistance ก่อนถามว่าคนนั้นกำลังพยายามถือความเสี่ยงอะไร"] },
+		],
+		faqs: [
+			{ question: "จะทำให้คนใช้เทคโนโลยีใน workflow ได้ดีขึ้นอย่างไร", answer: "เริ่มจาก workflow จริงหนึ่งเรื่อง กำหนด use และ non-use boundary ระบุเจ้าของความรับผิดชอบ ตั้ง trigger ของ human review และทดลองเล็ก ๆ ก่อนขยายผล" },
+			{ question: "การไม่ใช้เครื่องมือแปลว่าต่อต้านเสมอหรือไม่", answer: "ไม่เสมอ การไม่ใช้อาจตอบสนองต่อความเสี่ยงที่ยังไม่ชัด ข้อมูลที่ไม่พอ หรือการไม่มีอำนาจตรวจสอบ ควรถือเป็นหลักฐานให้ตรวจ" },
+			{ question: "ควรวัดอะไร ก่อนขยายเครื่องมือใหม่", answer: "ดูการใช้ การไม่ใช้ workaround ข้อยกเว้น งานแก้ซ้ำ คุณภาพ trust และความสามารถในการอธิบายว่าใครยังรับผิดชอบผลลัพธ์" },
+		],
+		relatedLinks: [{ href: "/th/authority/synthetic-system-map", label: "ดู Synthetic System Map" }, { href: "/th/technology-adoption", label: "ดู human-centered technology adoption" }, { href: "/th/problems/tools-accelerate-confusion", label: "อ่าน problem pattern" }],
 	},
 ];
 
