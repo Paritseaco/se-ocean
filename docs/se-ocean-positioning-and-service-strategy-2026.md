@@ -598,21 +598,21 @@ Avoid leading with: transformation, clarity, optimization, alignment, holistic, 
 
 ## 13. Validation plan
 
-### 13.1 Problem-language interviews
+### 13.1 Founder-led narrative validation (launch path)
 
-Test the eight problem families with at least five target buyers before full website implementation.
+The launch path does not depend on interviews, testimonials, client evidence, or target-buyer recruitment. The founder validates the eight problem families against observed organizational realities, existing method knowledge, and the single-authority judgment standard before publishing. External interviews remain an optional learning loop after launch.
 
-Pass criteria:
+Internal pass criteria:
 
 - at least 4 of 5 find one lived statement that closely matches something they have experienced;
 - at least 4 of 5 can explain what problem SE Ocean helps with without repeating an internal category;
 - at least 4 of 5 say the language is precise without feeling invasive or accusatory;
 - no participant feels pressured to disclose confidential information;
-- observed buyer language is recorded and used to revise the canonical problem library.
+- the canonical language is reviewed for dignity, non-accusation, agency preservation, evidence limits, and a concrete next decision.
 
-### 13.2 Narrative comprehension test
+### 13.2 Narrative comprehension test (optional post-launch learning loop)
 
-Test homepage and one problem-page prototype without explanation.
+When suitable participants become available, test the homepage and one problem-page prototype without explanation. This is not a launch blocker and must not be represented as completed buyer research before it occurs.
 
 - within 5–10 seconds, at least 4 of 5 understand that the page begins from an organizational reality rather than a service;
 - at least 4 of 5 recognize that SE Ocean can handle work deeper than advice;
@@ -620,9 +620,9 @@ Test homepage and one problem-page prototype without explanation.
 - no more than 1 of 5 classifies SE Ocean as HR consulting, generic business consulting, coaching, or a technology implementer;
 - no service name or price appears above the fold.
 
-### 13.3 Commercial comprehension test
+### 13.3 Commercial comprehension test (optional post-launch learning loop)
 
-After the recognition journey, at least 4 of 5 target buyers must correctly explain:
+If external participants are recruited later, at least 4 of 5 target buyers should correctly explain:
 
 - what they would commission first;
 - what information they must provide;
@@ -631,9 +631,9 @@ After the recognition journey, at least 4 of 5 target buyers must correctly expl
 - what the work cannot prove;
 - how and when deeper work becomes relevant.
 
-### 13.4 Paid First Read pilots
+### 13.4 Paid First Read pilots (when real engagements exist)
 
-Run three paid pilots across at least two problem types. All three clients must explain what became clearer; at least two must distinguish the work from generic consultation; every note must separate evidence, hypotheses, unknowns, and recommendation; no note may make an unsupported root-cause claim; delivery time must fit the price.
+When paid engagements begin, use three initial engagements across at least two problem types as a quality loop. This is not a prerequisite for publishing or for claiming founder-led authority. Every note must separate evidence, hypotheses, unknowns, and recommendation; no note may make an unsupported root-cause claim; delivery time must fit the price.
 
 If a test fails, revise language, pre-read, scope, or price. Do not make the work shallower to improve comprehension.
 
@@ -683,7 +683,7 @@ The next decision gate is provider selection and retention policy. Until that is
    - the transition from emotional recognition to commercial clarity;
    - the purchase contract of every service.
 2. Build the eight problem-language records with lived statements, hypotheses, non-claims, evidence questions, and decisions at risk.
-3. Interview five target buyers and revise the language from what they actually say.
+3. Validate the language through founder-led review first. Interview five target buyers only as an optional post-launch learning loop; do not block implementation on participant availability.
 4. Write the homepage and one problem-page copy skeleton in Thai and English.
 5. Prototype three visual interpretations of the same narrative before selecting a direction.
 6. Test recognition, judgment, emotional safety, and commercial comprehension.
@@ -750,6 +750,6 @@ Create the **page-by-page Message Architecture and Copy Skeleton** for the homep
 
 STATUS: IMPLEMENTATION COMPLETE — AUTHORITY-LED LAUNCH READY
 
-เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว การเริ่มต้นไม่ผูกกับ Problem-language interviews, case studies หรือ paid pilots กับผู้ซื้อจริง เอกสาร [Validation Runbook](./se-ocean-validation-runbook-2026.md) จึงเป็น learning loop สำหรับภายหลัง ไม่ใช่เงื่อนไขก่อนเปิดตัว
+เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว การเริ่มต้นยึด founder-led authority และไม่ผูกกับ Problem-language interviews, case studies, paid pilots หรือ proof จากผู้ซื้อจริง เอกสาร [Validation Runbook](./se-ocean-validation-runbook-2026.md) เป็น learning loop สำหรับภายหลัง ไม่ใช่เงื่อนไขก่อนเปิดตัว
 
 CMS copy migration status (13 July 2026): core journey pages, services, technology adoption, authority, apply, partner referral, decision roundtable, about, method, service detail, and decision-gate routes now support route-and-language-specific CMS overrides with code fallback. The editing operating rules are documented in [CMS Copy Editing Guide](./se-ocean-cms-copy-editing-guide-2026.md). This makes founder-led Thai refinement possible without treating unreviewed copy as a new strategic decision.
