@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { asStringArray, byOrder } from "../lib/cms-content";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props {
 	lang?: ProblemLanguageLang;
@@ -23,18 +24,22 @@ const patterns = problemLanguagePatterns.map((pattern) => {
 	};
 });
 const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
+const managed = await getManagedPageCopy("/problems", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 ---
 
 <Base
 	lang={lang}
-	title={th ? "สิ่งที่องค์กรกำลังเจอ แต่ยังเรียกชื่อไม่ได้" : "Organizational realities that are difficult to name"}
-	description={th ? "ภาษาสำหรับปัญหาองค์กรที่ผู้นำมองเห็นและรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้" : "Language for organizational problems leaders can see and feel but cannot yet explain together."}
+	title={managed.entry?.data?.title || (th ? "สิ่งที่องค์กรกำลังเจอ แต่ยังเรียกชื่อไม่ได้" : "Organizational realities that are difficult to name")}
+	description={managed.entry?.data?.seo_description || (th ? "ภาษาสำหรับปัญหาองค์กรที่ผู้นำมองเห็นและรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้" : "Language for organizational problems leaders can see and feel but cannot yet explain together.")}
 >
 	<section class="problems-hero">
 		<div class="container problems-hero__grid">
 			<div>
-				<p class="eyebrow">{th ? "สิ่งที่กำลังเกิดขึ้น" : "What’s happening"}</p>
-				<h1>{th ? "ทุกคนเห็นว่ามีปัญหา แต่แต่ละคนกำลังเห็นคนละส่วน" : "Everyone sees the problem. Each person may be seeing a different part of it."}</h1>
+				<p class="eyebrow">{managedHero?.eyebrow || (th ? "สิ่งที่กำลังเกิดขึ้น" : "What’s happening")}</p>
+				<h1>{managedHero?.title || (th ? "ทุกคนเห็นว่ามีปัญหา แต่แต่ละคนกำลังเห็นคนละส่วน" : "Everyone sees the problem. Each person may be seeing a different part of it.")}</h1>
 			</div>
 			<aside>
 				<p>{th ? "หน้านี้ไม่ได้วินิจฉัยองค์กรของคุณ" : "This page does not diagnose your organization."}</p>
@@ -45,7 +50,7 @@ const gateQuestions = gates.toSorted(byOrder).slice(0, 6);
 
 	<section class="how-to-read section">
 		<div class="container how-to-read__grid">
-			<header><p class="eyebrow">{th ? "วิธีใช้หน้านี้" : "How to use this page"}</p><h2>{th ? "ไม่ต้องหาหมวดที่ตรงทุกคำ" : "You do not need a perfect match."}</h2></header>
+			<header><p class="eyebrow">{managedHowToRead?.eyebrow || (th ? "วิธีใช้หน้านี้" : "How to use this page")}</p><h2>{managedHowToRead?.title || (th ? "ไม่ต้องหาหมวดที่ตรงทุกคำ" : "You do not need a perfect match.")}</h2></header>
 			<ol>
 				<li><span>01</span><p>{th ? "เลือกประโยคที่ทำให้หยุดคิด แม้ยังอธิบายเหตุผลไม่ได้" : "Choose the sentence that creates a pause, even if you cannot explain why yet."}</p></li>
 				<li><span>02</span><p>{th ? "ดูว่าสิ่งที่มองเห็นอาจเกิดจากแรงตึงแบบใดบ้าง" : "See which different system tensions could produce the same visible pattern."}</p></li>

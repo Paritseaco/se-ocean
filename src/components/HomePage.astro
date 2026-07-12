@@ -5,6 +5,7 @@ import Base from "../layouts/Base.astro";
 import { homepagePrivateTruths, problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { coreServicePathway, servicePath } from "../data/service-pathway";
 import { byOrder } from "../lib/cms-content";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props {
 	lang?: ProblemLanguageLang;
@@ -19,6 +20,11 @@ const prefix = th ? "/th" : "";
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const latestThinking = articles.slice(0, 3);
 const judgmentExample = problemLanguagePatterns.find((pattern) => pattern.slug === "different-explanations-same-problem")!;
+const managed = await getManagedPageCopy("/", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedRecognition = blockByKey(managed.entry, "recognition");
+const managedContainment = blockByKey(managed.entry, "containment");
 
 const pageTitle = th
 	? "SE Ocean — อ่านปัญหาซับซ้อน ก่อนองค์กรแก้ผิดจุด"
@@ -28,20 +34,20 @@ const pageDescription = th
 	: "SE Ocean helps leaders name and test complex organizational problems before changing people, buying tools, or restructuring the wrong part of the system.";
 ---
 
-<Base lang={lang} title={pageTitle} description={pageDescription}>
+<Base lang={lang} title={managed.entry?.data?.title || pageTitle} description={managed.entry?.data?.seo_description || pageDescription}>
 	<section class="felt-hero">
 		<div class="felt-hero__field" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 		<div class="container felt-hero__grid">
 			<div class="felt-hero__copy">
-				<p class="eyebrow">SE Ocean · {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start with what is actually happening"}</p>
-				<h1>{th ? "งานยังเดินอยู่ แต่คุณรู้ว่ามันไม่ควรเดินต่อแบบเดิม" : "The work is still moving. You know it cannot keep moving like this."}</h1>
-				<p class="felt-hero__lede">{th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology."}</p>
+				<p class="eyebrow">{managedHero?.eyebrow || `SE Ocean · ${th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start with what is actually happening"}`}</p>
+				<h1>{managedHero?.title || (th ? "งานยังเดินอยู่ แต่คุณรู้ว่ามันไม่ควรเดินต่อแบบเดิม" : "The work is still moving. You know it cannot keep moving like this.")}</h1>
+				<p class="felt-hero__lede">{managedHero?.body || (th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology.")}</p>
 				<a class="hero-path" href="#recognition">{th ? "ดูว่าปัญหาของคุณใกล้กับรูปแบบไหน" : "Find the pattern closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
 			</div>
 			<aside class="felt-hero__aside">
-				<p>{th ? "ปัญหาที่เราเข้าไปช่วย" : "The problem we help with"}</p>
-				<blockquote>{th ? "องค์กรกำลังแก้สิ่งที่เห็น แต่ต้นเหตุอาจอยู่ข้ามทีม workflow อำนาจ และเทคโนโลยี" : "The organization is fixing what is visible while the cause may cross teams, workflow, authority, and technology."}</blockquote>
-				<small>{th ? "เราช่วยตั้งปัญหาให้ถูก ตรวจหลักฐาน และออกแบบการเปลี่ยนแปลงที่รับผิดชอบ" : "We frame the right problem, test the evidence, and design a responsible change."}</small>
+				<p>{managedContainment?.eyebrow || (th ? "ปัญหาที่เราเข้าไปช่วย" : "The problem we help with")}</p>
+				<blockquote>{managedContainment?.title || (th ? "องค์กรกำลังแก้สิ่งที่เห็น แต่ต้นเหตุอาจอยู่ข้ามทีม workflow อำนาจ และเทคโนโลยี" : "The organization is fixing what is visible while the cause may cross teams, workflow, authority, and technology.")}</blockquote>
+				<small>{managedContainment?.body || (th ? "เราช่วยตั้งปัญหาให้ถูก ตรวจหลักฐาน และออกแบบการเปลี่ยนแปลงที่รับผิดชอบ" : "We frame the right problem, test the evidence, and design a responsible change.")}</small>
 			</aside>
 		</div>
 	</section>
@@ -49,9 +55,9 @@ const pageDescription = th
 	<section id="recognition" class="recognition-stream section">
 		<div class="container recognition-stream__grid">
 			<header>
-				<p class="eyebrow">{th ? "อาจคุ้นกับประโยคเหล่านี้" : "These may sound familiar"}</p>
+				<p class="eyebrow">{managedRecognition?.eyebrow || (th ? "อาจคุ้นกับประโยคเหล่านี้" : "These may sound familiar")}</p>
 				<h2>{th ? "ปัญหาหลายอย่างซ่อนอยู่ในงานที่ยังพอเดินได้" : "Many serious problems hide inside work that still appears to function."}</h2>
-				<p>{th ? "ลองดูว่ามีประโยคไหนที่คุณเคยคิด แต่ยังไม่เคยพูดออกมาตรง ๆ" : "Notice whether one of these is something you have thought but not said plainly."}</p>
+				<p>{managedRecognition?.body || (th ? "ลองดูว่ามีประโยคไหนที่คุณเคยคิด แต่ยังไม่เคยพูดออกมาตรง ๆ" : "Notice whether one of these is something you have thought but not said plainly.")}</p>
 			</header>
 			<div class="truth-lines">
 				{homepagePrivateTruths.map((truth, index) => (
