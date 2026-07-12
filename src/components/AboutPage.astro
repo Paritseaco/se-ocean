@@ -5,24 +5,28 @@ import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
 import { BoundaryNote, Card, PageHero, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import type { PracticeLang } from "../data/practices";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: PracticeLang }
 
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const managed = await getManagedPageCopy("/about", lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
 ---
 
 <Base
 	lang={lang}
-	title={th ? "เกี่ยวกับ SE Ocean" : "About SE Ocean"}
-	description={th ? "SE Ocean เป็น independent organizational decision practice ที่ช่วยองค์กรสร้างความจริงร่วมก่อนการเปลี่ยนแปลงสำคัญ" : "SE Ocean is an independent organizational decision practice helping organizations create shared reality before significant change."}
+	 title={managed.entry?.data?.title || (th ? "เกี่ยวกับ SE Ocean" : "About SE Ocean")}
+	description={managed.entry?.data?.seo_description || (th ? "SE Ocean เป็น independent organizational decision practice ที่ช่วยองค์กรสร้างความจริงร่วมก่อนการเปลี่ยนแปลงสำคัญ" : "SE Ocean is an independent organizational decision practice helping organizations create shared reality before significant change.")}
 >
 	<PageHero
-		eyebrow={th ? "Practice identity" : "Practice identity"}
-		title={th ? "SE Ocean ช่วยองค์กรอ่านความจริง ก่อนเริ่มการเปลี่ยนแปลงสำคัญ" : "SE Ocean helps organizations judge reality before significant change begins."}
-		lede={th ? "งานของ SE Ocean อยู่ตรงช่วงที่องค์กรเห็นแรงเสียดทานซ้ำ ๆ แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน เราช่วยสร้างภาพจริงร่วมกัน ปกป้องความสอดคล้องขององค์กร และทำให้การตัดสินใจสำคัญไม่เริ่มจากสมมติฐานที่ผิด" : "SE Ocean works when an organization sees recurring friction but is not yet confident where the real cause lives. The practice creates shared organizational reality, protects organizational integrity, and helps major decisions avoid starting from the wrong assumption."}
-		kicker={th ? "ไม่แทนอำนาจผู้นำ ไม่ขายคำตอบเร็วเกินบริบท คุณค่าคือ judgment ที่ดีขึ้น" : "Does not replace leadership authority. Does not sell answers before context. The value is better judgment."}
+		eyebrow={managedHero?.eyebrow || "Practice identity"}
+		title={managedHero?.title || (th ? "SE Ocean ช่วยองค์กรอ่านความจริง ก่อนเริ่มการเปลี่ยนแปลงสำคัญ" : "SE Ocean helps organizations judge reality before significant change begins.")}
+		lede={managedHero?.body || (th ? "งานของ SE Ocean อยู่ตรงช่วงที่องค์กรเห็นแรงเสียดทานซ้ำ ๆ แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน เราช่วยสร้างภาพจริงร่วมกัน ปกป้องความสอดคล้องขององค์กร และทำให้การตัดสินใจสำคัญไม่เริ่มจากสมมติฐานที่ผิด" : "SE Ocean works when an organization sees recurring friction but is not yet confident where the real cause lives. The practice creates shared organizational reality, protects organizational integrity, and helps major decisions avoid starting from the wrong assumption.")}
+		kicker={managedHero?.principle || (th ? "ไม่แทนอำนาจผู้นำ ไม่ขายคำตอบเร็วเกินบริบท คุณค่าคือ judgment ที่ดีขึ้น" : "Does not replace leadership authority. Does not sell answers before context. The value is better judgment.")}
 		tone="dark"
 		showField
 	/>

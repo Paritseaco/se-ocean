@@ -2,20 +2,23 @@
 import Base from "../layouts/Base.astro";
 import type { PracticeLang } from "../data/practices";
 import { PageHero } from "./primitives";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 interface Props { lang?: PracticeLang }
 const { lang = "en" } = Astro.props; const th = lang === "th"; const prefix = th ? "/th" : "";
+const managed = await getManagedPageCopy("/method", lang); Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero"); const managedSteps = blockByKey(managed.entry, "steps");
 const steps = th ? [["วินิจฉัย", "แยกอาการออกจากระบบที่สร้างมัน"], ["ออกแบบ", "กำหนด state เป้าหมายและ trade-off"], ["วางสถาปัตยกรรม", "แปลงความเข้าใจเป็น workflow, rules, data และ requirements"], ["กำกับการสร้าง", "รักษา design integrity ระหว่าง specialist implementation"], ["ให้คำปรึกษา", "ทบทวนการตัดสินใจเมื่อระบบและบริบทเปลี่ยน"]] : [["Diagnose", "Separate the visible symptom from the system producing it."], ["Design", "Define the target state and make the trade-offs explicit."], ["Architect", "Translate understanding into workflows, rules, data, and requirements."], ["Steward", "Hold design integrity through specialist implementation."], ["Advise", "Review decisions as the system and its context evolve."]];
 ---
 <Base lang={lang} title={th ? "วิธีทำงาน" : "Method"} description={th ? "วิธีที่ SE Ocean เปลี่ยนความคลุมเครือเป็นระบบที่นำไปใช้ได้" : "How SE Ocean turns ambiguity into an operable system."}>
-<PageHero
-	eyebrow={th ? "Method" : "Method"}
-	title={th ? "ความเข้าใจยังไม่พอ จนกว่าระบบจะทำงานต่างไปจากเดิม" : "Understanding is not enough until the system works differently."}
-	lede={th ? "วิธีทำงานของ SE Ocean เชื่อมการอ่านบริบท การวิเคราะห์โครงสร้าง การออกแบบ และการกำกับ implementation ให้เป็นกระบวนการเดียวที่รับผิดชอบต่อการตัดสินใจ" : "SE Ocean connects contextual reading, structural analysis, design, and implementation stewardship as one accountable process."}
-	kicker={th ? "วินิจฉัย -> ออกแบบ -> วางสถาปัตยกรรม -> กำกับการสร้าง -> ทบทวนการตัดสินใจ" : "Diagnose -> design -> architect -> steward -> advise"}
+	<PageHero
+	eyebrow={managedHero?.eyebrow || "Method"}
+	title={managedHero?.title || (th ? "ความเข้าใจยังไม่พอ จนกว่าระบบจะทำงานต่างไปจากเดิม" : "Understanding is not enough until the system works differently.")}
+	lede={managedHero?.body || (th ? "วิธีทำงานของ SE Ocean เชื่อมการอ่านบริบท การวิเคราะห์โครงสร้าง การออกแบบ และการกำกับ implementation ให้เป็นกระบวนการเดียวที่รับผิดชอบต่อการตัดสินใจ" : "SE Ocean connects contextual reading, structural analysis, design, and implementation stewardship as one accountable process.")}
+	kicker={managedHero?.principle || (th ? "วินิจฉัย -> ออกแบบ -> วางสถาปัตยกรรม -> กำกับการสร้าง -> ทบทวนการตัดสินใจ" : "Diagnose -> design -> architect -> steward -> advise")}
 	tone="dark"
 	showField
 />
-<section class="steps section"><div class="container"><ol>{steps.map(([name, desc], i) => <li><span>0{i + 1}</span><h2>{name}</h2><p>{desc}</p></li>)}</ol></div></section>
+<section class="steps section"><div class="container"><ol>{(managedSteps?.items?.length ? managedSteps.items.map((item) => [item.title || "", item.body || ""]) : steps).map(([name, desc], i) => <li><span>0{i + 1}</span><h2>{name}</h2><p>{desc}</p></li>)}</ol></div></section>
 <section class="evidence section"><div class="container evidence-grid"><div><p class="eyebrow">{th ? "หลักฐานและการตีความ" : "Evidence and interpretation"}</p><h2>{th ? "ข้อเท็จจริง การตีความ และเลนส์เชิงสัญลักษณ์ต้องไม่ถูกปนกัน" : "Facts, interpretation, and symbolic lenses must not be collapsed into one claim."}</h2></div><div><p>{th ? "Operational findings มาจาก artefacts, interviews, workflow และพฤติกรรมที่สังเกตได้ Pattern analysis ใช้สร้างสมมติฐาน ส่วนโหราศาสตร์ใช้เฉพาะเมื่อผู้รับบริการเลือก และไม่ใช้แทนหลักฐานหรือกำหนดการตัดสินใจ" : "Operational findings come from artefacts, interviews, workflows, and observable behaviour. Pattern analysis forms hypotheses. Astrology is optional and never substitutes for evidence or client judgment."}</p><a href={`${prefix}/advisory/founder-pattern`}>{th ? "อ่านขอบเขต Founder Pattern Advisory" : "Read the Founder Pattern Advisory boundaries"} →</a></div></div></section>
 <section class="license section"><div class="container evidence-grid"><div><p class="eyebrow">Paritsea</p><h2>Dual-licensed intellectual foundation</h2></div><div><p>{th ? "Paritsea และ SE Ocean ก่อตั้งโดยปาริศ ฤทธิ์ชัย ทั้งคู่ Paritsea เป็นกรอบอิสระภายใต้ Dual Licensing และ SE Ocean เป็นผู้ได้รับสิทธิ์ Commercial Use เพื่อพัฒนา advisory, architecture และ implementation engagements" : "Paritsea and SE Ocean were both founded by Parit Ritchai. Paritsea remains an independent dual-licensed framework, and SE Ocean is an authorised commercial user for advisory, architecture, and implementation engagements."}</p><a href="https://paritsea.co" target="_blank" rel="noreferrer">paritsea.co →</a></div></div></section>
 </Base>
