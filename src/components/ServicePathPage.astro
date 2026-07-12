@@ -1,11 +1,18 @@
 ---
 import Base from "../layouts/Base.astro";
 import { coreServicePathway, servicePath, type ServiceLang, type ServicePathwayItem } from "../data/service-pathway";
+import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: ServiceLang; service: ServicePathwayItem }
 const { lang = "en", service } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const managed = await getManagedPageCopy(servicePath(service.slug, "en"), lang);
+Astro.cache.set(managed.cacheHint);
+const managedHero = blockByKey(managed.entry, "hero");
+const managedCommission = blockByKey(managed.entry, "commission");
+const managedFit = blockByKey(managed.entry, "fit");
+const managedNext = blockByKey(managed.entry, "next");
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
@@ -19,22 +26,22 @@ const structuredData = {
 <Base lang={lang} title={service.name[lang]} description={service.commission[lang]} structuredData={structuredData}>
 	<section class="situation-hero">
 		<div class="container situation-hero__grid">
-			<div><a href={`${prefix}/services`}>← {th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</a><p class="eyebrow">{th ? "สถานการณ์ที่เราช่วยถือและทำความเข้าใจ" : "The situation we can help hold and understand"}</p><h1>“{service.feltSituation[lang]}”</h1><p class="situation-hero__note">{th ? "ประโยคนี้เป็นพื้นที่เริ่มต้น ไม่ใช่การสรุปแทนคุณ เราจะยังไม่ถือว่าปัญหาอยู่ตรงไหนจนกว่าหลักฐานจะรองรับ" : "This is a place to begin, not a conclusion made for you. We do not decide where the problem sits until the evidence supports it."}</p></div>
-			<aside><span>{th ? "สถานะการตัดสินใจ" : "Decision state"}</span><strong>{service.decisionState[lang]}</strong></aside>
+			<div><a href={`${prefix}/services`}>← {th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "สถานการณ์ที่เราช่วยถือและทำความเข้าใจ" : "The situation we can help hold and understand")}</p><h1>“{managedHero?.title || service.feltSituation[lang]}”</h1><p class="situation-hero__note">{managedHero?.body || (th ? "ประโยคนี้เป็นพื้นที่เริ่มต้น ไม่ใช่การสรุปแทนคุณ เราจะยังไม่ถือว่าปัญหาอยู่ตรงไหนจนกว่าหลักฐานจะรองรับ" : "This is a place to begin, not a conclusion made for you. We do not decide where the problem sits until the evidence supports it.")}</p></div>
+			<aside><span>{th ? "สถานะการตัดสินใจ" : "Decision state"}</span><strong>{managedHero?.principle || service.decisionState[lang]}</strong></aside>
 		</div>
 	</section>
 
 	<section class="commission-intro section">
 		<div class="container commission-intro__grid">
-				<header><p class="eyebrow">{th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning"}</p><h2>{service.name[lang]}</h2>{th && <p class="thai-name">{service.thaiName}</p>}</header>
-				<div><p class="commission-copy">{service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
+				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{managedCommission?.title || service.name[lang]}</h2>{th && <p class="thai-name">{service.thaiName}</p>}</header>
+				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
 		</div>
 	</section>
 
 	{service.kind !== "advisory" && <nav class="depth-nav" aria-label={th ? "ระดับงาน" : "Service depth"}><div class="container">{coreServicePathway.map((item) => <a class:list={{ active: item.slug === service.slug }} href={servicePath(item.slug, lang)}><span>{item.level}</span>{item.name[lang]}</a>)}</div></nav>}
 
 	<section class="fit section">
-		<div class="container fit__grid"><article><p class="eyebrow">{th ? "งานนี้มีประโยชน์เมื่อ" : "This work is useful when"}</p><ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul></article><article><p class="eyebrow">{th ? "ไม่ควรใช้เป็นทางลัดเมื่อ" : "This should not become a shortcut when"}</p><ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul></article></div>
+		<div class="container fit__grid"><article><p class="eyebrow">{managedFit?.eyebrow || (th ? "งานนี้มีประโยชน์เมื่อ" : "This work is useful when")}</p><ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul></article><article><p class="eyebrow">{managedFit?.title || (th ? "ไม่ควรใช้เป็นทางลัดเมื่อ" : "This should not become a shortcut when")}</p><ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul></article></div>
 	</section>
 
 	{service.scopes && <section class="scopes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "ขอบเขตใน service เดียว" : "Scopes within one service"}</p><h2>{th ? "เพิ่มความลึกโดยไม่บังคับให้ลูกค้าเรียนรู้ชื่อใหม่" : "Change the depth without multiplying the catalogue."}</h2></header><div class="scopes__grid">{service.scopes.map((scope) => <article><h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{scope.participants[lang]}</dd></div>}</dl></article>)}</div></div></section>}
@@ -50,7 +57,7 @@ const structuredData = {
 	{service.specialistApplications && <section class="applications section"><div class="container applications__grid"><header><p class="eyebrow">{th ? "บริบทที่นำงานนี้ไปใช้ได้" : "Specialist applications"}</p><h2>{th ? "AI, workflow, KPI และ governance เป็นบริบทของปัญหา ไม่ใช่เสาหลักที่แยกจากกัน" : "AI, workflow, KPI, and governance are applications of the work—not competing service pillars."}</h2></header><ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul></div></section>}
 
 	<section class="next-decision section">
-		<div class="container next-decision__grid"><div><p class="eyebrow">{th ? "การตัดสินใจที่งานนี้รองรับ" : "The decision this work enables"}</p><h2>{service.nextDecision[lang]}</h2></div><div><p>{th ? "งานถัดไปไม่ถูกหักราคาและไม่เกิดขึ้นอัตโนมัติ แต่ละระดับต้องมีเหตุผลและขอบเขตใหม่ของตัวเอง" : "Later work is not automatically credited or opened. Every additional depth requires its own justification and boundary."}</p><div><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=${service.slug}`}>{th ? "เล่าปัญหาเพื่อประเมินความเหมาะสม" : "Share the problem for fit review"} →</a><a href={`${prefix}/problems`}>{th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"} →</a></div></div></div>
+		<div class="container next-decision__grid"><div><p class="eyebrow">{managedNext?.eyebrow || (th ? "การตัดสินใจที่งานนี้รองรับ" : "The decision this work enables")}</p><h2>{managedNext?.title || service.nextDecision[lang]}</h2></div><div><p>{managedNext?.body || (th ? "งานถัดไปไม่ถูกหักราคาและไม่เกิดขึ้นอัตโนมัติ แต่ละระดับต้องมีเหตุผลและขอบเขตใหม่ของตัวเอง" : "Later work is not automatically credited or opened. Every additional depth requires its own justification and boundary.")}</p><div><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=${service.slug}`}>{th ? "เล่าปัญหาเพื่อประเมินความเหมาะสม" : "Share the problem for fit review"} →</a><a href={`${prefix}/problems`}>{th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"} →</a></div></div></div>
 	</section>
 </Base>
 

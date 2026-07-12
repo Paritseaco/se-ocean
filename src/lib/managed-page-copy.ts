@@ -4,6 +4,7 @@ import type { CacheHint } from "emdash";
 export type ManagedPageBlock = {
 	key?: string;
 	eyebrow?: string;
+	principle?: string;
 	title?: string;
 	body?: string;
 	note?: string;
