@@ -743,3 +743,5 @@ Create the **page-by-page Message Architecture and Copy Skeleton** for the homep
 STATUS: IMPLEMENTATION COMPLETE — AUTHORITY-LED LAUNCH READY
 
 เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว การเริ่มต้นไม่ผูกกับ Problem-language interviews, case studies หรือ paid pilots กับผู้ซื้อจริง เอกสาร [Validation Runbook](./se-ocean-validation-runbook-2026.md) จึงเป็น learning loop สำหรับภายหลัง ไม่ใช่เงื่อนไขก่อนเปิดตัว
+
+CMS copy migration status (13 July 2026): core journey pages, services, technology adoption, authority, apply, partner referral, decision roundtable, about, method, service detail, and decision-gate routes now support route-and-language-specific CMS overrides with code fallback. The editing operating rules are documented in [CMS Copy Editing Guide](./se-ocean-cms-copy-editing-guide-2026.md). This makes founder-led Thai refinement possible without treating unreviewed copy as a new strategic decision.
