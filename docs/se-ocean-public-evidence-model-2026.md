@@ -20,6 +20,10 @@ SE Ocean is an early-stage, single-authority practice. The public site must make
 
 Individual context routes retain the stable `/case-studies/[slug]` path but use **Founder practice context / บริบทการทำงานของผู้ก่อตั้ง** in public copy, breadcrumbs, metadata, and structured data. They must not use `Proof of Judgment`, `SE Ocean contribution`, or a client-case implication until the record is genuine permissioned client evidence.
 
+## Current founder practice contexts
+
+`/case-studies/trust-under-constraints` and `/th/case-studies/trust-under-constraints` are intentionally anonymized founder contexts. They show a transferable way of reading constrained visibility: identify what cannot responsibly be claimed or controlled, establish a bounded verification layer around what can be controlled, and create a value proposition that does not depend on unsupported claims. The public record must withhold identifying people, organisations, supply-chain details, product/category details, regulatory assertions, costs, and commercial outcomes.
+
 ## About page rule
 
 `/about` is a **single-authority practice** page, not a conventional founder profile. It should show:

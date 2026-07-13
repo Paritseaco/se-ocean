@@ -148,6 +148,8 @@ try {
 		["/th/case-studies", ["ก่อนมี client case study", "วิธีอ่านตัวอย่าง", "บริบทงานก่อน SE Ocean", "สิ่งที่ควรทำให้ตรวจได้"]],
 		["/case-studies/agensea", ["AgenSea", "Founder practice context", "Evidence boundary", "What was examined"]],
 		["/th/case-studies/agensea", ["AgenSea", "Founder practice context", "ขอบเขตของหลักฐาน", "สิ่งที่ถูกตรวจ"]],
+		["/case-studies/trust-under-constraints", ["Building trust where upstream visibility was limited", "Founder practice context", "What was examined", "Evidence boundary"]],
+		["/th/case-studies/trust-under-constraints", ["สร้างความน่าเชื่อถือเมื่อมองต้นน้ำได้ไม่ครบ", "Founder practice context", "สิ่งที่ถูกตรวจ", "ขอบเขตของหลักฐาน"]],
 		["/faq", ["Answers should improve judgment", "Before sharing context"]],
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Independent decision &amp; operating systems practice", "Single-authority practice", "The organization holds"]],
