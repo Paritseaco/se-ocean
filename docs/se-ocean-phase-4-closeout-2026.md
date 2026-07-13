@@ -2,7 +2,7 @@
 
 Status: Launch-ready — controlled verification continues post-launch
 
-Update (13 July 2026): `/about` was redesigned as a single-authority practice page and the legacy case-study routes were reframed as Practice Evidence. Both changes were browser-checked in production and are governed by [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
+Update (13 July 2026): `/about` was redesigned as a single-authority practice page. The evidence routes now lead with the named Farm Fun Village Organic founder-built business case, while continuing to distinguish founder evidence from SE Ocean client work. Homepage and primary navigation provide direct access before the service catalogue. These changes are governed by [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
 
 ## Purpose
 

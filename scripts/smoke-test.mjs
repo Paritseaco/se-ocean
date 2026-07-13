@@ -92,8 +92,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["The work is still moving", "Your problem may look more like this", "May be producing it", "Problem First Read", "Share what is happening"]],
-		["/th", ["งานยังเดินอยู่", "ปัญหาของคุณอาจมีหน้าตาแบบนี้", "สิ่งที่อาจกำลังสร้างมัน", "Problem First Read", "เล่าสิ่งที่กำลังเกิดขึ้น"]],
+		["/", ["The work is still moving", "Origin Seed 01", "Farm Fun Village Organic", "Read the full case", "Your problem may look more like this", "Problem First Read", "Share what is happening"]],
+		["/th", ["งานยังเดินอยู่", "Origin Seed 01", "Farm Fun Village Organic", "อ่านกรณีเต็ม", "ปัญหาของคุณอาจมีหน้าตาแบบนี้", "Problem First Read", "เล่าสิ่งที่กำลังเกิดขึ้น"]],
 		["/problems", ["Everyone sees the problem", "Eight recurring realities", "Work moves. Decisions do not."]],
 		["/th/problems", ["ทุกคนเห็นว่ามีปัญหา", "แปดความจริงที่พบบ่อย", "งานเดิน แต่การตัดสินใจไม่เดิน"]],
 		["/problems/decisions-do-not-move", ["Work moves. Decisions do not.", "What this does not yet prove", "Evidence worth checking", "This is the work you can actually commission"]],
@@ -144,12 +144,12 @@ try {
 		["/services/system-architecture", ["System Architecture", "USD 10,000–25,000", "Decision rights and authority model", "Acceptance criteria"]],
 		["/services/implementation-stewardship", ["Implementation Stewardship", "15–20% of build budget", "USD 5,000 minimum", "SE Ocean is not the technical delivery owner"]],
 		["/advisory/strategic-decisions", ["Strategic Decision Advisory", "USD 3,000–6,000 per month", "Unlimited access or outsourced decision authority", "reviewed every 90 days"]],
-		["/case-studies", ["Before client case studies", "How to read these examples", "Founder practice contexts", "What should be inspectable"]],
-		["/th/case-studies", ["ก่อนมี client case study", "วิธีอ่านตัวอย่าง", "บริบทงานก่อน SE Ocean", "สิ่งที่ควรทำให้ตรวจได้"]],
+		["/case-studies", ["Real work before service claims", "Farm Fun Village Organic", "How to read these examples", "What should be inspectable"]],
+		["/th/case-studies", ["ผลงานจริงก่อนคำอธิบายเรื่องบริการ", "Farm Fun Village Organic", "วิธีอ่านตัวอย่าง", "สิ่งที่ควรทำให้ตรวจได้"]],
 		["/case-studies/agensea", ["AgenSea", "Founder practice context", "Evidence boundary", "What was examined"]],
 		["/th/case-studies/agensea", ["AgenSea", "Founder practice context", "ขอบเขตของหลักฐาน", "สิ่งที่ถูกตรวจ"]],
-		["/case-studies/trust-under-constraints", ["Building trust where upstream visibility was limited", "Founder practice context", "What was examined", "Evidence boundary"]],
-		["/th/case-studies/trust-under-constraints", ["สร้างความน่าเชื่อถือเมื่อมองต้นน้ำได้ไม่ครบ", "Founder practice context", "สิ่งที่ถูกตรวจ", "ขอบเขตของหลักฐาน"]],
+		["/case-studies/trust-under-constraints", ["Origin Seed 01", "Farm Fun Village Organic", "twofold profit result", "Real-world outcome", "Evidence boundary"]],
+		["/th/case-studies/trust-under-constraints", ["Origin Seed 01", "Farm Fun Village Organic", "กำไรได้เท่าตัว", "ผลลัพธ์ที่เกิดขึ้นจริง", "ขอบเขตของหลักฐาน"]],
 		["/faq", ["Answers should improve judgment", "Before sharing context"]],
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Independent decision &amp; operating systems practice", "Single-authority practice", "The organization holds"]],
@@ -195,6 +195,8 @@ try {
 	await expectRedirect("/services/system-clarity-review", "/services/problem-first-read");
 	await expectRedirect("/services/ai-workflow-architecture", "/services/system-architecture");
 	await expectRedirect("/services/search-discovery-systems", "/services/system-architecture");
+	await expectRedirect("/case-studies/farm-fun-village-organic", "/case-studies/trust-under-constraints");
+	await expectRedirect("/th/case-studies/farm-fun-village-organic", "/th/case-studies/trust-under-constraints");
 	await expectRedirect("/advisory/strategic-systems", "/advisory/strategic-decisions");
 	await expectRedirect("/th/services/search-discovery-systems", "/th/services/system-architecture");
 	await expectRedirect("/contact", "/apply");

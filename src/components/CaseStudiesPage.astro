@@ -13,7 +13,11 @@ interface Props {
 const { lang = "en", caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
-const sortedCases = caseStudies.toSorted(byOrder);
+const sortedCases = caseStudies.toSorted((a, b) => {
+	if (a.id === "trust-under-constraints") return -1;
+	if (b.id === "trust-under-constraints") return 1;
+	return byOrder(a, b);
+});
 const hrefFor = (item: any) => caseStudyHref(item, lang);
 const proofFrame = isThai
 	? [
@@ -64,15 +68,15 @@ const structuredData = {
 
 <Base
 	lang={lang}
-	title={isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence"}
-	description={isThai ? "บริบทงานและ artifact ที่เปิดให้ตรวจวิธีอ่านปัญหา โดยไม่อ้างว่าเป็น case study ของลูกค้า SE Ocean" : "Practice contexts and artifacts that make the reading discipline visible, without presenting them as SE Ocean client case studies."}
+	title={isThai ? "กรณีจริงและหลักฐานของวิธีทำงาน" : "Real Cases and Practice Evidence"}
+	description={isThai ? "กรณีธุรกิจจริงของผู้ก่อตั้งและหลักฐานที่เปิดให้ตรวจได้ว่า วิธีมองข้อจำกัดเปลี่ยนการตัดสินใจ ระบบ และผลลัพธ์อย่างไร" : "Real founder-built business cases and inspectable evidence showing how judgment changed a decision, a system, and an outcome."}
 	structuredData={structuredData}
 >
 	<PageHero
-		eyebrow={isThai ? "สิ่งที่เปิดให้ตรวจได้ตอนนี้" : "What can be examined now"}
-		title={isThai ? "ก่อนมี client case study นี่คือหลักฐานของวิธีมองและขอบเขตของงาน" : "Before client case studies, this is the evidence of how the work is read and bounded."}
-		lede={isThai ? "SE Ocean ยังไม่ใช้ชื่อองค์กรหรือผลลัพธ์ของลูกค้าเพื่อยืมความน่าเชื่อถือ หน้านี้จึงแยกบริบทการทำงานของผู้ก่อตั้งออกจาก method artifacts และบอกตรง ๆ ว่าแต่ละตัวอย่างพิสูจน์อะไรไม่ได้" : "SE Ocean does not borrow credibility from client names or outcomes. This page separates the founder's practice contexts from method artifacts and states plainly what each example cannot prove."}
-		kicker={isThai ? "Founder practice context · method artifact · evidence boundary" : "Founder practice context · method artifact · evidence boundary"}
+		eyebrow={isThai ? "ผลงานจริงก่อนคำอธิบายเรื่องบริการ" : "Real work before service claims"}
+		title={isThai ? "ดูสิ่งที่เคยเกิดขึ้นจริง แล้วค่อยตัดสินใจว่าจะเชื่อในสายตาและวิธีคิดนี้หรือไม่" : "See what happened in real work. Then decide whether you trust this way of seeing and deciding."}
+		lede={isThai ? "Farm Fun Village Organic คือ Origin Seed 01—หนึ่งในสองเมล็ดตั้งต้นสำคัญของ SE Ocean ที่ปาริศเข้าไปช่วยธุรกิจจริง ทั้งวิเคราะห์ข้อจำกัด ให้คำแนะนำ วาง execution และพาการตัดสินใจผ่านแรงกดดันจนเกิดความเป็นไปได้ โดยไม่เพิ่มความเสี่ยงหรือต้นทุนเกินจำเป็น ส่วน Seed 02 จะเปิดเผยเมื่อข้อมูลพร้อม" : "Farm Fun Village Organic is Origin Seed 01—one of two founding seeds of SE Ocean. Parit entered a real business context to diagnose constraints, recommend actions, shape execution, and carry high-pressure decisions into a viable outcome without adding avoidable risk or cost. Seed 02 will be published when its evidence is ready."}
+		kicker={isThai ? "กรณีจริง · วิธีตัดสินใจ · ผลลัพธ์ · ขอบเขตหลักฐาน" : "Real case · decision logic · outcome · evidence boundary"}
 		tone="dark"
 		showField
 	/>
@@ -92,21 +96,22 @@ const structuredData = {
 		<div class="container">
 			<SectionHeader
 				eyebrow={isThai ? "Founder practice contexts" : "Founder practice contexts"}
-				title={isThai ? "บริบทงานก่อน SE Ocean ที่หล่อหลอมวิธีอ่าน ไม่ใช่รายชื่อ client case study" : "Pre-SE Ocean practice contexts that shaped the reading—not a list of client case studies."}
+				title={isThai ? "กรณีจริงที่หล่อหลอมวิธีมองและตัดสินใจของ SE Ocean" : "Real contexts that shaped how SE Ocean sees and decides."}
 			/>
 			<div class="case-grid">
 				{sortedCases.map((item) => (
 					<article class="case-card">
-						<p class="case-card__eyebrow">{isThai ? "Practice context" : "Practice context"}</p>
+						<p class="case-card__eyebrow">{item.data.origin_seed ? `Origin Seed ${item.data.origin_seed} · ${isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention"}` : (item.data.client_display_name ? (isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention") : (isThai ? "บริบทการทำงานของผู้ก่อตั้ง" : "Founder practice context"))}</p>
 						<h2 {...item.edit?.title}><a href={hrefFor(item)}>{item.data.title}</a></h2>
 						<p {...item.edit?.one_line_summary}>{item.data.one_line_summary || item.data.context}</p>
+						{item.data.outcome_evidence && <p class="case-card__outcome" {...item.edit?.outcome_evidence}><span>{isThai ? "ผลลัพธ์จริง" : "Real outcome"}</span>{item.data.outcome_evidence}</p>}
 						<div class="case-card__sections">
 							{item.data.misread_pattern && <Card eyebrow={isThai ? "สิ่งที่อ่านผิดได้" : "What could be misread"} title={item.data.misread_pattern} titleAttrs={item.edit?.misread_pattern} tone="evidence" />}
 							{item.data.decision_risk && <Card eyebrow={isThai ? "ความเสี่ยงหากอ่านผิด" : "Decision risk if misread"} title={item.data.decision_risk} titleAttrs={item.edit?.decision_risk} tone="evidence" />}
 							{item.data.shared_reality_created && <Card eyebrow={isThai ? "สิ่งที่กรอบนี้ทำให้เห็น" : "What this lens made visible"} title={item.data.shared_reality_created} titleAttrs={item.edit?.shared_reality_created} tone="evidence" />}
 							{item.data.decision_improved && <Card eyebrow={isThai ? "สิ่งที่การตัดสินใจถือได้" : "What the decision could hold"} title={item.data.decision_improved} titleAttrs={item.edit?.decision_improved} tone="evidence" />}
 						</div>
-						<a class="case-card__link" href={hrefFor(item)}>{isThai ? "ดูขอบเขตของบริบทนี้" : "Review this context boundary"} →</a>
+						<a class="case-card__link" href={hrefFor(item)}>{item.data.client_display_name ? (isThai ? "อ่านกรณีเต็มและผลลัพธ์" : "Read the full case and outcome") : (isThai ? "ดูขอบเขตของบริบทนี้" : "Review this context boundary")} →</a>
 						{item.data.boundaries && (
 							<BoundaryNote title={isThai ? "Evidence boundary" : "Evidence boundary"} body={item.data.boundaries} />
 						)}
@@ -204,6 +209,24 @@ const structuredData = {
 		max-width: 56rem;
 		color: var(--ink-2);
 		line-height: 1.75;
+	}
+
+	.case-card__outcome {
+		grid-column: 1 / -1;
+		border-block: 1px solid var(--line-strong);
+		padding-block: 1rem;
+		color: var(--ink-1) !important;
+		font-family: var(--font-heading);
+		font-size: clamp(1.05rem, 2vw, 1.3rem);
+	}
+
+	.case-card__outcome span {
+		display: block;
+		margin-bottom: .45rem;
+		color: var(--accent-amber-readable);
+		font-family: var(--font-mono);
+		font-size: .68rem;
+		text-transform: uppercase;
 	}
 
 	.case-card__link {

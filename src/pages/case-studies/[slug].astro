@@ -5,6 +5,7 @@ import { byOrder, isPublicContent } from "../../lib/cms-content";
 
 const lang = "en";
 const slug = Astro.params.slug;
+if (slug === "farm-fun-village-organic") return Astro.redirect("/case-studies/trust-under-constraints", 301);
 const { entries: rawCases, cacheHint } = await getEmDashCollection("case_studies", {
 	status: "published",
 	limit: 100,

@@ -16,13 +16,39 @@ SE Ocean is an early-stage, single-authority practice. The public site must make
 
 ## Current route behaviour
 
-`/case-studies` and `/th/case-studies` are retained as legacy/discoverable routes, but their public identity is **Practice Evidence / หลักฐานของวิธีทำงาน**. The page states that it is not a library of SE Ocean client case studies. It separates founder practice contexts, method artifacts, and evidence boundaries.
+`/case-studies` and `/th/case-studies` are retained as stable routes, but their public identity is now **Real Cases and Practice Evidence / กรณีจริงและหลักฐานของวิธีทำงาน**. A named founder-built business case may lead the page when the founder owns the disclosure authority. The page must still distinguish that evidence from SE Ocean client work, method artifacts, and permissioned client evidence.
 
 Individual context routes retain the stable `/case-studies/[slug]` path but use **Founder practice context / บริบทการทำงานของผู้ก่อตั้ง** in public copy, breadcrumbs, metadata, and structured data. They must not use `Proof of Judgment`, `SE Ocean contribution`, or a client-case implication until the record is genuine permissioned client evidence.
 
 ## Current founder practice contexts
 
-`/case-studies/trust-under-constraints` and `/th/case-studies/trust-under-constraints` are intentionally anonymized founder contexts. They show a transferable way of reading constrained visibility: identify what cannot responsibly be claimed or controlled, establish a bounded verification layer around what can be controlled, and create a value proposition that does not depend on unsupported claims. The public record must withhold identifying people, organisations, supply-chain details, product/category details, regulatory assertions, costs, and commercial outcomes.
+`/case-studies/trust-under-constraints` and `/th/case-studies/trust-under-constraints` are the named **Farm Fun Village Organic** founder-built business case. The founder has authorized disclosure of the brand, product category, operating logic, and founder-reported twofold profit result. The narrative must preserve the actual causal sequence: the work did not begin with an intention to create a premium brand. It began by asking how the business could remain viable when it could not compete on cost. A higher margin became necessary; the verification and trust system supplied a defensible reason for that margin; premium positioning emerged as the output of the operating logic.
+
+The case must state that the commercial result is founder-reported and not independently audited. It must continue to withhold other people and organisations, supplier identity, relationship details, and sensitive upstream operations.
+
+## Origin Seed architecture
+
+Farm Fun Village Organic is **Origin Seed 01**: one of two currently identified founding cases that reveal why SE Ocean exists and how its judgment works. It must be framed as a real business context Parit entered to help—not as an ongoing founder-owned business. The evidence is the intervention: diagnosing constraints, reframing the business problem, recommending action, shaping the execution plan, and holding consequential decisions through pressure and risk until a viable system operated. Origin Seed 02 remains unpublished until the founder supplies and approves its evidence. The system may later expand to Seed 03–04, but numbering must reflect genuine methodological origin rather than a marketing series.
+
+Each Origin Seed must show five things:
+
+1. the human and business reality without assigning blame;
+2. the structural and strategic constraints that cannot simply be removed;
+3. the decision logic separating what must stay, what can change, and what can be newly created;
+4. how the intervention avoids unnecessary risk, cost, or organizational disruption; and
+5. the evidence status of the resulting impact.
+
+Origin Seeds are the bridge between personal authority and the SE Ocean practice. They demonstrate that responsible judgment can understand people, economics, operating constraints, and system structure at the same time—without taking decision authority away from the client.
+
+## Discoverability rule
+
+Real founder-built evidence must not be hidden behind a footer-only path. Farm Fun Village Organic has three deliberate entry points:
+
+1. a direct proof strip immediately below the homepage hero;
+2. the first link under the primary `Real cases and judgment / กรณีจริงและวิธีคิด` navigation group; and
+3. the leading record on the Real Cases and Practice Evidence page.
+
+The homepage may show the named outcome before the service catalogue, because first-time buyers need a concrete reason to trust the judgment before evaluating what they can commission.
 
 ## About page rule
 

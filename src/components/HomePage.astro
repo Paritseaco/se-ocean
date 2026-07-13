@@ -17,7 +17,8 @@ interface Props {
 const { lang = "en", caseStudies = [], articles = [] } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
-const evidenceCard = caseStudies.toSorted(byOrder)[0];
+const evidenceCard = caseStudies.find((item) => item.id === "trust-under-constraints") || caseStudies.toSorted(byOrder)[0];
+const evidenceHref = `${prefix}/case-studies/${evidenceCard?.id || "trust-under-constraints"}`;
 const latestThinking = articles.slice(0, 3);
 const judgmentExample = problemLanguagePatterns.find((pattern) => pattern.slug === "different-explanations-same-problem")!;
 const managed = await getManagedPageCopy("/", lang);
@@ -42,7 +43,10 @@ const pageDescription = th
 				<p class="eyebrow">{managedHero?.eyebrow || `SE Ocean · ${th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start with what is actually happening"}`}</p>
 				<h1>{managedHero?.title || (th ? "งานยังเดินอยู่ แต่คุณรู้ว่ามันไม่ควรเดินต่อแบบเดิม" : "The work is still moving. You know it cannot keep moving like this.")}</h1>
 				<p class="felt-hero__lede">{managedHero?.body || (th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology.")}</p>
-				<a class="hero-path" href="#recognition">{th ? "ดูว่าปัญหาของคุณใกล้กับรูปแบบไหน" : "Find the pattern closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
+				<div class="hero-actions">
+					<a class="hero-path" href="#recognition">{th ? "ดูว่าปัญหาของคุณใกล้กับรูปแบบไหน" : "Find the pattern closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
+					{evidenceCard && <a class="hero-proof" href={evidenceHref}>{th ? "ดู Origin Seed 01 · กรณีที่เข้าไปช่วยธุรกิจจริง" : "See Origin Seed 01 · real business intervention"}<span aria-hidden="true">↗</span></a>}
+				</div>
 			</div>
 			<aside class="felt-hero__aside">
 				<p>{managedContainment?.eyebrow || (th ? "ปัญหาที่เราเข้าไปช่วย" : "The problem we help with")}</p>
@@ -51,6 +55,19 @@ const pageDescription = th
 			</aside>
 		</div>
 	</section>
+
+	{evidenceCard && (
+		<section class="case-signal" aria-label={th ? "กรณีธุรกิจจริง" : "Real business case"}>
+			<a class="container case-signal__grid" href={evidenceHref}>
+				<div>
+					<span>{th ? "Origin Seed 01 · กรณีที่เข้าไปช่วยธุรกิจจริง" : "Origin Seed 01 · Real business intervention"}</span>
+					<strong>Farm Fun Village Organic</strong>
+				</div>
+				<p>{th ? "เมื่อควบคุมต้นน้ำและต้นทุนไม่ได้ วิธีคิดที่ถูกต้องยังสร้างกติกาใหม่ ความไว้วางใจ และกำไรเท่าตัวได้" : "When upstream conditions and cost could not be controlled, a different decision logic created new rules, trust, and a twofold profit result."}</p>
+				<b>{th ? "อ่านกรณีเต็ม" : "Read the full case"} ↗</b>
+			</a>
+		</section>
+	)}
 
 	<section id="recognition" class="recognition-stream section">
 		<div class="container recognition-stream__grid">
@@ -76,6 +93,7 @@ const pageDescription = th
 			<div class="containment__notes">
 				<p>{th ? "เราจะไม่ยัดเยียดคำตอบ ไม่ตัดสินแทน และไม่เอาอำนาจการตัดสินใจไปจากคนที่ต้องรับผลจริง" : "We do not impose an answer, decide on the client's behalf, or take authority away from the people who carry the consequence."}</p>
 				<p>{th ? "เราช่วยแยกสิ่งที่เกิดขึ้นจริงออกจากการตีความ ทำให้เห็นทางเลือกและผลที่ตามมา เพื่อให้คุณตัดสินใจได้ดีขึ้น" : "We separate what happened from interpretation, make options and consequences visible, and help you decide with better judgment."}</p>
+				<p>{th ? "ทางออกที่ดีต้องแก้ปัญหาหรือสร้างคุณค่าใหม่ โดยไม่เพิ่มความเสี่ยง ต้นทุน หรือภาระให้ธุรกิจเกินกว่าที่จำเป็น" : "A responsible solution should solve the problem or create new value without adding avoidable risk, cost, or operating burden."}</p>
 			</div>
 		</div>
 	</section>
@@ -135,11 +153,11 @@ const pageDescription = th
 	<section class="evidence section">
 		<div class="container evidence__grid">
 			<div>
-				<p class="eyebrow">{th ? "หลักฐานที่ไม่กล่าวอ้างเกินจริง" : "Evidence without inflated claims"}</p>
-				<h2>{th ? "หลักฐานสำคัญเมื่อมันแสดงว่าการมองเห็นและการตัดสินใจเปลี่ยนไปอย่างไร" : "Evidence matters when it shows how the reading and the decision changed."}</h2>
-				<p>{th ? "เราแยกสิ่งที่สังเกต หลักฐาน การตีความ รายงานจากลูกค้า และผลลัพธ์ที่ยืนยันได้ออกจากกัน" : "We separate observation, evidence, interpretation, client report, and verified outcome."}</p>
-				{evidenceCard ? <blockquote><strong>{evidenceCard.data.title}</strong><span>{evidenceCard.data.decision_improved}</span></blockquote> : <blockquote><strong>{th ? "หลักฐานไม่จำเป็นต้องเป็นตัวเลขใหญ่" : "Evidence does not need to be a large number."}</strong><span>{th ? "บางครั้งหลักฐานสำคัญคือองค์กรหยุดการเปลี่ยนที่ยังไม่มีเหตุผลรองรับ" : "Sometimes the material result is that an organization stops a change that evidence does not support."}</span></blockquote>}
-				<a href={`${prefix}/case-studies`}>{th ? "ดูหลักฐานของงาน" : "Review work evidence"} →</a>
+				<p class="eyebrow">{th ? "จากวิธีคิดสู่ผลลัพธ์จริง" : "From judgment to a real outcome"}</p>
+				<h2>{th ? "สิ่งที่เปลี่ยนผลลัพธ์ไม่ใช่การรู้เรื่องพริกมากกว่า แต่คือการเห็นว่าควรแก้สมการธุรกิจตรงไหน" : "The outcome did not change through deeper chili expertise. It changed by seeing which business equation had to be solved."}</h2>
+				<p>{th ? "Farm Fun Village Organic ไม่ได้เริ่มจากความตั้งใจจะทำพริกพรีเมียม แต่เริ่มจากคำถามว่า ธุรกิจจะเดินต่ออย่างไรเมื่อควบคุมต้นน้ำไม่ได้และสู้ต้นทุนไม่ได้ คำตอบคือ Margin ต้องสูงขึ้น—แต่ต้องสูงขึ้นจากคุณค่าที่ลูกค้าเชื่อและตรวจได้ จึงเกิดชั้นการคัด ตรวจยืนยัน บรรจุ และสื่อสารใหม่ในส่วนที่ควบคุมได้" : "Farm Fun Village Organic did not begin with an ambition to make premium dried chili. It began with a question: how can the business continue when upstream conditions and cost cannot be controlled? Margin had to increase—but it had to be earned through value customers could trust and verify. That logic produced a new selection, verification, packaging, and communication layer."}</p>
+				{evidenceCard && <blockquote><strong>{evidenceCard.data.title}</strong><span>{evidenceCard.data.outcome_evidence || evidenceCard.data.decision_improved}</span></blockquote>}
+				<a href={evidenceHref}>{th ? "อ่านเรื่องเต็มและวิธีตัดสินใจ" : "Read the full case and decision logic"} →</a>
 			</div>
 			<aside class="practice-note">
 				<Image src={founderPortrait} alt={th ? "ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean" : "Parit Ritchai, founder of SE Ocean"} widths={[240, 360]} sizes="144px" format="webp" loading="lazy" />
@@ -190,11 +208,20 @@ const pageDescription = th
 	.felt-hero__grid { position: relative; display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.28fr) minmax(18rem, .72fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(4rem, 7vw, 6rem); }
 	.felt-hero h1 { max-width: 20ch; color: var(--ink-1); font-size: clamp(2.7rem, 4.5vw, 4rem); line-height: 1.06; text-wrap: balance; }
 	.felt-hero__lede { max-width: 44rem; margin-top: 1.6rem; color: var(--ink-2); font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.75; }
-	.hero-path { display: inline-flex; gap: .8rem; align-items: center; margin-top: 1.8rem; border-bottom: 1px solid var(--accent-indigo); color: var(--accent-indigo-deep); padding-bottom: .2rem; font-size: .88rem; font-weight: 600; text-decoration: none; }
-	.hero-path span { color: var(--accent-amber); }
+	.hero-actions { display: flex; flex-wrap: wrap; gap: .85rem 1.4rem; margin-top: 1.8rem; }
+	.hero-path, .hero-proof { display: inline-flex; gap: .8rem; align-items: center; border-bottom: 1px solid var(--accent-indigo); color: var(--accent-indigo-deep); padding-bottom: .2rem; font-size: .82rem; font-weight: 600; text-decoration: none; }
+	.hero-path span, .hero-proof span { color: var(--accent-amber); }
 	.felt-hero__aside { align-self: center; border-top: 2px solid var(--accent-indigo-deep); background: color-mix(in srgb, var(--paper-2) 82%, transparent); padding: 1.35rem; }
 	.felt-hero__aside > p, .felt-hero__aside small { color: var(--ink-3); font-size: .72rem; line-height: 1.6; }
 	.felt-hero__aside blockquote { margin: 1.15rem 0; color: var(--ink-1); font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.45; }
+	.case-signal { border-bottom: 1px solid var(--line); background: var(--ink-1); color: var(--paper-pure); }
+	.case-signal__grid { display: grid; grid-template-columns: minmax(13rem, .55fr) minmax(0, 1.2fr) auto; gap: clamp(1.25rem, 4vw, 3rem); align-items: center; padding-block: 1.3rem; color: inherit; text-decoration: none; }
+	.case-signal__grid > div { display: grid; gap: .28rem; }
+	.case-signal span { color: color-mix(in srgb, var(--paper-pure) 66%, transparent); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.case-signal strong { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 500; }
+	.case-signal p { margin: 0; color: color-mix(in srgb, var(--paper-pure) 82%, transparent); line-height: 1.65; }
+	.case-signal b { color: var(--paper-pure); font-size: .78rem; font-weight: 500; white-space: nowrap; }
+	.case-signal__grid:hover b { text-decoration: underline; text-underline-offset: .2em; }
 	.recognition-stream { padding-block: clamp(4.5rem, 8vw, 7rem); }
 	.recognition-stream__grid, .containment__grid, .judgment__grid, .orientation__grid, .evidence__grid, .invitation__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(3rem, 9vw, 8rem); align-items: start; }
 	.recognition-stream h2, .containment h2, .judgment h2, .orientation h2, .evidence h2, .commercial h2, .thinking h2, .invitation h2 { font-size: clamp(1.9rem, 3.2vw, 3.05rem); line-height: 1.14; text-wrap: balance; }
@@ -264,6 +291,8 @@ const pageDescription = th
 		.felt-hero__grid, .recognition-stream__grid, .containment__grid, .judgment__grid, .orientation__grid, .evidence__grid, .invitation__grid, .editorial-head { grid-template-columns: 1fr; }
 		.felt-hero__grid { align-items: end; }
 		.felt-hero__aside { max-width: 34rem; }
+		.case-signal__grid { grid-template-columns: 1fr auto; }
+		.case-signal__grid > p { grid-column: 1 / -1; grid-row: 2; }
 		.editorial-head h2, .editorial-head > p:last-child, .editorial-head .eyebrow { grid-column: 1; }
 		.editorial-head h2 { margin-top: 0; }
 		.judgment__columns, .thinking__grid { grid-template-columns: 1fr; }
@@ -274,6 +303,8 @@ const pageDescription = th
 		.felt-hero { min-height: auto; }
 		.felt-hero__grid { padding-block: 4.5rem; }
 		.felt-hero h1 { font-size: clamp(2.5rem, 11vw, 3.35rem); }
+		.case-signal__grid { grid-template-columns: 1fr; }
+		.case-signal__grid > p, .case-signal__grid > b { grid-column: 1; }
 		.problem-index > a, .commercial__path > a { grid-template-columns: 2rem 1fr; }
 		.problem-index b, .commercial__path b { display: none; }
 		.practice-note { grid-template-columns: 1fr; }
