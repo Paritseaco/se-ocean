@@ -1,6 +1,7 @@
 ---
 import { getEmDashCollection } from "emdash";
 import CaseStudyDetailPage from "../../components/CaseStudyDetailPage.astro";
+import OriginStoryDetailPage from "../../components/OriginStoryDetailPage.astro";
 import { byOrder, isPublicContent } from "../../lib/cms-content";
 
 const lang = "en";
@@ -16,5 +17,8 @@ const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toS
 const allCases = rawCases.filter((entry) => entry.data?.visibility !== "private").toSorted(byOrder);
 const caseStudy = caseStudies.find((entry) => entry.id === slug);
 if (!caseStudy) return Astro.redirect("/case-studies", 302);
+const isOriginStory = caseStudy.id === "trust-under-constraints";
 ---
-<CaseStudyDetailPage lang={lang} caseStudy={caseStudy} caseStudies={caseStudies} allCaseStudies={allCases} />
+{isOriginStory
+	? <OriginStoryDetailPage lang={lang} caseStudy={caseStudy} allCaseStudies={allCases} />
+	: <CaseStudyDetailPage lang={lang} caseStudy={caseStudy} caseStudies={caseStudies} allCaseStudies={allCases} />}

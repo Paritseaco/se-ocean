@@ -18,13 +18,15 @@ SE Ocean is an early-stage, single-authority practice. The public site must make
 
 `/case-studies` and `/th/case-studies` are retained as stable routes, but their public identity is now **Real Cases and Practice Evidence / กรณีจริงและหลักฐานของวิธีทำงาน**. A named founder-built business case may lead the page when the founder owns the disclosure authority. The page must still distinguish that evidence from SE Ocean client work, method artifacts, and permissioned client evidence.
 
-Individual context routes retain the stable `/case-studies/[slug]` path but use **Founder practice context / บริบทการทำงานของผู้ก่อตั้ง** in public copy, breadcrumbs, metadata, and structured data. They must not use `Proof of Judgment`, `SE Ocean contribution`, or a client-case implication until the record is genuine permissioned client evidence.
+Individual context routes retain the stable `/case-studies/[slug]` path. Generic records use **Founder practice context / บริบทการทำงานของผู้ก่อตั้ง**. An approved Origin Seed may instead use plain, accurate language such as **a real business intervention before SE Ocean / กรณีที่เข้าไปช่วยธุรกิจจริง ก่อนเกิด SE Ocean**. Neither form may imply a current SE Ocean client relationship, continuing ownership, or transferable outcome guarantee.
 
 ## Current founder practice contexts
 
 `/case-studies/trust-under-constraints` and `/th/case-studies/trust-under-constraints` are the named **Farm Fun Village Organic** founder-built business case. The founder has authorized disclosure of the brand, product category, operating logic, and founder-reported twofold profit result. The narrative must preserve the actual causal sequence: the work did not begin with an intention to create a premium brand. It began by asking how the business could remain viable when it could not compete on cost. A higher margin became necessary; the verification and trust system supplied a defensible reason for that margin; premium positioning emerged as the output of the operating logic.
 
-The case must state that the commercial result is founder-reported and not independently audited. It must continue to withhold other people and organisations, supplier identity, relationship details, and sensitive upstream operations. It may explain the customer-facing trust logic: once a product is ground, buyers cannot independently inspect the material or recover upstream information before purchase. The page may describe independent testing of actual material, including aflatoxin screening relevant to the product, only as evidence for a careful claim inside the brand-controlled layer—not as full upstream control, a universal safety guarantee, or a claim about future production.
+The case must state concisely that the commercial result is founder-reported and not independently audited. It must continue to withhold other people and organisations, supplier identity, relationship details, and sensitive upstream operations. It may explain the customer-facing trust logic: once a product is ground, buyers cannot independently inspect the material or recover upstream information before purchase. The page may describe independent testing of actual material, including aflatoxin screening relevant to the product, only as evidence for a careful claim inside the brand-controlled layer—not as full upstream control, a universal safety guarantee, or a claim about future production.
+
+These disclosure rules are internal publishing governance. `boundaries` and `what_not_to_claim` remain editable CMS controls and review inputs, but must not be rendered as a customer-facing legal panel on an Origin Seed. The public story should communicate restraint through precise claims, careful omissions, and one proportionate evidence-status note near the relevant outcome. If a limitation materially changes how a buyer would interpret the result, state it in natural narrative language at that point instead of exposing an internal prohibition list.
 
 ## Origin Seed architecture
 
@@ -59,10 +61,10 @@ The `/case-studies` index is an **Origin Stories of Judgment** experience, not a
 3. the contrast between what others saw and what the founder saw;
 4. the intervention, turning point, and bounded outcome;
 5. why the judgment transfers beyond the original industry;
-6. evidence boundaries; and only then
+6. a concise evidence-status note where it changes interpretation; and only then
 7. quieter access to other practice contexts.
 
-The page should preserve emotional recognition alongside analytical credibility. Cards, taxonomies, and artifact labels must not flatten a difficult human situation into a practical catalogue.
+The page should preserve emotional recognition alongside analytical credibility. Cards, taxonomies, internal disclosure rules, and artifact labels must not flatten a difficult human situation into a practical catalogue.
 
 ## Transferable-capability evidence
 
