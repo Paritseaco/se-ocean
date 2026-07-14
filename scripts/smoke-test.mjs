@@ -92,8 +92,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["The work is still moving", "Origin Seed 01", "Farm Fun Village Organic", "Read the full story and decision logic", "You do not need the right diagnosis", "Primary starting point", "Problem First Read", "Share what is happening"]],
-		["/th", ["งานยังเดินอยู่", "Origin Seed 01", "Farm Fun Village Organic", "อ่านเรื่องเต็มและวิธีตัดสินใจ", "ไม่ต้องรู้ชื่อปัญหา", "จุดเริ่มหลัก", "Problem First Read", "เล่าสิ่งที่กำลังเกิดขึ้น"]],
+		["/", ["The work is still moving", "Origin Seed 01", "Farm Fun Village Organic", "Read the full story", "The question that changed the value", "You do not need the right diagnosis", "Primary starting point", "Problem First Read", "Share what is happening"]],
+		["/th", ["งานยังเดินอยู่", "Origin Seed 01", "Farm Fun Village Organic", "อ่านเรื่องเต็ม", "คำถามที่เปลี่ยนคุณค่าของสินค้า", "ไม่ต้องรู้ชื่อปัญหา", "จุดเริ่มหลัก", "Problem First Read", "เล่าสิ่งที่กำลังเกิดขึ้น"]],
 		["/problems", ["Everyone sees the problem", "Eight recurring realities", "Work moves. Decisions do not."]],
 		["/th/problems", ["ทุกคนเห็นว่ามีปัญหา", "แปดความจริงที่พบบ่อย", "งานเดิน แต่การตัดสินใจไม่เดิน"]],
 		["/problems/decisions-do-not-move", ["Work moves. Decisions do not.", "What this does not yet prove", "Evidence worth checking", "This is the work you can actually commission"]],

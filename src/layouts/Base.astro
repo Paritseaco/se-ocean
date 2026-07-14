@@ -25,6 +25,12 @@ interface Props {
 	title?: string;
 	description?: string;
 	image?: string;
+	imageAlt?: string;
+	imageWidth?: number;
+	imageHeight?: number;
+	socialTitle?: string;
+	socialDescription?: string;
+	ogType?: "website" | "article";
 	structuredData?: Record<string, any> | Record<string, any>[];
 	lang?: SiteLang;
 	robots?: string;
@@ -36,6 +42,12 @@ const {
 	title,
 	description,
 	image,
+	imageAlt,
+	imageWidth,
+	imageHeight,
+	socialTitle,
+	socialDescription,
+	ogType = "website",
 	structuredData,
 	lang = inferLangFromPath(pathname),
 	robots,
@@ -47,23 +59,27 @@ const siteTitle = SITE_NAME;
 const resolvedTitle = title || seoPage?.title;
 const fullTitle = resolvedTitle ? (resolvedTitle.includes(siteTitle) ? resolvedTitle : `${resolvedTitle} — ${SITE_NAME}`) : SITE_NAME;
 const metaDescription = description || seoPage?.description || (isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN);
+const resolvedSocialTitle = socialTitle || fullTitle;
+const resolvedSocialDescription = socialDescription || metaDescription;
 const canonicalUrl = absoluteUrl(pathname);
 const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
 const usesDefaultSocialImage = !image || image === SITE_SOCIAL_IMAGE_PATH || socialImageUrl.endsWith(SITE_SOCIAL_IMAGE_PATH);
-const socialImageAlt = usesDefaultSocialImage ? SITE_SOCIAL_IMAGE_ALT : fullTitle;
+const socialImageAlt = imageAlt || (usesDefaultSocialImage ? SITE_SOCIAL_IMAGE_ALT : resolvedSocialTitle);
+const socialImageWidth = imageWidth || (usesDefaultSocialImage ? 1200 : undefined);
+const socialImageHeight = imageHeight || (usesDefaultSocialImage ? 630 : undefined);
 const robotsMeta = robots || "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 const alternatePath = languageAlternatePath === undefined ? (seoPage?.alternate || altLangPath(lang, pathname)) : languageAlternatePath;
 
 const pageCtx = createPublicPageContext({
 	Astro,
 	kind: "custom",
-	pageType: "website",
+	pageType: ogType,
 	title: fullTitle,
 	pageTitle: fullTitle,
 	description: metaDescription,
 	canonical: canonicalUrl,
 	image: socialImageUrl,
-	seo: { ogTitle: fullTitle, ogDescription: metaDescription, ogImage: socialImageUrl, robots: robotsMeta },
+	seo: { ogTitle: resolvedSocialTitle, ogDescription: resolvedSocialDescription, ogImage: socialImageUrl, robots: robotsMeta },
 });
 
 const pageSchema = {
@@ -214,18 +230,20 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:locale" content={isThai ? "th_TH" : "en_US"} />
 		<meta property="og:site_name" content={siteTitle} />
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content={fullTitle} />
-		<meta property="og:description" content={metaDescription} />
+		<meta property="og:type" content={ogType} />
+		<meta property="og:title" content={resolvedSocialTitle} />
+		<meta property="og:description" content={resolvedSocialDescription} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={socialImageUrl} />
+		<meta property="og:image:secure_url" content={socialImageUrl} />
 		{usesDefaultSocialImage && <meta property="og:image:type" content="image/png" />}
-		{usesDefaultSocialImage && <meta property="og:image:width" content="1200" />}
-		{usesDefaultSocialImage && <meta property="og:image:height" content="630" />}
+		{socialImageWidth && <meta property="og:image:width" content={String(socialImageWidth)} />}
+		{socialImageHeight && <meta property="og:image:height" content={String(socialImageHeight)} />}
 		<meta property="og:image:alt" content={socialImageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:title" content={fullTitle} />
-		<meta name="twitter:description" content={metaDescription} />
+		<meta name="twitter:url" content={canonicalUrl} />
+		<meta name="twitter:title" content={resolvedSocialTitle} />
+		<meta name="twitter:description" content={resolvedSocialDescription} />
 		<meta name="twitter:image" content={socialImageUrl} />
 		<meta name="twitter:image:alt" content={socialImageAlt} />
 		<link rel="alternate" hreflang={lang} href={canonicalUrl} />
@@ -336,7 +354,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	p { margin: 0; }
 	.container { width: min(calc(100% - 4rem), 76rem); margin-inline: auto; }
 	.section { padding: clamp(3.75rem, 6vw, 5.75rem) 0; }
-	.body-shell .eyebrow { margin: 0 0 1rem; color: var(--accent-indigo-deep); font-family: var(--font-body); font-size: .78rem; font-weight: 600; letter-spacing: .025em; text-transform: none; }
+	.body-shell .eyebrow { margin: 0 0 1rem; color: var(--accent-amber-readable); font-family: var(--font-body); font-size: .84rem; font-weight: 600; letter-spacing: .015em; text-transform: none; }
 	.btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid var(--ink-1); border-radius: 2px; padding: .78rem 1.2rem; font-size: .95rem; font-weight: 500; text-decoration: none; transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base); }
 	.btn:hover { transform: translateY(-2px); }
 	.btn:focus-visible, .nav-link:focus-visible, .lang-switch:focus-visible, .nav-cta:focus-visible, .site-logo:focus-visible, .footer-group a:focus-visible, .footer-apply:focus-visible, .nav-menu summary:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 3px; }
@@ -369,7 +387,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	.nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; flex-direction: column; gap: 4px; }
 	.nav-toggle:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
 	.nav-toggle span:not(.sr-only) { width: 20px; height: 1px; background: currentColor; }
-	.site-footer { border-top: 1px solid var(--line-on-dark); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.site-footer { border-top: 3px solid var(--accent-amber); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
 	.footer-grid { display: grid; grid-template-columns: minmax(15rem, 1.35fr) repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
 	.footer-brand { display: grid; align-content: start; gap: 1rem; max-width: 21rem; }
 	.footer-brand p { color: var(--ink-on-dark-soft); font-size: .9rem; }

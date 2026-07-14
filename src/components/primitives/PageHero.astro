@@ -46,9 +46,9 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark {
-		border-bottom-color: var(--line);
-		background: var(--paper-3);
-		color: var(--ink-1);
+		border-bottom-color: var(--line-on-dark);
+		background: var(--paper-dark);
+		color: var(--paper-pure);
 	}
 
 	:global(.page-hero__field) {
@@ -87,7 +87,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark .eyebrow {
-		color: var(--accent-indigo-deep);
+		color: var(--accent-amber-on-dark);
 	}
 
 	.page-hero__lede {
@@ -99,7 +99,7 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark .page-hero__lede {
-		color: var(--ink-2);
+		color: var(--ink-on-dark-soft);
 	}
 
 	aside {
@@ -112,7 +112,12 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	}
 
 	.page-hero--dark aside {
-		color: var(--ink-2);
+		color: var(--ink-on-dark-soft);
+	}
+
+	.page-hero--dark .page-hero__links a {
+		border-color: color-mix(in srgb, var(--paper-pure) 38%, transparent);
+		color: var(--paper-pure);
 	}
 
 	.page-hero__links {

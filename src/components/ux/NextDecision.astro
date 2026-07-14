@@ -15,7 +15,7 @@ const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } 
 
 <aside class="next-decision" aria-labelledby="next-decision-title">
 	<div>
-		<p class="next-decision__eyebrow">Next decision</p>
+		<p class="next-decision__eyebrow"><span aria-hidden="true"></span>Next decision</p>
 		<h2 id="next-decision-title">{title}</h2>
 		{body && <p>{body}</p>}
 	</div>
@@ -30,29 +30,48 @@ const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } 
 <style>
 	.next-decision {
 		display: grid;
-		gap: 1rem;
-		border: 1px solid var(--line-strong);
-		border-radius: var(--radius-xl);
-		background: var(--paper-2);
-		padding: clamp(1.25rem, 3vw, 1.75rem);
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: clamp(1.5rem, 5vw, 4rem);
+		align-items: end;
+		border: 1px solid color-mix(in srgb, var(--paper-pure) 16%, transparent);
+		border-top: 3px solid var(--accent-amber);
+		border-radius: var(--radius-sm);
+		background: var(--paper-dark-raised);
+		padding: clamp(1.5rem, 4vw, 2.5rem);
+		color: var(--paper-pure);
+		box-shadow: 0 1.4rem 3.5rem rgba(18, 49, 58, .14);
 	}
 
 	.next-decision__eyebrow {
-		margin: 0 0 0.65rem;
-		color: var(--accent-indigo-deep);
+		display: flex;
+		gap: .7rem;
+		align-items: center;
+		margin: 0 0 0.85rem;
+		color: var(--accent-amber-on-dark);
 		font-family: var(--font-mono);
-		font-size: 0.72rem;
+		font-size: 0.76rem;
+		letter-spacing: .04em;
 		text-transform: uppercase;
+	}
+
+	.next-decision__eyebrow span {
+		width: 1.9rem;
+		height: 1px;
+		background: currentColor;
 	}
 
 	h2 {
 		margin: 0;
-		font-size: clamp(1.35rem, 3vw, var(--text-h3));
+		max-width: 25ch;
+		color: inherit;
+		font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+		line-height: 1.28;
 	}
 
 	p {
 		margin: 0.75rem 0 0;
-		color: var(--ink-2);
+		max-width: 50rem;
+		color: var(--ink-on-dark-soft);
 		line-height: 1.7;
 	}
 
@@ -60,5 +79,30 @@ const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } 
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
+		justify-content: flex-end;
+	}
+
+	.next-decision :global(.primitive-button.is-primary) {
+		border-color: var(--paper-pure);
+		background: var(--paper-pure);
+		color: var(--paper-dark);
+		box-shadow: none;
+	}
+
+	.next-decision :global(.primitive-button.is-primary:hover) {
+		border-color: var(--accent-amber-on-dark);
+		background: var(--accent-amber-on-dark);
+	}
+
+	.next-decision :global(.primitive-button.is-text) {
+		color: var(--paper-pure);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, var(--paper-pure) 38%, transparent);
+		text-underline-offset: .3em;
+	}
+
+	@media (max-width: 780px) {
+		.next-decision { grid-template-columns: 1fr; align-items: start; }
+		.next-decision__actions { justify-content: flex-start; }
 	}
 </style>

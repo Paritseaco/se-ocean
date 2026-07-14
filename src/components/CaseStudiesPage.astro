@@ -3,8 +3,7 @@ import Base from "../layouts/Base.astro";
 import { NextDecision } from "./ux";
 import { byOrder, caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
-import EvidencePlate from "./visual/EvidencePlate.astro";
-import chiliEvidenceScan from "../assets/evidence/chili-evidence-scan.png";
+import originSeedSystemMap from "../assets/evidence/origin-seed-system-map.png";
 
 interface Props {
 	lang?: "en" | "th";
@@ -48,6 +47,12 @@ const structuredData = {
 	lang={lang}
 	title={isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิด" : "Real Work and Origin Stories"}
 	description={isThai ? "เรื่องจริงที่ทำให้เห็นว่า SE Ocean อ่านข้อจำกัด ความเสี่ยง ธุรกิจ และมนุษย์อย่างไร ก่อนสร้างทางออกที่ใช้ได้จริง" : "Real stories showing how SE Ocean reads constraints, risk, business, and human reality before creating a way forward that works."}
+	socialTitle={isThai ? "เรื่องจริง: จากข้อจำกัดที่แทบไม่มีทางออก สู่ระบบที่ใช้ได้จริง" : "Real Work: Turning Severe Constraints into a Working System"}
+	socialDescription={isThai ? "เริ่มจากเคสพริก Farm Fun Village Organic เพื่อดูวิธีที่ปาริศอ่านข้อจำกัด สร้างหลักฐาน และทำให้ทางออกเกิดขึ้นจริงโดยไม่รื้อทุกอย่าง" : "Begin with the Farm Fun Village Organic chili case: how Parit read the constraints, built evidence, and created a viable path without rebuilding everything."}
+	image={isThai ? originSeedSystemMap.src : "/og-image.png"}
+	imageAlt={isThai ? "แผนภาพ Origin Seed 01 จากความไม่รู้ ไปสู่การอ่านระบบ สร้างหลักฐาน และออกแบบทางออก" : "SE Ocean reality map for reading a problem before costly change"}
+	imageWidth={1200}
+	imageHeight={630}
 	structuredData={structuredData}
 >
 	<section class="origin-hero">
@@ -72,21 +77,25 @@ const structuredData = {
 					<p class="eyebrow">Origin Seed {featured.data.origin_seed || "01"}</p>
 					<h2>{featured.data.client_display_name || featured.data.title}</h2>
 					<p {...featured.edit?.one_line_summary}>{featured.data.one_line_summary || featured.data.context}</p>
-					<a href={hrefFor(featured)}>{isThai ? "อ่านเรื่องเต็ม วิธีตัดสินใจ และผลลัพธ์" : "Read the full story, decision logic, and outcome"} →</a>
+					<a class="origin-feature__cta" href={hrefFor(featured)}>
+						<span><small>{isThai ? "อ่านเคสเต็ม" : "Full case"}</small><strong>{isThai ? "ดูบริบท วิธีตัดสินใจ และผลลัพธ์ที่เกิดขึ้นจริง" : "See the context, decision logic, and real outcome"}</strong></span>
+						<b aria-hidden="true">↗</b>
+					</a>
 				</header>
 
 				<div class="origin-feature__story">
-					<EvidencePlate
-						image={chiliEvidenceScan}
-						alt={isThai ? "พริกป่นและพริกแห้งพร้อมจุดตรวจเรื่องแหล่งที่มา การปนเปื้อน และคุณภาพ" : "Ground and dried chili with inspection points for source, contamination, and quality"}
-						eyebrow={isThai ? "ความเสี่ยงที่ซ่อนอยู่ในสินค้าที่ดูเหมือนกัน" : "Hidden risk inside an apparently interchangeable product"}
-						title={isThai ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}
-						caption={isThai ? "ภาพสรุปจุดที่ทำให้ข้อเสียด้านต้นทุนถูกเปลี่ยนเป็นคุณค่าที่ลูกค้ามองเห็นและตรวจสอบได้" : "A visual summary of how a cost disadvantage became value customers could see and verify."}
-						index="ORIGIN SEED 01"
-						href={hrefFor(featured)}
-						linkLabel={isThai ? "เปิดเคสเต็ม" : "Open the full case"}
-						variant="crop"
-					/>
+					<a class="origin-model" href={hrefFor(featured)}>
+						<div class="origin-model__topline"><span>ORIGIN SEED 01</span><b>{isThai ? "เปิดเคสเต็ม" : "Open full case"} ↗</b></div>
+						<div class="origin-model__question">
+							<small>{isThai ? "ความเสี่ยงที่ซ่อนอยู่ในสินค้าที่ดูเหมือนกัน" : "Hidden risk in an apparently interchangeable product"}</small>
+							<strong>{isThai ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}</strong>
+						</div>
+						<div class="origin-model__logic">
+							<div><i></i><span>{isThai ? "สิ่งที่มองไม่เห็น" : "What is unseen"}</span></div>
+							<div><i></i><span>{isThai ? "หลักฐานที่สร้างได้" : "Evidence that can be built"}</span></div>
+							<div><i></i><span>{isThai ? "เหตุผลใหม่ในการเลือก" : "A new reason to choose"}</span></div>
+						</div>
+					</a>
 					<div class="origin-sequence" {...featured.edit?.signature_sequence}>
 						{featuredSequence.map((line, index) => (
 							<div class:list={["origin-sequence__line", index === 1 && "is-turn", index === featuredSequence.length - 1 && "is-outcome"]}>
@@ -128,8 +137,8 @@ const structuredData = {
 		<div class="container meaning__grid">
 			<p class="eyebrow">{isThai ? "เหตุผลที่เรื่องนี้สำคัญกับงานของคุณ" : "Why this matters to your work"}</p>
 			<div>
-				<h2>{isThai ? "เคสนี้ไม่ได้พิสูจน์ว่าฉันรู้เรื่องพริก แต่มันพิสูจน์ว่าฉันรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้อย่างไร" : "This case does not prove that I know chili. It proves that I know how to work with what is not yet known."}</h2>
-				<p>{isThai ? "เมื่อต้องเข้าไปในอุตสาหกรรมหรือระบบที่ซับซ้อน ความได้เปรียบไม่ได้มาจากการรีบทำตัวเป็นผู้รู้ แต่มาจากการหาจุดที่ระบบเสีย เห็นสิ่งที่ต่อรองไม่ได้ เข้าใจสิ่งที่คนกลัวจริง หา evidence ที่เปลี่ยนการตัดสินใจ และสร้างคุณค่าใหม่โดยไม่ต้องรื้อทุกอย่าง" : "In a complex industry or system, the advantage does not come from pretending to know everything quickly. It comes from finding where the system fails, seeing what cannot be negotiated, understanding what people genuinely fear, locating the evidence that changes a decision, and creating value without rebuilding everything."}</p>
+				<h2>{isThai ? "สิ่งที่เคสนี้พิสูจน์ ไม่ใช่แค่ว่าฉันเรียนรู้เรื่องพริกได้ แต่คือฉันรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้จนมองเห็นทางออกได้อย่างไร" : "This case is not simply proof that I could learn about chili. It shows how I work with what is not yet known until a viable path becomes visible."}</h2>
+				<p>{isThai ? "เมื่อต้องเข้าไปในอุตสาหกรรมหรือระบบที่ไม่คุ้นเคย งานไม่ได้เริ่มจากการทำเหมือนรู้ทุกอย่าง แต่เริ่มจากการจัดสิ่งที่ยังไม่รู้ แยกข้อจำกัดที่เปลี่ยนไม่ได้ มองหาจุดที่ระบบเสีย เข้าใจสิ่งที่คนกังวลจริง และหาหลักฐานที่ทำให้การตัดสินใจเปลี่ยนไป โดยไม่ต้องรื้อทุกอย่าง" : "In an unfamiliar industry or system, the work does not begin by pretending to know everything. It begins by organizing what is still unknown, separating immovable constraints, finding where the system fails, understanding what people genuinely fear, and locating evidence that can change the decision without rebuilding everything."}</p>
 			</div>
 		</div>
 	</section>
@@ -183,13 +192,14 @@ const structuredData = {
 </Base>
 
 <style>
-	.origin-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.12); background: var(--ink-1); color: var(--paper-pure); }
+	.origin-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.12); background: var(--paper-dark); color: var(--paper-pure); }
 	.origin-hero__field { position: absolute; inset: 0; z-index: -1; opacity: .45; pointer-events: none; }
 	.origin-hero__field::before { content: ""; position: absolute; width: 52rem; height: 52rem; right: -12rem; top: -24rem; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 8rem rgba(255,255,255,.025), 0 0 0 16rem rgba(255,255,255,.018); }
 	.origin-hero__field i { position: absolute; width: .45rem; height: .45rem; border: 1px solid var(--accent-amber); border-radius: 50%; }
 	.origin-hero__field i:nth-child(1) { top: 24%; right: 30%; } .origin-hero__field i:nth-child(2) { top: 58%; right: 18%; } .origin-hero__field i:nth-child(3) { bottom: 16%; right: 42%; }
 	.origin-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; min-height: min(78svh, 48rem); padding-block: clamp(5rem, 10vw, 8rem); }
 	.origin-hero h1 { max-width: 17ch; margin-top: 1rem; color: inherit; font-size: clamp(3rem, 6vw, 5.6rem); line-height: .98; text-wrap: balance; }
+	.origin-hero :global(.eyebrow) { color: var(--accent-amber-on-dark); }
 	.origin-hero__lede { max-width: 49rem; margin-top: 1.8rem; color: rgba(255,255,255,.72); font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.8; }
 	.origin-hero aside { border-top: 1px solid rgba(255,255,255,.36); padding-top: 1.2rem; }
 	.origin-hero aside span, .origin-outcome > p, .context-archive small { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
@@ -198,8 +208,26 @@ const structuredData = {
 	.origin-feature__grid { display: grid; grid-template-columns: minmax(15rem, .7fr) minmax(0, 1fr); gap: clamp(3rem, 8vw, 7rem); }
 	.origin-feature header h2 { margin-top: .75rem; font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.04; }
 	.origin-feature header > p:not(.eyebrow) { margin-top: 1.3rem; color: var(--ink-2); line-height: 1.8; }
-	.origin-feature header a { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
+	.origin-feature__cta { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; margin-top: 1.75rem; border-block: 1px solid var(--line-strong); padding: 1rem 0; color: var(--ink-1); text-decoration: none; }
+	.origin-feature__cta span { display: grid; gap: .2rem; }
+	.origin-feature__cta small { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .03em; text-transform: uppercase; }
+	.origin-feature__cta strong { font-size: .98rem; font-weight: 600; line-height: 1.5; }
+	.origin-feature__cta b { color: var(--accent-indigo-deep); font-size: 1.35rem; font-weight: 400; transition: transform var(--transition-fast); }
+	.origin-feature__cta:hover { border-color: var(--accent-indigo); color: var(--accent-indigo-deep); }
+	.origin-feature__cta:hover b { transform: translate(.15rem, -.15rem); }
 	.origin-feature__story { display: grid; gap: 2rem; }
+	.origin-model { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-strong); background: var(--paper-pure); padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--ink-1); text-decoration: none; transition: border-color var(--transition-fast), transform var(--transition-fast); }
+	.origin-model:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
+	.origin-model__topline { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .03em; }
+	.origin-model__topline b { color: var(--accent-indigo-deep); font-weight: 500; }
+	.origin-model__question { max-width: 34rem; border-left: 3px solid var(--accent-amber-readable); padding-left: 1rem; }
+	.origin-model__question small { display: block; color: var(--accent-amber-readable); font-size: .75rem; font-weight: 600; line-height: 1.5; }
+	.origin-model__question strong { display: block; margin-top: .6rem; font-family: var(--font-heading); font-size: clamp(1.45rem, 2.8vw, 2.2rem); font-weight: 500; line-height: 1.25; }
+	.origin-model__logic { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--accent-indigo); padding-top: 1.3rem; }
+	.origin-model__logic div { position: relative; display: grid; gap: .8rem; }
+	.origin-model__logic i { position: absolute; width: .7rem; height: .7rem; top: -1.68rem; border: 3px solid var(--paper-pure); border-radius: 50%; background: var(--accent-indigo); box-shadow: 0 0 0 1px var(--accent-indigo); }
+	.origin-model__logic div:last-child i { background: var(--accent-amber-readable); box-shadow: 0 0 0 1px var(--accent-amber-readable); }
+	.origin-model__logic span { max-width: 15ch; color: var(--ink-2); font-size: .84rem; line-height: 1.5; }
 	.origin-sequence { border-top: 1px solid var(--line-strong); }
 	.origin-sequence__line { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 	.origin-sequence__line span { color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; }
@@ -246,6 +274,10 @@ const structuredData = {
 	}
 	@media (max-width: 620px) {
 		.origin-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem); }
+		.origin-model__logic { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--accent-indigo); padding: 0 0 0 1.3rem; }
+		.origin-model__logic div { min-height: 3.2rem; }
+		.origin-model__logic i { top: .15rem; left: -1.65rem; }
+		.origin-model__logic span { max-width: none; }
 		.seed-status > div { grid-template-columns: 2rem 1fr; }
 		.seed-status p { grid-column: 2; }
 	}

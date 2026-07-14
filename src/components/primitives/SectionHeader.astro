@@ -24,6 +24,8 @@ const Tag = `h${level}` as "h1" | "h2" | "h3";
 <style>
 	.section-header {
 		max-width: var(--max-prose);
+		border-top: 1px solid var(--line-strong);
+		padding-top: 1rem;
 	}
 
 	.section-header.is-center {
@@ -32,12 +34,23 @@ const Tag = `h${level}` as "h1" | "h2" | "h3";
 	}
 
 	.section-eyebrow {
-		margin: 0 0 0.85rem;
-		color: var(--accent-indigo-deep);
+		display: flex;
+		gap: .7rem;
+		align-items: center;
+		margin: 0 0 1rem;
+		color: var(--accent-amber-readable);
 		font-family: var(--font-mono);
-		font-size: 0.74rem;
+		font-size: 0.8rem;
 		font-weight: 500;
+		letter-spacing: .025em;
 		text-transform: uppercase;
+	}
+
+	.section-eyebrow::before {
+		width: 1.8rem;
+		height: 1px;
+		background: currentColor;
+		content: "";
 	}
 
 	h1,
@@ -52,7 +65,7 @@ const Tag = `h${level}` as "h1" | "h2" | "h3";
 	}
 
 	h2 {
-		font-size: clamp(1.8rem, 4vw, var(--text-h2));
+		font-size: clamp(1.8rem, 3.5vw, 2.65rem);
 	}
 
 	h3 {

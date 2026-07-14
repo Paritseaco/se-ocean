@@ -25,7 +25,7 @@
 	--ink-on-dark-mute: rgba(255, 255, 255, 0.55);
 	--ink-inverse: #ffffff;
 
-	/* ── Legacy brand aliases → cyan/teal system ─────────── */
+	/* ── Legacy brand aliases → the current Ocean system ─── */
 	--brand: var(--cyan);
 	--brand-2: var(--cyan-bright);
 	--brand-soft: var(--cyan-soft);

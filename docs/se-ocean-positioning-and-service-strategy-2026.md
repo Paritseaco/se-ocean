@@ -574,6 +574,8 @@ The visual system must support the psychological movement from unspoken experien
 - Use progressive disclosure: recognition first, analytical depth second, commercial detail third.
 - Preserve the existing “quiet institutional” character: calm, exact, spacious, and substantial.
 - Introduce warmth through language, rhythm, materials, and humane observation—not decorative friendliness.
+- Use the **Evidence & Ocean** palette by role: Warm Paper for sustained reading, Deep Ocean for an opening thesis or consequential threshold, Ocean Teal for navigation and action, and Signal Red only for evidence or decision markers. The footer is Deep Ocean because it anchors every journey; it is not a separate green theme.
+- Keep dark sections inside one Deep Ocean family. Do not alternate black, green, and navy merely to separate sections. A color change must indicate a change in the reader’s decision state.
 - Use **Evidence Plates** when an unfamiliar idea becomes easier to understand through a real material, annotated evidence surface, or system sequence. The image must clarify the judgment being made rather than decorate a claim.
 - The approved visual DNA combines three registers: **Evidence Scan** (what cannot be seen at a glance), **System Atlas** (how incomplete signals become a responsible path), and **Human Context** (what people in the system are trying to protect).
 - Motion should reveal a relationship, sequence, or layer of evidence once. Avoid constant loops and spectacle. Every motion treatment must resolve to a complete static reading and respect reduced-motion preferences.

@@ -4,8 +4,6 @@ import { homepagePrivateTruths, problemLanguagePatterns, type ProblemLanguageLan
 import { coreServicePathway, servicePath } from "../data/service-pathway";
 import { byOrder } from "../lib/cms-content";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
-import EvidencePlate from "./visual/EvidencePlate.astro";
-import chiliEvidenceScan from "../assets/evidence/chili-evidence-scan.png";
 
 interface Props {
 	lang?: ProblemLanguageLang;
@@ -141,17 +139,18 @@ const pageDescription = th
 						<div><span>03</span><strong>{th ? "ทำให้เกิดผลจริง" : "Make it work"}</strong><p>{th ? "สร้าง Margin ที่มีคุณค่ารองรับ" : "Build margin supported by real value."}</p></div>
 					</div>
 				</header>
-				<EvidencePlate
-					image={chiliEvidenceScan}
-					alt={th ? "ภาพพริกป่นและพริกแห้งที่ถูกวางเป็นหลักฐาน พร้อมจุดตรวจเรื่องแหล่งที่มา การปนเปื้อน และคุณภาพ" : "Ground and dried chili presented as evidence with inspection points for source, contamination, and quality"}
-					eyebrow={th ? "จากวัตถุดิบที่ดูเหมือนกัน สู่ความเชื่อมั่นที่ตรวจสอบได้" : "From an interchangeable ingredient to verifiable trust"}
-					title={th ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}
-					caption={th ? "ภาพนี้ทำให้เห็นจุดเปลี่ยนของเคส: สิ่งที่ตลาดมองข้ามถูกเปลี่ยนให้เป็นเหตุผลในการเลือก และเป็นคุณค่าที่รองรับ Margin ได้จริง" : "This visual marks the turn in the case: an overlooked concern became a reason to choose and a value that could support viable margin."}
-					index="ORIGIN SEED 01"
-					href={evidenceHref}
-					linkLabel={th ? "อ่านเรื่องเต็มและวิธีตัดสินใจ" : "Read the full story and decision logic"}
-					variant="crop"
-				/>
+				<a class="evidence-map" href={evidenceHref}>
+					<div class="evidence-map__topline"><span>ORIGIN SEED 01</span><b>{th ? "อ่านเรื่องเต็ม" : "Read the full story"} ↗</b></div>
+					<div class="evidence-map__question">
+						<small>{th ? "คำถามที่เปลี่ยนคุณค่าของสินค้า" : "The question that changed the value"}</small>
+						<strong>{th ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}</strong>
+					</div>
+					<div class="evidence-map__path">
+						<div><span>01</span><strong>{th ? "ข้อจำกัด" : "Constraint"}</strong><p>{th ? "ต้นทุนเสียเปรียบและข้อมูลต้นน้ำไม่ครบ" : "Cost disadvantage and incomplete upstream information."}</p></div>
+						<div><span>02</span><strong>{th ? "การตัดสินใจ" : "Decision"}</strong><p>{th ? "สร้างจุดตรวจและภาษาคุณค่าใหม่" : "Build new checks and a new language of value."}</p></div>
+						<div><span>03</span><strong>{th ? "ผลที่เกิดขึ้น" : "Outcome"}</strong><p>{th ? "ความไว้วางใจรองรับ Margin ที่สูงขึ้น" : "Trust supported a defensible higher margin."}</p></div>
+					</div>
+				</a>
 			</div>
 		</section>
 	)}
@@ -266,6 +265,19 @@ const pageDescription = th
 	.evidence__logic span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
 	.evidence__logic strong { font-size: .92rem; font-weight: 600; }
 	.evidence__logic p { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.55; }
+	.evidence-map { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--line-strong); background: var(--paper-pure); padding: clamp(1.25rem, 3vw, 2.25rem); color: var(--ink-1); text-decoration: none; transition: border-color var(--transition-fast), transform var(--transition-fast); }
+	.evidence-map:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
+	.evidence-map__topline { display: flex; justify-content: space-between; gap: 1rem; color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; }
+	.evidence-map__topline b { color: var(--accent-indigo-deep); font-weight: 500; }
+	.evidence-map__question { max-width: 34rem; border-left: 3px solid var(--accent-amber-readable); padding-left: 1rem; }
+	.evidence-map__question small { color: var(--accent-amber-readable); font-size: .75rem; font-weight: 600; line-height: 1.5; }
+	.evidence-map__question strong { display: block; margin-top: .55rem; font-family: var(--font-heading); font-size: clamp(1.4rem, 2.7vw, 2.15rem); font-weight: 500; line-height: 1.27; }
+	.evidence-map__path { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--accent-indigo); padding-top: 1.4rem; }
+	.evidence-map__path > div::before { display: block; width: .7rem; height: .7rem; margin-top: -1.78rem; margin-bottom: 1.05rem; border: 3px solid var(--paper-pure); border-radius: 50%; background: var(--accent-indigo); box-shadow: 0 0 0 1px var(--accent-indigo); content: ""; }
+	.evidence-map__path > div:last-child::before { background: var(--accent-amber-readable); box-shadow: 0 0 0 1px var(--accent-amber-readable); }
+	.evidence-map__path span { color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; }
+	.evidence-map__path strong { display: block; margin-top: .45rem; font-size: .92rem; }
+	.evidence-map__path p { margin: .45rem 0 0; color: var(--ink-2); font-size: .82rem; line-height: 1.55; }
 	.commercial { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
 	.commercial h2 { color: var(--ink-1); }
 	.commercial__decision { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); border: 1px solid var(--line); }
@@ -320,6 +332,9 @@ const pageDescription = th
 		.problem-grid { grid-template-columns: 1fr; }
 		.problem-grid > a { min-height: 0; }
 		.evidence__logic > div { grid-template-columns: 2rem minmax(7rem, .65fr) 1fr; }
+		.evidence-map__path { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--accent-indigo); padding: 0 0 0 1.4rem; }
+		.evidence-map__path > div { min-height: 4rem; }
+		.evidence-map__path > div::before { position: absolute; left: -.4rem; margin: .25rem 0 0; }
 		.commercial__start { min-height: 0; }
 		.commercial__start > small { margin-top: 4rem; }
 		.commercial__start dl { grid-template-columns: 1fr; }

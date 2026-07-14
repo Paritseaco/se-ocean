@@ -244,6 +244,8 @@ Scope:
 - replace isolated card-grid surfaces with atlas rows, archive notes, evidence rows, and structural lists;
 - rewrite Thai navigation, footer, and selected page copy so it reads naturally while preserving the same meaning and boundaries;
 - keep CMS schema, form payloads, Apply submission behavior, and business architecture unchanged.
+- migrate page-level color decisions to the shared Evidence & Ocean tokens so high-traffic pages no longer create isolated black, green, cyan, or cream moods;
+- use the shared `SectionHeader` and `NextDecision` patterns to carry the readable chapter rhythm beyond the Origin Seed detail page.
 
 Acceptance criteria:
 

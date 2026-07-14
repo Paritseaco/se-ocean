@@ -40,6 +40,7 @@ const languageAlternatePath = alternateExists ? `${isThai ? "" : "/th"}/case-stu
 const canonicalPath = caseStudyHref(caseStudy, lang);
 const pageTitle = data.seo_title || data.title;
 const pageDescription = data.description || data.one_line_summary || data.context;
+const socialImage = data.social_image?.src;
 const breadcrumbs = [
 	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
 	{ label: isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence", href: `${prefix}/case-studies` },
@@ -80,6 +81,11 @@ const structuredData = [
 	lang={lang}
 	title={pageTitle}
 	description={pageDescription}
+	socialTitle={data.social_title || pageTitle}
+	socialDescription={data.social_description || pageDescription}
+	image={socialImage}
+	imageAlt={data.social_image_alt || data.title}
+	ogType="article"
 	structuredData={structuredData}
 	languageAlternatePath={languageAlternatePath}
 >

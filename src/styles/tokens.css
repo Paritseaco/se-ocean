@@ -4,21 +4,37 @@
    ========================================================== */
 
 :root {
-	/* Quiet field-note palette: warm paper, botanical ink, one rust signal. */
-	--ink-1: #252925;
-	--ink-2: #555b55;
-	--ink-3: #747b74;
-	--ink-4: #a6aca4;
-	--ink-5: #dedfd9;
-	/* Back-compat: legacy CI cyan-ink kept for service-page accents */
-	--ink-cool-1: #0f2340;
+	/*
+	 * SE Ocean core palette
+	 * 70% Warm Paper: sustained reading and human warmth
+	 * 20% Deep Ocean: opening thesis, decision thresholds, and the footer
+	 *  8% Ocean Teal: links, controls, and structural guidance
+	 *  2% Signal Red: evidence markers, tension, and decision turns
+	 */
+	--ocean-950: #12313a;
+	--ocean-900: #1a414b;
+	--ocean-700: #2c6770;
+	--ocean-100: #dce8e7;
+	--signal-600: #c24732;
+	--signal-700: #9f3425;
+	--signal-200: #f3b8ad;
+	--signal-100: #eed7d1;
 
-	/* Mineral surfaces. Pure white is reserved for form controls. */
-	--paper: #f4f1e9;
-	--paper-2: #ebe8df;
-	--paper-3: #deddd3;
-	--paper-pure: #fbfaf6;
-	--paper-dark: #26312c;
+	/* Neutral ink stays distinct from the Deep Ocean brand surface. */
+	--ink-1: #1a282d;
+	--ink-2: #4c5a5d;
+	--ink-3: #5f6d70;
+	--ink-4: #9aa5a5;
+	--ink-5: #d9dcd8;
+	--ink-cool-1: var(--ocean-950);
+
+	/* Warm editorial surfaces. Pure white is reserved for controls and plates. */
+	--paper: #f4f0e7;
+	--paper-2: #e8e4da;
+	--paper-3: #d9d7ce;
+	--paper-pure: #fcfaf5;
+	--paper-dark: var(--ocean-950);
+	--paper-dark-raised: var(--ocean-900);
 
 	/* ── Paritsea cream surface (Soul Pattern Reading only) ──
 	   Demoted from primary brand surface to a per-context register
@@ -38,37 +54,38 @@
 	--accent-warm: #b56a4f;
 	--accent-warm-soft: #f0d9cf;
 
-	/* Structural teal for primary actions, labels, and links. */
-	--accent-indigo: #356356;
-	--accent-indigo-soft: #dce6de;
-	--accent-indigo-deep: #274a40;
+	/* Ocean Teal is structural: primary actions, links, and wayfinding. */
+	--accent-indigo: var(--ocean-700);
+	--accent-indigo-soft: var(--ocean-100);
+	--accent-indigo-deep: #1e4e56;
 
 	/* Quiet Decision Topography */
-	--topography-depth: #0d202b;
-	--topography-depth-soft: #142b35;
+	--topography-depth: var(--ocean-950);
+	--topography-depth-soft: var(--ocean-900);
 	--topography-dot: #b7c9e8;
 	--topography-mist: #d8e2ed;
 
-	/* Signal orange, used only for friction points and small markers. */
-	--accent-amber: #a9583f;
-	--accent-amber-readable: #884531;
-	--accent-amber-on-dark: #e5c5b9;
-	--accent-amber-soft: #ead9d1;
+	/* Signal Red never fills ordinary sections. It marks evidence and decisions. */
+	--accent-amber: var(--signal-600);
+	--accent-amber-readable: var(--signal-700);
+	--accent-amber-on-dark: var(--signal-200);
+	--accent-amber-soft: var(--signal-100);
 
 	/* ── Legacy brand — Cyan / Teal ──────────────────────
 	   Kept for per-service-page accents (Diagnosis, Automation, etc.)
 	   so the existing accentColor field in services.ts still resolves.
 	   NOT used as a brand color anymore. */
-	--cyan: #00b8d9;
-	--cyan-bright: #27d4f0;
-	--cyan-soft: #e3f8fc;
-	--indigo: #0d7c8c;
-	--indigo-deep: #075968;
-	--indigo-soft: #e0f4f7;
+	--cyan: var(--ocean-700);
+	--cyan-bright: #4f8790;
+	--cyan-soft: var(--ocean-100);
+	--indigo: var(--ocean-700);
+	--indigo-deep: #173f49;
+	--indigo-soft: var(--ocean-100);
 
 	/* Mineral hairlines. */
 	--line: #cbc9bf;
 	--line-soft: #dfddd4;
+	--line-strong: #b5b6ae;
 	--line-on-dark: rgba(255, 255, 255, 0.12);
 	/* Back-compat: legacy cool line for any v1 component still using it */
 	--line-cool: #e3e8f0;
@@ -81,8 +98,8 @@
 
 	/* ── Gradients ───────────────────────────────────────── */
 	--gradient-brand: linear-gradient(110deg, var(--accent-indigo) 0%, var(--accent-amber) 100%);
-	--gradient-brand-cool: linear-gradient(110deg, #0d7c8c 0%, #27d4f0 100%); /* legacy */
-	--gradient-dark: linear-gradient(135deg, #0a1628 0%, #0f2340 100%);
+	--gradient-brand-cool: linear-gradient(110deg, var(--ocean-700) 0%, #4f8790 100%); /* legacy */
+	--gradient-dark: linear-gradient(135deg, var(--ocean-950) 0%, var(--ocean-900) 100%);
 
 	/* ── Typography ──────────────────────────────────────── */
 	--font-en: "Manrope", system-ui, -apple-system, sans-serif;

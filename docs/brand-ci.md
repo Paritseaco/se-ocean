@@ -1,68 +1,51 @@
 # SE Ocean — Brand CI Reference
 
 > Source of truth for all design decisions on seocean.co.th.  
-> **Active palette: Quiet-Depth v2 (adopted May 2026)** — see §1 below.  
-> Original cyan/teal system is SUPERSEDED — do not use.  
+> **Active palette: Evidence & Ocean v3 (adopted July 2026)** — see §1 below.
+> Earlier cyan, botanical-green, indigo/amber, and warm-brown variants are superseded.
 > **When designing or coding any page — TH or EN — follow this file.**
 
 ---
 
-## ⚠️ Palette Migration Note (May 2026)
+## Palette decision (July 2026)
 
-The original Brand CI used a cyan/teal accent system (`--cyan: #00B8D9`, `--cyan-bright: #27D4F0`, `--indigo: #0D7C8C`). This has been **replaced** with the **Quiet-Depth v2** palette below. Any reference to the old cyan tokens in legacy code should be migrated.
+SE Ocean needs one recognizable visual logic, not different colors for different pages. The palette is therefore organized by **role**:
 
-**Old tokens (DEPRECATED — do not use):**
-- `--cyan`, `--cyan-bright`, `--cyan-soft` → replaced by `--accent-indigo`, `--accent-indigo-soft`
-- `--indigo`, `--indigo-deep`, `--indigo-soft` → replaced by new indigo tokens
-- `--paper-dark: #0A1628` → replaced by `--paper-dark: #1A1410` (warm dark)
-- `--ink-1: #0F2340` (cold blue-black) → replaced by `--ink-1: #1A1410` (warm brown-black)
+- **Warm Paper** holds long-form reading and human context.
+- **Deep Ocean** marks an opening thesis, a consequential transition, or the final organizational anchor. The footer uses it because the footer is the shared ending of every journey—not because “footer should be green.”
+- **Ocean Teal** guides action and navigation.
+- **Signal Red** marks evidence, tension, and a decision turn. It is never used as an ordinary section fill.
 
-**Service architecture (v2):** 4 families — Soul Pattern Reading · Life-Business Hybrid Coaching · Problem Mapping · Structural Engagement. The old 3-level L1/L2/L3 (Reading → Translating Insight → Action) is retired.
+The target distribution is approximately **70% Warm Paper / 20% Deep Ocean / 8% Ocean Teal / 2% Signal Red**. Dark sections must use the same Deep Ocean family; do not introduce separate black, green, or navy surfaces without a semantic reason.
 
 ---
 
 ## 1. Color System
 
-### Ink (Text)
+### Ink and reading surfaces
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--ink-1` | `#0F2340` | Primary text, headings |
-| `--ink-2` | `#3D4A63` | Secondary text, sub-headings |
-| `--ink-3` | `#6B7891` | Muted text, captions, labels |
-| `--ink-4` | `#A4ADBD` | Disabled, placeholder |
-| `--ink-5` | `#D8DDE5` | Hairlines, very subtle |
+| `--ink-1` | `#1A282D` | Primary copy and headings on paper |
+| `--ink-2` | `#4C5A5D` | Secondary copy; 6.31:1 on `--paper` |
+| `--ink-3` | `#5F6D70` | Captions and metadata; 4.72:1 on `--paper` |
+| `--paper` | `#F4F0E7` | Default warm reading field |
+| `--paper-2` | `#E8E4DA` | Section differentiation without creating a new mood |
+| `--paper-3` | `#D9D7CE` | Tables, quiet cards, and boundaries |
+| `--paper-pure` | `#FCFAF5` | Forms, evidence plates, and high-clarity controls |
 
-### Background (Paper)
-
-| Token | Hex | Usage |
-|-------|-----|-------|
-| `--paper` | `#FFFFFF` | Default page background |
-| `--paper-2` | `#F7F9FC` | Subtle section tint |
-| `--paper-3` | `#EEF2F8` | Card tint, table rows |
-| `--paper-dark` | `#0A1628` | Dark section background |
-
-### Brand Accent — Quiet-Depth v2 (CURRENT)
+### Deep Ocean, structural action, and signal
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--accent-indigo` | `#2E3A6B` | Primary accent — links, interactive, logo mark |
-| `--accent-indigo-deep` | `#1E2A55` | Darkest indigo — hover states, borders on dark |
-| `--accent-indigo-soft` | `#E8EBF5` | Soft indigo background, tag chips |
-| `--accent-amber` | `#C99845` | Detail accent — price badges, highlights, logo mark |
-| `--accent-amber-soft` | `#F7F0DC` | Soft amber background |
-| `--accent-warm` | `#8B6A3E` | Warm brown accent, secondary labels |
-
-### ~~Brand Accent — Cyan / Teal (SUPERSEDED — do not use)~~
-
-| ~~Token~~ | ~~Hex~~ | ~~Replaced by~~ |
-|-------|-----|-------|
-| ~~`--cyan`~~ | ~~`#00B8D9`~~ | `--accent-indigo` |
-| ~~`--cyan-bright`~~ | ~~`#27D4F0`~~ | `--accent-indigo` |
-| ~~`--cyan-soft`~~ | ~~`#E3F8FC`~~ | `--accent-indigo-soft` |
-| ~~`--indigo`~~ | ~~`#0D7C8C`~~ | `--accent-indigo` |
-| ~~`--indigo-deep`~~ | ~~`#075968`~~ | `--accent-indigo-deep` |
-| ~~`--indigo-soft`~~ | ~~`#E0F4F7`~~ | `--accent-indigo-soft` |
+| `--paper-dark` / `--ocean-950` | `#12313A` | Opening thesis, major decision threshold, footer |
+| `--paper-dark-raised` / `--ocean-900` | `#1A414B` | A panel placed inside Deep Ocean |
+| `--accent-indigo` / `--ocean-700` | `#2C6770` | Links, controls, and structural wayfinding |
+| `--accent-indigo-deep` | `#1E4E56` | Readable action color on paper; 8.10:1 |
+| `--accent-indigo-soft` | `#DCE8E7` | Low-emphasis interactive surface |
+| `--accent-amber` / `--signal-600` | `#C24732` | Small evidence and decision markers only |
+| `--accent-amber-readable` / `--signal-700` | `#9F3425` | Signal text on paper; 6.17:1 |
+| `--accent-amber-on-dark` / `--signal-200` | `#F3B8AD` | Signal label on Deep Ocean; 8.04:1 |
 
 ### Lines & Borders
 
@@ -84,20 +67,21 @@ The original Brand CI used a cyan/teal accent system (`--cyan: #00B8D9`, `--cyan
 ### Gradients
 
 ```css
-/* Brand signature — indigo to amber (Quiet-Depth v2) */
+/* Rare transition surface, never a default section background */
 --gradient-brand: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-amber) 100%);
 /* Dark section */
---gradient-dark: linear-gradient(135deg, #1A1410 0%, #2A2018 100%);
+--gradient-dark: linear-gradient(135deg, var(--ocean-950) 0%, var(--ocean-900) 100%);
 ```
 
 ### Do / Don't
-- **Do:** Use `--accent-indigo` (#2E3A6B) as the primary interactive accent
-- **Do:** Use `--accent-amber` (#C99845) as the detail/warm accent (pricing, highlights)
-- **Do:** Use `--paper: #FAF8F3` (warm off-white) as the base background
-- **Do:** Use `--ink-1: #1A1410` (warm brown-black) for primary text
-- **Don't:** Use cyan (#00B8D9, #27D4F0) — superseded palette
-- **Don't:** Use cold blue-black (#0F2340) for text — use warm `--ink-1` instead
-- **Don't:** Use pure white (#FFFFFF) as page background — use `--paper` instead
+- **Do:** let Warm Paper dominate the reading experience.
+- **Do:** use Deep Ocean only when the reader is entering, crossing, or ending a consequential part of the journey.
+- **Do:** use Ocean Teal for actions and Signal Red for evidence or decision markers.
+- **Do:** explain systems with native diagrams—lines, nodes, sequences, comparison fields, and small motion that localize with the page language.
+- **Don't:** alternate black, green, blue, and cream merely to separate sections.
+- **Don't:** use Signal Red as decoration or large background fill.
+- **Don't:** reintroduce neon cyan through legacy token names; legacy names resolve to the current Ocean values.
+- **Don't:** place presentation-board reference artwork inside page content. A case-specific raster may be used as its social preview, but body visuals must remain responsive and language-correct.
 
 ---
 
@@ -109,10 +93,10 @@ The original Brand CI used a cyan/teal accent system (`--cyan: #00B8D9`, `--cyan
 |-----|------|------|
 | `--font-th` | `Noto Sans Thai` | Thai body + headings |
 | `--font-en` | `IBM Plex Sans` | EN body + headings |
-| `--font-serif` | `Cormorant Garamond` | Hero display, section openers (Quiet-Depth v2) |
+| `--font-serif` | `Cormorant Garamond` | English editorial display and selected section openers |
 | `--font-num` | `IBM Plex Sans` (tabular) | Numbers, pricing, metrics |
 
-> **Note:** `Cormorant Garamond` replaced `IBM Plex Serif` as the serif display font in Quiet-Depth v2. Use for hero headlines and editorial section headers only — not body copy.
+> **Note:** Use `Cormorant Garamond` for English editorial emphasis only—not body copy and not as a substitute for readable Thai hierarchy.
 
 **Google Fonts URL (current):**
 ```
@@ -191,7 +175,7 @@ padding: 1.5rem;
 On hover:
 ```css
 box-shadow: var(--shadow-card-hover);
-border-color: var(--cyan-soft);
+border-color: var(--accent-indigo-soft);
 ```
 
 ### Buttons
@@ -206,8 +190,8 @@ border-radius: var(--radius-full);
 
 **Accent:**
 ```css
-background: var(--cyan);
-color: var(--ink-1);
+background: var(--accent-indigo-deep);
+color: var(--paper-pure);
 ```
 
 **Ghost:**
@@ -219,11 +203,11 @@ color: var(--ink-2);
 
 ### Navigation
 - Header height: 68px, sticky, backdrop-blur
-- Active link: `border-bottom: 2px solid var(--cyan-bright)`
+- Active link: `border-bottom: 2px solid var(--accent-indigo)`
 - Language switcher: always visible, TH/EN toggle
 
 ### Forms
-- Input border: `1px solid var(--line)` → `var(--cyan)` on focus
+- Input border: `1px solid var(--line)` → `var(--accent-indigo)` on focus
 - Radius: `var(--radius-md)` (8px)
 - Label: 13px / weight 500 / `var(--ink-3)`
 
@@ -271,64 +255,17 @@ EN-only: `IBM Plex Sans`, tabular numbers enabled
 
 | Do | Don't |
 |----|-------|
-| Use cyan (#00B8D9 / #27D4F0) as primary accent | Use purple (#635bff) — old brand |
-| Use IBM Plex Sans for EN | Use Inter — old brand |
-| Use Noto Sans Thai for TH | Use Anakotmai — old brand |
+| Use Warm Paper for most reading surfaces | Alternate colors simply to make sections look different |
+| Use one Deep Ocean family for heroes, thresholds, and footer | Treat the footer as a separate green theme |
+| Use Ocean Teal for links and controls | Use Signal Red for ordinary links or decoration |
+| Use Signal Red sparingly for evidence and decision turns | Fill large sections with red |
 | Keep body text at weight 300–400 | Use 600+ for body copy |
 | Animate one element at a time | Stack simultaneous animations |
-| Use `--ink-1` (#0F2340) for primary text | Use pure black (#000) |
-| Use `--gradient-brand` for hero accents | Create new ad-hoc gradients |
+| Use `--ink-1` for primary text | Use pure black (#000) |
+| Use tokenized colors | Create new page-local palettes |
 
 ---
 
 ## 9. CSS Token Quick Reference
 
-```css
-/* Paste into tokens.css — single source of truth */
-:root {
-  /* Ink */
-  --ink-1: #0F2340;
-  --ink-2: #3D4A63;
-  --ink-3: #6B7891;
-  --ink-4: #A4ADBD;
-  --ink-5: #D8DDE5;
-
-  /* Paper */
-  --paper:   #FFFFFF;
-  --paper-2: #F7F9FC;
-  --paper-3: #EEF2F8;
-  --paper-dark: #0A1628;
-
-  /* Brand */
-  --cyan:         #00B8D9;
-  --cyan-bright:  #27D4F0;
-  --cyan-soft:    #E3F8FC;
-  --indigo:       #0D7C8C;
-  --indigo-deep:  #075968;
-  --indigo-soft:  #E0F4F7;
-
-  /* Lines */
-  --line:      #E3E8F0;
-  --line-soft: #EEF2F8;
-  --line-on-dark: rgba(255,255,255,0.12);
-
-  /* Semantic */
-  --crit:    #E25C5C;
-  --success: #22A06B;
-  --warn:    #FFC857;
-
-  /* Gradients */
-  --gradient-brand: linear-gradient(135deg, #0D7C8C 0%, #27D4F0 100%);
-  --gradient-dark:  linear-gradient(135deg, #0A1628 0%, #0F2340 100%);
-
-  /* Fonts */
-  --font-en:    'IBM Plex Sans', system-ui, sans-serif;
-  --font-th:    'Noto Sans Thai', system-ui, sans-serif;
-  --font-serif: 'IBM Plex Serif', Georgia, serif;
-  --font-num:   'IBM Plex Sans', system-ui, sans-serif;
-
-  /* Easing */
-  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-pivot:  cubic-bezier(0.65, 0, 0.35, 1);
-}
-```
+`src/styles/tokens.css` is the executable source of truth. Do not paste a second token block into documentation. When a value changes, update the code first, record the decision and contrast rationale here, then verify representative pages on paper and Deep Ocean surfaces.
