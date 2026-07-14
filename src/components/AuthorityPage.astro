@@ -8,10 +8,9 @@ const prefix = th ? "/th" : "";
 const managed = await getManagedPageCopy("/authority", lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = managed.entry?.data?.hero;
-const legacyManagedAuthority = /Origin Seed|Farm Fun Village Organic/.test(JSON.stringify(managed.entry?.data?.content_blocks || []));
-const managedIntro = legacyManagedAuthority ? undefined : blockByKey(managed.entry, "intro");
-const managedLibrary = legacyManagedAuthority ? undefined : blockByKey(managed.entry, "library");
-const managedProof = legacyManagedAuthority ? undefined : blockByKey(managed.entry, "proof");
+const managedIntro = blockByKey(managed.entry, "intro");
+const managedLibrary = blockByKey(managed.entry, "library");
+const managedProof = blockByKey(managed.entry, "proof");
 const fallbackCopy = th ? {
 	title: "เชื่อในวิธีมอง ก่อนเชื่อคำอ้าง",
 	lede: "SE Ocean เป็นงานที่ผู้ก่อตั้งรับผิดชอบการอ่านปัญหาและคุณภาพสุดท้ายด้วยตัวเอง ความน่าเชื่อถือจึงต้องมาจากทั้งกรณีที่เคยทำ วิธีให้เหตุผลที่เปิดให้ตรวจ และขอบเขตที่ไม่กล่าวอ้างเกินหลักฐาน",
@@ -31,10 +30,14 @@ const copy = {
 	...fallbackCopy,
 	title: managed.entry?.data?.title || fallbackCopy.title,
 	lede: managedHero?.headline || fallbackCopy.lede,
-	intro: managedIntro?.body || fallbackCopy.intro,
-	items: managedLibrary?.items?.length ? managedLibrary.items.map((item) => [item.title || "", item.body || ""]) : fallbackCopy.items,
+	intro: managedIntro?.body && !/Farm Fun Village Organic/.test(managedIntro.body) ? managedIntro.body : fallbackCopy.intro,
+	items: managedLibrary?.items?.length
+		? managedLibrary.items.map((item, index) => item.title === "Origin Seed"
+			? fallbackCopy.items[index] || [item.title || "", item.body || ""]
+			: [item.title || "", item.body || ""])
+		: fallbackCopy.items,
 	proof: managedProof?.body || fallbackCopy.proof,
-	cta: managedProof?.title || fallbackCopy.cta,
+	cta: managedProof?.title && !/Origin Seed/.test(managedProof.title) ? managedProof.title : fallbackCopy.cta,
 };
 ---
 
