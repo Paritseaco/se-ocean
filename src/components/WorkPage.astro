@@ -25,8 +25,8 @@ const proofItems = th
 			number: "S01",
 			title: "Farm Fun Village Organic",
 			label: "Origin Seed 01 · กรณีที่เข้าไปช่วยธุรกิจจริง",
-			body: "ปาริศเข้าไปช่วยวิเคราะห์ข้อจำกัด ให้คำแนะนำ วาง execution plan และพาการตัดสินใจภายใต้แรงกดดัน จากการแข่งราคาที่เป็นไปไม่ได้ไปสู่ Margin ที่รองรับด้วยระบบตรวจยืนยันและความไว้วางใจ",
-			shift: "จากธุรกิจที่แทบไม่มีทางสู้ต้นทุน ไปสู่กติกาใหม่ที่ทำกำไรได้เท่าตัว โดยไม่รบกวนโครงสร้างเดิม",
+			body: "ปาริศเข้าไปช่วยวิเคราะห์ข้อจำกัด ตั้งโจทย์ธุรกิจใหม่ ให้คำแนะนำ วาง execution plan และพาการตัดสินใจภายใต้แรงกดดัน จนคุณค่าที่ผู้ซื้อไม่เคยใช้เป็นเกณฑ์เลือกถูกทำให้มองเห็นและเชื่อถือได้",
+			shift: "จากตลาดที่ลูกค้าแทบไม่เห็นเหตุผลให้เลือกแบรนด์ ไปสู่ระบบตรวจยืนยัน ภาษาคุณค่า และ Margin ใหม่ที่ทำกำไรได้เท่าตัว โดยไม่รบกวนโครงสร้างเดิม",
 		},
 		{
 			id: "search",
@@ -51,8 +51,8 @@ const proofItems = th
 			number: "S01",
 			title: "Farm Fun Village Organic",
 			label: "Origin Seed 01 · Real business intervention",
-			body: "Parit entered the business context to diagnose constraints, recommend actions, shape the execution plan, and carry high-pressure decisions from impossible price competition to margin earned through verification and trust.",
-			shift: "From almost no path to compete on cost to new rules that produced a twofold profit result without disturbing the existing structure.",
+			body: "Parit entered the business context to diagnose constraints, reframe the business question, recommend actions, shape the execution plan, and carry high-pressure decisions until a previously invisible reason to choose became credible and visible.",
+			shift: "From a category where buyers saw little reason to choose one brand over another to verification, a new language of value, and margin that produced a reported twofold profit result without disturbing the existing structure.",
 		},
 		{
 			id: "search",
@@ -66,13 +66,13 @@ const proofItems = th
 
 const readingFrame = th
 	? [
-		["ไม่ใช่ portfolio โชว์โลโก้", "หลายชิ้นยังอยู่ในฐานะ prototype หรือ advisory จึงต้องอ่านผ่าน judgment ที่เกิดขึ้น ไม่ใช่ตัวเลขที่อวดเกินจริง"],
-		["สิ่งที่ควรมอง", "ดูว่า SE Ocean อ่านระบบอย่างไร แยกสมมติฐานอย่างไร และทำให้ขอบเขตของการตัดสินใจชัดขึ้นตรงไหน"],
+		["ไม่ใช่ portfolio โชว์โลโก้", "หลักฐานแต่ละชิ้นมีสถานะต่างกัน ทั้งกรณีจริง prototype และประสบการณ์ที่หล่อหลอมวิธีทำงาน จึงต้องอ่านตามขอบเขตที่ระบุ"],
+		["สิ่งที่ควรมอง", "ดูว่า SE Ocean ตั้งปัญหาใหม่อย่างไร แยกสิ่งที่รู้กับสิ่งที่ยังไม่รู้อย่างไร และสร้างทางเลือกที่ใช้ได้จริงตรงไหน"],
 		["สิ่งที่ไม่ควรสรุป", "อย่าสรุปว่างานทั้งหมดเป็น service package เดียวกัน หรือต้องจบด้วย implementation แบบเดียวกัน"],
 	]
 	: [
-		["Not a logo wall", "Several examples are prototypes or advisory work, so they should be read through judgment created, not inflated outcome metrics."],
-		["What to inspect", "Look at how SE Ocean reads the system, separates assumptions, and clarifies the boundary of a decision."],
+		["Not a logo wall", "Each item has a different evidence status: real intervention, prototype, or experience that shaped the practice. Read it within the boundary shown."],
+		["What to inspect", "Look at how SE Ocean reframes the problem, separates what is known from what remains unknown, and builds a workable option."],
 		["What not to infer", "Do not assume every example is the same service package or must end in the same implementation path."],
 	];
 ---
@@ -92,7 +92,7 @@ const readingFrame = th
 			</div>
 			<aside class="work-hero__note">
 				<span>{th ? "วิธีอ่านหน้านี้" : "How to read this page"}</span>
-				<strong>{th ? "หลักฐานของ SE Ocean คือ judgment ที่ชัดขึ้น" : "The evidence is sharper judgment."}</strong>
+				<strong>{th ? "ดูว่าเราเปลี่ยนวิธีเข้าใจปัญหาและทางเลือกอย่างไร" : "See how we changed the understanding of the problem and its options."}</strong>
 				<p>{th ? "บางงานเป็นต้นแบบ บางงานเป็น advisory บางงานเป็นประสบการณ์ที่หล่อหลอมวิธีคิด สิ่งที่ต้องดูคือการเปลี่ยนภาพของปัญหา" : "Some work is prototype, some is advisory, and some is experience that shaped the method. The important signal is how the problem frame changed."}</p>
 			</aside>
 		</div>
@@ -114,7 +114,7 @@ const readingFrame = th
 		<div class="container">
 			<div class="atlas-head">
 				<p class="eyebrow">{th ? "Structural atlas" : "Structural atlas"}</p>
-				<h2>{th ? "แต่ละงานแสดงวิธีแปลงความคลุมเครือให้เป็นโครงสร้างที่ตัดสินใจต่อได้" : "Each work sample shows ambiguity becoming a structure that can be judged."}</h2>
+				<h2>{th ? "แต่ละงานแสดงวิธีแปลงความคลุมเครือให้เป็นทางเลือกและโครงสร้างที่ลงมือต่อได้" : "Each work sample shows ambiguity becoming an option and structure that can be carried forward."}</h2>
 			</div>
 			<div class="work-rows">
 				{proofItems.map((item) => (
@@ -142,7 +142,7 @@ const readingFrame = th
 				<h2>{th ? "ถ้าระบบของคุณต้องถูกมองให้ชัดก่อนสร้างหรือเปลี่ยน" : "If your system needs to be seen clearly before it is built or changed"}</h2>
 			</div>
 			<div>
-				<p>{th ? "เริ่มจากการเล่าบริบทจริง ไม่ใช่เลือกแพ็กเกจจากหน้าเว็บ SE Ocean จะประเมินว่าโจทย์ควรเริ่มจาก Reality Mapping, Systems Architecture, Implementation Stewardship หรือควรถูกส่งต่อทางอื่น" : "Start by sharing the real context, not by selecting a package from a page. SE Ocean will assess whether the work should begin with Reality Mapping, Systems Architecture, Implementation Stewardship, or a different path."}</p>
+				<p>{th ? "เริ่มจากการเล่าบริบทจริง ไม่ใช่เลือกแพ็กเกจจากหน้าเว็บ SE Ocean จะช่วยดูว่าควรเริ่มจากการอ่านปัญหาหนึ่งเรื่อง ตรวจระบบ ออกแบบการเปลี่ยนแปลง กำกับการลงมือ หรือส่งต่อให้ผู้เชี่ยวชาญทางอื่น" : "Start by sharing the real context, not by selecting a package from a page. SE Ocean will help determine whether to begin with a first read, investigate the system, design the change, steward implementation, or refer the work elsewhere."}</p>
 				<a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าบริบท" : "Share your context"}</a>
 			</div>
 		</div>

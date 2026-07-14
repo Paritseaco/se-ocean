@@ -27,10 +27,12 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 
 ## Public narrative
 - Begin with an organizational reality people can feel but cannot yet explain together.
-- Use the sequence: felt recognition, agency-preserving clarity, judgment, orientation, then a concrete commercial contract.
+- Use the sequence: felt recognition, agency-preserving clarity, evidence separation, orientation, then a concrete commercial contract.
 - Recognition language is not diagnosis. It must preserve dignity, uncertainty, and the reader's right to disagree.
-- Credibility comes first from judgment: staying with difficult cross-system reality without collapsing it into an easy answer.
-- Early credibility is founder-led: essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples may precede client proof.
+- Credibility comes first from accountable problem reading: staying with difficult cross-system reality without collapsing it into an easy answer.
+- Founder accountability is visible throughout the work: Parit Ritchai holds problem reading, design, and final practice quality without taking executive authority from the client.
+- Origin Seed 01, Farm Fun Village Organic, is a real founder intervention showing how an unfamiliar domain, immovable constraints, hidden demand, verification, and responsible execution produced a founder-reported twofold profit result. It is not independently audited and does not imply ongoing ownership.
+- Essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples make the reasoning inspectable alongside real case evidence.
 - Client proof grows by permission from private reference to anonymous artifact, client reflection, attributed case study, and bounded outcome evidence.
 - Decision Roundtables are private-by-default authority and learning rooms; participant remarks are not public proof or sales intelligence.
 
@@ -57,6 +59,7 @@ ${pages}
 
 Additional authority pages:
 - Authority and proof: ${SITE_URL}/authority
+- Origin Seed 01 — Farm Fun Village Organic: ${SITE_URL}/case-studies/trust-under-constraints
 - Decision Roundtable: ${SITE_URL}/decision-roundtable
 - Decision Gate Note — before restructure: ${SITE_URL}/decision-gates/before-restructure
 - Synthetic System Map: ${SITE_URL}/authority/synthetic-system-map

@@ -1,6 +1,6 @@
 # SE Ocean Problem Language, Positioning, Service and Product-led Strategy 2026
 
-Status: Approved commercial and communication source of truth
+Status: Approved commercial and communication source of truth — Origin Seed alignment in implementation
 
 Effective: 11 July 2026
 
@@ -740,6 +740,64 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 - The public IA becomes problem-led; services move downstream under How We Work and search-accessible routes.
 - Full visual redesign can proceed from the approved problem language and founder-led authority system; external buyer validation is a later learning loop, not a launch dependency.
 
+## 17. Origin Seed 01 alignment — 14 July 2026
+
+Farm Fun Village Organic is the first public Origin Seed and now acts as the clearest available evidence of how SE Ocean thinks and works. The case must not be reduced to “premium branding,” “cost competition,” or founder autobiography.
+
+The business question was how the business could continue when raw material that should have entered at cost or wholesale level had to be bought at retail market price, upstream conditions could not be changed, stakeholders did not want the existing structure disturbed, and buyers saw little visible reason to distinguish one dried-chili brand from another.
+
+The intervention demonstrates this transferable sequence:
+
+1. enter a domain without pretending to know it already;
+2. organize what is unknown and find what can be verified;
+3. separate immovable constraints from decisions that remain controllable;
+4. identify a valuable customer concern the category has not yet made visible;
+5. build the process, evidence, boundaries, and language that make that concern credible;
+6. create a defensible margin through value customers can understand and verify—not through cosmetic premiumization;
+7. carry the decision into execution without unnecessarily disturbing the existing stakeholder structure.
+
+The public lesson is:
+
+> SE Ocean does not need to know the client's industry better than the client on day one. It needs to know how to organize uncertainty, find the decision-changing truth, understand the human and structural constraints, and help build a viable way forward without adding avoidable risk or taking the client's authority away.
+
+### 17.1 Whole-site language implications
+
+- Replace abstract claims about “judgment” with visible client value: what was separated, what became knowable, what option was created, and which decision became safer or more productive.
+- Use “founder-led” to mean one accountable reader and design authority throughout the work—not personality-led advice.
+- Explain Agency concretely: SE Ocean is accountable for analysis and design quality; the client retains the decision whose consequences it carries.
+- Describe responsible change as solving the problem or creating new value while avoiding unnecessary cost, risk, disruption, dependency, or human load.
+- When discussing cross-domain ability, never imply instant domain expertise. State that the advantage is knowing how to organize not-knowing, ask different questions, inspect evidence, and connect system, business, and human reality.
+- Proof must show the level of evidence and the role held. The founder-reported twofold profit result is a real commercial outcome from the intervention period, not an independently audited result or a claim of ongoing ownership.
+
+### 17.2 Homepage information architecture
+
+The homepage is an orientation surface, not a duplicate of the Problems hub and Services hub.
+
+Required sequence:
+
+1. recognize the difficult reality;
+2. state how SE Ocean helps without taking decision authority;
+3. show no more than four representative problem paths and link to the full library;
+4. show one Origin Seed as the primary evidence of the way of thinking;
+5. distinguish the bounded primary start from deeper work;
+6. provide one clear route to share the live problem.
+
+Do not place an eight-row problem directory next to a four-row service catalogue on the homepage. Do not give all services equal visual weight. Problem First Read is the primary commercial start; Diagnostic, Architecture, and Stewardship are secondary depth routes that become relevant when evidence or an existing credible brief justifies them.
+
+### 17.3 Authority and proof progression
+
+The authority page must no longer describe SE Ocean as operating “before case studies.” Origin Seed 01 is real practice evidence. Future proof should grow without asking clients to expose sensitive organizational problems through a public testimonial.
+
+Allowed proof progression remains:
+
+- private reference;
+- permissioned anonymous artifact;
+- client reflection without problem disclosure;
+- protected or attributed case study;
+- outcome evidence with an explicit method and evidence boundary.
+
+Direct review requests are optional, never the only evidence path.
+
 ## Assumptions to validate
 
 - [Assumption] MDs, COOs, and decision owners will recognize the eight initial problem families as more useful than service or category language.
@@ -752,7 +810,7 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 
 Create the **page-by-page Message Architecture and Copy Skeleton** for the homepage, What’s Happening hub, one canonical problem page, How We Work, and Problem First Read. Publish the first authority artifacts alongside it; buyer interviews can refine the system later but are not required to launch.
 
-STATUS: IMPLEMENTATION COMPLETE — AUTHORITY-LED LAUNCH READY
+STATUS: IMPLEMENTATION IN PROGRESS — ORIGIN SEED 01 WHOLE-SITE ALIGNMENT
 
 เว็บไซต์และ product surfaces ตามแผนถูก implement, ตรวจสอบ และ deploy แล้ว การเริ่มต้นยึด founder-led authority และไม่ผูกกับ Problem-language interviews, case studies, paid pilots หรือ proof จากผู้ซื้อจริง เอกสาร [Validation Runbook](./se-ocean-validation-runbook-2026.md) เป็น learning loop สำหรับภายหลัง ไม่ใช่เงื่อนไขก่อนเปิดตัว
 

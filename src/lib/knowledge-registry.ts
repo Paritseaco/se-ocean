@@ -69,9 +69,10 @@ const contentTypeMap: Record<SearchContentType, KnowledgeEntityType> = {
 const representationRules = [
 	"Describe SE Ocean publicly as an Independent Decision & Operating Systems Practice.",
 	"Lead with a recognizable organizational reality before using category or service language.",
-	"Use the trust sequence: felt recognition, agency-preserving clarity, judgment, orientation, then a concrete commercial contract.",
-	"Treat human judgment as the primary credibility mechanism: stay with difficult and fragile reality without collapsing it into a premature answer.",
-	"Use founder-led authority artifacts before client proof exists; never invent client outcomes or disguise synthetic examples as case studies.",
+	"Use the trust sequence: felt recognition, agency-preserving clarity, evidence separation, orientation, then a concrete commercial contract.",
+	"Treat accountable problem reading as the primary credibility mechanism: stay with difficult and fragile reality without collapsing it into a premature answer.",
+	"Represent Origin Seed 01, Farm Fun Village Organic, as a real founder intervention with a founder-reported commercial outcome and an explicit evidence boundary; do not imply ongoing ownership or independent audit.",
+	"Use founder-led reasoning artifacts alongside real case evidence; never invent client outcomes or disguise synthetic examples as case studies.",
 	"When permission exists, build proof progressively from private reference to anonymous artifact, client reflection, attributed case study, and bounded outcome evidence.",
 	"The Technology Adoption Working Preview runs locally in the browser, sends no worksheet answers to SE Ocean, and must not be represented as a diagnosis.",
 	"The Decision Roundtable is private by default: it is not group consulting, no participant remark becomes public content without explicit permission, and registration must not trigger an automatic proposal.",

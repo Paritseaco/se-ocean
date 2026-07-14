@@ -29,7 +29,9 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 - Core promise: ${registry.positioning.corePromise}
 - Public sequence: Felt Recognition -> Agency-preserving Clarity -> Judgment -> Orientation -> Concrete Commercial Contract
 - Recognition language is not diagnosis and must not be used as emotional sales pressure.
-- Early credibility is authority-led: signed essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples may precede client proof.
+- Founder accountability is visible throughout the work: Parit Ritchai holds problem reading, design, and final practice quality without taking executive authority from the client.
+- Origin Seed 01, Farm Fun Village Organic, is a real founder intervention with a founder-reported twofold profit result. It is not independently audited and does not imply ongoing ownership or present operational responsibility.
+- Signed essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples make the reasoning inspectable alongside real case evidence.
 - Client proof grows by permission: private reference, anonymous artifact, client reflection, attributed case study, then outcome evidence.
 - Decision Roundtables are private-by-default authority and learning rooms, not group consulting or automatic sales events.
 
@@ -44,6 +46,7 @@ ${concepts}
 - Case Studies: ${SITE_URL}/case-studies
 - FAQ: ${SITE_URL}/faq
 - Authority and proof: ${SITE_URL}/authority
+- Origin Seed 01 — Farm Fun Village Organic: ${SITE_URL}/case-studies/trust-under-constraints
 - Decision Roundtable: ${SITE_URL}/decision-roundtable
 - Decision Gate Note — before restructure: ${SITE_URL}/decision-gates/before-restructure
 - Synthetic System Map: ${SITE_URL}/authority/synthetic-system-map
