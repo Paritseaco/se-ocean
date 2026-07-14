@@ -4,6 +4,8 @@ import { homepagePrivateTruths, problemLanguagePatterns, type ProblemLanguageLan
 import { coreServicePathway, servicePath } from "../data/service-pathway";
 import { byOrder } from "../lib/cms-content";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
+import EvidencePlate from "./visual/EvidencePlate.astro";
+import chiliEvidenceScan from "../assets/evidence/chili-evidence-scan.png";
 
 interface Props {
 	lang?: ProblemLanguageLang;
@@ -133,21 +135,23 @@ const pageDescription = th
 					<p class="eyebrow">{th ? "วิธีคิดนี้ทำงานจริงอย่างไร" : "How this way of thinking works in reality"}</p>
 					<h2>{th ? "ความเข้าใจอุตสาหกรรมสำคัญ แต่ข้อได้เปรียบแรกคือรู้ว่าจะจัดความไม่รู้และค้นหาความจริงอย่างไร" : "Industry knowledge matters. The first advantage is knowing how to organize uncertainty and find what is true."}</h2>
 					<p>{th ? "Farm Fun Village Organic เป็นกรณีที่ความรู้ด้าน Tech ระบบ โครงสร้าง และมนุษย์ ต้องเข้าไปทำงานในธุรกิจพริกแห้งที่ไม่คุ้นเคย สิ่งที่เชื่อมสองโลกเข้าด้วยกันไม่ใช่สินค้า แต่คือข้อจำกัด การตัดสินใจ ผู้มีส่วนได้เสีย และความไว้วางใจ" : "Farm Fun Village Organic brought experience in technology, systems, structure, and people into an unfamiliar dried-chili business. What connected the two worlds was not the product. It was constraints, decisions, stakeholders, and trust."}</p>
-				</header>
-				<a class="evidence__case" href={evidenceHref}>
-					<div class="evidence__case-head">
-						<p>{th ? "Origin Seed 01 · กรณีที่เข้าไปช่วยธุรกิจจริง" : "Origin Seed 01 · Real business intervention"}</p>
-						<span aria-hidden="true">↗</span>
-					</div>
-					<h3>Farm Fun Village Organic</h3>
-					<p class="evidence__case-lede">{th ? "โจทย์ไม่ใช่การทำพริกให้ดูพรีเมียม แต่คือทำให้ธุรกิจเดินต่อได้ เมื่อต้นทุนวัตถุดิบอยู่ระดับราคาขายปลีก ต้นน้ำเปลี่ยนไม่ได้ และผู้ซื้อยังไม่เห็นเหตุผลว่าพริกแต่ละยี่ห้อต่างกันอย่างไร" : "The question was not how to make chili look premium. It was how the business could continue when raw material cost sat at retail price, upstream conditions could not be changed, and buyers saw little reason to distinguish one brand from another."}</p>
 					<div class="evidence__logic">
-						<div><span>01</span><strong>{th ? "ตั้งโจทย์ใหม่" : "Reframe"}</strong><p>{th ? "ไม่แข่งในสมการต้นทุนที่เสียเปรียบ แต่หาคุณค่าที่ตลาดยังไม่เคยใช้ตัดสินใจ" : "Do not compete inside a losing cost equation. Find value the market has not learned to choose by."}</p></div>
-						<div><span>02</span><strong>{th ? "ทำให้เชื่อได้" : "Make it credible"}</strong><p>{th ? "สร้างการคัด ตรวจรับรอง บรรจุ และภาษาที่ทำให้ความสะอาดและความปลอดภัยตรวจสอบได้" : "Build selection, verification, packaging, and language that make cleanliness and safety credible."}</p></div>
-						<div><span>03</span><strong>{th ? "ทำให้เกิดผลจริง" : "Make it work"}</strong><p>{th ? "สร้างเหตุผลของ Margin ใหม่จนขายได้จริงและมีกำไรเท่าตัวตามผลที่ผู้ก่อตั้งรายงาน" : "Create a defensible new margin, with real sales and a reported twofold profit result."}</p></div>
+						<div><span>01</span><strong>{th ? "ตั้งโจทย์ใหม่" : "Reframe"}</strong><p>{th ? "ออกจากสมการต้นทุนที่เสียเปรียบ" : "Leave the losing cost equation."}</p></div>
+						<div><span>02</span><strong>{th ? "ทำให้เชื่อได้" : "Make it credible"}</strong><p>{th ? "เปลี่ยนความกังวลให้มีหลักฐานตรวจได้" : "Turn concern into evidence people can inspect."}</p></div>
+						<div><span>03</span><strong>{th ? "ทำให้เกิดผลจริง" : "Make it work"}</strong><p>{th ? "สร้าง Margin ที่มีคุณค่ารองรับ" : "Build margin supported by real value."}</p></div>
 					</div>
-					<span class="evidence__case-link">{th ? "อ่านเรื่องเต็มและวิธีตัดสินใจ" : "Read the full story and decision logic"} <b aria-hidden="true">→</b></span>
-				</a>
+				</header>
+				<EvidencePlate
+					image={chiliEvidenceScan}
+					alt={th ? "ภาพพริกป่นและพริกแห้งที่ถูกวางเป็นหลักฐาน พร้อมจุดตรวจเรื่องแหล่งที่มา การปนเปื้อน และคุณภาพ" : "Ground and dried chili presented as evidence with inspection points for source, contamination, and quality"}
+					eyebrow={th ? "จากวัตถุดิบที่ดูเหมือนกัน สู่ความเชื่อมั่นที่ตรวจสอบได้" : "From an interchangeable ingredient to verifiable trust"}
+					title={th ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}
+					caption={th ? "ภาพนี้ทำให้เห็นจุดเปลี่ยนของเคส: สิ่งที่ตลาดมองข้ามถูกเปลี่ยนให้เป็นเหตุผลในการเลือก และเป็นคุณค่าที่รองรับ Margin ได้จริง" : "This visual marks the turn in the case: an overlooked concern became a reason to choose and a value that could support viable margin."}
+					index="ORIGIN SEED 01"
+					href={evidenceHref}
+					linkLabel={th ? "อ่านเรื่องเต็มและวิธีตัดสินใจ" : "Read the full story and decision logic"}
+					variant="crop"
+				/>
 			</div>
 		</section>
 	)}
@@ -251,27 +255,17 @@ const pageDescription = th
 	.judgment__columns article:last-child { border-right: 0; }
 	.judgment__columns span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
 	.judgment__columns p { margin-top: .7rem; color: var(--ink-2); font-size: .9rem; line-height: 1.65; }
-	.judgment__case > a, .evidence__grid a { display: inline-block; margin-top: 1.25rem; color: var(--accent-indigo-deep); text-decoration: none; }
-	.evidence { overflow: hidden; border-block: 1px solid var(--line); background: var(--paper-3); }
-	.evidence__frame { display: grid; grid-template-columns: minmax(16rem, .82fr) minmax(0, 1.18fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; }
-	.evidence__intro { max-width: 34rem; }
+	.judgment__case > a { display: inline-block; margin-top: 1.25rem; color: var(--accent-indigo-deep); text-decoration: none; }
+	.evidence { overflow: hidden; border-block: 1px solid var(--line); background: var(--paper-2); }
+	.evidence__frame { display: grid; grid-template-columns: minmax(16rem, .75fr) minmax(0, 1.25fr); gap: clamp(3rem, 7vw, 6rem); align-items: center; }
+	.evidence__intro { max-width: 35rem; }
 	.evidence__intro h2 { margin-top: .8rem; }
-	.evidence__intro > p:last-child { margin-top: 1.35rem; color: var(--ink-2); line-height: 1.8; }
-	.evidence__case { position: relative; display: block; isolation: isolate; padding: clamp(2.5rem, 4.5vw, 4rem) clamp(1.6rem, 3.5vw, 3.5rem); overflow: hidden; background: var(--ink-1); color: var(--paper-pure); text-decoration: none; }
-	.evidence__case::before { position: absolute; inset: auto -11rem -15rem auto; z-index: -1; width: 35rem; height: 35rem; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; box-shadow: 0 0 0 7rem rgba(255,255,255,.025), 0 0 0 14rem rgba(255,255,255,.018); content: ""; }
-	.evidence__case-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-	.evidence__case-head p { margin: 0; color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .035em; text-transform: uppercase; }
-	.evidence__case-head span { color: var(--paper-pure); }
-	.evidence__case h3 { max-width: 17ch; margin-top: clamp(2.2rem, 5vw, 4rem); color: inherit; font-family: var(--font-heading); font-size: clamp(2rem, 3.2vw, 3.35rem); font-weight: 400; line-height: 1.02; text-wrap: balance; }
-	.evidence__case-lede { max-width: 39rem; margin-top: 1.6rem; color: rgba(255,255,255,.76); font-size: clamp(1rem, 1.4vw, 1.14rem); line-height: 1.75; }
-	.evidence__logic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: clamp(2.2rem, 4vw, 3.5rem); border-top: 1px solid rgba(255,255,255,.26); }
-	.evidence__logic > div { padding-top: 1rem; }
-	.evidence__logic span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
-	.evidence__logic strong { display: block; margin-top: .55rem; font-size: .98rem; font-weight: 500; }
-	.evidence__logic p { margin: .45rem 0 0; color: rgba(255,255,255,.65); font-size: .86rem; line-height: 1.6; }
-	.evidence__case-link { display: inline-flex; gap: .8rem; align-items: center; margin-top: 2.8rem; color: var(--paper-pure); font-size: .86rem; }
-	.evidence__case-link b { color: var(--accent-amber); font-size: 1rem; font-weight: 400; }
-	.evidence__case:hover .evidence__case-link { text-decoration: underline; text-underline-offset: .26em; }
+	.evidence__intro > p:not(.eyebrow) { margin-top: 1.35rem; color: var(--ink-2); line-height: 1.8; }
+	.evidence__logic { margin-top: 2rem; border-top: 1px solid var(--line-strong); }
+	.evidence__logic > div { display: grid; grid-template-columns: 2rem minmax(8rem, .7fr) 1fr; gap: .8rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+	.evidence__logic span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.evidence__logic strong { font-size: .92rem; font-weight: 600; }
+	.evidence__logic p { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.55; }
 	.commercial { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
 	.commercial h2 { color: var(--ink-1); }
 	.commercial__decision { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(20rem, .8fr); border: 1px solid var(--line); }
@@ -325,10 +319,7 @@ const pageDescription = th
 		.felt-hero h1 { font-size: clamp(2.5rem, 11vw, 3.35rem); }
 		.problem-grid { grid-template-columns: 1fr; }
 		.problem-grid > a { min-height: 0; }
-		.evidence__logic { grid-template-columns: 1fr; gap: 0; }
-		.evidence__logic > div { display: grid; grid-template-columns: 2rem minmax(8rem, .65fr) 1fr; gap: .7rem; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,.16); }
-		.evidence__logic > div:last-child { border-bottom: 0; }
-		.evidence__logic strong, .evidence__logic p { margin: 0; }
+		.evidence__logic > div { grid-template-columns: 2rem minmax(7rem, .65fr) 1fr; }
 		.commercial__start { min-height: 0; }
 		.commercial__start > small { margin-top: 4rem; }
 		.commercial__start dl { grid-template-columns: 1fr; }

@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import { NextDecision } from "./ux";
 import { byOrder, caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
+import EvidencePlate from "./visual/EvidencePlate.astro";
+import chiliEvidenceScan from "../assets/evidence/chili-evidence-scan.png";
 
 interface Props {
 	lang?: "en" | "th";
@@ -73,13 +75,26 @@ const structuredData = {
 					<a href={hrefFor(featured)}>{isThai ? "อ่านเรื่องเต็ม วิธีตัดสินใจ และผลลัพธ์" : "Read the full story, decision logic, and outcome"} →</a>
 				</header>
 
-				<div class="origin-sequence" {...featured.edit?.signature_sequence}>
-					{featuredSequence.map((line, index) => (
-						<div class:list={["origin-sequence__line", index === 1 && "is-turn", index === featuredSequence.length - 1 && "is-outcome"]}>
-							<span>{String(index + 1).padStart(2, "0")}</span>
-							<p>{line}</p>
-						</div>
-					))}
+				<div class="origin-feature__story">
+					<EvidencePlate
+						image={chiliEvidenceScan}
+						alt={isThai ? "พริกป่นและพริกแห้งพร้อมจุดตรวจเรื่องแหล่งที่มา การปนเปื้อน และคุณภาพ" : "Ground and dried chili with inspection points for source, contamination, and quality"}
+						eyebrow={isThai ? "ความเสี่ยงที่ซ่อนอยู่ในสินค้าที่ดูเหมือนกัน" : "Hidden risk inside an apparently interchangeable product"}
+						title={isThai ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}
+						caption={isThai ? "ภาพสรุปจุดที่ทำให้ข้อเสียด้านต้นทุนถูกเปลี่ยนเป็นคุณค่าที่ลูกค้ามองเห็นและตรวจสอบได้" : "A visual summary of how a cost disadvantage became value customers could see and verify."}
+						index="ORIGIN SEED 01"
+						href={hrefFor(featured)}
+						linkLabel={isThai ? "เปิดเคสเต็ม" : "Open the full case"}
+						variant="crop"
+					/>
+					<div class="origin-sequence" {...featured.edit?.signature_sequence}>
+						{featuredSequence.map((line, index) => (
+							<div class:list={["origin-sequence__line", index === 1 && "is-turn", index === featuredSequence.length - 1 && "is-outcome"]}>
+								<span>{String(index + 1).padStart(2, "0")}</span>
+								<p>{line}</p>
+							</div>
+						))}
+					</div>
 				</div>
 
 				<aside class="origin-outcome">
@@ -184,6 +199,7 @@ const structuredData = {
 	.origin-feature header h2 { margin-top: .75rem; font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.04; }
 	.origin-feature header > p:not(.eyebrow) { margin-top: 1.3rem; color: var(--ink-2); line-height: 1.8; }
 	.origin-feature header a { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
+	.origin-feature__story { display: grid; gap: 2rem; }
 	.origin-sequence { border-top: 1px solid var(--line-strong); }
 	.origin-sequence__line { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 	.origin-sequence__line span { color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; }

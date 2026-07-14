@@ -3,6 +3,9 @@ import Base from "../layouts/Base.astro";
 import { NextDecision } from "./ux";
 import { caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
+import EvidencePlate from "./visual/EvidencePlate.astro";
+import chiliEvidenceScan from "../assets/evidence/chili-evidence-scan.png";
+import originSeedSystemMap from "../assets/evidence/origin-seed-system-map.png";
 
 interface Props {
 	lang?: "en" | "th";
@@ -167,6 +170,19 @@ const structuredData = {
 			</div>
 		</section>
 
+		<section class="story-visual story-section" aria-label={isThai ? "ภาพอธิบายหลักฐานของเคส" : "Case evidence visual"}>
+			<div class="container story-visual__inner">
+				<EvidencePlate
+					image={chiliEvidenceScan}
+					alt={isThai ? "พริกป่นและพริกแห้งที่ถูกนำเสนอเหมือนวัตถุหลักฐาน พร้อมจุดตรวจเรื่องแหล่งที่มา สิ่งปนเปื้อน ความเสี่ยง aflatoxin และคุณภาพ" : "Ground and dried chili presented like evidence, with inspection points for origin, foreign matter, aflatoxin risk, and quality"}
+					eyebrow={isThai ? "Evidence scan · สิ่งที่ตาเปล่ามองไม่เห็นหลังวัตถุดิบถูกบด" : "Evidence scan · what the eye cannot inspect after the ingredient is ground"}
+					title={isThai ? "สิ่งที่ดูเหมือนกันในชั้นวาง อาจมีความจริงก่อนถึงชั้นวางไม่เหมือนกัน" : "What looks interchangeable on the shelf may have a very different reality before it reaches the shelf."}
+					caption={isThai ? "การคัดวัตถุดิบ ผลตรวจอิสระ และขอบเขตคำกล่าวอ้าง ทำให้ความไว้วางใจไม่ต้องอาศัยภาพลักษณ์เพียงอย่างเดียว" : "Material selection, independent testing, and disciplined claim boundaries meant trust did not have to rest on image alone."}
+					index="PLATE 01 · TRUST UNDER CONSTRAINTS"
+				/>
+			</div>
+		</section>
+
 		<section class="system-built story-section">
 			<div class="container system-built__grid">
 				<div class="system-built__intro">
@@ -178,6 +194,19 @@ const structuredData = {
 					{artifacts.map((item, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></div>)}
 				</div>
 				{data.decision_improved && <blockquote {...caseStudy.edit?.decision_improved}>{data.decision_improved}</blockquote>}
+			</div>
+		</section>
+
+		<section class="story-visual story-visual--system story-section" aria-label={isThai ? "แผนภาพวิธีอ่านระบบ" : "System-reading map"}>
+			<div class="container story-visual__inner">
+				<EvidencePlate
+					image={originSeedSystemMap}
+					alt={isThai ? "แผนภาพลำดับจากความไม่รู้ อ่านระบบ สร้างหลักฐานและความไว้วางใจ ไปสู่ทางออกที่ใช้ได้จริง" : "A system map moving from unknown inputs through reading the system and building evidence and trust to a viable path"}
+					eyebrow={isThai ? "System atlas · วิธีเดินจากข้อมูลไม่ครบไปสู่ทางออกที่รับผิดชอบ" : "System atlas · moving from incomplete information to a responsible path"}
+					title={isThai ? "ความไม่รู้ไม่จำเป็นต้องถูกกลบด้วยคำตอบเร็ว ๆ แต่ต้องถูกจัดให้รู้ว่าควรตรวจอะไรต่อ" : "Uncertainty does not need to be covered by a fast answer. It needs to be organized into what should be examined next."}
+					caption={isThai ? "ลำดับของงานคืออ่านข้อจำกัดและผู้มีส่วนได้เสีย สร้างหลักฐานที่เปลี่ยนการตัดสินใจ แล้วออกแบบทางออกเฉพาะส่วนที่จำเป็น โดยไม่รื้อสิ่งที่ยังทำงานได้" : "The work reads constraints and stakeholders, creates evidence that changes the decision, then designs only what is necessary without dismantling what still works."}
+					index="PLATE 02 · READ THE SYSTEM"
+				/>
 			</div>
 		</section>
 
@@ -334,6 +363,9 @@ const structuredData = {
 	.story-outcome h2 { max-width: 22ch; margin: 0; color: inherit; font-size: clamp(2.05rem, 3vw, 3.05rem); line-height: 1.13; }
 	.story-outcome__grid > div:last-child > p { max-width: 44rem; margin-top: 1.5rem; color: rgba(255,255,255,.78); line-height: 1.8; }
 	.story-outcome small { display: block; max-width: 43rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,.3); padding-top: 1rem; color: rgba(255,255,255,.58); line-height: 1.65; }
+	.story-visual { border-block: 1px solid var(--line); background: color-mix(in srgb, var(--story-cream) 72%, var(--paper-pure)); }
+	.story-visual__inner { max-width: 78rem; }
+	.story-visual--system { background: var(--paper-2); }
 	.story-meaning { background: var(--story-cream); }
 	.story-meaning__grid { display: grid; grid-template-columns: minmax(8rem, .22fr) minmax(0, 1fr); gap: clamp(2rem, 4.5vw, 4.5rem); }
 	.story-meaning__grid > .chapter { grid-column: 1 / -1; }

@@ -48,6 +48,17 @@ Secondary variants:
 - **Reality Field**: scattered points becoming legible patterns.
 - **Operating Currents**: directed flow lines for work and implementation pages.
 - **Structural Atlas**: map-like annotations, tables, and evidence markers.
+- **Evidence Scan**: a real material or situation presented with restrained inspection markers so hidden risk becomes visible.
+- **Evidence Plate**: a bounded editorial surface combining a real image, a short interpretation, and an explicit evidence boundary.
+
+The supplied Origin Seed 01 references establish the preferred expression of these variants: off-white material surfaces, deep navy structure, vermillion decision markers, fine measurement lines, annotated evidence, and editorial rather than promotional composition. They are reference plates for a reusable system, not a template to paste across every page.
+
+Evidence Plates must follow four rules:
+
+1. Use a real image or a purpose-built infographic asset; do not simulate the asset with decorative CSS.
+2. Keep the interpretive headline and evidence boundary as accessible HTML outside the image.
+3. Use motion only to reveal the plate or clarify a sequence; never make the evidence theatrical.
+4. Place the plate at a narrative turn where it reduces cognitive load, not simply where the page has empty space.
 
 ## 4. UX Principle Update
 
