@@ -21,8 +21,8 @@ const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } 
 	</div>
 	{(primaryHref || secondaryHref) && (
 		<div class="next-decision__actions">
-			{primaryHref && primaryLabel && <Button href={primaryHref} variant="primary">{primaryLabel}</Button>}
-			{secondaryHref && secondaryLabel && <Button href={secondaryHref} variant="text">{secondaryLabel}</Button>}
+			{primaryHref && primaryLabel && <Button href={primaryHref} variant="primary" tone="dark">{primaryLabel}</Button>}
+			{secondaryHref && secondaryLabel && <Button href={secondaryHref} variant="text" tone="dark">{secondaryLabel}</Button>}
 		</div>
 	)}
 </aside>
@@ -82,20 +82,12 @@ const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } 
 		justify-content: flex-end;
 	}
 
-	.next-decision :global(.primitive-button.is-primary) {
-		border-color: var(--paper-pure);
-		background: var(--paper-pure);
-		color: var(--paper-dark);
-		box-shadow: none;
-	}
-
-	.next-decision :global(.primitive-button.is-primary:hover) {
+	.next-decision :global(.primitive-button.on-dark.is-primary:hover) {
 		border-color: var(--accent-amber-on-dark);
 		background: var(--accent-amber-on-dark);
 	}
 
-	.next-decision :global(.primitive-button.is-text) {
-		color: var(--paper-pure);
+	.next-decision :global(.primitive-button.on-dark.is-text) {
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, var(--paper-pure) 38%, transparent);
 		text-underline-offset: .3em;

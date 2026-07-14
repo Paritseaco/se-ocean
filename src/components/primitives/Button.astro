@@ -3,6 +3,7 @@ interface Props {
 	href?: string;
 	label?: string;
 	variant?: "primary" | "secondary" | "quiet" | "text";
+	tone?: "light" | "dark";
 	size?: "sm" | "md" | "lg";
 	disabled?: boolean;
 	external?: boolean;
@@ -14,6 +15,7 @@ const {
 	href,
 	label,
 	variant = "secondary",
+	tone = "light",
 	size = "md",
 	disabled = false,
 	external = false,
@@ -21,7 +23,7 @@ const {
 	ariaLabel,
 } = Astro.props;
 
-const className = ["primitive-button", `is-${variant}`, `is-${size}`, disabled ? "is-disabled" : ""]
+const className = ["primitive-button", `is-${variant}`, `is-${size}`, `on-${tone}`, disabled ? "is-disabled" : ""]
 	.filter(Boolean)
 	.join(" ");
 const rel = external ? "noreferrer" : undefined;
@@ -108,6 +110,43 @@ const target = external ? "_blank" : undefined;
 		background: transparent;
 		padding-inline: 0;
 		color: var(--accent-indigo-deep);
+	}
+
+	/*
+	 * Dark surfaces are an explicit component state. Keeping the inverse
+	 * palette here prevents a page-level text override from producing white
+	 * text on the secondary button's default white background.
+	 */
+	.primitive-button.on-dark.is-primary {
+		border-color: var(--paper-pure);
+		background: var(--paper-pure);
+		color: var(--paper-dark);
+		box-shadow: none;
+	}
+
+	.primitive-button.on-dark.is-secondary {
+		border-color: var(--line-on-dark);
+		background: transparent;
+		color: var(--paper-pure);
+	}
+
+	.primitive-button.on-dark.is-secondary:hover {
+		border-color: var(--paper-pure);
+		background: color-mix(in srgb, var(--paper-pure) 8%, transparent);
+	}
+
+	.primitive-button.on-dark.is-quiet {
+		border-color: var(--line-on-dark);
+		background: var(--paper-dark-raised);
+		color: var(--paper-pure);
+	}
+
+	.primitive-button.on-dark.is-text {
+		color: var(--paper-pure);
+	}
+
+	.primitive-button.on-dark:focus-visible {
+		outline-color: var(--accent-amber-on-dark);
 	}
 
 	.primitive-button.is-disabled {

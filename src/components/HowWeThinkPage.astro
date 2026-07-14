@@ -33,9 +33,9 @@ const structuredData = {
 				<h1 {...page.headlineAttrs}>{t(page.headline)}</h1>
 				<p class="thinking-hero__lede" {...page.ledeAttrs}>{t(page.lede)}</p>
 				<div class="thinking-hero__actions">
-					<Button href={t(page.ctaHref)} variant="primary" size="lg">{t(page.ctaLabel)}</Button>
+					<Button href={t(page.ctaHref)} variant="primary" tone="dark" size="lg">{t(page.ctaLabel)}</Button>
 					{page.secondaryCtaHref && page.secondaryCtaLabel && (
-						<Button href={t(page.secondaryCtaHref)} variant="secondary" size="lg">{t(page.secondaryCtaLabel)}</Button>
+						<Button href={t(page.secondaryCtaHref)} variant="secondary" tone="dark" size="lg">{t(page.secondaryCtaLabel)}</Button>
 					)}
 				</div>
 			</div>
@@ -147,8 +147,6 @@ const structuredData = {
 	}
 
 	.thinking-hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
-	.thinking-hero :global(.primitive-button.is-primary) { border-color: var(--paper-pure); background: var(--paper-pure); color: var(--paper-dark); }
-	.thinking-hero :global(.primitive-button.is-secondary) { border-color: var(--line-on-dark); color: var(--paper-pure); }
 
 	.thinking-contract { border-top: 2px solid var(--accent-amber); padding-top: 1rem; }
 	.thinking-contract p { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
