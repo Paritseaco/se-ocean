@@ -8,6 +8,8 @@ Update (14 July 2026, Origin evidence): `/case-studies` now uses an Origin Stori
 
 Update (14 July 2026, Origin opening and type hierarchy): the Origin Seed 01 detail page now establishes the cross-industry problem-solving capability before naming the chili context. Farm Fun Village Organic is presented as the real case behind the principle, not as the opening subject. The page uses a restrained editorial type scale, shorter line lengths, stepped chapter headings, and mobile-specific display limits so the narrative can be read rather than scanned as a sequence of oversized statements. The supporting capability paragraph remains connected to the editable `judgment_capability` CMS field.
 
+Update (14 July 2026, domain bridge): the Origin Seed 01 detail page now includes a deliberate chapter between the transferable-capability thesis and the chili-business context. It contrasts the founder's technology, systems, human-work, and decision background with an unfamiliar food category, then reveals the common underlying structure: constraints, incomplete information, stakeholder interests, evidence, and consequential decisions. The editable `first_assumption` CMS field now carries the background contrast used in this bridge.
+
 ## Purpose
 
 Close the website migration only when the public journey, CMS editing surface, and operational interfaces agree with the approved authority-led strategy. This is not a buyer-research gate and does not require client proof.

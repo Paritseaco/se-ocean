@@ -34,6 +34,8 @@ Farm Fun Village Organic is **Origin Seed 01**: one of two currently identified 
 
 The detail-page opening must lead with the transferable capability before revealing the product domain. The reader should first understand that SE Ocean can organize uncertainty, read a system, and create a workable path without pretending to possess instant industry expertise. Farm Fun Village Organic then appears as the real case behind that principle. Product-specific language must not occupy the opening headline or make the page feel like a food-brand story before the strategic relevance is established.
 
+The opening must not jump directly from that capability claim into product mechanics. It requires a narrative bridge that makes the apparent distance visible: the founder's direct background in technology, systems, human-work relationships, and consequential decisions appears unrelated to dried chili; the case then reveals that underneath the industry label were the same structural materials—constraints, incomplete information, stakeholder interests, evidence, and decisions. This bridge answers the buyer's legitimate question, “Will you understand my business if you have not worked in my industry before?” without claiming instant domain expertise.
+
 Origin Seed typography must remain editorial and readable rather than monumental. A headline should establish the page thesis without consuming the full viewport; subsequent chapter headings must step down clearly in scale. No two adjacent sections should compete at the same display size, and mobile layouts must preserve a visible hierarchy between thesis, context, evidence, and supporting detail.
 
 Each Origin Seed must show five things:

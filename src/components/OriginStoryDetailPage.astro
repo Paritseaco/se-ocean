@@ -68,9 +68,37 @@ const structuredData = {
 						<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
 					</div>
 				</div>
-				<a class="story-scroll" href="#begin">{isThai ? "เริ่มอ่านเรื่องนี้" : "Begin the story"} <span aria-hidden="true">↓</span></a>
+				<a class="story-scroll" href="#bridge">{isThai ? "ดูว่าสองโลกนี้เชื่อมกันอย่างไร" : "See how the two worlds connect"} <span aria-hidden="true">↓</span></a>
 			</div>
 		</header>
+
+		<section id="bridge" class="domain-bridge story-section">
+			<div class="container domain-bridge__grid">
+				<p class="chapter"><span>00</span>{isThai ? "ก่อนเข้าสู่เรื่องของพริก" : "Before the chili story begins"}</p>
+				<div class="domain-bridge__story">
+					<p class="eyebrow">{isThai ? "คำถามที่ลูกค้ามีสิทธิ์ถาม" : "A question every client is entitled to ask"}</p>
+					<h2>{isThai ? "จากโลกของ Tech และระบบ สู่ธุรกิจพริกแห้งที่ฉันไม่เคยรู้จัก" : "From technology and systems into a dried-chili business I had never known."}</h2>
+					<p class="domain-bridge__background" {...caseStudy.edit?.first_assumption}>{data.first_assumption}</p>
+					<div class="domain-bridge__question">
+						<span>{isThai ? "แล้วฉันจะช่วยธุรกิจนี้ได้อย่างไร" : "Then how could I help this business?"}</span>
+						<p>{isThai ? "คำตอบไม่ใช่การทำเหมือนว่าฉันรู้เรื่องพริกอยู่แล้ว แต่คือการรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้อย่างไร จะหาหลักฐานจากตรงไหน และจะอ่านความสัมพันธ์ระหว่างคน งาน เงิน และความเสี่ยงร่วมกันอย่างไร" : "The answer was not to behave as if I already knew chili. It was to know how to organize what I did not yet know, where to look for evidence, and how to read people, work, money, and risk together."}</p>
+					</div>
+				</div>
+				<div class="domain-bridge__turn">
+					<div>
+						<p>{isThai ? "เมื่อวางชื่ออุตสาหกรรมไว้ข้างหนึ่ง โจทย์นี้กลับเป็นเรื่องที่คุ้นเคยอย่างยิ่ง" : "Once the industry label was set aside, the problem became deeply familiar."}</p>
+						<span>{isThai ? "มันคือระบบที่มี—" : "It was a system with—"}</span>
+					</div>
+					<ul>
+						<li>{isThai ? "โครงสร้างที่แตะไม่ได้ทั้งหมด" : "structures that could not simply be disturbed"}</li>
+						<li>{isThai ? "ข้อจำกัดที่ต้องออกแบบทางออกรอบมัน" : "constraints a solution had to work around"}</li>
+						<li>{isThai ? "ผู้มีส่วนได้เสียที่มีสิ่งสำคัญต้องรักษา" : "stakeholders with something important to protect"}</li>
+						<li>{isThai ? "การตัดสินใจที่ต้องรับผิดชอบต่อผลจริง" : "decisions accountable to real consequences"}</li>
+					</ul>
+					<blockquote>{isThai ? "สิ่งที่เปลี่ยนคือสินค้า สิ่งที่ไม่เปลี่ยนคือวิธีอ่านระบบ" : "The product changed. The discipline of reading the system did not."}</blockquote>
+				</div>
+			</div>
+		</section>
 
 		<section id="begin" class="story-opening story-section">
 			<div class="container story-opening__grid">
@@ -217,6 +245,19 @@ const structuredData = {
 	.story-section { padding-block: clamp(4.5rem, 7vw, 7rem); }
 	.chapter { display: flex; gap: .8rem; align-items: center; margin: 0; color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .025em; text-transform: uppercase; }
 	.chapter span { color: var(--story-rust); }
+	.domain-bridge { border-bottom: 1px solid var(--line); background: var(--story-cream); }
+	.domain-bridge__grid { display: grid; grid-template-columns: minmax(10rem, .34fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6rem); }
+	.domain-bridge__story h2 { max-width: 25ch; margin: .8rem 0 0; font-size: clamp(2.15rem, 3.5vw, 3.55rem); line-height: 1.1; letter-spacing: -.03em; }
+	.domain-bridge__background { max-width: 48rem; margin: 1.6rem 0 0; color: var(--ink-2); font-family: var(--font-heading); font-size: clamp(1.15rem, 1.65vw, 1.45rem); line-height: 1.7; }
+	.domain-bridge__question { display: grid; grid-template-columns: minmax(11rem, .42fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); max-width: 52rem; margin-top: 2.2rem; border-top: 1px solid var(--line-strong); padding-top: 1.2rem; }
+	.domain-bridge__question span { color: var(--story-rust); font-family: var(--font-mono); font-size: .72rem; line-height: 1.6; text-transform: uppercase; }
+	.domain-bridge__question p { margin: 0; color: var(--ink-2); line-height: 1.8; }
+	.domain-bridge__turn { grid-column: 2; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line-strong); padding-top: clamp(2rem, 4vw, 3rem); }
+	.domain-bridge__turn > div > p { max-width: 18ch; margin: 0; font-family: var(--font-heading); font-size: clamp(1.7rem, 2.6vw, 2.45rem); line-height: 1.25; }
+	.domain-bridge__turn > div > span { display: block; margin-top: 1.5rem; color: var(--story-rust); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
+	.domain-bridge__turn ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.domain-bridge__turn li { padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; }
+	.domain-bridge__turn blockquote { grid-column: 1 / -1; max-width: 46rem; margin: .5rem 0 0 auto; border-left: 2px solid var(--story-rust); padding-left: 1.25rem; font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.55; }
 	.story-opening__grid { display: grid; grid-template-columns: minmax(10rem, .34fr) minmax(0, 1fr); gap: clamp(2rem, 7vw, 6rem); }
 	.story-opening__copy h2 { max-width: 25ch; margin: 0; font-size: clamp(2.15rem, 3.5vw, 3.55rem); line-height: 1.1; letter-spacing: -.03em; }
 	.story-lede { font-family: var(--font-heading); font-size: clamp(1.15rem, 1.65vw, 1.45rem); line-height: 1.65; }
@@ -280,8 +321,8 @@ const structuredData = {
 	.story-close__grid > p { max-width: 25ch; margin: 0; color: rgba(255,255,255,.88); font-family: var(--font-heading); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.4; }
 	.story-close :global(.next-decision) { background: rgba(255,255,255,.06); color: var(--paper-pure); }
 	@media (max-width: 900px) {
-		.story-opening__grid, .human-reality__grid, .story-turn__grid, .customer-truth__grid, .system-built__grid, .story-outcome__grid, .story-meaning__grid, .story-close__grid { grid-template-columns: 1fr; }
-		.story-conditions, .customer-truth aside, .story-method, .story-proves { grid-column: 1; }
+		.domain-bridge__grid, .domain-bridge__turn, .story-opening__grid, .human-reality__grid, .story-turn__grid, .customer-truth__grid, .system-built__grid, .story-outcome__grid, .story-meaning__grid, .story-close__grid { grid-template-columns: 1fr; }
+		.domain-bridge__turn, .story-conditions, .customer-truth aside, .story-method, .story-proves { grid-column: 1; }
 		.story-hero__brand { grid-template-columns: 1fr; }
 		.human-reality blockquote { max-width: 23ch; }
 		.story-outcome strong { margin-top: 2.5rem; font-size: clamp(7rem, 32vw, 12rem); }
@@ -293,6 +334,9 @@ const structuredData = {
 		.story-hero h1 { max-width: none; font-size: clamp(2.35rem, 10.5vw, 3rem); line-height: 1.1; }
 		.story-hero__thesis { margin-top: 1.4rem; font-size: 1rem; }
 		.story-section { padding-block: 4rem; }
+		.domain-bridge__question { grid-template-columns: 1fr; }
+		.domain-bridge__turn > div > p { max-width: none; }
+		.domain-bridge__turn blockquote { grid-column: 1; margin-left: 0; }
 		.story-conditions { grid-template-columns: 1fr; }
 		.story-conditions div { min-height: auto; }
 		.story-conditions p { margin-top: 1.2rem; }
