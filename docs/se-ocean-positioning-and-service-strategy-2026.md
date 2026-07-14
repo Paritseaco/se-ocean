@@ -1,6 +1,6 @@
 # SE Ocean Problem Language, Positioning, Service and Product-led Strategy 2026
 
-Status: Approved commercial and communication source of truth — Origin Seed alignment in implementation
+Status: Approved commercial and communication source of truth — case-independent method and scalable evidence architecture in implementation
 
 Effective: 11 July 2026
 
@@ -748,63 +748,40 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 - The public IA becomes problem-led; services move downstream under How We Work and search-accessible routes.
 - Full visual redesign can proceed from the approved problem language and founder-led authority system; external buyer validation is a later learning loop, not a launch dependency.
 
-## 17. Origin Seed 01 alignment — 14 July 2026
+## 17. Case evidence alignment — revised 15 July 2026
 
-Farm Fun Village Organic is the first public Origin Seed and now acts as the clearest available evidence of how SE Ocean thinks and works. The case must not be reduced to “premium branding,” “cost competition,” or founder autobiography.
+The earlier `Origin Seed` framing is superseded. Farm Fun Village Organic remains a valuable real intervention, but it did not create SE Ocean and must not carry the identity or credibility of the whole practice.
 
-The business question was how the business could continue when raw material that should have entered at cost or wholesale level had to be bought at retail market price, upstream conditions could not be changed, stakeholders did not want the existing structure disturbed, and buyers saw little visible reason to distinguish one dried-chili brand from another.
+SE Ocean exists because the founder recognized a transferable ability to organize uncertainty, read systems and human reality together, find evidence that changes a decision, and create responsible ways forward. Cases demonstrate that ability in specific contexts.
 
-The intervention demonstrates this transferable sequence:
+### 17.1 Stable method
 
-1. enter a domain without pretending to know it already;
-2. organize what is unknown and find what can be verified;
-3. separate immovable constraints from decisions that remain controllable;
-4. identify a valuable customer concern the category has not yet made visible;
-5. build the process, evidence, boundaries, and language that make that concern credible;
-6. create a defensible margin through value customers can understand and verify—not through cosmetic premiumization;
-7. carry the decision into execution without unnecessarily disturbing the existing stakeholder structure.
+- Core pages must remain true without naming any case.
+- `/how-we-think` explains the durable method: organize unknowns, read the whole system, use constraints as design material, reframe the equation, find decision-changing evidence, design a viable intervention, and preserve client Agency.
+- Cross-domain ability does not mean instant industry expertise. It means knowing how to structure not-knowing, ask better questions, inspect evidence, and connect system, business, technology, and human reality.
+- Founder-led means one accountable reader and design authority throughout the work—not personality-led advice.
 
-The public lesson is:
+### 17.2 Scalable case library
 
-> SE Ocean does not need to know the client's industry better than the client on day one. It needs to know how to organize uncertainty, find the decision-changing truth, understand the human and structural constraints, and help build a viable way forward without adding avoidable risk or taking the client's authority away.
+- `/case-studies` is an expandable evidence library. Each case owns its context, industry, intervention, outcome, and evidence boundary.
+- Farm Fun Village Organic is `Case 01 / กรณีจริง 01`, not a founding myth or total explanation of SE Ocean.
+- Homepage may feature the first CMS-ordered case as supporting evidence and must link to the library.
+- Adding a case should require a new CMS record and optional ordering, not site-wide copy changes.
+- The founder-reported twofold profit result remains bounded, not independently audited, and not a claim of ongoing ownership.
 
-### 17.1 Whole-site language implications
+### 17.3 Whole-site language and proof
 
-- Replace abstract claims about “judgment” with visible client value: what was separated, what became knowable, what option was created, and which decision became safer or more productive.
-- Use “founder-led” to mean one accountable reader and design authority throughout the work—not personality-led advice.
+- Replace abstract claims with client value: what became visible, what was separated, which option was created, and which decision became safer or more productive.
 - Explain Agency concretely: SE Ocean is accountable for analysis and design quality; the client retains the decision whose consequences it carries.
-- Describe responsible change as solving the problem or creating new value while avoiding unnecessary cost, risk, disruption, dependency, or human load.
-- When discussing cross-domain ability, never imply instant domain expertise. State that the advantage is knowing how to organize not-knowing, ask different questions, inspect evidence, and connect system, business, and human reality.
-- Proof must show the level of evidence and the role held. The founder-reported twofold profit result is a real commercial outcome from the intervention period, not an independently audited result or a claim of ongoing ownership.
+- Describe responsible change as solving the problem or creating new value without unnecessary cost, risk, disruption, dependency, or human load.
+- Authority must come from a portfolio of surfaces: founder accountability, stable method, bounded cases, reasoning artifacts, and permissioned client evidence.
+- Proof progression remains private reference → permissioned anonymous artifact → client reflection → protected or attributed case study → bounded outcome evidence.
 
-### 17.2 Homepage information architecture
+### 17.4 Homepage information architecture
 
-The homepage is an orientation surface, not a duplicate of the Problems hub and Services hub.
+The homepage remains an orientation surface, not a duplicate of the Problems or Services hubs. Its sequence is recognition → how SE Ocean helps → representative problem paths → one featured case as supporting evidence → the bounded primary start → a clear route to share the live problem.
 
-Required sequence:
-
-1. recognize the difficult reality;
-2. state how SE Ocean helps without taking decision authority;
-3. show no more than four representative problem paths and link to the full library;
-4. show one Origin Seed as the primary evidence of the way of thinking;
-5. distinguish the bounded primary start from deeper work;
-6. provide one clear route to share the live problem.
-
-Do not place an eight-row problem directory next to a four-row service catalogue on the homepage. Do not give all services equal visual weight. Problem First Read is the primary commercial start; Diagnostic, Architecture, and Stewardship are secondary depth routes that become relevant when evidence or an existing credible brief justifies them.
-
-### 17.3 Authority and proof progression
-
-The authority page must no longer describe SE Ocean as operating “before case studies.” Origin Seed 01 is real practice evidence. Future proof should grow without asking clients to expose sensitive organizational problems through a public testimonial.
-
-Allowed proof progression remains:
-
-- private reference;
-- permissioned anonymous artifact;
-- client reflection without problem disclosure;
-- protected or attributed case study;
-- outcome evidence with an explicit method and evidence boundary.
-
-Direct review requests are optional, never the only evidence path.
+Problem First Read remains the primary commercial start. Diagnostic, Architecture, and Stewardship become relevant only when evidence or a credible existing brief justifies them.
 
 ## Assumptions to validate
 

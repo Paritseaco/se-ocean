@@ -557,21 +557,6 @@ export const standalonePages: Record<string, DecisionPage> = {
 				],
 			},
 			{
-				key: "origin-seed",
-				kicker: { en: "One real sequence", th: "ลำดับความคิดจากสถานการณ์จริง" },
-				title: { en: "Retail-priced input looked like a losing cost equation. The answer was not to pretend the cost could disappear.", th: "วัตถุดิบราคาเท่าขายปลีกทำให้สมการต้นทุนแทบไม่มีทางชนะ คำตอบจึงไม่ใช่ทำเหมือนว่าต้นทุนนั้นหายไปได้" },
-				body: {
-					en: "In the Farm Fun Village Organic case, the constraint remained. The reasoning moved elsewhere: if cost could not fall, margin had to rise; if margin had to rise, customers needed a reason worth paying for; if that reason was trust, trust needed process and evidence before the brand could claim it. Premium positioning was the output of the reasoning—not the starting ambition.",
-					th: "ในเคส Farm Fun Village Organic ข้อจำกัดยังอยู่เหมือนเดิม วิธีคิดจึงเดินไปอีกทาง: ถ้าลดต้นทุนไม่ได้ กำไรต่อหน่วยต้องสูงขึ้น ถ้ากำไรต้องสูงขึ้น ลูกค้าต้องมีเหตุผลที่ยอมจ่าย และถ้าเหตุผลนั้นคือความไว้วางใจ แบรนด์ต้องสร้างกระบวนการและหลักฐานก่อนจะกล่าวอ้าง ความเป็นพรีเมียมจึงเป็นผลลัพธ์ของการแก้สมการ ไม่ใช่ความตั้งใจแรก",
-				},
-				items: [
-					{ title: { en: "Constraint", th: "ข้อจำกัด" }, body: { en: "Input cost could not compete and upstream control was incomplete.", th: "ต้นทุนแข่งขันไม่ได้ และมองเห็นต้นน้ำไม่ครบ" } },
-					{ title: { en: "Reframe", th: "ตั้งโจทย์ใหม่" }, body: { en: "Stop asking how to sell the same commodity more cheaply. Ask what buyers cannot verify after purchase.", th: "เลิกถามว่าจะขายวัตถุดิบเดิมให้ถูกลงอย่างไร แล้วถามว่ามีอะไรที่ผู้ซื้อไม่มีทางตรวจเองได้หลังซื้อ" } },
-					{ title: { en: "Evidence", th: "สร้างหลักฐาน" }, body: { en: "Selection, independent testing, compliance, and claim boundaries made trust inspectable.", th: "การคัด การตรวจอิสระ ความถูกต้องตามข้อกำหนด และขอบเขตคำกล่าวอ้าง ทำให้ความไว้วางใจมีที่มา" } },
-					{ title: { en: "Outcome", th: "ผลลัพธ์" }, body: { en: "A defensible premium position and a founder-reported twofold profit result during the intervention period.", th: "เกิดตำแหน่งพรีเมียมที่มีเหตุผลรองรับ และผลกำไรเท่าตัวตามคำยืนยันของผู้ก่อตั้งในช่วงที่เข้าไปช่วย" } },
-				],
-			},
-			{
 				key: "evidence",
 				kicker: { en: "Evidence earns the right to act", th: "หลักฐานทำให้ความคิดมีสิทธิ์กลายเป็นการลงมือ" },
 				title: { en: "A good idea is not yet a responsible recommendation.", th: "ความคิดที่ดี ยังไม่เท่ากับคำแนะนำที่รับผิดชอบ" },
@@ -584,6 +569,21 @@ export const standalonePages: Record<string, DecisionPage> = {
 					{ title: { en: "What would contradict it?", th: "อะไรจะขัดแย้งกับมัน" }, body: { en: "A hypothesis that cannot be weakened is not being tested.", th: "สมมติฐานที่ไม่มีทางถูกทำให้อ่อนลง แปลว่ายังไม่ได้ถูกตรวจจริง" } },
 					{ title: { en: "What remains unknown?", th: "อะไรยังไม่รู้" }, body: { en: "Unknowns stay visible instead of being hidden inside confident language.", th: "สิ่งที่ยังไม่รู้ต้องยังมองเห็น ไม่ถูกซ่อนไว้ใต้ภาษาที่มั่นใจ" } },
 					{ title: { en: "What consequence sets the confidence threshold?", th: "ผลกระทบกำหนดระดับความมั่นใจอย่างไร" }, body: { en: "Replacing a person, changing a system, and running a reversible experiment should not require the same standard of proof.", th: "การเปลี่ยนคน เปลี่ยนระบบ และทดลองสิ่งที่ย้อนกลับได้ ไม่ควรใช้มาตรฐานหลักฐานเท่ากัน" } },
+				],
+			},
+			{
+				key: "intervention",
+				kicker: { en: "Turn understanding into a viable intervention", th: "เปลี่ยนความเข้าใจให้เป็นทางออกที่ระบบรับไหว" },
+				title: { en: "A responsible answer changes only what the evidence and consequence require.", th: "ทางออกที่รับผิดชอบเปลี่ยนเท่าที่จำเป็น ไม่ใช่เปลี่ยนทุกอย่างที่แตะได้" },
+				body: {
+					en: "Once the problem is clear enough, I translate the reasoning into decisions the organization can actually carry: what changes, what remains, who holds authority, how work moves, and what evidence will tell us whether the intervention is helping. The design has to survive real people, handoffs, exceptions, cost, and pressure—not only look coherent on paper.",
+					th: "เมื่อเห็นปัญหาชัดพอ ฉันจะแปลงเหตุผลให้เป็นการตัดสินใจที่องค์กรถือไปใช้ได้จริง: อะไรต้องเปลี่ยน อะไรควรคงไว้ ใครถืออำนาจ งานจะไหลอย่างไร และหลักฐานแบบไหนจะบอกว่าทางออกกำลังช่วยอยู่ แบบที่ดีต้องอยู่รอดท่ามกลางคนจริง จุดส่งต่องาน ข้อยกเว้น ต้นทุน และแรงกดดัน ไม่ใช่เพียงดูสมเหตุผลบนกระดาษ",
+				},
+				items: [
+					{ title: { en: "Change the smallest structural layer that matters", th: "เปลี่ยนชั้นโครงสร้างที่เล็กที่สุดแต่มีผลจริง" }, body: { en: "Avoid rebuilding the whole system when one boundary, decision path, or operating rule can change the outcome.", th: "ไม่รื้อทั้งระบบ หากการขยับขอบเขต เส้นทางตัดสินใจ หรือกติกาการทำงานเพียงจุดเดียวเปลี่ยนผลลัพธ์ได้" } },
+					{ title: { en: "Protect what still works", th: "รักษาสิ่งที่ยังทำงานได้ดี" }, body: { en: "A new design should not destroy useful capability, trust, or informal coordination without a stronger replacement.", th: "แบบใหม่ไม่ควรทำลายความสามารถ ความไว้วางใจ หรือการประสานงานที่ยังมีคุณค่า หากยังไม่มีสิ่งที่ดีกว่ามารองรับ" } },
+					{ title: { en: "Make authority and handoffs explicit", th: "ทำให้อำนาจและจุดส่งต่องานชัดเจน" }, body: { en: "People need to know who decides, who acts, who reviews, and where an exception goes.", th: "ทุกคนต้องรู้ว่าใครตัดสินใจ ใครลงมือ ใครทบทวน และเมื่อเกิดข้อยกเว้นต้องส่งไปที่ใด" } },
+					{ title: { en: "Define review and reversal before rollout", th: "กำหนดจุดทบทวนและทางถอยก่อนนำไปใช้" }, body: { en: "Acceptance criteria, warning signals, and reversible steps keep implementation from becoming blind commitment.", th: "เกณฑ์ตรวจรับ สัญญาณเตือน และขั้นตอนที่ย้อนกลับได้ ช่วยไม่ให้การนำไปใช้กลายเป็นการเดินหน้าทั้งที่ยังมองไม่เห็นผล" } },
 				],
 			},
 			{
@@ -601,10 +601,10 @@ export const standalonePages: Record<string, DecisionPage> = {
 				],
 			},
 		],
-		ctaLabel: { en: "Read the full real case", th: "อ่านกรณีจริงฉบับเต็ม" },
-		ctaHref: { en: "/case-studies/trust-under-constraints", th: "/th/case-studies/trust-under-constraints" },
-		secondaryCtaLabel: { en: "See how the work begins", th: "ดูว่างานเริ่มอย่างไร" },
-		secondaryCtaHref: { en: "/how-we-work", th: "/th/how-we-work" },
+		ctaLabel: { en: "See how the work proceeds", th: "ดูว่างานดำเนินต่ออย่างไร" },
+		ctaHref: { en: "/how-we-work", th: "/th/how-we-work" },
+		secondaryCtaLabel: { en: "Explore cases and evidence", th: "ดูกรณีจริงและหลักฐาน" },
+		secondaryCtaHref: { en: "/case-studies", th: "/th/case-studies" },
 	},
 	"how-we-work": {
 		slug: "how-we-work",

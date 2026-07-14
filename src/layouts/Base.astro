@@ -122,8 +122,8 @@ const navMenus = isThai
 			href: "/th/case-studies",
 			links: [
 				{ label: "ดูวิธีที่ปาริศอ่านและตัดสินใจ", href: "/th/how-we-think", description: "วิธีคิดฉบับเต็ม · จุดขายที่อยู่เบื้องหลังงานทุกชิ้น" },
-				{ label: "Farm Fun Village Organic", href: "/th/case-studies/trust-under-constraints", description: "กรณีจริงฉบับเต็ม · สร้างทางออกเมื่อข้อมูลและอำนาจควบคุมมีจำกัด" },
 				{ label: "ดูกรณีจริงและหลักฐานทั้งหมด", href: "/th/case-studies", description: "หน้ารวม · แยกสิ่งที่ทำจริง ผลที่เกิดขึ้น และสิ่งที่ยังกล่าวอ้างไม่ได้" },
+				{ label: "ดูผลงานและบริบทที่หล่อหลอมวิธีทำงาน", href: "/th/work", description: "กรณีจริง ต้นแบบ และประสบการณ์ที่อ่านตามขอบเขตหลักฐาน" },
 				{ label: "ดูที่มาของความน่าเชื่อถือ", href: "/th/authority", description: "วิธีถืออำนาจตัดสินใจ ความรับผิดชอบ และ proof ที่มีอยู่" },
 			],
 		},
@@ -158,8 +158,8 @@ const navMenus = isThai
 			href: "/case-studies",
 			links: [
 				{ label: "How Parit reads and decides", href: "/how-we-think", description: "Core thinking · The judgment behind every engagement." },
-				{ label: "Farm Fun Village Organic", href: "/case-studies/trust-under-constraints", description: "Full case · Creating a viable path with limited information and control." },
 				{ label: "See every real case and evidence artifact", href: "/case-studies", description: "Overview · What was done, what changed, and what remains unclaimed." },
+				{ label: "See selected work and practice contexts", href: "/work", description: "Real cases, prototypes, and experience read within their evidence boundaries." },
 				{ label: "See where authority comes from", href: "/authority", description: "How decision authority, accountability, and available proof are held." },
 			],
 		},
@@ -189,12 +189,12 @@ const utilityNav = isThai
 const footerGroups = isThai
 	? [
 		{ title: "ปัญหาที่ช่วยแก้", text: "เริ่มจากปัญหา ไม่ใช่ชื่อบริการ", links: [["ดูปัญหาทั้งหมด", "/th/problems"], ["เครื่องมือช่วยเรียกชื่อปัญหา", "/th/problem-naming-tool"], ["ประเมินความเสี่ยงของการตัดสินใจ", "/th/decision-risk-self-assessment"], ["FAQ", "/th/faq"]] },
-		{ title: "วิธีคิดและผลงานจริง", text: "ดูสายตา เหตุผล และหลักฐาน", links: [["วิธีคิดฉบับเต็ม", "/th/how-we-think"], ["Farm Fun Village Organic", "/th/case-studies/trust-under-constraints"], ["กรณีจริงทั้งหมด", "/th/case-studies"], ["Authority และ proof", "/th/authority"]] },
+		{ title: "วิธีคิดและผลงานจริง", text: "ดูสายตา เหตุผล และหลักฐาน", links: [["วิธีคิดฉบับเต็ม", "/th/how-we-think"], ["กรณีจริงทั้งหมด", "/th/case-studies"], ["ผลงานและบริบท", "/th/work"], ["Authority และ proof", "/th/authority"]] },
 		{ title: "เริ่มงานกับ SE Ocean", text: "ดูขอบเขต สิ่งส่งมอบ และจุดหยุด", links: [["Problem First Read", "/th/services/problem-first-read"], ["งานที่ว่าจ้างได้ทั้งหมด", "/th/services"], ["วิธีทำงาน", "/th/how-we-work"], ["Technology adoption", "/th/technology-adoption"], ["บทความ", "/th/insights"], ["เกี่ยวกับ", "/th/about"], ["เงื่อนไขการว่าจ้าง", "/th/commercial-terms"]] },
 	]
 	: [
 		{ title: "Problems we help solve", text: "Start with the problem, not a service name", links: [["See every problem", "/problems"], ["Name the problem", "/problem-naming-tool"], ["Assess decision risk", "/decision-risk-self-assessment"], ["FAQ", "/faq"]] },
-		{ title: "Thinking and real work", text: "See the eye, reasoning, and evidence", links: [["Core thinking", "/how-we-think"], ["Farm Fun Village Organic", "/case-studies/trust-under-constraints"], ["All real cases", "/case-studies"], ["Authority and proof", "/authority"]] },
+		{ title: "Thinking and real work", text: "See the eye, reasoning, and evidence", links: [["Core thinking", "/how-we-think"], ["All real cases", "/case-studies"], ["Selected work and contexts", "/work"], ["Authority and proof", "/authority"]] },
 		{ title: "Start work with SE Ocean", text: "See scope, outputs, and stopping points", links: [["Problem First Read", "/services/problem-first-read"], ["All commissionable work", "/services"], ["Working method", "/how-we-work"], ["Technology adoption", "/technology-adoption"], ["Insights", "/insights"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
 	];
 const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);

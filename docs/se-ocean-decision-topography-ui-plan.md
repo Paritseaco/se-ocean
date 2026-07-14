@@ -51,7 +51,7 @@ Secondary variants:
 - **Evidence Scan**: a real material or situation presented with restrained inspection markers so hidden risk becomes visible.
 - **Evidence Plate**: a bounded editorial surface combining a real image, a short interpretation, and an explicit evidence boundary.
 
-The supplied Origin Seed 01 references establish the preferred expression of these variants: off-white material surfaces, deep navy structure, vermillion decision markers, fine measurement lines, annotated evidence, and editorial rather than promotional composition. They are reference plates for a reusable system, not a template to paste across every page.
+The supplied Case 01 references establish the preferred expression of these variants: off-white material surfaces, deep navy structure, vermillion decision markers, fine measurement lines, annotated evidence, and editorial rather than promotional composition. They are reference plates for a reusable system, not a template to paste across every page or a statement that the case defines the brand.
 
 Evidence Plates must follow four rules:
 
@@ -245,7 +245,7 @@ Scope:
 - rewrite Thai navigation, footer, and selected page copy so it reads naturally while preserving the same meaning and boundaries;
 - keep CMS schema, form payloads, Apply submission behavior, and business architecture unchanged.
 - migrate page-level color decisions to the shared Evidence & Ocean tokens so high-traffic pages no longer create isolated black, green, cyan, or cream moods;
-- use the shared `SectionHeader` and `NextDecision` patterns to carry the readable chapter rhythm beyond the Origin Seed detail page.
+- use the shared `SectionHeader` and `NextDecision` patterns to carry the readable chapter rhythm beyond the Case 01 detail page.
 
 Acceptance criteria:
 

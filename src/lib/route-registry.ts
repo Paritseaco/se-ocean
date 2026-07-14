@@ -192,7 +192,7 @@ export const CANONICAL_ROUTES = [
 		path: "/authority",
 		thPath: "/th/authority",
 		title: "Authority and Proof — SE Ocean",
-		description: "How founder accountability, Origin Seed 01, inspectable reasoning, and permissioned evidence build trust without exposing client vulnerability.",
+		description: "How founder accountability, inspectable reasoning, real case evidence, and permissioned proof build trust without exposing client vulnerability.",
 		priority: .8,
 		changefreq: monthly,
 		sitemap: true,

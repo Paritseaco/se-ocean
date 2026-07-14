@@ -14,7 +14,7 @@ const { lang = "en", caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const sortedCases = caseStudies.toSorted(byOrder);
-const featured = sortedCases.find((item) => item.id === "trust-under-constraints") || sortedCases[0];
+const featured = sortedCases[0];
 const otherCases = sortedCases.filter((item) => item.id !== featured?.id);
 const hrefFor = (item: any) => caseStudyHref(item, lang);
 const featuredSequence = featured
@@ -28,7 +28,7 @@ const featuredSequence = featured
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
-	name: isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิดของ SE Ocean" : "SE Ocean origin stories and practice evidence",
+	name: isThai ? "กรณีจริงและหลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean real cases and practice evidence",
 	itemListElement: sortedCases.map((item, index) => ({
 		"@type": "ListItem",
 		position: index + 1,
@@ -45,12 +45,12 @@ const structuredData = {
 
 <Base
 	lang={lang}
-	title={isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิด" : "Real Work and Origin Stories"}
+	title={isThai ? "กรณีจริงและหลักฐานของวิธีทำงาน" : "Real Cases and Practice Evidence"}
 	description={isThai ? "เรื่องจริงที่ทำให้เห็นว่า SE Ocean อ่านข้อจำกัด ความเสี่ยง ธุรกิจ และมนุษย์อย่างไร ก่อนสร้างทางออกที่ใช้ได้จริง" : "Real stories showing how SE Ocean reads constraints, risk, business, and human reality before creating a way forward that works."}
-	socialTitle={isThai ? "เรื่องจริง: จากข้อจำกัดที่แทบไม่มีทางออก สู่ระบบที่ใช้ได้จริง" : "Real Work: Turning Severe Constraints into a Working System"}
-	socialDescription={isThai ? "เริ่มจากเคสพริก Farm Fun Village Organic เพื่อดูวิธีที่ปาริศอ่านข้อจำกัด สร้างหลักฐาน และทำให้ทางออกเกิดขึ้นจริงโดยไม่รื้อทุกอย่าง" : "Begin with the Farm Fun Village Organic chili case: how Parit read the constraints, built evidence, and created a viable path without rebuilding everything."}
+	socialTitle={isThai ? "กรณีจริงและหลักฐาน: ดูวิธีคิดผ่านงานที่เกิดขึ้นจริง" : "Real Cases and Evidence: See the Reasoning in Practice"}
+	socialDescription={isThai ? "กรณีแต่ละเรื่องเปิดให้เห็นบริบท ข้อจำกัด วิธีตัดสินใจ สิ่งที่ลงมือทำ และขอบเขตของผลลัพธ์ โดยไม่ใช้เคสหนึ่งเรื่องอธิบายงานทั้งหมด" : "Each case shows its context, constraints, decisions, intervention, and evidence boundary without asking one story to define the whole practice."}
 	image={isThai ? originSeedSystemMap.src : "/og-image.png"}
-	imageAlt={isThai ? "แผนภาพ Origin Seed 01 จากความไม่รู้ ไปสู่การอ่านระบบ สร้างหลักฐาน และออกแบบทางออก" : "SE Ocean reality map for reading a problem before costly change"}
+	imageAlt={isThai ? "แผนภาพการอ่านปัญหา จากความไม่รู้ ไปสู่การอ่านระบบ สร้างหลักฐาน และออกแบบทางออก" : "SE Ocean reality map for reading a problem before costly change"}
 	imageWidth={1200}
 	imageHeight={630}
 	structuredData={structuredData}
@@ -61,7 +61,7 @@ const structuredData = {
 			<div>
 				<p class="eyebrow">{isThai ? "เรื่องจริงที่เผยให้เห็นวิธีคิด" : "Real stories that reveal the way of thinking"}</p>
 				<h1>{isThai ? "หลายสิ่งที่ดูเหมือนไม่มีทางออก ยังมีบางส่วนที่เราสร้างขึ้นใหม่ได้" : "Inside what looks impossible, something can often still be built."}</h1>
-				<p class="origin-hero__lede">{isThai ? "งานของ SE Ocean ไม่ได้เริ่มจาก framework หรือรายชื่อบริการ แต่มาจากการเข้าไปอยู่กับความจริงที่ข้อมูลไม่ครบ คนมีสิ่งที่ต้องปกป้อง และธุรกิจรับความเสี่ยงเพิ่มไม่ได้ แล้วมองให้ออกว่าอะไรควรถูกแก้ อะไรควรอยู่เหมือนเดิม และอะไรยังสร้างขึ้นใหม่ได้" : "SE Ocean did not begin with a framework or a service list. It began inside realities where information was incomplete, people had something to protect, and the business could not absorb more risk—then finding what should change, what should remain, and what could still be created."}</p>
+				<p class="origin-hero__lede">{isThai ? "เมื่อข้อมูลไม่ครบ คนมีสิ่งที่ต้องปกป้อง และธุรกิจรับความเสี่ยงเพิ่มไม่ได้ SE Ocean จะไม่รีบยกคำตอบสำเร็จรูปมาครอบ แต่จะมองให้ออกว่าอะไรควรถูกแก้ อะไรควรอยู่เหมือนเดิม และตรงไหนยังสร้างทางเลือกใหม่ได้" : "When information is incomplete, people have something to protect, and the business cannot absorb more risk, SE Ocean does not impose a ready-made answer. It examines what should change, what should remain, and where a new option can still be built."}</p>
 			</div>
 			<aside>
 				<span>{isThai ? "สิ่งที่มนุษย์กำลังอยู่ด้วย" : "The human reality inside the system"}</span>
@@ -74,7 +74,7 @@ const structuredData = {
 		<section class="origin-feature section">
 			<div class="container origin-feature__grid">
 				<header>
-					<p class="eyebrow">Origin Seed {featured.data.origin_seed || "01"}</p>
+					<p class="eyebrow">{isThai ? "กรณีจริง" : "Case"} {featured.data.origin_seed || "01"}</p>
 					<h2>{featured.data.client_display_name || featured.data.title}</h2>
 					<p {...featured.edit?.one_line_summary}>{featured.data.one_line_summary || featured.data.context}</p>
 					<a class="origin-feature__cta" href={hrefFor(featured)}>
@@ -85,10 +85,10 @@ const structuredData = {
 
 				<div class="origin-feature__story">
 					<a class="origin-model" href={hrefFor(featured)}>
-						<div class="origin-model__topline"><span>ORIGIN SEED 01</span><b>{isThai ? "เปิดเคสเต็ม" : "Open full case"} ↗</b></div>
+						<div class="origin-model__topline"><span>{isThai ? "กรณีจริง" : "CASE"} {featured.data.origin_seed || "01"}</span><b>{isThai ? "เปิดเคสเต็ม" : "Open full case"} ↗</b></div>
 						<div class="origin-model__question">
-							<small>{isThai ? "ความเสี่ยงที่ซ่อนอยู่ในสินค้าที่ดูเหมือนกัน" : "Hidden risk in an apparently interchangeable product"}</small>
-							<strong>{isThai ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}</strong>
+							<small>{isThai ? "คำถามที่เปลี่ยนวิธีมองโจทย์" : "The question that changed how the problem was seen"}</small>
+							<strong>{isThai ? "ยังมีอะไรออกแบบใหม่ได้ เมื่อข้อจำกัดหลักเอาออกไม่ได้" : "What could still be redesigned when the main constraints could not be removed?"}</strong>
 						</div>
 						<div class="origin-model__logic">
 							<div><i></i><span>{isThai ? "สิ่งที่มองไม่เห็น" : "What is unseen"}</span></div>
@@ -108,8 +108,8 @@ const structuredData = {
 
 				<aside class="origin-outcome">
 					<p>{isThai ? "สิ่งที่เกิดขึ้นจริง" : "What became real"}</p>
-					<strong>{isThai ? "ในช่วงที่ปาริศเข้าไปช่วยวางและพาโมเดลไปสู่การลงมือทำ Farm Fun Village Organic ขายได้จริงและทำกำไรได้เท่าตัว" : "During the period Parit helped shape and execute the model, Farm Fun Village Organic sold successfully and achieved a twofold profit result."}</strong>
-					<small>{isThai ? "ผลเชิงพาณิชย์ตามคำยืนยันของผู้ก่อตั้ง ยังไม่ได้ตรวจสอบโดยบุคคลที่สาม และไม่ใช่คำกล่าวอ้างความเป็นเจ้าของหรือความรับผิดชอบต่อแบรนด์ในปัจจุบัน" : "Founder-reported commercial outcome; not independently audited and not a claim of ongoing ownership or present operational responsibility."}</small>
+					<strong>{featured.data.outcome_evidence || featured.data.one_line_summary}</strong>
+					<small>{featured.data.proof_level || (isThai ? "อ่านผลลัพธ์ตามระดับหลักฐานที่ระบุในกรณีนี้" : "Read the outcome within the evidence level stated for this case.")}</small>
 				</aside>
 			</div>
 		</section>
@@ -120,7 +120,7 @@ const structuredData = {
 			<div class="container customer-turn__grid">
 				<div>
 					<p class="eyebrow">{isThai ? "สิ่งที่ลูกค้าของธุรกิจเพิ่งมองเห็น" : "What the business’s customers could newly see"}</p>
-					<h2>{isThai ? "คนไม่ได้จ่ายแพงขึ้นเพราะพริกป่นดูดีขึ้น แต่เพราะรู้ว่ากำลังพาอะไรเข้าครัว" : "People did not pay more because ground chili looked better. They paid to know what was entering their kitchen."}</h2>
+					<h2>{isThai ? "คุณค่าใหม่เกิดขึ้นเมื่อสิ่งที่ลูกค้าเคยมองไม่เห็น กลายเป็นเหตุผลที่ใช้ตัดสินใจได้" : "New value emerges when something customers could not see becomes a reason they can use to decide."}</h2>
 					<p {...featured.edit?.customer_reframe}>{featured.data.customer_reframe}</p>
 				</div>
 				{featured.data.trust_evidence && (
@@ -137,7 +137,7 @@ const structuredData = {
 		<div class="container meaning__grid">
 			<p class="eyebrow">{isThai ? "เหตุผลที่เรื่องนี้สำคัญกับงานของคุณ" : "Why this matters to your work"}</p>
 			<div>
-				<h2>{isThai ? "สิ่งที่เคสนี้พิสูจน์ ไม่ใช่แค่ว่าฉันเรียนรู้เรื่องพริกได้ แต่คือฉันรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้จนมองเห็นทางออกได้อย่างไร" : "This case is not simply proof that I could learn about chili. It shows how I work with what is not yet known until a viable path becomes visible."}</h2>
+				<h2>{isThai ? "เคสนี้ไม่ได้อธิบายงานทั้งหมดของ SE Ocean แต่มันเปิดให้เห็นว่าฉันจัดการกับสิ่งที่ยังไม่รู้จนมองเห็นทางออกได้อย่างไร" : "This case does not define all of SE Ocean's work. It makes visible how I work with what is not yet known until a viable path emerges."}</h2>
 				<p>{isThai ? "เมื่อต้องเข้าไปในอุตสาหกรรมหรือระบบที่ไม่คุ้นเคย งานไม่ได้เริ่มจากการทำเหมือนรู้ทุกอย่าง แต่เริ่มจากการจัดสิ่งที่ยังไม่รู้ แยกข้อจำกัดที่เปลี่ยนไม่ได้ มองหาจุดที่ระบบเสีย เข้าใจสิ่งที่คนกังวลจริง และหาหลักฐานที่ทำให้การตัดสินใจเปลี่ยนไป โดยไม่ต้องรื้อทุกอย่าง" : "In an unfamiliar industry or system, the work does not begin by pretending to know everything. It begins by organizing what is still unknown, separating immovable constraints, finding where the system fails, understanding what people genuinely fear, and locating evidence that can change the decision without rebuilding everything."}</p>
 			</div>
 		</div>
@@ -146,13 +146,13 @@ const structuredData = {
 	<section class="seed-continuum section">
 		<div class="container seed-continuum__grid">
 			<header>
-				<p class="eyebrow">{isThai ? "จุดกำเนิดของ SE Ocean" : "Where SE Ocean comes from"}</p>
-				<h2>{isThai ? "นี่คือหนึ่งในสองเรื่องตั้งต้นที่ทำให้ SE Ocean เห็นว่างานของตัวเองคืออะไร" : "This is one of two founding stories that revealed what SE Ocean's work could become."}</h2>
-				<p>{isThai ? "Origin Seed แต่ละเรื่องต้องทำให้เห็นวิธีตั้งปัญหา ตัดสินใจ และสร้างทางออกที่ยังใช้ได้เมื่ออุตสาหกรรม คน และข้อจำกัดเปลี่ยนไป ไม่ใช่เพียงนำ outcome ที่ดูดีมาเรียงเป็น portfolio" : "Each Origin Seed must show a transferable way to frame the problem, decide, and build a way forward when the industry, people, and constraints change—not simply arrange attractive outcomes into a portfolio."}</p>
+				<p class="eyebrow">{isThai ? "คลังกรณีจะเติบโตอย่างไร" : "How the case library grows"}</p>
+				<h2>{isThai ? "แต่ละเคสอยู่ในบริบทของมันเอง ส่วนวิธีคิดที่นำไปใช้ต่อได้ต้องมองเห็นแยกออกมา" : "Each case belongs to its own context. The transferable reasoning must remain visible on its own."}</h2>
+				<p>{isThai ? "เมื่อมีกรณีใหม่ เราจะเพิ่มเป็นหลักฐานอีกชิ้น ไม่แก้เรื่องเดิมให้ดูเหมือนอธิบายงานได้ทั้งหมด ทุกเคสต้องระบุสิ่งที่รู้ ขอบเขตของบทบาท การตัดสินใจที่เกิดขึ้น และระดับหลักฐานของผลลัพธ์ให้ชัด" : "As new cases become available, they will be added as separate evidence rather than making an earlier story carry the entire practice. Every case must state what is known, the role held, the decisions made, and the evidence level of the outcome."}</p>
 			</header>
 			<div class="seed-status">
-				<div><span>01</span><strong>Farm Fun Village Organic</strong><p>{isThai ? "เปิดเผยแล้ว พร้อมขอบเขตของหลักฐาน" : "Published with its evidence boundary"}</p></div>
-				<div class="is-held"><span>02</span><strong>{isThai ? "เรื่องที่ยังถูกถือไว้" : "A story still being held"}</strong><p>{isThai ? "จะเปิดเผยเมื่อบริบทและขอบเขตพร้อม ไม่เร่งใช้เพื่อเติมหน้าเว็บ" : "It will be published when context and boundaries are ready—not rushed to fill a page."}</p></div>
+				<div><span>{featured.data.origin_seed || "01"}</span><strong>{featured.data.client_display_name || featured.data.title}</strong><p>{isThai ? "เปิดเผยแล้ว พร้อมขอบเขตของหลักฐาน" : "Published with its evidence boundary"}</p></div>
+				<div class="is-held"><span>+</span><strong>{isThai ? "กรณีใหม่เมื่อหลักฐานและสิทธิ์พร้อม" : "New cases when evidence and permission are ready"}</strong><p>{isThai ? "เพิ่มตามความจริงของงาน ไม่เร่งเปิดเผยเพื่อทำให้คลังดูใหญ่" : "Added at the pace of the work, never rushed to make the library look larger."}</p></div>
 			</div>
 		</div>
 	</section>
@@ -161,8 +161,8 @@ const structuredData = {
 		<section class="context-archive section">
 			<div class="container">
 				<header>
-					<p class="eyebrow">{isThai ? "บริบทอื่นที่หล่อหลอมวิธีมอง" : "Other contexts that shaped the practice"}</p>
-					<h2>{isThai ? "อ่านต่อเมื่ออยากเห็นวิธีคิดนี้ในบริบทอื่น" : "Continue when you want to see this way of thinking in another context."}</h2>
+					<p class="eyebrow">{isThai ? "กรณีและบริบทอื่น" : "Other cases and contexts"}</p>
+					<h2>{isThai ? "ดูว่าวิธีอ่านปัญหาเปลี่ยนไปอย่างไรเมื่อบริบทไม่เหมือนกัน" : "See how the reasoning changes when the context is different."}</h2>
 				</header>
 				<div class="context-archive__rows">
 					{otherCases.map((item, index) => (

@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import { homepagePrivateTruths, problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { coreServicePathway, servicePath } from "../data/service-pathway";
-import { byOrder } from "../lib/cms-content";
+import { byOrder, textLines } from "../lib/cms-content";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props {
@@ -15,8 +15,13 @@ interface Props {
 const { lang = "en", caseStudies = [], articles = [] } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
-const evidenceCard = caseStudies.find((item) => item.id === "trust-under-constraints") || caseStudies.toSorted(byOrder)[0];
+const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const evidenceHref = `${prefix}/case-studies/${evidenceCard?.id || "trust-under-constraints"}`;
+const evidenceSequence = evidenceCard
+	? (textLines(evidenceCard.data.signature_sequence).length > 0
+		? textLines(evidenceCard.data.signature_sequence)
+		: textLines(evidenceCard.data.method_steps)).slice(0, 3)
+	: [];
 const latestThinking = articles.slice(0, 3);
 const judgmentExample = problemLanguagePatterns.find((pattern) => pattern.slug === "different-explanations-same-problem")!;
 const featuredProblems = problemLanguagePatterns.slice(0, 4);
@@ -45,7 +50,7 @@ const pageDescription = th
 				<p class="felt-hero__lede">{managedHero?.body || (th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology.")}</p>
 				<div class="hero-actions">
 					<a class="hero-path" href="#recognition">{th ? "ดูว่าปัญหาของคุณใกล้กับรูปแบบไหน" : "Find the pattern closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
-					{evidenceCard && <a class="hero-proof" href={evidenceHref}>{th ? "ดู Origin Seed 01 · กรณีที่เข้าไปช่วยธุรกิจจริง" : "See Origin Seed 01 · real business intervention"}<span aria-hidden="true">↗</span></a>}
+					{evidenceCard && <a class="hero-proof" href={`${prefix}/case-studies`}>{th ? "ดูกรณีจริงและหลักฐานของวิธีทำงาน" : "Explore cases and evidence of the work"}<span aria-hidden="true">↗</span></a>}
 				</div>
 			</div>
 			<aside class="felt-hero__aside">
@@ -130,25 +135,21 @@ const pageDescription = th
 		<section class="evidence section">
 			<div class="container evidence__frame">
 				<header class="evidence__intro">
-					<p class="eyebrow">{th ? "วิธีคิดนี้ทำงานจริงอย่างไร" : "How this way of thinking works in reality"}</p>
-					<h2>{th ? "ความเข้าใจอุตสาหกรรมสำคัญ แต่ข้อได้เปรียบแรกคือรู้ว่าจะจัดความไม่รู้และค้นหาความจริงอย่างไร" : "Industry knowledge matters. The first advantage is knowing how to organize uncertainty and find what is true."}</h2>
-					<p>{th ? "Farm Fun Village Organic เป็นกรณีที่ความรู้ด้าน Tech ระบบ โครงสร้าง และมนุษย์ ต้องเข้าไปทำงานในธุรกิจพริกแห้งที่ไม่คุ้นเคย สิ่งที่เชื่อมสองโลกเข้าด้วยกันไม่ใช่สินค้า แต่คือข้อจำกัด การตัดสินใจ ผู้มีส่วนได้เสีย และความไว้วางใจ" : "Farm Fun Village Organic brought experience in technology, systems, structure, and people into an unfamiliar dried-chili business. What connected the two worlds was not the product. It was constraints, decisions, stakeholders, and trust."}</p>
+					<p class="eyebrow">{th ? "กรณีที่เลือกมาเล่า" : "Featured case"}</p>
+					<h2>{th ? "แต่ละกรณีมีบริบทของตัวเอง สิ่งที่นำไปใช้ต่อได้คือวิธีอ่านและตัดสินใจ" : "Each case belongs to its own context. What transfers is the way the problem was read and decided."}</h2>
+					<p>{evidenceCard.data.one_line_summary || evidenceCard.data.context}</p>
 					<div class="evidence__logic">
-						<div><span>01</span><strong>{th ? "ตั้งโจทย์ใหม่" : "Reframe"}</strong><p>{th ? "ออกจากสมการต้นทุนที่เสียเปรียบ" : "Leave the losing cost equation."}</p></div>
-						<div><span>02</span><strong>{th ? "ทำให้เชื่อได้" : "Make it credible"}</strong><p>{th ? "เปลี่ยนความกังวลให้มีหลักฐานตรวจได้" : "Turn concern into evidence people can inspect."}</p></div>
-						<div><span>03</span><strong>{th ? "ทำให้เกิดผลจริง" : "Make it work"}</strong><p>{th ? "สร้าง Margin ที่มีคุณค่ารองรับ" : "Build margin supported by real value."}</p></div>
+						{evidenceSequence.map((step, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong></div>)}
 					</div>
 				</header>
 				<a class="evidence-map" href={evidenceHref}>
-					<div class="evidence-map__topline"><span>ORIGIN SEED 01</span><b>{th ? "อ่านเรื่องเต็ม" : "Read the full story"} ↗</b></div>
+					<div class="evidence-map__topline"><span>{th ? "กรณีจริง" : "CASE"} {evidenceCard.data.origin_seed || "01"}</span><b>{th ? "อ่านกรณีเต็ม" : "Read the full case"} ↗</b></div>
 					<div class="evidence-map__question">
-						<small>{th ? "คำถามที่เปลี่ยนคุณค่าของสินค้า" : "The question that changed the value"}</small>
-						<strong>{th ? "หลังพริกถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Once chili is ground, how do you know what you are eating?"}</strong>
+						<small>{evidenceCard.data.proof_level || (th ? "หลักฐานจากการทำงานจริง" : "Evidence from real work")}</small>
+						<strong>{evidenceCard.data.title}</strong>
 					</div>
 					<div class="evidence-map__path">
-						<div><span>01</span><strong>{th ? "ข้อจำกัด" : "Constraint"}</strong><p>{th ? "ต้นทุนเสียเปรียบและข้อมูลต้นน้ำไม่ครบ" : "Cost disadvantage and incomplete upstream information."}</p></div>
-						<div><span>02</span><strong>{th ? "การตัดสินใจ" : "Decision"}</strong><p>{th ? "สร้างจุดตรวจและภาษาคุณค่าใหม่" : "Build new checks and a new language of value."}</p></div>
-						<div><span>03</span><strong>{th ? "ผลที่เกิดขึ้น" : "Outcome"}</strong><p>{th ? "ความไว้วางใจรองรับ Margin ที่สูงขึ้น" : "Trust supported a defensible higher margin."}</p></div>
+						{evidenceSequence.map((step, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{th ? "จังหวะสำคัญ" : "Key move"}</strong><p>{step}</p></div>)}
 					</div>
 				</a>
 			</div>

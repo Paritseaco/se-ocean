@@ -31,7 +31,8 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 - Recognition language is not diagnosis. It must preserve dignity, uncertainty, and the reader's right to disagree.
 - Credibility comes first from accountable problem reading: staying with difficult cross-system reality without collapsing it into an easy answer.
 - Founder accountability is visible throughout the work: Parit Ritchai holds problem reading, design, and final practice quality without taking executive authority from the client.
-- Origin Seed 01, Farm Fun Village Organic, is a real founder intervention showing how an unfamiliar domain, immovable constraints, hidden demand, verification, and responsible execution produced a founder-reported twofold profit result. It is not independently audited and does not imply ongoing ownership.
+- The core method stands independently from any single case. Each case belongs to its own context and adds a bounded piece of evidence to an expanding library.
+- Farm Fun Village Organic is Case 01: a real founder intervention showing how an unfamiliar domain, immovable constraints, hidden demand, verification, and responsible execution produced a founder-reported twofold profit result. It is not the origin or total explanation of SE Ocean, is not independently audited, and does not imply ongoing ownership.
 - Essays, annotated patterns, decision-gate notes, and clearly labelled synthetic examples make the reasoning inspectable alongside real case evidence.
 - Client proof grows by permission from private reference to anonymous artifact, client reflection, attributed case study, and bounded outcome evidence.
 - Decision Roundtables are private-by-default authority and learning rooms; participant remarks are not public proof or sales intelligence.
@@ -59,7 +60,7 @@ ${pages}
 
 Additional authority pages:
 - Authority and proof: ${SITE_URL}/authority
-- Origin Seed 01 — Farm Fun Village Organic: ${SITE_URL}/case-studies/trust-under-constraints
+- Case 01 — Farm Fun Village Organic: ${SITE_URL}/case-studies/trust-under-constraints
 - Decision Roundtable: ${SITE_URL}/decision-roundtable
 - Decision Gate Note — before restructure: ${SITE_URL}/decision-gates/before-restructure
 - Synthetic System Map: ${SITE_URL}/authority/synthetic-system-map

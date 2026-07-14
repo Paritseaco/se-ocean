@@ -87,7 +87,7 @@ const structuredData = [
 	<section class="case-detail-hero section">
 		<div class="container case-detail-hero__grid">
 			<div>
-				<p class="eyebrow">{data.origin_seed ? `Origin Seed ${data.origin_seed} · ${isThai ? "จุดกำเนิดวิธีคิดของ SE Ocean" : "An origin of SE Ocean’s practice"}` : (isNamedFounderCase ? (isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention") : "Founder practice context")}</p>
+				<p class="eyebrow">{data.origin_seed ? `${isThai ? "กรณีจริง" : "Case"} ${data.origin_seed} · ${isThai ? "การทำงานในบริบทจริง" : "Reasoning in a real context"}` : (isNamedFounderCase ? (isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention") : "Founder practice context")}</p>
 				<h1 {...caseStudy.edit?.title}>{data.title}</h1>
 				<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
 			</div>
@@ -113,8 +113,8 @@ const structuredData = [
 					)}
 					{data.origin_seed && (
 						<div>
-							<dt>{isThai ? "จุดกำเนิดของ SE Ocean" : "SE Ocean origin"}</dt>
-							<dd>Origin Seed {data.origin_seed}</dd>
+							<dt>{isThai ? "ลำดับกรณี" : "Case number"}</dt>
+							<dd>{isThai ? "กรณีจริง" : "Case"} {data.origin_seed}</dd>
 						</div>
 					)}
 				</dl>
@@ -286,8 +286,8 @@ const structuredData = [
 					items={relatedCases}
 				/>
 				<div class="case-reading-note">
-					<span>{data.origin_seed ? `Origin Seed ${data.origin_seed}` : (isThai ? "สิ่งที่เคสนี้แสดง" : "What this case demonstrates")}</span>
-					<p>{isThai ? "นี่คือหนึ่งในสองเมล็ดตั้งต้นสำคัญของ SE Ocean วิธีคิดในเคสนี้มองทั้งโครงสร้าง กลยุทธ์ เศรษฐศาสตร์ของธุรกิจ และมนุษย์ที่อยู่ในระบบ โดยไม่ตัดสินว่าใครผิด จากนั้นแก้เฉพาะปัญหาที่จำเป็นหรือสร้างสิ่งใหม่ในจุดที่ควบคุมได้ เพื่อไม่เพิ่มความเสี่ยงและต้นทุนให้ธุรกิจโดยไม่มีเหตุผล" : "This is one of two founding seeds of SE Ocean. The case reads structure, strategy, business economics, and the humans inside the system without assigning blame. It then changes only what is necessary—or builds something new where control is possible—so the business does not absorb avoidable risk or cost."}</p>
+					<span>{data.origin_seed ? `${isThai ? "กรณีจริง" : "Case"} ${data.origin_seed}` : (isThai ? "สิ่งที่เคสนี้แสดง" : "What this case demonstrates")}</span>
+					<p>{isThai ? "กรณีนี้เปิดให้เห็นวิธีมองทั้งโครงสร้าง กลยุทธ์ เศรษฐศาสตร์ของธุรกิจ และมนุษย์ที่อยู่ในระบบ โดยไม่ตัดสินแทนเจ้าของปัญหา จากนั้นจึงเปลี่ยนเฉพาะสิ่งที่จำเป็นหรือสร้างสิ่งใหม่ในจุดที่ควบคุมได้ เพื่อไม่เพิ่มความเสี่ยงและต้นทุนโดยไม่มีเหตุผล" : "This case makes visible a way of reading structure, strategy, business economics, and the humans inside the system without judging on behalf of the problem owner. It then changes only what is necessary—or builds something new where control is possible—so the business does not absorb avoidable risk or cost."}</p>
 				</div>
 			</aside>
 		</div>

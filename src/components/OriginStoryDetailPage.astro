@@ -15,6 +15,9 @@ const { lang = "en", caseStudy, allCaseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const data = caseStudy.data;
+const caseContext = String(data.context || "")
+	.replace(/^Before SE Ocean existed,\s*/i, "")
+	.replace(/^ก่อนเกิด SE Ocean\s*/, "");
 const signature = textLines(data.signature_sequence);
 const artifacts = textLines(data.artifacts_delivered);
 const method = textLines(data.method_steps);
@@ -24,7 +27,7 @@ const alternateExists = allCaseStudies.some((item) => item.id === caseStudy.id &
 const languageAlternatePath = alternateExists ? `${isThai ? "" : "/th"}/case-studies/${caseStudy.id}` : null;
 const canonicalPath = caseStudyHref(caseStudy, lang);
 const pageTitle = data.seo_title || data.title;
-const pageDescription = data.description || data.one_line_summary || data.context;
+const pageDescription = data.description || data.one_line_summary || caseContext;
 const socialTitle = data.social_title || (isThai
 	? "เคสพริก Farm Fun Village Organic: จากต้นทุนเสียเปรียบสู่กำไร 2 เท่า"
 	: "The Chili Case: Turning a Cost Disadvantage into Trust and Margin");
@@ -45,11 +48,11 @@ const structuredData = {
 	url: absoluteUrl(canonicalPath),
 	inLanguage: lang,
 	about: [data.topic_cluster, "organizational judgment", "business model design"].filter(Boolean),
-	isPartOf: {
-		"@type": "CollectionPage",
-		name: isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิดของ SE Ocean" : "SE Ocean origin stories of judgment",
-		url: absoluteUrl(`${prefix}/case-studies`),
-	},
+		isPartOf: {
+			"@type": "CollectionPage",
+			name: isThai ? "กรณีจริงและหลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean real cases and practice evidence",
+			url: absoluteUrl(`${prefix}/case-studies`),
+		},
 };
 ---
 
@@ -72,8 +75,8 @@ const structuredData = {
 			<div class="story-hero__field" aria-hidden="true"><i></i><i></i><i></i></div>
 			<div class="container story-hero__inner">
 				<div class="story-hero__topline">
-					<a href={`${prefix}/case-studies`}>← {isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิด" : "Origin stories of judgment"}</a>
-					<span>Origin Seed {data.origin_seed || "01"}</span>
+					<a href={`${prefix}/case-studies`}>← {isThai ? "กรณีจริงและหลักฐาน" : "Real cases and evidence"}</a>
+					<span>{isThai ? "กรณีจริง" : "Case"} {data.origin_seed || "01"}</span>
 				</div>
 				<div class="story-hero__copy">
 					<p class="eyebrow">{isThai ? "วิธีคิดที่ใช้ได้ข้ามอุตสาหกรรม" : "Judgment that travels across industries"}</p>
@@ -124,7 +127,7 @@ const structuredData = {
 				<p class="chapter"><span>01</span>{isThai ? "เมื่อสินค้ายังไม่มีเหตุผลให้ถูกเลือก" : "When the category offered no reason to choose"}</p>
 				<div class="story-opening__copy">
 					<h2>{isThai ? "โจทย์จริงคือจะทำให้คนเห็นเหตุผลในการเลือกพริกแห้งยี่ห้อหนึ่ง เมื่อเดิมทีแทบไม่มีใครคิดว่ามันต่างกัน" : "The real question was how to give people a reason to choose one dried-chili brand when the category seemed to offer no meaningful difference."}</h2>
-					<p class="story-lede" {...caseStudy.edit?.context}>{data.context}</p>
+					<p class="story-lede" {...caseStudy.edit?.context}>{caseContext}</p>
 					<p>{isThai ? "ในตลาดที่พบตอนนั้น พริกแห้งและพริกป่นเป็นวัตถุดิบหลังครัวที่ผู้บริโภคยังไม่มีภาษาใช้แยกความแตกต่าง ไม่ได้รู้ว่าควรถามอะไร หรือเหตุใดต้องเลือกยี่ห้อหนึ่งเหนืออีกยี่ห้อหนึ่ง ปัญหาจึงไม่ใช่แค่ต้นทุนวัตถุดิบที่สูงถึงระดับราคาขายปลีก แต่คือคุณค่าที่อาจรองรับกำไรยังไม่เคยถูกทำให้มองเห็น ขณะเดียวกัน ข้อมูลต้นน้ำเปิดให้เห็นไม่หมด และทางออกใหม่ต้องไม่รบกวนโครงสร้างเดิมที่ผู้เกี่ยวข้องยังต้องพึ่งพา" : "In the market encountered at the time, dried and ground chili were back-of-kitchen ingredients for which buyers had little language of differentiation. They were not being shown what to ask or why one brand should be chosen over another. The problem was therefore not only input cost at the retail level; the value that could support a viable margin had never been made visible. Upstream visibility was incomplete, and a new path could not disturb a structure stakeholders still depended on."}</p>
 				</div>
 				<div class="story-conditions" aria-label={isThai ? "ข้อจำกัดสำคัญ" : "Material constraints"}>

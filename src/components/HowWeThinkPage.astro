@@ -13,7 +13,7 @@ const { lang, page } = Astro.props;
 const th = lang === "th";
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
 const sectionByKey = (key: string) => page.sections.find((section) => section.key === key);
-const orderedSections = ["unknowns", "whole-system", "constraints", "reframe", "origin-seed", "evidence", "agency"]
+const orderedSections = ["unknowns", "whole-system", "constraints", "reframe", "evidence", "intervention", "agency"]
 	.map(sectionByKey)
 	.filter((section): section is NonNullable<typeof section> => Boolean(section));
 const structuredData = {
@@ -66,7 +66,7 @@ const structuredData = {
 	<section class="thinking-sections">
 		<div class="container thinking-stack">
 			{orderedSections.map((section, index) => (
-				<article class:list={["thinking-section", section.key === "origin-seed" && "is-origin"]}>
+				<article class="thinking-section">
 					<header class="thinking-section__header">
 						<div class="thinking-section__marker">
 							<span>{String(index + 1).padStart(2, "0")}</span>
@@ -89,11 +89,6 @@ const structuredData = {
 								</li>
 							))}
 						</ol>
-					)}
-					{section.key === "origin-seed" && (
-						<a class="origin-link" href={th ? "/th/case-studies/trust-under-constraints" : "/case-studies/trust-under-constraints"}>
-							{th ? "อ่านลำดับการตัดสินใจและผลลัพธ์ของเคสนี้ทั้งหมด" : "Read the full decision sequence and outcome"} <span aria-hidden="true">→</span>
-						</a>
 					)}
 				</article>
 			))}
@@ -179,14 +174,6 @@ const structuredData = {
 	.thinking-items h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.5; }
 	.thinking-items p { margin-top: .38rem; color: var(--ink-3); font-size: .88rem; line-height: 1.65; }
 
-	.thinking-section.is-origin { margin-inline: calc((100vw - 100%) / -2); padding-inline: calc((100vw - 100%) / 2); border-bottom-color: var(--line-on-dark); background: var(--paper-dark); color: var(--paper-pure); }
-	.thinking-section.is-origin h2, .thinking-section.is-origin h3 { color: var(--paper-pure); }
-	.thinking-section.is-origin .thinking-section__body, .thinking-section.is-origin .thinking-items p { color: var(--ink-on-dark-soft); }
-	.thinking-section.is-origin .thinking-items { border-top-color: var(--line-on-dark); }
-	.thinking-section.is-origin .thinking-items li { border-color: var(--line-on-dark); }
-	.origin-link { display: inline-flex; margin: 1.75rem 0 0 calc(42% + 2rem); color: var(--accent-amber-on-dark); font-weight: 600; text-decoration: none; }
-	.origin-link:hover { color: var(--paper-pure); }
-
 	.thinking-close { padding: clamp(3.5rem, 7vw, 6rem) 0; background: var(--paper-2); }
 
 	@media (max-width: 900px) {
@@ -195,7 +182,6 @@ const structuredData = {
 		.thinking-map__steps li:nth-child(2) { border-right: 0; }
 		.thinking-map__steps li:nth-child(2)::after { display: none; }
 		.thinking-items { margin-left: 0; }
-		.origin-link { margin-left: 0; }
 	}
 
 	@media (max-width: 620px) {
