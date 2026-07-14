@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import type { DecisionLang, DecisionPage } from "../data/decision-architecture";
-import { BoundaryNote, Breadcrumbs, Button, Card, SectionHeader } from "./primitives";
+import { BoundaryNote, Button, Card, SectionHeader } from "./primitives";
 import { JourneyTimeline, NextDecision } from "./ux";
 import DecisionTopography from "./visual/DecisionTopography.astro";
 
@@ -15,10 +15,6 @@ const { lang = "en", page, concept = "think" } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
-const breadcrumbs = [
-	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
-	{ label: t(page.title) },
-];
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "WebPage",
@@ -33,7 +29,6 @@ const structuredData = {
 		<DecisionTopography class="concept-hero__field" variant="section" />
 		<div class="container concept-hero__grid">
 			<div>
-				<Breadcrumbs items={breadcrumbs} />
 				<p class="eyebrow" {...page.kickerAttrs}>{t(page.kicker)}</p>
 				<h1 {...page.headlineAttrs}>{t(page.headline)}</h1>
 				<p {...page.ledeAttrs}>{t(page.lede)}</p>

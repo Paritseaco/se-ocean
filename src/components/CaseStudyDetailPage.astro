@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BoundaryNote, Breadcrumbs, Card, RelatedLinks, SectionHeader } from "./primitives";
+import { BoundaryNote, Card, RelatedLinks, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import { byOrder, caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
@@ -41,11 +41,6 @@ const canonicalPath = caseStudyHref(caseStudy, lang);
 const pageTitle = data.seo_title || data.title;
 const pageDescription = data.description || data.one_line_summary || data.context;
 const socialImage = data.social_image?.src;
-const breadcrumbs = [
-	{ label: isThai ? "หน้าแรก" : "Home", href: prefix || "/" },
-	{ label: isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence", href: `${prefix}/case-studies` },
-	{ label: data.client_display_name || data.title },
-];
 const proofRows = [
 	[isThai ? "สถานการณ์" : "Situation", data.situation || data.context],
 	[isThai ? "สมมติฐานแรก" : "First assumption", data.first_assumption],
@@ -92,7 +87,6 @@ const structuredData = [
 	<section class="case-detail-hero section">
 		<div class="container case-detail-hero__grid">
 			<div>
-				<Breadcrumbs items={breadcrumbs} />
 				<p class="eyebrow">{data.origin_seed ? `Origin Seed ${data.origin_seed} · ${isThai ? "จุดกำเนิดวิธีคิดของ SE Ocean" : "An origin of SE Ocean’s practice"}` : (isNamedFounderCase ? (isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention") : "Founder practice context")}</p>
 				<h1 {...caseStudy.edit?.title}>{data.title}</h1>
 				<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
@@ -276,12 +270,14 @@ const structuredData = [
 					</section>
 				)}
 
-				<BoundaryNote
-					title={isThai ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}
-					body={data.boundaries}
-					bodyAttrs={caseStudy.edit?.boundaries}
-					items={notToClaim}
-				/>
+				{!isNamedFounderCase && (
+					<BoundaryNote
+						title={isThai ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}
+						body={data.boundaries}
+						bodyAttrs={caseStudy.edit?.boundaries}
+						items={notToClaim}
+					/>
+				)}
 			</article>
 
 			<aside class="case-detail-side">

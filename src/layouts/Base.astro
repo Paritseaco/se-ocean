@@ -18,6 +18,7 @@ import {
 } from "../lib/site";
 import Logo from "../components/Logo.astro";
 import ProductLedAnalytics from "../components/ProductLedAnalytics.astro";
+import { getNavigationContext } from "../lib/navigation-context";
 import "../styles/tokens.css";
 import "../styles/theme.css";
 
@@ -100,119 +101,101 @@ const schemaGraph = [
 ];
 
 const prefix = isThai ? "/th" : "";
-const situations = isThai
-	? [
-		["งานเดิน แต่การตัดสินใจไม่เดิน", "/th/problems/decisions-do-not-move"],
-		["องค์กรพึ่งคนที่คอยช่วยแก้เงียบ ๆ", "/th/problems/invisible-fixers-hold-system"],
-		["เครื่องมือใหม่ทำให้ความสับสนเดิมเร็วขึ้น", "/th/problems/tools-accelerate-confusion"],
-		["ทุกฝ่ายเห็นปัญหาเดียวกันคนละแบบ", "/th/problems/different-explanations-same-problem"],
-	]
-	: [
-		["Work moves. Decisions do not.", "/problems/decisions-do-not-move"],
-		["The organization depends on invisible fixers", "/problems/invisible-fixers-hold-system"],
-		["New tools make the old confusion faster", "/problems/tools-accelerate-confusion"],
-		["Every function sees the same problem differently", "/problems/different-explanations-same-problem"],
-	];
+const navigationContext = getNavigationContext(pathname, lang);
 const navMenus = isThai
 	? [
 		{
-			label: "ปัญหาที่เราช่วยอ่าน",
-			lede: "หาภาษาที่ใกล้กับความจริง ก่อนรีบเลือกคำอธิบายหรือทางแก้",
+			label: "ปัญหาที่ช่วยแก้",
+			lede: "เลือกจากปัญหาที่คุณต้องการให้เราช่วย ไม่ต้องรู้ชื่อบริการก่อน",
 			href: "/th/problems",
 			links: [
-				["ดูความจริงทั้ง 8 รูปแบบ", "/th/problems"],
-				...situations,
-				["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"],
-				["เรียกชื่อปัญหา", "/th/problem-naming-tool"],
-				["One-Problem Brief", "/th/one-problem-brief"],
+				{ label: "ดูปัญหาที่ช่วยแก้ทั้งหมด", href: "/th/problems", description: "หน้ารวม · เริ่มตรงนี้เมื่อยังไม่แน่ใจว่าปัญหาคืออะไร" },
+				{ label: "ช่วยไม่ให้ทุกเรื่องย้อนกลับมาที่ผู้นำ", href: "/th/problems/leaders-hold-every-exception", description: "เมื่อการตัดสินใจและข้อยกเว้นกองอยู่ที่คนคนเดียว" },
+				{ label: "ช่วยลดการพึ่งคนที่คอยประคองระบบเงียบ ๆ", href: "/th/problems/invisible-fixers-hold-system", description: "เมื่อระบบเดินได้เพราะบางคนคอยจำ แปล และตามแทน" },
+				{ label: "ช่วยให้เทคโนโลยีไม่เร่งความสับสนเดิม", href: "/th/problems/tools-accelerate-confusion", description: "เมื่อเครื่องมือใหม่เข้ามา แต่บทบาทและวิธีใช้ยังไม่ชัด" },
+				{ label: "ช่วยให้หลายฝ่ายเห็นปัญหาเดียวกัน", href: "/th/problems/different-explanations-same-problem", description: "เมื่อแต่ละฝ่ายมีเหตุผลของตัวเอง แต่ยังตัดสินใจร่วมกันไม่ได้" },
 			],
 		},
 		{
-			label: "กรณีจริงและวิธีคิด",
-			lede: "ดูว่าวิธีมองและการตัดสินใจเปลี่ยนข้อจำกัดให้เป็นระบบและผลลัพธ์จริงได้อย่างไร",
+			label: "วิธีคิดและผลงานจริง",
+			lede: "ดูวิธีอ่านความจริง ตัดสินใจภายใต้ข้อจำกัด และหลักฐานจากงานที่เกิดขึ้นจริง",
 			href: "/th/case-studies",
 			links: [
-				["Farm Fun Village Organic — กรณีจริง", "/th/case-studies/trust-under-constraints"],
-				["กรณีจริงและหลักฐานทั้งหมด", "/th/case-studies"],
-				["วิธีคิด", "/th/how-we-think"],
-				["Authority และ proof", "/th/authority"],
-				["Technology adoption", "/th/technology-adoption"],
-				["ค้นหาบทความและหลักฐาน", "/th/search"],
+				{ label: "ดูวิธีที่ปาริศอ่านและตัดสินใจ", href: "/th/how-we-think", description: "วิธีคิดฉบับเต็ม · จุดขายที่อยู่เบื้องหลังงานทุกชิ้น" },
+				{ label: "Farm Fun Village Organic", href: "/th/case-studies/trust-under-constraints", description: "กรณีจริงฉบับเต็ม · สร้างทางออกเมื่อข้อมูลและอำนาจควบคุมมีจำกัด" },
+				{ label: "ดูกรณีจริงและหลักฐานทั้งหมด", href: "/th/case-studies", description: "หน้ารวม · แยกสิ่งที่ทำจริง ผลที่เกิดขึ้น และสิ่งที่ยังกล่าวอ้างไม่ได้" },
+				{ label: "ดูที่มาของความน่าเชื่อถือ", href: "/th/authority", description: "วิธีถืออำนาจตัดสินใจ ความรับผิดชอบ และ proof ที่มีอยู่" },
 			],
 		},
 		{
-			label: "งานที่เริ่มได้",
-			lede: "เมื่อเข้าใจปัญหาแล้ว ดูว่าสามารถว่าจ้างอะไร ได้อะไร และงานจบตรงไหน",
-			href: "/th/how-we-work",
+			label: "เริ่มงานกับ SE Ocean",
+			lede: "ดูจุดเริ่ม ขอบเขต สิ่งที่ได้รับ ราคา และจุดที่งานควรหยุด",
+			href: "/th/services",
 			links: [
-				["หลักและขอบเขตการทำงาน", "/th/how-we-work"],
-				["งานที่ว่าจ้างได้", "/th/services"],
-				["Problem First Read", "/th/services/problem-first-read"],
-				["System Diagnostic", "/th/services/system-diagnostic"],
-				["System Architecture", "/th/services/system-architecture"],
-				["Implementation Stewardship", "/th/services/implementation-stewardship"],
+				{ label: "เริ่มจากปัญหาหนึ่งเรื่อง", href: "/th/services/problem-first-read", description: "งานเริ่มต้นแบบมีขอบเขต · 90 นาที + บันทึกทิศทางภายใน 3 วันทำการ" },
+				{ label: "ดูงานที่ว่าจ้างได้ทั้งหมด", href: "/th/services", description: "หน้ารวม · เปรียบเทียบระดับความลึกของงานโดยไม่ต้องเดาชื่อบริการ" },
+				{ label: "ดูวิธีทำงานและจุดหยุด", href: "/th/how-we-work", description: "วิธีทำงานฉบับเต็ม · หลักฐาน การตัดสินใจ และขอบเขตอำนาจ" },
+				{ label: "นำเทคโนโลยีมาใช้กับงานจริง", href: "/th/technology-adoption", description: "เมื่อ AI หรือเครื่องมือใหม่ต้องเข้ากับคน บทบาท และ workflow เดิม" },
 			],
 		},
 	]
 	: [
 		{
-			label: "Problems we help read",
-			lede: "Find language close to the reality before choosing an explanation or fix",
+			label: "Problems we help solve",
+			lede: "Choose the problem you need help with. You do not need to know a service name first.",
 			href: "/problems",
 			links: [
-				["Explore all eight realities", "/problems"],
-				...situations,
-				["Decision Risk Self-Assessment", "/decision-risk-self-assessment"],
-				["Name the problem", "/problem-naming-tool"],
-				["One-Problem Brief", "/one-problem-brief"],
+				{ label: "See every problem we help solve", href: "/problems", description: "Overview · Start here when the problem still has no clear name." },
+				{ label: "Stop every exception returning to the leader", href: "/problems/leaders-hold-every-exception", description: "When one person holds the decisions and exceptions that keep work moving." },
+				{ label: "Reduce dependence on invisible fixers", href: "/problems/invisible-fixers-hold-system", description: "When the system works because a few people remember, translate, and chase for everyone." },
+				{ label: "Keep technology from accelerating old confusion", href: "/problems/tools-accelerate-confusion", description: "When a new tool arrives before roles and ways of working are clear." },
+				{ label: "Help functions see the same problem", href: "/problems/different-explanations-same-problem", description: "When each function has a valid explanation but the organization still cannot decide together." },
 			],
 		},
 		{
-			label: "Real cases and decision logic",
-			lede: "See how a way of seeing and deciding turned constraints into a working system and a real outcome",
+			label: "Thinking and real work",
+			lede: "See how reality is read, decisions are made under constraint, and evidence is bounded.",
 			href: "/case-studies",
 			links: [
-				["Farm Fun Village Organic — real case", "/case-studies/trust-under-constraints"],
-				["All cases and evidence", "/case-studies"],
-				["How SE Ocean thinks", "/how-we-think"],
-				["Authority and proof", "/authority"],
-				["Technology adoption", "/technology-adoption"],
-				["Search thinking and evidence", "/search"],
+				{ label: "How Parit reads and decides", href: "/how-we-think", description: "Core thinking · The judgment behind every engagement." },
+				{ label: "Farm Fun Village Organic", href: "/case-studies/trust-under-constraints", description: "Full case · Creating a viable path with limited information and control." },
+				{ label: "See every real case and evidence artifact", href: "/case-studies", description: "Overview · What was done, what changed, and what remains unclaimed." },
+				{ label: "See where authority comes from", href: "/authority", description: "How decision authority, accountability, and available proof are held." },
 			],
 		},
 		{
-			label: "Ways to begin",
-			lede: "After the problem is understood, see what can be commissioned, received, and stopped",
-			href: "/how-we-work",
+			label: "Start work with SE Ocean",
+			lede: "See the entry point, scope, outputs, price, and responsible stopping point.",
+			href: "/services",
 			links: [
-				["Principles and boundaries", "/how-we-work"],
-				["Commissionable work", "/services"],
-				["Problem First Read", "/services/problem-first-read"],
-				["System Diagnostic", "/services/system-diagnostic"],
-				["System Architecture", "/services/system-architecture"],
-				["Implementation Stewardship", "/services/implementation-stewardship"],
+				{ label: "Start with one problem", href: "/services/problem-first-read", description: "Bounded entry work · 90 minutes plus written direction within three working days." },
+				{ label: "See all commissionable work", href: "/services", description: "Overview · Compare depth without guessing the right service name." },
+				{ label: "See the method and stopping points", href: "/how-we-work", description: "Full working method · Evidence, decisions, and authority boundaries." },
+				{ label: "Bring technology into real work", href: "/technology-adoption", description: "When AI or a new tool must fit people, roles, and existing workflows." },
 			],
 		},
 	];
 const utilityNav = isThai
 	? [
 		{ href: "/th/insights", label: "บทความ" },
+		{ href: "/th/search", label: "ค้นหา" },
 		{ href: "/th/about", label: "เกี่ยวกับ" },
 	]
 	: [
 		{ href: "/insights", label: "Insights" },
+		{ href: "/search", label: "Search" },
 		{ href: "/about", label: "About" },
 	];
 const footerGroups = isThai
 	? [
-		{ title: "สิ่งที่กำลังเกิดขึ้น", text: "เริ่มจากความจริงที่ยังเรียกชื่อยาก", links: [["ความจริงทั้ง 8 รูปแบบ", "/th/problems"], ["เรียกชื่อปัญหา", "/th/problem-naming-tool"], ["One-Problem Brief", "/th/one-problem-brief"], ["Decision Risk Self-Assessment", "/th/decision-risk-self-assessment"], ["FAQ", "/th/faq"]] },
-		{ title: "วิธีทำงาน", text: "ดูขอบเขต สิ่งส่งมอบ และจุดจบของงาน", links: [["หลักการทำงาน", "/th/how-we-work"], ["งานที่ว่าจ้างได้", "/th/services"], ["Problem First Read", "/th/services/problem-first-read"], ["System Diagnostic", "/th/services/system-diagnostic"], ["System Architecture", "/th/services/system-architecture"]] },
-		{ title: "หลักฐานและองค์กร", text: "ความน่าเชื่อถือจากวิธีมอง เหตุผล และขอบเขต", links: [["Authority และ proof", "/th/authority"], ["Decision Gate Note", "/th/decision-gates/before-restructure"], ["Synthetic System Map", "/th/authority/synthetic-system-map"], ["Decision Roundtable", "/th/decision-roundtable"], ["สำหรับผู้แนะนำงาน", "/th/partners/referral-brief"], ["Technology adoption", "/th/technology-adoption"], ["กรณีศึกษา", "/th/case-studies"], ["บทความ", "/th/insights"], ["เกี่ยวกับ", "/th/about"], ["เงื่อนไขการว่าจ้าง", "/th/commercial-terms"]] },
+		{ title: "ปัญหาที่ช่วยแก้", text: "เริ่มจากปัญหา ไม่ใช่ชื่อบริการ", links: [["ดูปัญหาทั้งหมด", "/th/problems"], ["เครื่องมือช่วยเรียกชื่อปัญหา", "/th/problem-naming-tool"], ["ประเมินความเสี่ยงของการตัดสินใจ", "/th/decision-risk-self-assessment"], ["FAQ", "/th/faq"]] },
+		{ title: "วิธีคิดและผลงานจริง", text: "ดูสายตา เหตุผล และหลักฐาน", links: [["วิธีคิดฉบับเต็ม", "/th/how-we-think"], ["Farm Fun Village Organic", "/th/case-studies/trust-under-constraints"], ["กรณีจริงทั้งหมด", "/th/case-studies"], ["Authority และ proof", "/th/authority"]] },
+		{ title: "เริ่มงานกับ SE Ocean", text: "ดูขอบเขต สิ่งส่งมอบ และจุดหยุด", links: [["Problem First Read", "/th/services/problem-first-read"], ["งานที่ว่าจ้างได้ทั้งหมด", "/th/services"], ["วิธีทำงาน", "/th/how-we-work"], ["Technology adoption", "/th/technology-adoption"], ["บทความ", "/th/insights"], ["เกี่ยวกับ", "/th/about"], ["เงื่อนไขการว่าจ้าง", "/th/commercial-terms"]] },
 	]
 	: [
-		{ title: "What’s happening", text: "Begin with a reality that is still difficult to name", links: [["Eight organizational realities", "/problems"], ["Name the problem", "/problem-naming-tool"], ["One-Problem Brief", "/one-problem-brief"], ["Decision Risk Self-Assessment", "/decision-risk-self-assessment"], ["FAQ", "/faq"]] },
-		{ title: "How we work", text: "See the scope, outputs, and stopping point", links: [["Working principles", "/how-we-work"], ["Commissionable work", "/services"], ["Problem First Read", "/services/problem-first-read"], ["System Diagnostic", "/services/system-diagnostic"], ["System Architecture", "/services/system-architecture"]] },
-		{ title: "Evidence and practice", text: "Credibility through the way of seeing, reasoning, and boundaries", links: [["Authority and proof", "/authority"], ["Decision Gate Note", "/decision-gates/before-restructure"], ["Synthetic System Map", "/authority/synthetic-system-map"], ["Decision Roundtable", "/decision-roundtable"], ["Partner referral brief", "/partners/referral-brief"], ["Technology adoption", "/technology-adoption"], ["Case Studies", "/case-studies"], ["Insights", "/insights"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
+		{ title: "Problems we help solve", text: "Start with the problem, not a service name", links: [["See every problem", "/problems"], ["Name the problem", "/problem-naming-tool"], ["Assess decision risk", "/decision-risk-self-assessment"], ["FAQ", "/faq"]] },
+		{ title: "Thinking and real work", text: "See the eye, reasoning, and evidence", links: [["Core thinking", "/how-we-think"], ["Farm Fun Village Organic", "/case-studies/trust-under-constraints"], ["All real cases", "/case-studies"], ["Authority and proof", "/authority"]] },
+		{ title: "Start work with SE Ocean", text: "See scope, outputs, and stopping points", links: [["Problem First Read", "/services/problem-first-read"], ["All commissionable work", "/services"], ["Working method", "/how-we-work"], ["Technology adoption", "/technology-adoption"], ["Insights", "/insights"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
 	];
 const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 ---
@@ -272,8 +255,13 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 						<details class:list={["nav-menu", isActiveHref(menu.href) && "is-active"]}>
 							<summary>{menu.label}</summary>
 							<div class="nav-menu-panel">
-								<p>{menu.lede}</p>
-								{menu.links.map(([label, href], index) => <a href={href}><span>{String(index + 1).padStart(2, "0")}</span>{label}</a>)}
+								<p class="nav-menu-lede">{menu.lede}</p>
+								{menu.links.map((item, index) => (
+									<a href={item.href} class:list={[index === 0 && "is-start"]}>
+										<span class="nav-menu-label">{item.label}</span>
+										<small>{item.description}</small>
+									</a>
+								))}
 							</div>
 						</details>
 					))}
@@ -312,6 +300,18 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 				});
 			})();
 		</script>
+		{navigationContext && (
+			<nav class="page-context" aria-label={isThai ? "ตำแหน่งของหน้านี้" : "Page location"}>
+				<div class="page-context__inner">
+					<ol>
+						<li><a href={prefix || "/"}>{isThai ? "หน้าแรก" : "Home"}</a></li>
+						<li><a href={navigationContext.areaHref}>{navigationContext.areaLabel}</a></li>
+						<li aria-current="page">{navigationContext.roleLabel}</li>
+					</ol>
+					<p>{navigationContext.roleDescription}</p>
+				</div>
+			</nav>
+		)}
 		<main id="main-content"><slot /></main>
 		<footer class="site-footer">
 			<div class="container footer-grid">
@@ -376,17 +376,29 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	.nav-menu summary::after { content: "⌄"; margin-left: .38rem; color: var(--accent-amber); font-size: .72rem; }
 	.nav-menu[open] summary::after { content: "⌃"; }
 	.nav-menu.is-active summary, .nav-menu summary:hover { color: var(--accent-indigo-deep); }
-	.nav-menu-panel { position: absolute; top: calc(100% + 1.15rem); left: 50%; display: grid; width: min(32rem, 84vw); transform: translateX(-50%); border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 96%, var(--paper-pure)); box-shadow: 0 18px 45px rgba(24,32,31,.12); }
+	.nav-menu-panel { position: absolute; top: calc(100% + 1.15rem); left: 50%; display: grid; width: min(29rem, 84vw); transform: translateX(-50%); border: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 97%, var(--paper-pure)); box-shadow: 0 18px 45px rgba(24,32,31,.12); }
 	.nav-menu-panel::before { content: ""; position: absolute; inset: -1.15rem 0 auto; height: 1.15rem; }
-	.nav-menu-panel p { padding: .9rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; line-height: 1.5; text-transform: uppercase; }
-	.nav-menu-panel a { display: grid; grid-template-columns: 2rem 1fr; gap: .65rem; padding: .82rem 1rem; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); font-size: .9rem; line-height: 1.45; text-decoration: none; }
+	.nav-menu-panel .nav-menu-lede { padding: .9rem 1rem; border-bottom: 1px solid var(--line); color: var(--ink-3); font-size: .76rem; line-height: 1.55; }
+	.nav-menu-panel a { display: grid; gap: .18rem; padding: .78rem 1rem .85rem; border-bottom: 1px solid var(--line-soft); color: var(--ink-1); line-height: 1.42; text-decoration: none; }
 	.nav-menu-panel a:last-child { border-bottom: 0; }
-	.nav-menu-panel a:hover { background: var(--paper-2); color: var(--accent-indigo); }
-	.nav-menu-panel span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
+	.nav-menu-panel a:hover { background: var(--paper-2); }
+	.nav-menu-panel a.is-start { border-left: 3px solid var(--accent-amber); background: color-mix(in srgb, var(--paper-2) 68%, transparent); }
+	.nav-menu-label { color: var(--ink-1); font-size: .92rem; font-weight: 500; }
+	.nav-menu-panel a:hover .nav-menu-label { color: var(--accent-indigo-deep); }
+	.nav-menu-panel small { color: var(--ink-3); font-size: .73rem; line-height: 1.5; }
 	.nav-cta { border-bottom: 1px solid var(--accent-indigo-deep); color: var(--accent-indigo-deep); padding: .38rem 0; font-size: .88rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
 	.nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; flex-direction: column; gap: 4px; }
 	.nav-toggle:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
 	.nav-toggle span:not(.sr-only) { width: 20px; height: 1px; background: currentColor; }
+	.page-context { border-bottom: 1px solid var(--line-soft); background: var(--paper-2); }
+	.page-context__inner { display: grid; width: min(calc(100% - 4rem), var(--max-site)); min-height: 2.85rem; align-items: center; margin-inline: auto; grid-template-columns: minmax(0, auto) minmax(18rem, 1fr); gap: 1.25rem; }
+	.page-context ol { display: flex; min-width: 0; align-items: center; margin: 0; padding: 0; color: var(--ink-3); font-size: .72rem; list-style: none; white-space: nowrap; }
+	.page-context li { display: flex; min-width: 0; align-items: center; }
+	.page-context li + li::before { content: "/"; margin-inline: .5rem; color: var(--line-strong); }
+	.page-context a { color: inherit; text-decoration: none; }
+	.page-context a:hover { color: var(--accent-indigo-deep); }
+	.page-context li[aria-current="page"] { overflow: hidden; color: var(--ink-1); font-weight: 500; text-overflow: ellipsis; }
+	.page-context p { justify-self: end; overflow: hidden; color: var(--ink-3); font-size: .7rem; line-height: 1.4; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
 	.site-footer { border-top: 3px solid var(--accent-amber); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
 	.footer-grid { display: grid; grid-template-columns: minmax(15rem, 1.35fr) repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
 	.footer-brand { display: grid; align-content: start; gap: 1rem; max-width: 21rem; }
@@ -416,13 +428,15 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 		.nav-link, .lang-switch, .nav-cta, .nav-menu summary { padding: .65rem; }
 		.nav-menu-panel { position: static; width: 100%; margin-top: .25rem; transform: none; box-shadow: none; }
 		.nav-menu-panel::before { display: none; }
+		.page-context__inner { grid-template-columns: 1fr; gap: .15rem; padding-block: .55rem; }
+		.page-context p { justify-self: start; text-align: left; white-space: normal; }
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	}
 	@media (max-width: 640px) {
 		.section { padding-block: 3.5rem; }
 		main section:first-child h1 { font-size: 2.15rem !important; line-height: 1.12; }
 		body.lang-th main section:first-child h1 { font-size: 2rem !important; line-height: 1.2; }
-		.container, .nav-shell { width: min(calc(100% - 2rem), var(--max-site)); }
+		.container, .nav-shell, .page-context__inner { width: min(calc(100% - 2rem), var(--max-site)); }
 		.footer-grid { grid-template-columns: 1fr; }
 		.footer-bottom { align-items: flex-start; gap: 1rem; flex-direction: column; }
 	}

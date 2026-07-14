@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { Button, EmptyState, PageHero } from "./primitives";
+import { Button, EmptyState } from "./primitives";
 import type { SearchItem, SearchOption } from "../lib/search-index";
 import type { SiteLang } from "../lib/site";
 
@@ -36,10 +36,11 @@ const {
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const hasActiveSearch = Boolean(query || selectedType || selectedDecisionStage || selectedProblemCategory || selectedTopicCluster);
-const title = th ? "ค้นหาเพื่อเข้าใจการตัดสินใจ" : "Search Decision Context";
+const visibleResults = hasActiveSearch ? results : results.slice(0, 10);
+const title = th ? "ค้นหาภายในเว็บไซต์" : "Search the site";
 const description = th
-	? "ค้นหา problem patterns, decision gates, work formats, insights และ FAQ โดยไม่ข้ามไปเลือกบริการเร็วเกินไป"
-	: "Search problem patterns, Decision Gates, work formats, insights, and FAQ without jumping prematurely to a service choice.";
+	? "ค้นหาหน้าที่ต้องการ พร้อมรู้ว่าหน้านั้นเป็นหน้ารวม เนื้อหาฉบับเต็ม เครื่องมือ หรือรายละเอียดบริการ"
+	: "Find the page you need and see whether it is an overview, full detail, working tool, or service page.";
 
 const optionLabel = (value: string) => value
 	.split(/[-_]/)
@@ -50,53 +51,64 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 	...option,
 	label: option.label || optionLabel(option.value),
 }));
+const areaFor = (item: SearchItem) => {
+	if (item.type === "problem-pattern" || item.type === "decision-gate") return th ? "ปัญหาที่ช่วยแก้" : "Problems we help solve";
+	if (item.type === "case-study") return th ? "วิธีคิดและผลงานจริง" : "Thinking and real work";
+	if (item.type === "work-format") return th ? "เริ่มงานกับ SE Ocean" : "Start work with SE Ocean";
+	if (item.type === "insight") return th ? "บทความ" : "Insights";
+	return th ? "ข้อมูลอ้างอิง" : "Reference";
+};
+const actionFor = (item: SearchItem) => {
+	if (item.type === "work-format") return th ? "เปิดรายละเอียดบริการ" : "Open service detail";
+	if (item.type === "case-study") return th ? "อ่านกรณีจริงฉบับเต็ม" : "Read the full case";
+	if (item.type === "insight") return th ? "อ่านบทความฉบับเต็ม" : "Read the full article";
+	if (item.type === "problem-pattern") return th ? "เปิดหน้าปัญหาฉบับเต็ม" : "Open full problem detail";
+	if (item.type === "decision-gate") return th ? "เปิดสิ่งที่ควรตรวจก่อนตัดสินใจ" : "Open the decision check";
+	return th ? "เปิดหน้า" : "Open page";
+};
 ---
 
 <Base lang={lang} title={title} description={description}>
-	<PageHero
-		eyebrow={th ? "Search" : "Search"}
-		title={th ? "ค้นหาจากการตัดสินใจที่คุณกำลังเผชิญ" : "Search from the decision you are trying to make."}
-		lede={description}
-		kicker={th ? "แสดงเฉพาะ public canonical content ไม่รวม admin, submissions, proposals, booking หรือหน้าเก่าที่ถูก redirect" : "Public canonical content only. Admin, submissions, proposals, booking, and redirected legacy pages are excluded."}
-		tone="dark"
-		showField
-	/>
+	<section class="search-hero">
+		<div class="container search-hero__grid">
+			<div>
+				<p class="eyebrow">{th ? "ค้นหาและนำทาง" : "Search and orient"}</p>
+				<h1>{th ? "ค้นหาหน้าที่ต้องการ โดยรู้ว่าหน้านั้นอยู่ตรงไหนของเว็บไซต์" : "Find the page you need—and know where it sits in the site."}</h1>
+			</div>
+			<p>{description}</p>
+		</div>
+	</section>
 
-	<section class="section">
+	<section class="search-routes" aria-label={th ? "เส้นทางหลัก" : "Primary paths"}>
+		<div class="container search-routes__grid">
+			<a href={`${prefix}/problems`}><span>01</span><strong>{th ? "ฉันต้องการให้ช่วยแก้ปัญหา" : "I need help with a problem"}</strong><small>{th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</small></a>
+			<a href={`${prefix}/how-we-think`}><span>02</span><strong>{th ? "ฉันต้องการดูวิธีคิดและผลงานจริง" : "I want to see the thinking and real work"}</strong><small>{th ? "ดูวิจารณญาณก่อนตัดสินใจจ้าง" : "See the judgment before deciding to hire"}</small></a>
+			<a href={`${prefix}/services`}><span>03</span><strong>{th ? "ฉันต้องการรู้ว่าจะเริ่มงานอย่างไร" : "I need to know how work begins"}</strong><small>{th ? "ดูสิ่งที่ซื้อ สิ่งที่ได้รับ และจุดหยุด" : "See what you buy, receive, and where it stops"}</small></a>
+		</div>
+	</section>
+
+	<section class="search-main section">
 		<div class="container search-layout">
 			<form class="search-panel" method="get" action={`${prefix}/search`}>
-				<label>
+				<label class="search-query">
 					<span>{th ? "ค้นหา" : "Search"}</span>
-					<input name="q" value={query} type="search" placeholder={th ? "เช่น AI, workflow, bottleneck" : "e.g. AI, workflow, bottleneck"} />
+					<input name="q" value={query} type="search" placeholder={th ? "เช่น ทุกเรื่องกลับมาที่ผู้นำ, AI, workflow" : "e.g. every decision returns to me, AI, workflow"} />
 				</label>
 				<label>
-					<span>{th ? "ประเภทเนื้อหา" : "Content type"}</span>
+					<span>{th ? "ต้องการเปิดหน้าแบบไหน" : "What kind of page do you need?"}</span>
 					<select name="type">
-						<option value="">{th ? "ทั้งหมด" : "All types"}</option>
+						<option value="">{th ? "ทุกประเภท" : "Every page type"}</option>
 						{selectOptions(typeOptions).map((option) => <option value={option.value} selected={option.value === selectedType}>{option.label}</option>)}
 					</select>
 				</label>
-				<label>
-					<span>{th ? "Decision state" : "Decision state"}</span>
-					<select name="decision_stage">
-						<option value="">{th ? "ทั้งหมด" : "Any decision state"}</option>
-						{selectOptions(decisionStageOptions).map((option) => <option value={option.value} selected={option.value === selectedDecisionStage}>{option.label}</option>)}
-					</select>
-				</label>
-				<label>
-					<span>{th ? "Problem category" : "Problem category"}</span>
-					<select name="problem_category">
-						<option value="">{th ? "ทั้งหมด" : "Any problem category"}</option>
-						{selectOptions(problemCategoryOptions).map((option) => <option value={option.value} selected={option.value === selectedProblemCategory}>{option.label}</option>)}
-					</select>
-				</label>
-				<label>
-					<span>{th ? "Topic cluster" : "Topic cluster"}</span>
-					<select name="topic_cluster">
-						<option value="">{th ? "ทั้งหมด" : "Any topic cluster"}</option>
-						{selectOptions(topicClusterOptions).map((option) => <option value={option.value} selected={option.value === selectedTopicCluster}>{option.label}</option>)}
-					</select>
-				</label>
+				<details class="advanced-filters" open={Boolean(selectedDecisionStage || selectedProblemCategory || selectedTopicCluster)}>
+					<summary>{th ? "ตัวกรองเพิ่มเติม" : "Advanced filters"}</summary>
+					<div>
+						<label><span>{th ? "สถานะการตัดสินใจ" : "Decision state"}</span><select name="decision_stage"><option value="">{th ? "ทั้งหมด" : "Any"}</option>{selectOptions(decisionStageOptions).map((option) => <option value={option.value} selected={option.value === selectedDecisionStage}>{option.label}</option>)}</select></label>
+						<label><span>{th ? "กลุ่มปัญหา" : "Problem category"}</span><select name="problem_category"><option value="">{th ? "ทั้งหมด" : "Any"}</option>{selectOptions(problemCategoryOptions).map((option) => <option value={option.value} selected={option.value === selectedProblemCategory}>{option.label}</option>)}</select></label>
+						<label><span>{th ? "หัวข้อ" : "Topic"}</span><select name="topic_cluster"><option value="">{th ? "ทั้งหมด" : "Any"}</option>{selectOptions(topicClusterOptions).map((option) => <option value={option.value} selected={option.value === selectedTopicCluster}>{option.label}</option>)}</select></label>
+					</div>
+				</details>
 				<div class="search-actions">
 					<Button type="submit" variant="primary" label={th ? "ค้นหา" : "Search"} />
 					{hasActiveSearch && <Button href={`${prefix}/search`} variant="text" label={th ? "ล้างตัวกรอง" : "Clear filters"} />}
@@ -105,12 +117,12 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 
 			<div class="search-results" aria-live="polite">
 				<div class="results-head">
-					<p class="eyebrow">{th ? "ผลลัพธ์" : "Results"}</p>
-					<h2>{hasActiveSearch ? (th ? `${results.length} จาก ${totalCount} รายการ` : `${results.length} of ${totalCount} items`) : (th ? `${totalCount} รายการสำหรับสำรวจ` : `${totalCount} items to explore`)}</h2>
-					<p>{th ? "อ่านต่อจาก pattern หรือ decision gate ที่ใกล้ที่สุด แล้วค่อยตัดสินใจว่าจะเล่าบริบทหรือไม่" : "Continue from the closest pattern or Decision Gate, then decide whether sharing context is responsible."}</p>
+					<p class="eyebrow">{th ? "หน้าที่ค้นพบ" : "Pages found"}</p>
+					<h2>{hasActiveSearch ? (th ? `${results.length} จาก ${totalCount} รายการ` : `${results.length} of ${totalCount} items`) : (th ? `10 จุดเริ่มจากทั้งหมด ${totalCount} รายการ` : `10 starting points from ${totalCount} pages`)}</h2>
+					<p>{th ? "แต่ละผลลัพธ์บอกหมวดและบทบาทของหน้า เพื่อให้รู้ว่ากำลังเปิดหน้ารวม เนื้อหาฉบับเต็ม หรือรายละเอียดบริการ" : "Each result shows its section and page role, so you know whether you are opening an overview, full detail, or service page."}</p>
 				</div>
 
-				{results.length === 0 ? (
+				{visibleResults.length === 0 ? (
 					<EmptyState
 						title={th ? "ยังไม่พบผลลัพธ์ที่ตรงกัน" : "No matching public content yet"}
 						body={th ? "ลองลดตัวกรอง หรือเล่าบริบทถ้าการตัดสินใจนี้กำลังเกิดขึ้นตอนนี้" : "Try fewer filters, or share context if this decision is already active."}
@@ -118,21 +130,15 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 						actionHref={`${prefix}/apply`}
 					/>
 				) : (
-					<div class="result-list">
-						{results.map((item) => (
-							<a class="result-card" href={item.href}>
-								<div class="result-meta">
-									<span>{item.typeLabel}</span>
-									{item.decisionStage && <span>{item.decisionStage}</span>}
-									{item.problemCategory && <span>{item.problemCategory}</span>}
-									{item.topicCluster && <span>{item.topicCluster}</span>}
-								</div>
-								<h3>{item.title}</h3>
-								{item.description && <p>{item.description}</p>}
-								<b>{th ? "อ่านต่อ" : "Continue"} →</b>
-							</a>
+					<ol class="result-list">
+						{visibleResults.map((item) => (
+							<li><a class="result-card" href={item.href}>
+								<div class="result-location"><span>{areaFor(item)}</span><span aria-hidden="true">/</span><strong>{item.typeLabel}</strong></div>
+								<div class="result-copy"><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div>
+								<b>{actionFor(item)} <span aria-hidden="true">→</span></b>
+							</a></li>
 						))}
-					</div>
+					</ol>
 				)}
 			</div>
 		</div>
@@ -140,143 +146,56 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 </Base>
 
 <style>
-	.search-layout {
-		display: grid;
-		grid-template-columns: minmax(16rem, 0.38fr) minmax(0, 1fr);
-		gap: clamp(2rem, 5vw, 4rem);
-		align-items: start;
-	}
+	.search-hero { padding: clamp(3rem, 6vw, 5.5rem) 0; border-bottom: 1px solid var(--line); }
+	.search-hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .6fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; }
+	.search-hero h1 { max-width: 20ch; font-size: clamp(2.15rem, 4.7vw, 4.25rem); line-height: 1.07; }
+	.search-hero__grid > p { max-width: 31rem; color: var(--ink-2); font-size: 1.02rem; }
 
-	.search-panel {
-		position: sticky;
-		top: 6rem;
-		display: grid;
-		gap: 1rem;
-		border: 1px solid var(--line-soft);
-		border-radius: var(--radius-xl);
-		background: var(--paper-pure);
-		padding: clamp(1.2rem, 3vw, 1.5rem);
-		box-shadow: var(--shadow-card);
-	}
+	.search-routes { border-bottom: 1px solid var(--line); background: var(--paper-2); }
+	.search-routes__grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+	.search-routes a { display: grid; min-height: 10rem; align-content: space-between; gap: .55rem; padding: 1.2rem; border-right: 1px solid var(--line); text-decoration: none; }
+	.search-routes a:first-child { border-left: 1px solid var(--line); }
+	.search-routes a:hover { background: var(--paper-pure); }
+	.search-routes span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
+	.search-routes strong { margin-top: auto; font-size: 1rem; line-height: 1.5; }
+	.search-routes small { color: var(--ink-3); font-size: .76rem; line-height: 1.5; }
 
-	.search-panel label {
-		display: grid;
-		gap: 0.45rem;
-		color: var(--ink-2);
-		font-size: 0.88rem;
-	}
+	.search-main { background: var(--paper); }
+	.search-layout { display: grid; gap: clamp(3rem, 7vw, 6rem); }
+	.search-panel { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(14rem, .65fr) auto; gap: 1rem; align-items: end; padding-bottom: 2rem; border-bottom: 1px solid var(--ink-1); }
+	.search-panel label { display: grid; gap: .45rem; color: var(--ink-2); font-size: .82rem; }
+	.search-panel input, .search-panel select { width: 100%; min-height: 3.05rem; border: 1px solid var(--line); border-radius: 2px; background: var(--paper-pure); padding: .7rem .8rem; color: var(--ink-1); font: inherit; }
+	.search-panel input:focus, .search-panel select:focus { outline: 2px solid var(--accent-indigo-soft); border-color: var(--accent-indigo); }
+	.advanced-filters { grid-column: 1 / -1; border-top: 1px solid var(--line-soft); padding-top: .8rem; }
+	.advanced-filters summary { width: fit-content; color: var(--ink-2); cursor: pointer; font-size: .82rem; }
+	.advanced-filters > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+	.search-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; }
 
-	.search-panel input,
-	.search-panel select {
-		min-height: 2.8rem;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-sm);
-		background: var(--paper-pure);
-		padding: 0.7rem 0.8rem;
-		color: var(--ink-1);
-		font: inherit;
-	}
-
-	.search-panel input:focus,
-	.search-panel select:focus {
-		outline: 2px solid var(--accent-indigo-soft);
-		border-color: var(--accent-indigo);
-	}
-
-	.search-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.8rem;
-		align-items: center;
-		padding-top: 0.4rem;
-	}
-
-	.results-head {
-		margin-bottom: 1.5rem;
-	}
-
-	.results-head h2 {
-		font-size: clamp(1.7rem, 4vw, 2.5rem);
-	}
-
-	.results-head p {
-		max-width: 42rem;
-		margin-top: 0.75rem;
-		color: var(--ink-2);
-	}
-
-	.result-list {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.result-card {
-		display: block;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-xl);
-		background: var(--paper-pure);
-		padding: clamp(1.2rem, 3vw, 1.55rem);
-		color: var(--ink-1);
-		text-decoration: none;
-		transition:
-			border-color var(--transition-fast),
-			box-shadow var(--transition-fast),
-			transform var(--transition-fast);
-	}
-
-	.result-card:hover {
-		border-color: var(--accent-indigo);
-		box-shadow: var(--shadow-card-hover);
-		transform: translateY(-2px);
-	}
-
-	.result-card:focus-visible {
-		outline: 2px solid var(--accent-indigo);
-		outline-offset: 3px;
-	}
-
-	.result-meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-bottom: 0.8rem;
-	}
-
-	.result-meta span {
-		border: 1px solid var(--line-soft);
-		border-radius: 999px;
-		background: var(--paper-2);
-		padding: 0.22rem 0.55rem;
-		color: var(--ink-2);
-		font-family: var(--font-mono);
-		font-size: 0.68rem;
-	}
-
-	.result-card h3 {
-		font-size: clamp(1.25rem, 3vw, 1.65rem);
-	}
-
-	.result-card p {
-		max-width: 52rem;
-		margin-top: 0.65rem;
-		color: var(--ink-2);
-	}
-
-	.result-card b {
-		display: inline-flex;
-		margin-top: 1rem;
-		color: var(--accent-indigo-deep);
-		font-weight: 500;
-	}
+	.results-head { display: grid; grid-template-columns: minmax(10rem, .35fr) 1fr; gap: 2rem; margin-bottom: 1.5rem; }
+	.results-head .eyebrow { grid-row: 1 / span 2; }
+	.results-head h2 { font-size: clamp(1.65rem, 3.4vw, 2.65rem); }
+	.results-head > p:not(.eyebrow) { max-width: 48rem; color: var(--ink-2); }
+	.result-list { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.result-card { display: grid; grid-template-columns: minmax(11rem, .35fr) minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 2.5rem); align-items: start; padding: 1.35rem 0; border-bottom: 1px solid var(--line); color: var(--ink-1); text-decoration: none; transition: background var(--transition-fast); }
+	.result-card:hover { background: color-mix(in srgb, var(--paper-2) 60%, transparent); }
+	.result-card:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 3px; }
+	.result-location { display: flex; flex-wrap: wrap; gap: .45rem; color: var(--ink-3); font-size: .72rem; }
+	.result-location strong { color: var(--accent-amber-readable); font-weight: 600; }
+	.result-copy h3 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.35; }
+	.result-copy p { max-width: 52rem; margin-top: .45rem; color: var(--ink-2); font-size: .9rem; }
+	.result-card > b { color: var(--accent-indigo-deep); font-size: .78rem; font-weight: 500; white-space: nowrap; }
 
 	@media (max-width: 900px) {
-		.search-hero-grid,
-		.search-layout {
-			grid-template-columns: 1fr;
-		}
-
-		.search-panel {
-			position: static;
-		}
+		.search-hero__grid, .results-head { grid-template-columns: 1fr; }
+		.results-head .eyebrow { grid-row: auto; }
+		.search-panel { grid-template-columns: 1fr 1fr; }
+		.search-actions { grid-column: 1 / -1; }
+		.result-card { grid-template-columns: 1fr; }
+		.result-card > b { white-space: normal; }
+	}
+	@media (max-width: 640px) {
+		.search-routes__grid, .search-panel, .advanced-filters > div { grid-template-columns: 1fr; }
+		.search-routes a { min-height: 8rem; border-right: 1px solid var(--line); border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+		.search-actions { grid-column: auto; }
 	}
 </style>

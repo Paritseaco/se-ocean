@@ -89,22 +89,22 @@ type CmsEntry = {
 
 const typeLabels: Record<SiteLang, Record<SearchContentType, string>> = {
 	en: {
-		page: "Page",
-		"problem-pattern": "Problem pattern",
-		"decision-gate": "Decision Gate",
-		"work-format": "Work format",
-		insight: "Insight",
-		"case-study": "Case study",
-		faq: "FAQ",
+		page: "Reference page",
+		"problem-pattern": "Full problem detail",
+		"decision-gate": "Decision check",
+		"work-format": "Full service detail",
+		insight: "Full article",
+		"case-study": "Full real case",
+		faq: "Short answer",
 	},
 	th: {
-		page: "หน้า",
-		"problem-pattern": "Problem pattern",
-		"decision-gate": "Decision Gate",
-		"work-format": "Work format",
-		insight: "บทความ",
-		"case-study": "กรณีศึกษา",
-		faq: "FAQ",
+		page: "หน้าอ้างอิง",
+		"problem-pattern": "หน้าปัญหาฉบับเต็ม",
+		"decision-gate": "สิ่งที่ควรตรวจก่อนตัดสินใจ",
+		"work-format": "รายละเอียดบริการฉบับเต็ม",
+		insight: "บทความฉบับเต็ม",
+		"case-study": "กรณีจริงฉบับเต็ม",
+		faq: "คำตอบสั้น",
 	},
 };
 

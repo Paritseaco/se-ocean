@@ -1,6 +1,6 @@
 ---
 import { getEmDashCollection } from "emdash";
-import ConceptPage from "../../components/ConceptPage.astro";
+import HowWeThinkPage from "../../components/HowWeThinkPage.astro";
 import { standalonePages } from "../../data/decision-architecture";
 import { findManagedPage, managedPageToDecisionPage } from "../../lib/managed-pages";
 
@@ -11,4 +11,4 @@ Astro.cache.set(cacheHint);
 const managedPage = findManagedPage(entries, routePath, lang);
 const page = managedPageToDecisionPage(managedPage, standalonePages["how-we-think"], lang);
 ---
-<ConceptPage lang={lang} page={page} concept="think" />
+<HowWeThinkPage lang={lang} page={page} />

@@ -1,0 +1,209 @@
+---
+import Base from "../layouts/Base.astro";
+import type { DecisionLang, DecisionPage } from "../data/decision-architecture";
+import { Button } from "./primitives";
+import { NextDecision } from "./ux";
+
+interface Props {
+	lang: DecisionLang;
+	page: DecisionPage;
+}
+
+const { lang, page } = Astro.props;
+const th = lang === "th";
+const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
+const sectionByKey = (key: string) => page.sections.find((section) => section.key === key);
+const orderedSections = ["unknowns", "whole-system", "constraints", "reframe", "origin-seed", "evidence", "agency"]
+	.map(sectionByKey)
+	.filter((section): section is NonNullable<typeof section> => Boolean(section));
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "WebPage",
+	name: t(page.title),
+	description: t(page.description),
+	inLanguage: lang,
+};
+---
+
+<Base lang={lang} title={t(page.title)} description={t(page.description)} structuredData={structuredData}>
+	<section class="thinking-hero">
+		<div class="container thinking-hero__grid">
+			<div class="thinking-hero__main">
+				<p class="eyebrow" {...page.kickerAttrs}>{t(page.kicker)}</p>
+				<h1 {...page.headlineAttrs}>{t(page.headline)}</h1>
+				<p class="thinking-hero__lede" {...page.ledeAttrs}>{t(page.lede)}</p>
+				<div class="thinking-hero__actions">
+					<Button href={t(page.ctaHref)} variant="primary" size="lg">{t(page.ctaLabel)}</Button>
+					{page.secondaryCtaHref && page.secondaryCtaLabel && (
+						<Button href={t(page.secondaryCtaHref)} variant="secondary" size="lg">{t(page.secondaryCtaLabel)}</Button>
+					)}
+				</div>
+			</div>
+			<aside class="thinking-contract">
+				<p>{th ? "สิ่งที่คุณกำลังจ้าง" : "What you are hiring"}</p>
+				<strong {...page.decisionStateAttrs}>{t(page.decisionState)}</strong>
+			</aside>
+		</div>
+	</section>
+
+	<section class="thinking-map" aria-labelledby="thinking-map-title">
+		<div class="container">
+			<div class="thinking-map__head">
+				<p class="eyebrow">{th ? "แผนที่ของวิธีคิด" : "A map of the judgment"}</p>
+				<h2 id="thinking-map-title">{th ? "จากความไม่รู้ ไปสู่การตัดสินใจที่รับผิดชอบ" : "From unknowns to a responsible decision"}</h2>
+			</div>
+			<ol class="thinking-map__steps">
+				{orderedSections.slice(0, 4).map((section, index) => (
+					<li>
+						<span>{String(index + 1).padStart(2, "0")}</span>
+						<strong>{t(section.kicker)}</strong>
+					</li>
+				))}
+			</ol>
+		</div>
+	</section>
+
+	<section class="thinking-sections">
+		<div class="container thinking-stack">
+			{orderedSections.map((section, index) => (
+				<article class:list={["thinking-section", section.key === "origin-seed" && "is-origin"]}>
+					<header class="thinking-section__header">
+						<div class="thinking-section__marker">
+							<span>{String(index + 1).padStart(2, "0")}</span>
+							<p {...section.kickerAttrs}>{t(section.kicker)}</p>
+						</div>
+						<div>
+							<h2 {...section.titleAttrs}>{t(section.title)}</h2>
+							<p class="thinking-section__body" {...section.bodyAttrs}>{t(section.body)}</p>
+						</div>
+					</header>
+					{section.items && section.items.length > 0 && (
+						<ol class="thinking-items">
+							{section.items.map((item, itemIndex) => (
+								<li>
+									<span>{String(itemIndex + 1).padStart(2, "0")}</span>
+									<div>
+										<h3 {...item.titleAttrs}>{t(item.title)}</h3>
+										<p {...item.bodyAttrs}>{t(item.body)}</p>
+									</div>
+								</li>
+							))}
+						</ol>
+					)}
+					{section.key === "origin-seed" && (
+						<a class="origin-link" href={th ? "/th/case-studies/trust-under-constraints" : "/case-studies/trust-under-constraints"}>
+							{th ? "อ่านลำดับการตัดสินใจและผลลัพธ์ของเคสนี้ทั้งหมด" : "Read the full decision sequence and outcome"} <span aria-hidden="true">→</span>
+						</a>
+					)}
+				</article>
+			))}
+		</div>
+	</section>
+
+	<section class="thinking-close">
+		<div class="container">
+			<NextDecision
+				title={th ? "ถ้าคุณกำลังอยู่ในโจทย์ที่ยังไม่มีคำตอบตรงไปตรงมา" : "If you are facing a problem with no straightforward answer"}
+				body={th ? "คุณไม่ต้องทำให้ปัญหาดูง่ายกว่าความจริง และไม่ต้องเลือกชื่อบริการก่อน เริ่มจากเล่าว่ากำลังเกิดอะไรขึ้นและการตัดสินใจใดกำลังเสี่ยง" : "You do not have to make the problem sound simpler than it is or choose a service first. Start with what is happening and which decision is at risk."}
+				primaryLabel={th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}
+				primaryHref={th ? "/th/services/problem-first-read" : "/services/problem-first-read"}
+				secondaryLabel={th ? "ดูวิธีทำงาน" : "See how the work proceeds"}
+				secondaryHref={th ? "/th/how-we-work" : "/how-we-work"}
+			/>
+		</div>
+	</section>
+</Base>
+
+<style>
+	.thinking-hero {
+		border-bottom: 1px solid var(--line-on-dark);
+		background: var(--paper-dark);
+		padding: clamp(4rem, 8vw, 7rem) 0;
+		color: var(--paper-pure);
+	}
+
+	.thinking-hero__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.35fr) minmax(17rem, .65fr);
+		gap: clamp(2.5rem, 7vw, 6rem);
+		align-items: end;
+	}
+
+	.thinking-hero .eyebrow { color: var(--accent-amber-on-dark); }
+
+	.thinking-hero h1 {
+		max-width: 19ch;
+		color: var(--paper-pure);
+		font-size: clamp(2.35rem, 5.4vw, 5rem);
+		line-height: 1.04;
+	}
+
+	.thinking-hero__lede {
+		max-width: 53rem;
+		margin-top: 1.5rem;
+		color: var(--ink-on-dark-soft);
+		font-size: clamp(1rem, 1.5vw, 1.16rem);
+		line-height: 1.82;
+	}
+
+	.thinking-hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+	.thinking-hero :global(.primitive-button.is-primary) { border-color: var(--paper-pure); background: var(--paper-pure); color: var(--paper-dark); }
+	.thinking-hero :global(.primitive-button.is-secondary) { border-color: var(--line-on-dark); color: var(--paper-pure); }
+
+	.thinking-contract { border-top: 2px solid var(--accent-amber); padding-top: 1rem; }
+	.thinking-contract p { color: var(--accent-amber-on-dark); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
+	.thinking-contract strong { display: block; margin-top: .9rem; color: var(--paper-pure); font-size: 1.02rem; font-weight: 400; line-height: 1.72; }
+
+	.thinking-map { border-bottom: 1px solid var(--line); background: var(--paper-2); padding: clamp(2.75rem, 5vw, 4.5rem) 0; }
+	.thinking-map__head { display: grid; grid-template-columns: minmax(12rem, .42fr) 1fr; gap: 2rem; align-items: baseline; }
+	.thinking-map__head h2 { max-width: 27ch; font-size: clamp(1.65rem, 3vw, 2.5rem); }
+	.thinking-map__steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 2.25rem 0 0; padding: 0; border-block: 1px solid var(--line); list-style: none; }
+	.thinking-map__steps li { position: relative; display: grid; min-height: 8rem; align-content: space-between; gap: 1rem; padding: 1rem; border-right: 1px solid var(--line); }
+	.thinking-map__steps li:last-child { border-right: 0; }
+	.thinking-map__steps li:not(:last-child)::after { content: "→"; position: absolute; z-index: 1; top: 50%; right: -.7rem; width: 1.4rem; background: var(--paper-2); color: var(--accent-amber); text-align: center; }
+	.thinking-map__steps span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
+	.thinking-map__steps strong { font-size: .94rem; font-weight: 500; line-height: 1.5; }
+
+	.thinking-sections { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+	.thinking-stack { display: grid; border-top: 1px solid var(--ink-1); }
+	.thinking-section { padding: clamp(3rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--line); }
+	.thinking-section__header { display: grid; grid-template-columns: minmax(12rem, .42fr) 1fr; gap: clamp(2rem, 6vw, 5rem); }
+	.thinking-section__marker span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .72rem; }
+	.thinking-section__marker p { max-width: 17rem; margin-top: .7rem; color: var(--accent-amber-readable); font-size: .84rem; font-weight: 600; line-height: 1.55; }
+	.thinking-section h2 { max-width: 25ch; font-size: clamp(1.75rem, 3.7vw, 3rem); line-height: 1.16; }
+	.thinking-section__body { max-width: 54rem; margin-top: 1.25rem; color: var(--ink-2); font-size: clamp(1rem, 1.35vw, 1.1rem); line-height: 1.85; }
+
+	.thinking-items { display: grid; grid-template-columns: repeat(2, 1fr); margin: 2.5rem 0 0 calc(42% + 2rem); padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.thinking-items li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; padding: 1.2rem 1.1rem 1.2rem 0; border-bottom: 1px solid var(--line-soft); }
+	.thinking-items li:nth-child(odd) { border-right: 1px solid var(--line-soft); }
+	.thinking-items li:nth-child(even) { padding-left: 1.1rem; }
+	.thinking-items span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; }
+	.thinking-items h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+	.thinking-items p { margin-top: .38rem; color: var(--ink-3); font-size: .88rem; line-height: 1.65; }
+
+	.thinking-section.is-origin { margin-inline: calc((100vw - 100%) / -2); padding-inline: calc((100vw - 100%) / 2); border-bottom-color: var(--line-on-dark); background: var(--paper-dark); color: var(--paper-pure); }
+	.thinking-section.is-origin h2, .thinking-section.is-origin h3 { color: var(--paper-pure); }
+	.thinking-section.is-origin .thinking-section__body, .thinking-section.is-origin .thinking-items p { color: var(--ink-on-dark-soft); }
+	.thinking-section.is-origin .thinking-items { border-top-color: var(--line-on-dark); }
+	.thinking-section.is-origin .thinking-items li { border-color: var(--line-on-dark); }
+	.origin-link { display: inline-flex; margin: 1.75rem 0 0 calc(42% + 2rem); color: var(--accent-amber-on-dark); font-weight: 600; text-decoration: none; }
+	.origin-link:hover { color: var(--paper-pure); }
+
+	.thinking-close { padding: clamp(3.5rem, 7vw, 6rem) 0; background: var(--paper-2); }
+
+	@media (max-width: 900px) {
+		.thinking-hero__grid, .thinking-map__head, .thinking-section__header { grid-template-columns: 1fr; }
+		.thinking-map__steps { grid-template-columns: repeat(2, 1fr); }
+		.thinking-map__steps li:nth-child(2) { border-right: 0; }
+		.thinking-map__steps li:nth-child(2)::after { display: none; }
+		.thinking-items { margin-left: 0; }
+		.origin-link { margin-left: 0; }
+	}
+
+	@media (max-width: 620px) {
+		.thinking-map__steps, .thinking-items { grid-template-columns: 1fr; }
+		.thinking-map__steps li { min-height: 6.5rem; border-right: 0; border-bottom: 1px solid var(--line); }
+		.thinking-map__steps li::after { display: none; }
+		.thinking-items li, .thinking-items li:nth-child(odd), .thinking-items li:nth-child(even) { padding-inline: 0; border-right: 0; }
+	}
+</style>

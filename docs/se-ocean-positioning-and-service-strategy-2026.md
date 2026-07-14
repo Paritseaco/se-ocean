@@ -6,6 +6,8 @@ Effective: 11 July 2026
 
 Languages: English at root; Thai at `/th`
 
+Navigation update — 14 July 2026: the public website uses three decision-led paths: **Problems we help solve**, **Thinking and real work**, and **Start work with SE Ocean**. Search, Insights, and About remain utilities. Supporting tools and evidence artifacts are reached through hubs and contextual links rather than being accumulated in dropdown menus. Every non-home page identifies whether it is an overview, full detail, working tool, service detail, article, or reference page.
+
 This document replaces the 10 July 2026 edition of the SE Ocean Positioning and Service Strategy. It preserves the approved service depth, boundaries, and price corridors, while changing the public narrative from **offer-first** to **problem recognition, human judgment, and then a concrete commercial contract**.
 
 ## 0. Strategic reset

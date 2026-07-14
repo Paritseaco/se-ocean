@@ -22,7 +22,9 @@ type ManagedPageEntry = {
 };
 
 type ManagedBlock = {
+	key?: string;
 	kicker?: string;
+	eyebrow?: string;
 	title?: string;
 	body?: string;
 	items?: Array<{ title?: string; body?: string }>;
@@ -40,8 +42,8 @@ const readHero = (entry: ManagedPageEntry, fallback: DecisionPage, lang: Decisio
 	const h1Lines = Array.isArray(hero.h1_lines) ? hero.h1_lines.filter((item): item is string => typeof item === "string") : [];
 	return {
 		kicker: localize(fallback.kicker, lang, typeof hero.eyebrow === "string" ? hero.eyebrow : undefined),
-		headline: localize(fallback.headline, lang, h1Lines.length > 0 ? h1Lines.join(" ") : undefined),
-		lede: localize(fallback.lede, lang, typeof hero.lede === "string" ? hero.lede : undefined),
+		headline: localize(fallback.headline, lang, h1Lines.length > 0 ? h1Lines.join(" ") : (typeof hero.headline === "string" ? hero.headline : undefined)),
+		lede: localize(fallback.lede, lang, typeof hero.lede === "string" ? hero.lede : (typeof hero.principle === "string" ? hero.principle : undefined)),
 		kickerAttrs: typeof hero.eyebrow === "string" ? entry.edit?.["hero.eyebrow"] : undefined,
 		headlineAttrs: h1Lines.length > 0 ? entry.edit?.["hero.h1_lines"] : undefined,
 		ledeAttrs: typeof hero.lede === "string" ? entry.edit?.["hero.lede"] : undefined,
@@ -56,7 +58,8 @@ const readSections = (entry: ManagedPageEntry, fallback: DecisionPage, lang: Dec
 			const value = block as ManagedBlock;
 			if (!value.title || !value.body) return null;
 			return {
-				kicker: localize({ en: "", th: "" }, lang, value.kicker),
+				key: value.key,
+				kicker: localize({ en: "", th: "" }, lang, value.kicker || value.eyebrow),
 				title: localize({ en: value.title, th: value.title }, lang, value.title),
 				body: localize({ en: value.body, th: value.body }, lang, value.body),
 				kickerAttrs: entry.edit?.content_blocks,

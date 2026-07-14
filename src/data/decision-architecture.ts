@@ -10,6 +10,7 @@ export type DecisionItem = {
 };
 
 export type DecisionSection = {
+	key?: string;
 	kicker: Localized;
 	title: Localized;
 	body: Localized;
@@ -477,52 +478,133 @@ export const standalonePages: Record<string, DecisionPage> = {
 		slug: "how-we-think",
 		title: { en: "How We Think", th: "วิธีคิด" },
 		description: {
-			en: "The SE Ocean philosophy: create shared organizational reality before change begins.",
-			th: "ปรัชญาของ SE Ocean: สร้างความเข้าใจร่วมขององค์กร ก่อนเริ่มการเปลี่ยนแปลง",
+			en: "How Parit Ritchai reads uncertainty, systems, human reality, evidence, and constraints before recommending change through SE Ocean.",
+			th: "วิธีที่ปาริศ ฤทธิ์ชัย จัดการความไม่รู้ อ่านระบบและความจริงของมนุษย์ ตรวจหลักฐาน และสร้างทางออกผ่าน SE Ocean",
 		},
-		kicker: { en: "Philosophy before methodology", th: "ปรัชญาก่อนวิธีทำงาน" },
+		kicker: { en: "The judgment behind every engagement", th: "วิธีคิดเบื้องหลังงานทุกชิ้น" },
 		headline: {
-			en: "Create shared organizational reality before change begins.",
-			th: "สร้างความเข้าใจร่วมขององค์กร ก่อนเริ่มการเปลี่ยนแปลง",
+			en: "I do not need to know everything at the beginning. I need to know how to find what is true without breaking what matters.",
+			th: "ฉันไม่จำเป็นต้องรู้ทุกอย่างตั้งแต่ต้น แต่ต้องรู้ว่าจะค้นหาความจริงอย่างไร โดยไม่ทำลายสิ่งที่ยังสำคัญ",
 		},
 		lede: {
-			en: "SE Ocean begins from a simple belief: never redesign people, teams, structures, workflows, AI systems, or organizations before understanding what is actually happening.",
-			th: "SE Ocean เริ่มจากความเชื่อเรียบง่าย: อย่าเพิ่งเปลี่ยนคน ทีม โครงสร้าง workflow ระบบ AI หรือองค์กร ก่อนเข้าใจว่าสิ่งที่เกิดขึ้นจริงคืออะไร",
+			en: "SE Ocean is founder-led work. My advantage is not a framework that claims to know every industry. It is the discipline to organize what is unknown, read the whole system and the humans inside it, find evidence that changes the decision, and design only what the situation can responsibly carry.",
+			th: "SE Ocean เป็นงานที่ฉันรับผิดชอบการอ่านปัญหาและคุณภาพสุดท้ายด้วยตัวเอง จุดแข็งจึงไม่ใช่ framework ที่อ้างว่าใช้ตอบได้ทุกอุตสาหกรรม แต่คือการจัดสิ่งที่ยังไม่รู้ มองทั้งระบบและมนุษย์ในนั้น หาหลักฐานที่เปลี่ยนการตัดสินใจ และออกแบบเฉพาะสิ่งที่สถานการณ์รับไหวอย่างรับผิดชอบ",
 		},
 		decisionState: {
-			en: "The visitor is evaluating whether SE Ocean's worldview is credible.",
-			th: "ผู้เข้าชมกำลังพิจารณาว่าวิธีมองโลกของ SE Ocean น่าเชื่อถือหรือไม่",
+			en: "You are not hiring certainty on day one. You are hiring the judgment to distinguish what is true, what is assumed, and what can responsibly change.",
+			th: "สิ่งที่คุณกำลังจ้างไม่ใช่ความมั่นใจตั้งแต่วันแรก แต่คือวิจารณญาณที่แยกได้ว่าอะไรจริง อะไรเป็นเพียงข้อสันนิษฐาน และอะไรเปลี่ยนได้อย่างรับผิดชอบ",
 		},
 		sections: [
 			{
-				kicker: { en: "Shared organizational reality", th: "Shared Organizational Reality" },
-				title: { en: "One executive understanding the issue is not enough.", th: "ผู้บริหารคนเดียวเข้าใจปัญหาไม่พอ" },
+				key: "unknowns",
+				kicker: { en: "Do not turn uncertainty into certainty too early", th: "ไม่รีบเปลี่ยนความไม่รู้ให้กลายเป็นความมั่นใจ" },
+				title: { en: "The first task is not to answer the problem. It is to organize what is not yet known.", th: "งานแรกไม่ใช่รีบตอบว่าปัญหาคืออะไร แต่คือจัดสิ่งที่ยังไม่รู้ให้ตรวจต่อได้" },
 				body: {
-					en: "Major change becomes safer when the organization can align around what is actually happening, what remains uncertain, and what should not be touched yet.",
-					th: "การเปลี่ยนแปลงใหญ่ปลอดภัยขึ้นเมื่อองค์กรเห็นร่วมกันว่าอะไรเกิดขึ้นจริง อะไรยังไม่แน่ชัด และอะไรยังไม่ควรถูกแตะ",
+					en: "Complex situations usually arrive with several plausible explanations. The most persuasive explanation can quietly become a conclusion before anyone has checked it. I keep five different kinds of knowing separate so language cannot outrun reality.",
+					th: "สถานการณ์ซับซ้อนมักมาพร้อมคำอธิบายที่ฟังสมเหตุผลหลายแบบ คำอธิบายที่น่าเชื่อที่สุดอาจกลายเป็นข้อสรุปก่อนมีใครตรวจ ฉันจึงแยกความรู้ห้าชนิดออกจากกัน เพื่อไม่ให้ภาษาวิ่งนำความจริง",
 				},
+				items: [
+					{ title: { en: "Observation", th: "สิ่งที่สังเกตได้" }, body: { en: "What happened, where, when, and through whose work it can be traced.", th: "เกิดอะไรขึ้น ที่ไหน เมื่อไร และตรวจย้อนกลับผ่านงานของใครได้บ้าง" } },
+					{ title: { en: "Evidence", th: "หลักฐาน" }, body: { en: "What supports, weakens, or contradicts an explanation.", th: "อะไรสนับสนุน ทำให้อ่อนลง หรือขัดแย้งกับคำอธิบายนั้น" } },
+					{ title: { en: "Hypothesis", th: "สมมติฐาน" }, body: { en: "A plausible cause that is worth testing, not a root cause declared too early.", th: "สาเหตุที่เป็นไปได้และควรตรวจ ไม่ใช่ root cause ที่ประกาศเร็วเกินไป" } },
+					{ title: { en: "Interpretation", th: "การตีความ" }, body: { en: "The meaning drawn from evidence, with rationale and confidence made visible.", th: "ความหมายที่อ่านจากหลักฐาน พร้อมเปิดให้เห็นเหตุผลและระดับความมั่นใจ" } },
+					{ title: { en: "Recommendation", th: "คำแนะนำ" }, body: { en: "The next decision that the available confidence can actually justify.", th: "การตัดสินใจถัดไปที่ระดับความมั่นใจในตอนนั้นรองรับได้จริง" } },
+				],
 			},
 			{
-				kicker: { en: "Organizational integrity", th: "Organizational Integrity" },
-				title: { en: "Fixing one visible problem can create several hidden ones.", th: "การแก้ปัญหาที่เห็นหนึ่งจุด อาจสร้างปัญหาที่ซ่อนอยู่หลายจุด" },
+				key: "whole-system",
+				kicker: { en: "Read the whole system, not the loudest symptom", th: "มองทั้งระบบ ไม่ใช่ตามเสียงที่ดังที่สุด" },
+				title: { en: "A problem is rarely located exactly where it is first felt.", th: "ปัญหามักไม่ได้อยู่ตรงจุดเดียวกับที่คนรู้สึกถึงมันเป็นครั้งแรก" },
 				body: {
-					en: "SE Ocean protects the whole system by helping leaders understand consequences before acting.",
-					th: "SE Ocean ปกป้องภาพรวมของระบบ โดยช่วยผู้นำเห็นผลกระทบก่อนลงมือ",
+					en: "A delay may look like a people problem while being produced by authority, information, exceptions, incentives, or an unspoken relationship. I read these layers together because changing only one can move the damage elsewhere.",
+					th: "งานล่าช้าอาจดูเหมือนปัญหาของคน ทั้งที่ถูกสร้างจากอำนาจ ข้อมูล ข้อยกเว้น แรงจูงใจ หรือความสัมพันธ์ที่ไม่มีใครพูดถึง ฉันจึงอ่านหลายชั้นพร้อมกัน เพราะการแก้เพียงชั้นเดียวอาจแค่ย้ายความเสียหายไปที่อื่น",
 				},
+				items: [
+					{ title: { en: "Declared authority and real authority", th: "อำนาจที่ประกาศกับอำนาจที่เกิดขึ้นจริง" }, body: { en: "Who is meant to decide, who actually decides, and who absorbs the risk when nobody does.", th: "ใครควรตัดสินใจ ใครเป็นคนตัดสินจริง และใครรับความเสี่ยงเมื่อไม่มีใครตัดสิน" } },
+					{ title: { en: "Workflow and exceptions", th: "ขั้นตอนงานและข้อยกเว้น" }, body: { en: "How work is described versus how it survives contact with reality.", th: "งานถูกอธิบายไว้อย่างไร และต้องบิดตัวอย่างไรเมื่อเจอสถานการณ์จริง" } },
+					{ title: { en: "Information and workarounds", th: "ข้อมูลและทางลัดที่คนสร้างขึ้น" }, body: { en: "What the system records, what people remember, and what never reaches a formal channel.", th: "ระบบบันทึกอะไร คนต้องจำอะไรเอง และอะไรไม่เคยเข้าสู่ช่องทางทางการ" } },
+					{ title: { en: "Human load and relationships", th: "ภาระของคนและความสัมพันธ์" }, body: { en: "Who translates, reassures, repairs, or protects the system without that work being named.", th: "ใครคอยแปล ประคอง ซ่อม หรือปกป้องระบบ ทั้งที่งานเหล่านั้นไม่เคยถูกนับ" } },
+					{ title: { en: "Technology and economics", th: "เทคโนโลยีและสมการธุรกิจ" }, body: { en: "What the tool makes faster, what it hides, and whether the business equation still works.", th: "เครื่องมือทำให้อะไรเร็วขึ้น ซ่อนอะไรไว้ และสมการธุรกิจยังเดินต่อได้หรือไม่" } },
+				],
 			},
 			{
-				kicker: { en: "What SE Ocean rejects", th: "สิ่งที่ SE Ocean ไม่ทำ" },
-				title: { en: "Premature certainty is expensive.", th: "ความมั่นใจเร็วเกินไปมีต้นทุนสูง" },
+				key: "constraints",
+				kicker: { en: "Treat constraints as design material", th: "ใช้ข้อจำกัดเป็นวัสดุในการออกแบบ" },
+				title: { en: "Not every constraint should be removed. Some must be respected; others can be designed around.", th: "ไม่ใช่ทุกข้อจำกัดควรถูกกำจัด บางอย่างต้องเคารพ และบางอย่างต้องออกแบบทางอ้อม" },
 				body: {
-					en: "The practice rejects service catalogs, solution-first consulting, AI-for-everything framing, and change projects that begin before the decision reality is understood.",
-					th: "เราไม่เริ่มจาก catalog บริการ ไม่ขายคำตอบก่อนเข้าใจปัญหา ไม่วาง AI เป็นคำตอบทุกอย่าง และไม่สนับสนุนการเปลี่ยนแปลงที่เริ่มก่อนเข้าใจความจริงของการตัดสินใจ",
+					en: "A responsible solution cannot demand that every stakeholder disclose more, surrender authority, accept more risk, or dismantle a structure they still depend on. I distinguish the conditions that cannot change, the things that should not be touched, and the space where a new option can still be built.",
+					th: "ทางออกที่รับผิดชอบไม่ควรบังคับให้ทุกฝ่ายเปิดเผยมากขึ้น ยอมเสียอำนาจ รับความเสี่ยงเพิ่ม หรือรื้อโครงสร้างที่ยังต้องพึ่งพา ฉันจึงแยกให้ออกว่าเงื่อนไขใดเปลี่ยนไม่ได้ สิ่งใดไม่ควรถูกแตะ และตรงไหนยังสร้างทางเลือกใหม่ได้",
 				},
+				items: [
+					{ title: { en: "Cannot change now", th: "ตอนนี้เปลี่ยนไม่ได้" }, body: { en: "A real boundary the design must survive, not wish away.", th: "ขอบเขตจริงที่แบบต้องอยู่รอดภายใต้มัน ไม่ใช่แค่หวังให้หายไป" } },
+					{ title: { en: "Should remain untouched", th: "ยังไม่ควรถูกแตะ" }, body: { en: "Something still valuable, safe, or necessary to people inside the system.", th: "สิ่งที่ยังมีคุณค่า ปลอดภัย หรือจำเป็นต่อคนในระบบ" } },
+					{ title: { en: "Can be redesigned", th: "ออกแบบใหม่ได้" }, body: { en: "The controllable layer where a better rule, boundary, or source of value can be created.", th: "ชั้นที่ควบคุมได้ และยังสร้างกติกา ขอบเขต หรือคุณค่าใหม่ขึ้นมาได้" } },
+				],
+			},
+			{
+				key: "reframe",
+				kicker: { en: "Change the equation before optimizing it", th: "เปลี่ยนสมการก่อนพยายามทำให้สมการเดิมดีขึ้น" },
+				title: { en: "When the original game cannot be won, I look for a different reason to be chosen.", th: "เมื่อชนะในเกมเดิมไม่ได้ ฉันจะมองหาเหตุผลใหม่ที่ทำให้คนเลือก" },
+				body: {
+					en: "This is where strategy, system design, and human understanding become one piece of work. I look for what cannot be negotiated, what people care about but cannot yet name, what evidence would change their decision, and where value can be added without rebuilding everything.",
+					th: "ตรงนี้คือจุดที่กลยุทธ์ การออกแบบระบบ และความเข้าใจมนุษย์กลายเป็นงานชิ้นเดียวกัน ฉันมองหาสิ่งที่ต่อรองไม่ได้ สิ่งที่คนให้ความสำคัญแต่ยังไม่มีภาษาเรียก หลักฐานที่จะเปลี่ยนการตัดสินใจ และจุดที่เพิ่มคุณค่าได้โดยไม่ต้องรื้อทุกอย่าง",
+				},
+				items: [
+					{ title: { en: "What cannot be won on the existing terms?", th: "อะไรที่ไม่มีทางชนะด้วยกติกาเดิม" }, body: { en: "Cost, access, authority, time, or another condition that makes optimization insufficient.", th: "ต้นทุน การเข้าถึง อำนาจ เวลา หรือเงื่อนไขอื่นที่ทำให้การปรับเล็กน้อยไม่เพียงพอ" } },
+					{ title: { en: "What does a person care about before they can articulate it?", th: "คนให้ความสำคัญกับอะไร ก่อนจะอธิบายมันออกมาได้" }, body: { en: "Anxiety, trust, dignity, safety, control, or relief can contain an unspoken source of value.", th: "ความกังวล ความไว้วางใจ ศักดิ์ศรี ความปลอดภัย การควบคุม หรือความโล่งใจ อาจซ่อนคุณค่าที่ยังไม่มีภาษาเรียก" } },
+					{ title: { en: "What would make that value credible?", th: "อะไรทำให้คุณค่านั้นน่าเชื่อ" }, body: { en: "A process, boundary, test, artifact, or operating rule—not a stronger claim.", th: "กระบวนการ ขอบเขต การตรวจ เอกสาร หรือกติกาการทำงาน ไม่ใช่เพียงคำโฆษณาที่ดังขึ้น" } },
+					{ title: { en: "What can change without changing everything?", th: "อะไรเปลี่ยนได้โดยไม่ต้องเปลี่ยนทุกอย่าง" }, body: { en: "The smallest structural move that creates a different outcome without unnecessary cost or risk.", th: "การขยับเชิงโครงสร้างที่เล็กที่สุด แต่สร้างผลลัพธ์ใหม่ได้โดยไม่เพิ่มต้นทุนหรือความเสี่ยงเกินจำเป็น" } },
+				],
+			},
+			{
+				key: "origin-seed",
+				kicker: { en: "One real sequence", th: "ลำดับความคิดจากสถานการณ์จริง" },
+				title: { en: "Retail-priced input looked like a losing cost equation. The answer was not to pretend the cost could disappear.", th: "วัตถุดิบราคาเท่าขายปลีกทำให้สมการต้นทุนแทบไม่มีทางชนะ คำตอบจึงไม่ใช่ทำเหมือนว่าต้นทุนนั้นหายไปได้" },
+				body: {
+					en: "In the Farm Fun Village Organic case, the constraint remained. The reasoning moved elsewhere: if cost could not fall, margin had to rise; if margin had to rise, customers needed a reason worth paying for; if that reason was trust, trust needed process and evidence before the brand could claim it. Premium positioning was the output of the reasoning—not the starting ambition.",
+					th: "ในเคส Farm Fun Village Organic ข้อจำกัดยังอยู่เหมือนเดิม วิธีคิดจึงเดินไปอีกทาง: ถ้าลดต้นทุนไม่ได้ กำไรต่อหน่วยต้องสูงขึ้น ถ้ากำไรต้องสูงขึ้น ลูกค้าต้องมีเหตุผลที่ยอมจ่าย และถ้าเหตุผลนั้นคือความไว้วางใจ แบรนด์ต้องสร้างกระบวนการและหลักฐานก่อนจะกล่าวอ้าง ความเป็นพรีเมียมจึงเป็นผลลัพธ์ของการแก้สมการ ไม่ใช่ความตั้งใจแรก",
+				},
+				items: [
+					{ title: { en: "Constraint", th: "ข้อจำกัด" }, body: { en: "Input cost could not compete and upstream control was incomplete.", th: "ต้นทุนแข่งขันไม่ได้ และมองเห็นต้นน้ำไม่ครบ" } },
+					{ title: { en: "Reframe", th: "ตั้งโจทย์ใหม่" }, body: { en: "Stop asking how to sell the same commodity more cheaply. Ask what buyers cannot verify after purchase.", th: "เลิกถามว่าจะขายวัตถุดิบเดิมให้ถูกลงอย่างไร แล้วถามว่ามีอะไรที่ผู้ซื้อไม่มีทางตรวจเองได้หลังซื้อ" } },
+					{ title: { en: "Evidence", th: "สร้างหลักฐาน" }, body: { en: "Selection, independent testing, compliance, and claim boundaries made trust inspectable.", th: "การคัด การตรวจอิสระ ความถูกต้องตามข้อกำหนด และขอบเขตคำกล่าวอ้าง ทำให้ความไว้วางใจมีที่มา" } },
+					{ title: { en: "Outcome", th: "ผลลัพธ์" }, body: { en: "A defensible premium position and a founder-reported twofold profit result during the intervention period.", th: "เกิดตำแหน่งพรีเมียมที่มีเหตุผลรองรับ และผลกำไรเท่าตัวตามคำยืนยันของผู้ก่อตั้งในช่วงที่เข้าไปช่วย" } },
+				],
+			},
+			{
+				key: "evidence",
+				kicker: { en: "Evidence earns the right to act", th: "หลักฐานทำให้ความคิดมีสิทธิ์กลายเป็นการลงมือ" },
+				title: { en: "A good idea is not yet a responsible recommendation.", th: "ความคิดที่ดี ยังไม่เท่ากับคำแนะนำที่รับผิดชอบ" },
+				body: {
+					en: "I look for the smallest body of evidence that can materially change the decision. The goal is not to collect everything. It is to know which hypothesis is becoming stronger, which is weakening, what remains unknown, and what level of confidence the consequence requires.",
+					th: "ฉันมองหาชุดหลักฐานที่เล็กที่สุด แต่มีน้ำหนักพอจะเปลี่ยนการตัดสินใจ เป้าหมายไม่ใช่เก็บทุกอย่าง แต่คือรู้ว่าสมมติฐานใดแข็งแรงขึ้น สมมติฐานใดอ่อนลง อะไรยังไม่รู้ และผลที่ตามมาต้องการความมั่นใจระดับไหน",
+				},
+				items: [
+					{ title: { en: "What would support this explanation?", th: "อะไรจะสนับสนุนคำอธิบายนี้" }, body: { en: "Define the signal before looking for confirmation.", th: "กำหนดสัญญาณก่อนเริ่มค้นหาสิ่งที่มายืนยัน" } },
+					{ title: { en: "What would contradict it?", th: "อะไรจะขัดแย้งกับมัน" }, body: { en: "A hypothesis that cannot be weakened is not being tested.", th: "สมมติฐานที่ไม่มีทางถูกทำให้อ่อนลง แปลว่ายังไม่ได้ถูกตรวจจริง" } },
+					{ title: { en: "What remains unknown?", th: "อะไรยังไม่รู้" }, body: { en: "Unknowns stay visible instead of being hidden inside confident language.", th: "สิ่งที่ยังไม่รู้ต้องยังมองเห็น ไม่ถูกซ่อนไว้ใต้ภาษาที่มั่นใจ" } },
+					{ title: { en: "What consequence sets the confidence threshold?", th: "ผลกระทบกำหนดระดับความมั่นใจอย่างไร" }, body: { en: "Replacing a person, changing a system, and running a reversible experiment should not require the same standard of proof.", th: "การเปลี่ยนคน เปลี่ยนระบบ และทดลองสิ่งที่ย้อนกลับได้ ไม่ควรใช้มาตรฐานหลักฐานเท่ากัน" } },
+				],
+			},
+			{
+				key: "agency",
+				kicker: { en: "Help without taking authority", th: "ช่วยโดยไม่เอาอำนาจการตัดสินใจไป" },
+				title: { en: "The work should return a clearer decision—not make the client dependent on my answer.", th: "งานควรคืนการตัดสินใจที่ชัดขึ้นให้ลูกค้า ไม่ใช่ทำให้ลูกค้าต้องพึ่งคำตอบของฉัน" },
+				body: {
+					en: "I am accountable for the quality of the analysis, the design, and the boundary of the claim. The client retains authority over the decision whose consequences they must carry. Sometimes the responsible result is to design. Sometimes it is to investigate further, refer to a specialist, handle it internally, or change nothing.",
+					th: "ฉันรับผิดชอบคุณภาพของการวิเคราะห์ แบบ และขอบเขตของคำกล่าวอ้าง ส่วนลูกค้ายังถืออำนาจเหนือการตัดสินใจที่ต้องรับผล บางครั้งคำตอบคือออกแบบต่อ บางครั้งคือตรวจเพิ่ม ส่งต่อผู้เชี่ยวชาญ ให้ทีมจัดการเอง หรือไม่เปลี่ยนอะไรเลย",
+				},
+				items: [
+					{ title: { en: "Make the options and consequences visible", th: "ทำให้ทางเลือกและผลที่ตามมามองเห็นได้" }, body: { en: "Clarity supports agency; it does not replace it.", th: "ความชัดเจนช่วยให้ตัดสินใจได้ดีขึ้น แต่ไม่ตัดสินใจแทน" } },
+					{ title: { en: "State the limit of the analysis", th: "บอกขอบเขตของการวิเคราะห์" }, body: { en: "Say what the evidence can establish and what it still cannot.", th: "บอกให้ชัดว่าหลักฐานยืนยันอะไรได้ และอะไรยังยืนยันไม่ได้" } },
+					{ title: { en: "Choose the responsible stopping point", th: "เลือกจุดหยุดที่รับผิดชอบ" }, body: { en: "Stop, self-handle, refer, deepen, or design—without treating more work as automatic success.", th: "หยุด ทำเอง ส่งต่อ ตรวจลึก หรือออกแบบ โดยไม่ถือว่างานที่มากขึ้นคือความสำเร็จโดยอัตโนมัติ" } },
+				],
 			},
 		],
-		ctaLabel: { en: "See how this works in practice", th: "ดูวิธีทำงานจริง" },
-		ctaHref: { en: "/how-we-work", th: "/th/how-we-work" },
-		secondaryCtaLabel: { en: "Explore problems", th: "ดูปัญหา" },
-		secondaryCtaHref: { en: "/problems", th: "/th/problems" },
+		ctaLabel: { en: "Read the full real case", th: "อ่านกรณีจริงฉบับเต็ม" },
+		ctaHref: { en: "/case-studies/trust-under-constraints", th: "/th/case-studies/trust-under-constraints" },
+		secondaryCtaLabel: { en: "See how the work begins", th: "ดูว่างานเริ่มอย่างไร" },
+		secondaryCtaHref: { en: "/how-we-work", th: "/th/how-we-work" },
 	},
 	"how-we-work": {
 		slug: "how-we-work",

@@ -381,12 +381,13 @@
 			"name": "primary",
 			"label": "Primary Navigation",
 			"items": [
-				{ "type": "custom", "label": "What’s Happening", "url": "/problems" },
-				{ "type": "custom", "label": "Evidence", "url": "/case-studies" },
-				{ "type": "custom", "label": "How We Work", "url": "/how-we-work" },
+				{ "type": "custom", "label": "Problems we help solve", "url": "/problems" },
+				{ "type": "custom", "label": "Thinking and real work", "url": "/how-we-think" },
+				{ "type": "custom", "label": "Start work with SE Ocean", "url": "/services" },
 				{ "type": "custom", "label": "Insights", "url": "/insights" },
+				{ "type": "custom", "label": "Search", "url": "/search" },
 				{ "type": "custom", "label": "About", "url": "/about" },
-				{ "type": "custom", "label": "Bring One Messy Problem", "url": "/apply" }
+				{ "type": "custom", "label": "Share what is happening", "url": "/apply" }
 			]
 		}
 	],

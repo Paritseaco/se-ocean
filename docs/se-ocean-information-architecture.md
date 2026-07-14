@@ -1,9 +1,52 @@
 # SE Ocean Information Architecture Blueprint
 
-Status: Phase 3 draft for founder review  
+Status: Current implementation architecture
 Depends on: `docs/se-ocean-business-architecture.md` and `docs/se-ocean-product-architecture.md`  
 Scope: Information architecture only  
-Last updated: 27 June 2026
+Last updated: 14 July 2026
+
+## Current navigation decision — 14 July 2026
+
+This section supersedes the older menu and route-grouping tables later in this document. Historical route inventories remain for migration reference, but they do not define the public menu.
+
+The website now has three primary paths, each answering one visitor decision:
+
+1. **Problems we help solve / ปัญหาที่ช่วยแก้** — choose the problem that needs help. The menu uses direct outcome language such as reducing leader-held exceptions or preventing technology from accelerating existing confusion. It does not mix tools, assessments, or service names into the same dropdown.
+2. **Thinking and real work / วิธีคิดและผลงานจริง** — inspect Parit's judgment, a full real case, the evidence library, and the boundary of current proof.
+3. **Start work with SE Ocean / เริ่มงานกับ SE Ocean** — understand the bounded entry point, all commissionable work, the working method, and technology-adoption applications.
+
+Search, Insights, and About are utilities rather than additional journeys. Self-assessment, problem-naming, One-Problem Brief, decision-gate notes, partner references, and other supporting pages remain accessible from relevant hubs, search, contextual links, or the footer. They must not compete with the primary paths.
+
+### Page-role orientation
+
+Every non-home page displays a consistent location bar immediately below the main navigation:
+
+`Home → primary area → page role`
+
+The page role must say what the page is, not repeat its title. Current roles include:
+
+- overview;
+- full problem detail;
+- working tool;
+- core thinking;
+- full real case;
+- service overview;
+- full service detail;
+- working method;
+- full article;
+- reference page.
+
+Hub pages organize routes. Detail pages contain the complete treatment of one subject. Tools are optional and never implied to be required before contact. Search results must expose both the area and page role before the visitor opens a result.
+
+### Dropdown rule
+
+- Maximum five destinations per primary dropdown.
+- The first destination is the explicit starting point and is visually distinct.
+- Every destination includes one sentence explaining when to choose it.
+- Do not number menu items: numbering falsely implies a mandatory sequence.
+- Do not add a new public page to a primary menu merely because the page exists.
+
+---
 
 This document translates the approved Business Architecture and Product Architecture into a complete website information architecture.
 
