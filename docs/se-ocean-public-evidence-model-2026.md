@@ -32,6 +32,10 @@ These disclosure rules are internal publishing governance. `boundaries` and `wha
 
 Farm Fun Village Organic is **Origin Seed 01**: one of two currently identified founding cases that reveal why SE Ocean exists and how its judgment works. It must be framed as a real business context Parit entered to help—not as an ongoing founder-owned business. The evidence is the intervention: diagnosing constraints, reframing the business problem, recommending action, shaping the execution plan, and holding consequential decisions through pressure and risk until a viable system operated. Origin Seed 02 remains unpublished until the founder supplies and approves its evidence. The system may later expand to Seed 03–04, but numbering must reflect genuine methodological origin rather than a marketing series.
 
+The detail-page opening must lead with the transferable capability before revealing the product domain. The reader should first understand that SE Ocean can organize uncertainty, read a system, and create a workable path without pretending to possess instant industry expertise. Farm Fun Village Organic then appears as the real case behind that principle. Product-specific language must not occupy the opening headline or make the page feel like a food-brand story before the strategic relevance is established.
+
+Origin Seed typography must remain editorial and readable rather than monumental. A headline should establish the page thesis without consuming the full viewport; subsequent chapter headings must step down clearly in scale. No two adjacent sections should compete at the same display size, and mobile layouts must preserve a visible hierarchy between thesis, context, evidence, and supporting detail.
+
 Each Origin Seed must show five things:
 
 1. the human and business reality without assigning blame;

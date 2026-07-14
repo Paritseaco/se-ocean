@@ -6,6 +6,8 @@ Update (13 July 2026): `/about` was redesigned as a single-authority practice pa
 
 Update (14 July 2026, Origin evidence): `/case-studies` now uses an Origin Stories of Judgment narrative rather than a proof-card catalogue. Origin Seed 01 carries human tension, structural reasoning, transferable capability, intervention, customer reframe, outcome, and a proportionate evidence-status note in that order. Its detail route is a dedicated long-form editorial story rather than the generic case template. Internal disclosure controls remain in EmDash and governance documentation; they are not displayed as a customer-facing prohibition panel. The detail record exposes the signature sequence, reading signals, method, what-the-case-proves, customer reframe, and trust-evidence fields through EmDash for later founder editing.
 
+Update (14 July 2026, Origin opening and type hierarchy): the Origin Seed 01 detail page now establishes the cross-industry problem-solving capability before naming the chili context. Farm Fun Village Organic is presented as the real case behind the principle, not as the opening subject. The page uses a restrained editorial type scale, shorter line lengths, stepped chapter headings, and mobile-specific display limits so the narrative can be read rather than scanned as a sequence of oversized statements. The supporting capability paragraph remains connected to the editable `judgment_capability` CMS field.
+
 ## Purpose
 
 Close the website migration only when the public journey, CMS editing surface, and operational interfaces agree with the approved authority-led strategy. This is not a buyer-research gate and does not require client proof.
