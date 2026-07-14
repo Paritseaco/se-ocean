@@ -102,16 +102,16 @@ const structuredData = {
 
 		<section id="begin" class="story-opening story-section">
 			<div class="container story-opening__grid">
-				<p class="chapter"><span>01</span>{isThai ? "สนามที่แทบไม่มีทางชนะ" : "A field with almost no way to win"}</p>
+				<p class="chapter"><span>01</span>{isThai ? "เมื่อสินค้ายังไม่มีเหตุผลให้ถูกเลือก" : "When the category offered no reason to choose"}</p>
 				<div class="story-opening__copy">
-					<h2>{isThai ? "ถ้ามองด้วยสมการธุรกิจทั่วไป เรื่องนี้แทบไม่มีเหตุผลให้เริ่ม" : "By the usual business equation, there was almost no reason to begin."}</h2>
+					<h2>{isThai ? "โจทย์จริงคือจะทำให้คนเห็นเหตุผลในการเลือกพริกแห้งยี่ห้อหนึ่ง เมื่อเดิมทีแทบไม่มีใครคิดว่ามันต่างกัน" : "The real question was how to give people a reason to choose one dried-chili brand when the category seemed to offer no meaningful difference."}</h2>
 					<p class="story-lede" {...caseStudy.edit?.context}>{data.context}</p>
-					<p>{isThai ? "ข้อมูลต้นน้ำเปิดให้เห็นไม่หมด ต้นทุนวัตถุดิบอยู่ในระดับราคาขายปลีก และสิ่งใหม่ต้องเกิดขึ้นโดยไม่รบกวนโครงสร้างเดิมที่คนในนั้นยังต้องพึ่งพาอยู่ นี่ไม่ใช่โจทย์ที่แก้ได้ด้วยคำแนะนำว่าให้ต่อรองให้เก่งขึ้น ทำแบรนด์ให้สวยขึ้น หรือรอจนทุกฝ่ายพร้อม" : "Upstream information was incomplete, raw material entered at retail-market cost, and anything new had to exist without disturbing a structure people still depended on. This was not a problem solved by negotiating harder, improving the packaging, or waiting until everyone felt ready."}</p>
+					<p>{isThai ? "ในตลาดที่พบตอนนั้น พริกแห้งและพริกป่นเป็นวัตถุดิบหลังครัวที่ผู้บริโภคยังไม่มีภาษาใช้แยกความแตกต่าง ไม่ได้รู้ว่าควรถามอะไร หรือเหตุใดต้องเลือกยี่ห้อหนึ่งเหนืออีกยี่ห้อหนึ่ง ปัญหาจึงไม่ใช่แค่ต้นทุนวัตถุดิบที่สูงถึงระดับราคาขายปลีก แต่คือคุณค่าที่อาจรองรับกำไรยังไม่เคยถูกทำให้มองเห็น ขณะเดียวกัน ข้อมูลต้นน้ำเปิดให้เห็นไม่หมด และทางออกใหม่ต้องไม่รบกวนโครงสร้างเดิมที่ผู้เกี่ยวข้องยังต้องพึ่งพา" : "In the market encountered at the time, dried and ground chili were back-of-kitchen ingredients for which buyers had little language of differentiation. They were not being shown what to ask or why one brand should be chosen over another. The problem was therefore not only input cost at the retail level; the value that could support a viable margin had never been made visible. Upstream visibility was incomplete, and a new path could not disturb a structure stakeholders still depended on."}</p>
 				</div>
 				<div class="story-conditions" aria-label={isThai ? "ข้อจำกัดสำคัญ" : "Material constraints"}>
 					<div><span>01</span><p>{isThai ? "มองเห็นต้นน้ำได้ไม่ครบ" : "Upstream reality was only partly visible."}</p></div>
-					<div><span>02</span><p>{isThai ? "ต้นทุนที่ควรเป็นราคาต้นทาง กลับเริ่มที่ราคาขายปลีก" : "An input that should begin at source cost started at retail price."}</p></div>
-					<div><span>03</span><p>{isThai ? "ทางออกใหม่ต้องไม่ทำลายสิ่งที่ผู้เกี่ยวข้องยังต้องปกป้อง" : "A new path could not destroy what stakeholders still needed to protect."}</p></div>
+					<div><span>02</span><p>{isThai ? "ตลาดยังไม่มีภาษาที่ทำให้ความแตกต่างมีความหมาย" : "The market had no language that made meaningful difference visible."}</p></div>
+					<div><span>03</span><p>{isThai ? "ต้นทุนอยู่ระดับราคาปลีก แต่ทางออกใหม่ต้องไม่เพิ่มความเสี่ยงให้ผู้เกี่ยวข้อง" : "Input cost was retail-level, while a new path could not shift more risk onto stakeholders."}</p></div>
 				</div>
 			</div>
 		</section>
@@ -131,9 +131,9 @@ const structuredData = {
 			<div class="story-turn__field" aria-hidden="true"></div>
 			<div class="container story-turn__grid">
 				<div>
-					<p class="chapter"><span>03</span>{isThai ? "จุดหักของวิธีคิด" : "The turn in the reasoning"}</p>
-					<h2>{isThai ? "ฉันไม่ได้พยายามชนะธุรกิจเดิมในสนามเดิม ฉันสร้างสนามที่เหตุผลอีกแบบหนึ่งมีคุณค่า" : "I did not try to beat the existing business on its own field. I built a field where a different reason could matter."}</h2>
-					<p>{isThai ? "เมื่อกดต้นทุนไม่ได้ กำไรต้องเพิ่มจากคุณค่าที่ลูกค้ายอมจ่ายจริง และคุณค่านั้นต้องเกิดจากสิ่งที่ทำได้จริง ไม่ใช่คำโฆษณา" : "If cost could not be reduced, margin had to come from value customers would genuinely pay for—and that value had to be built, not advertised into existence."}</p>
+					<p class="chapter"><span>03</span>{isThai ? "สร้าง demand ที่ยังไม่มีภาษาเรียก" : "Making hidden demand visible"}</p>
+					<h2>{isThai ? "โจทย์ไม่ใช่แย่งลูกค้าจากยี่ห้ออื่น แต่ทำให้คนเห็นเหตุผลที่ไม่เคยใช้เลือกมาก่อน" : "The task was not to take demand from another brand. It was to reveal a reason for choosing that the category had never made visible."}</h2>
+					<p>{isThai ? "ฉันจึงไม่ได้เริ่มจากทำให้พริกดูแพงขึ้น แต่เริ่มจากมองหาสิ่งสำคัญที่ผู้บริโภคยังไม่เคยถูกชวนให้ตระหนัก: ความสะอาด การปนเปื้อน และสิ่งที่เกิดขึ้นก่อนวัตถุดิบถูกบด ล้วนเป็นสิ่งที่ตรวจด้วยตาไม่ได้หลังซื้อ หากธุรกิจสร้างกระบวนการและหลักฐานให้เรื่องเหล่านี้มองเห็นได้ ความตระหนักนั้นจะกลายเป็น demand ใหม่ และกำไรที่สูงขึ้นจะมีเหตุผลรองรับ" : "I did not begin by making the chili look more expensive. I looked for something important buyers had never been invited to notice: cleanliness, contamination, and what happened before the ingredient was ground cannot be inspected by eye after purchase. If the business could make these conditions visible through process and evidence, awareness could become new demand—and a higher margin would have a defensible reason."}</p>
 				</div>
 				<ol {...caseStudy.edit?.signature_sequence}>
 					{signature.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}
@@ -143,8 +143,9 @@ const structuredData = {
 
 		<section class="customer-truth story-section">
 			<div class="container customer-truth__grid">
-				<p class="chapter"><span>04</span>{isThai ? "สิ่งที่ลูกค้าเพิ่งมองเห็น" : "What the customer could newly see"}</p>
+				<p class="chapter"><span>04</span>{isThai ? "เมื่อความตระหนักกลายเป็นคุณค่า" : "When awareness became value"}</p>
 				<div>
+					<p class="customer-truth__transition">{isThai ? "Demand ไม่ได้เริ่มจากถามว่าลูกค้ายอมจ่ายเพิ่มไหม แต่เริ่มจากทำให้เขาเห็นสิ่งสำคัญที่ไม่เคยถูกนำมาใช้เลือก" : "Demand did not begin by asking whether people would pay more. It began by making an overlooked reason for choosing visible."}</p>
 					<h2>{isThai ? "พริกป่นอาจดูเหมือนสินค้าที่ไหนก็เหมือนกัน จนกระทั่งเราถามว่า—หลังมันถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Ground chili can look interchangeable—until we ask: once it is ground, how do you know what you are eating?"}</h2>
 					<p class="story-lede" {...caseStudy.edit?.customer_reframe}>{data.customer_reframe}</p>
 				</div>
@@ -152,6 +153,17 @@ const structuredData = {
 					<span>{isThai ? "ความเชื่อมั่นต้องมีที่มา" : "Trust needed a basis"}</span>
 					<p {...caseStudy.edit?.trust_evidence}>{data.trust_evidence}</p>
 				</aside>
+				<div class="customer-truth__research">
+					<div>
+						<span>{isThai ? "บริบทจากงานวิจัย" : "Research context"}</span>
+						<p>{isThai ? "งานวิจัยไม่ได้พิสูจน์ผลของ Farm Fun Village Organic แต่ช่วยอธิบายว่าทำไมความต้องการด้านความปลอดภัยอาจมีอยู่โดยที่ผู้ซื้อยังไม่มีข้อมูลหรือภาษาพอจะใช้เลือก" : "These studies do not prove the Farm Fun Village Organic outcome. They help explain how demand for safety can exist before buyers have enough information or language to use it as a choice criterion."}</p>
+					</div>
+					<ul>
+						<li><a href="https://ph03.tci-thaijo.org/index.php/smt/article/view/657" target="_blank" rel="noreferrer">{isThai ? "งานสำรวจพริกแห้งในลำพูนพบผู้ตอบ 48% ไม่รู้จัก mycotoxins" : "A Lamphun dried-chili survey found 48% of respondents did not know mycotoxins."}</a></li>
+						<li><a href="https://pubmed.ncbi.nlm.nih.gov/24779933/" target="_blank" rel="noreferrer">{isThai ? "งานวิจัยสินค้าไทยที่ศึกษาพบการปนเปื้อน aflatoxin ในพริกป่นสูงที่สุดในกลุ่มตัวอย่าง" : "A study of selected Thai commodities found chilli powder had the highest aflatoxin contamination among its sampled categories."}</a></li>
+						<li><a href="https://www.sciencedirect.com/science/article/pii/S0306919217301811" target="_blank" rel="noreferrer">{isThai ? "งานผู้บริโภคไทยพบ willingness to pay ต่อฉลากและแบรนด์ด้าน food safety เมื่อข้อมูลและความน่าเชื่อถือเพียงพอ" : "Thai consumer research found willingness to pay for food-safety labels and brands when information and credibility were sufficient."}</a></li>
+					</ul>
+				</div>
 			</div>
 		</section>
 
@@ -284,11 +296,18 @@ const structuredData = {
 	.story-turn li p { margin: 0; font-family: var(--font-heading); font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; }
 	.customer-truth { background: var(--paper); }
 	.customer-truth__grid { display: grid; grid-template-columns: minmax(10rem, .3fr) minmax(0, 1.15fr); gap: clamp(2rem, 7vw, 6rem); }
+	.customer-truth__transition { max-width: 42rem; margin: 0 0 1.4rem; color: var(--story-rust); font-family: var(--font-mono); font-size: .75rem; line-height: 1.7; text-transform: uppercase; }
 	.customer-truth h2 { max-width: 24ch; margin: 0; font-size: clamp(2.2rem, 3.8vw, 3.8rem); line-height: 1.08; letter-spacing: -.035em; }
 	.customer-truth .story-lede { max-width: 52rem; margin-top: 2rem; color: var(--ink-2); }
 	.customer-truth aside { grid-column: 2; display: grid; grid-template-columns: minmax(10rem, .3fr) 1fr; gap: 2rem; margin-top: 1rem; border-top: 1px solid var(--line-strong); padding-top: 1.2rem; }
 	.customer-truth aside span { color: var(--story-rust); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
 	.customer-truth aside p { max-width: 43rem; margin: 0; color: var(--ink-2); line-height: 1.8; }
+	.customer-truth__research { grid-column: 2; display: grid; grid-template-columns: minmax(12rem, .42fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); margin-top: 3rem; border-top: 1px solid var(--line-strong); padding-top: 1.4rem; }
+	.customer-truth__research span { color: var(--story-rust); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
+	.customer-truth__research > div p { margin: 1rem 0 0; color: var(--ink-2); line-height: 1.75; }
+	.customer-truth__research ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.customer-truth__research li { border-bottom: 1px solid var(--line); }
+	.customer-truth__research a { display: block; padding: 1rem 0; color: var(--ink-1); line-height: 1.65; text-decoration-color: var(--accent-amber); text-underline-offset: .22em; }
 	.system-built { border-block: 1px solid var(--line); background: var(--paper-2); }
 	.system-built__grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(3rem, 8vw, 7rem); }
 	.system-built__intro h2 { max-width: 22ch; margin-top: 1rem; font-size: clamp(2rem, 3.1vw, 3.1rem); line-height: 1.12; }
@@ -322,7 +341,7 @@ const structuredData = {
 	.story-close :global(.next-decision) { background: rgba(255,255,255,.06); color: var(--paper-pure); }
 	@media (max-width: 900px) {
 		.domain-bridge__grid, .domain-bridge__turn, .story-opening__grid, .human-reality__grid, .story-turn__grid, .customer-truth__grid, .system-built__grid, .story-outcome__grid, .story-meaning__grid, .story-close__grid { grid-template-columns: 1fr; }
-		.domain-bridge__turn, .story-conditions, .customer-truth aside, .story-method, .story-proves { grid-column: 1; }
+		.domain-bridge__turn, .story-conditions, .customer-truth aside, .customer-truth__research, .story-method, .story-proves { grid-column: 1; }
 		.story-hero__brand { grid-template-columns: 1fr; }
 		.human-reality blockquote { max-width: 23ch; }
 		.story-outcome strong { margin-top: 2.5rem; font-size: clamp(7rem, 32vw, 12rem); }
@@ -341,6 +360,7 @@ const structuredData = {
 		.story-conditions div { min-height: auto; }
 		.story-conditions p { margin-top: 1.2rem; }
 		.customer-truth aside { grid-template-columns: 1fr; }
+		.customer-truth__research { grid-template-columns: 1fr; }
 		.story-meaning__lead > div, .story-proves ul { grid-template-columns: 1fr; }
 		.story-opening__copy h2, .story-turn h2, .customer-truth h2, .system-built__intro h2, .story-outcome h2, .story-meaning__lead h2 { font-size: clamp(2rem, 8.5vw, 2.55rem); }
 	}

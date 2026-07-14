@@ -10,6 +10,8 @@ Update (14 July 2026, Origin opening and type hierarchy): the Origin Seed 01 det
 
 Update (14 July 2026, domain bridge): the Origin Seed 01 detail page now includes a deliberate chapter between the transferable-capability thesis and the chili-business context. It contrasts the founder's technology, systems, human-work, and decision background with an unfamiliar food category, then reveals the common underlying structure: constraints, incomplete information, stakeholder interests, evidence, and consequential decisions. The editable `first_assumption` CMS field now carries the background contrast used in this bridge.
 
+Update (14 July 2026, chapters 01–04 continuity): the case now names the business problem before introducing product insight. Chapter 01 identifies dried and ground chili, retail-level input cost, and a category in which buyers in the encountered market had little language for meaningful brand difference. Chapter 03 frames the intervention as making hidden demand visible rather than escaping price competition: awareness, process, evidence, and a new language of value created a reason to choose that did not previously exist in the category. Chapter 04 connects that awareness to the customer's inability to inspect an already-ground product, then adds clearly labelled adjacent research on awareness gaps, aflatoxin risk, and willingness to pay for credible food-safety information. The editable `signature_sequence` field carries the revised transition.
+
 ## Purpose
 
 Close the website migration only when the public journey, CMS editing surface, and operational interfaces agree with the approved authority-led strategy. This is not a buyer-research gate and does not require client proof.
