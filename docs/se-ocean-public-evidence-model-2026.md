@@ -24,7 +24,7 @@ Individual context routes retain the stable `/case-studies/[slug]` path but use 
 
 `/case-studies/trust-under-constraints` and `/th/case-studies/trust-under-constraints` are the named **Farm Fun Village Organic** founder-built business case. The founder has authorized disclosure of the brand, product category, operating logic, and founder-reported twofold profit result. The narrative must preserve the actual causal sequence: the work did not begin with an intention to create a premium brand. It began by asking how the business could remain viable when it could not compete on cost. A higher margin became necessary; the verification and trust system supplied a defensible reason for that margin; premium positioning emerged as the output of the operating logic.
 
-The case must state that the commercial result is founder-reported and not independently audited. It must continue to withhold other people and organisations, supplier identity, relationship details, and sensitive upstream operations.
+The case must state that the commercial result is founder-reported and not independently audited. It must continue to withhold other people and organisations, supplier identity, relationship details, and sensitive upstream operations. It may explain the customer-facing trust logic: once a product is ground, buyers cannot independently inspect the material or recover upstream information before purchase. The page may describe independent testing of actual material, including aflatoxin screening relevant to the product, only as evidence for a careful claim inside the brand-controlled layer—not as full upstream control, a universal safety guarantee, or a claim about future production.
 
 ## Origin Seed architecture
 
@@ -49,6 +49,24 @@ Real founder-built evidence must not be hidden behind a footer-only path. Farm F
 3. the leading record on the Real Cases and Practice Evidence page.
 
 The homepage may show the named outcome before the service catalogue, because first-time buyers need a concrete reason to trust the judgment before evaluating what they can commission.
+
+## Case-index experience rule
+
+The `/case-studies` index is an **Origin Stories of Judgment** experience, not a proof-framework dashboard or equal-weight portfolio grid. Its communication order is:
+
+1. human and business tension;
+2. the named Origin Seed story;
+3. the contrast between what others saw and what the founder saw;
+4. the intervention, turning point, and bounded outcome;
+5. why the judgment transfers beyond the original industry;
+6. evidence boundaries; and only then
+7. quieter access to other practice contexts.
+
+The page should preserve emotional recognition alongside analytical credibility. Cards, taxonomies, and artifact labels must not flatten a difficult human situation into a practical catalogue.
+
+## Transferable-capability evidence
+
+Each Origin Seed may include seven editable CMS fields: `signature_sequence`, `judgment_capability`, `reading_signals`, `method_steps`, `what_this_proves`, `customer_reframe`, and `trust_evidence`. Together they must answer why the founder can responsibly enter an unfamiliar domain: not because of instant domain mastery, but because of disciplined uncertainty handling, evidence search, structural reading, human understanding, boundary design, and the ability to turn those judgments into an operating result. The last two fields make visible the customer value that the intervention created, while retaining the limits of what evidence can support.
 
 ## About page rule
 

@@ -20,6 +20,11 @@ const isNamedFounderCase = Boolean(data.client_display_name);
 const evidenceInputs = textLines(data.evidence_inputs);
 const artifacts = textLines(data.artifacts_delivered);
 const notToClaim = textLines(data.what_not_to_claim);
+const signatureSequence = textLines(data.signature_sequence);
+const capabilityParagraphs = String(data.judgment_capability || "").split(/\n\s*\n/).map((item) => item.trim()).filter(Boolean);
+const readingSignals = textLines(data.reading_signals);
+const methodSteps = textLines(data.method_steps);
+const whatThisProves = textLines(data.what_this_proves);
 const relatedCases = caseStudies
 	.filter((item) => item.id !== caseStudy.id)
 	.toSorted(byOrder)
@@ -136,6 +141,61 @@ const structuredData = [
 					</div>
 				</section>
 
+				{signatureSequence.length > 0 && (
+					<section class="judgment-signature">
+						<header>
+							<p class="eyebrow">{isThai ? "สิ่งที่ฉันมองเห็นต่างออกไป" : "What I saw differently"}</p>
+							<h2>{isThai ? "ฉันไม่ปล่อยให้ความไม่รู้เรื่องพริก บดบังสิ่งที่ฉันรู้ดีที่สุด" : "I did not let what I did not know about chili obscure what I knew how to do best."}</h2>
+							<p>{isThai ? "สร้างระบบให้มนุษย์เชื่อมั่นในสิ่งที่เดิมเชื่อถือไม่ได้" : "Build a system that allows people to trust what was previously difficult to trust."}</p>
+						</header>
+						<ol {...caseStudy.edit?.signature_sequence}>
+							{signatureSequence.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}
+						</ol>
+					</section>
+				)}
+
+				{(data.customer_reframe || data.trust_evidence) && (
+					<section class="customer-reframe">
+						<div class="customer-reframe__question">
+							<p class="eyebrow">{isThai ? "สิ่งที่ลูกค้าของธุรกิจได้เห็นเป็นครั้งแรก" : "What the business’s customers could see for the first time"}</p>
+							<h2>{isThai ? "ลูกค้าไม่ได้จ่ายเพื่อพริกที่แพงขึ้น แต่จ่ายเพื่อรู้ว่ากำลังพาอะไรเข้าครัว" : "Customers were not paying more for chili. They were paying to know what was entering their kitchen."}</h2>
+							{data.customer_reframe && <p {...caseStudy.edit?.customer_reframe}>{data.customer_reframe}</p>}
+						</div>
+						{data.trust_evidence && (
+							<aside {...caseStudy.edit?.trust_evidence}>
+								<span>{isThai ? "หลักฐานที่ทำให้ความเชื่อมั่นมีที่มา" : "What gave that trust a basis"}</span>
+								<p>{data.trust_evidence}</p>
+							</aside>
+						)}
+					</section>
+				)}
+
+				{(capabilityParagraphs.length > 0 || readingSignals.length > 0 || methodSteps.length > 0) && (
+					<section class="transferable-judgment">
+						<header>
+							<p class="eyebrow">{isThai ? "ความสามารถที่ย้ายข้ามอุตสาหกรรมได้" : "A capability that travels across industries"}</p>
+							<h2>{isThai ? "สิ่งที่ทำซ้ำได้ไม่ใช่สูตรของอุตสาหกรรม แต่คือวิธีจัดการกับความไม่รู้" : "What repeats is not an industry formula. It is the way uncertainty is organized."}</h2>
+						</header>
+						<div class="transferable-judgment__copy" {...caseStudy.edit?.judgment_capability}>
+							{capabilityParagraphs.map((paragraph) => <p>{paragraph}</p>)}
+						</div>
+						<div class="transferable-judgment__lenses">
+							{readingSignals.length > 0 && (
+								<article>
+									<p>{isThai ? "ฉันรู้ว่าจะมองหาอะไร" : "I know what to look for"}</p>
+									<ol {...caseStudy.edit?.reading_signals}>{readingSignals.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
+								</article>
+							)}
+							{methodSteps.length > 0 && (
+								<article>
+									<p>{isThai ? "แนวคิดที่ฉันใช้" : "The method I used"}</p>
+									<ol {...caseStudy.edit?.method_steps}>{methodSteps.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
+								</article>
+							)}
+						</div>
+					</section>
+				)}
+
 				<section class="case-check">
 					<SectionHeader
 							eyebrow={isThai ? "วิธีคิดที่เปลี่ยนโจทย์" : "The judgment that changed the problem"}
@@ -197,6 +257,16 @@ const structuredData = [
 						<p class="eyebrow">{isThai ? "ผลลัพธ์ที่เกิดขึ้นจริง" : "Real-world outcome"}</p>
 						<h2>{isThai ? "การเปลี่ยนกติกาสร้างผลลัพธ์อะไร" : "What the new rules made possible"}</h2>
 						<p {...caseStudy.edit?.outcome_evidence}>{data.outcome_evidence}</p>
+					</section>
+				)}
+
+				{whatThisProves.length > 0 && (
+					<section class="case-proves">
+						<header>
+							<p class="eyebrow">{isThai ? "สิ่งที่เคสนี้พิสูจน์" : "What this case proves"}</p>
+							<h2>{isThai ? "เหตุผลที่ความสามารถนี้ไม่ได้จบอยู่ในธุรกิจพริก" : "Why this capability does not end with the chili business"}</h2>
+						</header>
+						<ul {...caseStudy.edit?.what_this_proves}>{whatThisProves.map((item) => <li>{item}</li>)}</ul>
 					</section>
 				)}
 
@@ -314,7 +384,9 @@ const structuredData = [
 	.case-proof-table,
 	.case-check,
 	.artifact-list-panel,
-	.case-next {
+	.case-next,
+	.transferable-judgment,
+	.case-proves {
 		display: grid;
 		gap: 1.25rem;
 	}
@@ -374,9 +446,38 @@ const structuredData = [
 	}
 
 	.case-reading-note p { margin: .9rem 0 0; color: var(--ink-2); line-height: 1.7; }
+	.judgment-signature { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(2rem, 6vw, 4rem); padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem); background: var(--ink-1); color: var(--paper-pure); }
+	.judgment-signature header h2 { max-width: 18ch; margin: .8rem 0 0; color: inherit; font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.08; }
+	.judgment-signature header > p:last-child { max-width: 32rem; margin: 1.25rem 0 0; color: color-mix(in srgb, var(--paper-pure) 72%, transparent); line-height: 1.7; }
+	.judgment-signature ol { margin: 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--paper-pure) 25%, transparent); list-style: none; }
+	.judgment-signature li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid color-mix(in srgb, var(--paper-pure) 20%, transparent); }
+	.judgment-signature li span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .72rem; }
+	.judgment-signature li strong { font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 400; line-height: 1.45; }
+	.customer-reframe { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, .75fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; border-block: 1px solid var(--line); background: var(--paper-2); padding: clamp(2.2rem, 5vw, 4.25rem); }
+	.customer-reframe__question h2 { max-width: 21ch; margin-top: .8rem; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.08; }
+	.customer-reframe__question > p:last-child { max-width: 47rem; margin-top: 1.35rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
+	.customer-reframe aside { border-left: 2px solid var(--accent-amber); padding-left: 1.2rem; }
+	.customer-reframe aside span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.customer-reframe aside p { margin: .85rem 0 0; color: var(--ink-2); line-height: 1.75; }
+	.transferable-judgment { border-block: 1px solid var(--line-strong); padding-block: clamp(2.5rem, 5vw, 4rem); }
+	.transferable-judgment > header { display: grid; grid-template-columns: minmax(10rem, .34fr) 1fr; gap: 2rem; }
+	.transferable-judgment > header h2 { max-width: 25ch; margin: 0; font-size: clamp(1.85rem, 3vw, 2.7rem); line-height: 1.15; }
+	.transferable-judgment__copy { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+	.transferable-judgment__copy p { margin: 0; color: var(--ink-2); line-height: 1.8; }
+	.transferable-judgment__lenses { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+	.transferable-judgment__lenses article { background: var(--paper); padding: 1.2rem; }
+	.transferable-judgment__lenses article > p { margin: 0 0 1rem; color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; }
+	.transferable-judgment__lenses ol { margin: 0; padding: 0; list-style: none; }
+	.transferable-judgment__lenses li { display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; padding: .72rem 0; border-top: 1px solid var(--line); color: var(--ink-1); line-height: 1.5; }
+	.transferable-judgment__lenses li span { color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; }
 	.case-outcome { border-block: 1px solid var(--line-strong); padding-block: clamp(1.5rem, 4vw, 2.5rem); }
 	.case-outcome h2 { max-width: 24ch; margin: .8rem 0 0; font-size: clamp(1.7rem, 3vw, 2.45rem); line-height: 1.15; }
 	.case-outcome > p:last-child { max-width: 48rem; margin: 1rem 0 0; color: var(--ink-1); font-family: var(--font-heading); font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.55; }
+	.case-proves { padding-block: clamp(1rem, 3vw, 2rem); }
+	.case-proves h2 { max-width: 24ch; margin: .8rem 0 0; font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.16; }
+	.case-proves ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); list-style: none; }
+	.case-proves li { position: relative; padding: 1rem 0 1rem 1.5rem; border-bottom: 1px solid var(--line); color: var(--ink-1); line-height: 1.6; }
+	.case-proves li::before { content: "↗"; position: absolute; left: 0; color: var(--accent-indigo-deep); }
 
 	@media (max-width: 900px) {
 		.case-detail-hero__grid,
@@ -384,5 +485,7 @@ const structuredData = [
 		.case-proof-table__rows div {
 			grid-template-columns: 1fr;
 		}
+		.judgment-signature, .customer-reframe, .transferable-judgment > header, .transferable-judgment__copy, .transferable-judgment__lenses, .case-proves ul { grid-template-columns: 1fr; }
+		.judgment-signature { padding-inline: 1rem; }
 	}
 </style>

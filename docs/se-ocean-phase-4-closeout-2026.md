@@ -2,7 +2,9 @@
 
 Status: Launch-ready — controlled verification continues post-launch
 
-Update (13 July 2026): `/about` was redesigned as a single-authority practice page. The evidence routes now lead with the named Farm Fun Village Organic founder-built business case, while continuing to distinguish founder evidence from SE Ocean client work. Homepage and primary navigation provide direct access before the service catalogue. These changes are governed by [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
+Update (13 July 2026): `/about` was redesigned as a single-authority practice page. The evidence routes now lead with the named Farm Fun Village Organic real-business intervention, while continuing to distinguish pre-SE Ocean founder evidence from current client work or ongoing business ownership. Homepage and primary navigation provide direct access before the service catalogue. These changes are governed by [Public Evidence Model](./se-ocean-public-evidence-model-2026.md).
+
+Update (14 July 2026, Origin evidence): `/case-studies` now uses an Origin Stories of Judgment narrative rather than a proof-card catalogue. Origin Seed 01 carries human tension, structural reasoning, transferable capability, intervention, customer reframe, outcome, and evidence boundary in that order. The detail record exposes the signature sequence, reading signals, method, what-the-case-proves, customer reframe, and trust-evidence fields through EmDash for later founder editing.
 
 ## Purpose
 

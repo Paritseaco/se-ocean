@@ -1,8 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import { BoundaryNote, Card, EvidenceRows, PageHero, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
-import { byOrder, caseStudyHref } from "../lib/cms-content";
+import { byOrder, caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
 
 interface Props {
@@ -13,44 +12,22 @@ interface Props {
 const { lang = "en", caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
 const prefix = isThai ? "/th" : "";
-const sortedCases = caseStudies.toSorted((a, b) => {
-	if (a.id === "trust-under-constraints") return -1;
-	if (b.id === "trust-under-constraints") return 1;
-	return byOrder(a, b);
-});
+const sortedCases = caseStudies.toSorted(byOrder);
+const featured = sortedCases.find((item) => item.id === "trust-under-constraints") || sortedCases[0];
+const otherCases = sortedCases.filter((item) => item.id !== featured?.id);
 const hrefFor = (item: any) => caseStudyHref(item, lang);
-const proofFrame = isThai
-	? [
-		["01", "บริบท", "การตัดสินใจแบบใดทำให้การอ่านปัญหาอย่างรับผิดชอบมีความหมาย"],
-		["02", "สิ่งที่เคยอ่านผิดได้", "คำอธิบายที่น่าเชื่อในตอนแรกอาจพาไปแก้ผิดจุดตรงไหน"],
-		["03", "วิธีอ่าน", "อะไรต้องแยกออกจากกันระหว่างสิ่งที่เห็น สมมติฐาน และช่องว่างของหลักฐาน"],
-		["04", "สิ่งที่กรอบนี้ทำให้เห็น", "ความต่างใดของระบบที่ควรถูกนำกลับไปใช้กับการตัดสินใจ"],
-		["05", "ขอบเขตของหลักฐาน", "สิ่งใดที่ตัวอย่างนี้แสดงได้ และสิ่งใดที่ยังสรุปแทนองค์กรอื่นไม่ได้"],
-	]
-	: [
-		["01", "Context", "What kind of consequential decision made a responsible reading of the problem matter."],
-		["02", "What could be misread", "Where a credible first explanation could still lead to the wrong intervention."],
-		["03", "Reading discipline", "What must be separated between what is visible, hypothesis, and evidence gap."],
-		["04", "What this lens makes visible", "Which system distinction should travel back into a real decision."],
-		["05", "Evidence boundary", "What this example can demonstrate—and what it cannot conclude for another organization."],
-	];
-const artifactProofs = isThai
-	? [
-		["Decision Risk Memo", "สรุปการตัดสินใจที่กำลังเกิดขึ้น สมมติฐานหลัก ความเสี่ยงถ้าภาพยังไม่ครบ และก้าวถัดไปที่รับผิดชอบ"],
-		["System Reality Map", "แสดงความสัมพันธ์ระหว่างคน งาน อำนาจ เครื่องมือ และแรงเสียดทานที่สร้าง pattern ซ้ำ"],
-		["Authority Map", "ทำให้เห็นว่าใครมีอำนาจตัดสินใจจริง ใครรับผลกระทบ และจุดใดทำให้การตัดสินใจติดขัด"],
-		["Assumption & Evidence Gap Log", "แยกสิ่งที่รู้แล้ว สิ่งที่ยังเดาอยู่ และข้อมูลที่ต้องเห็นก่อนเปลี่ยนครั้งใหญ่"],
-	]
-	: [
-		["Decision Risk Memo", "Summarizes the live decision, key assumption, risk if incomplete, and responsible next step."],
-		["System Reality Map", "Shows how people, work, authority, tools, and friction create a repeated pattern."],
-		["Authority Map", "Clarifies who truly decides, who absorbs the impact, and where decisions become stuck."],
-		["Assumption & Evidence Gap Log", "Separates what is known, what is still assumed, and what must be seen before a major move."],
-	];
+const featuredSequence = featured
+	? (textLines(featured.data.signature_sequence).length > 0
+		? textLines(featured.data.signature_sequence)
+		: isThai
+			? ["คนอื่นเห็นวัตถุดิบธรรมดา", "ฉันเห็นปัญหาความไว้วางใจที่ซ่อนอยู่", "ฉันสร้างระบบตรวจสอบและภาษาคุณค่าใหม่", "สินค้าจึงขายได้โดยไม่ต้องแข่งราคาตรง ๆ"]
+			: ["Others saw an ordinary raw material.", "I saw a hidden trust problem.", "I built a verification system and a new language of value.", "The product could sell without competing directly on price."])
+	: [];
+
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
-	name: isThai ? "หลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean practice evidence",
+	name: isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิดของ SE Ocean" : "SE Ocean origin stories and practice evidence",
 	itemListElement: sortedCases.map((item, index) => ({
 		"@type": "ListItem",
 		position: index + 1,
@@ -58,7 +35,6 @@ const structuredData = {
 			"@type": "CreativeWork",
 			name: item.data.title,
 			description: item.data.description || item.data.one_line_summary || item.data.context,
-			abstract: item.data.decision_improved || item.data.shared_reality_created || item.data.decision_risk,
 			inLanguage: lang,
 			url: absoluteUrl(hrefFor(item)),
 		},
@@ -68,248 +44,193 @@ const structuredData = {
 
 <Base
 	lang={lang}
-	title={isThai ? "กรณีจริงและหลักฐานของวิธีทำงาน" : "Real Cases and Practice Evidence"}
-	description={isThai ? "กรณีธุรกิจจริงของผู้ก่อตั้งและหลักฐานที่เปิดให้ตรวจได้ว่า วิธีมองข้อจำกัดเปลี่ยนการตัดสินใจ ระบบ และผลลัพธ์อย่างไร" : "Real founder-built business cases and inspectable evidence showing how judgment changed a decision, a system, and an outcome."}
+	title={isThai ? "เรื่องจริงและจุดกำเนิดวิธีคิด" : "Origin Stories of Judgment"}
+	description={isThai ? "เรื่องจริงที่ทำให้เห็นว่า SE Ocean อ่านข้อจำกัด ความเสี่ยง ธุรกิจ และมนุษย์อย่างไร ก่อนสร้างทางออกที่ใช้ได้จริง" : "Real stories showing how SE Ocean reads constraints, risk, business, and human reality before creating a way forward that works."}
 	structuredData={structuredData}
 >
-	<PageHero
-		eyebrow={isThai ? "ผลงานจริงก่อนคำอธิบายเรื่องบริการ" : "Real work before service claims"}
-		title={isThai ? "ดูสิ่งที่เคยเกิดขึ้นจริง แล้วค่อยตัดสินใจว่าจะเชื่อในสายตาและวิธีคิดนี้หรือไม่" : "See what happened in real work. Then decide whether you trust this way of seeing and deciding."}
-		lede={isThai ? "Farm Fun Village Organic คือ Origin Seed 01—หนึ่งในสองเมล็ดตั้งต้นสำคัญของ SE Ocean ที่ปาริศเข้าไปช่วยธุรกิจจริง ทั้งวิเคราะห์ข้อจำกัด ให้คำแนะนำ วาง execution และพาการตัดสินใจผ่านแรงกดดันจนเกิดความเป็นไปได้ โดยไม่เพิ่มความเสี่ยงหรือต้นทุนเกินจำเป็น ส่วน Seed 02 จะเปิดเผยเมื่อข้อมูลพร้อม" : "Farm Fun Village Organic is Origin Seed 01—one of two founding seeds of SE Ocean. Parit entered a real business context to diagnose constraints, recommend actions, shape execution, and carry high-pressure decisions into a viable outcome without adding avoidable risk or cost. Seed 02 will be published when its evidence is ready."}
-		kicker={isThai ? "กรณีจริง · วิธีตัดสินใจ · ผลลัพธ์ · ขอบเขตหลักฐาน" : "Real case · decision logic · outcome · evidence boundary"}
-		tone="dark"
-		showField
-	/>
-
-	<section class="proof-frame section">
-		<div class="container">
-			<SectionHeader
-				eyebrow={isThai ? "วิธีอ่านตัวอย่าง" : "How to read these examples"}
-				title={isThai ? "เห็นวิธีแยกปัญหา ไม่ใช่เอาเรื่องของคนอื่นมายืนยันปัญหาของคุณ" : "See the reading discipline—not another organization used to prove yours."}
-				lede={isThai ? "ตัวอย่างมีไว้ให้ตรวจวิธีตั้งคำถาม ขอบเขต และเหตุผลของการตัดสินใจ ไม่ได้มีไว้บอกว่าคำอธิบายเดียวกันต้องถูกกับองค์กรของคุณ" : "The examples make questions, boundaries, and decision logic inspectable. They do not say that the same explanation must be true for your organization."}
-			/>
-			<EvidenceRows rows={proofFrame.map(([label, title, body]) => ({ label, title, body }))} />
-		</div>
-	</section>
-
-	<section class="case-list section">
-		<div class="container">
-			<SectionHeader
-				eyebrow={isThai ? "Founder practice contexts" : "Founder practice contexts"}
-				title={isThai ? "กรณีจริงที่หล่อหลอมวิธีมองและตัดสินใจของ SE Ocean" : "Real contexts that shaped how SE Ocean sees and decides."}
-			/>
-			<div class="case-grid">
-				{sortedCases.map((item) => (
-					<article class="case-card">
-						<p class="case-card__eyebrow">{item.data.origin_seed ? `Origin Seed ${item.data.origin_seed} · ${isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention"}` : (item.data.client_display_name ? (isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention") : (isThai ? "บริบทการทำงานของผู้ก่อตั้ง" : "Founder practice context"))}</p>
-						<h2 {...item.edit?.title}><a href={hrefFor(item)}>{item.data.title}</a></h2>
-						<p {...item.edit?.one_line_summary}>{item.data.one_line_summary || item.data.context}</p>
-						{item.data.outcome_evidence && <p class="case-card__outcome" {...item.edit?.outcome_evidence}><span>{isThai ? "ผลลัพธ์จริง" : "Real outcome"}</span>{item.data.outcome_evidence}</p>}
-						<div class="case-card__sections">
-							{item.data.misread_pattern && <Card eyebrow={isThai ? "สิ่งที่อ่านผิดได้" : "What could be misread"} title={item.data.misread_pattern} titleAttrs={item.edit?.misread_pattern} tone="evidence" />}
-							{item.data.decision_risk && <Card eyebrow={isThai ? "ความเสี่ยงหากอ่านผิด" : "Decision risk if misread"} title={item.data.decision_risk} titleAttrs={item.edit?.decision_risk} tone="evidence" />}
-							{item.data.shared_reality_created && <Card eyebrow={isThai ? "สิ่งที่กรอบนี้ทำให้เห็น" : "What this lens made visible"} title={item.data.shared_reality_created} titleAttrs={item.edit?.shared_reality_created} tone="evidence" />}
-							{item.data.decision_improved && <Card eyebrow={isThai ? "สิ่งที่การตัดสินใจถือได้" : "What the decision could hold"} title={item.data.decision_improved} titleAttrs={item.edit?.decision_improved} tone="evidence" />}
-						</div>
-						<a class="case-card__link" href={hrefFor(item)}>{item.data.client_display_name ? (isThai ? "อ่านกรณีเต็มและผลลัพธ์" : "Read the full case and outcome") : (isThai ? "ดูขอบเขตของบริบทนี้" : "Review this context boundary")} →</a>
-						{item.data.boundaries && (
-							<BoundaryNote title={isThai ? "Evidence boundary" : "Evidence boundary"} body={item.data.boundaries} />
-						)}
-					</article>
-				))}
-			</div>
-		</div>
-	</section>
-
-	<section class="artifact-proof section">
-		<div class="container artifact-grid">
+	<section class="origin-hero">
+		<div class="origin-hero__field" aria-hidden="true"><i></i><i></i><i></i></div>
+		<div class="container origin-hero__grid">
 			<div>
-				<p class="eyebrow">{isThai ? "Artifact proof" : "Artifact proof"}</p>
-				<h2>{isThai ? "สิ่งที่ควรทำให้ตรวจได้ คือ method ไม่ใช่คำกล่าวอ้าง" : "What should be inspectable is the method, not the claim."}</h2>
-				<p>{isThai ? "ก่อนมีหลักฐานจากลูกค้าที่ได้รับอนุญาต สิ่งที่เปิดให้เห็นได้คือ artifact ที่ทำให้การอ่านปัญหาและการตัดสินใจมีวินัยขึ้น เช่น memo, map, boundary และช่องว่างของหลักฐาน" : "Before permissioned client evidence exists, the visible material is the artifact that disciplines problem reading and decision-making: memos, maps, boundaries, and evidence gaps."}</p>
+				<p class="eyebrow">{isThai ? "Origin stories of judgment" : "Origin stories of judgment"}</p>
+				<h1>{isThai ? "หลายสิ่งที่ดูเหมือนไม่มีทางออก ยังมีบางส่วนที่เราสร้างขึ้นใหม่ได้" : "Inside what looks impossible, something can often still be built."}</h1>
+				<p class="origin-hero__lede">{isThai ? "งานของ SE Ocean ไม่ได้เริ่มจาก framework หรือรายชื่อบริการ แต่มาจากการเข้าไปอยู่กับความจริงที่ข้อมูลไม่ครบ คนมีสิ่งที่ต้องปกป้อง และธุรกิจรับความเสี่ยงเพิ่มไม่ได้ แล้วมองให้ออกว่าอะไรควรถูกแก้ อะไรควรอยู่เหมือนเดิม และอะไรยังสร้างขึ้นใหม่ได้" : "SE Ocean did not begin with a framework or a service list. It began inside realities where information was incomplete, people had something to protect, and the business could not absorb more risk—then finding what should change, what should remain, and what could still be created."}</p>
 			</div>
-			<div class="artifact-list">
-				{artifactProofs.map(([title, body]) => (
-					<article>
-						<h3>{title}</h3>
-						<p>{body}</p>
-					</article>
-				))}
+			<aside>
+				<span>{isThai ? "สิ่งที่มนุษย์กำลังอยู่ด้วย" : "The human reality inside the system"}</span>
+				<blockquote>{isThai ? "ทางออกที่ดีต้องช่วยให้ธุรกิจเดินต่อได้ โดยไม่ตัดสินใคร ไม่ทำลายสิ่งที่ยังควรรักษา และไม่ผลักต้นทุนของการเปลี่ยนแปลงไปให้คนอื่นรับแทน" : "A responsible way forward must help the business continue without judging people, destroying what still matters, or shifting the cost of change onto someone else."}</blockquote>
+			</aside>
+		</div>
+	</section>
+
+	{featured && (
+		<section class="origin-feature section">
+			<div class="container origin-feature__grid">
+				<header>
+					<p class="eyebrow">Origin Seed {featured.data.origin_seed || "01"}</p>
+					<h2>{featured.data.client_display_name || featured.data.title}</h2>
+					<p {...featured.edit?.one_line_summary}>{featured.data.one_line_summary || featured.data.context}</p>
+					<a href={hrefFor(featured)}>{isThai ? "อ่านเรื่องเต็ม วิธีตัดสินใจ และผลลัพธ์" : "Read the full story, decision logic, and outcome"} →</a>
+				</header>
+
+				<div class="origin-sequence" {...featured.edit?.signature_sequence}>
+					{featuredSequence.map((line, index) => (
+						<div class:list={["origin-sequence__line", index === 1 && "is-turn", index === featuredSequence.length - 1 && "is-outcome"]}>
+							<span>{String(index + 1).padStart(2, "0")}</span>
+							<p>{line}</p>
+						</div>
+					))}
+				</div>
+
+				<aside class="origin-outcome">
+					<p>{isThai ? "สิ่งที่เกิดขึ้นจริง" : "What became real"}</p>
+					<strong>{isThai ? "ในช่วงที่ปาริศเข้าไปช่วยวางและพาโมเดลไปสู่การลงมือทำ Farm Fun Village Organic ขายได้จริงและทำกำไรได้เท่าตัว" : "During the period Parit helped shape and execute the model, Farm Fun Village Organic sold successfully and achieved a twofold profit result."}</strong>
+					<small>{isThai ? "ผลเชิงพาณิชย์ตามคำยืนยันของผู้ก่อตั้ง ยังไม่ได้ตรวจสอบโดยบุคคลที่สาม และไม่ใช่คำกล่าวอ้างความเป็นเจ้าของหรือความรับผิดชอบต่อแบรนด์ในปัจจุบัน" : "Founder-reported commercial outcome; not independently audited and not a claim of ongoing ownership or present operational responsibility."}</small>
+				</aside>
+			</div>
+		</section>
+	)}
+
+	{featured && (featured.data.customer_reframe || featured.data.trust_evidence) && (
+		<section class="customer-turn section">
+			<div class="container customer-turn__grid">
+				<div>
+					<p class="eyebrow">{isThai ? "สิ่งที่ลูกค้าของธุรกิจเพิ่งมองเห็น" : "What the business’s customers could newly see"}</p>
+					<h2>{isThai ? "คนไม่ได้จ่ายแพงขึ้นเพราะพริกป่นดูดีขึ้น แต่เพราะรู้ว่ากำลังพาอะไรเข้าครัว" : "People did not pay more because ground chili looked better. They paid to know what was entering their kitchen."}</h2>
+					<p {...featured.edit?.customer_reframe}>{featured.data.customer_reframe}</p>
+				</div>
+				{featured.data.trust_evidence && (
+					<aside {...featured.edit?.trust_evidence}>
+						<span>{isThai ? "สิ่งที่ทำให้ความเชื่อมั่นมีที่มา" : "What gave that trust a basis"}</span>
+						<p>{featured.data.trust_evidence}</p>
+					</aside>
+				)}
+			</div>
+		</section>
+	)}
+
+	<section class="meaning section">
+		<div class="container meaning__grid">
+			<p class="eyebrow">{isThai ? "เหตุผลที่เรื่องนี้สำคัญกับงานของคุณ" : "Why this matters to your work"}</p>
+			<div>
+				<h2>{isThai ? "เคสนี้ไม่ได้พิสูจน์ว่าฉันรู้เรื่องพริก แต่มันพิสูจน์ว่าฉันรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้อย่างไร" : "This case does not prove that I know chili. It proves that I know how to work with what is not yet known."}</h2>
+				<p>{isThai ? "เมื่อต้องเข้าไปในอุตสาหกรรมหรือระบบที่ซับซ้อน ความได้เปรียบไม่ได้มาจากการรีบทำตัวเป็นผู้รู้ แต่มาจากการหาจุดที่ระบบเสีย เห็นสิ่งที่ต่อรองไม่ได้ เข้าใจสิ่งที่คนกลัวจริง หา evidence ที่เปลี่ยนการตัดสินใจ และสร้างคุณค่าใหม่โดยไม่ต้องรื้อทุกอย่าง" : "In a complex industry or system, the advantage does not come from pretending to know everything quickly. It comes from finding where the system fails, seeing what cannot be negotiated, understanding what people genuinely fear, locating the evidence that changes a decision, and creating value without rebuilding everything."}</p>
 			</div>
 		</div>
 	</section>
+
+	<section class="seed-continuum section">
+		<div class="container seed-continuum__grid">
+			<header>
+				<p class="eyebrow">{isThai ? "จุดกำเนิดของ SE Ocean" : "Where SE Ocean comes from"}</p>
+				<h2>{isThai ? "นี่คือหนึ่งในสองเรื่องตั้งต้นสำคัญ—not a portfolio series" : "This is one of two founding stories—not a portfolio series."}</h2>
+				<p>{isThai ? "Origin Seed แต่ละเรื่องต้องเผยให้เห็นวิธีคิดที่ยังทำงานได้เมื่อเปลี่ยนอุตสาหกรรม เปลี่ยนคน และเปลี่ยนข้อจำกัด ไม่ใช่เพียงเล่า outcome ที่ดูดี" : "Each Origin Seed must reveal judgment that still works when the industry, people, and constraints change—not simply present an attractive outcome."}</p>
+			</header>
+			<div class="seed-status">
+				<div><span>01</span><strong>Farm Fun Village Organic</strong><p>{isThai ? "เปิดเผยแล้ว พร้อมขอบเขตของหลักฐาน" : "Published with its evidence boundary"}</p></div>
+				<div class="is-held"><span>02</span><strong>{isThai ? "เรื่องที่ยังถูกถือไว้" : "A story still being held"}</strong><p>{isThai ? "จะเปิดเผยเมื่อบริบทและขอบเขตพร้อม ไม่เร่งใช้เพื่อเติมหน้าเว็บ" : "It will be published when context and boundaries are ready—not rushed to fill a page."}</p></div>
+			</div>
+		</div>
+	</section>
+
+	{otherCases.length > 0 && (
+		<section class="context-archive section">
+			<div class="container">
+				<header>
+					<p class="eyebrow">{isThai ? "บริบทอื่นที่หล่อหลอมวิธีมอง" : "Other contexts that shaped the practice"}</p>
+					<h2>{isThai ? "อ่านต่อเมื่ออยากเห็นดุลยพินิจในบริบทอื่น" : "Continue when you want to see the judgment in another context."}</h2>
+				</header>
+				<div class="context-archive__rows">
+					{otherCases.map((item, index) => (
+						<a href={hrefFor(item)}>
+							<span>{String(index + 1).padStart(2, "0")}</span>
+							<div><small>{item.data.proof_level || (isThai ? "บริบทการทำงาน" : "Practice context")}</small><h3>{item.data.title}</h3><p>{item.data.one_line_summary || item.data.context}</p></div>
+							<b aria-hidden="true">↗</b>
+						</a>
+					))}
+				</div>
+			</div>
+		</section>
+	)}
 
 	<section class="next-band section">
 		<div class="container">
 			<NextDecision
-				title={isThai ? "ถ้าคุณเห็น pattern คล้ายกัน" : "If you recognize a similar pattern"}
-				body={isThai ? "อ่าน problem patterns ต่อเพื่อดูว่าความเสี่ยงของการตัดสินใจอยู่ตรงไหน ก่อนรีบเลือก work format" : "Read the related problem patterns before choosing a work format. The first useful step is often sharper judgment, not a proposal."}
-				primaryLabel={isThai ? "ดูปัญหา" : "Explore problems"}
-				primaryHref={`${prefix}/problems`}
-				secondaryLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
-				secondaryHref={`${prefix}/apply`}
+				title={isThai ? "ถ้าคุณกำลังอยู่ในโจทย์ที่ไม่มีคำตอบตรงไปตรงมา" : "If you are inside a problem with no straightforward answer"}
+				body={isThai ? "เล่าสิ่งที่กำลังเกิดขึ้นโดยไม่ต้องวินิจฉัยมาก่อน SE Ocean จะช่วยดูว่าควรตรวจอะไร รักษาอะไร และยังสร้างทางเลือกใหม่ตรงไหนได้บ้าง" : "Share what is happening without diagnosing it first. SE Ocean will help identify what should be examined, what should be protected, and where a new option may still be built."}
+				primaryLabel={isThai ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"}
+				primaryHref={`${prefix}/apply`}
+				secondaryLabel={isThai ? "ดูปัญหาที่เราช่วยอ่าน" : "Explore problems we help read"}
+				secondaryHref={`${prefix}/problems`}
 			/>
 		</div>
 	</section>
 </Base>
 
 <style>
-	.case-grid {
-		display: grid;
-		gap: 1px;
-		border: 1px solid var(--line);
-		background: var(--line);
-		margin-top: 2rem;
+	.origin-hero { position: relative; isolation: isolate; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.12); background: var(--ink-1); color: var(--paper-pure); }
+	.origin-hero__field { position: absolute; inset: 0; z-index: -1; opacity: .45; pointer-events: none; }
+	.origin-hero__field::before { content: ""; position: absolute; width: 52rem; height: 52rem; right: -12rem; top: -24rem; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; box-shadow: 0 0 0 8rem rgba(255,255,255,.025), 0 0 0 16rem rgba(255,255,255,.018); }
+	.origin-hero__field i { position: absolute; width: .45rem; height: .45rem; border: 1px solid var(--accent-amber); border-radius: 50%; }
+	.origin-hero__field i:nth-child(1) { top: 24%; right: 30%; } .origin-hero__field i:nth-child(2) { top: 58%; right: 18%; } .origin-hero__field i:nth-child(3) { bottom: 16%; right: 42%; }
+	.origin-hero__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 9vw, 8rem); align-items: end; min-height: min(78svh, 48rem); padding-block: clamp(5rem, 10vw, 8rem); }
+	.origin-hero h1 { max-width: 17ch; margin-top: 1rem; color: inherit; font-size: clamp(3rem, 6vw, 5.6rem); line-height: .98; text-wrap: balance; }
+	.origin-hero__lede { max-width: 49rem; margin-top: 1.8rem; color: rgba(255,255,255,.72); font-size: clamp(1rem, 1.4vw, 1.18rem); line-height: 1.8; }
+	.origin-hero aside { border-top: 1px solid rgba(255,255,255,.36); padding-top: 1.2rem; }
+	.origin-hero aside span, .origin-outcome > p, .context-archive small { color: var(--accent-amber); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.origin-hero blockquote { margin: 1.2rem 0 0; font-family: var(--font-heading); font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.55; }
+	.origin-feature { background: var(--paper); }
+	.origin-feature__grid { display: grid; grid-template-columns: minmax(15rem, .7fr) minmax(0, 1fr); gap: clamp(3rem, 8vw, 7rem); }
+	.origin-feature header h2 { margin-top: .75rem; font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1.04; }
+	.origin-feature header > p:not(.eyebrow) { margin-top: 1.3rem; color: var(--ink-2); line-height: 1.8; }
+	.origin-feature header a { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
+	.origin-sequence { border-top: 1px solid var(--line-strong); }
+	.origin-sequence__line { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+	.origin-sequence__line span { color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; }
+	.origin-sequence__line p { margin: 0; font-family: var(--font-heading); font-size: clamp(1.25rem, 2.3vw, 1.8rem); line-height: 1.4; }
+	.origin-sequence__line.is-turn p { color: var(--accent-indigo-deep); }
+	.origin-sequence__line.is-outcome { border-bottom-color: var(--accent-amber); }
+	.origin-outcome { grid-column: 2; border-left: 2px solid var(--accent-amber); padding-left: 1.25rem; }
+	.origin-outcome strong { display: block; font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 400; line-height: 1.6; }
+	.origin-outcome small { display: block; margin-top: 1rem; color: var(--ink-3); line-height: 1.65; }
+	.customer-turn { border-block: 1px solid var(--line); background: var(--paper-2); }
+	.customer-turn__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, .75fr); gap: clamp(2rem, 7vw, 6rem); align-items: end; }
+	.customer-turn h2 { max-width: 22ch; margin-top: .8rem; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.08; }
+	.customer-turn__grid > div > p:last-child { max-width: 48rem; margin-top: 1.35rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
+	.customer-turn aside { border-left: 2px solid var(--accent-amber); padding-left: 1.25rem; }
+	.customer-turn aside span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
+	.customer-turn aside p { margin: .85rem 0 0; color: var(--ink-2); line-height: 1.75; }
+	.meaning { border-block: 1px solid var(--line); background: var(--paper-2); }
+	.meaning__grid { display: grid; grid-template-columns: minmax(12rem, .45fr) minmax(0, 1.2fr); gap: clamp(2rem, 8vw, 7rem); }
+	.meaning h2 { max-width: 24ch; margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; }
+	.meaning div > p:last-child { max-width: 51rem; margin-top: 1.4rem; color: var(--ink-2); line-height: 1.8; }
+	.seed-continuum__grid { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(3rem, 8vw, 7rem); }
+	.seed-continuum h2 { margin-top: .8rem; font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.16; }
+	.seed-continuum header > p:last-child { margin-top: 1.1rem; color: var(--ink-2); line-height: 1.75; }
+	.seed-status { border-top: 1px solid var(--line-strong); }
+	.seed-status > div { display: grid; grid-template-columns: 3rem minmax(10rem, .6fr) 1fr; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+	.seed-status span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; }
+	.seed-status strong { font-weight: 500; }
+	.seed-status p { margin: 0; color: var(--ink-2); line-height: 1.6; }
+	.seed-status .is-held { opacity: .64; }
+	.context-archive { border-top: 1px solid var(--line); background: var(--paper-2); }
+	.context-archive header { display: grid; grid-template-columns: .5fr 1fr; gap: 2rem; margin-bottom: 2.5rem; }
+	.context-archive h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.7rem); }
+	.context-archive__rows { border-top: 1px solid var(--line-strong); }
+	.context-archive__rows > a { display: grid; grid-template-columns: 3rem minmax(0, 1fr) 2rem; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+	.context-archive__rows > a > span { color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; }
+	.context-archive h3 { margin-top: .4rem; font-size: clamp(1.35rem, 2.6vw, 2rem); }
+	.context-archive__rows p { max-width: 50rem; margin-top: .55rem; color: var(--ink-2); line-height: 1.65; }
+	.context-archive__rows b { color: var(--accent-indigo-deep); font-weight: 400; }
+	@media (max-width: 900px) {
+		.origin-hero__grid, .origin-feature__grid, .customer-turn__grid, .meaning__grid, .seed-continuum__grid, .context-archive header { grid-template-columns: 1fr; }
+		.origin-hero__grid { min-height: auto; }
+		.origin-hero aside { max-width: 38rem; }
+		.origin-outcome { grid-column: 1; }
 	}
-
-	.proof-frame {
-		border-bottom: 1px solid var(--line);
-		background: var(--paper-2);
-	}
-
-	.proof-frame :global(.evidence-rows) {
-		margin-top: 2rem;
-	}
-
-	.case-card {
-		display: grid;
-		gap: 1.1rem;
-		grid-template-columns: minmax(12rem, 0.34fr) minmax(0, 1fr);
-		background: color-mix(in srgb, var(--paper) 90%, var(--paper-pure));
-		padding: clamp(1.25rem, 3vw, 1.75rem);
-	}
-
-	.case-card__eyebrow {
-		margin: 0;
-		color: var(--accent-indigo-deep);
-		font-family: var(--font-mono);
-		font-size: 0.72rem;
-		text-transform: uppercase;
-	}
-
-	.case-card h2 {
-		margin: 0;
-		font-size: clamp(1.45rem, 3vw, var(--text-h3));
-		line-height: 1.12;
-	}
-
-	.case-card h2 a {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.case-card h2 a:hover {
-		text-decoration: underline;
-		text-decoration-thickness: 1px;
-		text-underline-offset: 0.18em;
-	}
-
-	.case-card > p:not(.case-card__eyebrow) {
-		margin: 0;
-		max-width: 56rem;
-		color: var(--ink-2);
-		line-height: 1.75;
-	}
-
-	.case-card__outcome {
-		grid-column: 1 / -1;
-		border-block: 1px solid var(--line-strong);
-		padding-block: 1rem;
-		color: var(--ink-1) !important;
-		font-family: var(--font-heading);
-		font-size: clamp(1.05rem, 2vw, 1.3rem);
-	}
-
-	.case-card__outcome span {
-		display: block;
-		margin-bottom: .45rem;
-		color: var(--accent-amber-readable);
-		font-family: var(--font-mono);
-		font-size: .68rem;
-		text-transform: uppercase;
-	}
-
-	.case-card__link {
-		justify-self: start;
-		color: var(--accent-indigo-deep);
-		font-family: var(--font-mono);
-		font-size: 0.78rem;
-		text-decoration: none;
-		text-transform: uppercase;
-	}
-
-	.case-card__link:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.18em;
-	}
-
-	.case-card__sections {
-		grid-column: 1 / -1;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-		gap: 1rem;
-	}
-
-	.case-card :global(.boundary-note) {
-		grid-column: 1 / -1;
-	}
-
-	.artifact-proof {
-		border-top: 1px solid var(--line);
-		border-bottom: 1px solid var(--line);
-		background:
-			linear-gradient(90deg, color-mix(in srgb, var(--line-soft) 42%, transparent) 1px, transparent 1px) 0 0 / 5rem 5rem,
-			var(--paper-2);
-	}
-
-	.artifact-grid {
-		display: grid;
-		grid-template-columns: 0.85fr 1.15fr;
-		gap: 4rem;
-		align-items: start;
-	}
-
-	.artifact-grid h2 {
-		max-width: 40rem;
-		font-size: clamp(2rem, 3vw, 2.85rem);
-		line-height: 1.1;
-	}
-
-	.artifact-grid > div > p:not(.eyebrow) {
-		margin-top: 1rem;
-		color: var(--ink-2);
-		line-height: 1.75;
-	}
-
-	.artifact-list {
-		display: grid;
-		gap: 1px;
-		border: 1px solid var(--line);
-		background: var(--line);
-	}
-
-	.artifact-list article {
-		background: var(--paper);
-		padding: 1.15rem;
-	}
-
-	.artifact-list h3 {
-		margin: 0;
-		font-size: 1rem;
-	}
-
-	.artifact-list p {
-		margin: .55rem 0 0;
-		color: var(--ink-2);
-		font-size: .92rem;
-		line-height: 1.65;
-	}
-
-	@media (max-width: 1000px) {
-		.case-card,
-		.artifact-grid {
-			grid-template-columns: 1fr;
-			gap: 2rem;
-		}
+	@media (max-width: 620px) {
+		.origin-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem); }
+		.seed-status > div { grid-template-columns: 2rem 1fr; }
+		.seed-status p { grid-column: 2; }
 	}
 </style>
