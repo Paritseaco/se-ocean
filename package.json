@@ -5,10 +5,10 @@
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
-		"build": "astro build",
+		"build": "node scripts/generate-sitemap.mjs && astro build",
 		"preview": "astro preview",
 		"test:smoke": "node scripts/smoke-test.mjs",
-		"deploy": "astro build && wrangler deploy",
+		"deploy": "npm run build && wrangler deploy",
 		"typecheck": "astro check",
 		"bootstrap": "emdash init && emdash seed",
 		"seed": "emdash seed"
