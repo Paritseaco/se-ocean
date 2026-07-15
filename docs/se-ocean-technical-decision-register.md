@@ -1,8 +1,8 @@
 # SE Ocean Technical Decision Register
 
-Status: Sprint 5 QA and launch readiness active
-Date: 1 July 2026
-Mode: Build Mode decision control  
+Status: Launch decisions closed — Phase 9 decisions reopen only when required
+Date: 15 July 2026
+Mode: Production decision control
 Purpose: Record technology-specific implementation decisions before and during build
 
 Phase 8 is approved with conditions.
@@ -70,16 +70,16 @@ These decisions must be approved or explicitly deferred before any Sprint 1 impl
 
 | Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TDR-012 | CMS schema implementation shape for approved collections. | Pending Approval | S2-T01 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approve field structure, relationship fields, locale fields, SEO fields, visibility fields, and migration fallback. | Must not invent unapproved collections or service categories. |
-| TDR-013 | Content lifecycle implementation method. | Pending Approval | S2-T07 | `docs/se-ocean-development-architecture.md` Appendix B; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approve native EmDash fields, custom fields, or documented fallback for lifecycle states. | Must support create, review, publish, update, archive, and retire rules where launch scope requires it. |
-| TDR-014 | CMS source migration strategy. | Pending Approval | S2-T08; S2-T09; S2-T10 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-development-architecture.md` | ADR-011 | Approve how static sources remain as fallback until parity and how they are retired or quarantined. | Must preserve site availability during migration. |
+| TDR-012 | CMS schema implementation shape for approved collections. | Approved | S2-T01 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approved EmDash collection fields with locale, SEO, relationship, visibility, and lifecycle-compatible fields defined through the validated seed. | Code fallback is retained only where it protects availability or founder editing; it must not create competing service categories. |
+| TDR-013 | Content lifecycle implementation method. | Approved | S2-T07 | `docs/se-ocean-development-architecture.md` Appendix B; `docs/se-ocean-development-execution-plan.md` | ADR-011; ADR-012 | Approved native EmDash status, visibility, published/update fields, plus documented operating rules where the current admin does not expose a richer editorial state machine. | Launch content is public/published; archive and retire actions must preserve redirect and evidence boundaries. |
+| TDR-014 | CMS source migration strategy. | Approved | S2-T08; S2-T09; S2-T10 | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-development-architecture.md` | ADR-011 | Approved CMS override with typed code fallback until field-level parity is verified. Primary bilingual journey records have production parity and fallback remains a resilience layer. | Do not remove fallback mechanically or overwrite founder-reviewed Thai copy during migration. |
 
 ## Sprint 3 Technical Decisions
 
 | Decision ID | Technical decision required | Status | Required before task | Source architecture | ADR reference | Approval requirement | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| TDR-015 | Component naming and mapping for approved UX components. | Pending Approval | S3-T01; S3-T02 | `docs/se-ocean-ux-architecture.md`; `docs/se-ocean-experience-design-system.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-003; ADR-011 | Approve implementation names where they differ from UX names, especially Boundary Box / BoundaryNote. | Names may differ only if purpose and behavior remain approved. |
-| TDR-016 | Portable content rendering approach. | Pending Approval | S3-T01; S3-T04-S3-T08 | `docs/se-ocean-development-architecture.md`; `AGENTS.md` | ADR-010; ADR-011 | Approve the rendering wrapper and allowed block/component handling for CMS-managed pages. | Must follow EmDash Portable Text conventions and cache rules. |
+| TDR-015 | Component naming and mapping for approved UX components. | Approved | S3-T01; S3-T02 | `docs/se-ocean-ux-architecture.md`; `docs/se-ocean-experience-design-system.md`; `docs/se-ocean-development-execution-plan.md` | ADR-001; ADR-003; ADR-011 | Approved production component names may differ from planning labels when purpose, hierarchy, accessibility, and boundary behavior remain traceable. | Public labels remain buyer-readable and do not expose internal component vocabulary. |
+| TDR-016 | Portable content rendering approach. | Approved | S3-T01; S3-T04-S3-T08 | `docs/se-ocean-development-architecture.md`; `AGENTS.md` | ADR-010; ADR-011 | Approved EmDash Portable Text rendering through supported UI wrappers, with server-rendered pages, image-object handling, and cache hints on CMS-query routes. | New block types require supported EmDash behavior or a separately approved plugin; do not invent unsupported CMS features. |
 | TDR-017 | Apply form validation and anti-abuse approach. | Approved | S3-T09; S3-T10 | `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-007; ADR-010 | Approved server-side validation for required fields, email shape, bounded text lengths, approved/legacy inquiry interests, and SESSION KV rate limiting when available. | No third-party anti-spam provider is used in launch scope. Invalid submissions fail safely; valid submissions store before notification. |
 | TDR-018 | Email notification decision. | Deferred | S3-T10 | `docs/se-ocean-master-roadmap.md`; `docs/se-ocean-development-architecture.md`; `docs/se-ocean-development-execution-plan.md` | ADR-010 | Email notification provider selection is explicitly deferred. Launch notification path is Telegram-only under TDR-011. | New email provider dependency requires reopening this TDR and may require ADR if it changes data handling. |
 
@@ -121,7 +121,7 @@ Create or update an ADR before implementation if a technical decision:
 
 ## Current Implementation Gate
 
-Build Mode is in Sprint 5 QA and launch readiness.
+Phase 8 is complete and live. The closeout evidence is recorded in `docs/se-ocean-program-closeout-2026.md`.
 
 Sprint 5 gate result:
 
@@ -132,6 +132,4 @@ Sprint 5 gate result:
 5. Smoke-test launch gate TDR-026 is approved after canonical route/API coverage passed.
 6. Deployment binding verification, rollback procedure, and post-launch monitoring approaches are approved under TDR-027 through TDR-029.
 
-Continue Sprint 5 according to the approved backlog.
-
-Stop before deployment until the launch checklist passes and the user explicitly approves deployment.
+Sprint 5 is closed. Reopen this register only for a Phase 9 decision, a new provider or product, an architecture change, or a production issue that changes an approved implementation boundary.

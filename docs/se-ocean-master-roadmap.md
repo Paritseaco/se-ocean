@@ -2,10 +2,21 @@
 
 Status: Permanent source of truth  
 Owner: SE Ocean redesign program  
-Last updated: 27 June 2026  
+Last updated: 15 July 2026
 Scope: Strategic roadmap, phase governance, naming authority, decision record
 
 This roadmap is the single source of truth for the SE Ocean redesign program.
+
+## Current source hierarchy — 15 July 2026
+
+The programme has moved from architecture into a live operating system. The following hierarchy prevents historical phase documents from overriding current commercial decisions:
+
+1. `docs/se-ocean-positioning-and-service-strategy-2026.md` governs current positioning, public category language, service family, prices, entry/exit rules, authority model, and evidence boundaries.
+2. `docs/se-ocean-information-architecture.md` governs current public navigation, page roles, canonical route intent, and discovery hierarchy.
+3. `docs/se-ocean-program-closeout-2026.md` governs current implementation, launch, verification, and Phase 9 state.
+4. Phase 1–8 architecture documents remain approved historical inputs and governance records. Older product, navigation, and naming tables are superseded wherever they conflict with the three current sources above.
+
+The current public service family is Problem First Read, System Diagnostic, System Architecture, Implementation Stewardship, and Strategic Decision Advisory. Historical Decision Readiness Review, Reality Mapping, specialist-pillar, or `Work With Us` naming must not be reintroduced as the primary public architecture.
 
 Every future phase must review this document before beginning work.
 
@@ -54,8 +65,8 @@ The redesign must reinforce:
 | Phase 6 | Experience Design System | Approved | `docs/se-ocean-experience-design-system.md` |
 | Phase 6.5 | Design Validation & Readiness Review | Approved for Development Architecture | `docs/se-ocean-design-validation-readiness-review.md` |
 | Phase 7 | Development Architecture | Approved for Phase 8 | `docs/se-ocean-development-architecture.md` |
-| Phase 8 | Implementation | Approved; Build Mode Active | `docs/se-ocean-development-execution-plan.md` |
-| Phase 9 | Optimization | Not Started | TBD |
+| Phase 8 | Implementation | Complete and live | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-program-closeout-2026.md` |
+| Phase 9 | Optimization | Active — provider-neutral monitoring and learning | `docs/se-ocean-program-closeout-2026.md` |
 
 Status rules:
 
@@ -543,6 +554,7 @@ The homepage, problem library, case evidence, Apply flow, navigation, content mo
 
 | Date | Phase | What changed | Why it changed | Impact | Approval status |
 | --- | --- | --- | --- | --- | --- |
+| 15 July 2026 | Phase 8 closeout / Phase 9 start | Closed Sprints 1–5, reconciled production decisions, and activated provider-neutral monitoring and learning. | The website, CMS, service pathway, Apply/admin flow, discovery surfaces, and release gates are live and verified. | Phase 8 is complete; real-client validation, evidence growth, and deferred providers remain Phase 9 learning or separate decisions. | Complete and live |
 | 11 July 2026 | Positioning, communication, and product-led architecture | Adopted Problem Language and Human Judgment as the public narrative spine. | Novel services require buyers to recognize and name their lived reality before evaluating an offer. | Rebuilds the public journey, IA, problem content, service communication, validation, and visual sequence while preserving the approved service family. | Approved |
 | 10 July 2026 | Product and commercial architecture | Approved Problem First Read and one evidence-gated service family. | Make the start understandable without reducing SE Ocean's depth. | Supersedes earlier category and service tables; migrates public routes, prices, interfaces, and machine-readable surfaces. | Approved |
 | 27 June 2026 | Phase 1 | Created Business Architecture. | Needed business foundation before website work. | Established philosophy, promise, outcomes, principles, boundaries. | Approved |
@@ -614,20 +626,23 @@ This section maintains official names. Do not introduce competing names without 
 
 | Category | Official names |
 | --- | --- |
-| Gateway Offer | Decision Readiness Review |
-| Core Engagements | Reality Mapping; Systems Architecture; Implementation Stewardship |
-| Advisory Models | Strategic Advisory; Continuous Advisory |
-| Specialist Engagements | Workflow Architecture; AI Decision Readiness; Search and Discovery Systems; Governance / Decision Rights Review; Performance Systems / KPI Review; Emergency Stabilization |
-| Capability-Building Formats | Capability Building Programme; applied learning; decision-gate training; internal judgment programmes |
+| Standalone entry | Problem First Read |
+| Evidence-gated service depth | System Diagnostic; System Architecture; Implementation Stewardship |
+| Parallel advisory | Strategic Decision Advisory |
+| Technology-adoption applications | Technology Adoption Kit; Applied Adoption Lab |
+| Internal methods and specialist applications | Reality Mapping; workflow, AI, search, KPI, governance, decision-rights, and human-technology applications used inside the approved service family rather than as competing public pillars |
 
 ### 7.3 Page and navigation names
 
 | Area | Official names |
 | --- | --- |
-| Primary navigation | Problems; How We Think; How We Work; Case Studies; Insights; About; Start a Conversation |
-| Conversion page | Apply / Start a Conversation |
-| Work hub | Work With Us |
-| Concept pages | Decision Gates; Shared Organizational Reality; Organizational Integrity; Decision Readiness; Internal Capability |
+| Primary problem path | Problems we help solve / ปัญหาที่ช่วยแก้ |
+| Primary authority path | Thinking and real work / วิธีคิดและผลงานจริง |
+| Primary commercial path | Start work with SE Ocean / เริ่มงานกับ SE Ocean |
+| Utility navigation | Insights; Search; About; language switch |
+| Conversion page | Apply / Bring one messy problem / เล่าสิ่งที่กำลังเกิดขึ้น |
+| Service hub | Services as a downstream comparison of work depth, not a homepage-first catalogue |
+| Supporting concepts and tools | Decision Gates; problem naming; Decision Risk Self-Assessment; One-Problem Brief; evidence and authority pages |
 | Legal/commercial pages | Commercial Terms; Privacy Policy; Terms of Use; Confidentiality Note |
 
 ### 7.4 Concepts and capabilities
@@ -644,16 +659,16 @@ This section maintains official names. Do not introduce competing names without 
 
 | Name | Status | Reason |
 | --- | --- | --- |
-| Services | Restricted | Creates catalog behavior. |
+| Services as a primary category or equal-card catalogue | Restricted | The route may compare approved work depth downstream, but the public journey begins with the problem. |
 | Solutions | Restricted | Suggests pre-packaged answers. |
 | Engagements as primary nav | Restricted | Better than services but still provider-led. |
-| Decision Context Review | Superseded | Replaced by Decision Readiness Review as public gateway name. |
+| Decision Context Review / Decision Readiness Review | Superseded | Replaced by Problem First Read as the standalone public entry. |
 | Founder Advisory as standalone product | Superseded | Founder-related advisory is a Strategic Advisory use case. |
 | UI Design System | Superseded | Replaced by Experience Design System. |
 | Copywriting System as phase name | Superseded | Replaced by Communication Architecture, though file path remains. |
 | Transformation | Restricted | Too generic and overclaimed. |
 | Automation | Restricted | A possible intervention context, not a public SE Ocean product. |
-| Diagnosis | Restricted | Public language should favor understanding reality. |
+| Diagnosis as an unsupported conclusion | Restricted | `System Diagnostic` is the approved service name, but its claims must remain evidence-bounded and must not imply a root cause before evidence supports it. |
 
 ## 8. Future Decisions
 
@@ -661,18 +676,18 @@ Unresolved questions should be recorded here rather than forgotten.
 
 | Decision | Current state | When to resolve |
 | --- | --- | --- |
-| Validate Decision Readiness Review pricing | Name approved; price visibility approved as public fixed fee or public starting price. Exact price not set. | Before final page copy or public commercial page implementation. |
-| Validate specialist engagement visibility | IA allows public, semi-public, hidden, proposal-only, and invitation-only levels. Phase 6.5 recommends publishing only when search intent, decision-gate value, qualification, or refusal clarity exists. | During Development Architecture and implementation planning. |
-| Determine whether Work With Us appears in footer only or also secondary navigation surfaces | IA says not primary; Phase 6 validates lower-funnel visibility through contextual/internal surfaces. | During Development Architecture navigation implementation. |
-| Confirm exact Thai names for new work formats | English names approved; Thai page naming may require careful localization. | During Communication Architecture page-copy phase. |
-| Decide whether concept pages launch immediately or later | IA defines concept routes; implementation timing unresolved. | During Development Architecture. |
-| Confirm public pricing thresholds | Pricing philosophy approved; exact values unresolved. | Before final page copy / commercial implementation. |
-| Decide treatment of existing legacy code/routes | Redirect strategy approved in IA; implementation details unresolved. | Development Architecture. |
-| Decide whether Phase 5 file should be renamed from `se-ocean-copywriting-system.md` to `se-ocean-communication-architecture.md` | Phase name changed; file path remains legacy. | Before repository cleanup or documentation publishing. |
-| Select analytics provider, if any | Conversion and measurement needs are approved, but no provider has been selected. | Development Architecture or Optimization, before tracking implementation. |
-| Select email notification provider, if any | Email is deferred for launch; Telegram-only is approved for foundation. | Revisit only if launch monitoring shows Telegram is insufficient. |
-| Verify exact EmDash admin authentication approach in production | GitHub is the initial admin login method and must match the GitHub account email `hello@paritsea.co`. | Before launch / production handoff. |
-| Approve required Technical Decision Register entries before later sprint work | Sprint 1 decisions are approved; Sprint 2+ technical decisions remain pending until their dependent tasks. | Before dependent sprint tasks begin. |
+| Validate Problem First Read delivery and long-term pricing | Public fixed price is THB 25,000 / USD 750; no paid-pilot evidence is claimed yet. | Phase 9, after paid deliveries exist. |
+| Validate specialist application visibility | AI, workflow, search, KPI, and governance remain applications inside the approved service family; Technology Adoption Kit and Applied Adoption Lab are the current public application formats. | Review every 90 days or before adding another public offer. |
+| Primary and secondary navigation treatment | Resolved through the three-path navigation and contextual service/tool/footer links in the current Information Architecture. | Reopen only after evidence of navigation failure. |
+| Thai service and journey naming | Founder-led bilingual implementation is live and editable through route-and-language-specific CMS fields. | Continue editorial refinement without creating competing service names. |
+| Concept and tool launch timing | Resolved for current launch: supporting tools and concepts are contextual/searchable and do not compete in primary navigation. | Reopen only for a new public page family. |
+| Public pricing thresholds | Resolved for the approved service family in the current positioning strategy and public service pages. | Validate commercial fit in Phase 9; price change requires synchronized public copy and metadata. |
+| Legacy code and routes | Resolved through centralized canonical/redirect/quarantine registry and smoke coverage; historical source files may remain when middleware prevents public execution. | Recheck after route or service migration. |
+| Phase 5 filename | Intentionally retained as a historical path; its status header points to the current communication source. | Rename only if repository cleanup value exceeds reference breakage. |
+| Analytics provider | Explicitly deferred. Local provider-neutral vocabulary is allowed; no third-party transmission is approved. | Phase 9 only after consent, retention, deletion, and PII boundaries are approved. |
+| Email notification provider | Explicitly deferred. Telegram storage-first notification is verified and sufficient for launch. | Revisit only if operational monitoring shows a need. |
+| EmDash admin authentication | Resolved and verified in production through configured GitHub OAuth and the approved admin identity. | Reopen only for a provider or auth architecture change. |
+| Technical Decision Register launch entries | Resolved. Required TDR entries are approved or explicitly deferred and Phase 8 is closed. | Reopen per decision, not by sprint, during Phase 9. |
 
 ## 9. Validation Checklist
 

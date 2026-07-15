@@ -1,6 +1,6 @@
 # SE Ocean Copywriting System
 
-Status: Phase 5 draft for founder review  
+Status: Approved historical Phase 5 communication system — current public language is governed by `se-ocean-positioning-and-service-strategy-2026.md`
 Depends on: `docs/se-ocean-business-architecture.md`, `docs/se-ocean-product-architecture.md`, `docs/se-ocean-information-architecture.md`, and `docs/se-ocean-ux-architecture.md`  
 Scope: Copywriting system only  
 Last updated: 27 June 2026

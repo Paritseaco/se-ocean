@@ -1,6 +1,6 @@
 # SE Ocean Business Architecture Document
 
-Status: Phase 1 draft for founder review  
+Status: Approved historical Phase 1 foundation — current public positioning is governed by `se-ocean-positioning-and-service-strategy-2026.md`
 Scope: Business foundation only  
 Last updated: 27 June 2026
 

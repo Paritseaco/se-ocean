@@ -1,10 +1,12 @@
 # SE Ocean Sprint 1 Build Notes
 
-Status: Sprint 1 foundation implementation active  
+Status: Historical Sprint 1 checkpoint — superseded by completed Phase 8 closeout
 Date: 27 June 2026  
 Scope: Technical foundations plus conditional Apply/Admin foundation
 
 This is an implementation note, not an architecture document.
+
+Current state: Sprint 1 through Sprint 5 are complete. Production GitHub OAuth, Apply storage, EmDash admin visibility, Telegram delivery, route migration, smoke tests, and deployment were verified later. Use `docs/se-ocean-program-closeout-2026.md` for current status; the tables below preserve the original checkpoint and must not be treated as current blockers.
 
 Phase 8 is approved with conditions. Apply form backend, Telegram notification, backend submission visibility, and GitHub admin login foundation are allowed before broader page migration. Broader page migration must not begin until this foundation is working.
 

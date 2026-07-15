@@ -1,6 +1,6 @@
 # SE Ocean UX Architecture Playbook
 
-Status: Phase 4 draft for founder review  
+Status: Approved historical Phase 4 input — current runtime UX decisions are recorded in the Information Architecture and programme closeout
 Depends on: `docs/se-ocean-business-architecture.md`, `docs/se-ocean-product-architecture.md`, and `docs/se-ocean-information-architecture.md`  
 Scope: UX architecture only  
 Last updated: 27 June 2026

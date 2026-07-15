@@ -1,11 +1,13 @@
 # SE Ocean Implementation Backlog
 
-Status: Approved; Sprint 1 active  
+Status: Complete — Sprints 1 through 5 closed for launch scope
 Date: 27 June 2026  
 Mode: Build Mode  
 Purpose: Translate approved SE Ocean architecture into an implementation backlog
 
 This backlog is the operational source of truth for development.
+
+Implementation closeout is recorded in `docs/se-ocean-program-closeout-2026.md`. The task tables below remain the approved historical build contract; they must not be read as unstarted work merely because they do not contain a per-row status column.
 
 It does not redesign the architecture.
 
