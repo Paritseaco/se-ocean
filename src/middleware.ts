@@ -10,6 +10,8 @@ import {
 	startGitHubAdminAuth,
 } from "./lib/github-admin-auth";
 
+declare const __BUILD_TIME_ISO__: string;
+
 const legacyThaiArticleSlugs = new Set(staticArticles.filter((article) => article.language !== "en").map((article) => article.slug));
 const publicSlashlessPaths = new Set(
 	[
@@ -62,7 +64,7 @@ export const onRequest = defineMiddleware(async ({ request, redirect, locals, se
 	// EmDash's built-in sitemap (which returns a sitemap index pointing to
 	// child sitemaps that don't exist). Middleware runs first, before route
 	// resolution, guaranteeing Search Console always gets the correct response.
-	if (path === "/sitemap.xml") return buildSitemapResponse();
+	if (path === "/sitemap.xml") return buildSitemapResponse(__BUILD_TIME_ISO__);
 	const legacyArticleSlug = path.match(/^\/blog\/([^/]+)$/)?.[1];
 	if (legacyArticleSlug && legacyThaiArticleSlugs.has(legacyArticleSlug)) {
 		return redirect(`/th/blog/${legacyArticleSlug}${url.search}`, 301);
