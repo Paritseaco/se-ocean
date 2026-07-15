@@ -152,13 +152,13 @@ try {
 		["/th/case-studies/trust-under-constraints", ["กรณีจริง 01", "จากโลกของ Tech และระบบ", "ทำให้คนเห็นเหตุผลในการเลือกพริกแห้งยี่ห้อหนึ่ง", "ผู้บริโภคยังไม่มีภาษาใช้แยกความแตกต่าง", "สร้าง demand ที่ยังไม่มีภาษาเรียก", "โจทย์ไม่ใช่แย่งลูกค้าจากยี่ห้ออื่น", "Demand ไม่ได้เริ่มจากถามว่าลูกค้ายอมจ่ายเพิ่มไหม", "บริบทจากงานวิจัย", "ผู้ตอบ 48% ไม่รู้จัก mycotoxins", "สิ่งที่เกิดขึ้นจริง"], ["ขอบเขตของหลักฐาน", "ห้ามระบุ", "Origin Seed"]],
 		["/faq", ["Answers should improve the decision", "Before sharing context"]],
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
-		["/about", ["Independent decision &amp; operating systems practice", "Founder-led", "The organization holds", "Explore real cases and practice contexts"]],
-		["/th/about", ["Independent decision &amp; operating systems practice", "Founder-led", "องค์กรถือ", "ดูกรณีจริงและบริบทของงาน"]],
-		["/apply", ["What happens after you share", "Which statement is closest to where you are now?", "A purchase, proposal request, or commitment"]],
-		["/th/apply", ["เริ่มจากสิ่งที่เกิดขึ้น ไม่ต้องวินิจฉัยปัญหามาก่อน", "หลังจากเราได้รับข้อมูล", "ข้อความใดใกล้กับสถานการณ์ตอนนี้ที่สุด", "การซื้อบริการ การขอข้อเสนอ หรือข้อผูกมัด"]],
+		["/about", ["Independent decision &amp; operating systems practice", "Founder-led", "The organization holds", "Explore real cases and practice contexts", "Trust may take time", "within two working days", "YouTube", "Paritsea Journal", "LinkedIn"]],
+		["/th/about", ["Independent decision &amp; operating systems practice", "Founder-led", "องค์กรถือ", "ดูกรณีจริงและบริบทของงาน", "ความไว้วางใจอาจต้องใช้เวลา", "ภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn"]],
+		["/apply", ["Parit reads every message personally", "You do not need to be ready to explain everything today", "one to three sentences", "Add supporting context (optional)", "usually within two working days", "YouTube", "Paritsea Journal", "LinkedIn"]],
+		["/th/apply", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้", "1–3 ประโยค", "เพิ่มข้อมูลประกอบ (ไม่บังคับ)", "โดยปกติภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn"]],
 		["/apply?interest=decision-roundtable", ["Register interest in a Decision Roundtable", "No confidential scenario required", "Cohort fit", "Register interest"]],
 		["/th/apply?interest=decision-roundtable", ["แจ้งความสนใจ Decision Roundtable", "ไม่ต้องส่ง scenario ลับ", "Cohort fit", "แจ้งความสนใจ"]],
-		["/apply/thanks?ref=smoke", ["Application received", "smoke", "not a purchase or a promise that a proposal will follow"]],
+		["/apply/thanks?ref=smoke", ["Application received", "smoke", "Parit will read this personally", "within two working days", "not a purchase or a promise that a proposal will follow"]],
 		["/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "USD 750", "System Diagnostic", "USD 3,000–6,000 / month", "Stopping after one engagement"], ["THB"]],
 		["/th/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "THB 25,000", "System Diagnostic", "THB 100,000–200,000 / เดือน", "หยุดหลัง engagement เดียว"]],
 		["/search", ["Find the page you need", "I need help with a problem", "Full problem detail", "Search and orient"]],
@@ -206,6 +206,7 @@ try {
 	await expectRedirect("/th/problems/leaders-become-bottlenecks", "/th/problems/leaders-hold-every-exception");
 	await expectRedirect("/en/services/life-decision", "/advisory/strategic-decisions");
 	await expectRedirect("/blog/wrong-business-problem", "/th/blog/wrong-business-problem");
+	await expectRedirect("/sitemap-pages.xml", "/sitemap.xml");
 
 	const admin = await fetch(`${origin}/_emdash/admin`, { redirect: "manual" });
 	if (admin.status !== 302) throw new Error(`/_emdash/admin: expected auth redirect, received ${admin.status}`);
@@ -221,10 +222,7 @@ try {
 	await expectPost("/api/inquiries", {
 		name: "Smoke Test",
 		email: "smoke@example.com",
-		organization: "SE Ocean QA",
-		country: "TH",
 		interest: "not-sure",
-		decision_state: "problem-recurring",
 		problem_context: "Smoke test context submission for local verification only.",
 		language: "en",
 	}, 201);
@@ -259,7 +257,7 @@ try {
 		language: "en",
 	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 16 redirects, 1 admin redirect, 6 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 17 redirects, 1 admin redirect, 6 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

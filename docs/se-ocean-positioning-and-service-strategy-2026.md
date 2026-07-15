@@ -485,7 +485,24 @@ Every service page must state:
 
 ### 8.6 Apply experience
 
-The form begins with:
+The contact experience must not assume that a buyer is ready to disclose a difficult situation in one visit. It offers three legitimate levels of commitment:
+
+1. share one to three sentences through the protected Apply flow;
+2. send a short email without preparing a brief or choosing a service;
+3. follow the founder's thinking before making contact: listen on YouTube, read long-form work at Paritsea Journal, or follow conversations on LinkedIn.
+
+Paritsea remains the source, Lens, framework, and intellectual-property layer; SE Ocean remains the commercial practice. Linking to Paritsea Journal should help a buyer understand the founder's thinking, not collapse the two brands into one service site.
+
+Do not publish a WhatsApp link as a privacy solution while the underlying URL exposes a phone number. Do not launch a community or newsletter until an owner, operating rhythm, consent model, and response expectation exist.
+
+The minimum Apply form asks only for name, reply email, and one short description of what is happening. Organization, role, country, decision state, team size, and timing remain optional context. The form or its immediate response boundary must state:
+
+- Parit reads every message personally;
+- the reply channel is the email supplied by the sender;
+- the normal response expectation is within two working days;
+- submission is not a purchase, proposal request, or commitment.
+
+Prompts may help the sender consider:
 
 - What is happening now?
 - What decision are you considering?
@@ -581,6 +598,7 @@ The visual system must support the psychological movement from unspoken experien
 - Use **Evidence Plates** when an unfamiliar idea becomes easier to understand through a real material, annotated evidence surface, or system sequence. The image must clarify the judgment being made rather than decorate a claim.
 - The approved visual DNA combines three registers: **Evidence Scan** (what cannot be seen at a glance), **System Atlas** (how incomplete signals become a responsible path), and **Human Context** (what people in the system are trying to protect).
 - Motion should reveal a relationship, sequence, or layer of evidence once. Avoid constant loops and spectacle. Every motion treatment must resolve to a complete static reading and respect reduced-motion preferences.
+- Wide-screen layouts must expand the institutional frame without turning reading lines into full-width text. Laptop dimensions remain stable; large desktop and 4K ceilings may increase container and type scale while preserving internal measure and avoiding decorative emptiness.
 - Raster infographics may support the story, but essential meaning, claims, links, and evidence boundaries must remain available as real page text. Do not make embedded image copy the only way to understand the work.
 - Avoid stock-office imagery, staged vulnerability, generic transformation graphics, and motion that makes complexity feel theatrical.
 - Maintain accessibility, legibility, performance, and reduced-motion behavior.
@@ -732,6 +750,8 @@ This sequence deliberately delays a full visual rebuild until the problem langua
 - Thai and English carry the same judgment without literal translation.
 - Public examples do not claim client outcomes without permissioned evidence, reveal client vulnerability, or imply that synthetic examples are real work.
 - Apply begins with problem and decision state; service choice is optional.
+- A buyer can send one to three sentences, email directly, listen on YouTube, read Paritsea Journal, or follow LinkedIn before disclosing context; no unmaintained contact channel is presented as available.
+- Apply states who reads the message, the reply channel, and the normal response expectation before submission.
 - Legacy routes, pricing, metadata, records, and machine-readable surfaces migrate without loss.
 - Seed validation, typecheck, build, smoke tests, and browser QA pass before deployment.
 - Apply, admin, storage, and notification flows remain operational after migration.

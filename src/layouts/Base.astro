@@ -432,6 +432,16 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 		.page-context p { justify-self: start; text-align: left; white-space: normal; }
 		.footer-grid { grid-template-columns: 1fr 1fr; }
 	}
+	@media (min-width: 1600px) {
+		.container { width: min(calc(100% - 8rem), 90rem); }
+		.nav-shell, .page-context__inner { width: min(calc(100% - 8rem), 92rem); }
+	}
+	@media (min-width: 2400px) {
+		html { font-size: 17px; }
+		.container { width: min(calc(100% - 12rem), 96rem); }
+		.nav-shell, .page-context__inner { width: min(calc(100% - 12rem), 98rem); }
+		.section { padding-block: 6.5rem; }
+	}
 	@media (max-width: 640px) {
 		.section { padding-block: 3.5rem; }
 		main section:first-child h1 { font-size: 2.15rem !important; line-height: 1.12; }

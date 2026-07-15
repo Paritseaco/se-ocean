@@ -98,7 +98,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		desired_outcome: clean(body.desired_outcome, 2000), timeline: clean(body.timeline, 100), budget: clean(body.budget, 100),
 		language: clean(body.language, 2) === "th" ? "th" : "en",
 	};
-	if (!data.name || !data.email || !data.country || !data.interest || !data.situation) return json({ error: "required_fields" }, 400);
+	if (!data.name || !data.email || !data.interest || !data.situation) return json({ error: "required_fields" }, 400);
 	if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ error: "invalid_email" }, 400);
 	if (!ALLOWED_INTERESTS.has(data.interest)) return json({ error: "invalid_interest" }, 400);
 	if (data.decision_state && !inquiryDecisionStateValues.has(data.decision_state)) return json({ error: "invalid_decision_state" }, 400);

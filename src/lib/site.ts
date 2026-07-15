@@ -12,6 +12,9 @@ export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
 export const SITE_SOCIAL_IMAGE_ALT =
 	"SE Ocean decision and operating systems map for one difficult organizational problem.";
 export const CONTACT_EMAIL = "hello@seocean.co.th";
+export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/parit-ritchai-8b3a80324/";
+export const FOUNDER_YOUTUBE_URL = "https://www.youtube.com/@paritsea";
+export const PARITSEA_JOURNAL_URL = "https://paritsea.co/journal";
 
 export type SiteLang = "th" | "en";
 export const DEFAULT_LANG: SiteLang = "en";
@@ -62,7 +65,7 @@ export const ORGANIZATION_SCHEMA = {
 		name: "Parit Ritchai",
 		alternateName: "ปาริศ ฤทธิ์ชัย",
 		jobTitle: "Founder, Executive Director & Strategic Systems Advisor",
-		sameAs: ["https://www.linkedin.com/in/parit-ritchai-8b3a80324/"],
+		sameAs: [FOUNDER_LINKEDIN_URL, FOUNDER_YOUTUBE_URL],
 	},
 	areaServed: "Worldwide",
 	knowsAbout: [

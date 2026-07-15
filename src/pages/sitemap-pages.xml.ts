@@ -1,15 +1,16 @@
 import type { APIRoute } from "astro";
-import { buildSitemapResponse } from "../lib/sitemap-response";
 
 /**
- * Backward-compatibility alias for the canonical /sitemap.xml.
+ * Retired sitemap alias.
  *
- * History: an earlier deploy exposed /sitemap-pages.xml as the URL list
- * file and /sitemap.xml as a sitemap-index pointing to it. Search
- * engines that already indexed /sitemap-pages.xml continue to fetch it,
- * so we keep it serving the same merged content as /sitemap.xml.
- *
- * Submit /sitemap.xml going forward — this file exists only to avoid
- * 404s on previously-known sitemap references.
+ * Search engines may still request this historical URL. A permanent redirect
+ * consolidates that signal into the only sitemap submitted and advertised by
+ * the site: /sitemap.xml.
  */
-export const GET: APIRoute = () => buildSitemapResponse();
+export const GET: APIRoute = () => new Response(null, {
+	status: 301,
+	headers: {
+		Location: "/sitemap.xml",
+		"Cache-Control": "public, max-age=3600, s-maxage=86400",
+	},
+});

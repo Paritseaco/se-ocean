@@ -6,12 +6,14 @@ import { Card, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import type { PracticeLang } from "../data/practices";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
+import { CONTACT_EMAIL, FOUNDER_LINKEDIN_URL, FOUNDER_YOUTUBE_URL, PARITSEA_JOURNAL_URL } from "../lib/site";
 
 interface Props { lang?: PracticeLang }
 
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
+const quickEmailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(th ? "เริ่มคุยกับ SE Ocean" : "Starting a conversation with SE Ocean")}`;
 const managed = await getManagedPageCopy("/about", lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
@@ -88,6 +90,23 @@ const managedHero = blockByKey(managed.entry, "hero");
 		</div>
 	</section>
 
+	<section class="stay-connected section" aria-labelledby="stay-connected-title">
+		<div class="container stay-connected__grid">
+			<header>
+				<p class="eyebrow">{th ? "เริ่มเมื่อพร้อม" : "Begin when ready"}</p>
+				<h2 id="stay-connected-title">{th ? "ความไว้วางใจอาจต้องใช้เวลา คุณไม่จำเป็นต้องตัดสินใจจ้างจากการอ่านครั้งเดียว" : "Trust may take time. You do not need to decide to commission work after one visit."}</h2>
+				<p>{th ? "เลือกได้ว่าจะเล่าปัญหาสั้น ๆ ส่งอีเมลโดยตรง หรือติดตามวิธีคิดต่อก่อน ทุกข้อความที่ส่งถึง SE Ocean มีปาริศเป็นผู้รับผิดชอบอ่านเอง" : "Share a short problem, email directly, or follow the thinking first. Every message sent to SE Ocean is read under Parit's direct responsibility."}</p>
+			</header>
+			<div class="stay-connected__options">
+				<a href={`${prefix}/apply`}><span>01</span><strong>{th ? "เล่าบริบท 1–3 ประโยค" : "Share context in 1–3 sentences"}</strong><small>{th ? "ตอบกลับทางอีเมล โดยปกติภายใน 2 วันทำการ" : "Reply by email, usually within two working days"}</small></a>
+				<a href={quickEmailHref}><span>02</span><strong>{th ? "ส่งอีเมลสั้นโดยตรง" : "Send a short email directly"}</strong><small>{CONTACT_EMAIL}</small></a>
+				<a href={FOUNDER_YOUTUBE_URL} target="_blank" rel="noreferrer"><span>03</span><strong>{th ? "ฟังแนวคิดและคำอธิบาย" : "Listen to the thinking"}</strong><small>YouTube · @paritsea</small></a>
+				<a href={PARITSEA_JOURNAL_URL} target="_blank" rel="noreferrer"><span>04</span><strong>{th ? "อ่านแนวคิดฉบับบทความ" : "Read the long-form thinking"}</strong><small>Paritsea Journal</small></a>
+				<a href={FOUNDER_LINKEDIN_URL} target="_blank" rel="noreferrer"><span>05</span><strong>{th ? "ติดตามบทสนทนาและอัปเดต" : "Follow conversations and updates"}</strong><small>LinkedIn</small></a>
+			</div>
+		</div>
+	</section>
+
 	<section class="next-band section">
 		<div class="container">
 			<NextDecision
@@ -155,6 +174,17 @@ const managedHero = blockByKey(managed.entry, "hero");
 	.founder-portrait :global(img) { display: block; width: 100%; max-height: 38rem; object-fit: cover; object-position: center 34%; filter: saturate(.78) contrast(.96); }
 	.founder-portrait figcaption { padding-top: .7rem; border-top: 1px solid var(--line); color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; }
 	.founder-case-link { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
+	.stay-connected { border-block: 1px solid var(--line); background: var(--ink-1); color: var(--paper); }
+	.stay-connected__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, .82fr); gap: clamp(2.5rem, 7vw, 6rem); align-items: start; }
+	.stay-connected header h2 { max-width: 21ch; color: var(--paper); font-size: clamp(2rem, 3.4vw, 3.25rem); line-height: 1.08; text-wrap: balance; }
+	.stay-connected header > p:last-child { max-width: 44rem; margin-top: 1.25rem; color: color-mix(in srgb, var(--paper) 76%, transparent); line-height: 1.75; }
+	.stay-connected .eyebrow { color: var(--accent-amber-soft); }
+	.stay-connected__options { display: grid; border-top: 1px solid color-mix(in srgb, var(--paper) 24%, transparent); }
+	.stay-connected__options a { display: grid; grid-template-columns: 2.25rem 1fr; gap: .35rem 1rem; padding: 1.25rem 0; border-bottom: 1px solid color-mix(in srgb, var(--paper) 24%, transparent); color: var(--paper); text-decoration: none; }
+	.stay-connected__options a:hover strong { color: var(--accent-amber-soft); }
+	.stay-connected__options span { grid-row: 1 / 3; color: var(--accent-amber-soft); font-family: var(--font-mono); font-size: .7rem; }
+	.stay-connected__options strong { font-size: 1.05rem; font-weight: 500; }
+	.stay-connected__options small { color: color-mix(in srgb, var(--paper) 65%, transparent); font-size: .76rem; }
 
 	.founder-grid h2 {
 		max-width: 18ch;
@@ -165,6 +195,7 @@ const managedHero = blockByKey(managed.entry, "hero");
 	@media (max-width: 900px) {
 		.split,
 		.founder-grid,
+		.stay-connected__grid,
 		.about-intro__grid {
 			grid-template-columns: 1fr;
 		}
