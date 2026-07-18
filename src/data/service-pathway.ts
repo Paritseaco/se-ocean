@@ -11,6 +11,13 @@ export type ServiceScope = {
 	participants?: LocalizedText;
 };
 
+export type ServiceOutput = {
+	name: LocalizedText;
+	form: LocalizedText;
+	use: LocalizedText;
+	value: LocalizedText;
+};
+
 export type ServicePathwayItem = {
 	slug: string;
 	level: string;
@@ -26,11 +33,13 @@ export type ServicePathwayItem = {
 	duration: LocalizedText;
 	price: LocalizedText;
 	participants: LocalizedText;
+	clientOutcome: LocalizedText;
 	outputNote?: LocalizedText;
 	for: LocalizedList;
 	notFor: LocalizedList;
 	inputs: LocalizedList;
 	deliverables: LocalizedList;
+	outputs: ServiceOutput[];
 	boundaries: LocalizedList;
 	stoppingPoint: LocalizedText;
 	nextDecision: LocalizedText;
@@ -41,7 +50,7 @@ export type ServicePathwayItem = {
 export const publicPositioning = {
 	identity: {
 		en: "Independent Decision & Operating Systems Practice",
-		th: "Independent Decision & Operating Systems Practice",
+		th: "สำนักอิสระด้านการตัดสินใจและระบบการทำงานขององค์กร",
 	},
 	descriptor: {
 		en: "Complex organizational problem diagnosis, system design, and implementation stewardship.",
@@ -66,7 +75,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		slug: "problem-first-read",
 		level: "01",
 		kind: "gateway",
-		name: { en: "Problem First Read", th: "Problem First Read" },
+		name: { en: "Problem First Read", th: "อ่านปัญหาก่อนตัดสินใจ" },
 		thaiName: "อ่านปัญหาก่อนตัดสินใจ",
 		short: {
 			en: "A bounded paid first step for one difficult problem or live decision.",
@@ -95,7 +104,11 @@ export const servicePathway: ServicePathwayItem[] = [
 		duration: { en: "Pre-read + 90 minutes + note within 3 business days", th: "อ่านข้อมูลล่วงหน้า + คุย 90 นาที + ส่งบันทึกภายใน 3 วันทำการ" },
 		price: { en: "USD 750 fixed fee", th: "25,000 บาท ราคาคงที่" },
 		participants: { en: "Decision owner + no more than 1–2 necessary participants", th: "ผู้ถือการตัดสินใจและผู้เกี่ยวข้องที่จำเป็นไม่เกิน 1–2 คน" },
-		outputNote: { en: "A 3–5 page Problem First Read Note delivered within three business days.", th: "Problem First Read Note ความยาว 3–5 หน้า ส่งภายใน 3 วันทำการ" },
+		clientOutcome: {
+			en: "You leave knowing what is observed, what is still a hypothesis, which evidence is missing, and what decision is responsible next.",
+			th: "เมื่อจบงาน คุณจะแยกได้ว่าอะไรคือสิ่งที่เกิดขึ้นจริง อะไรยังเป็นเพียงสมมติฐาน หลักฐานใดยังขาด และควรตัดสินใจอะไรต่อ",
+		},
+		outputNote: { en: "A 3–5 page Problem First Read Note delivered within three business days.", th: "บันทึกอ่านปัญหา 3–5 หน้า ส่งภายใน 3 วันทำการ" },
 		for: {
 			en: ["A recurring or consequential problem that is difficult to name", "A live decision about people, workflow, technology, or structure", "A leader who needs a disciplined first read before committing more resources"],
 			th: ["ปัญหาที่เกิดซ้ำหรือมีผลสูงแต่ยังเรียกชื่อได้ยาก", "การตัดสินใจจริงเรื่องคน ขั้นตอนการทำงาน เทคโนโลยี หรือโครงสร้าง", "ผู้นำที่ต้องการอ่านสถานการณ์ให้ชัดก่อนลงทรัพยากรเพิ่ม"],
@@ -110,8 +123,28 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		deliverables: {
 			en: ["Observable symptoms", "Decision currently at risk", "Preliminary system tensions", "Problem hypotheses", "Supporting and contradicting evidence", "Unknowns and evidence gaps", "What should not be concluded yet", "Stop, self-handle, refer, or deepen recommendation"],
-			th: ["สิ่งที่สังเกตได้", "การตัดสินใจที่กำลังเสี่ยง", "แรงตึงในระบบที่ควรตรวจ", "สมมติฐานของปัญหา", "หลักฐานที่สนับสนุนและขัดแย้ง", "สิ่งที่ยังไม่รู้และหลักฐานที่ยังขาด", "สิ่งที่ยังไม่ควรสรุป", "คำแนะนำให้หยุด ทำต่อเอง ส่งต่อ หรือตรวจลึก"],
+			th: ["สิ่งที่สังเกตได้", "การตัดสินใจที่กำลังเสี่ยง", "แรงตึงในระบบที่ควรตรวจ", "สมมติฐานของปัญหา", "หลักฐานที่สนับสนุนและขัดแย้ง", "สิ่งที่ยังไม่รู้และหลักฐานที่ยังขาด", "สิ่งที่ยังไม่ควรสรุป", "คำแนะนำให้หยุด จัดการต่อภายใน ส่งต่อ หรือตรวจลึก"],
 		},
+		outputs: [
+			{
+				name: { en: "Problem First Read Note", th: "บันทึกอ่านปัญหา" },
+				form: { en: "A concise 3–5 page document separating observations, hypotheses, evidence, unknowns, and premature conclusions.", th: "เอกสาร 3–5 หน้า ที่แยกสิ่งที่เกิดขึ้นจริง สมมติฐาน หลักฐาน สิ่งที่ยังไม่รู้ และข้อสรุปที่ยังเร็วเกินไปออกจากกัน" },
+				use: { en: "Use it to align the decision owner and necessary participants before changing people, tools, workflow, or structure.", th: "ใช้ทบทวนร่วมกับผู้มีอำนาจตัดสินใจและผู้เกี่ยวข้อง ก่อนเปลี่ยนคน ซื้อเครื่องมือ ปรับขั้นตอน หรือปรับโครงสร้าง" },
+				value: { en: "It prevents a visible symptom from becoming the basis of an expensive intervention.", th: "ช่วยไม่ให้อาการที่เห็นเพียงส่วนเดียวกลายเป็นเหตุผลของการแก้ปัญหาที่มีต้นทุนสูง" },
+			},
+			{
+				name: { en: "Evidence check plan", th: "รายการหลักฐานที่ควรตรวจต่อ" },
+				form: { en: "A prioritized list of missing evidence and the questions each item needs to answer.", th: "รายการหลักฐานที่ยังขาด เรียงตามความสำคัญ พร้อมคำถามว่าหลักฐานแต่ละชิ้นต้องช่วยยืนยันหรือหักล้างอะไร" },
+				use: { en: "Assign it internally, gather only what matters, or use it to scope a deeper diagnostic.", th: "มอบหมายให้ทีมเก็บข้อมูลต่อเอง ใช้ลดการขอข้อมูลที่ไม่จำเป็น หรือใช้กำหนดขอบเขตการตรวจระบบที่ลึกขึ้น" },
+				value: { en: "It turns uncertainty into a finite investigation rather than an open-ended search.", th: "ช่วยเปลี่ยนความไม่แน่ใจให้เป็นเรื่องที่ตรวจต่อได้อย่างมีขอบเขต ไม่ใช่ค้นข้อมูลไปเรื่อย ๆ" },
+			},
+			{
+				name: { en: "Next-decision recommendation", th: "ข้อเสนอสำหรับการตัดสินใจถัดไป" },
+				form: { en: "A clear recommendation to stop, proceed internally, refer elsewhere, or investigate more deeply—with reasons and limits.", th: "ข้อเสนอให้หยุด จัดการต่อภายใน ส่งต่อผู้เชี่ยวชาญอื่น หรือตรวจให้ลึกขึ้น พร้อมเหตุผลและขอบเขตของคำแนะนำ" },
+				use: { en: "Use it to decide the next commitment without assuming that more SE Ocean work is required.", th: "ใช้เลือกก้าวถัดไปโดยไม่ถูกบังคับว่าต้องจ้าง SE Ocean ต่อ" },
+				value: { en: "It gives the leader a defensible next step while decision authority remains theirs.", th: "ช่วยให้ผู้นำมีเหตุผลรองรับก้าวถัดไป โดยอำนาจตัดสินใจยังอยู่กับผู้นำ" },
+			},
+		],
 		boundaries: {
 			en: ["Not a full organizational diagnosis", "Not a root-cause claim", "Not an implementation plan", "Later work is separate and never automatic"],
 			th: ["ไม่ใช่การวินิจฉัยทั้งองค์กร", "ไม่อ้างว่าเจอต้นเหตุแล้ว", "ไม่ใช่แผนลงมือฉบับสมบูรณ์", "งานถัดไปมีขอบเขตแยกและไม่เกิดขึ้นอัตโนมัติ"],
@@ -129,7 +162,7 @@ export const servicePathway: ServicePathwayItem[] = [
 		slug: "system-diagnostic",
 		level: "02",
 		kind: "core",
-		name: { en: "System Diagnostic", th: "System Diagnostic" },
+		name: { en: "System Diagnostic", th: "ตรวจระบบเพื่อระบุตำแหน่งของปัญหา" },
 		thaiName: "ตรวจระบบเพื่อหาว่าปัญหาจริงอยู่ตรงไหน",
 		short: {
 			en: "Evidence-led investigation of the system producing a recurring or consequential problem.",
@@ -137,11 +170,11 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		headline: {
 			en: "Follow the work, decisions, authority, and exceptions until the real pattern becomes visible.",
-			th: "ตามงาน การตัดสินใจ อำนาจ และ exception จนเห็นรูปแบบที่กำลังสร้างปัญหา",
+			th: "ตามงาน การตัดสินใจ อำนาจ และข้อยกเว้น จนเห็นรูปแบบที่กำลังสร้างปัญหา",
 		},
 		lede: {
 			en: "System Diagnostic moves beyond a first read. It examines real evidence, decision paths, handoffs, workarounds, and human load to produce an evidence-backed problem definition.",
-			th: "System Diagnostic ลงลึกกว่า first read โดยตรวจหลักฐานจริง decision path, handoff, workaround และ human load เพื่อสร้าง problem definition ที่มีหลักฐานรองรับ",
+			th: "งานนี้ลงลึกกว่าการอ่านปัญหาครั้งแรก โดยตรวจหลักฐานจริง เส้นทางการตัดสินใจ จุดส่งต่องาน วิธีแก้ขัดชั่วคราว และภาระที่คนกำลังแบก เพื่อให้นิยามปัญหามีหลักฐานรองรับ",
 		},
 		decisionState: {
 			en: "The organization knows the problem matters but still cannot explain the system producing it with enough confidence to redesign.",
@@ -156,11 +189,15 @@ export const servicePathway: ServicePathwayItem[] = [
 			th: "การตรวจหลักฐานข้ามคน งาน อำนาจ จุดส่งต่องาน ข้อยกเว้น และข้อมูล เพื่อให้ได้นิยามปัญหาและแผนที่ระบบที่มีหลักฐานรองรับ",
 		},
 		duration: { en: "5 business days to 4 weeks, depending on scope", th: "5 วันทำการถึง 4 สัปดาห์ ตามขอบเขต" },
-		price: { en: "USD 2,500–10,000", th: "THB 75,000–350,000" },
-		participants: { en: "2–4 relevant stakeholders for a focused scope; broader participation by evidence plan", th: "ผู้เกี่ยวข้อง 2–4 คนสำหรับขอบเขต focused และเพิ่มตามแผนหลักฐานเมื่อเป็นงานข้ามระบบ" },
+		price: { en: "USD 2,500–10,000", th: "75,000–350,000 บาท" },
+		participants: { en: "2–4 relevant stakeholders for a focused scope; broader participation by evidence plan", th: "ผู้เกี่ยวข้อง 2–4 คนสำหรับการตรวจเฉพาะเรื่อง และเพิ่มตามแผนการเก็บหลักฐานเมื่อเป็นงานข้ามระบบ" },
+		clientOutcome: {
+			en: "You leave with a shared, evidence-backed explanation of where the problem sits, what is producing it, and which part of the system should—or should not—change.",
+			th: "เมื่อจบงาน องค์กรจะมีคำอธิบายร่วมกันที่มีหลักฐานรองรับว่า ปัญหาอยู่ตรงไหน เกิดจากเงื่อนไขใด และส่วนใดของระบบควรเปลี่ยน รอ หรือไม่ควรถูกแตะ",
+		},
 		for: {
 			en: ["Problems that survived previous fixes", "Conflicting explanations across teams", "A change decision that requires evidence across authority, workflow, information, people, or technology"],
-			th: ["ปัญหาที่ยังอยู่หลังการแก้ครั้งก่อน", "หลายทีมอธิบายปัญหาคนละแบบ", "การตัดสินใจเปลี่ยนแปลงที่ต้องใช้หลักฐานข้ามอำนาจ workflow ข้อมูล คน หรือเทคโนโลยี"],
+			th: ["ปัญหาที่ยังอยู่หลังการแก้ครั้งก่อน", "หลายทีมอธิบายปัญหาคนละแบบ", "การตัดสินใจเปลี่ยนแปลงที่ต้องใช้หลักฐานข้ามอำนาจ ขั้นตอนการทำงาน ข้อมูล คน หรือเทคโนโลยี"],
 		},
 		notFor: {
 			en: ["A request to blame one person or team", "A client unwilling to provide relevant evidence or access", "A pre-decided solution seeking a diagnostic label"],
@@ -168,15 +205,35 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		inputs: {
 			en: ["Relevant documents and operating records", "Stakeholder interviews", "A real workflow or decision path", "Exceptions, workarounds, and prior interventions"],
-			th: ["เอกสารและ operating records ที่เกี่ยวข้อง", "Stakeholder interviews", "workflow หรือ decision path ที่เกิดขึ้นจริง", "exception, workaround และ intervention ก่อนหน้า"],
+			th: ["เอกสารและบันทึกการทำงานที่เกี่ยวข้อง", "การพูดคุยกับผู้เกี่ยวข้อง", "ขั้นตอนการทำงานหรือเส้นทางการตัดสินใจที่เกิดขึ้นจริง", "ข้อยกเว้น วิธีแก้ขัดชั่วคราว และสิ่งที่เคยลองแก้"],
 		},
 		deliverables: {
 			en: ["Current System Map", "Problem and Decision Map", "Authority and Responsibility Gaps", "Workflow, handoff, and exception analysis", "Human-load and workaround patterns", "Evidence-backed problem definition", "Structural Tension Register", "What should change, wait, or remain untouched"],
-			th: ["Current System Map", "Problem and Decision Map", "Authority and Responsibility Gaps", "Workflow, handoff และ exception analysis", "Human-load และ workaround patterns", "Evidence-backed problem definition", "Structural Tension Register", "สิ่งที่ควรเปลี่ยน รอ หรือยังไม่ควรถูกแตะ"],
+			th: ["แผนภาพระบบปัจจุบัน", "แผนภาพปัญหาและการตัดสินใจ", "ช่องว่างด้านอำนาจและความรับผิดชอบ", "การวิเคราะห์ขั้นตอน จุดส่งต่องาน และข้อยกเว้น", "รูปแบบภาระของคนและวิธีแก้ขัด", "นิยามปัญหาที่มีหลักฐานรองรับ", "ทะเบียนแรงตึงเชิงโครงสร้าง", "สิ่งที่ควรเปลี่ยน รอ หรือยังไม่ควรถูกแตะ"],
 		},
+		outputs: [
+			{
+				name: { en: "Current system map", th: "แผนภาพระบบที่เกิดขึ้นจริง" },
+				form: { en: "A visual account of how work, decisions, authority, information, handoffs, exceptions, and human load currently interact.", th: "แผนภาพที่ทำให้เห็นว่างาน การตัดสินใจ อำนาจ ข้อมูล จุดส่งต่องาน ข้อยกเว้น และภาระของคนเชื่อมโยงกันอย่างไรในความเป็นจริง" },
+				use: { en: "Use it in leadership and cross-team discussions so people can examine one system instead of defending separate functional explanations.", th: "ใช้คุยระหว่างผู้นำและทีมที่เกี่ยวข้อง เพื่อให้ทุกฝ่ายมองระบบเดียวกัน แทนการปกป้องคำอธิบายของแต่ละฝ่าย" },
+				value: { en: "It reveals where the formal process and the system people actually rely on have diverged.", th: "ช่วยให้เห็นจุดที่กระบวนการตามประกาศไม่ตรงกับระบบที่คนต้องพึ่งพาเพื่อให้งานเดินจริง" },
+			},
+			{
+				name: { en: "Evidence-backed problem definition", th: "นิยามปัญหาที่มีหลักฐานรองรับ" },
+				form: { en: "A written explanation of the problem, competing hypotheses, supporting and contradicting evidence, structural tensions, and remaining uncertainty.", th: "คำอธิบายปัญหาที่แสดงสมมติฐานที่เป็นไปได้ หลักฐานสนับสนุนและหักล้าง แรงตึงเชิงโครงสร้าง และสิ่งที่ยังไม่แน่ชัด" },
+				use: { en: "Use it as the decision basis for what to change, what to investigate further, and what not to disturb.", th: "ใช้เป็นฐานตัดสินใจว่าอะไรควรเปลี่ยน อะไรควรตรวจเพิ่ม และอะไรไม่ควรถูกรบกวน" },
+				value: { en: "It replaces competing opinions with a problem definition that can be challenged and checked.", th: "ช่วยเปลี่ยนความเห็นที่ขัดกันให้เป็นนิยามปัญหาที่ตรวจสอบ โต้แย้ง และทบทวนได้" },
+			},
+			{
+				name: { en: "Change boundary and action brief", th: "ขอบเขตการเปลี่ยนแปลงและข้อสรุปสำหรับลงมือ" },
+				form: { en: "A concise brief stating what should change, wait, remain untouched, or be handed to a specialist, including the reasons.", th: "เอกสารสรุปว่าส่วนใดควรเปลี่ยน รอ คงไว้ หรือส่งต่อให้ผู้เชี่ยวชาญ พร้อมเหตุผลที่ตรวจย้อนกลับได้" },
+				use: { en: "Use it to brief an internal team, commission specialist work, or decide whether system design is necessary.", th: "ใช้มอบหมายทีมภายใน ตั้งโจทย์ให้ผู้เชี่ยวชาญ หรือพิจารณาว่าจำเป็นต้องออกแบบระบบใหม่หรือไม่" },
+				value: { en: "It keeps the organization from solving beyond the evidence or widening the project unnecessarily.", th: "ช่วยไม่ให้องค์กรแก้เกินหลักฐานหรือขยายโครงการเกินความจำเป็น" },
+			},
+		],
 		boundaries: {
 			en: ["Diagnosis does not guarantee one root cause", "Recommendations distinguish evidence from interpretation", "Architecture begins only when the problem definition is credible"],
-			th: ["Diagnostic ไม่รับประกันว่าจะมี root cause เดียว", "คำแนะนำต้องแยกหลักฐานออกจากการตีความ", "Architecture เริ่มเมื่อ problem definition น่าเชื่อถือพอเท่านั้น"],
+			th: ["การตรวจระบบไม่รับประกันว่าจะมีต้นเหตุเดียว", "คำแนะนำต้องแยกหลักฐานออกจากการตีความ", "งานออกแบบเริ่มเมื่อนิยามปัญหาน่าเชื่อถือพอเท่านั้น"],
 		},
 		stoppingPoint: {
 			en: "Stop when the organization can name the problem, its uncertainty, and the responsible next decision without requiring more external interpretation.",
@@ -184,33 +241,33 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		nextDecision: {
 			en: "Stop, act internally, design a bounded change, or commission specialist work with a clearer brief.",
-			th: "หยุด ลงมือภายใน ออกแบบการเปลี่ยนแปลงที่มีขอบเขต หรือส่ง brief ที่ชัดขึ้นให้ specialist",
+			th: "หยุด ลงมือภายใน ออกแบบการเปลี่ยนแปลงที่มีขอบเขต หรือส่งโจทย์ที่ชัดขึ้นให้ผู้เชี่ยวชาญ",
 		},
 		scopes: [
 			{
-				name: { en: "Focused Diagnostic", th: "Focused Diagnostic" },
+				name: { en: "Focused Diagnostic", th: "ตรวจระบบเฉพาะเรื่อง" },
 				duration: { en: "5–7 business days", th: "5–7 วันทำการ" },
-				price: { en: "USD 2,500–5,000", th: "THB 75,000–150,000" },
-				description: { en: "One difficult problem or decision path, examined with 2–4 relevant stakeholders.", th: "ปัญหายากหรือ decision path หนึ่งเรื่อง ตรวจร่วมกับผู้เกี่ยวข้อง 2–4 คน" },
-				participants: { en: "2–4 stakeholders", th: "Stakeholders 2–4 คน" },
+				price: { en: "USD 2,500–5,000", th: "75,000–150,000 บาท" },
+				description: { en: "One difficult problem or decision path, examined with 2–4 relevant stakeholders.", th: "ตรวจปัญหายากหรือเส้นทางการตัดสินใจหนึ่งเรื่องร่วมกับผู้เกี่ยวข้อง 2–4 คน" },
+				participants: { en: "2–4 stakeholders", th: "ผู้เกี่ยวข้อง 2–4 คน" },
 			},
 			{
-				name: { en: "Cross-System Diagnostic", th: "Cross-System Diagnostic" },
+				name: { en: "Cross-System Diagnostic", th: "ตรวจระบบข้ามหลายฝ่าย" },
 				duration: { en: "2–4 weeks", th: "2–4 สัปดาห์" },
-				price: { en: "USD 5,000–10,000", th: "THB 175,000–350,000" },
-				description: { en: "A problem spanning multiple teams, functions, authority layers, or operating systems.", th: "ปัญหาที่ข้ามหลายทีม function ชั้นอำนาจ หรือระบบการทำงาน" },
+				price: { en: "USD 5,000–10,000", th: "175,000–350,000 บาท" },
+				description: { en: "A problem spanning multiple teams, functions, authority layers, or operating systems.", th: "ปัญหาที่ข้ามหลายทีม หลายหน้าที่ หลายชั้นอำนาจ หรือหลายระบบการทำงาน" },
 			},
 		],
 		specialistApplications: {
 			en: ["Delegation and decision rights", "Workflow and handoffs", "Performance and information flow", "AI and human accountability", "Search and discovery decisions", "Governance and escalation"],
-			th: ["Delegation และ decision rights", "Workflow และ handoff", "Performance และ information flow", "AI และ human accountability", "Search และ discovery decisions", "Governance และ escalation"],
+			th: ["การมอบหมายและสิทธิ์ตัดสินใจ", "ขั้นตอนและจุดส่งต่องาน", "ผลการทำงานและการไหลของข้อมูล", "AI และความรับผิดชอบของมนุษย์", "การค้นหาและการพบข้อมูล", "การกำกับดูแลและการยกระดับปัญหา"],
 		},
 	},
 	{
 		slug: "system-architecture",
 		level: "03",
 		kind: "core",
-		name: { en: "System Architecture", th: "System Architecture" },
+		name: { en: "System Architecture", th: "ออกแบบระบบที่ต้องเปลี่ยน" },
 		thaiName: "ออกแบบระบบที่ต้องเปลี่ยน",
 		short: {
 			en: "Implementation-ready design for the change that credible evidence supports.",
@@ -222,11 +279,11 @@ export const servicePathway: ServicePathwayItem[] = [
 		},
 		lede: {
 			en: "System Architecture translates a credible problem definition into decision rights, roles, workflows, information ownership, governance, and an implementation sequence.",
-			th: "System Architecture แปลง problem definition ที่น่าเชื่อถือให้เป็น decision rights, roles, workflow, เจ้าของข้อมูล governance และลำดับการนำไปใช้",
+			th: "งานนี้แปลงนิยามปัญหาที่มีหลักฐานรองรับให้เป็นแบบระบบที่ระบุอำนาจตัดสินใจ บทบาท ขั้นตอนการทำงาน เจ้าของข้อมูล การกำกับดูแล และลำดับการนำไปใช้",
 		},
 		decisionState: {
 			en: "The organization understands the problem well enough to design a coherent intervention.",
-			th: "องค์กรเข้าใจปัญหามากพอจะออกแบบ intervention ที่สอดคล้องทั้งระบบ",
+			th: "องค์กรเข้าใจปัญหามากพอจะออกแบบการเปลี่ยนแปลงที่สอดคล้องทั้งระบบ",
 		},
 		feltSituation: {
 			en: "We know what is not working, but every fix to one part seems to damage another.",
@@ -237,62 +294,86 @@ export const servicePathway: ServicePathwayItem[] = [
 			th: "แบบที่จับต้องได้ของการเปลี่ยนระบบซึ่งหลักฐานรองรับ ครอบคลุมอำนาจตัดสินใจ บทบาท ขั้นตอนการทำงาน เจ้าของข้อมูล การยกระดับปัญหา ข้อกำหนดสำหรับการลงมือ และเกณฑ์ตรวจรับงาน",
 		},
 		duration: { en: "4–8 weeks", th: "4–8 สัปดาห์" },
-		price: { en: "USD 10,000–25,000", th: "THB 350,000–875,000" },
+		price: { en: "USD 10,000–25,000", th: "350,000–875,000 บาท" },
 		participants: { en: "Decision owner, internal sponsor, and relevant system owners", th: "ผู้ถือการตัดสินใจ ผู้สนับสนุนภายใน และเจ้าของระบบที่เกี่ยวข้อง" },
+		clientOutcome: {
+			en: "You leave with a system design that internal teams and specialists can build from without inventing the decision logic, responsibilities, or acceptance rules as they go.",
+			th: "เมื่อจบงาน ทีมภายในและผู้เชี่ยวชาญจะมีแบบที่นำไปสร้างต่อได้ โดยไม่ต้องเดาอำนาจตัดสินใจ ความรับผิดชอบ ลำดับงาน หรือเกณฑ์ตรวจรับระหว่างทาง",
+		},
 		for: {
 			en: ["A credible diagnosis or equivalent internal evidence already exists", "The change crosses roles, workflow, authority, information, or technology", "Specialist builders need an implementation-ready design"],
-			th: ["มี diagnostic ที่น่าเชื่อถือหรือหลักฐานภายในระดับเทียบเท่าแล้ว", "การเปลี่ยนแปลงข้ามบทบาท workflow อำนาจ ข้อมูล หรือเทคโนโลยี", "ทีม specialist ต้องการแบบที่พร้อมนำไปสร้าง"],
+			th: ["มีผลการตรวจระบบที่น่าเชื่อถือหรือหลักฐานภายในระดับเทียบเท่าแล้ว", "การเปลี่ยนแปลงข้ามบทบาท ขั้นตอนการทำงาน อำนาจ ข้อมูล หรือเทคโนโลยี", "ทีมผู้เชี่ยวชาญต้องการแบบที่พร้อมนำไปสร้าง"],
 		},
 		notFor: {
 			en: ["A problem that is still disputed or weakly evidenced", "Generic best practices or SOP writing", "A request for SE Ocean to become the delivery owner"],
-			th: ["ปัญหาที่ยังขัดแย้งกันหรือมีหลักฐานอ่อน", "การขอ best practice ทั่วไปหรือเขียน SOP", "คำขอให้ SE Ocean กลายเป็น delivery owner"],
+			th: ["ปัญหาที่ยังขัดแย้งกันหรือมีหลักฐานอ่อน", "การขอแนวปฏิบัติทั่วไปหรือคู่มือขั้นตอนมาตรฐาน", "คำขอให้ SE Ocean รับผิดชอบการสร้างและส่งมอบแทน"],
 		},
 		inputs: {
 			en: ["Credible problem definition", "Decision owner and internal sponsor", "Implementation constraints", "Systems, roles, and information affected"],
-			th: ["Credible problem definition", "Decision owner และ internal sponsor", "ข้อจำกัดของ implementation", "ระบบ บทบาท และข้อมูลที่จะได้รับผลกระทบ"],
+			th: ["นิยามปัญหาที่มีหลักฐานน่าเชื่อถือ", "ผู้ถือการตัดสินใจและผู้สนับสนุนภายใน", "ข้อจำกัดของการนำไปใช้", "ระบบ บทบาท และข้อมูลที่จะได้รับผลกระทบ"],
 		},
 		deliverables: {
 			en: ["Decision rights and authority model", "Roles and responsibility design", "Workflow, handoff, and escalation architecture", "Information and metric ownership", "Human-AI responsibility boundaries when relevant", "Target operating model", "Implementation requirements", "Acceptance criteria and sequence"],
-			th: ["Decision rights และ authority model", "การออกแบบบทบาทและความรับผิดชอบ", "Workflow, handoff และ escalation architecture", "เจ้าของข้อมูลและตัวชี้วัด", "Human-AI responsibility boundaries เมื่อเกี่ยวข้อง", "Target operating model", "Implementation requirements", "Acceptance criteria และลำดับการทำงาน"],
+			th: ["แบบอำนาจและสิทธิ์ตัดสินใจ", "แบบบทบาทและความรับผิดชอบ", "แบบขั้นตอน จุดส่งต่องาน และการยกระดับปัญหา", "เจ้าของข้อมูลและตัวชี้วัด", "ขอบเขตความรับผิดชอบระหว่างมนุษย์กับ AI เมื่อเกี่ยวข้อง", "แบบระบบการทำงานเป้าหมาย", "ข้อกำหนดสำหรับการนำไปสร้าง", "เกณฑ์ตรวจรับและลำดับการนำไปใช้"],
 		},
+		outputs: [
+			{
+				name: { en: "Target system design", th: "แบบระบบการทำงานเป้าหมาย" },
+				form: { en: "A connected design of decision rights, roles, workflow, handoffs, escalation, information ownership, and human–AI boundaries where relevant.", th: "แบบที่เชื่อมอำนาจตัดสินใจ บทบาท ขั้นตอน จุดส่งต่องาน การยกระดับปัญหา เจ้าของข้อมูล และขอบเขตระหว่างมนุษย์กับ AI เมื่อเกี่ยวข้อง" },
+				use: { en: "Use it as the shared reference for leaders, internal owners, and specialists before anyone changes process, tools, or structure.", th: "ใช้เป็นแบบอ้างอิงร่วมของผู้นำ เจ้าของงานภายใน และผู้เชี่ยวชาญ ก่อนปรับขั้นตอน เครื่องมือ หรือโครงสร้าง" },
+				value: { en: "It shows how the parts must work together, so one local fix does not damage another part of the system.", th: "ช่วยให้เห็นว่าส่วนต่าง ๆ ต้องทำงานร่วมกันอย่างไร เพื่อไม่ให้การแก้จุดหนึ่งสร้างปัญหาใหม่อีกจุด" },
+			},
+			{
+				name: { en: "Implementation requirements and sequence", th: "ข้อกำหนดและลำดับการนำไปใช้" },
+				form: { en: "A practical sequence of changes, dependencies, ownership, constraints, and decisions that must be resolved before each stage begins.", th: "ลำดับการเปลี่ยนแปลง ความเชื่อมโยง เจ้าของงาน ข้อจำกัด และการตัดสินใจที่ต้องปิดก่อนเริ่มแต่ละช่วง" },
+				use: { en: "Use it to plan internal work, request proposals, compare specialist approaches, and prevent premature build decisions.", th: "ใช้วางแผนงานภายใน ขอข้อเสนอ เปรียบเทียบแนวทางของผู้เชี่ยวชาญ และป้องกันการรีบสร้างก่อนเงื่อนไขพร้อม" },
+				value: { en: "It translates strategy into work that can be assigned, sequenced, and governed.", th: "ช่วยแปลงแนวคิดให้เป็นงานที่มอบหมาย จัดลำดับ และกำกับได้จริง" },
+			},
+			{
+				name: { en: "Acceptance criteria and specialist brief", th: "เกณฑ์ตรวจรับและโจทย์สำหรับผู้เชี่ยวชาญ" },
+				form: { en: "A brief stating what must be preserved, what successful delivery looks like, what evidence is required, and who accepts the work.", th: "เอกสารที่ระบุว่าสิ่งใดต้องถูกรักษา ผลงานที่ผ่านควรมีลักษณะอย่างไร ต้องใช้หลักฐานใด และใครเป็นผู้ตรวจรับ" },
+				use: { en: "Attach it to internal work orders or specialist scopes and use it at review and acceptance points.", th: "แนบกับคำสั่งงานภายในหรือขอบเขตงานของผู้เชี่ยวชาญ แล้วใช้ทบทวนและตรวจรับแต่ละช่วง" },
+				value: { en: "It reduces the risk that technically complete delivery solves a different problem from the one the organization intended to address.", th: "ช่วยลดความเสี่ยงที่งานจะเสร็จทางเทคนิค แต่กลับแก้คนละปัญหากับที่องค์กรตั้งใจ" },
+			},
+		],
 		boundaries: {
 			en: ["The client retains executive authority", "Specialists retain technical responsibility", "Design does not silently include implementation delivery"],
-			th: ["ลูกค้ายังถือ executive authority", "Specialist ยังถือ technical responsibility", "งานออกแบบไม่รวม implementation delivery โดยไม่ระบุ"],
+			th: ["ลูกค้ายังถืออำนาจตัดสินใจระดับบริหาร", "ผู้เชี่ยวชาญยังรับผิดชอบงานทางเทคนิค", "งานออกแบบไม่รวมการสร้างและนำไปใช้ หากไม่ได้ระบุไว้ในขอบเขต"],
 		},
 		stoppingPoint: {
 			en: "Stop when accountable implementers can carry the design forward with clear requirements, boundaries, and acceptance criteria.",
-			th: "หยุดเมื่อผู้รับผิดชอบ implementation สามารถนำแบบไปต่อด้วย requirements, boundaries และ acceptance criteria ที่ชัด",
+			th: "หยุดเมื่อผู้รับผิดชอบการนำไปใช้สามารถนำแบบไปต่อได้ด้วยข้อกำหนด ขอบเขต และเกณฑ์ตรวจรับที่ชัดเจน",
 		},
 		nextDecision: {
 			en: "Implement internally, commission specialists, or add stewardship where design drift would create material risk.",
-			th: "Implement ภายใน จ้าง specialist หรือเพิ่ม stewardship เมื่อการหลุดจากแบบสร้างความเสี่ยงสูง",
+			th: "นำไปใช้ภายใน จ้างผู้เชี่ยวชาญ หรือเพิ่มงานกำกับแบบเมื่อการหลุดจากเจตนาเดิมสร้างความเสี่ยงสูง",
 		},
 		specialistApplications: {
 			en: ["Operating model and workflow architecture", "AI and human workflow architecture", "Search and discovery architecture", "Decision rights and governance", "Performance and KPI systems"],
-			th: ["Operating model และ workflow architecture", "AI และ human workflow architecture", "Search และ discovery architecture", "Decision rights และ governance", "Performance และ KPI systems"],
+			th: ["แบบระบบการทำงานและขั้นตอน", "แบบการทำงานร่วมกันระหว่าง AI กับมนุษย์", "โครงสร้างการค้นหาและการพบข้อมูล", "สิทธิ์ตัดสินใจและการกำกับดูแล", "ระบบวัดผลและตัวชี้วัด"],
 		},
 	},
 	{
 		slug: "implementation-stewardship",
 		level: "04",
 		kind: "stewardship",
-		name: { en: "Implementation Stewardship", th: "Implementation Stewardship" },
+		name: { en: "Implementation Stewardship", th: "กำกับการนำแบบไปใช้จริง" },
 		thaiName: "กำกับให้การเปลี่ยนแปลงไม่หลุดจากแบบ",
 		short: {
 			en: "Protect design integrity while internal teams or specialists implement the change.",
-			th: "รักษาความตรงของแบบระหว่างที่ทีมภายในหรือ specialist นำการเปลี่ยนแปลงไปใช้",
+			th: "รักษาเจตนาและความสอดคล้องของแบบระหว่างที่ทีมภายในหรือผู้เชี่ยวชาญนำการเปลี่ยนแปลงไปใช้",
 		},
 		headline: {
 			en: "Keep implementation from quietly rewriting the decision.",
-			th: "ไม่ให้ implementation ค่อย ๆ เขียนการตัดสินใจเดิมขึ้นใหม่โดยไม่มีใครเห็น",
+			th: "ไม่ให้การตัดสินใจเล็ก ๆ ระหว่างลงมือ ค่อย ๆ เปลี่ยนเจตนาของแบบโดยไม่มีใครเห็น",
 		},
 		lede: {
 			en: "SE Ocean holds design authority and acceptance logic while accountable client teams and specialists retain delivery responsibility.",
-			th: "SE Ocean ถือ design authority และ acceptance logic ขณะที่ทีมลูกค้าและ specialist ที่มีชื่อรับผิดชอบยังถือ delivery responsibility",
+			th: "SE Ocean รับผิดชอบดุลยพินิจด้านแบบและหลักเกณฑ์การตรวจรับ ขณะที่ทีมลูกค้าและผู้เชี่ยวชาญยังรับผิดชอบการสร้างและส่งมอบงาน",
 		},
 		decisionState: {
 			en: "A coherent design exists, but implementation choices could distort its intent, accountability, or human requirements.",
-			th: "มีแบบที่สอดคล้องแล้ว แต่การตัดสินใจระหว่าง implementation อาจทำให้เจตนา accountability หรือ human requirements ผิดเพี้ยน",
+			th: "มีแบบที่สอดคล้องแล้ว แต่การตัดสินใจระหว่างลงมืออาจทำให้เจตนา ความรับผิดชอบ หรือเงื่อนไขที่เกี่ยวกับมนุษย์ผิดเพี้ยน",
 		},
 		feltSituation: {
 			en: "I am concerned that the approved design will be changed one practical decision at a time until its original intent is gone.",
@@ -302,59 +383,83 @@ export const servicePathway: ServicePathwayItem[] = [
 			en: "Independent design authority during delivery, with architecture reviews, a decision log, change control, acceptance decisions, and capability handover.",
 			th: "ผู้ถือดุลยพินิจด้านแบบที่เป็นอิสระระหว่างการลงมือ พร้อมการทบทวนแบบ บันทึกการตัดสินใจ การควบคุมการเปลี่ยนแปลง การตรวจรับ และการส่งต่อความสามารถให้ทีม",
 		},
-		duration: { en: "Runs with the implementation programme", th: "ดำเนินไปพร้อม implementation programme" },
-		price: { en: "15–20% of build budget, USD 5,000 minimum", th: "15–20% ของ build budget, ขั้นต่ำ THB 175,000" },
-		participants: { en: "SE Ocean design authority, client delivery owners, and implementation specialists", th: "SE Ocean ในฐานะผู้ถืออำนาจด้านแบบ เจ้าของงานฝั่งลูกค้า และ specialist ที่ลงมือสร้าง" },
+		duration: { en: "Runs with the implementation programme", th: "ดำเนินไปพร้อมช่วงสร้างและนำระบบไปใช้" },
+		price: { en: "15–20% of build budget, USD 5,000 minimum", th: "15–20% ของงบสร้างระบบ ขั้นต่ำ 175,000 บาท" },
+		participants: { en: "SE Ocean design authority, client delivery owners, and implementation specialists", th: "SE Ocean ในฐานะผู้ดูแลความตรงของแบบ เจ้าของงานฝั่งลูกค้า และผู้เชี่ยวชาญที่ลงมือสร้าง" },
+		clientOutcome: {
+			en: "You leave with an implementation that has been reviewed against the agreed intent, a record of consequential changes, and an internal team able to govern the system after SE Ocean exits.",
+			th: "เมื่อจบงาน องค์กรจะได้งานที่ผ่านการตรวจเทียบกับเจตนาของแบบ มีบันทึกการเปลี่ยนแปลงสำคัญ และมีทีมภายในที่กำกับระบบต่อได้หลัง SE Ocean ออกจากงาน",
+		},
 		for: {
 			en: ["Multiple specialists or teams must interpret one design", "Governance, human, or decision requirements can be lost during build", "The client needs independent acceptance logic"],
-			th: ["หลาย specialist หรือหลายทีมต้องตีความแบบเดียวกัน", "เงื่อนไข governance, human หรือ decision อาจหายไประหว่าง build", "ลูกค้าต้องการ acceptance logic ที่เป็นอิสระ"],
+			th: ["ผู้เชี่ยวชาญหรือหลายทีมต้องตีความแบบเดียวกัน", "เงื่อนไขด้านการกำกับดูแล มนุษย์ หรือการตัดสินใจอาจหายไประหว่างสร้าง", "ลูกค้าต้องการหลักเกณฑ์ตรวจรับที่เป็นอิสระ"],
 		},
 		notFor: {
 			en: ["Project management or outsourced operations", "A build with no coherent design", "A client without an accountable internal owner"],
-			th: ["Project management หรือ outsourced operations", "งาน build ที่ยังไม่มีแบบสอดคล้อง", "ลูกค้าที่ไม่มี accountable internal owner"],
+			th: ["การบริหารโครงการหรือรับงานปฏิบัติการแทนองค์กร", "งานสร้างที่ยังไม่มีแบบสอดคล้อง", "ลูกค้าที่ไม่มีเจ้าของงานภายในซึ่งรับผิดชอบชัดเจน"],
 		},
 		inputs: {
 			en: ["Approved design and intent", "Named implementation and acceptance owners", "Delivery plan and milestones", "Known risks and change process"],
-			th: ["แบบและเจตนาที่อนุมัติแล้ว", "Implementation และ acceptance owners ที่มีชื่อ", "Delivery plan และ milestones", "ความเสี่ยงและ change process ที่ตกลงกัน"],
+			th: ["แบบและเจตนาที่อนุมัติแล้ว", "ผู้รับผิดชอบการนำไปใช้และตรวจรับที่มีชื่อชัดเจน", "แผนส่งมอบและช่วงตรวจงาน", "ความเสี่ยงและกระบวนการเปลี่ยนแปลงที่ตกลงกัน"],
 		},
 		deliverables: {
 			en: ["Decision and change log", "Architecture reviews", "Scope and responsibility boundaries", "Acceptance reviews", "Exception and change-control decisions", "Capability handover"],
-			th: ["Decision และ change log", "Architecture reviews", "Scope และ responsibility boundaries", "Acceptance reviews", "Exception และ change-control decisions", "Capability handover"],
+			th: ["บันทึกการตัดสินใจและการเปลี่ยนแปลง", "การทบทวนแบบระบบ", "ขอบเขตงานและความรับผิดชอบ", "การทบทวนเพื่อตรวจรับ", "การตัดสินใจเรื่องข้อยกเว้นและการเปลี่ยนแบบ", "การส่งต่อความสามารถให้ทีมภายใน"],
 		},
+		outputs: [
+			{
+				name: { en: "Decision and change record", th: "บันทึกการตัดสินใจและการเปลี่ยนแปลง" },
+				form: { en: "A living record of consequential implementation decisions, requested changes, reasons, owners, and effects on the approved design.", th: "บันทึกต่อเนื่องของการตัดสินใจสำคัญ คำขอเปลี่ยน เหตุผล ผู้รับผิดชอบ และผลกระทบต่อแบบที่อนุมัติ" },
+				use: { en: "Use it at project reviews and escalation points so changes are decided explicitly rather than absorbed silently by delivery teams.", th: "ใช้ในช่วงทบทวนงานและยกระดับปัญหา เพื่อให้ทุกการเปลี่ยนสำคัญถูกตัดสินใจอย่างเปิดเผย ไม่ถูกกลืนหายไปในงานประจำของทีมสร้าง" },
+				value: { en: "It preserves why the system was designed this way and who accepted each trade-off.", th: "ช่วยรักษาเหตุผลของแบบและทำให้รู้ว่าใครยอมรับผลที่ต้องแลกจากการเปลี่ยนแต่ละครั้ง" },
+			},
+			{
+				name: { en: "Design and acceptance reviews", th: "ผลทบทวนแบบและการตรวจรับ" },
+				form: { en: "Documented reviews of milestones, exceptions, evidence, unresolved risks, and whether delivery meets the agreed acceptance criteria.", th: "ผลทบทวนแต่ละช่วงส่งมอบ ข้อยกเว้น หลักฐาน ความเสี่ยงที่ยังค้าง และข้อสรุปว่างานผ่านเกณฑ์ที่ตกลงกันหรือไม่" },
+				use: { en: "Use it to accept, reject, correct, or consciously revise delivery before moving to the next stage.", th: "ใช้ตัดสินใจรับงาน ขอแก้ ปฏิเสธ หรือปรับแบบอย่างมีเหตุผลก่อนเดินไปช่วงถัดไป" },
+				value: { en: "It stops schedule pressure or technical convenience from quietly becoming the new design authority.", th: "ช่วยไม่ให้แรงกดดันเรื่องเวลา หรือความสะดวกทางเทคนิค กลายเป็นผู้กำหนดแบบแทนองค์กรโดยไม่รู้ตัว" },
+			},
+			{
+				name: { en: "Governance handover", th: "ชุดส่งต่อการกำกับระบบ" },
+				form: { en: "A final handover of design logic, open risks, decision rules, ownership, and the review practices the internal team must continue.", th: "ชุดส่งต่อที่สรุปเหตุผลของแบบ ความเสี่ยงที่ยังเปิดอยู่ กติกาการตัดสินใจ เจ้าของความรับผิดชอบ และวิธีทบทวนที่ทีมต้องทำต่อ" },
+				use: { en: "Use it as the internal operating reference after SE Ocean exits.", th: "ใช้เป็นหลักอ้างอิงของทีมภายในหลัง SE Ocean ปิดงาน" },
+				value: { en: "It reduces dependency on SE Ocean and keeps future decisions connected to the system's intent.", th: "ช่วยลดการพึ่ง SE Ocean และทำให้การตัดสินใจในอนาคตยังเชื่อมกับเจตนาของระบบ" },
+			},
+		],
 		boundaries: {
 			en: ["SE Ocean is not the technical delivery owner", "Leadership responsibility stays with the client", "Change requests are explicit new decisions"],
-			th: ["SE Ocean ไม่ใช่ technical delivery owner", "Leadership responsibility ยังอยู่กับลูกค้า", "Change request ต้องถูกมองเป็นการตัดสินใจใหม่อย่างชัดเจน"],
+			th: ["SE Ocean ไม่ใช่ผู้รับผิดชอบการส่งมอบทางเทคนิค", "ความรับผิดชอบของผู้นำยังอยู่กับลูกค้า", "คำขอเปลี่ยนงานต้องถูกพิจารณาเป็นการตัดสินใจใหม่อย่างชัดเจน"],
 		},
 		stoppingPoint: {
 			en: "Stop when the implementation is accepted, the change logic is understood internally, and the client can govern future decisions without SE Ocean.",
-			th: "หยุดเมื่อ implementation ผ่านการตรวจรับ logic ของการเปลี่ยนแปลงถูกถือภายใน และลูกค้ากำกับการตัดสินใจถัดไปได้โดยไม่ต้องพึ่ง SE Ocean",
+			th: "หยุดเมื่องานผ่านการตรวจรับ ทีมภายในเข้าใจเหตุผลของการเปลี่ยนแปลง และลูกค้ากำกับการตัดสินใจถัดไปได้โดยไม่ต้องพึ่ง SE Ocean",
 		},
 		nextDecision: {
 			en: "Close, transfer capability, or use bounded advisory only when new consequential decisions emerge.",
-			th: "ปิดงาน ส่งมอบ capability หรือใช้ advisory แบบมีขอบเขตเมื่อเกิด consequential decision ใหม่เท่านั้น",
+			th: "ปิดงาน ส่งต่อความสามารถให้ทีม หรือใช้ที่ปรึกษาแบบมีขอบเขตเมื่อเกิดการตัดสินใจสำคัญเรื่องใหม่เท่านั้น",
 		},
 	},
 	{
 		slug: "strategic-decisions",
 		level: "A",
 		kind: "advisory",
-		name: { en: "Strategic Decision Advisory", th: "Strategic Decision Advisory" },
+		name: { en: "Strategic Decision Advisory", th: "ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์" },
 		thaiName: "ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์",
 		short: {
 			en: "Bounded senior judgment for a defined consequential decision.",
-			th: "Senior judgment แบบมีขอบเขตสำหรับ consequential decision ที่นิยามได้ชัด",
+			th: "ดุลยพินิจอิสระแบบมีขอบเขต สำหรับการตัดสินใจสำคัญที่นิยามได้ชัด",
 		},
 		headline: {
 			en: "Use external judgment without surrendering leadership authority.",
-			th: "ใช้ external judgment โดยไม่ยก leadership authority ออกไป",
+			th: "ใช้มุมมองภายนอกช่วยคิด โดยไม่ยกอำนาจของผู้นำออกไป",
 		},
 		lede: {
 			en: "Strategic Decision Advisory supports a defined decision domain or recurring period of complexity. It is not coaching, reassurance, or unlimited access.",
-			th: "Strategic Decision Advisory รองรับ decision domain ที่ชัดหรือช่วงความซับซ้อนที่เกิดซ้ำ ไม่ใช่ coaching, reassurance หรือ unlimited access",
+			th: "งานนี้ช่วยผู้นำถือการตัดสินใจสำคัญหนึ่งเรื่องหรือชุดการตัดสินใจที่ต่อเนื่อง ไม่ใช่การโค้ช การรับรองว่าคิดถูก หรือสิทธิ์ขอคำปรึกษาได้ไม่จำกัด",
 		},
 		decisionState: {
 			en: "The decision is already defined and leaders need independent challenge, trade-off analysis, and bounded continuity.",
-			th: "การตัดสินใจถูกนิยามแล้ว และผู้นำต้องการ independent challenge, trade-off analysis และ continuity แบบมีขอบเขต",
+			th: "การตัดสินใจถูกนิยามแล้ว และผู้นำต้องการมุมมองอิสระมาท้าทายสมมติฐาน วิเคราะห์ผลที่ต้องแลก และติดตามอย่างมีขอบเขต",
 		},
 		feltSituation: {
 			en: "The decision remains mine, but I should not have to hold every layer of the complexity alone.",
@@ -364,36 +469,60 @@ export const servicePathway: ServicePathwayItem[] = [
 			en: "Bounded external judgment around a defined consequential decision, with trade-offs, risks, decision records, review cadence, and an explicit exit point.",
 			th: "ดุลยพินิจภายนอกแบบมีขอบเขตสำหรับการตัดสินใจสำคัญที่นิยามแล้ว พร้อมทางเลือกที่ต้องแลก ความเสี่ยง บันทึกการตัดสินใจ รอบทบทวน และจุดจบที่ชัด",
 		},
-		duration: { en: "Project advisory or 3-month minimum when continuity is required", th: "Project advisory หรือขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity" },
-		price: { en: "USD 3,000–6,000 per month", th: "THB 100,000–200,000 ต่อเดือน" },
+		duration: { en: "Project advisory or 3-month minimum when continuity is required", th: "งานที่ปรึกษาเป็นโครงการ หรือขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องติดตามต่อเนื่อง" },
+		price: { en: "USD 3,000–6,000 per month", th: "100,000–200,000 บาทต่อเดือน" },
 		participants: { en: "Decision owner and only the people necessary to hold the defined decision", th: "ผู้ถือการตัดสินใจและผู้เกี่ยวข้องเท่าที่จำเป็นต่อการตัดสินใจนั้น" },
+		clientOutcome: {
+			en: "You retain the final decision, but no longer have to hold its assumptions, trade-offs, risks, and follow-through alone or only in your head.",
+			th: "เมื่อจบแต่ละรอบ คุณยังเป็นผู้ตัดสินใจสุดท้าย แต่ไม่ต้องถือสมมติฐาน ผลที่ต้องแลก ความเสี่ยง และสิ่งที่ต้องติดตามทั้งหมดไว้คนเดียวหรือไว้เพียงในความคิด",
+		},
 		for: {
 			en: ["A defined high-consequence decision", "Executive trade-offs crossing strategy, operations, people, or technology", "A bounded need for recurring external judgment"],
-			th: ["High-consequence decision ที่นิยามได้ชัด", "Executive trade-off ที่ข้ามกลยุทธ์ งาน คน หรือเทคโนโลยี", "ความต้องการ external judgment แบบเกิดซ้ำและมีขอบเขต"],
+			th: ["การตัดสินใจที่มีผลสูงและนิยามได้ชัด", "ผลที่ผู้บริหารต้องเลือกระหว่างกลยุทธ์ งาน คน หรือเทคโนโลยี", "ความต้องการมุมมองภายนอกที่เกิดซ้ำและมีขอบเขต"],
 		},
 		notFor: {
 			en: ["Vague founder support", "Unlimited access or outsourced decision authority", "A problem that still requires evidence-led diagnosis"],
-			th: ["Founder support แบบคลุมเครือ", "Unlimited access หรือการยก decision authority ออกไป", "ปัญหาที่ยังต้องใช้ evidence-led diagnosis"],
+			th: ["การช่วยผู้ก่อตั้งแบบไม่มีขอบเขต", "การเข้าถึงที่ไม่จำกัดหรือการยกอำนาจตัดสินใจออกไป", "ปัญหาที่ยังต้องตรวจระบบและหลักฐานก่อน"],
 		},
 		inputs: {
 			en: ["Defined decision domain", "Named decision owner", "Known constraints and trade-offs", "Review cadence and exit point"],
-			th: ["Defined decision domain", "Decision owner ที่มีชื่อ", "ข้อจำกัดและ trade-off ที่รู้แล้ว", "Review cadence และ exit point"],
+			th: ["ขอบเขตการตัดสินใจที่ชัด", "ผู้ถือการตัดสินใจที่มีชื่อ", "ข้อจำกัดและผลที่ต้องแลกซึ่งรู้อยู่แล้ว", "รอบทบทวนและจุดจบของงาน"],
 		},
 		deliverables: {
 			en: ["Decision reviews", "Decision memo with trade-offs and risks", "Priority and boundary tracking", "Bounded asynchronous advisory when agreed"],
-			th: ["Decision reviews", "Decision memo พร้อม trade-off และความเสี่ยง", "การติดตาม priority และ boundary", "คำปรึกษา async ภายใต้ขอบเขตที่ตกลงกัน"],
+			th: ["การทบทวนการตัดสินใจ", "บันทึกการตัดสินใจพร้อมผลที่ต้องแลกและความเสี่ยง", "การติดตามลำดับความสำคัญและขอบเขต", "คำปรึกษาระหว่างรอบภายใต้ขอบเขตที่ตกลงกัน"],
 		},
+		outputs: [
+			{
+				name: { en: "Decision memo", th: "บันทึกประกอบการตัดสินใจ" },
+				form: { en: "A concise record of the decision, assumptions, options, trade-offs, risks, unresolved questions, and recommended next move.", th: "เอกสารสั้นที่สรุปเรื่องที่ต้องตัดสินใจ สมมติฐาน ทางเลือก ผลที่ต้องแลก ความเสี่ยง คำถามที่ยังเปิดอยู่ และก้าวถัดไปที่แนะนำ" },
+				use: { en: "Use it before approval, after a difficult discussion, or when explaining the decision and its conditions to other leaders.", th: "ใช้ก่อนอนุมัติ หลังการหารือที่ซับซ้อน หรือเมื่อต้องอธิบายเหตุผลและเงื่อนไขของการตัดสินใจให้ผู้นำคนอื่นเข้าใจ" },
+				value: { en: "It makes the reasoning inspectable and prevents the decision from being remembered only as a conclusion.", th: "ช่วยให้ตรวจสอบเหตุผลย้อนหลังได้ และไม่ปล่อยให้คนจำเหลือเพียงคำตอบสุดท้ายโดยไม่รู้เงื่อนไข" },
+			},
+			{
+				name: { en: "Decision and risk tracker", th: "รายการติดตามการตัดสินใจและความเสี่ยง" },
+				form: { en: "A bounded record of open decisions, owners, dependencies, warning signals, and review dates.", th: "รายการที่มีขอบเขตชัดของการตัดสินใจที่ยังเปิด เจ้าของเรื่อง สิ่งที่พึ่งพากัน สัญญาณเตือน และวันที่ต้องทบทวน" },
+				use: { en: "Use it to keep consequential choices from disappearing into meetings or being reopened without new evidence.", th: "ใช้ป้องกันไม่ให้เรื่องสำคัญหายไปในที่ประชุม หรือถูกเปิดตัดสินใจใหม่โดยไม่มีหลักฐานเพิ่ม" },
+				value: { en: "It creates continuity without giving an external adviser ownership of the decision.", th: "ช่วยรักษาความต่อเนื่อง โดยไม่ยกความเป็นเจ้าของการตัดสินใจให้ที่ปรึกษาภายนอก" },
+			},
+			{
+				name: { en: "Bounded review cadence", th: "รอบทบทวนที่มีขอบเขต" },
+				form: { en: "Agreed review sessions and asynchronous questions limited to the defined decision domain and period.", th: "รอบทบทวนและคำถามระหว่างรอบที่ตกลงไว้ เฉพาะขอบเขตการตัดสินใจและช่วงเวลาที่กำหนด" },
+				use: { en: "Use it when the decision evolves over time and new evidence or consequences need independent challenge.", th: "ใช้เมื่อการตัดสินใจเปลี่ยนตามเวลา และมีหลักฐานหรือผลกระทบใหม่ที่ควรถูกท้าทายด้วยมุมมองอิสระ" },
+				value: { en: "It gives the leader continuity of judgment without creating unlimited access or permanent dependency.", th: "ช่วยให้ผู้นำมีคู่คิดที่ต่อเนื่อง โดยไม่กลายเป็นการเข้าถึงไม่จำกัดหรือการพึ่งพาถาวร" },
+			},
+		],
 		boundaries: {
 			en: ["The client owns the final decision", "The relationship is reviewed every 90 days", "Continuation must improve internal judgment rather than dependency"],
-			th: ["ลูกค้าถือ final decision", "ทบทวนความจำเป็นของความสัมพันธ์ทุก 90 วัน", "Continuation ต้องเพิ่ม internal judgment ไม่ใช่ dependency"],
+			th: ["ลูกค้าถือการตัดสินใจสุดท้าย", "ทบทวนความจำเป็นของความสัมพันธ์ทุก 90 วัน", "การทำงานต่อเนื่องต้องเพิ่มดุลยพินิจภายใน ไม่ใช่สร้างการพึ่งพา"],
 		},
 		stoppingPoint: {
 			en: "Stop when the decision domain closes, internal judgment is sufficient, or continuation no longer creates additional decision value.",
-			th: "หยุดเมื่อ decision domain ปิด internal judgment เพียงพอ หรือ continuation ไม่สร้าง decision value เพิ่ม",
+			th: "หยุดเมื่อเรื่องที่ต้องตัดสินใจปิดแล้ว องค์กรตัดสินใจต่อเองได้เพียงพอ หรือการทำงานต่อไม่เพิ่มคุณภาพการตัดสินใจ",
 		},
 		nextDecision: {
 			en: "Close, renew for a newly defined decision domain, or move to diagnostic or architecture only when the work itself requires it.",
-			th: "ปิด ต่ออายุด้วย decision domain ใหม่ หรือเข้าสู่ diagnostic/architecture เมื่อเนื้องานเรียกร้องเท่านั้น",
+			th: "ปิดงาน ต่ออายุด้วยขอบเขตการตัดสินใจใหม่ หรือเข้าสู่งานตรวจและออกแบบระบบเมื่อเนื้องานเรียกร้องเท่านั้น",
 		},
 	},
 ];

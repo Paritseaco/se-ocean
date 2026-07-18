@@ -4,6 +4,7 @@ import { BoundaryNote, Card, PageHero, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
 import type { PracticeLang } from "../data/practices";
 import { localizeDisplayPrice } from "../lib/display-pricing";
+import { servicePathway } from "../data/service-pathway";
 
 interface Props { lang?: PracticeLang }
 
@@ -12,10 +13,10 @@ const th = lang === "th";
 const prefix = th ? "/th" : "";
 const terms = th
 	? [
-		["Pricing visibility", "บางงานมี starting price หรือ fixed fee ได้ แต่หลายงานต้องเป็น proposal-only เพราะ scope ขึ้นกับ decision state, บริบท และความเสี่ยงขององค์กร"],
-		["Scope", "งานถัดไปเป็น scope แยก ไม่ใช่ extension อัตโนมัติของงานก่อนหน้า"],
-		["Stopping point", "การหยุดหลัง engagement เดียวถือเป็นผลลัพธ์ที่ดีได้ หากการตัดสินใจชัดพอแล้ว"],
-		["Proposal", "proposal จะเกิดเมื่อมีบริบทพอจะรับผิดชอบต่อขอบเขต ไม่ใช่หลังการส่งฟอร์มโดยอัตโนมัติ"],
+		["การแสดงราคา", "บางงานกำหนดราคาเริ่มต้นหรือราคาคงที่ได้ ส่วนงานที่ขอบเขตขึ้นกับสถานการณ์ ความเสี่ยง และจำนวนระบบที่เกี่ยวข้อง จะเสนอราคาหลังเห็นบริบทเพียงพอ"],
+		["ขอบเขตงาน", "งานถัดไปเป็นงานคนละขอบเขต ไม่ใช่ส่วนต่อที่เกิดขึ้นอัตโนมัติจากงานก่อนหน้า"],
+		["จุดจบของงาน", "การหยุดหลังงานหนึ่งระดับถือเป็นผลลัพธ์ที่ดีได้ หากองค์กรตัดสินใจต่อได้ชัดพอแล้ว"],
+		["ข้อเสนอการว่าจ้าง", "SE Ocean จะส่งข้อเสนอเมื่อมีบริบทพอกำหนดขอบเขตอย่างรับผิดชอบ ไม่ได้ส่งโดยอัตโนมัติหลังได้รับแบบฟอร์ม"],
 	]
 	: [
 		["Pricing visibility", "Some work can use a starting price or fixed fee. Other work remains proposal-only because scope depends on decision state, context, and organizational risk."],
@@ -23,23 +24,14 @@ const terms = th
 		["Stopping point", "Stopping after one engagement can be a successful outcome when the decision is clear enough."],
 		["Proposal", "A proposal appears only when there is enough context to define responsible scope. It is not automatic after form submission."],
 	];
-const priceArchitecture = th
-	? [
-		["Decision Risk Self-Assessment", "ฟรี", "แบบประเมิน 10 ข้อเพื่อเห็น risk pattern เบื้องต้น ไม่ใช่ diagnosis"],
-		["Problem First Read", "THB 25,000", "pre-read, session 90 นาที และ Problem First Read Note 3–5 หน้า ภายใน 3 วันทำการ สำหรับปัญหาจริงหนึ่งเรื่อง"],
-		["System Diagnostic", "THB 75,000–150,000 หรือ THB 175,000–350,000", "Focused Diagnostic 5–7 วันทำการ หรือ Cross-System Diagnostic 2–4 สัปดาห์ เพื่อสร้าง problem definition ที่มีหลักฐานรองรับ"],
-		["System Architecture", "THB 350,000–875,000", "ออกแบบ decision rights, roles, workflow, information ownership และ implementation requirements เฉพาะสิ่งที่หลักฐานยืนยันว่าควรเปลี่ยน"],
-		["Implementation Stewardship", "ขั้นต่ำ THB 175,000 หรือ 15-20% ของ build budget", "เข้าร่วม checkpoint เพื่อรักษา architecture และ decision logic ระหว่าง implementation"],
-		["Strategic Decision Advisory", "THB 100,000–200,000 / เดือน", "ทางคู่ขนานสำหรับ consequential decision ที่ชัด ไม่ใช่ coaching หรือ unlimited access; ใช้ขั้นต่ำ 3 เดือนเมื่อ continuity จำเป็น"],
-	]
-	: [
-		["Decision Risk Self-Assessment", "Free", "10-question assessment to reveal an initial risk pattern. It is not a diagnosis."],
-		["Problem First Read", "USD 750", "Pre-read, one 90-minute session, and a 3–5 page Problem First Read Note within three business days for one real problem."],
-		["System Diagnostic", "USD 2,500–5,000 or USD 5,000–10,000", "A 5–7 day Focused Diagnostic or 2–4 week Cross-System Diagnostic producing an evidence-backed problem definition."],
-		["System Architecture", "USD 10,000–25,000", "Decision rights, roles, workflow, information ownership, and implementation requirements for only the change supported by evidence."],
-		["Implementation Stewardship", "USD 5,000 minimum or 15-20% of build budget", "Decision checkpoints that protect architecture and decision logic during implementation."],
-		["Strategic Decision Advisory", "USD 3,000–6,000 / month", "A parallel path for a defined consequential decision, not coaching or unlimited access; three-month minimum when continuity is necessary."],
-	];
+const priceArchitecture = [
+	[
+		th ? "ประเมินความเสี่ยงของการตัดสินใจด้วยตนเอง" : "Decision Risk Self-Assessment",
+		th ? "ฟรี" : "Free",
+		th ? "แบบประเมิน 10 ข้อเพื่อเห็นรูปแบบความเสี่ยงเบื้องต้น ไม่ใช่การวินิจฉัย" : "10-question assessment to reveal an initial risk pattern. It is not a diagnosis.",
+	],
+	...servicePathway.map((service) => [service.name[lang], service.price[lang], service.clientOutcome[lang]]),
+];
 const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) => [
 	layer,
 	localizeDisplayPrice(price, lang),
@@ -49,14 +41,14 @@ const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) =>
 
 <Base
 	lang={lang}
-	title={th ? "Commercial Terms" : "Commercial Terms"}
-	description={th ? "ขอบเขตเชิงพาณิชย์ของ SE Ocean: pricing visibility, scope, proposal, stopping points และสิ่งที่ไม่ควรคาดหวัง" : "SE Ocean commercial boundaries: pricing visibility, scope, proposal logic, stopping points, and expectations."}
+	title={th ? "เงื่อนไขการว่าจ้าง" : "Commercial Terms"}
+	description={th ? "ราคา ขอบเขต ข้อเสนอการว่าจ้าง จุดจบของงาน และสิ่งที่ลูกค้าจะได้รับจากงานแต่ละระดับของ SE Ocean" : "SE Ocean commercial boundaries: pricing visibility, scope, proposal logic, stopping points, and expectations."}
 >
 	<PageHero
-		eyebrow={th ? "Commercial clarity" : "Commercial clarity"}
-		title={th ? "ขอบเขตเชิงพาณิชย์ต้องชัด ก่อนมี commitment" : "Commercial boundaries should be clear before commitment."}
-		lede={th ? "หน้านี้อธิบายวิธีที่ SE Ocean คิดเรื่องราคา ขอบเขตงาน และจุดหยุด เพื่อป้องกันความคาดหวังผิดทาง และไม่ทำให้เว็บไซต์กลายเป็น sales funnel" : "This page explains how SE Ocean handles pricing, scope, and stopping points so expectations stay clear and the website does not become a sales funnel."}
-		kicker={th ? "การเล่าบริบทไม่ใช่การซื้อบริการ ไม่ใช่การขอ proposal อัตโนมัติ และไม่ใช่คำมั่นว่า SE Ocean จะรับงาน" : "Sharing context is not buying a service, an automatic proposal request, or a promise that SE Ocean will accept the work."}
+		eyebrow={th ? "ความชัดเจนก่อนว่าจ้าง" : "Commercial clarity"}
+		title={th ? "ก่อนตัดสินใจ คุณควรรู้ราคา ขอบเขต สิ่งที่จะได้รับ และจุดที่งานจบ" : "Commercial boundaries should be clear before commitment."}
+		lede={th ? "หน้านี้อธิบายว่างานแต่ละระดับมีราคาเท่าไร จบด้วยอะไร และเปิดงานถัดไปเมื่อใด เพื่อไม่ให้ความซับซ้อนกลายเป็นความคาดหวังที่คลุมเครือ" : "This page explains how SE Ocean handles pricing, scope, and stopping points so expectations stay clear and the website does not become a sales funnel."}
+		kicker={th ? "การเล่าบริบทไม่ใช่การซื้อบริการ ไม่ใช่คำขอข้อเสนออัตโนมัติ และไม่ใช่คำมั่นว่า SE Ocean จะรับงาน" : "Sharing context is not buying a service, an automatic proposal request, or a promise that SE Ocean will accept the work."}
 		tone="dark"
 		showField
 	/>
@@ -67,7 +59,7 @@ const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) =>
 				title={th ? "สิ่งที่การส่งบริบทไม่ใช่" : "What sharing context is not"}
 				items={[
 					th ? "ไม่ใช่การซื้อบริการ" : "It is not buying a service.",
-					th ? "ไม่ใช่การขอ proposal อัตโนมัติ" : "It is not an automatic proposal request.",
+					th ? "ไม่ใช่การขอข้อเสนอการว่าจ้างโดยอัตโนมัติ" : "It is not an automatic proposal request.",
 					th ? "ไม่ใช่คำมั่นว่า SE Ocean จะรับงาน" : "It is not a promise that SE Ocean will accept the work.",
 				]}
 			/>
@@ -77,8 +69,8 @@ const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) =>
 	<section class="terms-list section">
 		<div class="container">
 			<SectionHeader
-				eyebrow={th ? "Commercial rules" : "Commercial rules"}
-				title={th ? "กติกาที่ช่วยให้การร่วมงานไม่สร้าง dependency หรือ upsell แฝง" : "Rules that prevent dependency and hidden upsell."}
+				eyebrow={th ? "กติกาการว่าจ้าง" : "Commercial rules"}
+				title={th ? "งานถัดไปต้องมีเหตุผลของมันเอง ไม่เกิดจากการขายต่อโดยอัตโนมัติ" : "Rules that prevent dependency and hidden upsell."}
 			/>
 			<div class="terms-card-grid">
 				{terms.map(([title, body]) => <Card title={title} body={body} tone="commercial" />)}
@@ -89,7 +81,7 @@ const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) =>
 	<section class="price-architecture section">
 		<div class="container">
 			<SectionHeader
-				eyebrow={th ? "Price architecture" : "Price architecture"}
+				eyebrow={th ? "โครงสร้างราคาและสิ่งที่จะได้รับ" : "Price architecture"}
 				title={th ? "ราคาควรช่วยให้รู้ว่าจะเริ่มตรงไหน ไม่ใช่บังคับให้ซื้อแพ็กเกจใหญ่" : "Pricing should help the buyer choose a responsible starting point."}
 				lede={th ? "ตัวเลขด้านล่างเป็นสัญญาณงบประมาณสำหรับการประเมินเบื้องต้น งานที่มีความเสี่ยงสูง หลายทีม หรือขอบเขตยังไม่ชัดจะเสนอราคาเมื่อมีบริบทพอ" : "These numbers are budget signals for initial evaluation. High-risk, multi-team, or unclear scopes are priced only after enough context exists."}
 			/>
@@ -113,15 +105,15 @@ const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) =>
 	<section class="terms-boundary section">
 		<div class="container split">
 			<SectionHeader
-				eyebrow={th ? "When SE Ocean should decline" : "When SE Ocean should decline"}
-				title={th ? "การปฏิเสธงานบางครั้งคือ professional judgment" : "Declining work can be professional judgment."}
-				lede={th ? "SE Ocean ควร redirect หรือ decline เมื่อคำขอเป็น implementation delivery, HR investigation, legal advice, therapy, crisis command, commodity execution หรือความมั่นใจแบบไม่ตรวจบริบท" : "SE Ocean should redirect or decline requests for implementation delivery, HR investigation, legal advice, therapy, crisis command, commodity execution, or reassurance without context."}
+				eyebrow={th ? "เมื่อ SE Ocean ควรปฏิเสธหรือส่งต่อ" : "When SE Ocean should decline"}
+				title={th ? "การไม่รับงานบางประเภทเป็นส่วนหนึ่งของความรับผิดชอบ" : "Declining work can be professional judgment."}
+				lede={th ? "SE Ocean ควรส่งต่อหรือปฏิเสธเมื่อคำขอเป็นการรับสร้างระบบแทน สอบสวนด้านบุคคล ให้คำแนะนำกฎหมาย บำบัดทางจิตใจ บัญชาการภาวะวิกฤต รับงานปฏิบัติการทั่วไป หรือขอเพียงคำยืนยันโดยไม่เปิดบริบทให้ตรวจ" : "SE Ocean should redirect or decline requests for implementation delivery, HR investigation, legal advice, therapy, crisis command, commodity execution, or reassurance without context."}
 			/>
 			<BoundaryNote
 				title={th ? "สิ่งที่ยังคงเป็นความรับผิดชอบของลูกค้า" : "What remains the client's responsibility"}
 				items={[
 					th ? "อำนาจตัดสินใจระดับบริหาร" : "Executive decision authority.",
-					th ? "การอนุมัติ scope และ commercial terms" : "Approval of scope and commercial terms.",
+					th ? "การอนุมัติขอบเขตและเงื่อนไขการว่าจ้าง" : "Approval of scope and commercial terms.",
 					th ? "เจ้าของภายในสำหรับการเปลี่ยนแปลง" : "Internal ownership of change.",
 				]}
 				tone="commercial"
@@ -133,7 +125,7 @@ const displayPriceArchitecture = priceArchitecture.map(([layer, price, body]) =>
 		<div class="container">
 			<NextDecision
 				title={th ? "ถ้าขอบเขตนี้รับได้" : "If these boundaries are acceptable"}
-				body={th ? "เล่าบริบทเท่าที่จำเป็นเพื่อประเมิน fit, decision state และจุดเริ่มต้นที่รับผิดชอบ" : "Share the context needed to assess fit, decision state, and the responsible starting point."}
+				body={th ? "เล่าบริบทเท่าที่จำเป็น เพื่อประเมินความเหมาะสม สถานะการตัดสินใจ และจุดเริ่มต้นที่รับผิดชอบ" : "Share the context needed to assess fit, decision state, and the responsible starting point."}
 				primaryLabel={th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}
 				primaryHref={`${prefix}/apply?interest=problem-first-read`}
 				secondaryLabel="FAQ"

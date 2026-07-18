@@ -46,12 +46,12 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 						{(() => { const override = serviceOverrides[service.slug]; return <>
 						<header class="commission-list__identity">
 							<span>{service.level}</span>
-							<div><small>{override?.eyebrow || service.name[lang]}</small><h3>{override?.title || (th ? service.thaiName : service.short[lang])}</h3></div>
+							<div><small>{th ? service.name.en : (override?.eyebrow || service.name.en)}</small><h3>{th ? service.name.th : (override?.title || service.short.en)}</h3></div>
 							<b>{th ? "ดูขอบเขตงาน" : "View the commission"}<i aria-hidden="true">↗</i></b>
 						</header>
 						<div class="commission-list__body">
 							<div class="commission-list__situation"><small>{th ? "เริ่มที่นี่ เมื่อคุณกำลังคิดว่า" : "Begin here when you are thinking"}</small><blockquote>“{override?.note || service.feltSituation[lang]}”</blockquote></div>
-							<div class="commission-list__contract"><small>{th ? "สิ่งที่ว่าจ้างและได้รับ" : "What you commission and receive"}</small><p>{override?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
+							<div class="commission-list__contract"><small>{th ? "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ" : "What you can carry forward"}</small><p>{service.clientOutcome[lang]}</p><div class="commission-list__output"><span>{th ? "ชิ้นงานหลัก" : "Primary output"}</span><strong>{service.outputs[0].name[lang]}</strong><small>{service.outputs[0].use[lang]}</small></div><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
 						</div>
 						</> })()}
 					</a>
@@ -104,6 +104,10 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 	.commission-list__situation blockquote { max-width: 34ch; margin: .9rem 0 0; color: var(--ink-1); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55; }
 	.commission-list__contract { border-left: 1px solid var(--line); }
 	.commission-list__contract > p { max-width: 58ch; margin-top: .9rem; color: var(--ink-1); font-size: .98rem; line-height: 1.75; }
+	.commission-list__output { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .2rem 1rem; margin-top: 1.2rem; padding: .85rem 1rem; border-left: 2px solid var(--accent-amber); background: var(--paper-2); }
+	.commission-list__output > span { grid-row: span 2; color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; }
+	.commission-list__output strong { color: var(--ink-1); font-size: .9rem; font-weight: 600; }
+	.commission-list__output small { color: var(--ink-2); font-family: inherit; font-size: .78rem; line-height: 1.55; text-transform: none; }
 	.commission-list__contract dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
 	.commission-list__contract dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; }
 	.commission-list__contract dd { margin: .35rem 0 0; color: var(--ink-2); font-size: .82rem; line-height: 1.5; }
@@ -120,5 +124,5 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 	.stop-logic__grid > div:last-child > p { color: var(--ink-2); }
 	.stop-logic .btn { margin-top: 1.5rem; }
 	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .section-head__guide { padding-left: 0; } .commission-list__body { grid-template-columns: 1fr; } .commission-list__contract { border-top: 1px solid var(--line); border-left: 0; } }
-	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-list__identity { grid-template-columns: 2rem minmax(0, 1fr); padding: 1rem; } .commission-list__identity b { grid-column: 2; justify-self: start; } .commission-list__situation, .commission-list__contract { padding: 1.25rem 1rem; } .commission-list__contract dl { grid-template-columns: 1fr; } }
+	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-list__identity { grid-template-columns: 2rem minmax(0, 1fr); padding: 1rem; } .commission-list__identity b { grid-column: 2; justify-self: start; } .commission-list__situation, .commission-list__contract { padding: 1.25rem 1rem; } .commission-list__contract dl { grid-template-columns: 1fr; } .commission-list__output { grid-template-columns: 1fr; } .commission-list__output > span { grid-row: auto; } }
 </style>

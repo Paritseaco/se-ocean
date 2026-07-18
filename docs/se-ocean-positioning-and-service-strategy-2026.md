@@ -319,6 +319,29 @@ Every service page must answer two different questions in order:
 | Implementation Stewardship | “กลัวว่าแบบที่อนุมัติจะถูกเปลี่ยนทีละนิดจนไม่เหลือเจตนาเดิม” | Independent design authority during delivery | Reviews, change control, acceptance decisions, and a handover that preserve design intent |
 | Strategic Decision Advisory | “การตัดสินใจเป็นของฉัน แต่ไม่ควรต้องถือความซับซ้อนทั้งหมดคนเดียว” | Bounded external judgment around a defined consequential decision | Clear trade-offs, risks, decision records, and an explicit exit or review point |
 
+### 7.1.1 Output usability standard
+
+A deliverable name is not a sufficient public explanation. Every client-facing output must answer four questions:
+
+1. **ชื่อชิ้นงานในภาษาลูกค้า** — ลูกค้าจะได้รับเอกสาร แบบ บันทึก หรือชุดข้อมูลอะไร;
+2. **มันคืออะไร** — ภายในมีอะไร และแยกจากคำแนะนำทั่วไปอย่างไร;
+3. **ใช้ต่ออย่างไร** — ใครควรเปิดใช้ ในการประชุม การมอบหมาย การจ้างผู้เชี่ยวชาญ หรือการตรวจรับช่วงใด;
+4. **ช่วยอะไร** — ทำให้ตัดสินใจได้ดีขึ้น ลดการเดา ลดความเสี่ยง หรือทำให้งานเดินต่ออย่างไร.
+
+Thai pages use Thai client-facing names first. English service and method names may appear as secondary reference labels, not as the primary explanation. Terms such as map, diagnostic, architecture, brief, register, acceptance criteria, implementation, stewardship, and decision log must never stand alone on a Thai page without explaining their practical use.
+
+The EmDash `pages` record for each canonical service route may override this copy without changing the component. Use `content_blocks` key `outputs` for the section eyebrow/title/client outcome, and `output:1`, `output:2`, `output:3` for each output. Within an output block, `title` is the output name, `body` explains what it is, `note` explains how to use it, and `principle` explains what it changes. Missing fields fall back to the approved service registry so an incomplete edit cannot blank the whole section.
+
+The public output contract is:
+
+| Service | What the client can carry forward | How it is used |
+| --- | --- | --- |
+| อ่านปัญหาก่อนตัดสินใจ | บันทึกอ่านปัญหา, รายการหลักฐานที่ควรตรวจต่อ, ข้อเสนอสำหรับการตัดสินใจถัดไป | Align the decision owner, investigate only what matters, and choose stop, internal action, referral, or deeper work without automatic upsell |
+| ตรวจระบบเพื่อระบุตำแหน่งของปัญหา | แผนภาพระบบที่เกิดขึ้นจริง, นิยามปัญหาที่มีหลักฐานรองรับ, ขอบเขตการเปลี่ยนแปลงและข้อสรุปสำหรับลงมือ | Create one inspectable explanation across teams and brief internal or specialist work without changing beyond the evidence |
+| ออกแบบระบบที่ต้องเปลี่ยน | แบบระบบการทำงานเป้าหมาย, ข้อกำหนดและลำดับการนำไปใช้, เกณฑ์ตรวจรับและโจทย์สำหรับผู้เชี่ยวชาญ | Let leaders, internal owners, and builders implement without inventing decision logic or acceptance rules during delivery |
+| กำกับการนำแบบไปใช้จริง | บันทึกการตัดสินใจและการเปลี่ยนแปลง, ผลทบทวนแบบและการตรวจรับ, ชุดส่งต่อการกำกับระบบ | Make consequential changes explicit, accept work against agreed intent, and let the internal team govern after SE Ocean exits |
+| ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์ | บันทึกประกอบการตัดสินใจ, รายการติดตามการตัดสินใจและความเสี่ยง, รอบทบทวนที่มีขอบเขต | Preserve assumptions, trade-offs, ownership, and continuity while final authority remains with the leader |
+
 ### 7.2 Problem First Read — อ่านปัญหาก่อนตัดสินใจ
 
 Paid standalone entry for one real problem or consequential decision.
