@@ -524,7 +524,7 @@
 						{"key": "trust", "eyebrow": "จากเรื่องที่ยังพูดไม่ออก สู่การตัดสินใจที่ถือได้", "title": "วิธีทำงานของเราต้องช่วยให้คุณเห็นทางออกชัดขึ้น โดยยังเป็นเจ้าของการตัดสินใจ", "items": [{"title": "เริ่มจากความจริงที่พูดออกมาได้", "body": "ไม่ต้องมีชื่อปัญหาหรือ brief ที่สมบูรณ์ เราเริ่มจากสิ่งที่กำลังเกิดขึ้นและสิ่งที่คุณสังเกตเห็น"}, {"title": "จัดความไม่รู้ โดยไม่รีบกลบมัน", "body": "แยกสิ่งที่เห็น หลักฐาน สมมติฐาน และช่องว่าง เพื่อไม่ให้คำอธิบายที่ฟังดีถูกใช้แทนความจริง"}, {"title": "มองทั้งระบบและมนุษย์ในนั้น", "body": "ตามงาน อำนาจ ข้อมูล ข้อยกเว้น และภาระที่คนกำลังแบก โดยไม่ลดปัญหาให้เหลือเพียงคนหรือขั้นตอนเดียว"}, {"title": "สร้างทางเลือกที่รับผิดชอบ", "body": "หาสิ่งที่เปลี่ยนได้และควรเปลี่ยน พร้อมปกป้องสิ่งที่ไม่ควรถูกรบกวนหรือเพิ่มภาระเกินจำเป็น"}, {"title": "คืนการตัดสินใจที่ชัดขึ้นให้คุณ", "body": "เราบอกสิ่งที่รู้ สิ่งที่ยังไม่รู้ ผลของแต่ละทางเลือก และจุดที่งานควรหยุด โดยไม่ตัดสินใจแทน"}]},
 						{"key": "discipline", "eyebrow": "วิธีอ่านปัญหา", "title": "ความลึกอยู่ที่การไม่ทำให้สิ่งคนละชนิดปนกัน", "items": [{"title": "สิ่งที่สังเกต", "body": "สิ่งที่เกิดขึ้นและตรวจสอบย้อนกลับได้"}, {"title": "หลักฐาน", "body": "สิ่งที่สนับสนุนหรือขัดแย้งกับคำอธิบาย"}, {"title": "สมมติฐาน", "body": "คำอธิบายที่มีเหตุผลแต่ยังต้องตรวจ"}, {"title": "การตีความ", "body": "ความหมายที่อ่านจากหลักฐาน โดยเปิดให้เห็นเหตุผลและระดับความมั่นใจ"}, {"title": "คำแนะนำ", "body": "การตัดสินใจถัดไปที่สมเหตุผลกับระดับความมั่นใจ"}]},
 						{"key": "depth", "eyebrow": "เมื่อพร้อมเริ่มงาน", "title": "หนึ่งแกนงานที่ลึกขึ้นเมื่อหลักฐานต้องการ", "note": "คุณไม่จำเป็นต้องเลือกชื่อบริการเอง เราจะเริ่มจากสถานการณ์จริง แล้วกำหนดขอบเขตที่รับผิดชอบร่วมกัน"},
-						{"key": "authority", "eyebrow": "ความรับผิดชอบที่ไม่ขโมย Agency", "title": "เรารับผิดชอบต่อคุณภาพของการวิเคราะห์และแบบ คุณยังถือการตัดสินใจที่ต้องรับผล", "body": "SE Ocean ช่วยทำให้ปัญหา ทางเลือก หลักฐาน และผลที่ตามมามองเห็นได้ พร้อมรักษาความตรงของแบบเมื่อมีการลงมือจริง แต่จะไม่สวมบทผู้บริหาร ไม่ยัดเยียดคำตอบ และไม่ทำให้องค์กรพึ่งเราเกินจำเป็น", "items": [{"title": "ไม่ทำหน้าที่บริหารแทนองค์กร"}, {"title": "ไม่ใช้การวิเคราะห์เพื่อรับรองคำตอบที่ตัดสินใจไว้แล้ว"}, {"title": "หยุด ส่งต่อ หรือให้ทีมทำต่อเองได้ เมื่อเป็นทางเลือกที่เหมาะกว่า"}]},
+						{"key": "authority", "eyebrow": "ช่วยตัดสินใจ โดยไม่ดึงอำนาจตัดสินใจไปจากคุณ", "title": "เรารับผิดชอบต่อคุณภาพของการวิเคราะห์และแบบ คุณยังถือการตัดสินใจที่ต้องรับผล", "body": "SE Ocean ช่วยทำให้ปัญหา ทางเลือก หลักฐาน และผลที่ตามมามองเห็นได้ พร้อมรักษาความตรงของแบบเมื่อมีการลงมือจริง แต่จะไม่สวมบทผู้บริหาร ไม่ยัดเยียดคำตอบ และไม่ทำให้องค์กรพึ่งเราเกินจำเป็น", "items": [{"title": "ไม่ทำหน้าที่บริหารแทนองค์กร"}, {"title": "ไม่ใช้การวิเคราะห์เพื่อรับรองคำตอบที่ตัดสินใจไว้แล้ว"}, {"title": "หยุด ส่งต่อ หรือให้ทีมทำต่อเองได้ เมื่อเป็นทางเลือกที่เหมาะกว่า"}]},
 						{"key": "invitation", "eyebrow": "ก้าวแรก", "title": "ไม่ต้องรู้ว่าควรซื้อบริการใด", "body": "เริ่มจากสิ่งที่กำลังเกิด สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา เราจะช่วยประเมินว่าควรหยุด จัดการเอง ส่งต่อ หรือเริ่มงานในขอบเขตใด", "cta_label": "เล่าสิ่งที่กำลังเกิดขึ้น", "cta_url": "/th/apply"}
 					]
 				}
@@ -545,7 +545,8 @@
 						{"key":"method","title":"We do not start with the tool. We start with the work people must carry.","items":[{"body":"Read the existing workflow, authority, human load, and decision consequences."},{"body":"Define use cases, non-use cases, and where human review remains necessary."},{"body":"Design role transitions and operating agreements with the people doing the work."},{"body":"Run a small experiment, observe adoption, workarounds, quality, and trust, then decide what deserves to scale."}]},
 						{"key":"kit","title":"Human-Centered Technology Adoption Kit","body":"A paid, reusable framework for teams that want to begin the work themselves instead of hiring us for every step.","items":[{"title":"Role-impact map"},{"title":"Use-case / non-use-case canvas"},{"title":"Human–AI responsibility matrix"},{"title":"Workflow experiment sheet"},{"title":"Review checklist and implementation decision log"}]},
 						{"key":"lab","title":"Applied Adoption Lab","body":"A training and working session built around one real tool and one real workflow. It is not generic AI training and it is not a mandate to use the tool.","items":[{"title":"Bring one live adoption problem"},{"title":"Map roles and workflow"},{"title":"Set human review rules and responsibility boundaries"},{"title":"Leave with a 30-day operating experiment and review criteria"}]},
-						{"key":"boundary","body":"The Kit helps you begin the thinking yourself. The Lab helps a team design and test the change in its real system. If the issue reaches authority, workflow, or operating-model depth, we will say whether Diagnostic or Architecture is the responsible next step."}
+						{"key":"boundary","body":"The Kit helps you begin the thinking yourself. The Lab helps a team design and test the change in its real system. If the issue reaches authority, workflow, or operating-model depth, we will say whether Diagnostic or Architecture is the responsible next step."},
+						{"key":"ai-boundary","title":"Are you adopting AI in one body of work, or changing how the organization operates?","body":"The two are related, but they are not the same size of work and should not become an automatic upsell.","note":"An organization does not need a transformation programme merely because it starts using AI, and one successful use case does not prove enterprise readiness.","items":[{"title":"AI adoption in real work","body":"One tool, use case, workflow, or team","note":"Where should it be used, who remains accountable, what needs human review, and what evidence would justify scale?","principle":"A working agreement, human-AI boundaries, an operating experiment, quality criteria, and a stop-revise-scale decision.","role":"SE Ocean can directly own this work—from the first read and experiment design through bounded workflow architecture."},{"title":"AI-enabled organizational transformation","body":"Connected workflows, functions, and systems that change the enterprise operating model","note":"How must authority, roles, governance, data, capability, technology, and value measurement change together?","principle":"A readiness diagnosis, target operating-system design, transformation sequence, specialist boundaries, acceptance criteria, and continuing value review.","role":"SE Ocean can own the system diagnosis, operating-system architecture, and design stewardship. Data platforms, technical build, security, legal work, and enterprise rollout require accountable client owners or specialist partners."}]}
 					]
 				}
 			},
@@ -559,13 +560,14 @@
 					"canonical_path": "/th/technology-adoption",
 					"language": "th",
 					"visibility": "public",
-					"hero": {"headline": "เครื่องมือใหม่ไม่ได้เปลี่ยนแค่วิธีทำงาน มันเปลี่ยนบทบาท ความรับผิดชอบ และความหมายของการทำงานที่คนคุ้นเคย", "principle": "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ judgment ได้ดีขึ้น"},
+					"hero": {"headline": "เครื่องมือใหม่ไม่ได้เปลี่ยนแค่วิธีทำงาน มันเปลี่ยนบทบาท ความรับผิดชอบ และความหมายของการทำงานที่คนคุ้นเคย", "principle": "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ดุลยพินิจได้ดีขึ้น"},
 					"content_blocks": [
-						{"key":"problem","title":"เมื่อการต่อต้านไม่ใช่ปัญหาของคน","body":"คนอาจไม่ได้ต่อต้านเพราะไม่อยากพัฒนา แต่อาจยังไม่เห็นว่าเครื่องมือนี้เข้ามาอยู่ตรงไหนของงาน ใครยังถือความรับผิดชอบ อะไรต้องตรวจโดยมนุษย์ และบทบาทของเขาจะเปลี่ยนอย่างไร","items":[{"title":"ซื้อเครื่องมือแล้ว แต่ไม่มีใครกำหนดวิธีใช้ในงานจริง"},{"title":"บังคับใช้แล้ว แต่คนสร้างวิธีเลี่ยงหรือใช้แบบเงียบ ๆ"},{"title":"ผู้นำคาดหวัง performance แต่ไม่ได้ออกแบบเวลาเรียนรู้และเกณฑ์คุณภาพ"},{"title":"AI เร่งงานบางส่วน แต่เพิ่มความสับสนเรื่องอำนาจและความรับผิดชอบ"}]},
-						{"key":"method","title":"เราไม่ได้เริ่มจากเครื่องมือ เราเริ่มจากงานที่คนต้องรับผิดชอบ","items":[{"body":"อ่าน workflow, authority, human load และ decision consequence ที่มีอยู่"},{"body":"กำหนด use case, non-use case และจุดที่ต้องมี human review"},{"body":"ออกแบบ role transition และ operating agreement ร่วมกับคนที่ทำงานจริง"},{"body":"ทดลองในขอบเขตเล็ก สังเกต adoption, workaround, quality และ trust แล้วค่อยขยาย"}]},
-						{"key":"kit","title":"Human-Centered Technology Adoption Kit","body":"ชุด template และ framework แบบซื้อครั้งเดียว สำหรับทีมที่ต้องการเริ่มออกแบบเองโดยไม่ต้องจ้างเราในทุกขั้น","items":[{"title":"Role-impact map"},{"title":"Use-case / non-use-case canvas"},{"title":"Human–AI responsibility matrix"},{"title":"Workflow experiment sheet"},{"title":"Review checklist และ implementation decision log"}]},
-						{"key":"lab","title":"Applied Adoption Lab","body":"training + working session ที่นำเครื่องมือจริงและ workflow จริงเข้ามาทำงานร่วมกัน ไม่ใช่คอร์ส AI ทั่วไปและไม่ใช่การสั่งให้ทุกคนใช้เครื่องมือ","items":[{"title":"นำปัญหาการนำไปใช้จริงหนึ่งเรื่องเข้ามา"},{"title":"ทำ role และ workflow mapping"},{"title":"กำหนด human review rules และขอบเขตความรับผิดชอบ"},{"title":"วาง 30-day operating experiment พร้อมเกณฑ์ทบทวน"}]},
-						{"key":"boundary","body":"Kit ช่วยให้คุณเริ่มคิดเองได้ ส่วน Lab ช่วยให้ทีมออกแบบและทดลองกับระบบจริง หากปัญหาลึกถึง authority, workflow หรือ operating model เราจะบอกตรง ๆ ว่าควรต่อด้วย Diagnostic หรือ Architecture หรือไม่"}
+						{"key":"problem","title":"เมื่อการต่อต้านไม่ใช่ปัญหาของคน","body":"คนอาจไม่ได้ต่อต้านเพราะไม่อยากพัฒนา แต่อาจยังไม่เห็นว่าเครื่องมือนี้เข้ามาอยู่ตรงไหนของงาน ใครยังถือความรับผิดชอบ อะไรต้องตรวจโดยมนุษย์ และบทบาทของเขาจะเปลี่ยนอย่างไร","items":[{"title":"ซื้อเครื่องมือแล้ว แต่ไม่มีใครกำหนดวิธีใช้ในงานจริง"},{"title":"บังคับใช้แล้ว แต่คนสร้างวิธีเลี่ยงหรือใช้แบบเงียบ ๆ"},{"title":"ผู้นำคาดหวังผลการทำงานที่ดีขึ้น แต่ไม่ได้ออกแบบเวลาเรียนรู้และเกณฑ์คุณภาพ"},{"title":"AI เร่งงานบางส่วน แต่เพิ่มความสับสนเรื่องอำนาจและความรับผิดชอบ"}]},
+						{"key":"method","title":"เราไม่ได้เริ่มจากเครื่องมือ เราเริ่มจากงานที่คนต้องรับผิดชอบ","items":[{"body":"อ่านขั้นตอนการทำงาน อำนาจ ภาระของคน และผลของการตัดสินใจที่มีอยู่"},{"body":"กำหนดกรณีที่ควรใช้ ไม่ควรใช้ และจุดที่ต้องมีมนุษย์ตรวจทาน"},{"body":"ออกแบบการเปลี่ยนบทบาทและข้อตกลงการทำงานร่วมกับคนที่ทำงานจริง"},{"body":"ทดลองในขอบเขตเล็ก สังเกตการใช้จริง วิธีเลี่ยง คุณภาพ และความไว้วางใจ แล้วค่อยตัดสินใจว่าจะขยายหรือไม่"}]},
+						{"key":"kit","title":"ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้","body":"ไฟล์ทำงานและคู่มือแบบซื้อครั้งเดียว สำหรับทีมที่ต้องการออกแบบและทบทวนการนำเทคโนโลยีไปใช้ด้วยตัวเอง","items":[{"title":"แผนที่ผลกระทบต่อบทบาท"},{"title":"ขอบเขตการใช้และความรับผิดชอบ"},{"title":"ชุดทดลองและทบทวน 30 วัน"}]},
+						{"key":"lab","title":"ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง","body":"การทำงานร่วมกันด้วยเครื่องมือจริงหนึ่งอย่างและงานจริงหนึ่งเรื่อง จบด้วยข้อตกลง แผนทดลอง 30 วัน และบันทึกการตัดสินใจถัดไป","items":[{"title":"ข้อตกลงการนำเทคโนโลยีไปใช้"},{"title":"แผนทดลองกับงานจริง 30 วัน"},{"title":"บันทึกการทบทวนและก้าวถัดไป"}]},
+						{"key":"boundary","body":"ชุดเครื่องมือช่วยให้ทีมเริ่มออกแบบเอง ส่วนห้องทดลองช่วยให้ทีมทำงานกับระบบจริง หากปัญหาลึกถึงอำนาจ ขั้นตอนการทำงาน หรือแบบระบบองค์กร เราจะบอกตรง ๆ ว่าควรตรวจระบบหรือออกแบบระบบต่อหรือไม่"},
+						{"key":"ai-boundary","title":"คุณกำลังนำ AI หนึ่งเรื่องมาใช้ หรือกำลังเปลี่ยนวิธีที่ทั้งองค์กรทำงาน?","body":"สองเรื่องนี้เกี่ยวข้องกัน แต่ไม่ใช่งานขนาดเดียวกัน และไม่ควรถูกขายต่อกันโดยอัตโนมัติ","note":"องค์กรไม่จำเป็นต้องทำโครงการเปลี่ยนทั้งองค์กรเพียงเพราะเริ่มใช้ AI และการทดลองที่สำเร็จหนึ่งเรื่องยังไม่พิสูจน์ว่าทั้งองค์กรพร้อมเปลี่ยน","items":[{"title":"การนำ AI มาใช้กับงานจริง","body":"หนึ่งเครื่องมือ หนึ่งกรณีใช้งาน หนึ่งขั้นตอนงาน หรือหนึ่งทีม","note":"จะใช้ตรงไหน ใครรับผิดชอบ ต้องให้มนุษย์ตรวจอะไร และหลักฐานแบบใดจึงพอจะขยาย","principle":"ข้อตกลงการใช้ ขอบเขตมนุษย์กับ AI การทดลอง เกณฑ์คุณภาพ และการตัดสินใจว่าจะหยุด ปรับ หรือขยาย","role":"SE Ocean รับผิดชอบงานระดับนี้ได้โดยตรง ตั้งแต่การอ่านปัญหา ออกแบบการทดลอง ไปจนถึงแบบขั้นตอนงาน"},{"title":"การเปลี่ยนระบบองค์กรด้วย AI","body":"หลายขั้นตอนงาน หลายทีม และระบบที่เชื่อมกัน จนกระทบรูปแบบการดำเนินงานขององค์กร","note":"องค์กรต้องเปลี่ยนอำนาจ บทบาท การกำกับดูแล ข้อมูล ความสามารถ เทคโนโลยี และการวัดคุณค่าอย่างไรให้ทำงานร่วมกัน","principle":"นิยามปัญหาและความพร้อม แบบระบบเป้าหมาย ลำดับการเปลี่ยน ขอบเขตผู้เชี่ยวชาญ เกณฑ์ตรวจรับ และระบบติดตามผลอย่างต่อเนื่อง","role":"SE Ocean รับผิดชอบการตรวจระบบ ออกแบบระบบการดำเนินงาน และกำกับความตรงของแบบได้ ส่วนการสร้างระบบข้อมูล แพลตฟอร์ม ความมั่นคงปลอดภัย กฎหมาย และการลงมือระดับองค์กร ต้องมีเจ้าของงานหรือผู้เชี่ยวชาญที่รับผิดชอบร่วม"}]}
 					]
 				}
 			},
@@ -1911,33 +1913,33 @@
 								"name": "System Architecture",
 								"layer": "core-engagement",
 								"decision_state": "design-supported-change",
-								"purpose": "Translate a credible problem definition into an implementation-ready organizational system design.",
+								"purpose": "Translate a credible problem definition into one coherent system design package, completed either for an executive decision or for accountable implementation.",
 								"who_it_is_for": "Organizations with credible evidence that identifies what should change.",
 								"who_it_is_not_for": "A disputed or weakly evidenced problem, generic best practices, or outsourced delivery.",
 								"prerequisites": "A credible diagnostic or equivalent internal evidence, a decision owner, and known implementation constraints.",
 								"outcomes": [
-										"A coherent intervention that changes only what the evidence justifies.",
-										"Accountable implementers can proceed with explicit requirements and acceptance criteria."
+										"Leaders can approve, defer, or reject a proposed change with its consequences, dependencies, and unresolved choices visible.",
+										"When commissioned to implementation-ready depth, accountable teams can proceed with explicit sequence, responsibilities, specialist boundaries, and acceptance criteria."
 								],
-								"organizational_capability_created": "A system design the organization and specialists can implement without guessing at decision logic.",
+								"organizational_capability_created": "A decision-ready or implementation-ready design whose reasoning is handed over clearly enough for the agreed next step.",
 								"deliverables": [
 										"Decision rights, authority, roles, and responsibility model",
 										"Workflow, handoff, escalation, information, and metric ownership",
 										"Human-AI responsibility boundaries when relevant",
-										"Implementation requirements, sequence, and acceptance criteria"
+										"Decision consequences and unresolved choices, or implementation requirements, sequence, named responsibility, specialist brief, and acceptance criteria—according to the commissioned stopping point"
 								],
-								"boundaries": ["The client retains executive authority and accountable specialists retain technical delivery responsibility."],
-								"success_criteria": "Implementers can carry the design forward without rewriting its decision logic.",
+								"boundaries": ["The client retains executive authority and accountable specialists retain technical delivery responsibility.", "A bounded handover of the design logic is included. Deeper team training or capability building is scoped separately when the responsible team cannot yet carry the design safely."],
+								"success_criteria": "The agreed stopping point is complete: leaders can make the intended decision, or accountable implementers can carry the design forward without recreating its logic.",
 								"typical_duration": "4-8 weeks",
 								"pricing_visibility": "public-range",
-								"pricing_note": "USD 10,000-25,000",
+								"pricing_note": "USD 10,000-25,000. Decision-ready and implementation-ready scopes are priced separately within this range after the stopping point is agreed.",
 								"public_visibility": "public",
 								"standalone_purchase": true,
 								"standalone_risk": "Architecture must not begin before the problem definition is credible.",
 								"entry_conditions": "The organization understands the problem well enough to design a coherent intervention.",
 								"decline_conditions": "Decline when evidence is insufficient or the request transfers delivery ownership to SE Ocean.",
 								"logical_next_engagements": [],
-								"stopping_point": "Stop when accountable implementers have clear requirements, boundaries, sequence, and acceptance criteria.",
+								"stopping_point": "Stop at the commissioned point: when leaders can approve, defer, or reject the change; or when accountable implementers have clear requirements, boundaries, sequence, responsibility, and acceptance criteria.",
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],
@@ -1960,33 +1962,33 @@
 								"name": "ออกแบบระบบที่ต้องเปลี่ยน",
 								"layer": "core-engagement",
 								"decision_state": "design-supported-change",
-								"purpose": "แปลงนิยามปัญหาที่มีหลักฐานรองรับให้เป็นแบบระบบองค์กรที่ทีมภายในและผู้เชี่ยวชาญนำไปสร้างต่อได้",
+								"purpose": "แปลงนิยามปัญหาที่มีหลักฐานรองรับให้เป็นแบบระบบหนึ่งชุด ซึ่งจบได้ทั้งระดับที่ผู้นำใช้ตัดสินใจ หรือระดับที่ทีมรับผิดชอบนำไปใช้ต่อได้",
 								"who_it_is_for": "องค์กรที่มีหลักฐานน่าเชื่อถือว่าอะไรควรเปลี่ยน",
-								"who_it_is_not_for": "ปัญหาที่ยังถกเถียงหรือหลักฐานอ่อน การขอ best practice ทั่วไป หรือ outsourced delivery",
-								"prerequisites": "มี diagnostic ที่น่าเชื่อถือหรือหลักฐานภายในระดับเทียบเท่า decision owner และข้อจำกัด implementation ที่รู้แล้ว",
+								"who_it_is_not_for": "ปัญหาที่ยังถกเถียงหรือมีหลักฐานอ่อน การขอแนวปฏิบัติทั่วไป หรือการโยนความรับผิดชอบในการลงมือทั้งหมดให้ SE Ocean",
+								"prerequisites": "มีผลตรวจระบบที่น่าเชื่อถือหรือหลักฐานภายในระดับเทียบเท่า มีผู้ถือการตัดสินใจ และรู้ข้อจำกัดสำคัญของการนำแบบไปใช้",
 								"outcomes": [
-										"Intervention ที่สอดคล้องและเปลี่ยนเฉพาะสิ่งที่หลักฐานรองรับ",
-										"ผู้รับผิดชอบ implementation เดินต่อได้ด้วย requirements และ acceptance criteria ที่ชัด"
+										"ผู้นำเห็นแบบ ผลที่จะตามมา สิ่งที่ต้องพึ่งพา และทางเลือกที่ยังค้าง จึงอนุมัติ ชะลอ หรือปฏิเสธการเปลี่ยนแปลงได้อย่างมีเหตุผล",
+										"เมื่อว่าจ้างถึงระดับพร้อมนำไปใช้ ทีมที่รับผิดชอบจะได้ลำดับลงมือ ผู้รับผิดชอบ ขอบเขตผู้เชี่ยวชาญ และเกณฑ์ตรวจรับที่ชัด"
 								],
-								"organizational_capability_created": "แบบระบบที่องค์กรและ specialist นำไปใช้ได้โดยไม่ต้องเดา decision logic",
+								"organizational_capability_created": "แบบระบบที่พร้อมสำหรับการตัดสินใจหรือพร้อมนำไปใช้ พร้อมการส่งต่อเหตุผลของแบบให้พอกับก้าวถัดไปที่ตกลง",
 								"deliverables": [
 										"แบบอำนาจตัดสินใจ บทบาท และความรับผิดชอบ",
 										"แบบขั้นตอน จุดส่งต่องาน การยกระดับปัญหา เจ้าของข้อมูลและตัวชี้วัด",
 										"ขอบเขตความรับผิดชอบระหว่างมนุษย์กับ AI เมื่อเกี่ยวข้อง",
-										"ข้อกำหนด ลำดับการนำไปใช้ เกณฑ์ตรวจรับ และโจทย์สำหรับผู้เชี่ยวชาญ"
+										"ผลของแต่ละทางเลือกและเรื่องที่ยังต้องตัดสินใจ หรือข้อกำหนด ลำดับลงมือ ผู้รับผิดชอบ โจทย์สำหรับผู้เชี่ยวชาญ และเกณฑ์ตรวจรับ ตามจุดจบที่ว่าจ้าง"
 								],
-								"boundaries": ["ลูกค้าถือ executive authority และ specialist ที่รับผิดชอบถือ technical delivery"],
-								"success_criteria": "ผู้ implement นำแบบไปต่อได้โดยไม่เขียน decision logic ใหม่ระหว่างทาง",
+								"boundaries": ["ลูกค้ายังถืออำนาจตัดสินใจ และผู้เชี่ยวชาญที่รับผิดชอบยังถือความรับผิดชอบในการสร้างหรือปรับระบบจริง", "การส่งต่อเหตุผลและวิธีอ่านแบบในขอบเขตที่ตกลงรวมอยู่ในงาน หากทีมยังไม่มีความรู้หรือกำลังคนพอ ต้องกำหนดงานฝึกและเตรียมความพร้อมแยกต่างหาก"],
+								"success_criteria": "งานจบครบตามจุดที่ตกลง คือผู้นำตัดสินใจได้ หรือทีมที่รับผิดชอบนำแบบไปต่อได้โดยไม่ต้องสร้างเหตุผลของแบบขึ้นใหม่",
 								"typical_duration": "4-8 สัปดาห์",
 								"pricing_visibility": "public-range",
-								"pricing_note": "THB 350,000-875,000",
+								"pricing_note": "350,000–875,000 บาท ขอบเขตเพื่อการตัดสินใจและขอบเขตพร้อมนำไปใช้คิดราคาแยกกันภายในช่วงนี้ หลังยืนยันจุดจบของงาน",
 								"public_visibility": "public",
 								"standalone_purchase": true,
-								"standalone_risk": "Architecture ต้องไม่เริ่มก่อน problem definition น่าเชื่อถือพอ",
-								"entry_conditions": "องค์กรเข้าใจปัญหามากพอจะออกแบบ intervention ที่สอดคล้อง",
-								"decline_conditions": "ปฏิเสธเมื่อหลักฐานไม่พอหรือคำขอโยน delivery ownership ให้ SE Ocean",
+								"standalone_risk": "งานออกแบบต้องไม่เริ่มก่อนนิยามปัญหามีหลักฐานน่าเชื่อถือพอ",
+								"entry_conditions": "องค์กรเข้าใจปัญหามากพอจะออกแบบการเปลี่ยนแปลงที่สอดคล้องกันได้",
+								"decline_conditions": "ปฏิเสธเมื่อหลักฐานไม่พอหรือคำขอโอนความรับผิดชอบในการนำแบบไปใช้ทั้งหมดให้ SE Ocean",
 								"logical_next_engagements": [],
-								"stopping_point": "หยุดเมื่อผู้รับผิดชอบ implementation มี requirements, boundaries, sequence และ acceptance criteria ที่ชัด",
+								"stopping_point": "หยุดตามจุดที่ว่าจ้าง เมื่อผู้นำอนุมัติ ชะลอ หรือปฏิเสธการเปลี่ยนแปลงได้ หรือเมื่อทีมที่รับผิดชอบมีข้อกำหนด ขอบเขต ลำดับ ผู้รับผิดชอบ และเกณฑ์ตรวจรับที่ชัด",
 								"related_problem_patterns": [],
 								"related_decision_gates": [],
 								"related_capabilities": [],

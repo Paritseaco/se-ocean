@@ -321,26 +321,29 @@ Every service page must answer two different questions in order:
 
 ### 7.1.1 Output usability standard
 
-A deliverable name is not a sufficient public explanation. Every client-facing output must answer four questions:
+A deliverable name or a fixed list of files is not a sufficient public explanation. SE Ocean normally delivers **one coherent document or delivery package composed for the case**, not a catalogue of documents that must appear in every engagement. Maps, evidence registers, decision notes, criteria, and trackers are components inside that package when the problem and stopping point require them.
 
-1. **ชื่อชิ้นงานในภาษาลูกค้า** — ลูกค้าจะได้รับเอกสาร แบบ บันทึก หรือชุดข้อมูลอะไร;
-2. **มันคืออะไร** — ภายในมีอะไร และแยกจากคำแนะนำทั่วไปอย่างไร;
-3. **ใช้ต่ออย่างไร** — ใครควรเปิดใช้ ในการประชุม การมอบหมาย การจ้างผู้เชี่ยวชาญ หรือการตรวจรับช่วงใด;
-4. **ช่วยอะไร** — ทำให้ตัดสินใจได้ดีขึ้น ลดการเดา ลดความเสี่ยง หรือทำให้งานเดินต่ออย่างไร.
+Every client-facing delivery package must answer five questions:
+
+1. **ชื่อสิ่งส่งมอบหลักในภาษาลูกค้า** — ลูกค้าจะได้รับเอกสารหรือชุดส่งมอบลักษณะใด;
+2. **มันคืออะไร** — ประกอบขึ้นเพื่อการตัดสินใจใด และแยกจากคำแนะนำทั่วไปอย่างไร;
+3. **ใช้ต่ออย่างไร** — ใครใช้ ในการประชุม การมอบหมาย การจ้างผู้เชี่ยวชาญ หรือการตรวจรับช่วงใด;
+4. **ช่วยอะไร** — ทำให้ตัดสินใจดีขึ้น ลดการเดา ลดความเสี่ยง หรือทำให้งานเดินต่ออย่างไร;
+5. **ยึดข้อมูลช่วงใด** — หลักฐานและสภาพองค์กรที่ชิ้นงานอ้างอิง รวมถึงเงื่อนไขที่ต้องกลับมาตรวจยืนยันใหม่.
 
 Thai pages use Thai client-facing names first. English service and method names may appear as secondary reference labels, not as the primary explanation. Terms such as map, diagnostic, architecture, brief, register, acceptance criteria, implementation, stewardship, and decision log must never stand alone on a Thai page without explaining their practical use.
 
-The EmDash `pages` record for each canonical service route may override this copy without changing the component. Use `content_blocks` key `outputs` for the section eyebrow/title/client outcome, and `output:1`, `output:2`, `output:3` for each output. Within an output block, `title` is the output name, `body` explains what it is, `note` explains how to use it, and `principle` explains what it changes. Missing fields fall back to the approved service registry so an incomplete edit cannot blank the whole section.
+The EmDash `pages` record for each canonical service route may override supporting copy without changing the component. The canonical service registry owns the primary delivery-package contract, evidence boundary, and optional components so an incomplete CMS edit cannot silently turn case-dependent components into guaranteed files.
 
 The public output contract is:
 
-| Service | What the client can carry forward | How it is used |
-| --- | --- | --- |
-| อ่านปัญหาก่อนตัดสินใจ | บันทึกอ่านปัญหา, รายการหลักฐานที่ควรตรวจต่อ, ข้อเสนอสำหรับการตัดสินใจถัดไป | Align the decision owner, investigate only what matters, and choose stop, internal action, referral, or deeper work without automatic upsell |
-| ตรวจระบบเพื่อระบุตำแหน่งของปัญหา | แผนภาพระบบที่เกิดขึ้นจริง, นิยามปัญหาที่มีหลักฐานรองรับ, ขอบเขตการเปลี่ยนแปลงและข้อสรุปสำหรับลงมือ | Create one inspectable explanation across teams and brief internal or specialist work without changing beyond the evidence |
-| ออกแบบระบบที่ต้องเปลี่ยน | แบบระบบการทำงานเป้าหมาย, ข้อกำหนดและลำดับการนำไปใช้, เกณฑ์ตรวจรับและโจทย์สำหรับผู้เชี่ยวชาญ | Let leaders, internal owners, and builders implement without inventing decision logic or acceptance rules during delivery |
-| กำกับการนำแบบไปใช้จริง | บันทึกการตัดสินใจและการเปลี่ยนแปลง, ผลทบทวนแบบและการตรวจรับ, ชุดส่งต่อการกำกับระบบ | Make consequential changes explicit, accept work against agreed intent, and let the internal team govern after SE Ocean exits |
-| ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์ | บันทึกประกอบการตัดสินใจ, รายการติดตามการตัดสินใจและความเสี่ยง, รอบทบทวนที่มีขอบเขต | Preserve assumptions, trade-offs, ownership, and continuity while final authority remains with the leader |
+| Service | One coherent delivery package | Components selected when needed | How it is used |
+| --- | --- | --- | --- |
+| อ่านปัญหาก่อนตัดสินใจ | บันทึกอ่านปัญหาฉบับเดียว | สิ่งที่สังเกต สมมติฐาน ช่องว่างหลักฐาน และข้อเสนอสำหรับก้าวถัดไป | Align the necessary people and choose stop, internal action, referral, or deeper work without automatic upsell |
+| ตรวจระบบเพื่อระบุตำแหน่งของปัญหา | รายงานตรวจระบบสำหรับการตัดสินใจ | แผนภาพระบบ นิยามปัญหา แรงตึง และขอบเขตการเปลี่ยนแปลงเท่าที่โจทย์ต้องใช้ | Create one inspectable explanation across teams and brief internal or specialist work without changing beyond the evidence |
+| ออกแบบระบบที่ต้องเปลี่ยน | แบบระบบและข้อกำหนดสำหรับก้าวถัดไป | แบบเป้าหมาย เหตุผลของแบบ ลำดับลงมือ ผู้รับผิดชอบ และเกณฑ์ตรวจรับตามจุดจบที่ว่าจ้าง | Approve, defer, or reject the change; or let another team implement without recreating the decision logic |
+| กำกับการนำแบบไปใช้จริง | บันทึกกำกับแบบและการส่งต่อระบบ | ผลทบทวน การเปลี่ยนแปลง การตรวจรับ ความเสี่ยง และการส่งต่อที่เกิดขึ้นจริง | Make consequential changes explicit and let the internal team govern after SE Ocean exits |
+| ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์ | บันทึกการตัดสินใจสำหรับขอบเขตที่ตกลง | สมมติฐาน ทางเลือก ผลที่ต้องแลก ความเสี่ยง ผู้รับผิดชอบ และเงื่อนไขทบทวน | Preserve continuity and an inspectable decision trail while final authority remains with the leader |
 
 ### 7.2 Problem First Read — อ่านปัญหาก่อนตัดสินใจ
 
@@ -363,7 +366,7 @@ It may promise a more disciplined reading, clearer evidence needs, and a respons
 | Focused Diagnostic | One problem or decision path; 2–4 stakeholders | 5–7 business days | THB 75,000–150,000 / USD 2,500–5,000 |
 | Cross-System Diagnostic | Multiple teams, functions, or systems | 2–4 weeks | THB 175,000–350,000 / USD 5,000–10,000 |
 
-Outputs may include Current System Map, Problem and Decision Map, authority and responsibility gaps, workflow/handoff/exception analysis, human-load and workaround patterns, an evidence-backed problem definition, Structural Tension Register, and what should change, wait, or remain untouched.
+The client receives one **System Diagnostic Report** composed for the problem examined. It may contain a current-system map, problem and decision map, authority and responsibility gaps, workflow/handoff/exception analysis, human-load and workaround patterns, an evidence-backed problem definition, structural tensions, and what should change, wait, or remain untouched. These are case-dependent components, not a guaranteed file count. The report states the examination period and what material changes would require revalidation.
 
 ### 7.4 System Architecture — ออกแบบระบบที่ต้องเปลี่ยน
 
@@ -372,13 +375,23 @@ Outputs may include Current System Map, Problem and Decision Map, authority and 
 - price: THB 350,000–875,000 / USD 10,000–25,000;
 - designs only the change justified by evidence.
 
-Context-dependent outputs include decision rights, authority model, roles, workflow, handoffs, escalation, information and metric ownership, human-AI responsibility boundaries, target operating model, implementation requirements, acceptance criteria, and sequence.
+The client receives one **system design and decision package** composed to the agreed stopping point. It has two legitimate completion modes:
+
+1. **Decision-ready design** — gives leaders enough design, consequences, dependencies, unresolved choices, and conditions to approve, defer, or reject the change. The client may stop here without commissioning implementation.
+2. **Implementation-ready design** — adds the sequence, dependencies, named responsibility, required team understanding, review points, escalation conditions, specialist brief, and acceptance criteria needed for an internal team or specialist to carry the design forward.
+
+The two modes are priced separately within the public THB 350,000–875,000 / USD 10,000–25,000 corridor. The proposal states the commissioned stopping point before work begins; the implementation-ready mode is not silently included in a decision-ready fee and is not an automatic continuation.
+
+Every architecture engagement includes a bounded handover of design logic. If the responsible team lacks the knowledge or capacity to carry the design safely, implementation must pause and a separate capability-readiness engagement must be scoped. This is not an automatic upsell; it is a readiness condition.
+
+The package is grounded in the evidence and operating conditions agreed at delivery. If implementation is delayed or the organization materially changes, some diagnostic or design decisions may need to be revalidated before use. A later return may therefore restart selected parts of the work rather than treating the original package as permanently current.
 
 ### 7.5 Implementation Stewardship — กำกับให้การเปลี่ยนแปลงไม่หลุดจากแบบ
 
 - SE Ocean holds design authority; the client team or specialist holds technical delivery;
 - price: 15–20% of implementation budget, minimum THB 175,000 / USD 5,000;
-- outputs: decision and change log, architecture reviews, scope and responsibility boundaries, acceptance reviews, exception and change-control decisions, and capability handover.
+- the client receives one living **implementation stewardship record** containing the reviews, consequential changes, acceptance decisions, unresolved risks, and handover that actually occur during the programme;
+- the record remains current through the agreed implementation period and is not a permanent approval for material changes made after handover.
 
 ### 7.6 Strategic Decision Advisory
 
@@ -388,7 +401,9 @@ Context-dependent outputs include decision rights, authority model, roles, workf
 - three-month minimum only when continuity is necessary;
 - necessity reviewed every 90 days.
 
-### 7.8 Entry, exit, and expansion rules
+The client holds one continuously maintained **decision record for the defined advisory domain**. Its composition follows the decisions, assumptions, trade-offs, risks, owners, and review conditions that arise inside that scope; it is not a fixed report list or unlimited access. A materially different decision requires a newly defined scope.
+
+### 7.7 Entry, exit, and expansion rules
 
 1. The client starts from a problem or decision state, not a required service choice.
 2. Each engagement is standalone with explicit inputs, outputs, evidence limits, and stopping point.
@@ -399,9 +414,9 @@ Context-dependent outputs include decision rights, authority model, roles, workf
 
 AI, automation, search, discovery, KPI, performance, governance, operating-model, and workflow questions are applications inside System Diagnostic or System Architecture. They are not competing primary pillars. **Reality Mapping** may remain an internal diagnostic method name but is not a public service prerequisite. Founder Pattern, personal decisions, and Hybrid Coaching remain outside the primary SE Ocean journey.
 
-### 7.7 Technology adoption and human adaptation applications
+### 7.8 Technology adoption, AI adoption, and AI transformation boundary
 
-Technology adoption is a future growth lane inside the same decision-and-operating-systems practice. It is not “AI implementation” or generic training. The problem SE Ocean addresses is what happens when an organization introduces a tool to improve performance, but the people, roles, decision rights, workflow, and expectations around the tool have not changed together.
+Technology adoption is a specialist application inside the same decision-and-operating-systems practice. It is not “AI implementation” or generic training. The problem SE Ocean addresses is what happens when an organization introduces a tool to improve performance, but the people, roles, decision rights, workflow, and expectations around the tool have not changed together.
 
 Typical signals:
 
@@ -420,15 +435,30 @@ The method is **human-centered adoption design**:
 5. observe actual use, workarounds, quality, trust, and decision effects;
 6. revise the operating agreement, training, governance, and implementation sequence.
 
-Two future product formats may be offered without changing the core positioning:
+Two specialist product formats may be offered without changing the core positioning. Public Thai pages lead with Thai names; English names remain the English-market labels, not unexplained product codes on Thai pages. Every request is personally reviewed for fit and scope before acceptance; this is a normal professional intake boundary, not an experimental-client message.
 
-**Human-Centered Technology Adoption Kit** — a reusable, paid self-serve framework containing adoption diagnostic prompts, role-impact map, use-case / non-use-case canvas, human-AI responsibility matrix, workflow experiment sheet, review checklist, and implementation decision log. It is a method product, not a promise of diagnosis. It must be clearly labelled as a general framework and never imply that a template has read the buyer's organization.
+**ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้ / Human-Centered Technology Adoption Kit** — a reusable, paid self-directed method product. Its current delivery promise covers three jobs: reading role impact, defining use and responsibility boundaries, and running a bounded experiment and review. The exact files, examples, support, and packaging may be refined as the method develops, but the buyer must know what the purchased version does, how to use it, and what it cannot read on the buyer's behalf. It is not a promise of diagnosis and must never imply that a template has read the buyer's organization.
 
-**Applied Adoption Lab** — a bounded training and working session for a real tool and existing workflow. Participants bring one live adoption problem. The work includes role and workflow mapping, use-case decisions, practice with the tool, human review rules, resistance / learning signals, and a 30-day operating experiment. It is not a generic “AI training” course, a motivation session, or a mandate to use a tool. It can be delivered by SE Ocean with an internal owner or technical specialist responsible for delivery.
+**ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง / Applied Adoption Lab** — a bounded facilitated engagement around one real tool and one real body of work. The current delivery package normally brings together an adoption working agreement, a bounded operating experiment, and a review decision, but the exact composition is confirmed against the case before work begins. It is not a generic “AI training” course, a motivation session, technical implementation, or a mandate to use a tool. SE Ocean holds the method and review quality; the client retains decision authority and the accountable technical specialist retains delivery responsibility.
 
-These formats remain specialist applications until repeated demand, delivery quality, and the method's boundaries are established. They may be sold as self-serve or training products, but the decision to move into diagnostic, architecture, or stewardship remains evidence-led.
+These formats remain specialist applications inside the core service family. The method may continue to evolve from delivery evidence, but public clients are not framed as experimental subjects. The decision to move into diagnostic, architecture, or stewardship remains evidence-led.
 
-Implementation status (12 July 2026): public Kit and Lab contracts are available in Thai and English, a no-storage browser workbook provides the working preview, and inquiry routing preserves the two product intents separately. Checkout remains intentionally deferred until payment, access, versioning, support, and refund rules are commercially approved.
+**AI Adoption** is defined operationally as making one tool, use case, workflow, or team able to use AI responsibly in real work, with clear accountability, human review, quality evidence, and a stop-revise-scale decision.
+
+**AI Transformation** is defined operationally as a cross-system change to how the organization creates value, makes decisions, distributes authority, governs AI, develops capability, manages data and technology, and measures outcomes. More tools, users, training attendance, or successful pilots do not by themselves prove transformation.
+
+SE Ocean may directly own bounded AI Adoption work. For AI Transformation, SE Ocean may own readiness diagnosis, operating-system architecture, human-AI responsibility design, decision gates, specialist boundaries, acceptance logic, and implementation stewardship. It must not claim sole responsibility for data/platform engineering, technical build, cybersecurity, legal or regulatory assurance, enterprise PMO, mass rollout, or guaranteed business outcomes. Those responsibilities require accountable client owners or named specialists.
+
+AI Transformation is not a separate flat service card. It is a programme architecture assembled only when evidence supports it:
+
+1. System Diagnostic for transformation readiness and problem definition;
+2. System Architecture at a decision-ready or implementation-ready stopping point;
+3. Implementation Stewardship while client teams and specialists deliver;
+4. separate capability-readiness work when the responsible team cannot yet carry the design safely.
+
+The authoritative research and capability boundary is documented in [AI Adoption และ AI Transformation: ขอบเขตความสามารถและบริการของ SE Ocean ปี 2026](./se-ocean-ai-adoption-and-transformation-capability-2026.md).
+
+Implementation status (18 July 2026): public Kit and Lab contracts explain the concrete outputs, use, value, delivery format, price/access boundary, and limits in Thai and English. A no-storage browser workbook provides the working preview, and inquiry routing preserves the two product intents separately. Checkout remains intentionally deferred until payment, access, versioning, support, and refund rules are commercially approved.
 
 ## 8. Website narrative and information architecture
 

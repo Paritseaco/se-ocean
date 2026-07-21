@@ -10,7 +10,14 @@ export type ManagedPageBlock = {
 	note?: string;
 	cta_label?: string;
 	cta_url?: string;
-	items?: Array<{ title?: string; body?: string }>;
+	items?: Array<{
+		eyebrow?: string;
+		title?: string;
+		body?: string;
+		note?: string;
+		principle?: string;
+		role?: string;
+	}>;
 };
 
 export type ManagedPageCopy = {

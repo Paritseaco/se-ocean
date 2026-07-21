@@ -66,6 +66,8 @@ ${workFormats}
 - Strategic Decision Advisory is a parallel path for a defined consequential decision.
 - AI, automation, search, discovery, KPI, and governance are specialist applications, not primary service pillars.
 - Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
+- AI Adoption is bounded use in a tool, workflow, use case, or team. AI Transformation is cross-system operating-model change and is not established by tool count, training attendance, or successful pilots alone.
+- SE Ocean may hold readiness diagnosis, human-AI operating-system architecture, and design stewardship. Data/platform engineering, technical build, security, legal work, and enterprise rollout require accountable client owners or specialists.
 - The browser-based working preview stores no answers on SE Ocean systems and is not a diagnosis.
 - Stop, self-handle, and referral can be successful outcomes. Deeper work is never automatic.
 - The first conversion is sharing one-problem context, not buying a package or requesting an automatic proposal.

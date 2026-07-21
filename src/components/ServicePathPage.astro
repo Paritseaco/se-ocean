@@ -35,7 +35,7 @@ const structuredData = {
 
 	<section class="commission-intro section">
 		<div class="container commission-intro__grid">
-				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{th ? service.name.th : (managedCommission?.title || service.name.en)}</h2>{th && <p class="service-code">ชื่อบริการภาษาอังกฤษ: {service.name.en}</p>}</header>
+				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{th ? service.name.th : (managedCommission?.title || service.name.en)}</h2></header>
 				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
 		</div>
 	</section>
@@ -46,30 +46,45 @@ const structuredData = {
 		<div class="container fit__grid"><article><p class="eyebrow">{managedFit?.eyebrow || (th ? "งานนี้มีประโยชน์เมื่อ" : "This work is useful when")}</p><ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul></article><article><p class="eyebrow">{managedFit?.title || (th ? "ไม่ควรใช้เป็นทางลัดเมื่อ" : "This should not become a shortcut when")}</p><ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul></article></div>
 	</section>
 
-	{service.scopes && <section class="scopes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "ขอบเขตใน service เดียว" : "Scopes within one service"}</p><h2>{th ? "เพิ่มความลึกโดยไม่บังคับให้ลูกค้าเรียนรู้ชื่อใหม่" : "Change the depth without multiplying the catalogue."}</h2></header><div class="scopes__grid">{service.scopes.map((scope) => <article><h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{scope.participants[lang]}</dd></div>}</dl></article>)}</div></div></section>}
+	{service.scopes && <section class="scopes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "ขอบเขตภายในงานเดียว" : "Scopes within one service"}</p><h2>{th ? "เพิ่มความลึกได้ โดยไม่ต้องเรียนรู้ชื่อบริการเพิ่ม" : "Change the depth without multiplying the catalogue."}</h2></header><div class="scopes__grid">{service.scopes.map((scope) => <article><h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{scope.participants[lang]}</dd></div>}</dl></article>)}</div></div></section>}
 
 	<section class="outputs section" aria-labelledby="outputs-title">
 		<div class="container">
 			<header class="outputs__intro">
-				<div><p class="eyebrow">{managedOutputs?.eyebrow || (th ? "เมื่อจบงาน คุณจะถืออะไรอยู่ในมือ" : "What you will hold when the work ends")}</p><h2 id="outputs-title">{managedOutputs?.title || (th ? "ไม่ใช่แค่คำแนะนำ แต่เป็นสิ่งที่ทีมเปิดใช้ต่อได้" : "Not just advice. Working material your team can use next.")}</h2></div>
+				<div><p class="eyebrow">{managedOutputs?.eyebrow || (th ? "สิ่งที่คุณจะได้รับเมื่อจบงาน" : "What you will hold when the work ends")}</p><h2 id="outputs-title">{th ? "หนึ่งชุดส่งมอบที่ประกอบขึ้นตามโจทย์จริง" : "One coherent delivery package composed for the real problem."}</h2></div>
 				<p>{managedOutputs?.body || service.clientOutcome[lang]}</p>
 			</header>
-			<div class="outputs__list">
+			<article class="delivery-package">
+				<header><span>{th ? "สิ่งส่งมอบหลัก" : "Primary delivery"}</span><h3>{service.deliveryPackage.name[lang]}</h3><p>{service.deliveryPackage.compositionNote[lang]}</p></header>
+				<dl>
+					<div><dt>{th ? "สิ่งนี้คืออะไร" : "What it is"}</dt><dd>{service.deliveryPackage.form[lang]}</dd></div>
+					<div><dt>{th ? "นำไปใช้อย่างไร" : "How to use it"}</dt><dd>{service.deliveryPackage.use[lang]}</dd></div>
+					<div><dt>{th ? "ช่วยอะไร" : "What it changes"}</dt><dd>{service.deliveryPackage.value[lang]}</dd></div>
+				</dl>
+			</article>
+			<p class="authority-completeness">{th ? "เราไม่ตัดสินใจแทนคุณ แต่ต้องส่งมอบงานให้ครบพอที่คุณจะเห็นทางเลือก ผลที่ตามมา ความเสี่ยง และสิ่งที่ยังต้องรู้ก่อนเลือก การรักษาอำนาจตัดสินใจของลูกค้าไม่ใช่เหตุผลให้งานจบแบบค้างคา" : "We do not make the executive decision for you. We do complete the work to the agreed decision point, so you can see the options, consequences, risks, and remaining unknowns before choosing. Preserving client authority is not an excuse for incomplete delivery."}</p>
+			<div class="outputs__components">
+				<header><p class="eyebrow">{th ? "องค์ประกอบที่อาจจำเป็น" : "Components selected when needed"}</p><h3>{th ? "ไม่ได้ใส่ทุกอย่างเพียงเพื่อให้รายงานดูครบ" : "Nothing is included merely to make the report look complete."}</h3><p>{th ? "เราเลือกเฉพาะส่วนที่ช่วยอธิบายปัญหา รองรับการตัดสินใจ หรือทำให้ทีมใช้ต่อได้ในขอบเขตที่ตกลง" : "We include only what explains the problem, supports the decision, or lets the team carry the agreed scope forward."}</p></header>
+				<div class="outputs__list">
 				{service.outputs.map((output, index) => {
 					const override = managedOutputItems[index];
 					return (
 					<article>
-						<header><span>{String(index + 1).padStart(2, "0")}</span><h3>{override?.title || output.name[lang]}</h3></header>
+						<header><span>{th ? "เลือกเมื่อจำเป็น" : "As required"}</span><h3>{override?.title || output.name[lang]}</h3></header>
 						<dl>
-							<div><dt>{th ? "ชิ้นงานนี้คืออะไร" : "What it is"}</dt><dd>{override?.body || output.form[lang]}</dd></div>
+							<div><dt>{th ? "ส่วนนี้ทำหน้าที่อะไร" : "What this component does"}</dt><dd>{override?.body || output.form[lang]}</dd></div>
 							<div><dt>{th ? "นำไปใช้อย่างไร" : "How to use it"}</dt><dd>{override?.note || output.use[lang]}</dd></div>
 							<div><dt>{th ? "ช่วยอะไร" : "What it changes"}</dt><dd>{override?.principle || output.value[lang]}</dd></div>
 						</dl>
 					</article>
 				)})}
+				</div>
 			</div>
+			<aside class="evidence-validity"><strong>{th ? "ฐานเวลาของชิ้นงาน" : "Evidence and time boundary"}</strong><p>{service.evidenceValidity[lang]}</p></aside>
 		</div>
 	</section>
+
+	{service.deliveryModes && <section class="delivery-modes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "เลือกจุดจบก่อนเริ่ม" : "Choose the stopping point before work begins"}</p><h2>{th ? "ออกแบบเพื่อช่วยตัดสินใจก็ได้ หรือออกแบบให้ทีมอื่นนำไปต่อก็ได้" : "Stop with a decision-ready design, or extend it until another team can carry it forward."}</h2></header><div class="delivery-modes__grid">{service.deliveryModes.map((mode, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{mode.name[lang]}</h3><p>{mode.description[lang]}</p><p class="mode-price"><strong>{th ? "ราคา" : "Price"}</strong> {mode.pricing[lang]}</p><ul>{mode.includes[lang].map((item) => <li>{item}</li>)}</ul></article>)}</div>{service.capabilityPath && <aside class="capability-path"><strong>{th ? "ก่อนให้ทีมภายในนำแบบไปใช้" : "Before an internal team carries the design"}</strong><p>{service.capabilityPath[lang]}</p></aside>}{service.capabilitySupport && <div class="capability-support"><article><span>{th ? "รวมอยู่ในงานออกแบบ" : "Included in architecture"}</span><p>{service.capabilitySupport.included[lang]}</p></article><article><span>{th ? "แยกเป็นงานเตรียมความพร้อมเมื่อจำเป็น" : "Separate capability work when required"}</span><p>{service.capabilitySupport.separate[lang]}</p></article></div>}</div></section>}
 
 	<section class="contract-details section">
 		<div class="container contract-details__grid">
@@ -78,7 +93,7 @@ const structuredData = {
 		</div>
 	</section>
 
-	{service.specialistApplications && <section class="applications section"><div class="container applications__grid"><header><p class="eyebrow">{th ? "บริบทที่นำงานนี้ไปใช้ได้" : "Specialist applications"}</p><h2>{th ? "AI, workflow, KPI และ governance เป็นบริบทของปัญหา ไม่ใช่เสาหลักที่แยกจากกัน" : "AI, workflow, KPI, and governance are applications of the work—not competing service pillars."}</h2></header><ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul></div></section>}
+	{service.specialistApplications && <section class="applications section"><div class="container applications__grid"><header><p class="eyebrow">{th ? "บริบทที่นำงานนี้ไปใช้ได้" : "Specialist applications"}</p><h2>{th ? "AI ขั้นตอนการทำงาน ตัวชี้วัด และการกำกับดูแล คือบริบทของปัญหา ไม่ใช่บริการที่แยกขาดจากกัน" : "AI, workflow, KPI, and governance are applications of the work—not competing service pillars."}</h2></header><ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul></div></section>}
 
 	<section class="next-decision section">
 		<div class="container next-decision__grid"><div><p class="eyebrow">{managedNext?.eyebrow || (th ? "การตัดสินใจที่งานนี้รองรับ" : "The decision this work enables")}</p><h2>{managedNext?.title || service.nextDecision[lang]}</h2></div><div><p>{managedNext?.body || (th ? "งานถัดไปไม่ถูกหักราคาและไม่เกิดขึ้นอัตโนมัติ แต่ละระดับต้องมีเหตุผลและขอบเขตใหม่ของตัวเอง" : "Later work is not automatically credited or opened. Every additional depth requires its own justification and boundary.")}</p><div><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=${service.slug}`}>{th ? "เล่าปัญหาเพื่อประเมินความเหมาะสม" : "Share the problem for fit review"} →</a><a href={`${prefix}/problems`}>{th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"} →</a></div></div></div>
@@ -97,7 +112,6 @@ const structuredData = {
 	.commission-intro { padding-block: clamp(4.5rem, 8vw, 7rem); }
 	.commission-intro__grid, .applications__grid, .next-decision__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
 	.commission-intro h2, .section-head h2, .applications h2, .next-decision h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
-	.service-code { margin-top: .65rem; color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .02em; }
 	.commission-copy { color: var(--ink-2); font-size: 1.08rem; line-height: 1.85; }
 	.commission-intro dl { margin: 2rem 0 0; border-top: 1px solid var(--line); }
 	.commission-intro dl div, .scopes dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
@@ -126,7 +140,21 @@ const structuredData = {
 	.outputs__intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(18rem, .9fr); gap: clamp(2rem, 8vw, 7rem); align-items: end; }
 	.outputs__intro h2 { max-width: 19ch; font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.12; text-wrap: balance; }
 	.outputs__intro > p { max-width: 42rem; margin: 0; padding-top: 1rem; border-top: 1px solid var(--ink-1); color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
-	.outputs__list { display: grid; gap: 1rem; margin-top: 3rem; }
+	.delivery-package { display: grid; grid-template-columns: minmax(15rem, .7fr) minmax(0, 1.3fr); margin-top: 3rem; border: 1px solid var(--accent-indigo-deep); background: var(--paper-2); }
+	.delivery-package > header { padding: clamp(1.4rem, 3vw, 2.2rem); border-right: 1px solid var(--line); }
+	.delivery-package > header span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.delivery-package h3 { max-width: 16ch; margin-top: .9rem; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.2; }
+	.delivery-package > header p { margin-top: 1rem; color: var(--ink-3); font-size: .8rem; line-height: 1.65; }
+	.delivery-package dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+	.delivery-package dl > div { padding: clamp(1.2rem, 2.4vw, 1.8rem); }
+	.delivery-package dl > div + div { border-left: 1px solid var(--line); }
+	.delivery-package dt, .outputs__list dt { color: var(--accent-indigo-deep); font-size: .76rem; font-weight: 600; }
+	.delivery-package dd, .outputs__list dd { margin: .7rem 0 0; color: var(--ink-2); font-size: .92rem; line-height: 1.7; }
+	.authority-completeness { max-width: 64rem; margin: 1.25rem 0 0 auto; padding: 1rem 1.2rem; border-left: 2px solid var(--accent-amber); background: var(--paper-3); color: var(--ink-2); font-size: .9rem; line-height: 1.75; }
+	.outputs__components { display: grid; grid-template-columns: minmax(14rem, .62fr) minmax(0, 1.38fr); gap: clamp(2rem, 6vw, 5rem); margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+	.outputs__components > header h3 { max-width: 20ch; margin-top: .7rem; font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1.25; }
+	.outputs__components > header > p:last-child { margin-top: 1rem; color: var(--ink-2); line-height: 1.7; }
+	.outputs__list { display: grid; gap: 1rem; }
 	.outputs__list article { display: grid; grid-template-columns: minmax(14rem, .65fr) minmax(0, 1.35fr); border: 1px solid var(--line); background: var(--paper-2); }
 	.outputs__list article > header { padding: clamp(1.25rem, 3vw, 2rem); border-right: 1px solid var(--line); }
 	.outputs__list article > header span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
@@ -134,8 +162,26 @@ const structuredData = {
 	.outputs__list dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
 	.outputs__list dl > div { padding: clamp(1.1rem, 2.2vw, 1.6rem); }
 	.outputs__list dl > div + div { border-left: 1px solid var(--line); }
-	.outputs__list dt { color: var(--accent-indigo-deep); font-size: .76rem; font-weight: 600; }
-	.outputs__list dd { margin: .7rem 0 0; color: var(--ink-2); font-size: .92rem; line-height: 1.7; }
+	.evidence-validity { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; margin-top: 2rem; padding: 1.2rem; border-left: 2px solid var(--accent-amber); background: var(--paper-3); }
+	.evidence-validity strong { font-size: .82rem; }
+	.evidence-validity p { margin: 0; color: var(--ink-2); font-size: .86rem; line-height: 1.7; }
+	.delivery-modes { border-top: 1px solid var(--line); background: var(--paper-2); }
+	.delivery-modes__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+	.delivery-modes__grid article { background: var(--paper); padding: clamp(1.4rem, 3vw, 2rem); }
+	.delivery-modes__grid article > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.delivery-modes__grid h3 { margin-top: .9rem; font-size: 1.45rem; }
+	.delivery-modes__grid p { margin-top: .8rem; color: var(--ink-2); line-height: 1.7; }
+	.delivery-modes__grid .mode-price { padding-top: .8rem; border-top: 1px solid var(--line); font-size: .82rem; }
+	.delivery-modes__grid .mode-price strong { display: block; margin-bottom: .25rem; color: var(--ink-1); font-size: .7rem; }
+	.delivery-modes__grid ul { display: grid; gap: .65rem; margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.delivery-modes__grid li { padding-top: .65rem; color: var(--ink-2); font-size: .88rem; line-height: 1.6; }
+	.delivery-modes__grid li::before { content: "—"; margin-right: .5rem; color: var(--accent-amber-readable); }
+	.capability-path { display: grid; grid-template-columns: 15rem 1fr; gap: 2rem; margin-top: 1.5rem; padding: 1.2rem; border: 1px solid var(--line); background: var(--paper-3); }
+	.capability-path p { margin: 0; color: var(--ink-2); line-height: 1.75; }
+	.capability-support { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 1px; border: 1px solid var(--line); background: var(--line); }
+	.capability-support article { background: var(--paper); padding: 1.2rem; }
+	.capability-support span { color: var(--accent-indigo-deep); font-size: .76rem; font-weight: 600; }
+	.capability-support p { margin-top: .65rem; color: var(--ink-2); font-size: .88rem; line-height: 1.7; }
 	.contract-details { border-block: 1px solid var(--line); background: var(--paper-3); color: var(--ink-1); }
 	.contract-details__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); }
 	.contract-details article { background: var(--paper-3); padding: 1.3rem; }
@@ -149,7 +195,7 @@ const structuredData = {
 	.next-decision__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
 	.next-decision__grid > div:last-child > div { display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; margin-top: 1.5rem; }
 	.next-decision__grid > div:last-child > div > a:not(.btn) { color: var(--accent-indigo-deep); text-decoration: none; }
-	@media (max-width: 1050px) { .outputs__list article { grid-template-columns: 1fr; } .outputs__list article > header { border-right: 0; border-bottom: 1px solid var(--line); } }
-	@media (max-width: 900px) { .situation-hero__grid, .commission-intro__grid, .section-head, .applications__grid, .next-decision__grid, .fit__grid, .scopes__grid, .contract-details__grid, .outputs__intro { grid-template-columns: 1fr; } .depth-nav { position: static; } .depth-nav .container { grid-template-columns: 1fr 1fr; } .outputs__list dl { grid-template-columns: 1fr; } .outputs__list dl > div + div { border-top: 1px solid var(--line); border-left: 0; } }
-	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .situation-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-intro dl div, .scopes dl div { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } .outputs__list article > header, .outputs__list dl > div { padding: 1rem; } }
+	@media (max-width: 1050px) { .delivery-package, .outputs__list article { grid-template-columns: 1fr; } .delivery-package > header, .outputs__list article > header { border-right: 0; border-bottom: 1px solid var(--line); } }
+	@media (max-width: 900px) { .situation-hero__grid, .commission-intro__grid, .section-head, .applications__grid, .next-decision__grid, .fit__grid, .scopes__grid, .contract-details__grid, .outputs__intro, .outputs__components, .delivery-modes__grid, .capability-path, .capability-support { grid-template-columns: 1fr; } .depth-nav { position: static; } .depth-nav .container { grid-template-columns: 1fr 1fr; } .delivery-package dl, .outputs__list dl { grid-template-columns: 1fr; } .delivery-package dl > div + div, .outputs__list dl > div + div { border-top: 1px solid var(--line); border-left: 0; } }
+	@media (max-width: 620px) { .situation-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .situation-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-intro dl div, .scopes dl div, .evidence-validity { grid-template-columns: 1fr; gap: .35rem; } .depth-nav .container { grid-template-columns: 1fr; } .delivery-package > header, .delivery-package dl > div, .outputs__list article > header, .outputs__list dl > div { padding: 1rem; } }
 </style>

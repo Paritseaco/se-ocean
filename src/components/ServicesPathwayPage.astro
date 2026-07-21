@@ -16,6 +16,10 @@ const managedList = blockByKey(managed.entry, "list");
 const managedAdvisory = blockByKey(managed.entry, "advisory");
 const managedStop = blockByKey(managed.entry, "stop");
 const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => [service.slug, blockByKey(managed.entry, `service:${service.slug}`)]));
+const thaiHeroHeadline = "ก่อนเริ่มงาน คุณควรรู้ว่ากำลังซื้ออะไร จะได้รับอะไร และนำไปใช้ต่ออย่างไร";
+const heroHeadline = th && managedHero?.headline === "เมื่อรู้ว่าต้องตรวจอะไรต่อ คุณควรรู้ว่ากำลังจ่ายให้กับอะไร"
+	? thaiHeroHeadline
+	: managedHero?.headline || (th ? thaiHeroHeadline : "Once you know what needs examining, you should know exactly what the work includes.");
 ---
 
 	<Base
@@ -25,7 +29,7 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 >
 	<section class="work-hero">
 		<div class="container work-hero__grid">
-			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "งานที่ว่าจ้างได้" : "Commissionable work")}</p><h1>{managedHero?.headline || (th ? "เมื่อรู้ว่าต้องตรวจอะไรต่อ คุณควรรู้ว่ากำลังจ่ายให้กับอะไร" : "Once you know what needs examining, you should know exactly what the work includes.")}</h1></div>
+			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "งานที่ว่าจ้างได้" : "Commissionable work")}</p><h1>{heroHeadline}</h1></div>
 			<aside><p>{managedHero?.principle || (th ? "แต่ละระดับจบในตัวเอง" : "Every depth stands alone.")}</p><strong>{managedHero?.lede || (th ? "งานถัดไปเริ่มเมื่อหลักฐานรองรับ ไม่ใช่เพราะต้องเดินตามเส้นทางให้ครบ" : "Later work opens when the evidence supports it—not because the pathway must continue.")}</strong></aside>
 		</div>
 	</section>
@@ -46,12 +50,12 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 						{(() => { const override = serviceOverrides[service.slug]; return <>
 						<header class="commission-list__identity">
 							<span>{service.level}</span>
-							<div><small>{th ? service.name.en : (override?.eyebrow || service.name.en)}</small><h3>{th ? service.name.th : (override?.title || service.short.en)}</h3></div>
-							<b>{th ? "ดูขอบเขตงาน" : "View the commission"}<i aria-hidden="true">↗</i></b>
+							<div>{!th && <small>{override?.eyebrow || service.name.en}</small>}<h3>{th ? service.name.th : (override?.title || service.short.en)}</h3></div>
+							<b>{th ? "ดูชิ้นงานและวิธีใช้" : "View outputs and use"}<i aria-hidden="true">↗</i></b>
 						</header>
 						<div class="commission-list__body">
 							<div class="commission-list__situation"><small>{th ? "เริ่มที่นี่ เมื่อคุณกำลังคิดว่า" : "Begin here when you are thinking"}</small><blockquote>“{override?.note || service.feltSituation[lang]}”</blockquote></div>
-							<div class="commission-list__contract"><small>{th ? "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ" : "What you can carry forward"}</small><p>{service.clientOutcome[lang]}</p><div class="commission-list__output"><span>{th ? "ชิ้นงานหลัก" : "Primary output"}</span><strong>{service.outputs[0].name[lang]}</strong><small>{service.outputs[0].use[lang]}</small></div><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
+							<div class="commission-list__contract"><small>{th ? "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ" : "What you can carry forward"}</small><p>{service.clientOutcome[lang]}</p><div class="commission-list__output"><span>{th ? "สิ่งส่งมอบหลักหนึ่งชุด" : "One integrated delivery package"}</span><div><strong>{service.deliveryPackage.name[lang]}</strong><small>{service.deliveryPackage.use[lang]}</small><em>{service.deliveryPackage.compositionNote[lang]}</em></div></div><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
 						</div>
 						</> })()}
 					</a>
@@ -63,7 +67,7 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 	<section class="advisory section">
 		<div class="container advisory__grid">
 			<div><p class="eyebrow">{managedAdvisory?.eyebrow || (th ? "ทางคู่ขนาน" : "Parallel path")}</p><h2>{managedAdvisory?.title || advisory.name[lang]}</h2><blockquote>“{managedAdvisory?.note || advisory.feltSituation[lang]}”</blockquote></div>
-			<div><p>{managedAdvisory?.body || advisory.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? "ดูขอบเขต Advisory" : "Review the advisory commission"} →</a></div>
+			<div><p>{managedAdvisory?.body || advisory.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? "ดูชิ้นงานและขอบเขตงานที่ปรึกษา" : "Review the advisory commission"} →</a></div>
 		</div>
 	</section>
 
@@ -95,6 +99,7 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 	.commission-list__identity > span { align-self: start; color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .72rem; line-height: 1.5; }
 	.commission-list__items small { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
 	.commission-list__identity h3 { margin-top: .25rem; color: var(--ink-1); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 500; line-height: 1.35; }
+	.commission-list__identity div > h3:first-child { margin-top: 0; }
 	.commission-list__identity b { display: flex; gap: .8rem; align-items: center; color: var(--accent-indigo-deep); font-size: .78rem; font-weight: 500; }
 	.commission-list__identity i { display: grid; width: 2.25rem; height: 2.25rem; border: 1px solid currentColor; border-radius: 50%; place-items: center; font-size: 1rem; font-style: normal; transition: background 180ms ease, color 180ms ease; }
 	.commission-list__items > a:hover .commission-list__identity i { background: var(--accent-indigo-deep); color: var(--paper); }
@@ -104,10 +109,12 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 	.commission-list__situation blockquote { max-width: 34ch; margin: .9rem 0 0; color: var(--ink-1); font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.55; }
 	.commission-list__contract { border-left: 1px solid var(--line); }
 	.commission-list__contract > p { max-width: 58ch; margin-top: .9rem; color: var(--ink-1); font-size: .98rem; line-height: 1.75; }
-	.commission-list__output { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .2rem 1rem; margin-top: 1.2rem; padding: .85rem 1rem; border-left: 2px solid var(--accent-amber); background: var(--paper-2); }
-	.commission-list__output > span { grid-row: span 2; color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; }
-	.commission-list__output strong { color: var(--ink-1); font-size: .9rem; font-weight: 600; }
-	.commission-list__output small { color: var(--ink-2); font-family: inherit; font-size: .78rem; line-height: 1.55; text-transform: none; }
+	.commission-list__output { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .7rem 1rem; margin-top: 1.2rem; padding: .95rem 1rem; border-left: 2px solid var(--accent-amber); background: var(--paper-2); }
+	.commission-list__output > span { color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; line-height: 1.5; text-transform: uppercase; }
+	.commission-list__output > div { display: grid; gap: .3rem; }
+	.commission-list__output strong { color: var(--ink-1); font-size: .88rem; font-weight: 600; }
+	.commission-list__output small { color: var(--ink-2); font-family: inherit; font-size: .76rem; line-height: 1.55; text-transform: none; }
+	.commission-list__output em { margin-top: .35rem; color: var(--ink-3); font-size: .7rem; font-style: normal; line-height: 1.55; }
 	.commission-list__contract dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.4rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
 	.commission-list__contract dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .62rem; text-transform: uppercase; }
 	.commission-list__contract dd { margin: .35rem 0 0; color: var(--ink-2); font-size: .82rem; line-height: 1.5; }
@@ -124,5 +131,5 @@ const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => 
 	.stop-logic__grid > div:last-child > p { color: var(--ink-2); }
 	.stop-logic .btn { margin-top: 1.5rem; }
 	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .section-head__guide { padding-left: 0; } .commission-list__body { grid-template-columns: 1fr; } .commission-list__contract { border-top: 1px solid var(--line); border-left: 0; } }
-	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-list__identity { grid-template-columns: 2rem minmax(0, 1fr); padding: 1rem; } .commission-list__identity b { grid-column: 2; justify-self: start; } .commission-list__situation, .commission-list__contract { padding: 1.25rem 1rem; } .commission-list__contract dl { grid-template-columns: 1fr; } .commission-list__output { grid-template-columns: 1fr; } .commission-list__output > span { grid-row: auto; } }
+	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-list__identity { grid-template-columns: 2rem minmax(0, 1fr); padding: 1rem; } .commission-list__identity b { grid-column: 2; justify-self: start; } .commission-list__situation, .commission-list__contract { padding: 1.25rem 1rem; } .commission-list__contract dl { grid-template-columns: 1fr; } .commission-list__output { grid-template-columns: 1fr; } }
 </style>

@@ -5,19 +5,19 @@ const { lang = "en" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const t = th ? {
-	title: "Technology Adoption Working Preview",
-	lede: "ใช้กับเครื่องมือหนึ่งอย่างและ workflow จริงหนึ่งเรื่อง เพื่อทำให้สิ่งที่จะเปลี่ยน บทบาทมนุษย์ และการทดลอง 30 วันชัดขึ้น",
-	privacy: "ข้อมูลทั้งหมดอยู่ใน browser หน้านี้ไม่ส่งหรือบันทึกคำตอบไปยัง SE Ocean",
+	title: "ตัวอย่างแบบทำงานสำหรับการนำเทคโนโลยีไปใช้",
+	lede: "ใช้กับเครื่องมือหนึ่งอย่างและงานจริงหนึ่งเรื่อง เพื่อทำให้สิ่งที่จะเปลี่ยน บทบาทของมนุษย์ และการทดลอง 30 วันชัดขึ้น",
+	privacy: "ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์ หน้านี้ไม่ส่งหรือบันทึกคำตอบไปยัง SE Ocean",
 	print: "พิมพ์ / บันทึก PDF",
 	reset: "ล้างแบบฟอร์ม",
 	sections: [
-		["01", "Change brief", "เครื่องมือกำลังเข้ามาช่วยงานอะไร และเหตุใดจึงสำคัญตอนนี้", ["เครื่องมือหรือเทคโนโลยี", "workflow ที่จะเปลี่ยน", "ผลที่ต้องการให้ดีขึ้น", "สิ่งที่ไม่ควรเสียไประหว่างเปลี่ยน"]],
-		["02", "Role impact map", "แยกสิ่งที่บทบาทเดิมจะหยุด เริ่ม และยังต้องรับผิดชอบ", ["บทบาทที่ได้รับผล", "งานที่อาจหยุดทำ", "งานหรือ judgment ที่ต้องเพิ่ม", "ความรับผิดชอบที่ยังเป็นของมนุษย์"]],
-		["03", "Use / non-use boundary", "ทำให้การใช้และไม่ใช้มีเหตุผลที่ตรวจสอบได้", ["ใช้เมื่อ", "ไม่ใช้เมื่อ", "ต้องมีคนตรวจเมื่อ", "เงื่อนไขที่ต้องหยุดและ escalate"]],
-		["04", "30-day experiment", "ทดลองให้เล็กพอที่จะเห็นพฤติกรรมจริงก่อนบังคับใช้หรือขยายผล", ["สมมติฐานที่กำลังทดสอบ", "เจ้าของการทดลอง", "สัญญาณคุณภาพและ trust", "วันที่และเงื่อนไขทบทวน"]],
+		["01", "สรุปการเปลี่ยนแปลง", "เครื่องมือกำลังเข้ามาช่วยงานอะไร และเหตุใดจึงสำคัญตอนนี้", ["เครื่องมือหรือเทคโนโลยี", "งานหรือขั้นตอนที่จะเปลี่ยน", "ผลที่ต้องการให้ดีขึ้น", "สิ่งที่ไม่ควรเสียไประหว่างเปลี่ยน"]],
+		["02", "แผนที่ผลกระทบต่อบทบาท", "แยกสิ่งที่บทบาทเดิมจะหยุด เริ่ม และยังต้องรับผิดชอบ", ["บทบาทที่ได้รับผล", "งานที่อาจหยุดทำ", "งานหรือดุลยพินิจที่ต้องเพิ่ม", "ความรับผิดชอบที่ยังเป็นของมนุษย์"]],
+		["03", "ขอบเขตการใช้และไม่ใช้", "ทำให้การใช้และไม่ใช้มีเหตุผลที่ตรวจสอบได้", ["ใช้เมื่อ", "ไม่ใช้เมื่อ", "ต้องมีคนตรวจเมื่อ", "เงื่อนไขที่ต้องหยุดและยกระดับปัญหา"]],
+		["04", "การทดลอง 30 วัน", "ทดลองให้เล็กพอที่จะเห็นพฤติกรรมจริงก่อนบังคับใช้หรือขยายผล", ["สมมติฐานที่กำลังทดสอบ", "ผู้รับผิดชอบการทดลอง", "สัญญาณคุณภาพและความไว้วางใจ", "วันที่และเงื่อนไขทบทวน"]],
 	],
-	boundary: "นี่เป็น working preview ไม่ใช่ diagnosis และไม่ยืนยันว่าเครื่องมือนี้เหมาะกับองค์กรของคุณ Full Kit เพิ่ม responsibility matrix, decision log, review checklist, worked example และ versioning guide",
-	cta: "ดูขอบเขตของ Full Kit",
+	boundary: "นี่เป็นตัวอย่างแบบทำงาน ไม่ใช่การวินิจฉัยและไม่ยืนยันว่าเครื่องมือนี้เหมาะกับองค์กรของคุณ ชุดเครื่องมือฉบับเต็มเพิ่มตารางความรับผิดชอบ บันทึกการตัดสินใจ รายการตรวจทบทวน ตัวอย่างสมมติ และคู่มือการจัดการเวอร์ชัน",
+	cta: "ดูขอบเขตของชุดเครื่องมือฉบับเต็ม",
 } : {
 	title: "Technology Adoption Working Preview",
 	lede: "Use one tool and one real workflow to clarify what should change, what remains human, and what a responsible 30-day experiment needs to test.",
@@ -35,9 +35,9 @@ const t = th ? {
 };
 ---
 <Base lang={lang} title={t.title} description={t.lede} robots="noindex,follow">
-	<section class="workbook-hero section"><div class="container workbook-hero__grid"><div><p class="eyebrow">Human-centered technology adoption</p><h1>{t.title}</h1><p>{t.lede}</p></div><aside><span>{th ? "Private by default" : "Private by default"}</span><p>{t.privacy}</p></aside></div></section>
+	<section class="workbook-hero section"><div class="container workbook-hero__grid"><div><p class="eyebrow">{th ? "การนำเทคโนโลยีไปใช้โดยไม่มองข้ามมนุษย์" : "Human-centered technology adoption"}</p><h1>{t.title}</h1><p>{t.lede}</p></div><aside><span>{th ? "คำตอบเป็นส่วนตัว" : "Private by default"}</span><p>{t.privacy}</p></aside></div></section>
 	<form class="workbook" data-workbook>
-		<div class="container workbook-actions"><p>{th ? "Working preview · 4 worksheets" : "Working preview · 4 worksheets"}</p><div><button type="button" class="btn btn-secondary" data-print>{t.print}</button><button type="reset" class="text-button">{t.reset}</button></div></div>
+		<div class="container workbook-actions"><p>{th ? "ตัวอย่างแบบทำงาน · 4 ส่วน" : "Working preview · 4 worksheets"}</p><div><button type="button" class="btn btn-secondary" data-print>{t.print}</button><button type="reset" class="text-button">{t.reset}</button></div></div>
 		{t.sections.map(([number, title, description, prompts]) => (
 			<section class="worksheet section"><div class="container worksheet__grid"><header><span>{number}</span><h2>{title}</h2><p>{description}</p></header><div class="worksheet__fields">{(prompts as string[]).map((prompt, index) => <label><span>{String(index + 1).padStart(2, "0")}</span><strong>{prompt}</strong><textarea rows="4" autocomplete="off"></textarea></label>)}</div></div></section>
 		))}

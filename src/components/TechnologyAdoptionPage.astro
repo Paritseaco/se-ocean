@@ -14,14 +14,15 @@ const managedMethod = blockByKey(managed.entry, "method");
 const managedKit = blockByKey(managed.entry, "kit");
 const managedLab = blockByKey(managed.entry, "lab");
 const managedBoundary = blockByKey(managed.entry, "boundary");
+const managedAiBoundary = blockByKey(managed.entry, "ai-boundary");
 const schema = {
 	"@context": "https://schema.org",
 	"@type": "ItemList",
-	name: th ? "Human-Centered Technology Adoption" : "Human-Centered Technology Adoption",
+	name: th ? "การนำเทคโนโลยีไปใช้โดยไม่ทิ้งคนไว้ข้างหลัง" : "Human-Centered Technology Adoption",
 	url: absoluteUrl(`${prefix}/technology-adoption`),
 	itemListElement: [
-		{ "@type": "ListItem", position: 1, name: "Human-Centered Technology Adoption Kit", url: absoluteUrl(`${prefix}/technology-adoption#kit`) },
-		{ "@type": "ListItem", position: 2, name: "Applied Adoption Lab", url: absoluteUrl(`${prefix}/technology-adoption#lab`) },
+		{ "@type": "ListItem", position: 1, name: th ? "ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้" : "Human-Centered Technology Adoption Kit", url: absoluteUrl(`${prefix}/technology-adoption#kit`) },
+		{ "@type": "ListItem", position: 2, name: th ? "ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง" : "Applied Adoption Lab", url: absoluteUrl(`${prefix}/technology-adoption#lab`) },
 	],
 };
 const fallbackCopy = th ? {
@@ -30,16 +31,17 @@ const fallbackCopy = th ? {
 	cta: "เล่าการเปลี่ยนแปลงที่กำลังเกิดขึ้น",
 	problemTitle: "เมื่อการต่อต้านไม่ใช่ปัญหาของคน",
 	problemBody: "คนอาจไม่ได้ต่อต้านเพราะไม่อยากพัฒนา แต่อาจยังไม่เห็นว่าเครื่องมือนี้เข้ามาอยู่ตรงไหนของงาน ใครยังถือความรับผิดชอบ อะไรต้องตรวจโดยมนุษย์ และบทบาทของเขาจะเปลี่ยนอย่างไร",
-	signals: ["ซื้อเครื่องมือแล้ว แต่ไม่มีใครกำหนดวิธีใช้ในงานจริง", "บังคับใช้แล้ว แต่คนสร้างวิธีเลี่ยงหรือใช้แบบเงียบ ๆ", "ผู้นำคาดหวัง performance แต่ไม่ได้ออกแบบเวลาเรียนรู้และเกณฑ์คุณภาพ", "AI เร่งงานบางส่วน แต่เพิ่มความสับสนเรื่องอำนาจและความรับผิดชอบ"],
+	signals: ["ซื้อเครื่องมือแล้ว แต่ไม่มีใครกำหนดวิธีใช้ในงานจริง", "บังคับใช้แล้ว แต่คนสร้างวิธีเลี่ยงหรือไม่ใช้โดยไม่พูดออกมา", "ผู้นำคาดหวังผลลัพธ์ที่ดีขึ้น แต่ไม่ได้ออกแบบเวลาเรียนรู้และเกณฑ์คุณภาพ", "AI เร่งงานบางส่วน แต่เพิ่มความสับสนเรื่องอำนาจและความรับผิดชอบ"],
 	methodTitle: "เราไม่ได้เริ่มจากเครื่องมือ เราเริ่มจากงานที่คนต้องรับผิดชอบ",
-	method: ["อ่าน workflow, authority, human load และ decision consequence ที่มีอยู่", "กำหนด use case, non-use case และจุดที่ต้องมี human review", "ออกแบบ role transition และ operating agreement ร่วมกับคนที่ทำงานจริง", "ทดลองในขอบเขตเล็ก สังเกต adoption, workaround, quality และ trust แล้วค่อยขยาย"],
-	kitTitle: "Human-Centered Technology Adoption Kit",
-	kitBody: "ชุด template และ framework แบบซื้อครั้งเดียว สำหรับทีมที่ต้องการเริ่มออกแบบเองโดยไม่ต้องจ้างเราในทุกขั้น",
-	kitItems: ["Role-impact map", "Use-case / non-use-case canvas", "Human–AI responsibility matrix", "Workflow experiment sheet", "Review checklist และ implementation decision log"],
-	labTitle: "Applied Adoption Lab",
-	labBody: "training + working session ที่นำเครื่องมือจริงและ workflow จริงเข้ามาทำงานร่วมกัน ไม่ใช่คอร์ส AI ทั่วไปและไม่ใช่การสั่งให้ทุกคนใช้เครื่องมือ",
-	labItems: ["นำปัญหาการนำไปใช้จริงหนึ่งเรื่องเข้ามา", "ทำ role และ workflow mapping", "กำหนด human review rules และขอบเขตความรับผิดชอบ", "วาง 30-day operating experiment พร้อมเกณฑ์ทบทวน"],
-	boundary: "Kit ช่วยให้คุณเริ่มคิดเองได้ ส่วน Lab ช่วยให้ทีมออกแบบและทดลองกับระบบจริง หากปัญหาลึกถึง authority, workflow หรือ operating model เราจะบอกตรง ๆ ว่าควรต่อด้วย Diagnostic หรือ Architecture หรือไม่",
+	method: ["อ่านขั้นตอนการทำงาน อำนาจตัดสินใจ ภาระของคน และผลของการตัดสินใจที่มีอยู่", "กำหนดกรณีที่ควรใช้ ไม่ควรใช้ และจุดที่ต้องมีมนุษย์ตรวจทาน", "ออกแบบการเปลี่ยนบทบาทและข้อตกลงการทำงานร่วมกับคนที่ทำงานจริง", "ทดลองในขอบเขตเล็ก สังเกตการใช้จริง วิธีเลี่ยง คุณภาพ และความไว้วางใจ แล้วค่อยตัดสินใจว่าจะขยายหรือไม่"],
+	kitTitle: "ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้",
+	kitBody: "ชุดวิธีทำงานที่ซื้อครั้งเดียวและใช้ซ้ำได้ สำหรับทีมที่ต้องการออกแบบการเปลี่ยนแปลงด้วยตัวเอง โดยไม่ต้องจ้าง SE Ocean ในทุกขั้น",
+	kitItems: ["แผนที่ผลกระทบต่อบทบาทและความรับผิดชอบ", "ขอบเขตว่าเมื่อใดควรใช้ ไม่ควรใช้ และต้องให้มนุษย์ตรวจทาน", "ชุดทดลองและทบทวน 30 วัน พร้อมรายการตรวจและบันทึกการตัดสินใจ"],
+	labTitle: "ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง",
+	labBody: "การเรียนรู้และทำงานร่วมกันด้วยเครื่องมือจริงหนึ่งอย่างและงานจริงหนึ่งเรื่อง จบด้วยข้อตกลงและการทดลองที่ทีมถือไปใช้ต่อได้ ไม่ใช่คอร์ส AI ทั่วไปหรือคำสั่งให้ทุกคนใช้เครื่องมือ",
+	labItems: ["ข้อตกลงร่วมว่าเครื่องมือเข้ามาช่วยงานตรงไหน", "ขอบเขตบทบาท ความรับผิดชอบ และการตรวจทานโดยมนุษย์", "แผนทดลอง 30 วัน พร้อมเกณฑ์หยุด ปรับ ขยาย หรือส่งต่อ"],
+	boundary: "ชุดเครื่องมือช่วยให้ทีมเริ่มออกแบบเองได้ ส่วนห้องทดลองช่วยให้ทีมออกแบบและทดสอบกับระบบจริง หากปัญหาลึกถึงอำนาจ ขั้นตอนการทำงาน หรือโครงสร้างการดำเนินงาน เราจะบอกตรง ๆ ว่าควรเปลี่ยนไปตรวจหรือออกแบบระบบให้ลึกขึ้นหรือไม่",
+	intake: "ทุกคำขอจะถูกประเมินโดย SE Ocean ก่อนรับงาน เพื่อกำหนดว่าควรเริ่มด้วยรูปแบบใด ขอบเขตเท่าไร และสิ่งส่งมอบใดเหมาะกับสถานการณ์นั้น โดยยืนยันผู้เกี่ยวข้อง เกณฑ์ทบทวน และสิ่งที่ไม่รวมก่อนเริ่ม",
 	}: {
 	title: "Bring technology in without leaving people behind",
 	lede: "New tools change more than workflow. They change roles, responsibility, and what competent work feels like. We help organizations design adoption so technology improves human work and judgment instead of asking people to disappear into the tool.",
@@ -56,33 +58,101 @@ const fallbackCopy = th ? {
 	labBody: "A training and working session built around one real tool and one real workflow. It is not generic AI training and it is not a mandate to use the tool.",
 	labItems: ["Bring one live adoption problem", "Map roles and workflow", "Set human review rules and responsibility boundaries", "Leave with a 30-day operating experiment and review criteria"],
 	boundary: "The Kit helps you begin the thinking yourself. The Lab helps a team design and test the change in its real system. If the issue reaches authority, workflow, or operating-model depth, we will say whether Diagnostic or Architecture is the responsible next step.",
+	intake: "SE Ocean reviews every request before accepting the work, so the entry point, scope, delivery package, participants, review conditions, and exclusions fit the actual situation.",
+};
+const legacyThaiTerms = /\b(?:judgment|performance|workflow|authority|human load|decision consequence|use case|non-use case|human review|role transition|operating agreement|adoption|workaround|quality|trust|template|framework|training|Lab|Kit|Diagnostic|Architecture|implementation)\b/i;
+const textOrFallback = (value: string | undefined, fallback: string) => value && !(th && legacyThaiTerms.test(value)) ? value : fallback;
+const itemsOrFallback = (items: Array<{ title?: string; body?: string }> | undefined, field: "title" | "body", fallback: string[]) => {
+	const values = items?.map((item) => item[field] || "").filter(Boolean) || [];
+	return values.length > 0 && !(th && values.some((value) => legacyThaiTerms.test(value))) ? values : fallback;
 };
 const copy = {
 	...fallbackCopy,
 	title: managed.entry?.data?.title || fallbackCopy.title,
-	lede: managedHero?.headline || fallbackCopy.lede,
+	lede: textOrFallback(managedHero?.headline, fallbackCopy.lede),
 	cta: fallbackCopy.cta,
-	problemTitle: managedProblem?.title || fallbackCopy.problemTitle,
-	problemBody: managedProblem?.body || fallbackCopy.problemBody,
-	signals: managedProblem?.items?.length ? managedProblem.items.map((item) => item.title || "") : fallbackCopy.signals,
-	methodTitle: managedMethod?.title || fallbackCopy.methodTitle,
-	method: managedMethod?.items?.length ? managedMethod.items.map((item) => item.body || "") : fallbackCopy.method,
-	kitTitle: managedKit?.title || fallbackCopy.kitTitle,
-	kitBody: managedKit?.body || fallbackCopy.kitBody,
-	kitItems: managedKit?.items?.length ? managedKit.items.map((item) => item.title || "") : fallbackCopy.kitItems,
-	labTitle: managedLab?.title || fallbackCopy.labTitle,
-	labBody: managedLab?.body || fallbackCopy.labBody,
-	labItems: managedLab?.items?.length ? managedLab.items.map((item) => item.title || "") : fallbackCopy.labItems,
-	boundary: managedBoundary?.body || fallbackCopy.boundary,
+	problemTitle: textOrFallback(managedProblem?.title, fallbackCopy.problemTitle),
+	problemBody: textOrFallback(managedProblem?.body, fallbackCopy.problemBody),
+	signals: itemsOrFallback(managedProblem?.items, "title", fallbackCopy.signals),
+	methodTitle: textOrFallback(managedMethod?.title, fallbackCopy.methodTitle),
+	method: itemsOrFallback(managedMethod?.items, "body", fallbackCopy.method),
+	kitTitle: textOrFallback(managedKit?.title, fallbackCopy.kitTitle),
+	kitBody: textOrFallback(managedKit?.body, fallbackCopy.kitBody),
+	kitItems: itemsOrFallback(managedKit?.items, "title", fallbackCopy.kitItems),
+	labTitle: textOrFallback(managedLab?.title, fallbackCopy.labTitle),
+	labBody: textOrFallback(managedLab?.body, fallbackCopy.labBody),
+	labItems: itemsOrFallback(managedLab?.items, "title", fallbackCopy.labItems),
+	boundary: textOrFallback(managedBoundary?.body, fallbackCopy.boundary),
+};
+const comparisonFallback = th ? {
+	title: "คุณกำลังนำ AI หนึ่งเรื่องมาใช้ หรือกำลังเปลี่ยนวิธีที่ทั้งองค์กรทำงาน?",
+	lede: "สองเรื่องนี้เกี่ยวข้องกัน แต่ไม่ใช่งานขนาดเดียวกัน และไม่ควรถูกขายต่อกันโดยอัตโนมัติ",
+	adoption: {
+		name: "การนำ AI มาใช้กับงานจริง",
+		unit: "หนึ่งเครื่องมือ หนึ่งกรณีใช้งาน หนึ่งขั้นตอนงาน หรือหนึ่งทีม",
+		question: "จะใช้ตรงไหน ใครรับผิดชอบ ต้องให้มนุษย์ตรวจอะไร และหลักฐานแบบใดจึงพอจะขยาย",
+		result: "ข้อตกลงการใช้ ขอบเขตมนุษย์กับ AI การทดลอง เกณฑ์คุณภาพ และการตัดสินใจว่าจะหยุด ปรับ หรือขยาย",
+		role: "SE Ocean รับผิดชอบงานระดับนี้ได้โดยตรง ตั้งแต่การอ่านปัญหา ออกแบบการทดลอง ไปจนถึงแบบขั้นตอนงาน",
+	},
+	transformation: {
+		name: "การเปลี่ยนระบบองค์กรด้วย AI",
+		unit: "หลายขั้นตอนงาน หลายทีม และระบบที่เชื่อมกัน จนกระทบรูปแบบการดำเนินงานขององค์กร",
+		question: "องค์กรต้องเปลี่ยนอำนาจ บทบาท การกำกับดูแล ข้อมูล ความสามารถ เทคโนโลยี และการวัดคุณค่าอย่างไรให้ทำงานร่วมกัน",
+		result: "นิยามปัญหาและความพร้อม แบบระบบเป้าหมาย ลำดับการเปลี่ยน ขอบเขตผู้เชี่ยวชาญ เกณฑ์ตรวจรับ และระบบติดตามผลอย่างต่อเนื่อง",
+		role: "SE Ocean รับผิดชอบการตรวจระบบ ออกแบบระบบการดำเนินงาน และกำกับความตรงของแบบได้ ส่วนการสร้างระบบข้อมูล แพลตฟอร์ม ความมั่นคงปลอดภัย กฎหมาย และการลงมือระดับองค์กร ต้องมีเจ้าของงานหรือผู้เชี่ยวชาญที่รับผิดชอบร่วม",
+	},
+	note: "องค์กรไม่จำเป็นต้องทำโครงการเปลี่ยนทั้งองค์กรเพียงเพราะเริ่มใช้ AI และการทดลองที่สำเร็จหนึ่งเรื่องยังไม่พิสูจน์ว่าทั้งองค์กรพร้อมเปลี่ยน",
+} : {
+	title: "Are you adopting AI in one body of work, or changing how the organization operates?",
+	lede: "The two are related, but they are not the same size of work and should not become an automatic upsell.",
+	adoption: {
+		name: "AI adoption in real work",
+		unit: "One tool, use case, workflow, or team",
+		question: "Where should it be used, who remains accountable, what needs human review, and what evidence would justify scale?",
+		result: "A working agreement, human-AI boundaries, an operating experiment, quality criteria, and a stop-revise-scale decision.",
+		role: "SE Ocean can directly own this work—from the first read and experiment design through bounded workflow architecture.",
+	},
+	transformation: {
+		name: "AI-enabled organizational transformation",
+		unit: "Connected workflows, functions, and systems that change the enterprise operating model",
+		question: "How must authority, roles, governance, data, capability, technology, and value measurement change together?",
+		result: "A readiness diagnosis, target operating-system design, transformation sequence, specialist boundaries, acceptance criteria, and continuing value review.",
+		role: "SE Ocean can own the system diagnosis, operating-system architecture, and design stewardship. Data platforms, technical build, security, legal work, and enterprise rollout require accountable client owners or specialist partners.",
+	},
+	note: "An organization does not need a transformation programme merely because it starts using AI, and one successful use case does not prove enterprise readiness.",
+};
+const managedAiItems = managedAiBoundary?.items || [];
+const comparison = {
+	...comparisonFallback,
+	title: textOrFallback(managedAiBoundary?.title, comparisonFallback.title),
+	lede: textOrFallback(managedAiBoundary?.body, comparisonFallback.lede),
+	note: textOrFallback(managedAiBoundary?.note, comparisonFallback.note),
+	adoption: {
+		...comparisonFallback.adoption,
+		name: textOrFallback(managedAiItems[0]?.title, comparisonFallback.adoption.name),
+		unit: textOrFallback(managedAiItems[0]?.body, comparisonFallback.adoption.unit),
+		question: textOrFallback(managedAiItems[0]?.note, comparisonFallback.adoption.question),
+		result: textOrFallback(managedAiItems[0]?.principle, comparisonFallback.adoption.result),
+		role: textOrFallback(managedAiItems[0]?.role, comparisonFallback.adoption.role),
+	},
+	transformation: {
+		...comparisonFallback.transformation,
+		name: textOrFallback(managedAiItems[1]?.title, comparisonFallback.transformation.name),
+		unit: textOrFallback(managedAiItems[1]?.body, comparisonFallback.transformation.unit),
+		question: textOrFallback(managedAiItems[1]?.note, comparisonFallback.transformation.question),
+		result: textOrFallback(managedAiItems[1]?.principle, comparisonFallback.transformation.result),
+		role: textOrFallback(managedAiItems[1]?.role, comparisonFallback.transformation.role),
+	},
 };
 ---
 <Base lang={lang} title={copy.title} description={copy.lede} structuredData={schema}>
-	<section class="adoption-hero section"><div class="container adoption-hero-grid"><div><p class="eyebrow">{th ? "Human-centered technology adoption" : "Human-centered technology adoption"}</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{copy.cta} <span aria-hidden="true">→</span></a></div><aside class="adoption-aside"><span>01</span><p>{managedHero?.principle || (th ? "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวมันช่วยให้คนใช้ judgment ได้ดีขึ้น" : "Technology helps people when the system around it lets them use judgment better.")}</p></aside></div></section>
+	<section class="adoption-hero section"><div class="container adoption-hero-grid"><div><p class="eyebrow">{th ? "การนำเทคโนโลยีไปใช้โดยไม่ทิ้งคนไว้ข้างหลัง" : "Human-centered technology adoption"}</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{copy.cta} <span aria-hidden="true">→</span></a></div><aside class="adoption-aside"><span>01</span><p>{textOrFallback(managedHero?.principle, th ? "เทคโนโลยีจะช่วยคนได้ ก็ต่อเมื่อระบบรอบตัวช่วยให้คนใช้ดุลยพินิจได้ดีขึ้น" : "Technology helps people when the system around it lets them use judgment better.")}</p></aside></div></section>
 	<section class="adoption-section section"><div class="container split"><p class="section-number">02</p><div><h2>{copy.problemTitle}</h2><p class="body-copy">{copy.problemBody}</p><ul class="signal-list">{copy.signals.map((signal) => <li>{signal}</li>)}</ul></div></div></section>
 	<section class="adoption-section adoption-section--quiet section"><div class="container split"><p class="section-number">03</p><div><h2>{copy.methodTitle}</h2><ol class="method-list">{copy.method.map((step, i) => <li><span>{String(i + 1).padStart(2, "0")}</span><p>{step}</p></li>)}</ol></div></div></section>
-	<section class="adoption-products section"><div class="container"><div class="section-intro"><p class="eyebrow">{th ? "สองรูปแบบที่เริ่มได้" : "Two ways to begin"}</p><h2>{th ? "เริ่มด้วยกรอบคิด หรือทำงานกับระบบจริง" : "Start with a framework, or work inside the real system"}</h2></div><div class="product-grid"><article id="kit" class="product-card"><p class="section-number">04A</p><h3>{copy.kitTitle}</h3><p>{copy.kitBody}</p><ul>{copy.kitItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/technology-adoption/kit`}>{th ? "ดูขอบเขตและสิ่งที่ได้รับ" : "See the scope and contents"} <span aria-hidden="true">→</span></a></article><article id="lab" class="product-card product-card--dark"><p class="section-number">04B</p><h3>{copy.labTitle}</h3><p>{copy.labBody}</p><ul>{copy.labItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/technology-adoption/lab`}>{th ? "ดูรูปแบบของ Lab" : "See how the Lab works"} <span aria-hidden="true">→</span></a></article></div></div></section>
+	<section class="adoption-levels section"><div class="container"><header class="levels-intro"><p class="section-number">04</p><div><p class="eyebrow">{th ? "แยกขอบเขตก่อนเรียกชื่อโครงการ" : "Separate the scope before naming the programme"}</p><h2>{comparison.title}</h2><p>{comparison.lede}</p></div></header><div class="level-grid"><article><span>{th ? "ระดับงานที่มีขอบเขต" : "Bounded work"}</span><h3>{comparison.adoption.name}</h3><dl><div><dt>{th ? "หน่วยที่เปลี่ยน" : "Unit of change"}</dt><dd>{comparison.adoption.unit}</dd></div><div><dt>{th ? "คำถามที่ต้องตอบ" : "Question to answer"}</dt><dd>{comparison.adoption.question}</dd></div><div><dt>{th ? "สิ่งที่ต้องถือไปใช้ได้" : "Usable result"}</dt><dd>{comparison.adoption.result}</dd></div></dl><p class="role-note">{comparison.adoption.role}</p></article><article><span>{th ? "ระดับหลายระบบ" : "Cross-system work"}</span><h3>{comparison.transformation.name}</h3><dl><div><dt>{th ? "หน่วยที่เปลี่ยน" : "Unit of change"}</dt><dd>{comparison.transformation.unit}</dd></div><div><dt>{th ? "คำถามที่ต้องตอบ" : "Question to answer"}</dt><dd>{comparison.transformation.question}</dd></div><div><dt>{th ? "สิ่งที่ต้องถือไปใช้ได้" : "Usable result"}</dt><dd>{comparison.transformation.result}</dd></div></dl><p class="role-note">{comparison.transformation.role}</p></article></div><p class="level-note">{comparison.note}</p><div class="level-links"><a href={`${prefix}/services/system-diagnostic`}>{th ? "ดูงานตรวจระบบและความพร้อม" : "See system diagnosis and readiness"} →</a><a href={`${prefix}/services/system-architecture`}>{th ? "ดูงานออกแบบระบบเป้าหมาย" : "See target system architecture"} →</a></div></div></section>
+	<section class="adoption-products section"><div class="container"><div class="section-intro"><p class="eyebrow">{th ? "สองรูปแบบที่เริ่มได้" : "Two ways to begin"}</p><h2>{th ? "เลือกใช้ชุดเครื่องมือเอง หรือทำงานกับระบบจริงร่วมกัน" : "Start with a framework, or work inside the real system"}</h2><p class="intake-note">{copy.intake}</p></div><div class="product-grid"><article id="kit" class="product-card"><p class="section-number">05A</p><h3>{copy.kitTitle}</h3><p>{copy.kitBody}</p><ul>{copy.kitItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/technology-adoption/kit`}>{th ? "ดูชิ้นงาน วิธีใช้ และขอบเขต" : "See the scope and contents"} <span aria-hidden="true">→</span></a></article><article id="lab" class="product-card product-card--dark"><p class="section-number">05B</p><h3>{copy.labTitle}</h3><p>{copy.labBody}</p><ul>{copy.labItems.map((item) => <li>{item}</li>)}</ul><a class="text-link" href={`${prefix}/technology-adoption/lab`}>{th ? "ดูชิ้นงานและรูปแบบการทำงานร่วมกัน" : "See how the Lab works"} <span aria-hidden="true">→</span></a></article></div></div></section>
 	<section class="adoption-boundary section"><div class="container boundary-grid"><p class="eyebrow">{th ? "ขอบเขต" : "Boundary"}</p><p>{copy.boundary}</p></div></section>
 </Base>
 <style>
-.adoption-hero{padding-block:clamp(4rem,7vw,6rem);border-bottom:1px solid var(--line);background:linear-gradient(110deg,var(--paper) 0 68%,var(--paper-2) 68%)}.adoption-hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(17rem,.78fr);gap:clamp(3rem,7vw,6rem);align-items:center}.adoption-hero h1{max-width:45rem;font-size:clamp(2.45rem,4.7vw,4.25rem);line-height:1.04;letter-spacing:-.045em}.lede{max-width:46rem;margin-top:1.35rem;color:var(--ink-2);font-size:1.08rem;line-height:1.78}.adoption-hero .btn{margin-top:1.75rem}.adoption-aside{border-top:2px solid var(--accent-indigo-deep);padding-top:1rem}.adoption-aside span,.section-number{color:var(--accent-indigo);font-family:var(--font-mono);font-size:.72rem}.adoption-aside p{margin-top:2.5rem;font-size:1.08rem;line-height:1.6}.adoption-section{border-bottom:1px solid var(--line)}.adoption-section--quiet{background:var(--paper-2)}.split{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.split h2,.section-intro h2{max-width:48rem;font-size:clamp(1.85rem,3.4vw,2.75rem);line-height:1.12;letter-spacing:-.03em}.body-copy{max-width:52rem;margin-top:1.25rem;color:var(--ink-2);font-size:1.05rem;line-height:1.8}.signal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:2rem;background:var(--line);border:1px solid var(--line);list-style:none}.signal-list li{padding:1.1rem;background:var(--paper);line-height:1.6}.method-list{display:grid;gap:0;margin-top:1.5rem;padding:0;list-style:none}.method-list li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--line)}.method-list p{line-height:1.65}.adoption-products{background:var(--paper)}.section-intro{max-width:58rem}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.5rem}.product-card{display:flex;min-height:22rem;flex-direction:column;padding:1.75rem;border:1px solid var(--line);background:var(--paper-2)}.product-card h3{margin-top:2.25rem;font-size:1.55rem;line-height:1.15}.product-card>p:not(.section-number){margin-top:1rem;color:var(--ink-2);line-height:1.7}.product-card ul{display:grid;gap:.7rem;margin:1.5rem 0 2rem;padding-left:1.1rem;color:var(--ink-2);line-height:1.55}.product-card .text-link{margin-top:auto;color:var(--accent-indigo-deep);font-size:.9rem;text-decoration:none}.product-card--dark{border-color:var(--paper-dark);background:var(--paper-dark);color:var(--ink-on-dark)}.product-card--dark h3{color:var(--ink-on-dark)}.product-card--dark .section-number,.product-card--dark li::marker{color:var(--accent-amber-on-dark)}.product-card--dark>p:not(.section-number),.product-card--dark ul{color:var(--ink-on-dark-soft)}.product-card--dark .text-link{color:#fff}.adoption-boundary{background:var(--paper-2)}.boundary-grid{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.boundary-grid>p:last-child{max-width:58rem;font-size:1.08rem;line-height:1.8;color:var(--ink-2)}@media(max-width:760px){.adoption-hero{background:var(--paper)}.adoption-hero-grid,.product-grid{grid-template-columns:1fr}.adoption-aside{margin-top:.5rem}.adoption-aside p{margin-top:1.25rem}.split,.boundary-grid{grid-template-columns:1fr;gap:1rem}.signal-list{grid-template-columns:1fr}.product-card{min-height:auto}.product-card h3{margin-top:1.5rem}}
+.adoption-hero{padding-block:clamp(4rem,7vw,6rem);border-bottom:1px solid var(--line);background:linear-gradient(110deg,var(--paper) 0 68%,var(--paper-2) 68%)}.adoption-hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(17rem,.78fr);gap:clamp(3rem,7vw,6rem);align-items:center}.adoption-hero h1{max-width:45rem;font-size:clamp(2.45rem,4.7vw,4.25rem);line-height:1.04;letter-spacing:-.045em}.lede{max-width:46rem;margin-top:1.35rem;color:var(--ink-2);font-size:1.08rem;line-height:1.78}.adoption-hero .btn{margin-top:1.75rem}.adoption-aside{border-top:2px solid var(--accent-indigo-deep);padding-top:1rem}.adoption-aside span,.section-number{color:var(--accent-indigo);font-family:var(--font-mono);font-size:.72rem}.adoption-aside p{margin-top:2.5rem;font-size:1.08rem;line-height:1.6}.adoption-section{border-bottom:1px solid var(--line)}.adoption-section--quiet{background:var(--paper-2)}.split{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.split h2,.section-intro h2{max-width:48rem;font-size:clamp(1.85rem,3.4vw,2.75rem);line-height:1.12;letter-spacing:-.03em}.body-copy{max-width:52rem;margin-top:1.25rem;color:var(--ink-2);font-size:1.05rem;line-height:1.8}.signal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:2rem;background:var(--line);border:1px solid var(--line);list-style:none}.signal-list li{padding:1.1rem;background:var(--paper);line-height:1.6}.method-list{display:grid;gap:0;margin-top:1.5rem;padding:0;list-style:none}.method-list li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--line)}.method-list p{line-height:1.65}.adoption-levels{border-bottom:1px solid var(--line);background:var(--paper)}.levels-intro{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.levels-intro h2{max-width:54rem;font-size:clamp(1.9rem,3.4vw,2.85rem);line-height:1.15;letter-spacing:-.03em}.levels-intro>div>p:last-child{max-width:50rem;margin-top:1rem;color:var(--ink-2);line-height:1.75}.level-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:2.5rem;border:1px solid var(--line);background:var(--line)}.level-grid article{padding:clamp(1.3rem,3vw,2rem);background:var(--paper-2)}.level-grid article>span{color:var(--accent-amber-readable);font-family:var(--font-mono);font-size:.68rem}.level-grid h3{margin-top:.8rem;font-size:clamp(1.4rem,2.4vw,2rem);line-height:1.2}.level-grid dl{margin:1.4rem 0 0;border-top:1px solid var(--line)}.level-grid dl>div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}.level-grid dt{color:var(--ink-3);font-size:.7rem}.level-grid dd{margin:0;color:var(--ink-2);line-height:1.65}.role-note{margin-top:1.2rem;padding:1rem;border-left:2px solid var(--accent-indigo-deep);background:var(--paper);color:var(--ink-2);font-size:.88rem;line-height:1.7}.level-note{max-width:60rem;margin-top:1.4rem;color:var(--ink-2);font-size:.9rem;line-height:1.75}.level-links{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;margin-top:1.2rem}.level-links a{color:var(--accent-indigo-deep);font-size:.9rem;text-decoration:none}.adoption-products{background:var(--paper)}.section-intro{max-width:58rem}.intake-note{max-width:52rem;margin-top:1.3rem;padding:1rem 1.15rem;border-left:2px solid var(--accent-amber);background:var(--paper-2);color:var(--ink-2);font-size:.9rem;line-height:1.7}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2.5rem}.product-card{display:flex;min-height:22rem;flex-direction:column;padding:1.75rem;border:1px solid var(--line);background:var(--paper-2)}.product-card h3{margin-top:2.25rem;font-size:1.55rem;line-height:1.15}.product-card>p:not(.section-number){margin-top:1rem;color:var(--ink-2);line-height:1.7}.product-card ul{display:grid;gap:.7rem;margin:1.5rem 0 2rem;padding-left:1.1rem;color:var(--ink-2);line-height:1.55}.product-card .text-link{margin-top:auto;color:var(--accent-indigo-deep);font-size:.9rem;text-decoration:none}.product-card--dark{border-color:var(--paper-dark);background:var(--paper-dark);color:var(--ink-on-dark)}.product-card--dark h3{color:var(--ink-on-dark)}.product-card--dark .section-number,.product-card--dark li::marker{color:var(--accent-amber-on-dark)}.product-card--dark>p:not(.section-number),.product-card--dark ul{color:var(--ink-on-dark-soft)}.product-card--dark .text-link{color:#fff}.adoption-boundary{background:var(--paper-2)}.boundary-grid{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:2rem}.boundary-grid>p:last-child{max-width:58rem;font-size:1.08rem;line-height:1.8;color:var(--ink-2)}@media(max-width:760px){.adoption-hero{background:var(--paper)}.adoption-hero-grid,.product-grid,.level-grid{grid-template-columns:1fr}.adoption-aside{margin-top:.5rem}.adoption-aside p{margin-top:1.25rem}.split,.boundary-grid,.levels-intro{grid-template-columns:1fr;gap:1rem}.signal-list{grid-template-columns:1fr}.product-card{min-height:auto}.product-card h3{margin-top:1.5rem}.level-grid dl>div{grid-template-columns:1fr;gap:.35rem}}
 </style>

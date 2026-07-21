@@ -6,45 +6,75 @@ const { lang = "en", offer = "kit" } = Astro.props;
 const th = lang === "th";
 const prefix = th ? "/th" : "";
 const isKit = offer === "kit";
+
 const fallbackCopy = isKit
 	? (th ? {
-		title: "Human-Centered Technology Adoption Kit",
-		lede: "ชุด working tools สำหรับทีมที่ต้องออกแบบการนำเทคโนโลยีไปใช้เอง โดยไม่ลดปัญหาให้เหลือเพียง training หรือการบังคับใช้",
-		forWhen: ["มีเครื่องมือหรือ use case ที่กำลังพิจารณา", "มี owner ที่จะถือการทดลองและทบทวน", "ต้องการกรอบทำงานที่ใช้ซ้ำได้โดยไม่จ้าง SE Ocean ทุกครั้ง"],
-		receive: ["Role Impact Map", "Use / Non-use Canvas", "Human–AI Responsibility Matrix", "30-day Experiment Sheet", "Review Checklist", "Implementation Decision Log", "Worked synthetic example และ boundary guide"],
-		process: ["รับ editable templates และ PDF reference", "ใช้กับ tool และ workflow จริงของทีม", "ทบทวนตาม decision condition ที่กำหนดไว้"],
-		limit: "Kit ไม่ได้อ่านระบบแทนองค์กร ไม่ใช่ diagnosis และไม่เหมาะเมื่อมี authority conflict, high-stakes risk หรือไม่มี owner ถือการทดลอง",
-		cta: "ขอรายละเอียดและสิทธิ์เข้าถึง Kit",
-		preview: "ลอง Working Preview",
+		title: "ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้",
+		eyebrow: "ชุดวิธีทำงานที่ซื้อครั้งเดียวและใช้ซ้ำได้",
+		lede: "ไฟล์ทำงานและคู่มือสำหรับทีมที่ต้องการออกแบบการนำเทคโนโลยีไปใช้ด้วยตัวเอง โดยไม่ลดปัญหาให้เหลือเพียงการอบรมหรือการบังคับใช้",
+		forWhen: ["มีเครื่องมือหรือกรณีใช้งานที่กำลังพิจารณา", "มีผู้รับผิดชอบที่จะถือการทดลองและการทบทวน", "ต้องการวิธีทำงานที่ใช้ซ้ำได้โดยไม่จ้าง SE Ocean ทุกครั้ง"],
+		outputs: [
+			{ name: "แผนที่ผลกระทบต่อบทบาท", form: "ไฟล์ทำงานที่แยกว่างานใดอาจหยุด งานใดต้องเพิ่ม และความรับผิดชอบใดยังต้องเป็นของมนุษย์", use: "ใช้คุยกับผู้ทำงานจริงและผู้บริหาร ก่อนประกาศบทบาทใหม่หรือกำหนดเป้าหมายการใช้เครื่องมือ", value: "ช่วยให้การเปลี่ยนแปลงไม่ถูกตีความว่าเป็นเพียงการลดคนหรือเพิ่มงานโดยไม่มีคำอธิบาย" },
+			{ name: "ขอบเขตการใช้และความรับผิดชอบ", form: "แบบกำหนดว่าเมื่อใดควรใช้ ไม่ควรใช้ ต้องให้ใครตรวจ และใครเป็นผู้ตัดสินใจหรือรับผล", use: "ใช้เป็นข้อตกลงร่วมของทีมก่อนทดลอง และเป็นเกณฑ์อ้างอิงเมื่อพบข้อยกเว้น", value: "ช่วยไม่ให้ความรับผิดชอบหายไปหลังเครื่องมือหรือคำว่าอัตโนมัติ" },
+			{ name: "ชุดทดลองและทบทวน 30 วัน", form: "แผนการทดลอง รายการตรวจคุณภาพ บันทึกการตัดสินใจ คู่มือขอบเขต และตัวอย่างสมมติที่แก้ไขได้", use: "ใช้กำหนดสมมติฐาน เจ้าของงาน สัญญาณเตือน วันทบทวน และเงื่อนไขว่าจะหยุด ปรับ หรือขยาย", value: "ช่วยให้ทีมเรียนรู้จากการใช้จริงก่อนลงทุนหรือบังคับใช้ในวงกว้าง" },
+		],
+		process: ["รับไฟล์ที่แก้ไขได้ คู่มือ PDF และตัวอย่างสมมติ", "เลือกเครื่องมือหนึ่งอย่างและงานจริงหนึ่งเรื่องมาทดลองใช้", "ทบทวนตามเงื่อนไขการตัดสินใจที่กำหนดไว้ในชุดเครื่องมือ"],
+		delivery: "ไฟล์ที่แก้ไขได้ + คู่มือ PDF + ตัวอย่างสมมติ",
+		availability: "เข้าถึงผ่านการสอบถาม โดย SE Ocean จะประเมินความเหมาะสมของการนำไปใช้ก่อนยืนยันราคา สิทธิ์เข้าถึง การอัปเดต ขอบเขตการช่วยเหลือ และเงื่อนไขคืนเงินเป็นลายลักษณ์อักษร",
+		limit: "ชุดเครื่องมือนี้ไม่ได้อ่านระบบแทนองค์กร ไม่ใช่การวินิจฉัย และไม่เหมาะเมื่อมีความขัดแย้งด้านอำนาจ ความเสี่ยงสูง หรือไม่มีผู้รับผิดชอบถือการทดลอง",
+		cta: "ขอรายละเอียดชุดเครื่องมือ",
+		preview: "ลองตัวอย่างแบบทำงาน",
 	} : {
 		title: "Human-Centered Technology Adoption Kit",
+		eyebrow: "Reusable method product",
 		lede: "Reusable working tools for teams designing adoption themselves without reducing the problem to training or forced usage.",
 		forWhen: ["A tool or use case is already under consideration", "An owner can hold the experiment and review", "The team needs a reusable method without hiring SE Ocean for every step"],
-		receive: ["Role Impact Map", "Use / Non-use Canvas", "Human–AI Responsibility Matrix", "30-day Experiment Sheet", "Review Checklist", "Implementation Decision Log", "Worked synthetic example and boundary guide"],
+		outputs: [
+			{ name: "Role-impact map", form: "An editable working file separating what a role may stop, begin, and remain accountable for.", use: "Use it with the people doing the work and the leaders setting expectations before announcing role changes.", value: "It prevents adoption from being understood only as headcount reduction or unexplained additional work." },
+			{ name: "Use and responsibility boundary", form: "A canvas defining use, non-use, human review, decision ownership, and consequence ownership.", use: "Use it as the team's operating agreement before the experiment and when exceptions appear.", value: "It prevents responsibility from disappearing behind the tool or the word automation." },
+			{ name: "30-day experiment and review pack", form: "Editable experiment sheet, quality checklist, decision log, boundary guide, and worked synthetic example.", use: "Use it to set the hypothesis, owner, warning signals, review date, and stop-revise-scale decision.", value: "It lets the team learn from real use before wider investment or mandate." },
+		],
 		process: ["Receive editable templates and a PDF reference", "Use them with one real tool and workflow", "Review against an explicit decision condition"],
+		delivery: "Editable files + PDF reference + worked synthetic example",
+		availability: "Available by inquiry and fit review. Price, access, updates, support boundary, and refund terms are confirmed in writing before payment.",
 		limit: "The Kit does not read the system for you. It is not a diagnosis and is not appropriate when authority conflict, high-stakes risk, or missing experiment ownership is present.",
 		cta: "Request Kit access details",
 		preview: "Try the Working Preview",
 	})
 	: (th ? {
-		title: "Applied Adoption Lab",
-		lede: "training + working session สำหรับเครื่องมือจริงหนึ่งอย่างและ workflow จริงหนึ่งเรื่อง เพื่อออกแบบบทบาท human review และการทดลองที่ทีมถือไปใช้ต่อได้",
-		forWhen: ["คนยังไม่เห็นว่าเครื่องมือเข้ามาอยู่ตรงไหนของงาน", "ทีมต้องตัดสิน use case, non-use case และ human review ร่วมกัน", "การบังคับใช้กำลังสร้าง workaround หรือ quiet non-use"],
-		receive: ["Adoption Working Agreement", "Role Impact Map", "Use / Non-use boundaries", "Human review rules", "30-day operating experiment", "90-minute review และ next decision note"],
-		process: ["Pre-read จาก workflow, tool context และ decision owner", "Lab 1 วัน หรือ 2 half-days", "ทดลอง 30 วัน", "Review 90 นาทีเพื่อหยุด ปรับ ขยาย หรือส่งต่อ"],
-		limit: "Lab ไม่ใช่คอร์สสอน feature, motivation session, technical implementation หรือเครื่องมือประกาศว่าใครต่อต้านการเปลี่ยนแปลง",
-		cta: "เล่าบริบทของ Lab",
-		preview: "ดู Working Preview ที่ใช้ใน Lab",
+		title: "ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง",
+		eyebrow: "เรียนรู้และออกแบบร่วมกับระบบจริง",
+		lede: "การทำงานร่วมกันด้วยเครื่องมือจริงหนึ่งอย่างและงานจริงหนึ่งเรื่อง เพื่อออกแบบบทบาท การตรวจทานโดยมนุษย์ และการทดลองที่ทีมถือไปใช้ต่อได้",
+		forWhen: ["คนยังไม่เห็นว่าเครื่องมือเข้ามาอยู่ตรงไหนของงาน", "ทีมต้องตัดสินร่วมกันว่าเมื่อใดควรใช้ ไม่ควรใช้ และต้องให้มนุษย์ตรวจเมื่อใด", "การบังคับใช้กำลังสร้างวิธีเลี่ยงหรือการไม่ใช้โดยไม่พูดออกมา"],
+		outputs: [
+			{ name: "ข้อตกลงการนำเทคโนโลยีไปใช้", form: "ข้อตกลงร่วมที่ระบุงานซึ่งเครื่องมือเข้ามาช่วย ขอบเขตการใช้และไม่ใช้ บทบาท ความรับผิดชอบ และกติกาการตรวจทาน", use: "ใช้เป็นหลักอ้างอิงของทีมระหว่างทดลอง แก้ข้อขัดแย้ง และอธิบายว่าการใช้ที่ดีหมายถึงอะไร", value: "ช่วยให้การนำไปใช้ไม่ขึ้นอยู่กับคำสั่งกว้าง ๆ หรือความเข้าใจของแต่ละคน" },
+			{ name: "แผนทดลองกับงานจริง 30 วัน", form: "แผนที่กำหนดสมมติฐาน ผู้รับผิดชอบ ขอบเขตงาน สัญญาณคุณภาพ ภาระที่เพิ่ม วิธีเลี่ยง และวันทบทวน", use: "นำไปทดลองในวงเล็ก เก็บสิ่งที่เกิดขึ้นจริง และทบทวนโดยไม่บังคับว่าต้องขยายผล", value: "ช่วยแยกความคาดหวังออกจากหลักฐานว่าทีมและระบบใช้เครื่องมือนี้ได้ดีจริงหรือไม่" },
+			{ name: "บันทึกการทบทวนและก้าวถัดไป", form: "บันทึกหลังการทบทวน 90 นาที ที่สรุปหลักฐาน สิ่งที่ต้องปรับ และข้อเสนอให้หยุด ปรับ ขยาย หรือส่งต่อ", use: "ใช้ตัดสินใจว่าควรลงทุนต่อ เปลี่ยนกติกา ขอผู้เชี่ยวชาญเพิ่ม หรือหยุดการทดลอง", value: "ช่วยให้องค์กรไม่ขยายการใช้เพียงเพราะซื้อเครื่องมือมาแล้ว" },
+		],
+		process: ["อ่านข้อมูลล่วงหน้าจากขั้นตอนการทำงาน บริบทของเครื่องมือ และผู้ถือการตัดสินใจ", "ทำงานร่วมกัน 1 วัน หรือ 2 ครั้ง ครั้งละครึ่งวัน", "ทดลองกับงานจริง 30 วันในขอบเขตที่ตกลง", "ทบทวน 90 นาทีเพื่อตัดสินใจว่าจะหยุด ปรับ ขยาย หรือส่งต่อ"],
+		delivery: "อ่านข้อมูลล่วงหน้า + ทำงานร่วมกัน 1 วันหรือ 2 ครึ่งวัน + ทดลอง 30 วัน + ทบทวน 90 นาที",
+		availability: "SE Ocean ประเมินความเหมาะสมและกำหนดขอบเขตเป็นรายกรณีก่อนรับงาน โดยยืนยันผู้เข้าร่วม งานที่นำมาทดลอง สิ่งส่งมอบ ราคา และเกณฑ์ทบทวนก่อนเริ่ม",
+		limit: "งานนี้ไม่ใช่คอร์สสอนคุณสมบัติของเครื่องมือ กิจกรรมสร้างแรงจูงใจ การรับติดตั้งระบบ หรือเครื่องมือใช้ประกาศว่าใครต่อต้านการเปลี่ยนแปลง",
+		cta: "เล่าบริบทของการทดลอง",
+		preview: "ดูตัวอย่างแบบทำงานที่ใช้",
 	} : {
 		title: "Applied Adoption Lab",
+		eyebrow: "Applied capability building",
 		lede: "A training and working session around one real tool and one real workflow, designed to leave the team with role clarity, human review rules, and an experiment it can carry forward.",
 		forWhen: ["People cannot yet see where the tool belongs in the work", "The team must decide use, non-use, and human review together", "A mandate is producing workarounds or quiet non-use"],
-		receive: ["Adoption Working Agreement", "Role Impact Map", "Use / Non-use boundaries", "Human review rules", "30-day operating experiment", "90-minute review and next-decision note"],
+		outputs: [
+			{ name: "Adoption working agreement", form: "A shared agreement covering the work the tool enters, use and non-use, roles, accountability, and human review.", use: "Use it throughout the experiment to resolve exceptions and explain what responsible use means.", value: "It prevents adoption from depending on a broad mandate or each person's private interpretation." },
+			{ name: "30-day operating experiment", form: "A bounded plan naming the hypothesis, owner, work scope, quality signals, additional load, workarounds, and review date.", use: "Run it with a small group, collect what actually happens, and review without assuming the tool must scale.", value: "It separates expectation from evidence that the team and system can use the tool well." },
+			{ name: "Review and next-decision note", form: "A note after the 90-minute review summarizing evidence, revisions, and a stop-revise-scale-refer recommendation.", use: "Use it to decide whether to invest further, change the operating rules, add specialists, or end the experiment.", value: "It prevents expansion simply because the tool has already been purchased." },
+		],
 		process: ["Pre-read of workflow, tool context, and decision ownership", "One full day or two half-day Labs", "30-day experiment", "90-minute review to stop, revise, scale, or refer"],
+		delivery: "Pre-read + one full day or two half-days + 30-day experiment + 90-minute review",
+		availability: "SE Ocean reviews fit before accepting the engagement, then scopes and prices it case by case. Participants, work scope, outputs, and review conditions are confirmed before work begins.",
 		limit: "The Lab is not feature training, a motivation session, technical implementation, or a way to label people as resistant to change.",
 		cta: "Share the Lab context",
 		preview: "See the Working Preview used in the Lab",
 	});
+
 const managed = await getManagedPageCopy(`/technology-adoption/${isKit ? "kit" : "lab"}`, lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
@@ -52,24 +82,94 @@ const managedWhen = blockByKey(managed.entry, "when");
 const managedReceive = blockByKey(managed.entry, "receive");
 const managedProcess = blockByKey(managed.entry, "process");
 const managedBoundary = blockByKey(managed.entry, "boundary");
+const legacyThaiTerms = /\b(?:working|tools|training|workflow|use case|owner|Role|Use|Human|Matrix|Experiment|Review|Implementation|Pre-read|Lab|half-days|feature|motivation|technical|Working Preview|Kit|diagnosis|authority|high-stakes)\b/i;
+const textOrFallback = (value: string | undefined, fallback: string) => value && !(th && legacyThaiTerms.test(value)) ? value : fallback;
+const itemsOrFallback = (items: Array<{ title?: string; body?: string }> | undefined, field: "title" | "body", fallback: string[]) => {
+	const values = items?.map((item) => item[field] || "").filter(Boolean) || [];
+	return values.length > 0 && !(th && values.some((value) => legacyThaiTerms.test(value))) ? values : fallback;
+};
+const managedOutputItems = managedReceive?.items || [];
 const copy = {
 	...fallbackCopy,
-	title: managed.entry?.data?.title || fallbackCopy.title,
-	lede: managedHero?.body || fallbackCopy.lede,
-	forWhen: managedWhen?.items?.length ? managedWhen.items.map((item) => item.title || "") : fallbackCopy.forWhen,
-	receive: managedReceive?.items?.length ? managedReceive.items.map((item) => item.title || "") : fallbackCopy.receive,
-	process: managedProcess?.items?.length ? managedProcess.items.map((item) => item.body || "") : fallbackCopy.process,
-	limit: managedBoundary?.body || fallbackCopy.limit,
-	};
+	title: textOrFallback(managed.entry?.data?.title, fallbackCopy.title),
+	lede: textOrFallback(managedHero?.body, fallbackCopy.lede),
+	forWhen: itemsOrFallback(managedWhen?.items, "title", fallbackCopy.forWhen),
+	outputs: fallbackCopy.outputs.map((output, index) => {
+		const override = managedOutputItems[index];
+		return {
+			name: textOrFallback(override?.title, output.name),
+			form: textOrFallback(override?.body, output.form),
+			use: output.use,
+			value: output.value,
+		};
+	}),
+	process: itemsOrFallback(managedProcess?.items, "body", fallbackCopy.process),
+	limit: textOrFallback(managedBoundary?.body, fallbackCopy.limit),
+};
 const interest = isKit ? "technology-adoption-kit" : "applied-adoption-lab";
 ---
 <Base lang={lang} title={copy.title} description={copy.lede}>
-	<section class="offer-hero section"><div class="container offer-hero__grid"><div><a href={`${prefix}/technology-adoption`}>← {th ? "Technology adoption" : "Technology adoption"}</a><p class="eyebrow">{isKit ? (th ? "Reusable method product" : "Reusable method product") : (th ? "Applied capability building" : "Applied capability building")}</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p><div class="offer-actions"><a class="btn btn-primary" href={`${prefix}/apply?interest=${interest}`}>{copy.cta}</a><a href={`${prefix}/technology-adoption/workbook`}>{copy.preview} →</a></div></div><aside><span>{isKit ? "SELF-DIRECTED" : "FACILITATED"}</span><strong>{isKit ? (th ? "ซื้อครั้งเดียว ใช้ซ้ำได้กับหลาย adoption decision" : "One purchase, reusable across adoption decisions") : (th ? "ทำงานกับระบบจริง จบด้วย experiment ที่ถือไปใช้ต่อ" : "Work in the real system and leave with an owned experiment")}</strong></aside></div></section>
+	<section class="offer-hero section">
+		<div class="container offer-hero__grid">
+			<div>
+				<a href={`${prefix}/technology-adoption`}>← {th ? "การนำเทคโนโลยีไปใช้ในองค์กร" : "Technology adoption"}</a>
+				<p class="eyebrow">{copy.eyebrow}</p>
+				<h1>{copy.title}</h1>
+				<p class="lede">{copy.lede}</p>
+				<div class="offer-actions"><a class="btn btn-primary" href={`${prefix}/apply?interest=${interest}`}>{copy.cta}</a><a href={`${prefix}/technology-adoption/workbook`}>{copy.preview} →</a></div>
+			</div>
+			<aside>
+				<span>{isKit ? (th ? "นำไปใช้เอง" : "SELF-DIRECTED") : (th ? "ทำงานร่วมกัน" : "FACILITATED")}</span>
+				<strong>{isKit ? (th ? "ซื้อหนึ่งครั้ง ใช้ซ้ำได้กับการตัดสินใจนำเทคโนโลยีไปใช้หลายเรื่อง" : "One purchase, reusable across adoption decisions") : (th ? "ทำงานกับระบบจริง และจบด้วยการทดลองที่ทีมถือไปใช้ต่อ" : "Work in the real system and leave with an owned experiment")}</strong>
+				<dl><div><dt>{th ? "รูปแบบส่งมอบ" : "Delivery"}</dt><dd>{copy.delivery}</dd></div><div><dt>{th ? "การเข้าถึงและราคา" : "Access and price"}</dt><dd>{copy.availability}</dd></div></dl>
+			</aside>
+		</div>
+	</section>
 	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? "เหมาะเมื่อ" : "Use this when"}</p><h2>{th ? "มีการเปลี่ยนแปลงจริงให้ตัดสินใจ" : "There is a real change to decide"}</h2></header><ul>{copy.forWhen.map((item) => <li>{item}</li>)}</ul></div></section>
-	<section class="offer-section offer-section--quiet section"><div class="container offer-grid"><header><p class="eyebrow">{th ? "สิ่งที่ได้รับ" : "What you receive"}</p><h2>{th ? "เครื่องมือและข้อตกลงที่ใช้ต่อได้" : "Tools and agreements the team can carry"}</h2></header><ul>{copy.receive.map((item) => <li>{item}</li>)}</ul></div></section>
-	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? "รูปแบบการใช้" : "How it works"}</p><h2>{th ? "จากบริบทไปสู่การตัดสินใจทบทวน" : "From context to a review decision"}</h2></header><ol>{copy.process.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></div></section>
+	<section class="offer-section offer-section--quiet section"><div class="container"><header class="output-intro"><p class="eyebrow">{th ? "สิ่งที่ได้รับเมื่อจบงาน" : "What you receive"}</p><h2>{th ? "หนึ่งชุดส่งมอบที่มีองค์ประกอบและวิธีใช้ชัดเจน" : "One delivery package with clear components and uses"}</h2></header><p class="output-note">{th ? "องค์ประกอบเหล่านี้ทำงานร่วมกันเป็นชุดเดียว และจะยืนยันรายละเอียดให้ตรงกับขอบเขตก่อนเริ่ม" : "These components work together as one package. Their exact form is confirmed against the agreed scope before work begins."}</p><div class="output-list">{copy.outputs.map((output, index) => <article><header><span>{String(index + 1).padStart(2, "0")}</span><h3>{output.name}</h3></header><dl><div><dt>{th ? "ส่วนนี้คืออะไร" : "What it is"}</dt><dd>{output.form}</dd></div><div><dt>{th ? "นำไปใช้อย่างไร" : "How to use it"}</dt><dd>{output.use}</dd></div><div><dt>{th ? "ช่วยอะไร" : "What it changes"}</dt><dd>{output.value}</dd></div></dl></article>)}</div></div></section>
+	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? "รูปแบบการใช้" : "How it works"}</p><h2>{th ? "จากบริบทจริง ไปสู่การทดลองและการตัดสินใจทบทวน" : "From context to a review decision"}</h2></header><ol>{copy.process.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></div></section>
 	<section class="offer-boundary section"><div class="container offer-boundary__grid"><p class="eyebrow">{th ? "ขอบเขต" : "Boundary"}</p><p>{copy.limit}</p><a class="btn btn-primary" href={`${prefix}/apply?interest=${interest}`}>{copy.cta}</a></div></section>
 </Base>
+
 <style>
-.offer-hero{border-bottom:1px solid var(--line);background:linear-gradient(110deg,var(--paper) 0 68%,var(--paper-2) 68%)}.offer-hero__grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(3rem,8vw,7rem);align-items:center}.offer-hero__grid>div>a:first-child{display:inline-block;margin-bottom:2rem;color:var(--ink-3);font-size:.82rem;text-decoration:none}.offer-hero h1{font-size:clamp(2.4rem,4.5vw,4rem);line-height:1.08}.lede{max-width:47rem;margin-top:1.2rem;color:var(--ink-2);font-size:1.08rem;line-height:1.8}.offer-actions{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;margin-top:1.75rem}.offer-actions>a:not(.btn){color:var(--accent-indigo-deep);text-decoration:none}.offer-hero aside{border-top:2px solid var(--accent-indigo-deep);padding-top:1rem}.offer-hero aside span{color:var(--accent-amber-readable);font-family:var(--font-mono);font-size:.68rem}.offer-hero aside strong{display:block;margin-top:2rem;font-size:1.12rem;font-weight:500;line-height:1.65}.offer-section{border-bottom:1px solid var(--line)}.offer-section--quiet{background:var(--paper-2)}.offer-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(3rem,8vw,7rem)}.offer-grid h2{font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.15}.offer-grid ul,.offer-grid ol{margin:0;padding:0;border-top:1px solid var(--line);list-style:none}.offer-grid li{padding:1rem 0;border-bottom:1px solid var(--line);color:var(--ink-2);line-height:1.7}.offer-grid ol li{display:grid;grid-template-columns:3rem 1fr;gap:1rem}.offer-grid li span{color:var(--accent-amber-readable);font-family:var(--font-mono);font-size:.7rem}.offer-boundary{background:var(--paper-dark);color:#fff}.offer-boundary__grid{display:grid;grid-template-columns:.35fr 1.25fr auto;gap:2rem;align-items:center}.offer-boundary .eyebrow{color:var(--accent-amber-on-dark)}.offer-boundary__grid>p:nth-child(2){color:var(--ink-on-dark-soft);line-height:1.8}@media(max-width:800px){.offer-hero{background:var(--paper)}.offer-hero__grid,.offer-grid,.offer-boundary__grid{grid-template-columns:1fr}.offer-hero aside strong{margin-top:1rem}.offer-boundary .btn{justify-self:start}}
+	.offer-hero { border-bottom: 1px solid var(--line); background: linear-gradient(110deg, var(--paper) 0 68%, var(--paper-2) 68%); }
+	.offer-hero__grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: clamp(3rem, 8vw, 7rem); align-items: center; }
+	.offer-hero__grid > div > a:first-child { display: inline-block; margin-bottom: 2rem; color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.offer-hero h1 { font-size: clamp(2.4rem, 4.5vw, 4rem); line-height: 1.08; }
+	.lede { max-width: 47rem; margin-top: 1.2rem; color: var(--ink-2); font-size: 1.08rem; line-height: 1.8; }
+	.offer-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1.75rem; }
+	.offer-actions > a:not(.btn) { color: var(--accent-indigo-deep); text-decoration: none; }
+	.offer-hero aside { border-top: 2px solid var(--accent-indigo-deep); padding-top: 1rem; }
+	.offer-hero aside > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.offer-hero aside strong { display: block; margin-top: 1.5rem; font-size: 1.12rem; font-weight: 500; line-height: 1.65; }
+	.offer-hero aside dl { margin: 1.4rem 0 0; border-top: 1px solid var(--line); }
+	.offer-hero aside dl div { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+	.offer-hero aside dt { color: var(--ink-3); font-size: .68rem; }
+	.offer-hero aside dd { margin: .35rem 0 0; color: var(--ink-2); font-size: .82rem; line-height: 1.55; }
+	.offer-section { border-bottom: 1px solid var(--line); }
+	.offer-section--quiet { background: var(--paper-2); }
+	.offer-grid, .output-intro { display: grid; grid-template-columns: .72fr 1.28fr; gap: clamp(3rem, 8vw, 7rem); }
+	.output-intro { align-items: end; }
+	.offer-grid h2, .output-intro h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.15; }
+	.output-note { max-width: 52rem; margin-top: 1.2rem; padding-left: 1rem; border-left: 2px solid var(--accent-amber); color: var(--ink-2); font-size: .88rem; line-height: 1.7; }
+	.offer-grid ul, .offer-grid ol { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
+	.offer-grid li { padding: 1rem 0; border-bottom: 1px solid var(--line); color: var(--ink-2); line-height: 1.7; }
+	.offer-grid ol li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; }
+	.offer-grid li span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
+	.output-list { display: grid; gap: 1rem; margin-top: 2.5rem; }
+	.output-list article { display: grid; grid-template-columns: minmax(13rem, .62fr) minmax(0, 1.38fr); border: 1px solid var(--line); background: var(--paper); }
+	.output-list article > header { padding: 1.5rem; border-right: 1px solid var(--line); }
+	.output-list article > header span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
+	.output-list h3 { margin-top: 1rem; font-size: 1.45rem; line-height: 1.3; }
+	.output-list dl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
+	.output-list dl > div { padding: 1.35rem; }
+	.output-list dl > div + div { border-left: 1px solid var(--line); }
+	.output-list dt { color: var(--accent-indigo-deep); font-size: .76rem; font-weight: 600; }
+	.output-list dd { margin: .65rem 0 0; color: var(--ink-2); font-size: .9rem; line-height: 1.7; }
+	.offer-boundary { background: var(--paper-dark); color: #fff; }
+	.offer-boundary__grid { display: grid; grid-template-columns: .35fr 1.25fr auto; gap: 2rem; align-items: center; }
+	.offer-boundary .eyebrow { color: var(--accent-amber-on-dark); }
+	.offer-boundary__grid > p:nth-child(2) { color: var(--ink-on-dark-soft); line-height: 1.8; }
+	@media (max-width: 1000px) { .output-list article { grid-template-columns: 1fr; } .output-list article > header { border-right: 0; border-bottom: 1px solid var(--line); } .output-list dl { grid-template-columns: 1fr; } .output-list dl > div + div { border-top: 1px solid var(--line); border-left: 0; } }
+	@media (max-width: 800px) { .offer-hero { background: var(--paper); } .offer-hero__grid, .offer-grid, .output-intro, .offer-boundary__grid { grid-template-columns: 1fr; } .offer-hero aside strong { margin-top: 1rem; } .offer-boundary .btn { justify-self: start; } }
 </style>

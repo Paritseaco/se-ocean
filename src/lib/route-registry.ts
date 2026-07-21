@@ -247,7 +247,7 @@ export const CANONICAL_ROUTES = [
 		path: "/technology-adoption",
 		thPath: "/th/technology-adoption",
 		title: "Human-Centered Technology Adoption — SE Ocean",
-		description: "Help people adopt new technology through role clarity, human review, workflow design, and responsible operating experiments.",
+		description: "Distinguish bounded AI adoption from cross-system transformation, then design roles, human review, workflow, governance, and responsible operating experiments at the depth the evidence supports.",
 		priority: .86,
 		changefreq: monthly,
 		sitemap: true,

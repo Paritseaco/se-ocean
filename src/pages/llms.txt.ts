@@ -48,6 +48,8 @@ ${concepts}
 - The first conversion is sharing one-problem context so SE Ocean can assess fit and the responsible starting depth.
 - AI, automation, search, discovery, KPI, and governance are specialist applications inside diagnostic or architecture work.
 - Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
+- AI Adoption means making a bounded tool, use case, workflow, or team able to use AI responsibly in real work. AI Transformation means cross-system operating-model change; more tools or pilots do not by themselves prove transformation.
+- SE Ocean may own AI readiness diagnosis, human-AI operating-system design, and implementation stewardship. Client owners or specialists remain accountable for data/platform engineering, technical build, security, legal work, and enterprise rollout.
 
 ## Public service pathway
 ${workFormats}

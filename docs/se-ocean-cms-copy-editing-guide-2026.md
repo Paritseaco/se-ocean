@@ -43,9 +43,19 @@ Before publishing, check:
 
 ## JSON content blocks
 
-Some sections use the `content_blocks` JSON field. Each block has a `key` and may include `eyebrow`, `title`, `body`, `note`, and `items`. Items use `title` and `body`.
+Some sections use the `content_blocks` JSON field. Each block has a `key` and may include `eyebrow`, `title`, `body`, `note`, and `items`. Most items use `title` and `body`; richer comparison items may also use `note`, `principle`, and `role` when the page documents what the work asks, produces, and who is responsible.
 
 Use the existing key names for the page. Do not rename a key unless the component is updated at the same time. Unknown or incomplete blocks are ignored and the page falls back to the code copy.
+
+For `technology-adoption-*`, the `ai-boundary` block controls the public distinction between AI Adoption and AI-enabled organizational transformation:
+
+- block `title`: the question that separates the two levels;
+- block `body`: the short distinction;
+- block `note`: the non-automatic-progression boundary;
+- item 1: AI Adoption — `title` name, `body` unit of change, `note` question, `principle` usable result, `role` SE Ocean responsibility;
+- item 2: AI-enabled organizational transformation — the same fields at cross-system depth.
+
+Do not edit this block to imply that SE Ocean alone delivers data platforms, technical build, cybersecurity, legal assurance, or enterprise rollout. The current research and capability boundary is maintained in [AI Adoption และ AI Transformation: ขอบเขตความสามารถและบริการของ SE Ocean ปี 2026](./se-ocean-ai-adoption-and-transformation-capability-2026.md).
 
 ## Review and rollback
 

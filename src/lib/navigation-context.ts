@@ -81,10 +81,14 @@ const rules: ContextRule[] = [
 	},
 	{
 		test: (path) => path === "/technology-adoption" || path.startsWith("/technology-adoption/"),
-		area: { en: "Thinking and real work", th: "วิธีคิดและผลงานจริง" },
-		areaPath: "/case-studies",
-		role: (_path, lang) => t(lang, "Applied practice", "การประยุกต์ใช้"),
-		description: (_path, lang) => t(lang, "How this thinking applies when technology changes work and human roles.", "การนำวิธีคิดไปใช้เมื่อเทคโนโลยีเปลี่ยนงานและบทบาทของคน"),
+		area: { en: "Start work with SE Ocean", th: "เริ่มงานกับ SE Ocean" },
+		areaPath: "/services",
+		role: (path, lang) => path === "/technology-adoption"
+			? t(lang, "Technology adoption service", "งานนำเทคโนโลยีไปใช้ในองค์กร")
+			: t(lang, "Offer detail", "รายละเอียดรูปแบบงาน"),
+		description: (path, lang) => path === "/technology-adoption"
+			? t(lang, "Scope AI adoption separately from cross-system transformation before choosing the work.", "แยกการนำ AI มาใช้ในงานหนึ่งเรื่องออกจากการเปลี่ยนระบบองค์กร ก่อนเลือกขอบเขตงาน")
+			: t(lang, "What this format provides, how to use it, its boundary, and how to begin.", "สิ่งที่รูปแบบนี้ส่งมอบ วิธีใช้ ขอบเขต และวิธีเริ่มต้น"),
 	},
 	{
 		test: (path) => path === "/services" || path.startsWith("/services/") || path.startsWith("/advisory/"),
