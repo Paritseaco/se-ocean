@@ -46,6 +46,29 @@ async function expectPage(path, expected, unexpected = []) {
 	}
 }
 
+async function expectThaiServiceLanguage(path) {
+	const unexpected = [
+		"proof ที่มีอยู่",
+		"workflow",
+		"authority",
+		"implementation",
+		"Decision-ready",
+		"Implementation-ready",
+		"Human-Centered Technology Adoption Kit",
+		"Applied Adoption Lab",
+	];
+	const { response, body } = await read(path);
+	if (response.status !== 200) throw new Error(`${path}: expected 200, received ${response.status}`);
+	const visibleText = body
+		.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+		.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+		.replace(/<[^>]+>/g, " ")
+		.replace(/&(?:nbsp|amp|quot|#x27);/g, " ");
+	for (const value of unexpected) {
+		if (visibleText.includes(value)) throw new Error(`${path}: Thai service surface leaked ${JSON.stringify(value)}`);
+	}
+}
+
 async function expectRedirect(path, location, status = 301) {
 	const { response } = await read(path);
 	if (response.status !== status) throw new Error(`${path}: expected ${status}, received ${response.status}`);
@@ -172,12 +195,24 @@ try {
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/sitemap.xml", ["https://seocean.co.th/problems/decisions-do-not-move", "https://seocean.co.th/th/problems/decisions-do-not-move", "https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/th/services/problem-first-read", "https://seocean.co.th/case-studies/trust-under-constraints", "xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\""], ["/work-with-us", "/booking", "_emdash", "xmlns:xhtml"]],
 		["/llms.txt", ["Machine-readable registry", "felt recognition", "accountable problem reading", "Problem First Read", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
-		["/ai.txt", ["Machine-Readable-Registry", "Felt Recognition", "Problem First Read", "Stop, self-handle", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/ai.txt", ["Machine-Readable-Registry", "Felt Recognition", "Problem First Read", "Stop, self-handle", "AI Adoption is bounded use in a tool, workflow, use case, or team", "AI Transformation is cross-system operating-model change", "SE Ocean may hold readiness diagnosis, human-AI operating-system architecture, and design stewardship", "Data/platform engineering, technical build, security, legal work, and enterprise rollout require accountable client owners or specialists", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],
 	];
 
 	for (const [path, expected, unexpected = []] of pages) await expectPage(path, expected, unexpected);
+
+	for (const path of [
+		"/th/services",
+		"/th/services/problem-first-read",
+		"/th/services/system-diagnostic",
+		"/th/services/system-architecture",
+		"/th/services/implementation-stewardship",
+		"/th/advisory/strategic-decisions",
+		"/th/technology-adoption",
+		"/th/technology-adoption/kit",
+		"/th/technology-adoption/lab",
+	]) await expectThaiServiceLanguage(path);
 
 	await expectJson("/knowledge.json", (json, body) => {
 		if (json.canonicalDomain !== "https://seocean.co.th") throw new Error("knowledge.json: canonicalDomain mismatch");
