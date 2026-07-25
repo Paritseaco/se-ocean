@@ -46,9 +46,24 @@ async function expectPage(path, expected, unexpected = []) {
 	}
 }
 
-async function expectThaiServiceLanguage(path) {
+async function expectThaiDecisionSurfaceLanguage(path) {
 	const unexpected = [
 		"proof ที่มีอยู่",
+		"brief",
+		"scenario",
+		"cohort",
+		"service",
+		"proposal",
+		"Fit review",
+		"Commercial Terms",
+		"Decision Risk Self-Assessment",
+		"Decision Roundtable",
+		"Problem First Read",
+		"Cohort fit",
+		"Privacy",
+		"Invitation",
+		"FAQ",
+		"automatic",
 		"workflow",
 		"authority",
 		"implementation",
@@ -65,7 +80,7 @@ async function expectThaiServiceLanguage(path) {
 		.replace(/<[^>]+>/g, " ")
 		.replace(/&(?:nbsp|amp|quot|#x27);/g, " ");
 	for (const value of unexpected) {
-		if (visibleText.includes(value)) throw new Error(`${path}: Thai service surface leaked ${JSON.stringify(value)}`);
+		if (visibleText.includes(value)) throw new Error(`${path}: Thai decision surface leaked ${JSON.stringify(value)}`);
 	}
 }
 
@@ -181,10 +196,11 @@ try {
 		["/about", ["Independent decision &amp; operating systems practice", "Founder-led", "The organization holds", "Explore real cases and practice contexts", "Trust may take time", "within two working days", "YouTube", "Paritsea Journal", "LinkedIn"]],
 		["/th/about", ["Independent decision &amp; operating systems practice", "Founder-led", "องค์กรถือ", "ดูกรณีจริงและบริบทของงาน", "ความไว้วางใจอาจต้องใช้เวลา", "ภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn"]],
 		["/apply", ["Parit reads every message personally", "You do not need to be ready to explain everything today", "one to three sentences", "Add supporting context (optional)", "usually within two working days", "YouTube", "Paritsea Journal", "LinkedIn"]],
-		["/th/apply", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้", "1–3 ประโยค", "เพิ่มข้อมูลประกอบ (ไม่บังคับ)", "โดยปกติภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn"]],
+		["/th/apply", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้", "ไม่ต้องเตรียมข้อมูลตั้งต้นให้สมบูรณ์", "ประเมินความเหมาะสมก่อนรับงาน", "แบบสำรวจความเสี่ยงในการตัดสินใจ", "เงื่อนไขการว่าจ้าง", "1–3 ประโยค", "เพิ่มข้อมูลประกอบ (ไม่บังคับ)", "โดยปกติภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn"]],
 		["/apply?interest=decision-roundtable", ["Register interest in a Decision Roundtable", "No confidential scenario required", "Cohort fit", "Register interest"]],
-		["/th/apply?interest=decision-roundtable", ["แจ้งความสนใจ Decision Roundtable", "ไม่ต้องส่ง scenario ลับ", "Cohort fit", "แจ้งความสนใจ"]],
-		["/apply/thanks?ref=smoke", ["Application received", "smoke", "Parit will read this personally", "within two working days", "not a purchase or a promise that a proposal will follow"]],
+		["/th/apply?interest=decision-roundtable", ["แจ้งความสนใจวงสนทนาการตัดสินใจ", "ไม่ต้องส่งสถานการณ์ภายใน", "ความเหมาะสมของกลุ่ม", "การรักษาความเป็นส่วนตัว", "แจ้งความสนใจ"]],
+		["/apply/thanks?ref=smoke", ["Application received", "SE Ocean", "Parit will read this personally", "within two working days", "not a purchase or a promise that a proposal will follow"], ["smoke"]],
+		["/th/apply/thanks?ref=smoke", ["ได้รับบริบทของคุณแล้ว", "SE Ocean", "ปาริศจะอ่านข้อมูลนี้ด้วยตัวเอง", "ภายใน 2 วันทำการ", "ข้อเสนอว่าจ้าง", "ดูเงื่อนไขการว่าจ้าง"], ["smoke"]],
 		["/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "USD 750", "System Diagnostic", "USD 3,000–6,000 per month", "Stopping after one engagement"], ["THB"]],
 		["/th/commercial-terms", ["เงื่อนไขการว่าจ้าง", "โครงสร้างราคาและสิ่งที่จะได้รับ", "อ่านปัญหาก่อนตัดสินใจ", "25,000 บาท", "ตรวจระบบเพื่อระบุตำแหน่งของปัญหา", "100,000–200,000 บาทต่อเดือน", "การหยุดหลังงานหนึ่งระดับ"]],
 		["/search", ["Find the page you need", "I need help with a problem", "Full problem detail", "Search and orient"]],
@@ -212,7 +228,10 @@ try {
 		"/th/technology-adoption",
 		"/th/technology-adoption/kit",
 		"/th/technology-adoption/lab",
-	]) await expectThaiServiceLanguage(path);
+		"/th/apply",
+		"/th/apply?interest=decision-roundtable",
+		"/th/apply/thanks?ref=smoke",
+	]) await expectThaiDecisionSurfaceLanguage(path);
 
 	await expectJson("/knowledge.json", (json, body) => {
 		if (json.canonicalDomain !== "https://seocean.co.th") throw new Error("knowledge.json: canonicalDomain mismatch");

@@ -22,19 +22,23 @@ const managedResponse = blockByKey(managed.entry, "response");
 const managedContactOptions = blockByKey(managed.entry, "contact-options");
 const isRoundtable = initialInterest === "decision-roundtable";
 const quickEmailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(th ? "ขอเริ่มจากข้อความสั้นถึง SE Ocean" : "A short note for SE Ocean")}`;
+const legacyThaiApplyTerms = /\b(?:brief|scenario|cohort|service|proposal|fit|privacy|invitation|automatic)\b/i;
+const textOrFallback = (value: string | undefined, fallback: string) =>
+	value && !(th && legacyThaiApplyTerms.test(value)) ? value : fallback;
+const responseFallbacks = th
+	? ["ตอบกลับทางอีเมลที่คุณระบุ", "โดยปกติภายใน 2 วันทำการ", "หากไม่ควรเริ่มงานกับ SE Ocean จะบอกเหตุผลหรือแนะนำทางอื่นเท่าที่ทำได้"]
+	: ["A reply goes to the email address you provide", "Usually within two working days", "If SE Ocean is not the right starting point, the reply will say why or suggest another direction where possible"];
 const responsePromise = {
-	eyebrow: managedResponse?.eyebrow || (th ? "ใครรับเรื่องนี้" : "Who receives this"),
-	title: managedResponse?.title || (th ? "ปาริศอ่านทุกข้อความด้วยตัวเอง" : "Parit reads every message personally"),
+	eyebrow: textOrFallback(managedResponse?.eyebrow, th ? "ใครรับเรื่องนี้" : "Who receives this"),
+	title: textOrFallback(managedResponse?.title, th ? "ปาริศอ่านทุกข้อความด้วยตัวเอง" : "Parit reads every message personally"),
 	items: managedResponse?.items?.length
-		? managedResponse.items.map((item) => item.body || item.title || "")
-		: (th
-			? ["ตอบกลับทางอีเมลที่คุณระบุ", "โดยปกติภายใน 2 วันทำการ", "หากไม่ควรเริ่มงานกับ SE Ocean จะบอกเหตุผลหรือแนะนำทางอื่นเท่าที่ทำได้"]
-			: ["A reply goes to the email address you provide", "Usually within two working days", "If SE Ocean is not the right starting point, the reply will say why or suggest another direction where possible"]),
+		? managedResponse.items.map((item, index) => textOrFallback(item.body || item.title, responseFallbacks[index] || ""))
+		: responseFallbacks,
 };
 const contactOptionFallbacks = th
 	? [
 			{ title: "พร้อมเล่าบริบท", body: "ใช้แบบฟอร์มสั้นด้านล่าง ชื่อ อีเมล และสิ่งที่เกิดขึ้น 1–3 ประโยคก็พอ", label: "เริ่มเขียน", href: "#inquiry-form" },
-			{ title: "ยังไม่อยากกรอกแบบฟอร์ม", body: "ส่งอีเมลสั้นได้โดยตรง ไม่ต้องเขียน brief และไม่ต้องรู้ว่าควรซื้อบริการใด", label: `ส่งอีเมลถึง ${CONTACT_EMAIL}`, href: quickEmailHref },
+			{ title: "ยังไม่อยากกรอกแบบฟอร์ม", body: "ส่งอีเมลสั้นได้โดยตรง ไม่ต้องเตรียมข้อมูลตั้งต้นให้สมบูรณ์ และไม่ต้องรู้ว่าควรซื้อบริการใด", label: `ส่งอีเมลถึง ${CONTACT_EMAIL}`, href: quickEmailHref },
 			{ title: "อยากติดตามวิธีคิดก่อน", body: "ฟังแนวคิดทาง YouTube อ่านบทความฉบับเต็มที่ Paritsea Journal หรือติดตามบน LinkedIn โดยยังไม่ต้องเล่าปัญหาขององค์กร", label: "ช่องทางติดตาม", href: FOUNDER_YOUTUBE_URL, links: [{ label: "YouTube", href: FOUNDER_YOUTUBE_URL }, { label: "Paritsea Journal", href: PARITSEA_JOURNAL_URL }, { label: "LinkedIn", href: FOUNDER_LINKEDIN_URL }] },
 		]
 	: [
@@ -44,8 +48,8 @@ const contactOptionFallbacks = th
 		];
 const contactOptions = managedContactOptions?.items?.length
 	? managedContactOptions.items.map((item, index) => ({
-		title: item.title || contactOptionFallbacks[index]?.title || "",
-		body: item.body || contactOptionFallbacks[index]?.body || "",
+		title: textOrFallback(item.title, contactOptionFallbacks[index]?.title || ""),
+		body: textOrFallback(item.body, contactOptionFallbacks[index]?.body || ""),
 		label: contactOptionFallbacks[index]?.label || item.title || "",
 		href: contactOptionFallbacks[index]?.href || "#inquiry-form",
 		links: contactOptionFallbacks[index]?.links,
@@ -53,20 +57,20 @@ const contactOptions = managedContactOptions?.items?.length
 	: contactOptionFallbacks;
 const modeCopy = isRoundtable
 	? (th ? {
-		title: "แจ้งความสนใจ Decision Roundtable",
-		description: "แจ้งความสนใจวงสนทนาสำหรับผู้ถือการตัดสินใจ โดยไม่ต้องส่ง scenario หรือข้อมูลลับ",
-		back: "กลับไปดู Decision Roundtable",
-		eyebrow: "ไม่ต้องส่ง scenario ลับ",
+		title: "แจ้งความสนใจวงสนทนาการตัดสินใจ",
+		description: "แจ้งความสนใจวงสนทนาสำหรับผู้ถือการตัดสินใจ โดยไม่ต้องส่งสถานการณ์ภายในหรือข้อมูลลับ",
+		back: "กลับไปดูวงสนทนาการตัดสินใจ",
+		eyebrow: "ไม่ต้องส่งสถานการณ์ภายใน",
 		heroTitle: "เริ่มจากบทบาทและเหตุผลที่ห้องลักษณะนี้อาจมีประโยชน์",
 		heroBody: "ไม่ต้องเล่าชื่อองค์กร ปัญหาภายใน หรือข้อมูลของบุคคลอื่น การแจ้งความสนใจไม่ใช่การยืนยันที่นั่งและไม่ทำให้เกิดข้อเสนอขายอัตโนมัติ",
 		afterShare: "หลังจากแจ้งความสนใจ",
-		nextSteps: ["เราตรวจภาษา บทบาท และความเหมาะสมของ cohort", "เราจะติดต่อเมื่อมีวงที่เหมาะ ไม่ใช้ข้อมูลนี้เพื่อวินิจฉัยหรือเสนอ service", "คุณเลือกตอบรับหรือปฏิเสธคำเชิญได้โดยไม่มีข้อผูกมัด"],
-		contextPrompts: ["บทบาทที่คุณถือในการตัดสินใจ", "ประเทศและภาษาที่สะดวก", "เหตุผลสั้น ๆ ว่าห้องลักษณะนี้อาจมีประโยชน์", "ไม่ต้องส่งชื่อองค์กรหรือ scenario ลับ"],
-		formTitle: "แจ้งบริบทเท่าที่จำเป็นสำหรับจัด cohort",
-		formBody: "เราต้องการเพียงข้อมูลที่ช่วยจัดห้องให้เหมาะ ไม่ต้องพิสูจน์ว่าคุณมีปัญหาหรือเลือก service",
-		situation: "เหตุใด Decision Roundtable อาจมีประโยชน์กับบทบาทของคุณ",
-		placeholder: "ตัวอย่าง: ฉันถือการตัดสินใจข้ามหลายทีม และต้องการฝึกแยกสิ่งที่เห็นออกจากสมมติฐานก่อนอนุมัติการเปลี่ยนแปลง ไม่สะดวกเปิดเผย scenario ขององค์กรในขั้นนี้",
-		privacy: "เราใช้ข้อมูลนี้เพื่อพิจารณา cohort และติดต่อเรื่องวงในอนาคตเท่านั้น ไม่เผยรายชื่อและไม่สร้าง proposal อัตโนมัติ",
+		nextSteps: ["เราตรวจภาษา บทบาท และความเหมาะสมของกลุ่มผู้เข้าร่วม", "เราจะติดต่อเมื่อมีวงที่เหมาะ และไม่ใช้ข้อมูลนี้เพื่อวินิจฉัยหรือเสนอขายบริการ", "คุณเลือกตอบรับหรือปฏิเสธคำเชิญได้โดยไม่มีข้อผูกมัด"],
+		contextPrompts: ["บทบาทที่คุณถือในการตัดสินใจ", "ประเทศและภาษาที่สะดวก", "เหตุผลสั้น ๆ ว่าห้องลักษณะนี้อาจมีประโยชน์", "ไม่ต้องส่งชื่อองค์กรหรือสถานการณ์ภายใน"],
+		formTitle: "แจ้งบริบทเท่าที่จำเป็นสำหรับจัดกลุ่มผู้เข้าร่วม",
+		formBody: "เราต้องการเพียงข้อมูลที่ช่วยจัดวงให้เหมาะ ไม่ต้องพิสูจน์ว่าคุณมีปัญหาหรือเลือกบริการ",
+		situation: "เหตุใดวงสนทนาการตัดสินใจอาจมีประโยชน์กับบทบาทของคุณ",
+		placeholder: "ตัวอย่าง: ฉันถือการตัดสินใจข้ามหลายทีม และต้องการฝึกแยกสิ่งที่เห็นออกจากสมมติฐานก่อนอนุมัติการเปลี่ยนแปลง โดยยังไม่สะดวกเปิดเผยสถานการณ์ขององค์กรในขั้นนี้",
+		privacy: "เราใช้ข้อมูลนี้เพื่อพิจารณาความเหมาะสมของกลุ่มผู้เข้าร่วมและติดต่อเรื่องวงในอนาคตเท่านั้น ไม่เปิดเผยรายชื่อและไม่สร้างข้อเสนอขายอัตโนมัติ",
 		submit: "แจ้งความสนใจ",
 	} : {
 		title: "Register interest in a Decision Roundtable",
@@ -87,20 +91,20 @@ const modeCopy = isRoundtable
 	})
 	: {
 		title: managed.entry?.data?.title || copy.title, description: managed.entry?.data?.seo_description || copy.description, back: th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening",
-		eyebrow: managedHero?.eyebrow || (th ? "เล่าบริบทเท่าที่ปลอดภัย" : "Share only what feels safe"), heroTitle: managedHero?.title || copy.heroTitle, heroBody: managedHero?.body || copy.heroBody,
-		afterShare: managedReview?.eyebrow || copy.afterShare, nextSteps: managedReview?.items?.length ? managedReview.items.map((item) => item.body || "") : copy.nextSteps, contextPrompts: managedPrompts?.items?.length ? managedPrompts.items.map((item) => item.title || "") : copy.contextPrompts,
-		formTitle: managedForm?.title || (th ? "เล่าบริบทเท่าที่จำเป็น" : "Share only the context needed for review."),
-		formBody: managedForm?.body || (th ? "ไม่ต้องเลือก service ให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง" : "You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk."),
-		situation: managedForm?.eyebrow || copy.labels.situation, placeholder: managedForm?.note || copy.situationPlaceholder, privacy: copy.privacyNote, submit: copy.submit,
+		eyebrow: textOrFallback(managedHero?.eyebrow, th ? "เล่าบริบทเท่าที่ปลอดภัย" : "Share only what feels safe"), heroTitle: textOrFallback(managedHero?.title, copy.heroTitle), heroBody: textOrFallback(managedHero?.body, copy.heroBody),
+		afterShare: textOrFallback(managedReview?.eyebrow, copy.afterShare), nextSteps: managedReview?.items?.length ? managedReview.items.map((item, index) => textOrFallback(item.body, copy.nextSteps[index] || "")) : copy.nextSteps, contextPrompts: managedPrompts?.items?.length ? managedPrompts.items.map((item, index) => textOrFallback(item.title, copy.contextPrompts[index] || "")) : copy.contextPrompts,
+		formTitle: textOrFallback(managedForm?.title, th ? "เล่าบริบทเท่าที่จำเป็น" : "Share only the context needed for review."),
+		formBody: textOrFallback(managedForm?.body, th ? "ไม่ต้องเลือกบริการให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง" : "You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk."),
+		situation: textOrFallback(managedForm?.eyebrow, copy.labels.situation), placeholder: textOrFallback(managedForm?.note, copy.situationPlaceholder), privacy: copy.privacyNote, submit: copy.submit,
 	};
 const reviewNotes = isRoundtable
 	? (th
-		? [["01", "Cohort fit", "ดูว่าบทบาท ภาษา และบริบทช่วยให้ห้องมีมุมมองที่พอดีหรือไม่"], ["02", "Privacy", "ตรวจว่าข้อมูลไม่เปิดเผย scenario หรือบุคคลเกินจำเป็น"], ["03", "Invitation", "ติดต่อเมื่อมีวงที่เหมาะ โดยไม่มี automatic proposal"]]
+		? [["01", "ความเหมาะสมของกลุ่ม", "ดูว่าบทบาท ภาษา และบริบทช่วยให้วงมีมุมมองที่พอดีหรือไม่"], ["02", "การรักษาความเป็นส่วนตัว", "ตรวจว่าข้อมูลไม่เปิดเผยสถานการณ์หรือบุคคลเกินจำเป็น"], ["03", "คำเชิญ", "ติดต่อเมื่อมีวงที่เหมาะ โดยไม่สร้างข้อเสนอขายอัตโนมัติ"]]
 		: [["01", "Cohort fit", "Check whether role, language, and context support a useful room."], ["02", "Privacy", "Ensure no scenario or person is exposed beyond what is necessary."], ["03", "Invitation", "Contact you when a suitable room forms, without an automatic proposal."]])
 	: th
 	? [
 		["01", "ความเหมาะสม", "ดูว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือควรแนะนำทางอื่น"],
-		["02", "ระดับงาน", "แยกว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ ออกแบบ หรือกำกับการนำไปใช้"],
+		["02", "ระดับงาน", "แยกว่าควรหยุด เริ่มจากการอ่านปัญหาก่อนตัดสินใจ ตรวจระบบ ออกแบบ หรือกำกับการนำไปใช้"],
 		["03", "ขอบเขต", "ตรวจผลประโยชน์ขัดกัน การรักษาความลับ และสิ่งที่ไม่ควรรับงาน"],
 	]
 	: [
@@ -168,7 +172,7 @@ const reviewNotes = isRoundtable
 		</aside>
 		<form id="inquiry-form" class="inquiry-form" data-lang={lang}>
 			<header class="form-intro">
-				<p class="eyebrow">{th ? "Fit review" : "Fit review"}</p>
+				<p class="eyebrow">{th ? "ประเมินความเหมาะสมก่อนรับงาน" : "Fit review"}</p>
 				<h2>{modeCopy.formTitle}</h2>
 				<p>{modeCopy.formBody}</p>
 			</header>
@@ -193,7 +197,7 @@ const reviewNotes = isRoundtable
 						<label>{copy.labels.interest}<select name="decision_state"><option value="">{th ? "ยังไม่แน่ใจ" : "Not sure yet"}</option>{decisionStates.map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
 					</div>
 					<div class="two">
-						<label>{copy.labels.teamSize}<select name="team_size"><option value="">-</option><option>Solo</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label>
+						<label>{copy.labels.teamSize}<select name="team_size"><option value="">-</option><option value="Solo">{th ? "ทำงานคนเดียว" : "Solo"}</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label>
 						<label>{copy.labels.timeline}<select name="timeline"><option value="">-</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label>
 					</div>
 				</div>
@@ -201,11 +205,11 @@ const reviewNotes = isRoundtable
 			<div class="form-boundary">
 				<p class="privacy-note">{modeCopy.privacy}</p>
 				<p class="support-links">
-					<a href={`${th ? "/th" : ""}/decision-risk-self-assessment`}>Decision Risk Self-Assessment</a>
+					<a href={`${th ? "/th" : ""}/decision-risk-self-assessment`}>{th ? "แบบสำรวจความเสี่ยงในการตัดสินใจ" : "Decision Risk Self-Assessment"}</a>
 					<span>/</span>
-					<a href={`${th ? "/th" : ""}/faq`}>FAQ</a>
+					<a href={`${th ? "/th" : ""}/faq`}>{th ? "คำถามที่พบบ่อย" : "FAQ"}</a>
 					<span>/</span>
-					<a href={`${th ? "/th" : ""}/commercial-terms`}>Commercial Terms</a>
+					<a href={`${th ? "/th" : ""}/commercial-terms`}>{th ? "เงื่อนไขการว่าจ้าง" : "Commercial Terms"}</a>
 				</p>
 			</div>
 			<p id="form-error" class="form-error" role="alert"></p>
