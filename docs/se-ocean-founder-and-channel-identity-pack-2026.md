@@ -1,6 +1,6 @@
 # SE Ocean Founder and Channel Identity Pack 2026
 
-Status: canonical Thai-first founder headline approved on 9 August 2026; external profile publication pending; About copy remains founder-editable
+Status: canonical Thai-first founder headline and Thai About copy approved on 9 August 2026; external profile publication pending
 Owner: Parit Ritchai / ปาริศ ฤทธิ์ชัย
 Governing strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
 
@@ -66,7 +66,9 @@ Founder, SE Ocean | ช่วยผู้นำอ่านปัญหาซั
 
 Do not rotate headlines weekly. Use the Thai-first version during the Thailand direct-acquisition cycle. Change to the English-first version only when Singapore or regional conversations become the primary active motion.
 
-### About section: Thai
+### Approved About section: Thai
+
+**Decision:** the founder approved this Thai About copy on 9 August 2026. Treat it as the canonical first-cycle version. Revise it later only when the founder's voice changes or repeated market evidence identifies a specific misunderstanding.
 
 > บางครั้งงานยังเดินอยู่ แต่ทุกการตัดสินใจกลับมาที่ผู้นำ บางครั้งทีมใช้เครื่องมือใหม่แล้ว แต่ความสับสนเดิมกลับเร็วขึ้น หรือหลายฝ่ายเห็นปัญหาเดียวกันแต่ให้คำอธิบายคนละแบบ
 >
