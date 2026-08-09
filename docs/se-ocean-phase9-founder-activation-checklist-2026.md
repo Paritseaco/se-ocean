@@ -44,7 +44,7 @@ This table separates a finished operating asset from an untested market claim. A
 | Commercial conversation | 20-minute fit agenda, qualification, objections, follow-up, PFR summary, decline, and referral language are prepared | Ready for qualified use | Use in real conversations without giving away a free Problem First Read |
 | PFR delivery and learning package | Thai/English note scaffolds, branded DOCX templates, quality gate, effort record, client-use review, and permission boundary are prepared | Ready for paid pilot | Complete a restricted learning record after each paid delivery and revise only from repeated evidence |
 | PFR output comprehension | A clearly labelled Thai synthetic sample shows the full evidence-hypothesis-options-next-decision logic without presenting fictional proof | Ready for qualified use | Show only after scope comprehension is the remaining objection; record what the buyer believes they can do with the note |
-| Restricted working system | Relationship inventory, five-reader test record, week-one checklist, public opportunity watch, and aggregate learning log exist | Structurally ready | Add real names outside Git; do not place PII in tracked templates |
+| Restricted working system | Relationship inventory, five-reader test record, week-one checklist, public opportunity watch, aggregate learning log, and a formula-driven Founder GTM Operating Cockpit exist | Structurally ready | Add real names through aliases and restricted references; do not place PII or client secrets in tracked files |
 | Founder doorway | Canonical LinkedIn account and proposed Thai profile copy are documented; the repository source uses the canonical URL | Awaiting founder-controlled publication | Founder edits/approves the profile language and updates the external account |
 | Buyer recognition | No completed five-person language test is recorded | Not evidenced | Obtain five responses, including at least three owners/MDs/COOs |
 | Channel performance | No full account or partner outreach run is recorded | Not evidenced | Run the bounded Week 2 cadence after Campaign 01 passes the private gate |
@@ -57,6 +57,8 @@ This table separates a finished operating asset from an untested market claim. A
 Do not add another positioning deck, offer, public page, broad campaign, CRM provider, paid-ad channel, or lead magnet before the Campaign 01 private test. The next unknowns concern recognition, relationship access, trust, paid-entry comprehension, and delivery use. More internal explanation cannot answer them.
 
 The synthetic PFR sample is the exception already completed for delivery readiness. It is not a new campaign or proof asset. Do not keep producing additional fictional samples before the first three paid engagements.
+
+The Founder GTM Operating Cockpit consolidates the already-approved activation system; it does not add a new strategy, channel, campaign, or claim. Use it as the weekly control surface and keep restricted identity/contact records outside the workbook.
 
 ## 2. Capacity modes
 
@@ -93,6 +95,8 @@ Total: 7 hours. A public post, YouTube recording, roundtable, and institutional 
 - [ ] Confirm that Problem First Read scope, fee, and Apply route are still current.
 - [x] Choose Campaign 01 as the only primary campaign for the first cycle.
 - [x] Prepare matching Thai and English Campaign 01 decision-path visuals and social-upload files.
+- [x] Prepare the formula-driven Founder GTM Operating Cockpit with privacy boundaries and evidence gates.
+- [x] Seed the cockpit's Public Opportunity Watch from current official Thailand and Singapore sources; hold any unavailable source out of action until it can be reverified.
 
 ### Days 1-2: build the human map
 
@@ -181,4 +185,4 @@ Use the restricted conversation and proof systems for sensitive records. The CSV
 
 ## Immediate next action
 
-Founder populates five private readers outside Git first; the remaining account and introducer inventory can be completed in the same 75-minute block. Start the Campaign 01 five-person private test and schedule the Friday language review before any public post is published. Do not create another strategy artifact in place of these responses.
+Founder opens the `เริ่มที่นี่` and `ทดสอบภาษา` tabs in the Founder GTM Operating Cockpit, then populates five private readers through aliases and restricted references. The remaining account and introducer inventory can be completed in the same 75-minute block. Start the Campaign 01 five-person private test and schedule the Friday language review before any public post is published. Do not create another strategy artifact in place of these responses.

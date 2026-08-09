@@ -775,6 +775,7 @@ Sources establish market context, not claims about SE Ocean's outcomes.
 
 ## 20. Operator files
 
+- [Founder GTM Operating Cockpit](../outputs/019f4b38-ccba-7320-a3b3-8333c7326383/se-ocean-founder-gtm-cockpit.xlsx) consolidates private language tests, account and introducer routes, a source-backed Public Opportunity Watch, fit conversations, weekly capacity, paid starts, delivery learning, privacy rules, and formula-driven decision gates. Public signals are separated into what the source establishes, what it does not establish, a responsible action, and an explicit no-go boundary. Store personal contact details and client secrets elsewhere under restricted access.
 - [Target Account and Partner Pipeline](./templates/gtm-target-account-pipeline.csv) stores fit scores, tiers, actions, and commercial outcomes without placing contact PII or client secrets in the sheet.
 - [Public Opportunity Watch](./templates/gtm-public-opportunity-watch.csv) tracks current Thailand and Singapore programmes, event windows, responsible actions, and explicit no-go boundaries using public information only.
 - [GTM Learning Log](./templates/gtm-learning-log.csv) records experiment evidence and scale, continue, rewrite, narrow, or stop decisions using aggregate observations.
@@ -818,4 +819,4 @@ Founder operating decisions confirmed on 4 August 2026:
 
 ## 23. Immediate next action
 
-Populate the target-account and partner pipeline with real names, score the first 15 accounts, and choose the first two trigger artifacts. Do not publish a broad launch announcement before this list exists. The first external action should be five human message tests to warm or second-degree contacts, followed by a Friday language review.
+Open the Founder GTM Operating Cockpit and populate the target-account and partner routes through aliases and restricted references, score the first 15 accounts, and choose the first two trigger artifacts. Do not publish a broad launch announcement before these routes exist. The first external action should be five human message tests to warm or second-degree contacts, followed by a Friday language review.
