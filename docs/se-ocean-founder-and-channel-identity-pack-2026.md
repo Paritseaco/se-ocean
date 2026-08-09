@@ -1,6 +1,6 @@
 # SE Ocean Founder and Channel Identity Pack 2026
 
-Status: canonical Thai-first founder headline and Thai About copy published and verified on 9 August 2026; email signature pending
+Status: English primary and Thai localized LinkedIn headline/About published and verified on 9 August 2026; email signature pending
 Owner: Parit Ritchai / ปาริศ ฤทธิ์ชัย
 Governing strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
 
@@ -40,31 +40,32 @@ This is the memory line, not the complete positioning statement. Pair it with on
 
 Canonical account: <https://www.linkedin.com/in/parit-ritchai/>
 
-### Approved canonical Thai-first headline
+### Approved profile headlines by language
 
-The headline must make the help understandable before it tries to carry the full category. Authority, information, evidence boundaries, and implementation depth belong in the About section; listing every system dimension in the headline makes the sentence harder to remember.
+LinkedIn's primary profile language is English so that international buyers encounter an English headline and About section. The Thai language profile carries Thai copy for readers who select Thai. The headline must make the help understandable before it tries to carry the full category. Authority, information, evidence boundaries, and implementation depth belong in the About section; listing every system dimension in the headline makes the sentence harder to remember.
 
 | Option | Copy | What it makes strongest | Trade-off |
 | --- | --- | --- | --- |
-| **A — Approved and active** | **Founder, SE Ocean \| ช่วยผู้นำอ่านปัญหาซับซ้อนให้ชัด ก่อนเปลี่ยนคน วิธีทำงาน เทคโนโลยี หรือโครงสร้าง** | Says what Parit helps with and names the consequential changes a buyer may be considering | Does not carry authority, information, and evidence language until the About section |
-| B — Inactive alternative | Founder, SE Ocean \| ช่วยผู้นำคลี่ปัญหาที่พาดผ่านหลายฝ่าย ก่อนตัดสินใจเปลี่ยนผิดจุด | Creates tension and is easier to remember | “เปลี่ยนผิดจุด” is stronger and may feel more confrontational before trust exists |
-| C — Inactive alternative | Founder, SE Ocean \| ช่วยผู้นำเห็นสิ่งที่กำลังเกิดขึ้นจริง แล้วตัดสินใจว่าจะหยุด ตรวจ หรือเปลี่ยนอะไร | Makes responsible judgment and stopping rights visible | Says less about the organizational depth and may sound closer to general decision advisory |
+| **English primary — active** | **Founder, SE Ocean \| Helping leaders see consequential cross-system problems clearly before changing people, workflows, technology, or structure** | Keeps the international buyer promise direct and concrete | Does not carry authority, information, and evidence language until the About section |
+| **Thai localized — active** | **Founder, SE Ocean \| ช่วยผู้นำอ่านปัญหาซับซ้อนให้ชัด ก่อนเปลี่ยนคน วิธีทำงาน เทคโนโลยี หรือโครงสร้าง** | Says what Parit helps with in the founder's Thai voice and names the consequential changes a buyer may be considering | Does not carry authority, information, and evidence language until the About section |
 
-**Decision:** the founder approved Option A on 9 August 2026. Use it as the canonical headline for the first Thailand cycle. Options B and C remain in this record only to preserve the reasoning; they are not active copy variants and should not be rotated into the profile without a new evidence-backed decision.
+**Decision:** the founder approved the Thai version and the English primary version on 9 August 2026. Both are active in their respective LinkedIn language profiles. Do not rotate either headline weekly or substitute a new variant without a new evidence-backed decision.
 
 ### Copy-paste publication block
 
-**LinkedIn headline**
+**English primary LinkedIn headline**
+
+```text
+Founder, SE Ocean | Helping leaders see consequential cross-system problems clearly before changing people, workflows, technology, or structure
+```
+
+**Thai localized LinkedIn headline**
 
 ```text
 Founder, SE Ocean | ช่วยผู้นำอ่านปัญหาซับซ้อนให้ชัด ก่อนเปลี่ยนคน วิธีทำงาน เทคโนโลยี หรือโครงสร้าง
 ```
 
-### English-first alternative for regional activity
-
-> Founder, SE Ocean | Helping leaders see consequential cross-system problems clearly before changing people, workflows, technology, or structure
-
-Do not rotate headlines weekly. Use the Thai-first version during the Thailand direct-acquisition cycle. Change to the English-first version only when Singapore or regional conversations become the primary active motion.
+Do not rotate either language version weekly. English is the primary profile language for international discoverability; Thai remains a complete localized profile for Thailand direct-acquisition conversations.
 
 ### Approved About section: Thai
 
@@ -199,7 +200,7 @@ Before updating a live profile, confirm:
 
 - Founder authority is visible, but the commercial promise belongs to SE Ocean.
 - The canonical memory line remains stable across channels.
-- Thailand uses a Thai-first personal headline; English becomes primary only when regional activity becomes the main motion.
+- LinkedIn uses English as the primary profile language for international discoverability, with a complete Thai localized profile for Thailand direct-acquisition conversations.
 - Profiles lead with the buyer's situation and the help, not with a catalogue of services.
 - Paritsea links remain available for depth without becoming an SE Ocean conversion funnel.
 
@@ -210,4 +211,4 @@ Before updating a live profile, confirm:
 
 ## Recommended next step
 
-LinkedIn now carries the approved headline and Thai About copy. Update the email signature through the founder's active mail provider, then observe comprehension in five conversations. Update the company page and YouTube description only when repeated language evidence supports a correction.
+LinkedIn now carries approved English primary and Thai localized headline/About copy. Update the email signature through the founder's active mail provider, then observe comprehension in five conversations. Update the company page and YouTube description only when repeated language evidence supports a correction.
