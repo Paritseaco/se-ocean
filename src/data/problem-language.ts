@@ -8,6 +8,8 @@ export type ProblemLanguagePattern = {
 	order: number;
 	category: ProblemLocalizedText;
 	title: ProblemLocalizedText;
+	/** Search-facing title; keep the on-page title readable rather than keyword-stuffed. */
+	seoTitle?: ProblemLocalizedText;
 	privateTruth: ProblemLocalizedText;
 	scene: ProblemLocalizedText;
 	thingsPeopleSay: ProblemLocalizedList;
@@ -112,6 +114,10 @@ export const problemLanguagePatterns: ProblemLanguagePattern[] = [
 		order: 3,
 		category: { en: "Authority", th: "อำนาจตัดสินใจ" },
 		title: { en: "Leaders become the exception desk for the whole organization.", th: "ผู้นำกลายเป็นคนจัดการข้อยกเว้นทุกเรื่อง" },
+		seoTitle: {
+			en: "Work was delegated. Why do important decisions still return to the leader?",
+			th: "มอบหมายงานแล้ว ทำไมเรื่องสำคัญยังกลับมาที่ผู้นำ",
+		},
 		privateTruth: {
 			en: "The team is working harder, but anything unclear, consequential, or politically sensitive still returns to me.",
 			th: "ทีมทำงานหนักขึ้น แต่ทุกเรื่องที่ไม่ชัด มีผลสูง หรือกระทบความสัมพันธ์ยังกลับมารอฉัน",
@@ -155,6 +161,10 @@ export const problemLanguagePatterns: ProblemLanguagePattern[] = [
 		order: 4,
 		category: { en: "Technology and AI", th: "เทคโนโลยีและ AI" },
 		title: { en: "New tools make the old confusion move faster.", th: "เครื่องมือใหม่ทำให้ความสับสนเดิมเร็วขึ้น" },
+		seoTitle: {
+			en: "Introducing AI at work: start with the work that must change, not the tool",
+			th: "นำ AI มาใช้ในองค์กร: เริ่มจากงานที่ต้องเปลี่ยน ไม่ใช่เครื่องมือ",
+		},
 		privateTruth: {
 			en: "The system did not remove the ambiguity. It made more people encounter it, more quickly.",
 			th: "ระบบใหม่ไม่ได้แก้ความคลุมเครือ แต่ทำให้คนจำนวนมากขึ้นเจอมันเร็วขึ้น",

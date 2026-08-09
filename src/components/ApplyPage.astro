@@ -20,7 +20,9 @@ const managedPrompts = blockByKey(managed.entry, "prompts");
 const managedForm = blockByKey(managed.entry, "form");
 const managedResponse = blockByKey(managed.entry, "response");
 const managedContactOptions = blockByKey(managed.entry, "contact-options");
-const isRoundtable = initialInterest === "decision-roundtable";
+// A future roundtable is not open until a dated room and real capacity exist.
+// Preserve legacy URLs, but route them to the ordinary no-pressure inquiry path.
+const isRoundtable = false;
 const quickEmailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(th ? "ขอเริ่มจากข้อความสั้นถึง SE Ocean" : "A short note for SE Ocean")}`;
 const legacyThaiApplyTerms = /\b(?:brief|scenario|cohort|service|proposal|fit|privacy|invitation|automatic)\b/i;
 const textOrFallback = (value: string | undefined, fallback: string) =>

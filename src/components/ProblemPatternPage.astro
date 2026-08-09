@@ -34,7 +34,10 @@ const pattern: ProblemLanguagePattern = cmsData?.language === lang ? {
 	wrongActionCost: { ...fallbackPattern.wrongActionCost, [lang]: cmsText("wrong_action_cost", fallbackPattern.wrongActionCost[lang]) },
 	recommendedStart: (cmsText("recommended_start", fallbackPattern.recommendedStart) as ProblemLanguagePattern["recommendedStart"]),
 } : fallbackPattern;
-const service = getService(pattern.recommendedStart)!;
+// Problem pages are discovery surfaces. Keep the public paid start consistent:
+// a deeper service may later be appropriate, but only after a fresh evidence gate.
+const service = getService("problem-first-read")!;
+const seoTitle = pattern.seoTitle?.[lang] || pattern.title[lang];
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const relatedPatterns = problemLanguagePatterns
 	.filter((item) => item.slug !== pattern.slug)
@@ -43,14 +46,14 @@ const relatedPatterns = problemLanguagePatterns
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Article",
-	headline: pattern.title[lang],
+	headline: seoTitle,
 	description: pattern.scene[lang],
 	inLanguage: lang,
 	author: { "@type": "Organization", name: "SE Ocean" },
 };
 ---
 
-<Base lang={lang} title={pattern.title[lang]} description={pattern.scene[lang]} structuredData={structuredData}>
+<Base lang={lang} title={seoTitle} description={pattern.scene[lang]} structuredData={structuredData}>
 	<section class="pattern-hero">
 		<div class="container pattern-hero__grid">
 			<div>
@@ -107,11 +110,11 @@ const structuredData = {
 
 	<section class="commercial-turn section">
 		<div class="container commercial-turn__grid">
-			<header><p class="eyebrow">{th ? "ถ้านี่ใกล้กับสิ่งที่กำลังเกิดขึ้น" : "If this is close to what is happening"}</p><h2>{th ? "นี่คืองานที่คุณสามารถว่าจ้างได้จริง" : "This is the work you can actually commission."}</h2><p>{th ? "คำแนะนำนี้เป็นเพียงจุดเริ่มที่น่าจะเหมาะ ไม่ใช่ข้อสรุปว่าองค์กรต้องซื้องานระดับนี้" : "This is a likely responsible start—not a conclusion that your organization must buy this depth."}</p></header>
+			<header><p class="eyebrow">{th ? "ถ้ามีการตัดสินใจจริงหนึ่งเรื่อง" : "If one live decision is at stake"}</p><h2>{th ? "สิ่งที่คุณซื้อได้ก่อน ไม่ใช่คำตอบสำเร็จรูป" : "The first thing you can buy is not a ready-made answer."}</h2><p>{th ? "เริ่มจากการอ่านปัญหาหนึ่งเรื่องให้แยกสิ่งที่เห็น สมมติฐาน และหลักฐานที่ยังขาดออกจากกันก่อน หากหลักฐานบอกว่าควรหยุด จัดการเอง หรือใช้ทีมอื่น นั่นคือผลลัพธ์ที่ใช้ได้" : "Begin by separating what is visible, hypothesized, and still missing around one problem. If the evidence supports stopping, self-handling, or another team, that is a useful outcome."}</p></header>
 			<article class="service-contract">
-				<div class="service-contract__head"><span>{th ? "จุดเริ่มที่น่าจะเหมาะ" : "Likely responsible start"}</span><h3>{service.name[lang]}</h3><p>{th ? service.thaiName : service.short[lang]}</p></div>
+				<div class="service-contract__head"><span>{th ? "จุดเริ่มแบบมีขอบเขต" : "Bounded first step"}</span><h3>{service.name[lang]}</h3><p>{th ? service.thaiName : service.short[lang]}</p></div>
 				<dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "สิ่งที่จะได้รับ" : "What you receive"}</dt><dd>{service.deliverables[lang].slice(0, 3).join(" · ")}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "The work stops when"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>
-				<div class="service-contract__actions"><a href={servicePath(service.slug, lang)}>{th ? "ดูขอบเขตงานฉบับเต็ม" : "Review the full commission"} →</a><a href={`${prefix}/apply?problem=${pattern.slug}`}>{th ? "นำปัญหานี้มาให้เราดู" : "Bring this problem"} →</a></div>
+				<div class="service-contract__actions"><a href={servicePath(service.slug, lang)}>{th ? "ดูสิ่งที่จะได้รับและสิ่งที่งานนี้ยังไม่อ้าง" : "Review what you receive and what the work does not claim"} →</a><a href={`${prefix}/apply#contact-choice-title`}>{th ? "ยังไม่พร้อมเล่าบริบท? ติดตามวิธีคิดก่อน" : "Not ready to share context? Follow the thinking first"} →</a></div>
 			</article>
 		</div>
 	</section>
