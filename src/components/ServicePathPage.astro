@@ -15,6 +15,17 @@ const managedFit = blockByKey(managed.entry, "fit");
 const managedNext = blockByKey(managed.entry, "next");
 const managedOutputs = blockByKey(managed.entry, "outputs");
 const managedOutputItems = service.outputs.map((_, index) => blockByKey(managed.entry, `output:${index + 1}`));
+const isProblemFirstRead = service.slug === "problem-first-read";
+const pageTitle = isProblemFirstRead
+	? (th
+		? "อ่านปัญหาก่อนตัดสินใจคืออะไร: สิ่งที่จะได้รับและสิ่งที่งานนี้ยังไม่อ้าง"
+		: "What is a Problem First Read? A bounded paid first step for one difficult decision.")
+	: service.name[lang];
+const pageDescription = isProblemFirstRead
+	? (th
+		? "งานเริ่มต้นแบบมีขอบเขตสำหรับปัญหาจริงหนึ่งเรื่อง: อ่านข้อมูลล่วงหน้า คุย 90 นาที และรับบันทึก 3–5 หน้าภายใน 3 วันทำการ โดยไม่อ้างว่าเป็นการวินิจฉัยเต็มรูปแบบ"
+		: "A bounded paid first step for one live problem: pre-read, a 90-minute session, and a 3–5 page decision note within three working days—without claiming a full diagnosis.")
+	: service.commission[lang];
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
@@ -25,7 +36,7 @@ const structuredData = {
 };
 ---
 
-<Base lang={lang} title={service.name[lang]} description={service.commission[lang]} structuredData={structuredData}>
+<Base lang={lang} title={pageTitle} description={pageDescription} structuredData={structuredData}>
 	<section class="situation-hero">
 		<div class="container situation-hero__grid">
 			<div><a href={`${prefix}/services`}>← {th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "สถานการณ์ที่เราช่วยถือและทำความเข้าใจ" : "The situation we can help hold and understand")}</p><h1>“{managedHero?.title || service.feltSituation[lang]}”</h1><p class="situation-hero__note">{managedHero?.body || (th ? "ประโยคนี้เป็นพื้นที่เริ่มต้น ไม่ใช่การสรุปแทนคุณ เราจะยังไม่ถือว่าปัญหาอยู่ตรงไหนจนกว่าหลักฐานจะรองรับ" : "This is a place to begin, not a conclusion made for you. We do not decide where the problem sits until the evidence supports it.")}</p></div>
@@ -35,7 +46,7 @@ const structuredData = {
 
 	<section class="commission-intro section">
 		<div class="container commission-intro__grid">
-				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{th ? service.name.th : (managedCommission?.title || service.name.en)}</h2></header>
+				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{managedCommission?.title || (isProblemFirstRead ? (th ? "คุณกำลังซื้ออะไร" : "What you are buying") : service.name[lang])}</h2></header>
 				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
 		</div>
 	</section>
@@ -51,7 +62,7 @@ const structuredData = {
 	<section class="outputs section" aria-labelledby="outputs-title">
 		<div class="container">
 			<header class="outputs__intro">
-				<div><p class="eyebrow">{managedOutputs?.eyebrow || (th ? "สิ่งที่คุณจะได้รับเมื่อจบงาน" : "What you will hold when the work ends")}</p><h2 id="outputs-title">{th ? "หนึ่งชุดส่งมอบที่ประกอบขึ้นตามโจทย์จริง" : "One coherent delivery package composed for the real problem."}</h2></div>
+				<div><p class="eyebrow">{managedOutputs?.eyebrow || (th ? "สิ่งที่คุณจะได้รับเมื่อจบงาน" : "What you will hold when the work ends")}</p><h2 id="outputs-title">{isProblemFirstRead ? (th ? "หลังจบงาน คุณจะถืออะไรกลับไป" : "What you will hold after the work ends.") : (th ? "หนึ่งชุดส่งมอบที่ประกอบขึ้นตามโจทย์จริง" : "One coherent delivery package composed for the real problem.")}</h2></div>
 				<p>{managedOutputs?.body || service.clientOutcome[lang]}</p>
 			</header>
 			<article class="delivery-package">

@@ -116,6 +116,22 @@ YouTube pieces, and event questions should draw from the same article rather
 than create unrelated themes. This preserves the founder's judgement and gives
 search engines a coherent topic cluster.
 
+### Implementation status — 9 August 2026
+
+- **Asset 1:** the existing Thai problem page for leader-held decisions now
+  carries the buyer-language search title “มอบหมายงานแล้ว ทำไมเรื่องสำคัญยัง
+  กลับมาที่ผู้นำ” and routes to the bounded first step rather than a deeper
+  service by default.
+- **Asset 2:** `/services/problem-first-read` and
+  `/th/services/problem-first-read` are the canonical service-comprehension
+  pages. They now lead with what a buyer purchases and holds after the work,
+  then distinguish the decision note, evidence-check plan, and next-decision
+  recommendation. They are not presented as a generic lead magnet or a full
+  diagnosis.
+- **Assets 3–6:** remain held until the first private language test or a live
+  buyer question confirms which sequence is useful. Do not publish all six as
+  an internal-content quota.
+
 ## 6. Conversion design
 
 ### For someone who is interested but not ready
