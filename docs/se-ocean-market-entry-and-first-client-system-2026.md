@@ -40,9 +40,46 @@ At launch, SE Ocean does **not** actively sell a catalogue of diagnostics, archi
 | Who is the first buyer? | A Thailand-based owner, MD, COO, or named operating decision owner in a 30–150-person founder-led, family, or professionally managed business | Do not target company size alone, individual contributors, people seeking coaching, or buyers seeking a preselected answer endorsed |
 | What makes the situation live? | Within roughly 90 days, the buyer must decide whether to add or replace leadership, change a workflow or structure, buy/scale a system or AI tool, or accept a recurring exception path | General curiosity, a remote future transformation, or a desire for generic strategy is not enough |
 | What is the opening message? | “Before changing people, work, or technology, make the decision path and the evidence at risk visible.” | Do not claim the organization has a bottleneck, failed change, resistant employees, or a broken system from a public signal |
-| How are the first buyers found without an existing network? | Publicly observable trigger research, short permissioned discovery requests to decision owners and introducers, relevant association/event participation, and founder content that gives one useful decision question | No purchased lists, bulk automation, scraping of participant data, or diagnosis disguised as outreach |
+| How are the first buyers found without an existing network? | Repeated in-person and permissioned peer conversations, founder-led public thinking that makes one decision clearer, problem-led search content, and a low-friction route to continue the conversation | No purchased lists, cold-list outreach as the primary motion, scraping of participant data, or diagnosis disguised as outreach |
 
 The initial wedge is **Segment A: the leader has become the operating system**. It is the least dependent on a fashionable technology budget, connects directly to a consequential owner decision, and demonstrates the whole SE Ocean method without requiring a client to first accept a new category. Segment C, AI adoption and work design, remains the second wedge and partner-led international bridge after the initial language and commercial boundary are understood.
+
+### 1.2 Distribution revision: trust is the first channel, not cold outreach
+
+SE Ocean is not a high-volume service that an unfamiliar buyer can rationally
+purchase after a cold message. The work asks a decision owner to bring an
+uncertain and potentially sensitive decision into view. That requires enough
+trust to believe that the founder can hold complexity without taking authority
+away, making a theatrical diagnosis, or pushing an unnecessary project.
+
+The first acquisition system is therefore **trust-led and findable**:
+
+1. **Meet before selling.** The founder participates in small owner, operator,
+   technology-adoption, family-business, and adviser settings. The first goal
+   is to learn how people describe a difficult live decision, not to offer a
+   service card or ask for a prospect list.
+2. **Make the thinking visible.** One useful public artifact at a time names a
+   problem a buyer can recognize and gives a bounded way to inspect it. It may
+   be a LinkedIn note, YouTube conversation, in-person roundtable prompt, or a
+   search-led article. It never claims to have diagnosed the reader.
+3. **Be found at the moment of search.** The website earns long-term inbound
+   demand through pages phrased in the buyer's own problem language, not the
+   name of SE Ocean's internal service category.
+4. **Offer an easy continuation.** A person who is not ready to explain a
+   sensitive situation can follow the founder's work or receive a short
+   decision note. A person with one live consequential decision can request a
+   short fit conversation. The paid Problem First Read is offered only after
+   that conversation confirms a responsible fit.
+
+A waiting list is **not** the default conversion device. It would imply demand
+or capacity scarcity that the new practice has not yet earned. Use one only for
+a real, dated, capacity-limited roundtable or learning cohort. The enduring
+low-commitment option is a permissioned **Decision Notes** subscription or
+follow channel; it must state what will be sent and how often.
+
+Direct research remains useful only as background preparation for an event,
+introducer, or conversation already justified by context. It is not an outbound
+sales engine and no longer gates progress on a list of strangers.
 
 ## 2. What is known, what is inferred, and what must be learned
 
@@ -71,7 +108,7 @@ The following signals establish that the market contains relevant conditions. Th
 
 These are not established facts:
 
-- **H1:** The fastest first-client path is a trusted introduction plus visible founder judgment, not search traffic or paid advertising.
+- **H1:** The fastest first-client path is visible founder judgment plus repeated in-person or permissioned peer contact; problem-led search builds a slower, compounding inbound route. Neither is assumed to work before observation.
 - **H2:** A trigger-based micro-ICP converts better than a broad company-size or industry list.
 - **H3:** Decision bottlenecks and technology adoption are the two best opening wedges because the consequence is visible and the first engagement can be bounded.
 - **H4:** Buyers will pay for clearer problem definition and a safer next decision before they are ready to commission system redesign.
@@ -358,7 +395,7 @@ No single touchpoint must carry the whole explanation. The system must let a buy
 | --- | --- | --- | --- | --- | --- |
 | 1 | Trusted partner and peer referral | Borrow trust and reach a live trigger before category search exists | Medium | Fast | Build first |
 | 1 | Founder LinkedIn | Make judgment visible in the network where buyers and hidden buyers can inspect it | Medium | Fast to medium | Publish consistently and converse, not broadcast only |
-| 1 | Direct target-account outreach | Start a precise conversation around a visible trigger | Medium | Fast | Use low-volume, researched messages |
+| 1 | Real rooms, peer conversation, and permissioned introductions | Let a buyer encounter the founder's judgment before exposing a sensitive decision | Medium | Medium | Build one recurring setting; contribute before asking for any continuation |
 | 2 | Small private Decision Roundtable | Let several decision owners experience the method without exposing their organizations | High per event | Medium | Run every six weeks only with a fit cohort |
 | 2 | YouTube | Carry nuance, voice, and the founder's ability to stay with complexity | Medium to high | Medium | Two useful pieces per month, repurposed carefully |
 | 2 | SE Ocean authority and problem content | Give referred and searching buyers an inspectable body of work | Medium | Medium to slow | One artifact per week, one bilingual anchor per month |
@@ -490,7 +527,13 @@ Maximum score: 15.
 - Tier B: 9-11, nurture with a relevant artifact or partner route.
 - Tier C: 0-8, do not spend direct acquisition time now.
 
-### 11.3 Direct outreach structure
+### 11.3 Context-led continuation structure
+
+Public-account research is preparation for a relationship already made
+possible by a shared room, a consented introduction, an open event, or a
+person's response to the work. It is not a reason to initiate a sales message
+to a stranger. A Tier A score means “worth understanding if a legitimate route
+emerges,” not “contact now.”
 
 Every message should contain:
 
@@ -529,38 +572,37 @@ It should not produce a root-cause claim, system map, implementation plan, or de
 
 The programme assumes one founder carries authority, delivery, and most distribution. The cadence protects judgment quality and can be reduced when paid delivery begins.
 
-### Phase 1: Build the field, Weeks 1-2
+### Phase 1: Establish a real trust setting, Weeks 1-2
 
 **Outcomes**
 
-- one target-account list of 40 accounts, with at least 15 Tier A/B accounts ready for a first touch;
-- one partner list of 15 people or organizations, with at least five trusted or second-degree routes;
+- one recurring owner/operator/adviser or technology-change setting selected for participation;
+- two to three natural conversations or one small group setting where the founder can learn the buyer's unprompted language;
 - canonical founder profile and channel links confirmed;
 - four trigger-specific artifacts selected from existing work or scheduled;
 - pipeline and learning log ready.
 
 **Actions**
 
-- score accounts by trigger, consequence, depth, access, and agency fit;
-- map each account to one segment and one relevant artifact;
-- prepare two Thai and two English outreach variants;
-- contact five warm or second-degree people to test the recognition language;
+- prepare one useful Campaign 01 question or artifact for the setting;
+- listen for the buyer's own language before mapping it to a segment;
+- prepare one Thai and one English explanation of the tangible Problem First Read output;
+- offer a follow channel or a later conversation only when someone opts in;
 - record objections verbatim without rewriting them into SE Ocean terminology.
 
 **Gate**
 
-Do not scale outreach if the recipient cannot tell why the message is specifically relevant to them.
+Do not widen promotion if a person cannot tell what SE Ocean helps them see,
+what they would receive, or what the work deliberately does not claim.
 
-### Phase 2: Create recognition and trusted entry, Weeks 3-6
+### Phase 2: Create recognition and findability, Weeks 3-6
 
 **Weekly cadence**
 
-- eight personalized target-account touches;
-- three partner touches, aiming for at least one live partner conversation;
-- two founder LinkedIn posts;
-- one authority artifact or annotated pattern;
-- one YouTube piece every two weeks;
-- one direct follow-up to each qualified recognition response.
+- one founder artifact anchored in a real question heard in the field;
+- one problem-led search page or article each week, linked into a coherent topic cluster;
+- one YouTube piece or in-person decision prompt every two weeks when it adds nuance;
+- follow-up only to people who responded, asked a question, or invited a continuation;
 
 **Roundtable preparation**
 
@@ -570,7 +612,7 @@ Do not scale outreach if the recipient cannot tell why the message is specifical
 
 **Gate at end of Week 6**
 
-Continue the segment-message pair when at least three target buyers or introducers independently recognize the situation and at least one credible commercial conversation begins. Rewrite or narrow it when replies are polite but no one brings a live decision.
+Continue the segment-message pair when at least three people independently recognize the situation and at least one credible commercial conversation begins. Rewrite or narrow it when interest is polite but no one can name a live decision or restate the tangible output.
 
 ### Phase 3: Convert fit into bounded paid work, Weeks 7-10
 
@@ -739,10 +781,10 @@ The targets below are operating hypotheses for a solo authority-led practice. Th
 
 | Outcome | 90-day working target | Why it matters |
 | --- | --- | --- |
-| Named target accounts | 40, at least 15 Tier A/B at launch | Forces market specificity |
-| Named partners | 15, at least 5 with warm/second-degree access | Builds a trust route |
-| Personalized account touches | Up to 80-96, reduced during paid delivery | Tests trigger-message fit |
-| Partner touches | Up to 36, targeting 10-15 live conversations | Tests referral clarity |
+| Recurring real-world settings | 1-2 | Builds trust through participation rather than prospecting volume |
+| Natural peer or adviser conversations | 6-12 | Tests recognition and tangible-output clarity without a disguised pitch |
+| Permissioned continuations | 3-6 | Tests whether people want to keep learning or discuss a live decision |
+| Problem-led pages/articles | 4-6 | Builds private, compounding discovery around buyer language |
 | Qualified conversations | 6-12 | Indicates movement beyond intellectual interest |
 | Paid-entry invitations | 3-5 | Tests a real commercial ask |
 | Paid Problem First Read | 3 across 2+ problem types | First delivery and price-learning threshold |
@@ -767,10 +809,9 @@ Every Friday, answer:
 
 The following Monday, choose only:
 
-- one primary trigger campaign;
-- one authority artifact;
-- eight or fewer account touches;
-- three or fewer partner touches;
+- one primary buyer question;
+- one useful authority artifact or search page;
+- one real setting or permissioned follow-up;
 - paid delivery commitments first.
 
 ## 19. Source notes
@@ -810,8 +851,8 @@ Sources establish market context, not claims about SE Ocean's outcomes.
 - Segment A and Segment C are the first direct campaign wedges.
 - Thailand receives direct founder, partner, content, and roundtable effort.
 - Singapore begins through partner, association, referral, and English authority routes.
-- Trusted introductions, founder LinkedIn, and personalized target-account work are the first-priority channels.
-- Search and AI discovery support credibility and long-tail capture but are not the first-client dependency.
+- Real rooms, founder-led public thinking, and permissioned introductions are the first-priority channels.
+- Search and AI discovery are a compounding inbound channel; they do not promise fast ranking or replace human trust in the first cycle.
 - Paid advertising, mass automation, self-serve checkout, and a lead-holding community are deferred.
 - The first learning threshold is three paid Problem First Read engagements across at least two problem types.
 - Progression into deeper services is not a success metric by itself.
@@ -819,7 +860,7 @@ Sources establish market context, not claims about SE Ocean's outcomes.
 
 ## 22. Assumptions to validate
 
-- At least five warm or second-degree partner routes are currently available.
+- At least one recurring owner/operator/adviser setting can be entered without purchasing access or extracting participant data.
 - Thai decision owners can approve a THB 25,000 bounded engagement without a long vendor process.
 - Segment A and Segment C produce higher urgency than the other problem families.
 - The existing website and Apply path are sufficient after a human fit conversation; a new CRM or booking provider is unnecessary for the first cycle.
@@ -829,9 +870,9 @@ Founder operating decisions confirmed on 4 August 2026:
 - capacity is seven focused hours per week before paid delivery;
 - the strongest current relationship route is owners, MDs, and COOs;
 - the canonical founder LinkedIn account is <https://www.linkedin.com/in/parit-ritchai/>;
-- Campaign 01 receives the first direct acquisition and private language-test effort;
+- Campaign 01 receives the first trust-building, private language-test, and search-led content effort;
 - Campaign 02 follows through specialist, partner, and technology-adoption routes.
 
 ## 23. Immediate next action
 
-Open the Founder GTM Operating Cockpit and populate the target-account and partner routes through aliases and restricted references, score the first 15 accounts, and choose the first two trigger artifacts. Do not publish a broad launch announcement before these routes exist. The first external action should be five human message tests to warm or second-degree contacts, followed by a Friday language review.
+Choose one real setting for the next four weeks, prepare one useful Campaign 01 artifact for it, and create the first buyer-language search brief. Do not publish a broad launch announcement or force a waiting list. The first external action should be a useful contribution or genuine conversation, followed by a Friday review of recognition, misunderstanding, and requested continuation.

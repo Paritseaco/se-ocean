@@ -1,7 +1,7 @@
 # SE Ocean Phase 9 Founder Activation Checklist 2026
 
-Status: ready for private activation; founder operating choices confirmed
-Purpose: move the completed market-entry system into real conversations without turning the first week into a broad launch
+Status: ready for trust-led activation; founder operating choices confirmed
+Purpose: move the completed market-entry system into real conversations and discoverability without treating cold outreach as the first channel
 
 Use with:
 
@@ -17,7 +17,7 @@ Use with:
 
 | Choice | Confirmed decision | Why it matters |
 | --- | --- | --- |
-| Weekly capacity before paid delivery | 7 focused hours | Supports one campaign, human outreach, and review without making content the founder's full-time job |
+| Weekly capacity before paid delivery | 7 focused hours | Supports one buyer question, real conversations, a useful artifact, and review without making content the founder's full-time job |
 | Strongest current relationship route | Owners, MDs, and COOs | Campaign 01 receives the first direct acquisition effort; specialist and AI routes remain secondary |
 | Canonical LinkedIn account | <https://www.linkedin.com/in/parit-ritchai/> | Founder-led distribution and calls to action use one stable account |
 
@@ -39,15 +39,15 @@ This table separates a finished operating asset from an untested market claim. A
 | Target audience | Thailand owner/MD/COO micro-ICP, trigger, consequence, fit, and disqualification rules are defined | Ready to test | Populate real relationship routes and observe who brings a live consequential decision |
 | Geographic route | Thailand direct, Singapore partner-led, Australia/UK inbound or referral-only are defined | Ready to test | Record access, qualified conversations, and paid starts by geography |
 | Touchpoint system | Recognition, depth, fit conversation, paid entry, delivery, feedback, and referral touchpoints are mapped | Ready to test | Observe which artifact travels and which person creates trust versus approves payment |
-| Campaign 01 language | Thai/English long post, short post, invitations, follow-up boundaries, YouTube outline, and bilingual visual companion are prepared | Ready for private test | Five real readers and a recorded publish, revise, narrow, or stop decision |
+| Campaign 01 language | Thai/English long post, short post, conversation prompts, follow-up boundaries, YouTube outline, and bilingual visual companion are prepared | Ready for trust test | Real recognition from conversations or readers and a recorded publish, revise, narrow, or stop decision |
 | Campaign 02 language | AI access, adoption, and transformation pack is prepared as the second campaign and specialist artifact | Held by sequence | Test only after Campaign 01 review unless a live AI-trigger conversation makes it the responsible path |
 | Commercial conversation | 20-minute fit agenda, qualification, objections, follow-up, PFR summary, decline, and referral language are prepared | Ready for qualified use | Use in real conversations without giving away a free Problem First Read |
 | PFR delivery and learning package | Thai/English note scaffolds, branded DOCX templates, quality gate, effort record, client-use review, and permission boundary are prepared | Ready for paid pilot | Complete a restricted learning record after each paid delivery and revise only from repeated evidence |
 | PFR output comprehension | A clearly labelled Thai synthetic sample shows the full evidence-hypothesis-options-next-decision logic without presenting fictional proof | Ready for qualified use | Show only after scope comprehension is the remaining objection; record what the buyer believes they can do with the note |
-| Restricted working system | Relationship inventory, five-reader test record, week-one checklist, public opportunity watch, aggregate learning log, and a formula-driven Founder GTM Operating Cockpit exist | Structurally ready | Add real names through aliases and restricted references; do not place PII or client secrets in tracked files |
+| Restricted working system | Conversation-learning record, week-one checklist, public opportunity watch, aggregate learning log, and a formula-driven Founder GTM Operating Cockpit exist | Structurally ready | Record only consented, minimal context; do not place PII or client secrets in tracked files |
 | Founder doorway | Canonical LinkedIn account is confirmed; English primary and Thai localized headline/About were published and verified on 9 August 2026 | LinkedIn doorway live; email signature pending | Update the email signature to use the same positioning and route |
-| Buyer recognition | No completed five-person language test is recorded | Not evidenced | Obtain five responses, including at least three owners/MDs/COOs |
-| Channel performance | No full account or partner outreach run is recorded | Not evidenced | Run the bounded Week 2 cadence after Campaign 01 passes the private gate |
+| Buyer recognition | No completed real-world language test is recorded | Not evidenced | Obtain recognition or correction through permissioned peer/operator/adviser conversations |
+| Channel performance | No recurring real-world setting or search-led content cycle is recorded | Not evidenced | Run the trust-led Week 1–4 cadence and record which channel earns invited continuations |
 | Paid conversion | No first-cycle paid PFR result is recorded in this system | Not evidenced | Make a paid invitation only when fit exists; record accept, decline, delay, or referral reason |
 | Delivery and service learning | No three-engagement delivery sample exists | Not evidenced | Deliver three paid PFRs across at least two problem types and compare promised versus actual use |
 | Client proof | Farm Fun Village Organic remains founder practice context, not new SE Ocean client proof | Not evidenced for the new service | Build permissioned proof from delivered work, including private reference and `no_public_use` outcomes |
@@ -64,8 +64,8 @@ The Founder GTM Operating Cockpit consolidates the already-approved activation s
 
 | Mode | Weekly time | Activity ceiling | Trade-off |
 | --- | --- | --- | --- |
-| Lean | 4 hours | 5 account touches, 2 partner touches, one short post, one review block | Slower learning; no YouTube in the same week |
-| Focused | 7 hours | Up to 8 account touches, 3 partner touches, one primary post, one supporting artifact or video outline | Recommended before paid delivery begins |
+| Lean | 4 hours | One real conversation/setting, one short note, one review block | Slower learning; no YouTube in the same week |
+| Focused | 7 hours | One real setting, one primary artifact or search page, permissioned follow-up, and a review | Recommended before paid delivery begins |
 | Expanded | 10+ hours | Focused mode plus a YouTube piece, one small roundtable every six weeks, and deeper Singapore partner research | Higher reach, but only useful if follow-up quality remains high |
 
 Paid client delivery overrides every acquisition ceiling. Reduce activities and record the trade-off rather than compressing delivery quality.
@@ -75,15 +75,14 @@ Paid client delivery overrides every acquisition ceiling. Reduce activities and 
 | Work | Time | Output |
 | --- | ---: | --- |
 | Review founder LinkedIn and email signature copy | 45 min | Founder-editable final copy for the confirmed canonical account |
-| Build and score the relationship inventory outside Git | 75 min | 15 account routes and 5 introducer/partner routes |
-| Select and personalize five private-test invitations | 45 min | Five messages using one content pack |
-| Send invitations and arrange short responses | 45 min | Five permissioned test requests; no confidential context requested |
-| Read responses or hold short test conversations | 75 min | Reused phrases, misunderstandings, and boundary comprehension |
-| Revise one message variable | 60 min | One new version, not a full service rewrite |
-| Review the Public Opportunity Watch | 30 min | One timely context or partner route selected for later use |
-| Friday decision review and learning log | 45 min | Publish, revise, narrow, or stop decision with evidence |
+| Choose one real community, event, or peer setting | 60 min | One attendance, participation, or permissioned conversation route — no prospect list required |
+| Prepare one useful problem-led artifact | 90 min | A short note, question card, or video outline that helps someone inspect a decision without diagnosing them |
+| Hold or follow up on real conversations | 90 min | Two to three conversations or thoughtful follow-ups, with no service pitch unless the other person raises a live decision |
+| Build one search-led content brief | 75 min | A buyer-language problem page or article brief with a specific search intent |
+| Review recurring language and revise one variable | 60 min | One improved phrase, boundary, or explanation of the tangible output |
+| Friday decision review and learning log | 45 min | Continue, revise, narrow, or stop decision based on observed recognition |
 
-Total: 7 hours. A public post, YouTube recording, roundtable, and institutional outreach are intentionally excluded from Week 1.
+Total: 7 hours. A broad launch, paid promotion, and cold-list outreach are intentionally excluded from Week 1. A small invited setting or useful founder contribution is allowed.
 
 ## 3. Activation sequence
 
@@ -100,31 +99,21 @@ Total: 7 hours. A public post, YouTube recording, roundtable, and institutional 
 - [x] Prepare the formula-driven Founder GTM Operating Cockpit with privacy boundaries and evidence gates.
 - [x] Seed the cockpit's Public Opportunity Watch from current official Thailand and Singapore sources; hold any unavailable source out of action until it can be reverified.
 
-### Days 1-2: build the field from zero
+### Week 1: create the first trust loop
 
-- [ ] Build a public-source watchlist of 30 possible accounts or introducers from approved trigger families. A warm network is not assumed.
-- [ ] Select 12 permissioned discovery contacts: four owner/MD/COO routes, four adviser or specialist routes, and four people with a credible second-degree, association, or public-topic route.
-- [ ] Add the top 15 accounts and at least 5 possible introducers or partners to the restricted working pipeline.
-- [ ] Score trigger, consequence, system depth, access, and agency fit.
-- [ ] Select five comprehension-test routes from the 12 contacts. They may be cold but must have a real reason to receive a short research request; they are not assumed to be customers or friends.
-- [ ] Do not infer internal problems from public events. Record only the observed trigger and why a conversation may be relevant.
+- [ ] Choose one real setting where owners, operators, advisers, or technology-change leaders already meet. Attend, contribute, or ask a genuine question; do not ask for a list of participants.
+- [ ] Prepare one problem-led artifact around Campaign 01. It must make a live decision more inspectable, not merely describe SE Ocean.
+- [ ] Have two to three natural conversations. Ask what phrase is recognizable, what is inaccurate, and what they believe the work would deliver. Do not turn a conversation into a hidden sales call.
+- [ ] Record only aggregate learning in the GTM Learning Log. Revise only repeated misunderstanding.
+- [ ] Build one SEO/GEO content brief based on a buyer problem people actually phrase in search, as defined in [Trust-Led Discovery and Search Plan](./se-ocean-trust-led-discovery-and-search-plan-2026.md).
 
-### Days 3-5: create the first five reader conversations
+### Weeks 2-4: make the work findable and continue invited conversations
 
-- [ ] Send up to 12 short, permissioned discovery requests. Ask for a 12-minute market-learning conversation or permission to send the two-minute content pack; do not present it as a sales call.
-- [ ] Aim for five comprehension responses. If five written responses do not arise, three short conversations with at least two owner/MD/COO perspectives may close the same recognition gate.
-- [ ] Ask what sentence they reused, what felt too strong, what decision they think is being discussed, and what they believe SE Ocean can and cannot do.
-- [ ] Record only aggregate learning in the GTM Learning Log.
-- [ ] Revise only repeated misunderstandings. Do not add more services or jargon to answer every individual preference.
-- [ ] Pass the pack's publication gate or keep it private.
-
-### Week 2: publish and open conversations
-
-- [ ] Publish the tested founder post from the canonical personal account.
-- [ ] Send no more than eight personalized account messages based on a real public trigger or prior relationship.
-- [ ] Send no more than three partner messages using the partner one-liner and a specific reason for relevance.
-- [ ] Route intellectual interest to a useful artifact; route a live consequential decision to a 20-minute fit conversation.
-- [ ] Do not give a free Problem First Read in direct messages or on the fit call.
+- [ ] Publish one founder artifact only after it has been tested in real conversation. It may lead to a follow channel or a fit conversation; it must not pretend the reader has already been diagnosed.
+- [ ] Publish or improve one buyer-language search page/article per week. Prioritize questions with clear informational or commercial intent over the category phrase “organizational consulting.”
+- [ ] Give people two distinct continuations: follow/receive Decision Notes for learning, or request a short fit conversation when one consequential decision is live.
+- [ ] Use a 20-minute fit conversation only when the other person raises or opts into a real decision. Do not give a free Problem First Read in direct messages or on the fit call.
+- [ ] Treat a permissioned introduction as an outcome of trust, not a weekly quota.
 
 ### Weeks 3-4: convert and learn
 
@@ -152,7 +141,7 @@ The **strategy and operator system** are complete when:
 
 - market, buyer, trigger, geography, message, channels, partner routes, content tests, commercial conversation, pipeline, learning, and proof boundaries are documented and internally consistent;
 - the founder has approved the voice and capacity mode;
-- the first 15 accounts and 5 partner routes are populated in a restricted working system, and the recognition gate has been tested through five comprehension responses or three short conversations representing at least two owner/MD/COO perspectives.
+- one recurring real-world setting and one search-led content brief are active, and the recognition gate has been tested through five comprehension responses or three short conversations representing at least two owner/MD/COO perspectives.
 
 The **first-client market-entry cycle** is complete only when:
 
@@ -174,7 +163,7 @@ Use the restricted conversation and proof systems for sensitive records. The CSV
 
 ## Decisions made
 
-- The first external move is a private language test, not a broad launch.
+- The first external move is a useful contribution in a real human setting, supported by a private language test where appropriate, not a broad launch or cold-list campaign.
 - One trigger campaign runs at a time.
 - Real names and sensitive context do not enter the Git repository.
 - A paid engagement pauses lower-priority acquisition work.
@@ -183,10 +172,10 @@ Use the restricted conversation and proof systems for sensitive records. The CSV
 ## Assumptions to validate
 
 - Seven founder hours per week is sustainable before paid delivery.
-- At least five warm or second-degree readers can give direct feedback.
-- The founder has at least one viable route to owners/decision owners or trusted specialists who can introduce them.
+- At least five owners, operators, or advisers can encounter the work through real settings, content, or permissioned conversation and give direct feedback.
+- The founder can establish at least one recurring community or peer route without requesting access to private participant data.
 - The current PFR price and output are understandable enough to test without a service redesign first.
 
 ## Immediate next action
 
-Founder opens the `เริ่มที่นี่` and `ทดสอบภาษา` tabs in the Founder GTM Operating Cockpit, then populates five private readers through aliases and restricted references. The remaining account and introducer inventory can be completed in the same 75-minute block. Start the Campaign 01 five-person private test and schedule the Friday language review before any public post is published. Do not create another strategy artifact in place of these responses.
+Founder chooses one real setting for the next four weeks and prepares one useful Campaign 01 artifact for that setting. In parallel, build the first buyer-language search brief. Record only naturally offered recognition or confusion, then decide whether to publish, revise, narrow, or stop. Do not substitute an account list or more internal strategy documents for these observations.

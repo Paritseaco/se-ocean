@@ -287,16 +287,16 @@ The case demonstrates the founder's role and decisions in that period. It does n
 
 ## 9. Gated eight-week sequence
 
-This is a release order, not a calendar obligation. Before Week 1, test Campaign 01 privately with five warm or second-degree readers. No public post, Campaign 02 activity, target-account sequence, or partner motion begins until the private test shows that readers can name both the situation and the boundary of SE Ocean's help.
+This is a release order, not a calendar obligation. Before a broad public post, test Campaign 01 in real, permissioned conversations or with private readers from a credible setting. No public post or Campaign 02 activity begins until people can name both the situation and the boundary of SE Ocean's help.
 
 If the test fails, revise Campaign 01 and retest. Do not compensate by publishing more topics, adding services, or switching to Campaign 02.
 
 | Week | Primary campaign | LinkedIn | Depth asset | Direct / partner use | Commercial action |
 | --- | --- | --- | --- | --- | --- |
-| 0, private gate | Campaign 01 | Private recognition test, not a public post | Existing problem page, only if the reader asks for it | Send to 5 warm or second-degree readers | Ask what they believe SE Ocean can and cannot help with; no paid CTA |
-| 1, after private gate passes | Campaign 01 | Recognition post | Existing problem page | Answer qualified recognition replies | No paid CTA unless a live decision appears |
-| 2, only if Campaign 01 creates recognition | Campaign 02 | Adoption vs transformation distinction | YouTube or annotated visual | 4 target accounts + 2 technology partners | Offer an evidence question, not an AI service pitch |
-| 3, only if a real decision or partner route exists | Campaign 01 | Decision-rights follow-up | Founder video | Up to 8 target-account touches + 3 partner touches | Invite a 20-minute fit conversation where relevant |
+| 0, recognition gate | Campaign 01 | Private or in-person language test, not a public post | Existing problem page, only if the person asks for it | Contribute a useful question in a real setting | Ask what they believe SE Ocean can and cannot help with; no paid CTA |
+| 1, after recognition gate passes | Campaign 01 | Recognition post | Existing problem page | Answer replies and offer Decision Notes | No paid CTA unless a live decision appears |
+| 2, only if Campaign 01 creates recognition | Campaign 02 | Adoption vs transformation distinction | YouTube or annotated visual | Share through an invited technology/owner setting | Offer an evidence question, not an AI service pitch |
+| 3, only if a real decision or permissioned route exists | Campaign 01 | Decision-rights follow-up | Founder video | Continue an invited conversation | Invite a 20-minute fit conversation where relevant |
 | 4 | Campaign 03 | Old problem survived | Before-restructure artifact | Partner-led distribution | Invite roundtable interest, not confidential context |
 | 5 | Campaign 04 | Activity vs decision | One-Problem Brief demonstration | 8 target accounts | Direct readers to prepare one problem |
 | 6 | Campaign 05 | What the first paid work is | Service explanation | Follow up qualified conversations | Make explicit paid invitation only on fit |
