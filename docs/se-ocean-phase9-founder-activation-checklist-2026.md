@@ -93,7 +93,7 @@ Total: 7 hours. A public post, YouTube recording, roundtable, and institutional 
 - [ ] Review or edit the Thai About copy in the founder's direct voice.
 - [x] Confirm the canonical LinkedIn URL: <https://www.linkedin.com/in/parit-ritchai/>.
 - [ ] Update the founder profile and email signature only.
-- [ ] Confirm that Problem First Read scope, fee, and Apply route are still current.
+- [x] Confirm that the live Problem First Read scope, THB 25,000 fee, 90-minute session, 3–5 page output within 3 working days, non-diagnosis boundary, and Apply route are current (verified 9 August 2026).
 - [x] Choose Campaign 01 as the only primary campaign for the first cycle.
 - [x] Prepare matching Thai and English Campaign 01 decision-path visuals and social-upload files.
 - [x] Prepare the formula-driven Founder GTM Operating Cockpit with privacy boundaries and evidence gates.
