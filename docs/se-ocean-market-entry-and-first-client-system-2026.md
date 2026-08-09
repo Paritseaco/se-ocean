@@ -2,7 +2,7 @@
 
 Status: Phase 9 working commercial source of truth
 Owner: SE Ocean founder/operator
-Effective: 4 August 2026
+Effective: 9 August 2026
 Review cadence: weekly during the first 90 days, then every 90 days
 Scope: branding, demand creation, target market, distribution, first-client acquisition, commercial learning, and proof growth
 
@@ -28,6 +28,21 @@ These three engagements are a learning threshold, not proof of product-market fi
 - whether THB 25,000 / USD 750 supports the real delivery effort;
 - which triggers, channels, and introductions produce clients with the right fit;
 - whether deeper demand exists because evidence justifies it, not because SE Ocean sells it.
+
+### 1.1 The launch answer: what to sell, to whom, and how
+
+At launch, SE Ocean does **not** actively sell a catalogue of diagnostics, architecture, AI work, training, or stewardship. Those capabilities remain visible to establish depth, but the only commercial invitation is **Problem First Read**, led in Thai as **“อ่านปัญหาก่อนตัดสินใจ”**.
+
+| Question | Launch answer | Boundary |
+| --- | --- | --- |
+| What is being sold? | One bounded read of one live consequential decision, including pre-read, a 90-minute working session, and a 3–5 page decision note within three working days | It is not an organization-wide diagnosis, implementation plan, or unlimited access to the founder |
+| What does the buyer receive? | A usable separation of observations, hypotheses, evidence gaps, options, and the responsible next decision: stop, self-handle, refer, or investigate more deeply | The note is grounded in the decision state and evidence available at that moment; later change may require a fresh read |
+| Who is the first buyer? | A Thailand-based owner, MD, COO, or named operating decision owner in a 30–150-person founder-led, family, or professionally managed business | Do not target company size alone, individual contributors, people seeking coaching, or buyers seeking a preselected answer endorsed |
+| What makes the situation live? | Within roughly 90 days, the buyer must decide whether to add or replace leadership, change a workflow or structure, buy/scale a system or AI tool, or accept a recurring exception path | General curiosity, a remote future transformation, or a desire for generic strategy is not enough |
+| What is the opening message? | “Before changing people, work, or technology, make the decision path and the evidence at risk visible.” | Do not claim the organization has a bottleneck, failed change, resistant employees, or a broken system from a public signal |
+| How are the first buyers found without an existing network? | Publicly observable trigger research, short permissioned discovery requests to decision owners and introducers, relevant association/event participation, and founder content that gives one useful decision question | No purchased lists, bulk automation, scraping of participant data, or diagnosis disguised as outreach |
+
+The initial wedge is **Segment A: the leader has become the operating system**. It is the least dependent on a fashionable technology budget, connects directly to a consequential owner decision, and demonstrates the whole SE Ocean method without requiring a client to first accept a new category. Segment C, AI adoption and work design, remains the second wedge and partner-led international bridge after the initial language and commercial boundary are understood.
 
 ## 2. What is known, what is inferred, and what must be learned
 

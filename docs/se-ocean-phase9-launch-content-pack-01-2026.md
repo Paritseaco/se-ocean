@@ -17,6 +17,20 @@ After reading, a target buyer should be able to say:
 
 The private test is not asking whether the writing is “good.” It asks which sentence the reader would repeat inside their own organization and which sentence feels inaccurate, exaggerated, or too abstract.
 
+### Zero-network discovery request
+
+Use this when there is no warm reader network. It is a market-learning request, not a disguised sales call. Send only where a public role, public trigger, association context, or permissioned introduction makes the request reasonably relevant.
+
+> สวัสดีค่ะ ฉันกำลังศึกษาว่าผู้นำมองปัญหาแบบไหนเมื่อมอบหมายงานแล้ว แต่เรื่องสำคัญยังต้องกลับมาตัดสินใจที่คนเดิมอยู่ ฉันกำลังสร้าง SE Ocean ซึ่งช่วยอ่านโจทย์ก่อนตัดสินใจเปลี่ยนคน วิธีทำงาน หรือเทคโนโลยี หากคุณสะดวก ฉันขอเวลา 12 นาทีเพื่อทดสอบว่าภาษานี้ตรงหรือเหมารวมเกินไป ไม่ใช่การขายบริการ และไม่ต้องเล่าข้อมูลภายในขององค์กรค่ะ
+
+> หากไม่สะดวกคุย ฉันส่งข้อความสั้นอ่านประมาณ 2 นาทีให้ตอบเพียง 3 ข้อได้เช่นกัน: อะไรใกล้ความจริง, อะไรสรุปเกินไป, และคุณเข้าใจว่าฉันกำลังช่วยเรื่องใด
+
+**English regional version**
+
+> Hello, I am researching how leaders make sense of a recurring pattern: work has been delegated, yet consequential exceptions still return to the same person. I am building SE Ocean, a practice that reads the problem before a leader changes people, workflows, or technology. If useful, could I ask for 12 minutes to test whether this language is accurate or overreaches? It is not a sales call, and I will not ask for confidential organizational context.
+
+> If a conversation is inconvenient, I can send a two-minute note with three questions instead: what feels true, what feels over-stated, and what you think SE Ocean is helping with.
+
 ## 2. Private test invitation
 
 > ฉันกำลังเตรียมงานเขียนชิ้นแรกของ SE Ocean สำหรับผู้นำที่มอบหมายงานแล้ว แต่การตัดสินใจสำคัญยังกลับมาหาตัวเองอยู่ อยากขอให้คุณอ่านประมาณ 2 นาที โดยไม่ต้องเล่าเรื่องขององค์กรให้ฉันฟัง แล้วตอบเพียงสามข้อก็พอค่ะ

@@ -100,18 +100,20 @@ Total: 7 hours. A public post, YouTube recording, roundtable, and institutional 
 - [x] Prepare the formula-driven Founder GTM Operating Cockpit with privacy boundaries and evidence gates.
 - [x] Seed the cockpit's Public Opportunity Watch from current official Thailand and Singapore sources; hold any unavailable source out of action until it can be reverified.
 
-### Days 1-2: build the human map
+### Days 1-2: build the field from zero
 
-- [ ] Add 15 real target accounts to the restricted working pipeline.
-- [ ] Add at least 5 real potential introducers or partners.
+- [ ] Build a public-source watchlist of 30 possible accounts or introducers from approved trigger families. A warm network is not assumed.
+- [ ] Select 12 permissioned discovery contacts: four owner/MD/COO routes, four adviser or specialist routes, and four people with a credible second-degree, association, or public-topic route.
+- [ ] Add the top 15 accounts and at least 5 possible introducers or partners to the restricted working pipeline.
 - [ ] Score trigger, consequence, system depth, access, and agency fit.
-- [ ] Select the top 5 language-test readers and top 5 commercial relationship routes.
+- [ ] Select five comprehension-test routes from the 12 contacts. They may be cold but must have a real reason to receive a short research request; they are not assumed to be customers or friends.
 - [ ] Do not infer internal problems from public events. Record only the observed trigger and why a conversation may be relevant.
 
-### Days 3-5: test recognition privately
+### Days 3-5: create the first five reader conversations
 
-- [ ] Send one content pack privately to five readers.
-- [ ] Ask what sentence they reused, what felt too strong, and what they believe SE Ocean can and cannot do.
+- [ ] Send up to 12 short, permissioned discovery requests. Ask for a 12-minute market-learning conversation or permission to send the two-minute content pack; do not present it as a sales call.
+- [ ] Aim for five comprehension responses. If five written responses do not arise, three short conversations with at least two owner/MD/COO perspectives may close the same recognition gate.
+- [ ] Ask what sentence they reused, what felt too strong, what decision they think is being discussed, and what they believe SE Ocean can and cannot do.
 - [ ] Record only aggregate learning in the GTM Learning Log.
 - [ ] Revise only repeated misunderstandings. Do not add more services or jargon to answer every individual preference.
 - [ ] Pass the pack's publication gate or keep it private.
@@ -136,8 +138,8 @@ Total: 7 hours. A public post, YouTube recording, roundtable, and institutional 
 
 | Signal | Decision |
 | --- | --- |
-| Readers recognize the situation but cannot explain what SE Ocean does | Rewrite the help and boundary, not the pain |
-| Readers understand the service but do not feel the situation is live | Narrow the trigger or change the relationship route |
+| Research contacts recognize the situation but cannot explain what SE Ocean does | Rewrite the help and boundary, not the pain |
+| Research contacts understand the service but do not feel the situation is live | Narrow the trigger or change the relationship route |
 | Qualified conversations occur but no PFR invitation feels appropriate | Inspect qualification, urgency, trust, and price separately before changing the service |
 | Repeated request for free analysis | Strengthen the fit-call boundary and show the concrete paid output |
 | Partners understand the role and introduce relevant decision owners | Continue partner motion and document the wording they reused |
@@ -150,7 +152,7 @@ The **strategy and operator system** are complete when:
 
 - market, buyer, trigger, geography, message, channels, partner routes, content tests, commercial conversation, pipeline, learning, and proof boundaries are documented and internally consistent;
 - the founder has approved the voice and capacity mode;
-- the first 15 accounts, 5 partners, and 5 private readers are populated with real names in a restricted working system.
+- the first 15 accounts and 5 partner routes are populated in a restricted working system, and the recognition gate has been tested through five comprehension responses or three short conversations representing at least two owner/MD/COO perspectives.
 
 The **first-client market-entry cycle** is complete only when:
 
