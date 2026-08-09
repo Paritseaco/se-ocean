@@ -17,19 +17,14 @@ After reading, a target buyer should be able to say:
 
 The private test is not asking whether the writing is “good.” It asks which sentence the reader would repeat inside their own organization and which sentence feels inaccurate, exaggerated, or too abstract.
 
-### Zero-network discovery request
+### Real-setting language test
 
-Use this when there is no warm reader network. It is a market-learning request, not a disguised sales call. Send only where a public role, public trigger, association context, or permissioned introduction makes the request reasonably relevant.
+Do not send unsolicited market-learning messages to a prospect list. Use this
+pack after a genuine encounter, a peer conversation, an invited event, or a
+permissioned introduction. The request is for language feedback, not a hidden
+sales call and not a request for confidential organizational context.
 
-> สวัสดีค่ะ ฉันกำลังศึกษาว่าผู้นำมองปัญหาแบบไหนเมื่อมอบหมายงานแล้ว แต่เรื่องสำคัญยังต้องกลับมาตัดสินใจที่คนเดิมอยู่ ฉันกำลังสร้าง SE Ocean ซึ่งช่วยอ่านโจทย์ก่อนตัดสินใจเปลี่ยนคน วิธีทำงาน หรือเทคโนโลยี หากคุณสะดวก ฉันขอเวลา 12 นาทีเพื่อทดสอบว่าภาษานี้ตรงหรือเหมารวมเกินไป ไม่ใช่การขายบริการ และไม่ต้องเล่าข้อมูลภายในขององค์กรค่ะ
-
-> หากไม่สะดวกคุย ฉันส่งข้อความสั้นอ่านประมาณ 2 นาทีให้ตอบเพียง 3 ข้อได้เช่นกัน: อะไรใกล้ความจริง, อะไรสรุปเกินไป, และคุณเข้าใจว่าฉันกำลังช่วยเรื่องใด
-
-**English regional version**
-
-> Hello, I am researching how leaders make sense of a recurring pattern: work has been delegated, yet consequential exceptions still return to the same person. I am building SE Ocean, a practice that reads the problem before a leader changes people, workflows, or technology. If useful, could I ask for 12 minutes to test whether this language is accurate or overreaches? It is not a sales call, and I will not ask for confidential organizational context.
-
-> If a conversation is inconvenient, I can send a two-minute note with three questions instead: what feels true, what feels over-stated, and what you think SE Ocean is helping with.
+> ฉันกำลังทดสอบภาษาของ SE Ocean เรื่อง “มอบหมายงานแล้ว แต่การตัดสินใจสำคัญยังกลับมาที่ผู้นำ” ค่ะ ถ้าสะดวก ฉันอยากให้ช่วยอ่านประมาณ 2 นาทีแล้วบอกตรง ๆ ว่าประโยคไหนใกล้ความจริง ประโยคไหนสรุปแทนคนอ่านเกินไป และอ่านจบแล้วคุณเข้าใจว่าฉันกำลังช่วยเรื่องอะไร ไม่ต้องเล่าปัญหาหรือข้อมูลภายในของคุณนะคะ
 
 ## 2. Private test invitation
 
@@ -52,11 +47,11 @@ Choose five readers with enough variation to challenge the language:
 
 At least three of five should be owners, MDs, or COOs. Do not choose five people who depend on the founder, want to be polite, or already use SE Ocean's language.
 
-### Invitation A: warm owner or operator
+### Invitation A: owner or operator after a real conversation
 
 > ฉันกำลังเตรียมงานเขียนชิ้นแรกของ SE Ocean เรื่อง “มอบหมายงานแล้ว แต่การตัดสินใจยังกลับมาที่ผู้นำ” ค่ะ เพราะคุณเคยถือการตัดสินใจจริงในธุรกิจ ฉันอยากขอให้ช่วยอ่านประมาณ 2 นาทีและบอกตรง ๆ ว่าประโยคไหนใกล้ความจริง ประโยคไหนสรุปแทนคนอ่านเกินไป และอ่านจบแล้วคิดว่าฉันช่วยเรื่องอะไร ไม่ต้องเล่าปัญหาหรือข้อมูลภายในของคุณนะคะ ฉันกำลังทดสอบภาษา ไม่ได้กำลังวิเคราะห์องค์กรของคุณ
 
-### Invitation B: second-degree owner or MD
+### Invitation B: owner or MD after a permissioned introduction
 
 > [ชื่อผู้แนะนำ] แนะนำว่าคุณน่าจะให้มุมมองที่ตรงกับงานซึ่งฉันกำลังทดสอบค่ะ ฉันก่อตั้ง SE Ocean เพื่อช่วยผู้นำอ่านปัญหาที่พาดผ่านคน งาน และอำนาจตัดสินใจ ตอนนี้กำลังทดสอบบทความสั้นเรื่องงานถูกมอบไปแล้ว แต่การตัดสินใจสำคัญยังกลับมาที่เดิม หากสะดวกอ่านประมาณ 2 นาที ฉันอยากรู้เพียงว่าภาษานี้ใกล้ความจริงไหม และคนอ่านเข้าใจหรือไม่ว่า SE Ocean ช่วยตรงไหน ไม่ต้องเปิดเผยบริบทขององค์กร และฉันจะไม่ใช้ชื่อหรือคำตอบภายนอกค่ะ
 
