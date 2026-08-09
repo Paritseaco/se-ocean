@@ -1,6 +1,6 @@
 # SE Ocean Founder and Channel Identity Pack 2026
 
-Status: canonical Thai-first founder headline and Thai About copy approved on 9 August 2026; external profile publication pending
+Status: canonical Thai-first founder headline and Thai About copy published and verified on 9 August 2026; email signature pending
 Owner: Parit Ritchai / ปาริศ ฤทธิ์ชัย
 Governing strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
 
@@ -68,7 +68,7 @@ Do not rotate headlines weekly. Use the Thai-first version during the Thailand d
 
 ### Approved About section: Thai
 
-**Decision:** the founder approved this Thai About copy on 9 August 2026. Treat it as the canonical first-cycle version. Revise it later only when the founder's voice changes or repeated market evidence identifies a specific misunderstanding.
+**Decision:** the founder approved and published this Thai About copy on 9 August 2026. Treat it as the canonical first-cycle version. Revise it later only when the founder's voice changes or repeated market evidence identifies a specific misunderstanding.
 
 > บางครั้งงานยังเดินอยู่ แต่ทุกการตัดสินใจกลับมาที่ผู้นำ บางครั้งทีมใช้เครื่องมือใหม่แล้ว แต่ความสับสนเดิมกลับเร็วขึ้น หรือหลายฝ่ายเห็นปัญหาเดียวกันแต่ให้คำอธิบายคนละแบบ
 >
@@ -210,4 +210,4 @@ Before updating a live profile, confirm:
 
 ## Recommended next step
 
-Publish the approved Thai headline on the confirmed personal LinkedIn profile. The founder still reviews or edits the Thai About section in their own voice before publishing that longer copy. Update the email signature, observe comprehension in five conversations, then update the company page and YouTube description only when repeated language evidence supports a correction.
+LinkedIn now carries the approved headline and Thai About copy. Update the email signature through the founder's active mail provider, then observe comprehension in five conversations. Update the company page and YouTube description only when repeated language evidence supports a correction.
