@@ -46,6 +46,20 @@ async function expectPage(path, expected, unexpected = []) {
 	}
 }
 
+async function expectDiscoveryMetadata(path, { title, description, canonical, alternate }) {
+	const { response, body } = await read(path);
+	if (response.status !== 200) throw new Error(`${path}: expected 200, received ${response.status}`);
+	for (const value of [
+		`<title>${title} — SE Ocean</title>`,
+		`<meta name="description" content="${description}">`,
+		`<link rel="canonical" href="${canonical}">`,
+		`<meta property="og:url" content="${canonical}">`,
+		`<link rel="alternate" hreflang="${alternate.lang}" href="${alternate.href}">`,
+	]) {
+		if (!body.includes(value)) throw new Error(`${path}: discovery metadata missing ${JSON.stringify(value)}`);
+	}
+}
+
 async function expectThaiDecisionSurfaceLanguage(path) {
 	const unexpected = [
 		"proof ที่มีอยู่",
@@ -217,6 +231,25 @@ try {
 	];
 
 	for (const [path, expected, unexpected = []] of pages) await expectPage(path, expected, unexpected);
+
+	await expectDiscoveryMetadata("/services/problem-first-read", {
+		title: "What is a Problem First Read? A bounded paid first step for one difficult decision.",
+		description: "A bounded paid first step for one live problem: pre-read, a 90-minute session, and a 3–5 page decision note within three working days—without claiming a full diagnosis.",
+		canonical: "https://seocean.co.th/services/problem-first-read",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/services/problem-first-read" },
+	});
+	await expectDiscoveryMetadata("/th/services/problem-first-read", {
+		title: "อ่านปัญหาก่อนตัดสินใจคืออะไร: สิ่งที่จะได้รับและสิ่งที่งานนี้ยังไม่อ้าง",
+		description: "งานเริ่มต้นแบบมีขอบเขตสำหรับปัญหาจริงหนึ่งเรื่อง: อ่านข้อมูลล่วงหน้า คุย 90 นาที และรับบันทึก 3–5 หน้าภายใน 3 วันทำการ โดยไม่อ้างว่าเป็นการวินิจฉัยเต็มรูปแบบ",
+		canonical: "https://seocean.co.th/th/services/problem-first-read",
+		alternate: { lang: "en", href: "https://seocean.co.th/services/problem-first-read" },
+	});
+	await expectDiscoveryMetadata("/th/problems/leaders-hold-every-exception", {
+		title: "มอบหมายงานแล้ว ทำไมเรื่องสำคัญยังกลับมาที่ผู้นำ",
+		description: "งานประจำถูกมอบหมายแล้ว แต่เมื่อเคสไม่ตรงกฎ ข้ามทีม หรือมีความเสี่ยงที่มองเห็น ทุกอย่างจะไหลขึ้นมาหาผู้นำคนเดิม ผู้นำจึงเป็นทั้งกลไกความปลอดภัยและจุดที่ทำให้งานรอ",
+		canonical: "https://seocean.co.th/th/problems/leaders-hold-every-exception",
+		alternate: { lang: "en", href: "https://seocean.co.th/problems/leaders-hold-every-exception" },
+	});
 
 	for (const path of [
 		"/th/services",

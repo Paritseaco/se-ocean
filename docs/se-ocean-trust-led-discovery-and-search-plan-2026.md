@@ -127,7 +127,8 @@ search engines a coherent topic cluster.
   pages. They now lead with what a buyer purchases and holds after the work,
   then distinguish the decision note, evidence-check plan, and next-decision
   recommendation. They are not presented as a generic lead magnet or a full
-  diagnosis.
+  diagnosis. Their canonical URL, language alternate, title, description, and
+  social URL are covered by smoke tests alongside the first problem page.
 - **Assets 3–6:** remain held until the first private language test or a live
   buyer question confirms which sequence is useful. Do not publish all six as
   an internal-content quota.
