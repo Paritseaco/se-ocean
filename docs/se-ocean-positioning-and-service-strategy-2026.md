@@ -357,6 +357,12 @@ Paid standalone entry for one real problem or consequential decision.
 
 The 3–5 page **Problem First Read Note** contains observable symptoms, the decision at risk, preliminary system tensions, competing hypotheses, supporting and contradicting evidence, unknowns, evidence gaps, conclusions to avoid, and a stop/self-handle/refer/deepen recommendation.
 
+Use the [Thai authoring template](./templates/problem-first-read-note-th.md) or [English authoring template](./templates/problem-first-read-note-en.md) as a quality scaffold, not as a form the client must receive. The finished note remains one case-specific narrative. Branded DOCX authoring files are generated under `output/doc/` by `scripts/generate-pfr-docx-templates.py`.
+
+The [Thai synthetic delivery sample](./samples/problem-first-read-synthetic-founder-bottleneck-th.md) shows how the full reasoning chain can appear in one bounded note. It is labelled as a fictional composite on every page and may be used only to improve service comprehension. It is not client proof, a free diagnosis, or a promise that another case will reach the same recommendation. Do not create more synthetic samples in place of the first three paid delivery records.
+
+After commercial acceptance, use the language-matched [Thai short pre-read](./templates/problem-first-read-pre-read-th.md) or [English short pre-read](./templates/problem-first-read-pre-read-en.md). The restricted [90-minute working record](./templates/problem-first-read-session-working-record.md) protects the reasoning boundary during the session; it is not a client form and must be copied outside Git before real use.
+
 It may promise a more disciplined reading, clearer evidence needs, and a responsible next decision. It must not promise a root cause, organization-wide diagnosis, implementation plan, or later engagement.
 
 ### 7.3 System Diagnostic — ตรวจระบบเพื่อหาว่าปัญหาจริงอยู่ตรงไหน

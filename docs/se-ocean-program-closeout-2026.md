@@ -55,6 +55,8 @@ Later releases may supersede this baseline. The verification method remains the 
 
 Phase 9 begins with provider-neutral monitoring. It does not authorize third-party tracking or transmission of inquiry context.
 
+The commercial operating system for target accounts, partners, founder-led distribution, first-client conversion, and the first 90 days is defined in [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md). The website closeout remains complete; this work validates the market and service without reopening Phase 8 by default.
+
 | Rhythm | Review |
 | --- | --- |
 | After a release | Canonical routes, redirects, Apply, admin login, sitemap, machine-readable files, mobile and wide-screen rendering |

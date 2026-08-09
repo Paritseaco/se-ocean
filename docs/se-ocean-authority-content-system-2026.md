@@ -2,6 +2,8 @@
 
 สถานะ: พร้อมใช้เป็น weekly operating system
 
+Phase 9 distribution, trigger priority, channel roles, first-client experiments, and the first eight campaign sequence are governed by [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md), [First-Client Campaign Briefs](./se-ocean-first-client-campaign-briefs-2026.md), and [Founder and Channel Identity Pack](./se-ocean-founder-and-channel-identity-pack-2026.md). This document continues to govern evidence discipline and production quality.
+
 ## 1. Objective
 
 ผลิต authority artifact 1 ชิ้นต่อสัปดาห์และ bilingual anchor article 1 ชิ้นต่อเดือน โดยทำให้วิธีมองของ SE Ocean เห็นได้จริงก่อนมี client proof และไม่สร้าง content จากความเปราะบางของผู้คนโดยไม่ได้รับอนุญาต

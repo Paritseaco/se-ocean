@@ -100,6 +100,8 @@
 - งานนี้ต่างจาก consultation ทั่วไปอย่างไร
 - ก้าวถัดไปที่รับผิดชอบคืออะไร
 
+ใช้ [Problem First Read Delivery and Learning Record](./templates/problem-first-read-delivery-learning-record.md) แยกจากเอกสารลูกค้า เพื่อเก็บเวลาจริง ความเข้าใจก่อนและหลัง สิ่งที่ถูกนำไปใช้ ผลลัพธ์ที่รับผิดชอบ และ permission boundary โดยไม่เก็บข้อมูลลูกค้าหรือคำเล่าละเอียดอ่อนใน Git
+
 ผ่านเมื่อทั้ง 3 รายอธิบายความชัดเจนที่เพิ่มขึ้นได้, อย่างน้อย 2 รายเห็นความต่างจาก consultation ทั่วไป, และ note ทุกฉบับแยก evidence, hypothesis, unknowns และ recommendation
 
 ## Privacy-safe measurement contract
@@ -119,10 +121,12 @@ Implementation vocabulary currently also includes `page_viewed`, `problem_path_o
 
 ## Operating rhythm ระหว่าง authority-led launch
 
+รายละเอียดการเลือก ICP, trigger segments, channel roles, target-account scoring, experiment gates และแผน 90 วันอยู่ใน [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md) หากจำนวนกิจกรรมด้านล่างขัดกับ capacity ระหว่างส่งมอบงานแบบจ่ายเงินจริง ให้รักษาคุณภาพการส่งมอบก่อนและบันทึก trade-off ใน learning log
+
 - problem-language insight 1–2 ชิ้นต่อสัปดาห์
 - bilingual anchor article เดือนละ 1 ชิ้น
 - target-account outreach 8 รายต่อสัปดาห์
-- partner conversations 3 รายต่อสัปดาห์
+- partner touches ไม่เกิน 3 รายต่อสัปดาห์ โดยตั้งเป้าอย่างน้อย 1 live partner conversation เมื่อมี fit
 - authority artifact 1 ชิ้นต่อสัปดาห์ (essay, annotated pattern หรือ decision-gate note)
 - decision roundtable ทุก 6 สัปดาห์
 

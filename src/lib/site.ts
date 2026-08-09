@@ -12,7 +12,7 @@ export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
 export const SITE_SOCIAL_IMAGE_ALT =
 	"SE Ocean decision and operating systems map for one difficult organizational problem.";
 export const CONTACT_EMAIL = "hello@seocean.co.th";
-export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/parit-ritchai-8b3a80324/";
+export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/parit-ritchai/";
 export const FOUNDER_YOUTUBE_URL = "https://www.youtube.com/@paritsea";
 export const PARITSEA_JOURNAL_URL = "https://paritsea.co/journal";
 

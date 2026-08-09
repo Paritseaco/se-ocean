@@ -2,19 +2,20 @@
 
 Status: Permanent source of truth  
 Owner: SE Ocean redesign program  
-Last updated: 15 July 2026
+Last updated: 4 August 2026
 Scope: Strategic roadmap, phase governance, naming authority, decision record
 
 This roadmap is the single source of truth for the SE Ocean redesign program.
 
-## Current source hierarchy — 15 July 2026
+## Current source hierarchy — 4 August 2026
 
 The programme has moved from architecture into a live operating system. The following hierarchy prevents historical phase documents from overriding current commercial decisions:
 
 1. `docs/se-ocean-positioning-and-service-strategy-2026.md` governs current positioning, public category language, service family, prices, entry/exit rules, authority model, and evidence boundaries.
-2. `docs/se-ocean-information-architecture.md` governs current public navigation, page roles, canonical route intent, and discovery hierarchy.
-3. `docs/se-ocean-program-closeout-2026.md` governs current implementation, launch, verification, and Phase 9 state.
-4. Phase 1–8 architecture documents remain approved historical inputs and governance records. Older product, navigation, and naming tables are superseded wherever they conflict with the three current sources above.
+2. `docs/se-ocean-market-entry-and-first-client-system-2026.md` governs Phase 9 target-market focus, demand creation, distribution, first-client acquisition, commercial experiments, and learning metrics. Its market hypotheses remain subject to real-client validation and cannot override service or evidence boundaries in source 1.
+3. `docs/se-ocean-information-architecture.md` governs current public navigation, page roles, canonical route intent, and discovery hierarchy.
+4. `docs/se-ocean-program-closeout-2026.md` governs current implementation, launch, verification, and Phase 9 state.
+5. Phase 1–8 architecture documents remain approved historical inputs and governance records. Older product, navigation, and naming tables are superseded wherever they conflict with the current sources above.
 
 The current public service family is Problem First Read, System Diagnostic, System Architecture, Implementation Stewardship, and Strategic Decision Advisory. Historical Decision Readiness Review, Reality Mapping, specialist-pillar, or `Work With Us` naming must not be reintroduced as the primary public architecture.
 
@@ -66,7 +67,7 @@ The redesign must reinforce:
 | Phase 6.5 | Design Validation & Readiness Review | Approved for Development Architecture | `docs/se-ocean-design-validation-readiness-review.md` |
 | Phase 7 | Development Architecture | Approved for Phase 8 | `docs/se-ocean-development-architecture.md` |
 | Phase 8 | Implementation | Complete and live | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-program-closeout-2026.md` |
-| Phase 9 | Optimization | Active — provider-neutral monitoring and learning | `docs/se-ocean-program-closeout-2026.md` |
+| Phase 9 | Optimization | Active — market entry, provider-neutral monitoring, and learning | `docs/se-ocean-program-closeout-2026.md`; `docs/se-ocean-market-entry-and-first-client-system-2026.md` |
 
 Status rules:
 
