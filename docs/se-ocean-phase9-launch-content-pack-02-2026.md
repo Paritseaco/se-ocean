@@ -1,6 +1,6 @@
 # SE Ocean Phase 9 Launch Content Pack 02
 
-Status: Ready for five private language tests before public release
+Status: Ready for pre-market publishing; private language feedback is optional refinement
 Campaign: AI use is not yet a change in how work is done
 Primary segment: Thai MD, COO, founder, transformation owner, or technology owner facing a live AI adoption or scaling decision
 Evidence class: Founder judgment and general observation
@@ -268,7 +268,7 @@ The plain-language Thai names should be used in customer conversation first. The
 | Evidence question | If everyone could use the tool well tomorrow, what work changes, who decides differently, and what outcome can be accepted? |
 | Responsible next decision | Choose a bounded use case, inspect cross-system readiness, refer to a specialist, or wait until the decision boundary is clear |
 | Source class | Founder judgment / general observation |
-| Permission | Public-safe after founder approval and five private language tests |
+| Permission | Public-safe after founder approval; later language feedback refines it |
 | Related routes | `/th/problems/tools-accelerate-confusion`, `/th/technology-adoption`, `/th/authority/synthetic-system-map` |
 | Commercial boundary | Do not route directly to implementation; choose PFR, Diagnostic, Kit, Lab, Architecture, Stewardship, self-handle, or referral only after a fit conversation |
 

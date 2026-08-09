@@ -1,6 +1,6 @@
 # SE Ocean Phase 9 Launch Content Pack 01
 
-Status: Ready for five private language tests before public release
+Status: Ready for pre-market publishing; private language feedback is optional refinement
 Campaign: The leader has become the operating system
 Primary segment: Thai founder, MD, COO, or decision owner during growth, delegation, or management-layer change
 Evidence class: Founder judgment and general observation
@@ -277,7 +277,7 @@ Use only when a reader replies with a lived situation or asks a substantive ques
 | Evidence question | Who sees, knows, chooses, carries the consequence, and receives the exception? |
 | Responsible next decision | Trace one recurring exception before changing people or structure |
 | Source class | Founder judgment / general observation |
-| Permission | Public-safe after founder approval and five private language tests |
+| Permission | Public-safe after founder approval; later language feedback refines it |
 | Related problem route | `/th/problems/leaders-hold-every-exception` |
 | Commercial boundary | Problem First Read only after a live consequential decision and fit conversation |
 

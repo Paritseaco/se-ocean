@@ -1,6 +1,6 @@
 # SE Ocean Trust-Led Discovery and Search Plan 2026
 
-Status: active distribution plan
+Status: active distribution plan; use with the pre-market website baseline
 Owner: SE Ocean founder/operator
 Effective: 9 August 2026
 Parent strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
@@ -129,9 +129,9 @@ search engines a coherent topic cluster.
   recommendation. They are not presented as a generic lead magnet or a full
   diagnosis. Their canonical URL, language alternate, title, description, and
   social URL are covered by smoke tests alongside the first problem page.
-- **Assets 3–6:** remain held until the first private language test or a live
-  buyer question confirms which sequence is useful. Do not publish all six as
-  an internal-content quota.
+- **Assets 3–6:** are approved planned content. Publish them at a sustainable
+  cadence after the first two entry assets; use later market questions to
+  refine their order and wording, not as permission to begin building them.
 
 ## 6. Conversion design
 
@@ -183,10 +183,10 @@ Use a registration/waitlist only when all of these are true:
 
 | Week | Trust action | Findability action | Review question |
 | --- | --- | --- | --- |
-| 1 | Join or identify one recurring relevant room; bring one useful question | Finalize Page 1 brief and on-page search intent | What did people call the problem before SE Ocean named it? |
-| 2 | Have two natural peer/operator conversations or attend one small event | Publish/improve Page 1; verify metadata, internal links, canonical, and indexability | Does the page give recognition before service explanation? |
-| 3 | Share one founder note derived from the same question | Build Page 2, the concrete service-comprehension page | Can a reader restate what they buy and what they do not buy? |
-| 4 | Follow up only where the other person engaged or invited a continuation | Build Page 3 or revise Page 1 from observed query/copy language | Are people choosing a fit conversation for a live decision rather than general curiosity? |
+| 1 | Prepare one useful founder articulation of Campaign 01 | Finalize Page 1 brief and on-page search intent | Does the page create recognition before it names a service? |
+| 2 | Publish or share that articulation where appropriate | Verify Page 1 metadata, internal links, canonical, and indexability | Does the route make the next click clear without pushing Apply? |
+| 3 | Create the companion explanation from the same core argument | Maintain Page 2, the concrete service-comprehension page | Can a reader restate what they buy and what they do not buy? |
+| 4 | Build Page 3, then reuse it for LinkedIn or YouTube | Start the next approved asset or improve the existing route | Does each asset have a useful non-commercial next action? |
 
 ## Decisions made
 

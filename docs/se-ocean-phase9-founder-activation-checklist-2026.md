@@ -25,7 +25,7 @@ These decisions were confirmed by the founder on 4 August 2026. Do not reopen th
 
 ### First campaign choice
 
-Use Campaign 01, the leader has become the operating system, for the first private language test and direct owner/MD/COO motion.
+Use Campaign 01, the leader has become the operating system, as the first public recognition asset and direct owner/MD/COO motion.
 
 Campaign 02, AI access versus adoption versus transformation, remains the second campaign and the primary specialist/partner artifact while current Thailand and Singapore programmes make that distinction timely. Do not combine both messages in one post or one outreach note.
 
@@ -39,14 +39,14 @@ This table separates a finished operating asset from an untested market claim. A
 | Target audience | Thailand owner/MD/COO micro-ICP, trigger, consequence, fit, and disqualification rules are defined | Ready to test | Populate real relationship routes and observe who brings a live consequential decision |
 | Geographic route | Thailand direct, Singapore partner-led, Australia/UK inbound or referral-only are defined | Ready to test | Record access, qualified conversations, and paid starts by geography |
 | Touchpoint system | Recognition, depth, fit conversation, paid entry, delivery, feedback, and referral touchpoints are mapped | Ready to test | Observe which artifact travels and which person creates trust versus approves payment |
-| Campaign 01 language | Thai/English long post, short post, conversation prompts, follow-up boundaries, YouTube outline, and bilingual visual companion are prepared | Ready for trust test | Real recognition from conversations or readers and a recorded publish, revise, narrow, or stop decision |
+| Campaign 01 language | Thai/English long post, short post, conversation prompts, follow-up boundaries, YouTube outline, and bilingual visual companion are prepared | Ready to publish and refine | Real recognition from conversations or readers can refine the wording after release |
 | Campaign 02 language | AI access, adoption, and transformation pack is prepared as the second campaign and specialist artifact | Held by sequence | Test only after Campaign 01 review unless a live AI-trigger conversation makes it the responsible path |
 | Commercial conversation | 20-minute fit agenda, qualification, objections, follow-up, PFR summary, decline, and referral language are prepared | Ready for qualified use | Use in real conversations without giving away a free Problem First Read |
 | PFR delivery and learning package | Thai/English note scaffolds, branded DOCX templates, quality gate, effort record, client-use review, and permission boundary are prepared | Ready for paid pilot | Complete a restricted learning record after each paid delivery and revise only from repeated evidence |
 | PFR output comprehension | A clearly labelled Thai synthetic sample shows the full evidence-hypothesis-options-next-decision logic without presenting fictional proof | Ready for qualified use | Show only after scope comprehension is the remaining objection; record what the buyer believes they can do with the note |
 | Restricted working system | Conversation-learning record, week-one checklist, public opportunity watch, aggregate learning log, and a formula-driven Founder GTM Operating Cockpit exist | Structurally ready | Record only consented, minimal context; do not place PII or client secrets in tracked files |
 | Founder doorway | Canonical LinkedIn account is confirmed; English primary and Thai localized headline/About were published and verified on 9 August 2026 | LinkedIn doorway live; email signature pending | Update the email signature to use the same positioning and route |
-| Buyer recognition | No completed real-world language test is recorded | Not evidenced | Obtain recognition or correction through permissioned peer/operator/adviser conversations |
+| Buyer recognition | No completed real-world language test is recorded | Not yet measured | Observe recognition or correction through permissioned peer/operator/adviser conversations after publishing |
 | Channel performance | No recurring real-world setting or search-led content cycle is recorded | Not evidenced | Run the trust-led Week 1–4 cadence and record which channel earns invited continuations |
 | Paid conversion | No first-cycle paid PFR result is recorded in this system | Not evidenced | Make a paid invitation only when fit exists; record accept, decline, delay, or referral reason |
 | Delivery and service learning | No three-engagement delivery sample exists | Not evidenced | Deliver three paid PFRs across at least two problem types and compare promised versus actual use |
@@ -54,7 +54,7 @@ This table separates a finished operating asset from an untested market claim. A
 
 ### Stop-building rule
 
-Do not add another positioning deck, offer, public page, broad campaign, CRM provider, paid-ad channel, or lead magnet before the Campaign 01 private test. The next unknowns concern recognition, relationship access, trust, paid-entry comprehension, and delivery use. More internal explanation cannot answer them.
+Do not add unrelated positioning decks, offers, CRM providers, paid-ad channels, or lead magnets merely to avoid beginning. This does not block the approved buyer-language content pages, service-comprehension improvements, or reusable visual system. The next unknowns concern recognition, relationship access, trust, paid-entry comprehension, and delivery use; market use improves those answers.
 
 The synthetic PFR sample is the exception already completed for delivery readiness. It is not a new campaign or proof asset. Do not keep producing additional fictional samples before the first three paid engagements.
 
@@ -109,7 +109,7 @@ Total: 7 hours. A broad launch, paid promotion, and cold-list outreach are inten
 
 ### Weeks 2-4: make the work findable and continue invited conversations
 
-- [ ] Publish one founder artifact only after it has been tested in real conversation. It may lead to a follow channel or a fit conversation; it must not pretend the reader has already been diagnosed.
+- [ ] Publish one founder artifact from an approved campaign. It may lead to a follow channel or a fit conversation; it must not pretend the reader has already been diagnosed.
 - [ ] Publish or improve one buyer-language search page/article per week. Prioritize questions with clear informational or commercial intent over the category phrase “organizational consulting.”
 - [ ] Give people two distinct continuations: follow/receive Decision Notes for learning, or request a short fit conversation when one consequential decision is live.
 - [ ] Use a 20-minute fit conversation only when the other person raises or opts into a real decision. Do not give a free Problem First Read in direct messages or on the fit call.
@@ -141,11 +141,11 @@ The **strategy and operator system** are complete when:
 
 - market, buyer, trigger, geography, message, channels, partner routes, content tests, commercial conversation, pipeline, learning, and proof boundaries are documented and internally consistent;
 - the founder has approved the voice and capacity mode;
-- one recurring real-world setting and one search-led content brief are active, and the recognition gate has been tested through five comprehension responses or three short conversations representing at least two owner/MD/COO perspectives.
+- one recurring real-world setting and one search-led content brief are active. Later conversations or reader feedback may refine the language, but they are not a prerequisite for the baseline marketing system.
 
 The **first-client market-entry cycle** is complete only when:
 
-- five private language tests have produced a recorded decision;
+- permissioned feedback, when collected, has produced a recorded refinement decision;
 - at least six qualified conversations have been observed or the channel hypothesis has been explicitly rejected;
 - three paid Problem First Read engagements across at least two problem types have been delivered;
 - each delivery has a learning record separating expected and actual value, scope time, comprehension, and responsible next decision;

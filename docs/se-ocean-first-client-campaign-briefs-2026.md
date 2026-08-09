@@ -1,9 +1,10 @@
 # SE Ocean First-Client Campaign Briefs 2026
 
-Status: Ready for permissioned language testing; public release remains gated
+Status: Ready for pre-market publishing and later refinement
 Parent strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
-Use: Phase 9 market entry, beginning with Campaign 01 in a real, permissioned
-setting. This is a release order, not an eight-week publishing obligation.
+Use: Phase 9 market entry, beginning with Campaign 01 as the first public
+recognition asset. This is a release order, not an eight-week publishing
+obligation.
 
 This is not a publication quota. It is a sequence for testing whether SE Ocean's judgment creates recognition, trust, and a paid first engagement among the right decision owners.
 
@@ -286,17 +287,20 @@ The case demonstrates the founder's role and decisions in that period. It does n
 
 > SE Ocean does not sell cross-industry certainty. It sells a disciplined way to enter a consequential problem, make unknowns inspectable, and design the next decision without pretending the context is simpler than it is.
 
-## 9. Gated eight-week sequence
+## 9. Eight-week publishing and learning sequence
 
-This is a release order, not a calendar obligation. Before a broad public post, test Campaign 01 in real, permissioned conversations or with private readers from a credible setting. No public post or Campaign 02 activity begins until people can name both the situation and the boundary of SE Ocean's help.
-
-If the test fails, revise Campaign 01 and retest. Do not compensate by publishing more topics, adding services, or switching to Campaign 02.
+This is a release order, not a calendar obligation. Campaign 01 can be
+published as the first public asset because its claim and boundary are already
+defined. Conversations, replies, and later private readers refine the wording;
+they are not permission to build or publish the baseline. If the message is
+misread, revise the opening, distinction, or boundary before adding more
+topics or services.
 
 | Week | Primary campaign | LinkedIn | Depth asset | Direct / partner use | Commercial action |
 | --- | --- | --- | --- | --- | --- |
-| 0, recognition gate | Campaign 01 | Private or in-person language test, not a public post | Existing problem page, only if the person asks for it | Contribute a useful question in a real setting | Ask what they believe SE Ocean can and cannot help with; no paid CTA |
-| 1, after recognition gate passes | Campaign 01 | Recognition post | Existing problem page | Answer replies and offer Decision Notes | No paid CTA unless a live decision appears |
-| 2, only if Campaign 01 creates recognition | Campaign 02 | Adoption vs transformation distinction | YouTube or annotated visual | Share through an invited technology/owner setting | Offer an evidence question, not an AI service pitch |
+| 0, initial release | Campaign 01 | Publish or share a recognition post | Existing problem page | Contribute a useful question in a real setting | No paid CTA unless a live decision appears |
+| 1, refine from real reception | Campaign 01 | Recognition follow-up | Existing problem page | Answer replies and offer a follow route | No paid CTA unless a live decision appears |
+| 2, next approved distinction | Campaign 02 | Adoption vs transformation distinction | YouTube or annotated visual | Share through an invited technology/owner setting | Offer an evidence question, not an AI service pitch |
 | 3, only if a real decision or permissioned route exists | Campaign 01 | Decision-rights follow-up | Founder video | Continue an invited conversation | Invite a 20-minute fit conversation where relevant |
 | 4 | Campaign 03 | Old problem survived | Before-restructure artifact | A relevant partner or invited setting, if one exists | Do not create a roundtable list unless a real dated, capacity-limited room is open |
 | 5 | Campaign 04 | Activity vs decision | One-Problem Brief demonstration | Existing readers or a permissioned peer conversation | Direct readers to prepare one problem |
@@ -304,7 +308,9 @@ If the test fails, revise Campaign 01 and retest. Do not compensate by publishin
 | 7 | Campaign 02 | Human review and role boundary | Second AI video | Technology and workforce partners | Route Kit, Lab, PFR, or Diagnostic correctly |
 | 8 | Campaign 06 | Structuring the unknown | Case-study narrative | High-trust founder network | Ask for a conversation, not a proof claim |
 
-The sequence can pause for paid delivery. Resume from the buyer question that remains unresolved, not from the calendar date. A failed gate returns the work to the relevant private test; it does not authorize a new campaign.
+The sequence can pause for paid delivery. Resume from the buyer question that
+remains unresolved, not from the calendar date. A confusing response returns
+the work to the relevant message or page; it does not require a new campaign.
 
 ## 10. Content review gate
 
@@ -324,7 +330,9 @@ Before publishing, confirm:
 ## 11. Decisions made
 
 - The campaign briefs are reusable source material, not a weekly publishing quota.
-- Campaign 01 is the only opening private test. Campaign 02 receives direct acquisition effort only after Campaign 01 passes its recognition gate or a live AI-trigger conversation makes it the more responsible route.
+- Campaign 01 is the opening recognition asset. Campaign 02 follows when its
+  AI distinction is the responsible next buyer question, not because an
+  arbitrary recognition quota has been met.
 - Campaign 03 is primarily partner-led because failed change is sensitive.
 - Campaign 05 carries the paid contract only after recognition has been established.
 - Campaign 06 demonstrates cross-domain judgment but remains founder practice context, not client proof.
@@ -339,4 +347,4 @@ Before publishing, confirm:
 
 ## 13. Next action
 
-Use [Phase 9 Launch Content Pack 01](./se-ocean-phase9-launch-content-pack-01-2026.md) for Campaign 01 and [Phase 9 Launch Content Pack 02](./se-ocean-phase9-launch-content-pack-02-2026.md) for Campaign 02. Test one pack at a time with three short conversations or five permissioned readers reached through a genuine encounter, a credible relationship, an association, an event, or a permissioned introduction. Do not turn a public role or topic into a reason to cold-message someone. Record which sentence they reuse and what they believe SE Ocean can and cannot help with, then revise before public publication. Use the [First-Client Commercial Conversation Kit](./se-ocean-first-client-commercial-conversation-kit-2026.md) only when recognition becomes a real fit conversation.
+Use [Phase 9 Launch Content Pack 01](./se-ocean-phase9-launch-content-pack-01-2026.md) for Campaign 01 and [Phase 9 Launch Content Pack 02](./se-ocean-phase9-launch-content-pack-02-2026.md) for Campaign 02. Publish one pack at a time, then use three short conversations or five permissioned readers reached through a genuine encounter, a credible relationship, an association, an event, or a permissioned introduction to improve it. Do not turn a public role or topic into a reason to cold-message someone. Record which sentence they reuse and what they believe SE Ocean can and cannot help with, then revise the next version. Use the [First-Client Commercial Conversation Kit](./se-ocean-first-client-commercial-conversation-kit-2026.md) only when recognition becomes a real fit conversation.

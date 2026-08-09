@@ -47,7 +47,7 @@ const structuredData = {
 	<section class="commission-intro section">
 		<div class="container commission-intro__grid">
 				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{managedCommission?.title || (isProblemFirstRead ? (th ? "คุณกำลังซื้ออะไร" : "What you are buying") : service.name[lang])}</h2></header>
-				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
+				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{isProblemFirstRead && <nav class="service-quick-links" aria-label={th ? "ทางลัดรายละเอียดงาน" : "Service detail shortcuts"}><a href="#outputs-title">{th ? "ดูสิ่งที่จะได้รับ" : "See what you receive"} ↓</a><a href="#work-boundaries">{th ? "ดูสิ่งที่งานนี้ยังไม่รวม" : "See what this does not include"} ↓</a></nav>}{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
 		</div>
 	</section>
 
@@ -97,7 +97,7 @@ const structuredData = {
 
 	{service.deliveryModes && <section class="delivery-modes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "เลือกจุดจบก่อนเริ่ม" : "Choose the stopping point before work begins"}</p><h2>{th ? "ออกแบบเพื่อช่วยตัดสินใจก็ได้ หรือออกแบบให้ทีมอื่นนำไปต่อก็ได้" : "Stop with a decision-ready design, or extend it until another team can carry it forward."}</h2></header><div class="delivery-modes__grid">{service.deliveryModes.map((mode, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{mode.name[lang]}</h3><p>{mode.description[lang]}</p><p class="mode-price"><strong>{th ? "ราคา" : "Price"}</strong> {mode.pricing[lang]}</p><ul>{mode.includes[lang].map((item) => <li>{item}</li>)}</ul></article>)}</div>{service.capabilityPath && <aside class="capability-path"><strong>{th ? "ก่อนให้ทีมภายในนำแบบไปใช้" : "Before an internal team carries the design"}</strong><p>{service.capabilityPath[lang]}</p></aside>}{service.capabilitySupport && <div class="capability-support"><article><span>{th ? "รวมอยู่ในงานออกแบบ" : "Included in architecture"}</span><p>{service.capabilitySupport.included[lang]}</p></article><article><span>{th ? "แยกเป็นงานเตรียมความพร้อมเมื่อจำเป็น" : "Separate capability work when required"}</span><p>{service.capabilitySupport.separate[lang]}</p></article></div>}</div></section>}
 
-	<section class="contract-details section">
+	<section id="work-boundaries" class="contract-details section">
 		<div class="container contract-details__grid">
 			<article><span>01</span><h2>{th ? "ข้อมูลและการเข้าถึงที่ต้องใช้" : "Information and access required"}</h2><ul>{service.inputs[lang].map((item) => <li>{item}</li>)}</ul></article>
 			<article><span>02</span><h2>{th ? "สิ่งที่ไม่รวมอยู่ในงาน" : "What the work does not include"}</h2><ul>{service.boundaries[lang].map((item) => <li>{item}</li>)}</ul></article>
@@ -128,6 +128,9 @@ const structuredData = {
 	.commission-intro dl div, .scopes dl div { display: grid; grid-template-columns: 8rem 1fr; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
 	.commission-intro dt, .scopes dt { color: var(--ink-3); font-family: var(--font-mono); font-size: .66rem; text-transform: uppercase; }
 	.commission-intro dd, .scopes dd { margin: 0; color: var(--ink-2); line-height: 1.6; }
+	.service-quick-links { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.25rem; }
+	.service-quick-links a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .55rem .8rem; border: 1px solid var(--line); color: var(--accent-indigo-deep); font-size: .82rem; font-weight: 600; text-decoration: none; }
+	.service-quick-links a:hover { border-color: var(--accent-indigo-deep); background: var(--paper-2); }
 	.output-note { margin-top: 1rem; border-left: 2px solid var(--accent-amber); padding-left: .9rem; color: var(--ink-2); font-size: .9rem; line-height: 1.65; }
 	.depth-nav { position: sticky; z-index: 10; top: var(--header-height); border-block: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); }
 	.depth-nav .container { display: grid; grid-template-columns: repeat(4, 1fr); }
