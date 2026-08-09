@@ -45,7 +45,7 @@ This table separates a finished operating asset from an untested market claim. A
 | PFR delivery and learning package | Thai/English note scaffolds, branded DOCX templates, quality gate, effort record, client-use review, and permission boundary are prepared | Ready for paid pilot | Complete a restricted learning record after each paid delivery and revise only from repeated evidence |
 | PFR output comprehension | A clearly labelled Thai synthetic sample shows the full evidence-hypothesis-options-next-decision logic without presenting fictional proof | Ready for qualified use | Show only after scope comprehension is the remaining objection; record what the buyer believes they can do with the note |
 | Restricted working system | Relationship inventory, five-reader test record, week-one checklist, public opportunity watch, aggregate learning log, and a formula-driven Founder GTM Operating Cockpit exist | Structurally ready | Add real names through aliases and restricted references; do not place PII or client secrets in tracked files |
-| Founder doorway | Canonical LinkedIn account is confirmed; Option A and the Thai About copy were approved on 9 August 2026 | Copy locked; founder-controlled publication pending | Publish the approved headline and About copy, then update the email signature |
+| Founder doorway | Canonical LinkedIn account is confirmed; approved headline and Thai About were published and verified on 9 August 2026 | LinkedIn doorway live; email signature pending | Update the email signature to use the same positioning and route |
 | Buyer recognition | No completed five-person language test is recorded | Not evidenced | Obtain five responses, including at least three owners/MDs/COOs |
 | Channel performance | No full account or partner outreach run is recorded | Not evidenced | Run the bounded Week 2 cadence after Campaign 01 passes the private gate |
 | Paid conversion | No first-cycle paid PFR result is recorded in this system | Not evidenced | Make a paid invitation only when fit exists; record accept, decline, delay, or referral reason |
@@ -92,7 +92,8 @@ Total: 7 hours. A public post, YouTube recording, roundtable, and institutional 
 - [x] Approve the Thai founder headline: Option A, confirmed 9 August 2026.
 - [x] Approve the Thai About copy in the founder's direct voice, confirmed 9 August 2026.
 - [x] Confirm the canonical LinkedIn URL: <https://www.linkedin.com/in/parit-ritchai/>.
-- [ ] Update the founder profile and email signature only.
+- [x] Publish the approved headline and Thai About on the canonical LinkedIn profile; verified live on 9 August 2026.
+- [ ] Update the founder email signature to use the same positioning and route.
 - [x] Confirm that the live Problem First Read scope, THB 25,000 fee, 90-minute session, 3–5 page output within 3 working days, non-diagnosis boundary, and Apply route are current (verified 9 August 2026).
 - [x] Choose Campaign 01 as the only primary campaign for the first cycle.
 - [x] Prepare matching Thai and English Campaign 01 decision-path visuals and social-upload files.
