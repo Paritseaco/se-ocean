@@ -1,6 +1,6 @@
 # SE Ocean Founder and Channel Identity Pack 2026
 
-Status: canonical founder account confirmed; Thai copy remains founder-editable before publishing profile changes
+Status: canonical Thai-first founder headline approved on 9 August 2026; external profile publication pending; About copy remains founder-editable
 Owner: Parit Ritchai / ปาริศ ฤทธิ์ชัย
 Governing strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
 
@@ -40,9 +40,25 @@ This is the memory line, not the complete positioning statement. Pair it with on
 
 Canonical account: <https://www.linkedin.com/in/parit-ritchai/>
 
-### Recommended Thai-first headline
+### Approved canonical Thai-first headline
 
-> Founder, SE Ocean | ช่วยผู้นำมองปัญหาข้ามคน งาน อำนาจ ข้อมูล และเทคโนโลยีให้ชัด ก่อนตัดสินใจเปลี่ยนระบบ
+The headline must make the help understandable before it tries to carry the full category. Authority, information, evidence boundaries, and implementation depth belong in the About section; listing every system dimension in the headline makes the sentence harder to remember.
+
+| Option | Copy | What it makes strongest | Trade-off |
+| --- | --- | --- | --- |
+| **A — Approved and active** | **Founder, SE Ocean \| ช่วยผู้นำอ่านปัญหาซับซ้อนให้ชัด ก่อนเปลี่ยนคน วิธีทำงาน เทคโนโลยี หรือโครงสร้าง** | Says what Parit helps with and names the consequential changes a buyer may be considering | Does not carry authority, information, and evidence language until the About section |
+| B — Inactive alternative | Founder, SE Ocean \| ช่วยผู้นำคลี่ปัญหาที่พาดผ่านหลายฝ่าย ก่อนตัดสินใจเปลี่ยนผิดจุด | Creates tension and is easier to remember | “เปลี่ยนผิดจุด” is stronger and may feel more confrontational before trust exists |
+| C — Inactive alternative | Founder, SE Ocean \| ช่วยผู้นำเห็นสิ่งที่กำลังเกิดขึ้นจริง แล้วตัดสินใจว่าจะหยุด ตรวจ หรือเปลี่ยนอะไร | Makes responsible judgment and stopping rights visible | Says less about the organizational depth and may sound closer to general decision advisory |
+
+**Decision:** the founder approved Option A on 9 August 2026. Use it as the canonical headline for the first Thailand cycle. Options B and C remain in this record only to preserve the reasoning; they are not active copy variants and should not be rotated into the profile without a new evidence-backed decision.
+
+### Copy-paste publication block
+
+**LinkedIn headline**
+
+```text
+Founder, SE Ocean | ช่วยผู้นำอ่านปัญหาซับซ้อนให้ชัด ก่อนเปลี่ยนคน วิธีทำงาน เทคโนโลยี หรือโครงสร้าง
+```
 
 ### English-first alternative for regional activity
 
@@ -157,6 +173,12 @@ Do not feature eight services or multiple competing entry points.
 seocean.co.th | LinkedIn | YouTube
 ```
 
+Maintained destinations:
+
+- Website: <https://seocean.co.th>
+- LinkedIn: <https://www.linkedin.com/in/parit-ritchai/>
+- YouTube: <https://www.youtube.com/@paritsea>
+
 Do not add every service, credential, or social channel. Link only maintained channels.
 
 ## 9. Profile and channel acceptance gate
@@ -186,4 +208,4 @@ Before updating a live profile, confirm:
 
 ## Recommended next step
 
-Founder approves or edits the Thai headline and Thai About section first. Update only the confirmed personal LinkedIn profile and email signature, observe comprehension in five conversations, then update the company page and YouTube description with any repeated language correction.
+Publish the approved Thai headline on the confirmed personal LinkedIn profile. The founder still reviews or edits the Thai About section in their own voice before publishing that longer copy. Update the email signature, observe comprehension in five conversations, then update the company page and YouTube description only when repeated language evidence supports a correction.
