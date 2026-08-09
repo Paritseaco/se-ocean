@@ -23,69 +23,57 @@
   <g font-family="'IBM Plex Sans','Manrope',Arial,sans-serif">
     <text x="86" y="113" fill="#12313A" font-size="28" font-weight="600">SE OCEAN</text>
     <circle cx="276" cy="103" r="6" fill="#C24732"/>
-    <text x="298" y="113" fill="#4C5A5D" font-size="24">A general pattern for beginning the inquiry</text>
+    <text x="298" y="113" fill="#4C5A5D" font-size="26">A general pattern for beginning the inquiry</text>
 
     <text x="86" y="235" fill="#1A282D" font-size="51" font-weight="600">Work was delegated.</text>
     <text x="86" y="308" fill="#1A282D" font-size="51" font-weight="600">Why do decisions still return to the leader?</text>
-    <text x="86" y="369" fill="#4C5A5D" font-size="27" font-weight="400">When information, authority, and consequences sit in different places.</text>
+    <text x="86" y="369" fill="#4C5A5D" font-size="30" font-weight="400">When information, authority, and consequences sit in different places.</text>
 
     <g filter="url(#paper-shadow)">
       <rect x="86" y="432" width="1028" height="283" rx="18" fill="#FCFAF5" stroke="#CBC9BF"/>
     </g>
-    <text x="120" y="483" fill="#9F3425" font-size="20" font-weight="600" letter-spacing="1.4">01  DECLARED PATH</text>
-    <text x="120" y="527" fill="#4C5A5D" font-size="22">Routine work follows the roles people were given.</text>
+    <text x="120" y="483" fill="#9F3425" font-size="26" font-weight="600" letter-spacing="1.2">01  DECLARED PATH</text>
+    <text x="120" y="527" fill="#4C5A5D" font-size="26">Routine work follows the roles people were given.</text>
 
     <g>
       <rect x="120" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
       <rect x="366" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
       <rect x="612" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
       <rect x="858" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
-      <text x="218" y="626" text-anchor="middle" fill="#1E4E56" font-size="21" font-weight="500">Work appears</text>
-      <text x="464" y="626" text-anchor="middle" fill="#1E4E56" font-size="21" font-weight="500">Responsible role</text>
-      <text x="710" y="626" text-anchor="middle" fill="#1E4E56" font-size="21" font-weight="500">Decision owner</text>
-      <text x="956" y="626" text-anchor="middle" fill="#1E4E56" font-size="21" font-weight="500">Work proceeds</text>
+      <text x="218" y="626" text-anchor="middle" fill="#1E4E56" font-size="25" font-weight="500">Work appears</text>
+      <text x="464" y="626" text-anchor="middle" fill="#1E4E56" font-size="25" font-weight="500">Responsible role</text>
+      <text x="710" y="626" text-anchor="middle" fill="#1E4E56" font-size="25" font-weight="500">Decision owner</text>
+      <text x="956" y="626" text-anchor="middle" fill="#1E4E56" font-size="25" font-weight="500">Work proceeds</text>
       <path d="M316 617H354" stroke="#2C6770" stroke-width="3" marker-end="url(#arrow-teal)"/>
       <path d="M562 617H600" stroke="#2C6770" stroke-width="3" marker-end="url(#arrow-teal)"/>
       <path d="M808 617H846" stroke="#2C6770" stroke-width="3" marker-end="url(#arrow-teal)"/>
     </g>
 
     <rect x="86" y="751" width="1028" height="488" rx="18" fill="#12313A"/>
-    <text x="120" y="806" fill="#F3B8AD" font-size="20" font-weight="600" letter-spacing="1.4">02  WHEN THE RULE NO LONGER FITS</text>
-    <text x="120" y="854" fill="#FCFAF5" font-size="31" font-weight="500">The decision path separates from the work path.</text>
-    <text x="120" y="897" fill="#DCE8E7" font-size="22">Work may stall not for lack of ownership, but because the decision inputs sit in different places.</text>
+    <text x="120" y="806" fill="#F3B8AD" font-size="26" font-weight="600" letter-spacing="1.2">02  WHEN THE RULE NO LONGER FITS</text>
+    <text x="120" y="854" fill="#FCFAF5" font-size="35" font-weight="500">The decision path separates from the work path.</text>
+    <text x="120" y="899" fill="#DCE8E7" font-size="26">Decision inputs sit in different places.</text>
 
     <g>
       <rect x="120" y="953" width="214" height="106" rx="12" fill="#1A414B" stroke="rgba(255,255,255,0.18)"/>
       <rect x="373" y="953" width="214" height="106" rx="12" fill="#1A414B" stroke="rgba(255,255,255,0.18)"/>
       <rect x="626" y="953" width="214" height="106" rx="12" fill="#1A414B" stroke="rgba(255,255,255,0.18)"/>
       <rect x="879" y="953" width="175" height="106" rx="53" fill="#FCFAF5"/>
-      <text x="227" y="995" text-anchor="middle" fill="#FCFAF5" font-size="18" font-weight="500">First to see it</text>
-      <text x="227" y="1027" text-anchor="middle" fill="#B9CCCE" font-size="15">spots the exception</text>
-      <text x="480" y="995" text-anchor="middle" fill="#FCFAF5" font-size="18" font-weight="500">Information holder</text>
-      <text x="480" y="1027" text-anchor="middle" fill="#B9CCCE" font-size="15">sees another part</text>
-      <text x="733" y="995" text-anchor="middle" fill="#FCFAF5" font-size="18" font-weight="500">Responsible role</text>
-      <text x="733" y="1027" text-anchor="middle" fill="#B9CCCE" font-size="15">cannot trade the risk</text>
-      <text x="966" y="995" text-anchor="middle" fill="#12313A" font-size="20" font-weight="600">Leader</text>
-      <text x="966" y="1027" text-anchor="middle" fill="#4C5A5D" font-size="15">same return point</text>
+      <text x="227" y="1015" text-anchor="middle" fill="#FCFAF5" font-size="25" font-weight="500">First to see it</text>
+      <text x="480" y="1015" text-anchor="middle" fill="#FCFAF5" font-size="24" font-weight="500">Information holder</text>
+      <text x="733" y="1015" text-anchor="middle" fill="#FCFAF5" font-size="24" font-weight="500">Responsible role</text>
+      <text x="966" y="1015" text-anchor="middle" fill="#12313A" font-size="27" font-weight="600">Leader</text>
       <path d="M334 1006H361" stroke="#DCE8E7" stroke-width="3" marker-end="url(#arrow-light)"/>
       <path d="M587 1006H614" stroke="#DCE8E7" stroke-width="3" marker-end="url(#arrow-light)"/>
       <path d="M840 1006H867" stroke="#DCE8E7" stroke-width="3" marker-end="url(#arrow-light)"/>
       <path d="M966 1062C966 1140 724 1155 480 1093" stroke="#F3B8AD" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#arrow-signal)"/>
-      <text x="720" y="1173" text-anchor="middle" fill="#F3B8AD" font-size="17">The decision returns before the work can continue.</text>
+      <text x="720" y="1173" text-anchor="middle" fill="#F3B8AD" font-size="23">The decision returns before the work can continue.</text>
     </g>
 
-    <text x="86" y="1309" fill="#1A282D" font-size="29" font-weight="500">The problem may not be who is responsible.</text>
-    <text x="86" y="1353" fill="#1A282D" font-size="29" font-weight="500">It may be that decisions travel on a different path from the work.</text>
+    <text x="86" y="1309" fill="#1A282D" font-size="34" font-weight="500">The problem may not be who is responsible.</text>
+    <text x="86" y="1358" fill="#1A282D" font-size="34" font-weight="500">Decisions may travel on a different path from the work.</text>
 
-    <g font-size="17" font-weight="500">
-      <text x="86" y="1415" fill="#2C6770">Information</text>
-      <circle cx="192" cy="1409" r="4" fill="#C24732"/>
-      <text x="213" y="1415" fill="#2C6770">Authority</text>
-      <circle cx="306" cy="1409" r="4" fill="#C24732"/>
-      <text x="327" y="1415" fill="#2C6770">Consequence</text>
-      <circle cx="446" cy="1409" r="4" fill="#C24732"/>
-      <text x="467" y="1415" fill="#2C6770">Return point</text>
-    </g>
-    <text x="1114" y="1415" text-anchor="end" fill="#5F6D70" font-size="17">seocean.co.th</text>
+    <text x="86" y="1415" fill="#2C6770" font-size="21" font-weight="500">Information · Authority · Consequence · Return point</text>
+    <text x="1114" y="1415" text-anchor="end" fill="#5F6D70" font-size="20">seocean.co.th</text>
   </g>
 </svg>

@@ -179,6 +179,8 @@ Ready-to-test assets:
 - English source: [`/marketing/campaign-01-decision-path-en.svg`](../public/marketing/campaign-01-decision-path-en.svg)
 - English upload: [`/marketing/campaign-01-decision-path-en.png`](../public/marketing/campaign-01-decision-path-en.png)
 
+Social-feed legibility QA completed on 9 August 2026. Both 1200 × 1500 assets were inspected at a 312 × 390 feed preview. Secondary labels and repeated explanation inside the diagram were reduced, while the declared path, exception path, return loop, and responsible non-blaming conclusion remain readable without enlarging the image. The accompanying post still carries the evidence boundaries and competing explanations; the image is not a standalone diagnosis.
+
 These are language-specific social companions, not page-body artwork. Export the matching language to PNG before uploading to a social platform; never place the Thai asset inside an English surface or the English asset inside a Thai surface.
 
 **Thai alt text**

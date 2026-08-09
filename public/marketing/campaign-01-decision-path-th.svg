@@ -23,69 +23,57 @@
   <g font-family="'Noto Sans Thai','Anuphan',Tahoma,sans-serif">
     <text x="86" y="113" fill="#12313A" font-size="28" font-weight="600">SE OCEAN</text>
     <circle cx="276" cy="103" r="6" fill="#C24732"/>
-    <text x="298" y="113" fill="#4C5A5D" font-size="24">รูปแบบทั่วไปเพื่อใช้เริ่มอ่านปัญหา</text>
+    <text x="298" y="113" fill="#4C5A5D" font-size="26">รูปแบบทั่วไปเพื่อใช้เริ่มอ่านปัญหา</text>
 
     <text x="86" y="235" fill="#1A282D" font-size="57" font-weight="600">มอบหมายงานแล้ว</text>
     <text x="86" y="308" fill="#1A282D" font-size="57" font-weight="600">ทำไมการตัดสินใจยังกลับมาที่ผู้นำ</text>
-    <text x="86" y="369" fill="#4C5A5D" font-size="27" font-weight="400">เมื่อข้อมูล อำนาจ และผลของการตัดสินใจอยู่คนละที่</text>
+    <text x="86" y="369" fill="#4C5A5D" font-size="30" font-weight="400">เมื่อข้อมูล อำนาจ และผลของการตัดสินใจอยู่คนละที่</text>
 
     <g filter="url(#paper-shadow)">
       <rect x="86" y="432" width="1028" height="283" rx="18" fill="#FCFAF5" stroke="#CBC9BF"/>
     </g>
-    <text x="120" y="483" fill="#9F3425" font-size="20" font-weight="600" letter-spacing="1.4">01  เส้นทางที่ประกาศไว้</text>
-    <text x="120" y="527" fill="#4C5A5D" font-size="22">งานปกติเดินตามบทบาทที่กำหนดไว้</text>
+    <text x="120" y="483" fill="#9F3425" font-size="26" font-weight="600" letter-spacing="1.2">01  เส้นทางที่ประกาศไว้</text>
+    <text x="120" y="527" fill="#4C5A5D" font-size="26">งานปกติเดินตามบทบาทที่กำหนดไว้</text>
 
     <g>
       <rect x="120" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
       <rect x="366" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
       <rect x="612" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
       <rect x="858" y="576" width="196" height="82" rx="12" fill="#DCE8E7"/>
-      <text x="218" y="626" text-anchor="middle" fill="#1E4E56" font-size="22" font-weight="500">งานเกิดขึ้น</text>
-      <text x="464" y="626" text-anchor="middle" fill="#1E4E56" font-size="22" font-weight="500">ผู้รับผิดชอบ</text>
-      <text x="710" y="626" text-anchor="middle" fill="#1E4E56" font-size="22" font-weight="500">ผู้ตัดสินใจ</text>
-      <text x="956" y="626" text-anchor="middle" fill="#1E4E56" font-size="22" font-weight="500">งานเดินต่อ</text>
+      <text x="218" y="626" text-anchor="middle" fill="#1E4E56" font-size="27" font-weight="500">งานเกิดขึ้น</text>
+      <text x="464" y="626" text-anchor="middle" fill="#1E4E56" font-size="27" font-weight="500">ผู้รับผิดชอบ</text>
+      <text x="710" y="626" text-anchor="middle" fill="#1E4E56" font-size="27" font-weight="500">ผู้ตัดสินใจ</text>
+      <text x="956" y="626" text-anchor="middle" fill="#1E4E56" font-size="27" font-weight="500">งานเดินต่อ</text>
       <path d="M316 617H354" stroke="#2C6770" stroke-width="3" marker-end="url(#arrow-teal)"/>
       <path d="M562 617H600" stroke="#2C6770" stroke-width="3" marker-end="url(#arrow-teal)"/>
       <path d="M808 617H846" stroke="#2C6770" stroke-width="3" marker-end="url(#arrow-teal)"/>
     </g>
 
     <rect x="86" y="751" width="1028" height="488" rx="18" fill="#12313A"/>
-    <text x="120" y="806" fill="#F3B8AD" font-size="20" font-weight="600" letter-spacing="1.4">02  เมื่อเรื่องออกนอกแบบ</text>
-    <text x="120" y="854" fill="#FCFAF5" font-size="31" font-weight="500">เส้นทางการตัดสินใจแยกออกจากเส้นทางงาน</text>
-    <text x="120" y="897" fill="#DCE8E7" font-size="22">เรื่องไม่ได้หยุดเพราะไม่มีคนรับผิดชอบ แต่อาจหยุดเพราะสิ่งที่ต้องใช้ตัดสินใจกระจายอยู่หลายที่</text>
+    <text x="120" y="806" fill="#F3B8AD" font-size="26" font-weight="600" letter-spacing="1.2">02  เมื่อเรื่องออกนอกแบบ</text>
+    <text x="120" y="854" fill="#FCFAF5" font-size="35" font-weight="500">เส้นทางการตัดสินใจแยกออกจากเส้นทางงาน</text>
+    <text x="120" y="899" fill="#DCE8E7" font-size="26">สิ่งที่ต้องใช้ตัดสินใจกระจายอยู่คนละที่</text>
 
     <g>
       <rect x="120" y="953" width="214" height="106" rx="12" fill="#1A414B" stroke="rgba(255,255,255,0.18)"/>
       <rect x="373" y="953" width="214" height="106" rx="12" fill="#1A414B" stroke="rgba(255,255,255,0.18)"/>
       <rect x="626" y="953" width="214" height="106" rx="12" fill="#1A414B" stroke="rgba(255,255,255,0.18)"/>
       <rect x="879" y="953" width="175" height="106" rx="53" fill="#FCFAF5"/>
-      <text x="227" y="995" text-anchor="middle" fill="#FCFAF5" font-size="20" font-weight="500">คนที่เห็นปัญหา</text>
-      <text x="227" y="1027" text-anchor="middle" fill="#B9CCCE" font-size="16">พบข้อยกเว้นก่อน</text>
-      <text x="480" y="995" text-anchor="middle" fill="#FCFAF5" font-size="20" font-weight="500">ข้อมูลอยู่อีกฝ่าย</text>
-      <text x="480" y="1027" text-anchor="middle" fill="#B9CCCE" font-size="16">เห็นความจริงคนละส่วน</text>
-      <text x="733" y="995" text-anchor="middle" fill="#FCFAF5" font-size="20" font-weight="500">ผู้รับผิดชอบ</text>
-      <text x="733" y="1027" text-anchor="middle" fill="#B9CCCE" font-size="16">ไม่มีสิทธิ์แลกความเสี่ยง</text>
-      <text x="966" y="995" text-anchor="middle" fill="#12313A" font-size="20" font-weight="600">ผู้นำ</text>
-      <text x="966" y="1027" text-anchor="middle" fill="#4C5A5D" font-size="16">จุดส่งกลับเดิม</text>
+      <text x="227" y="1015" text-anchor="middle" fill="#FCFAF5" font-size="26" font-weight="500">คนที่เห็นปัญหา</text>
+      <text x="480" y="1015" text-anchor="middle" fill="#FCFAF5" font-size="26" font-weight="500">ข้อมูลอยู่อีกฝ่าย</text>
+      <text x="733" y="1015" text-anchor="middle" fill="#FCFAF5" font-size="26" font-weight="500">ผู้รับผิดชอบ</text>
+      <text x="966" y="1015" text-anchor="middle" fill="#12313A" font-size="27" font-weight="600">ผู้นำ</text>
       <path d="M334 1006H361" stroke="#DCE8E7" stroke-width="3" marker-end="url(#arrow-light)"/>
       <path d="M587 1006H614" stroke="#DCE8E7" stroke-width="3" marker-end="url(#arrow-light)"/>
       <path d="M840 1006H867" stroke="#DCE8E7" stroke-width="3" marker-end="url(#arrow-light)"/>
       <path d="M966 1062C966 1140 724 1155 480 1093" stroke="#F3B8AD" stroke-width="3" stroke-dasharray="7 8" marker-end="url(#arrow-signal)"/>
-      <text x="720" y="1173" text-anchor="middle" fill="#F3B8AD" font-size="17">การตัดสินใจย้อนกลับ ก่อนงานจะเดินต่อ</text>
+      <text x="720" y="1173" text-anchor="middle" fill="#F3B8AD" font-size="23">การตัดสินใจย้อนกลับ ก่อนงานจะเดินต่อ</text>
     </g>
 
-    <text x="86" y="1309" fill="#1A282D" font-size="29" font-weight="500">ปัญหาอาจไม่ได้อยู่ที่ว่าใครรับผิดชอบ</text>
-    <text x="86" y="1353" fill="#1A282D" font-size="29" font-weight="500">แต่อยู่ที่การตัดสินใจเกิดขึ้นคนละเส้นทางกับงาน</text>
+    <text x="86" y="1309" fill="#1A282D" font-size="34" font-weight="500">ปัญหาอาจไม่ได้อยู่ที่ว่าใครรับผิดชอบ</text>
+    <text x="86" y="1358" fill="#1A282D" font-size="34" font-weight="500">แต่อยู่ที่การตัดสินใจเกิดขึ้นคนละเส้นทางกับงาน</text>
 
-    <g font-size="17" font-weight="500">
-      <text x="86" y="1415" fill="#2C6770">ข้อมูล</text>
-      <circle cx="167" cy="1409" r="4" fill="#C24732"/>
-      <text x="188" y="1415" fill="#2C6770">อำนาจตัดสินใจ</text>
-      <circle cx="350" cy="1409" r="4" fill="#C24732"/>
-      <text x="371" y="1415" fill="#2C6770">ผู้รับผลของการตัดสินใจ</text>
-      <circle cx="610" cy="1409" r="4" fill="#C24732"/>
-      <text x="631" y="1415" fill="#2C6770">จุดส่งกลับ</text>
-    </g>
-    <text x="1114" y="1415" text-anchor="end" fill="#5F6D70" font-size="17">seocean.co.th</text>
+    <text x="86" y="1415" fill="#2C6770" font-size="21" font-weight="500">ข้อมูล · อำนาจตัดสินใจ · ผลของการตัดสินใจ · จุดส่งกลับ</text>
+    <text x="1114" y="1415" text-anchor="end" fill="#5F6D70" font-size="20">seocean.co.th</text>
   </g>
 </svg>
