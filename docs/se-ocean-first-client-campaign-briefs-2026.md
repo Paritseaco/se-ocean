@@ -1,8 +1,8 @@
 # SE Ocean First-Client Campaign Briefs 2026
 
-Status: Ready for founder-led production
+Status: Ready for decision-gated founder activation
 Parent strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
-Use: First eight weeks of Phase 9 market entry
+Use: First eight active weeks of Phase 9 market entry, beginning only after the Campaign 01 private language-test gate passes
 
 This is not a publication quota. It is a sequence for testing whether SE Ocean's judgment creates recognition, trust, and a paid first engagement among the right decision owners.
 
@@ -285,20 +285,25 @@ The case demonstrates the founder's role and decisions in that period. It does n
 
 > SE Ocean does not sell cross-industry certainty. It sells a disciplined way to enter a consequential problem, make unknowns inspectable, and design the next decision without pretending the context is simpler than it is.
 
-## 9. Eight-week sequence
+## 9. Gated eight-week sequence
+
+This is a release order, not a calendar obligation. Before Week 1, test Campaign 01 privately with five warm or second-degree readers. No public post, Campaign 02 activity, target-account sequence, or partner motion begins until the private test shows that readers can name both the situation and the boundary of SE Ocean's help.
+
+If the test fails, revise Campaign 01 and retest. Do not compensate by publishing more topics, adding services, or switching to Campaign 02.
 
 | Week | Primary campaign | LinkedIn | Depth asset | Direct / partner use | Commercial action |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Campaign 01 | Recognition post | Existing problem page | Send to 5 warm tests | No paid CTA unless a live decision appears |
-| 2 | Campaign 02 | Adoption vs transformation distinction | YouTube or annotated visual | 4 target accounts + 2 technology partners | Offer evidence question |
-| 3 | Campaign 01 | Decision-rights follow-up | Founder video | 8 target accounts + 3 partner touches | Invite 20-minute fit conversation where relevant |
+| 0, private gate | Campaign 01 | Private recognition test, not a public post | Existing problem page, only if the reader asks for it | Send to 5 warm or second-degree readers | Ask what they believe SE Ocean can and cannot help with; no paid CTA |
+| 1, after private gate passes | Campaign 01 | Recognition post | Existing problem page | Answer qualified recognition replies | No paid CTA unless a live decision appears |
+| 2, only if Campaign 01 creates recognition | Campaign 02 | Adoption vs transformation distinction | YouTube or annotated visual | 4 target accounts + 2 technology partners | Offer an evidence question, not an AI service pitch |
+| 3, only if a real decision or partner route exists | Campaign 01 | Decision-rights follow-up | Founder video | Up to 8 target-account touches + 3 partner touches | Invite a 20-minute fit conversation where relevant |
 | 4 | Campaign 03 | Old problem survived | Before-restructure artifact | Partner-led distribution | Invite roundtable interest, not confidential context |
 | 5 | Campaign 04 | Activity vs decision | One-Problem Brief demonstration | 8 target accounts | Direct readers to prepare one problem |
 | 6 | Campaign 05 | What the first paid work is | Service explanation | Follow up qualified conversations | Make explicit paid invitation only on fit |
 | 7 | Campaign 02 | Human review and role boundary | Second AI video | Technology and workforce partners | Route Kit, Lab, PFR, or Diagnostic correctly |
 | 8 | Campaign 06 | Structuring the unknown | Case-study narrative | High-trust founder network | Ask for a conversation, not a proof claim |
 
-The sequence can pause for paid delivery. Resume from the buyer question that remains unresolved, not from the calendar date.
+The sequence can pause for paid delivery. Resume from the buyer question that remains unresolved, not from the calendar date. A failed gate returns the work to the relevant private test; it does not authorize a new campaign.
 
 ## 10. Content review gate
 
@@ -317,8 +322,8 @@ Before publishing, confirm:
 
 ## 11. Decisions made
 
-- The first eight weeks use six reusable campaign briefs rather than unrelated weekly topics.
-- Campaigns 01 and 02 receive the highest direct acquisition effort.
+- The first eight active weeks use six reusable campaign briefs rather than unrelated weekly topics.
+- Campaign 01 is the only opening private test. Campaign 02 receives direct acquisition effort only after Campaign 01 passes its recognition gate or a live AI-trigger conversation makes it the more responsible route.
 - Campaign 03 is primarily partner-led because failed change is sensitive.
 - Campaign 05 carries the paid contract only after recognition has been established.
 - Campaign 06 demonstrates cross-domain judgment but remains founder practice context, not client proof.
