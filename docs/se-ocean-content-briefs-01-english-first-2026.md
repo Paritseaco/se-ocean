@@ -1,6 +1,6 @@
 # SE Ocean Content Briefs 01 — English-First Demand Creation
 
-Status: Brief 01 is implemented locally as an English Insight and awaits commit/deployment. Briefs 02–03 are ready for founder review before publication.
+Status: Brief 01 is published and distributed through the founder's bilingual LinkedIn post. Brief 02 is implemented as a bilingual Insight and awaits review before distribution. Brief 03 remains ready for founder review before publication.
 
 Parent plan: [Integrated Brand, Marketing and First-Client Playbook](./se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md)
 
@@ -30,9 +30,9 @@ This prevents keyword cannibalization and keeps each insight useful on its own.
 
 ## Brief 01 — Decisions keep returning to one leader
 
-**Implementation status:** English Insight written locally at
+**Implementation status:** Published at
 `/blog/decisions-return-to-leader`, paired with the Thai Founder Bottleneck
-article. It must be committed and deployed before distribution begins.
+article, and distributed through a bilingual founder LinkedIn post.
 
 ### Search and audience
 
@@ -87,6 +87,11 @@ one person's judgment.
 - **YouTube prompt:** “Why does delegation fail even when people are capable?”
 
 ## Brief 02 — Before an expensive organizational change
+
+**Implementation status:** Published as the bilingual Insight pair
+`/blog/before-costly-change` and `/th/blog/before-costly-change-th`.
+Distribution remains founder-review work; publication of a website Insight does
+not require a sales post to follow immediately.
 
 ### Search and audience
 

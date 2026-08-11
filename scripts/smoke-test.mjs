@@ -178,6 +178,8 @@ try {
 		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
 		["/blog/decisions-return-to-leader", ["Why Important Decisions Keep Returning to One Leader", "Delegating work is not the same as delegating decision safety", "Explore problem patterns", "Share a live situation"]],
 		["/th/blog/founder-bottleneck", ["เจ้าของธุรกิจต้องตัดสินใจทุกเรื่อง", "Founder bottleneck คืออะไร", "ดูปัญหาที่ SE Ocean ช่วยอ่าน", "มีโจทย์จริงที่อยากเล่า"]],
+		["/blog/before-costly-change", ["Before You Hire, Restructure, or Add Approval", "Ask what the change is expected to relieve", "Start with Problem First Read"]],
+		["/th/blog/before-costly-change-th", ["ก่อนเพิ่มคน ปรับโครงสร้าง หรือเพิ่มขั้นอนุมัติ", "ถามให้ชัดว่า การเปลี่ยนนี้ควรช่วยอะไร", "เริ่มจาก Problem First Read"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],
 		["/articles/ai-accountability-undefined.svg", ["<svg", "Accountability still needs a name"]],
 		["/articles/decision-path-before-workflow.svg", ["<svg", "The decision path shows where consequence changes"]],
@@ -257,6 +259,18 @@ try {
 		description: "When important decisions keep returning to a founder or leader, the problem may be a missing decision path—not a team that cannot be trusted.",
 		canonical: "https://seocean.co.th/blog/decisions-return-to-leader",
 		alternate: { lang: "th", href: "https://seocean.co.th/th/blog/founder-bottleneck" },
+	});
+	await expectDiscoveryMetadata("/blog/before-costly-change", {
+		title: "Before You Restructure or Hire: Test the Story",
+		description: "Before hiring, restructuring, or adding approval, make the expected relief, displaced load, and missing evidence clear enough to test.",
+		canonical: "https://seocean.co.th/blog/before-costly-change",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/blog/before-costly-change-th" },
+	});
+	await expectDiscoveryMetadata("/th/blog/before-costly-change-th", {
+		title: "ก่อนเพิ่มคนหรือปรับโครงสร้าง ต้องเห็นอะไร",
+		description: "ก่อนเพิ่มคน ปรับโครงสร้าง หรือเพิ่มขั้นอนุมัติ ควรแยกสิ่งที่การเปลี่ยนจะช่วย สิ่งที่อาจย้ายภาระ และหลักฐานที่ยังขาดให้ชัดก่อน.",
+		canonical: "https://seocean.co.th/th/blog/before-costly-change-th",
+		alternate: { lang: "en", href: "https://seocean.co.th/blog/before-costly-change" },
 	});
 
 	for (const path of [

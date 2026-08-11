@@ -1025,6 +1025,206 @@ export const articles: Article[] = [
 		],
 		relatedLinks: [{ href: "/th/authority/synthetic-system-map", label: "ดู Synthetic System Map" }, { href: "/th/technology-adoption", label: "ดู human-centered technology adoption" }, { href: "/th/problems/tools-accelerate-confusion", label: "อ่าน problem pattern" }],
 	},
+	{
+		slug: "before-costly-change",
+		translationSlug: "before-costly-change-th",
+		language: "en",
+		title: "Before You Hire, Restructure, or Add Approval: Test the Story First",
+		seoTitle: "Before You Restructure or Hire: Test the Story",
+		description:
+			"Before hiring, restructuring, or adding approval, make the expected relief, displaced load, and missing evidence clear enough to test.",
+		excerpt:
+			"A costly organizational change can be necessary and still be based on a partial story. The responsible question is what the change will relieve—and what it may move somewhere else.",
+		kicker: "Decision Gate · Change Risk",
+		publishedAt: "2026-08-11T18:30:00+07:00",
+		updatedAt: "2026-08-11T18:30:00+07:00",
+		readingTime: "7 min",
+		targetKeyword: "organizational change decision",
+		secondaryKeywords: [
+			"when to restructure a company",
+			"hiring to solve workload",
+			"too many approvals",
+		],
+		image: "/articles/decision-path-before-workflow.svg",
+		imageAlt:
+			"Decision gate showing expected relief, displaced load, and missing evidence before organizational change",
+		summary: [
+			"A change can be urgent without the explanation behind it being complete. Clarifying the decision is not delay; it is how an organization avoids paying twice for the same unresolved tension.",
+			"Before hiring, restructuring, adding approval, or buying a system, name the relief the change is expected to create, the load it may move, and the evidence that could prove the story wrong.",
+			"The next responsible move may be to proceed, test a smaller intervention, reduce scope, or inspect one live decision before committing more people and money.",
+		],
+		sections: [
+			{
+				heading: "A change can feel obvious before its story is complete",
+				paragraphs: [
+					"When the work is strained, a solution can arrive with the force of common sense: hire someone, redraw the organisation chart, add an approval, or buy a system. The pressure is real. Someone is overloaded, customers are waiting, errors are becoming visible, or a leader is carrying too much risk.",
+					"The risk is not that change is always wrong. It is that a useful change is asked to solve a problem it has not actually been designed to relieve. That is how an organisation adds cost, meetings, and handoffs, then discovers that the original tension has merely moved to another person or team.",
+				],
+			},
+			{
+				heading: "Ask what the change is expected to relieve",
+				paragraphs: [
+					"Before deciding whether a change is necessary, make the expectation testable. A clear decision does not need certainty. It needs a shared account of the condition that should become better and the consequence the organisation is prepared to carry.",
+				],
+				bullets: [
+					"Expected relief: What specific delay, risk, rework, or decision burden should become lighter?",
+					"Displaced load: Whose work, authority, review time, or customer risk will increase if this change works as intended?",
+					"Missing evidence: What would make us revise the explanation before committing further?",
+				],
+			},
+			{
+				heading: "A small approval change can move the problem rather than solve it",
+				paragraphs: [
+					"Imagine an organisation has seen several costly errors. Adding an approval step may seem responsible. It can reduce one visible error, but it can also slow decisions, make a manager the default bottleneck, and encourage people to wait rather than resolve a case at the point where they have the best context.",
+					"The question is not whether approval is good or bad. It is whether the error came from a missing check, unclear authority, weak information, an exception with no route, or an acceptance condition nobody could apply. Each explanation asks for a different intervention.",
+				],
+				table: {
+					headers: ["Visible pressure", "Change that feels obvious", "Question to test first"],
+					rows: [
+						["One leader is overloaded", "Hire another manager", "Is the load a volume problem, or do critical decisions still have no landing place?"],
+						["Errors are visible", "Add an approval", "Which decision, evidence, or exception is actually failing?"],
+						["Teams keep disagreeing", "Redraw reporting lines", "What trade-off has no owner across the current handoff?"],
+					],
+				},
+			},
+			{
+				heading: "Urgency does not remove the need for judgment",
+				paragraphs: [
+					"Some decisions cannot wait. A safety risk, financial exposure, or critical customer failure may require action now. Even then, the organisation can state what is known, what is assumed, and what it will watch after the change. This makes the decision more responsible, not less decisive.",
+					"Do not turn this into a ritual of indefinite analysis. If the evidence is sufficient, proceed. If it is not, reduce the first move to something observable and reversible where possible. The aim is not to avoid change. It is to stop an incomplete explanation from becoming an expensive architecture.",
+				],
+			},
+			{
+				heading: "Start with one live decision, not a promise to solve the organisation",
+				paragraphs: [
+					"If a consequential change is approaching and the story beneath it still feels contested, start by reading one decision in its real context. A Problem First Read separates what is visible, what may be producing it, what the current evidence cannot yet prove, and which next decision is proportionate.",
+					"It does not decide for the leader or commit the organisation to a larger engagement. The decision remains the client’s. The work is to make the conditions and consequences clearer before they become harder to reverse.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "Should we delay a restructure until we have perfect evidence?",
+				answer:
+					"No. Perfect evidence is rarely available. The responsible move is to state what the change is expected to relieve, what it may displace, and what you will observe after acting. Urgent decisions can still be explicit about uncertainty.",
+			},
+			{
+				question: "Will hiring solve an overloaded leader problem?",
+				answer:
+					"It can solve a genuine capacity gap. It will not solve a decision-right or exception problem unless the new role has the information, authority, and acceptance conditions needed to carry the work.",
+			},
+			{
+				question: "What does SE Ocean provide before a major organisational change?",
+				answer:
+					"Problem First Read provides a bounded written reading of one live problem or decision: visible symptoms, hypotheses, supporting and missing evidence, unresolved questions, and a proportionate next decision. It is not a claim to diagnose the whole organisation in one session.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/problems/different-explanations-same-problem", label: "When different teams explain the same problem differently" },
+			{ href: "/how-we-work", label: "See how SE Ocean works with evidence and agency" },
+			{ href: "/services/problem-first-read", label: "Start with Problem First Read" },
+		],
+	},
+	{
+		slug: "before-costly-change-th",
+		translationSlug: "before-costly-change",
+		language: "th",
+		title: "ก่อนเพิ่มคน ปรับโครงสร้าง หรือเพิ่มขั้นอนุมัติ ควรเห็นอะไรให้ชัด",
+		seoTitle: "ก่อนเพิ่มคนหรือปรับโครงสร้าง ต้องเห็นอะไร",
+		description:
+			"ก่อนเพิ่มคน ปรับโครงสร้าง หรือเพิ่มขั้นอนุมัติ ควรแยกสิ่งที่การเปลี่ยนจะช่วย สิ่งที่อาจย้ายภาระ และหลักฐานที่ยังขาดให้ชัดก่อน.",
+		excerpt:
+			"การเปลี่ยนแปลงที่แพงอาจจำเป็น แต่ยังตั้งอยู่บนคำอธิบายที่ไม่ครบได้ คำถามที่รับผิดชอบคือมันจะช่วยอะไร และกำลังย้ายภาระไปไว้ที่ใคร.",
+		kicker: "Decision Gate · ความเสี่ยงของการเปลี่ยนแปลง",
+		publishedAt: "2026-08-11T18:30:00+07:00",
+		updatedAt: "2026-08-11T18:30:00+07:00",
+		readingTime: "7 นาที",
+		targetKeyword: "ก่อนปรับโครงสร้างองค์กร",
+		secondaryKeywords: [
+			"เพิ่มคนแก้ปัญหางานล้น",
+			"ขั้นอนุมัติมากเกินไป",
+			"ตัดสินใจเปลี่ยนแปลงองค์กร",
+		],
+		image: "/articles/decision-path-before-workflow.svg",
+		imageAlt:
+			"Decision gate ที่แสดงสิ่งที่การเปลี่ยนจะช่วย ภาระที่อาจย้าย และหลักฐานที่ยังขาดก่อนเปลี่ยนองค์กร",
+		summary: [
+			"การเปลี่ยนอาจเร่งด่วนได้ แม้คำอธิบายเบื้องหลังยังไม่ครบ การทำให้การตัดสินใจชัดขึ้นไม่ใช่การถ่วงเวลา แต่ช่วยไม่ให้องค์กรต้องจ่ายซ้ำกับ tension เดิม.",
+			"ก่อนเพิ่มคน ปรับโครงสร้าง เพิ่มขั้นอนุมัติ หรือซื้อระบบ ควรระบุให้ได้ว่าการเปลี่ยนจะช่วยอะไร กำลังย้ายภาระไปที่ใคร และหลักฐานอะไรอาจทำให้ต้องทบทวนคำอธิบายเดิม.",
+			"การตัดสินใจถัดไปอาจเป็นการเดินต่อ ทดลองในขอบเขตเล็ก ลดขอบเขต หรืออ่านปัญหาจริงหนึ่งเรื่องก่อนผูกคนและงบประมาณเพิ่ม.",
+		],
+		sections: [
+			{
+				heading: "การเปลี่ยนอาจดูชัดเจน ก่อนที่เราเห็นเรื่องครบ",
+				paragraphs: [
+					"เมื่องานเริ่มตึง ทางออกบางอย่างมักดูเป็นเรื่องสามัญสำนึก: เพิ่มคน ปรับผังองค์กร เพิ่มขั้นอนุมัติ หรือซื้อระบบใหม่ ความกดดันนั้นมีอยู่จริง อาจมีคนทำงานล้น ลูกค้ารอ ความผิดพลาดเริ่มปรากฏ หรือผู้นำต้องถือความเสี่ยงมากเกินไป.",
+					"ความเสี่ยงไม่ใช่ว่าการเปลี่ยนแปลงผิดเสมอไป แต่คือการขอให้การเปลี่ยนหนึ่งอย่างแก้ปัญหาที่เราไม่ได้ออกแบบมาเพื่อมันจริง ๆ แล้วองค์กรก็ได้ต้นทุน การประชุม และจุดส่งต่องานเพิ่ม ก่อนพบว่า tension เดิมเพียงย้ายไปอยู่กับคนหรือทีมอื่น.",
+				],
+			},
+			{
+				heading: "ถามให้ชัดว่า การเปลี่ยนนี้ควรช่วยอะไร",
+				paragraphs: [
+					"ก่อนตัดสินว่าจำเป็นต้องเปลี่ยนหรือไม่ ลองทำให้ความคาดหวังตรวจสอบได้ การตัดสินใจที่ชัดไม่จำเป็นต้องรู้ทุกอย่างแน่นอน แต่ต้องมีความเข้าใจร่วมกันว่าอะไรควรดีขึ้น และองค์กรยอมรับผลตามมาแบบใด.",
+				],
+				bullets: [
+					"สิ่งที่คาดว่าจะคลี่คลาย: ความล่าช้า ความเสี่ยง งานแก้ซ้ำ หรือภาระการตัดสินใจเรื่องใดควรเบาลง",
+					"ภาระที่อาจถูกย้าย: หากการเปลี่ยนทำงานตามที่หวัง งาน อำนาจ เวลาในการตรวจ หรือความเสี่ยงต่อลูกค้าจะเพิ่มขึ้นกับใคร",
+					"หลักฐานที่ยังขาด: อะไรอาจทำให้เราต้องทบทวนคำอธิบายนี้ก่อนผูกมัดมากขึ้น",
+				],
+			},
+			{
+				heading: "ขั้นอนุมัติที่เพิ่มขึ้น อาจย้ายปัญหาแทนที่จะแก้",
+				paragraphs: [
+					"ลองนึกถึงองค์กรที่เห็นความผิดพลาดบางอย่างมีต้นทุนสูง การเพิ่มขั้นอนุมัติดูเป็นเรื่องรับผิดชอบ มันอาจลดข้อผิดพลาดที่มองเห็นหนึ่งแบบ แต่ก็อาจทำให้การตัดสินใจช้าลง ทำให้ผู้จัดการคนหนึ่งกลายเป็นคอขวด และทำให้คนรอแทนที่จะแก้กรณีที่ตัวเองเห็นบริบทดีที่สุด.",
+					"คำถามจึงไม่ใช่ว่าการอนุมัติดีหรือไม่ดี แต่คือความผิดพลาดนั้นเกิดจากการตรวจไม่พอ อำนาจไม่ชัด ข้อมูลไม่พอ ข้อยกเว้นไม่มีทางไป หรือไม่มีใครใช้เกณฑ์รับผลลัพธ์ได้ตรงกัน แต่ละคำอธิบายต้องการการแก้ที่ต่างกัน.",
+				],
+				table: {
+					headers: ["แรงกดดันที่มองเห็น", "ทางออกที่ดูชัด", "คำถามที่ควรตรวจก่อน"],
+					rows: [
+						["ผู้นำคนหนึ่งทำงานล้น", "เพิ่มผู้จัดการ", "นี่เป็นปัญหาปริมาณงาน หรือการตัดสินใจสำคัญยังไม่มีที่ลงจอด?"],
+						["ความผิดพลาดเริ่มชัด", "เพิ่มขั้นอนุมัติ", "การตัดสินใจ หลักฐาน หรือข้อยกเว้นเรื่องใดที่กำลังล้มเหลว?"],
+						["ทีมเห็นไม่ตรงกัน", "ปรับสายรายงาน", "trade-off ใดไม่มีเจ้าของข้ามจุดส่งต่องานเดิม?"],
+					],
+				},
+			},
+			{
+				heading: "ความเร่งด่วนไม่ได้ทำให้เราไม่ต้องใช้ judgment",
+				paragraphs: [
+					"บางการตัดสินใจรอไม่ได้ ความเสี่ยงด้านความปลอดภัย ผลกระทบทางการเงิน หรือปัญหาลูกค้าสำคัญอาจต้องลงมือทันที แม้เช่นนั้น องค์กรยังบอกได้ว่าอะไรคือสิ่งที่รู้ อะไรคือสิ่งที่ตั้งสมมติฐาน และหลังเปลี่ยนแล้วจะสังเกตอะไรต่อ นี่ทำให้การตัดสินใจรับผิดชอบขึ้น ไม่ได้ทำให้ช้าลง.",
+					"ไม่จำเป็นต้องเปลี่ยนเรื่องนี้ให้กลายเป็นการวิเคราะห์ไม่จบ หากหลักฐานพอ ก็เดินต่อได้ หากยังไม่พอ อาจลดการลงมือครั้งแรกให้สังเกตได้และย้อนกลับได้เท่าที่ทำได้ เป้าหมายไม่ใช่หลบการเปลี่ยน แต่ไม่ปล่อยให้คำอธิบายที่ยังไม่ครบกลายเป็นโครงสร้างราคาแพง.",
+				],
+			},
+			{
+				heading: "เริ่มจากการตัดสินใจจริงหนึ่งเรื่อง ไม่ใช่คำสัญญาว่าจะแก้ทั้งองค์กร",
+				paragraphs: [
+					"หากกำลังมีการเปลี่ยนสำคัญ และคำอธิบายเบื้องหลังยังมีหลายฝ่ายเห็นต่าง ลองเริ่มจากการอ่านการตัดสินใจหนึ่งเรื่องในบริบทจริง Problem First Read จะแยกสิ่งที่มองเห็น สิ่งที่อาจกำลังก่อปัญหา สิ่งที่หลักฐานยังพิสูจน์ไม่ได้ และการตัดสินใจถัดไปที่สมเหตุสมผล.",
+					"งานนี้ไม่ได้ตัดสินใจแทนผู้นำ หรือผูกองค์กรให้ต้องซื้อบริการต่อ การตัดสินใจยังเป็นสิทธิ์ของลูกค้า หน้าที่ของงานคือช่วยให้เงื่อนไขและผลตามมาชัดขึ้น ก่อนที่สิ่งเหล่านั้นจะย้อนกลับได้ยาก.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "ควรชะลอการปรับโครงสร้างจนกว่าจะมีหลักฐานสมบูรณ์หรือไม่",
+				answer:
+					"ไม่จำเป็น หลักฐานสมบูรณ์มักไม่มี สิ่งที่รับผิดชอบกว่าคือระบุว่าการเปลี่ยนคาดว่าจะช่วยอะไร อาจย้ายภาระอะไร และจะดูอะไรต่อหลังลงมือ การตัดสินใจเร่งด่วนก็พูดความไม่แน่ใจให้ชัดได้.",
+			},
+			{
+				question: "การเพิ่มคนช่วยแก้ปัญหาผู้นำงานล้นได้หรือไม่",
+				answer:
+					"ช่วยได้ หากเป็นช่องว่างด้าน capacity จริง แต่จะไม่แก้ปัญหาอำนาจตัดสินใจหรือข้อยกเว้น หากบทบาทใหม่ยังไม่มีข้อมูล อำนาจ และเงื่อนไขยอมรับผลลัพธ์ที่จำเป็นต่อการถือเรื่องนั้น.",
+			},
+			{
+				question: "SE Ocean ส่งมอบอะไรก่อนการเปลี่ยนแปลงองค์กรครั้งสำคัญ",
+				answer:
+					"Problem First Read เป็นการอ่านปัญหาหรือการตัดสินใจจริงหนึ่งเรื่องแบบมีขอบเขต พร้อมบันทึกสิ่งที่มองเห็น สมมติฐาน หลักฐานที่สนับสนุนและยังขาด คำถามที่ยังไม่จบ และการตัดสินใจถัดไปที่สมเหตุสมผล ไม่ใช่การอ้างว่าวินิจฉัยทั้งองค์กรได้จากการคุยครั้งเดียว.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/th/problems/different-explanations-same-problem", label: "เมื่อหลายฝ่ายอธิบายปัญหาเดียวกันคนละแบบ" },
+			{ href: "/th/how-we-work", label: "ดูวิธีทำงานที่แยกหลักฐานออกจากสมมติฐาน" },
+			{ href: "/th/services/problem-first-read", label: "เริ่มจาก Problem First Read" },
+		],
+	},
 ];
 
 export const articlesBySlug = Object.fromEntries(
