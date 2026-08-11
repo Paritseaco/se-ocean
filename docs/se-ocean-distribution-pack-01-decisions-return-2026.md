@@ -26,7 +26,69 @@ later return when a consequential decision is live.
 Do not boost the post with paid spend, send cold DMs, or turn comments into
 private sales pitches. Answer only where a useful distinction can be offered.
 
-## 2. English LinkedIn draft
+## 2. Bilingual LinkedIn post — ready to publish
+
+Use this as one founder-profile post. Keep the Thai version first, followed by
+`English below.` Do not use a graphic until the decision-loop visual is ready;
+the post must make sense and carry its own meaning as text.
+
+**Post**
+
+สิ่งที่ทำให้ผู้นำเหนื่อยที่สุด บางครั้งไม่ใช่งานที่มากเกินไป
+
+แต่คือทุกเรื่องสำคัญสุดท้ายยังต้องกลับมาหาคนเดิม
+
+ผู้บริหารหลายคนไม่ได้อยากถือทุกการตัดสินใจไว้กับตัวเอง พวกเขามีทีม มีหัวหน้า และพยายามกระจายงานแล้ว แต่เมื่อมีข้อยกเว้น ความเสี่ยง หรือผลกระทบจริง เรื่องนั้นก็มักย้อนกลับมาให้คนเดิมเป็นผู้ตอบ
+
+มันทำให้ทั้งสองฝ่ายเหนื่อย ผู้นำรู้สึกว่าตัวเองปล่อยอะไรไม่ได้ ส่วนทีมก็รู้สึกว่ารับผิดชอบมากขึ้นแล้ว แต่ยังไม่มีสิทธิ์ตัดสินใจจริง
+
+เราอาจรีบเรียกสิ่งนี้ว่า founder bottleneck แล้วบอกว่าเจ้าของต้องปล่อยมือ หรือทีมต้องรับผิดชอบให้มากขึ้น แต่คำแนะนำแบบนั้นอาจทำให้ทุกคนต้องรับความเสี่ยงเพิ่ม ทั้งที่เงื่อนไขพื้นฐานของการตัดสินใจยังไม่เคยถูกจัดวาง
+
+ก่อนจะเปลี่ยนคน เพิ่มชั้นบริหาร หรือประกาศให้ทีมตัดสินใจเอง ลองถามคำถามนี้ก่อน:
+
+**ถ้าคนอื่นต้องถือการตัดสินใจนี้จริง เขามีสิ่งที่จำเป็นพอจะรับผลของมันหรือยัง**
+
+เขาอาจยังไม่มีข้อมูลที่ทำให้เห็นทางเลือกและผลกระทบ ไม่มีอำนาจที่จะยอมรับผลที่ตามมา ไม่มีเกณฑ์ชัดว่าระดับไหนถือว่าใช้ได้ หรือไม่มีทางขอความช่วยเหลือเมื่อเจอกรณีที่ไม่เข้ากติกา
+
+ถ้าเงื่อนไขเหล่านี้ยังไม่อยู่ การส่งเรื่องกลับมาที่ผู้นำอาจไม่ใช่การไม่รับผิดชอบ แต่อาจเป็นความระมัดระวังของคนที่ยังไม่มีพื้นที่ให้ตัดสินใจได้อย่างปลอดภัย
+
+ผมเขียนวิธีไล่ดูเส้นทางของการตัดสินใจหนึ่งเรื่องไว้ เผื่อช่วยให้เห็นว่าควรเริ่มอ่านตรงไหน:
+
+https://seocean.co.th/th/blog/founder-bottleneck
+
+ในองค์กรของคุณ มีเรื่องแบบใดที่ทุกคนทำงานต่อได้ แต่สุดท้ายยังต้องย้อนกลับไปถามคนเดิมเสมอ
+
+—
+
+**English below.**
+
+One of the most exhausting parts of leadership is not the volume of work.
+
+It is being the person every consequential decision eventually returns to.
+
+Many leaders do not want to hold every decision. They have teams, managers, and systems in place. Yet when an exception, risk, or real consequence appears, the decision still returns to the same person.
+
+It is exhausting on both sides. The leader feels unable to step back. The team can feel that, however much responsibility they take on, they do not truly hold the decision.
+
+It is easy to call this a founder bottleneck and tell the owner to let go, or tell the team to take more ownership. But that can leave everyone carrying more risk before the conditions for a sound decision exist.
+
+Before changing people, adding a management layer, or announcing that the team should decide, it is worth asking:
+
+**Does the person holding this decision have what they need to carry its consequence?**
+
+They may lack the information needed to see the trade-off, the authority to accept its consequence, a clear enough standard for what is acceptable, or a route for asking for help when a case falls outside the rule.
+
+When those conditions are absent, sending the issue back to the leader may not be avoidance. It may be the most responsible thing a person can do when no safe decision space exists.
+
+I wrote a short note on tracing one decision path:
+
+https://seocean.co.th/blog/decisions-return-to-leader
+
+What kind of decision keeps returning to the same person in your organisation?
+
+`#DecisionMaking #Leadership #OperatingSystems`
+
+## 3. English LinkedIn draft
 
 **Suggested first line**
 
@@ -75,7 +137,7 @@ your organization?
 - If the post is shared by SE Ocean, preserve the founder's first-person voice
   and credit it to Parit Ritchai.
 
-## 3. Thai LinkedIn contextual adaptation
+## 4. Thai LinkedIn contextual adaptation
 
 **Suggested first line**
 
@@ -121,7 +183,7 @@ your organization?
 - ไม่กล่าวว่าทีม “ไม่เก่ง” หรือผู้นำ “ไม่ยอมปล่อย” เพราะทั้งสองคำปิดทางการมองระบบเร็วเกินไป
 - ใช้คำว่า “อ่าน” และ “แยกให้ได้” เพื่อชวนให้เห็นความจริงร่วมกัน ไม่สั่งให้ผู้อ่านเปลี่ยนทันที
 
-## 4. YouTube outline
+## 5. YouTube outline
 
 **Working title:** `Why delegation fails even when people are capable`
 
@@ -144,7 +206,7 @@ your organization?
 > keeps coming back. What returns? What is missing? What consequence makes it
 > unsafe to hold elsewhere? The full note is linked below.
 
-## 5. Visual direction
+## 6. Visual direction
 
 Create one quiet, editorial system visual—not a large decorative illustration.
 
@@ -164,7 +226,7 @@ portrait as a substitute for the system visual. Add the caption:
 > Illustrative decision-return loop. It is a prompt for observation, not a
 > diagnosis.
 
-## 6. Signals to observe, not quotas to chase
+## 7. Signals to observe, not quotas to chase
 
 - Does a decision owner save, share, or return to the article?
 - Do comments repeat the phrase “everything comes back to me/us” in their own
