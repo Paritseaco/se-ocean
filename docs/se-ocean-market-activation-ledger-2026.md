@@ -122,3 +122,29 @@ or larger traffic numbers.
 No percentage or revenue claim is valid until enough real activity exists to
 support it. The first decision is qualitative and evidence-led: **continue,
 revise, narrow, or stop**.
+
+## 7. Public setting watch — 11 August 2026
+
+This is an access watch, not a prospect list and not an implied partnership.
+Dates and availability can change. Recheck the host page before registering or
+making any contact.
+
+| Candidate | What the official source establishes | Fit to the first trust loop | Decision |
+| --- | --- | --- | --- |
+| [TMA, The Next Growth Playbook](https://www.tma.or.th/event-details/the-next-growth-playbook-crisis-ready-version) | Active June–November 2026; online and onsite sessions; explicitly for owners/SMEs, strategy/innovation leaders, and HR/L&D leaders | **Best current Thailand candidate.** Its onsite format can create a repeatable, bounded setting around growth, workforce decisions, and change without SE Ocean needing to create a room or ask for participant data | If the founder can attend one onsite session, choose one relevant topic, contribute one useful question only if invited, and treat any later conversation as optional |
+| [Thai Chamber, Designing Your CEO Life 4](https://www.thaichamber.org/event-calendar/smed-designing-your-ceo-life4/) | Four-session owner/executive/entrepreneur programme; later sessions are dated 28 August, 18 September, and 21 October 2026, but the listed enrolment deadline was 8 July | Strong audience fit, but access is unproven after the stated enrolment deadline | Use only through an existing relationship or confirmed space. Do not pursue attendee information or present SE Ocean as a programme add-on |
+| [TMA Asia Forum 2026](https://www.tma.or.th/) | Online event on 20–21 August 2026, focused on regional business, technology, trade, and growth | Useful for message/context learning; weak for two or three natural conversations | Attend only if the agenda supports current learning. It is not the first trust-loop setting |
+| [ASME/DAIS, Singapore](https://dais.asme.org.sg/) | SME-AI convening with planned sessions during 2026 | Strategically relevant to the AI wedge, but no near-term session/access was verified and it cannot be the Thai-context first loop within seven weekly hours | Monitor as a parallel international route; do not build travel or cold outreach around it yet |
+
+### Current recommendation
+
+Choose a single **onsite TMA The Next Growth Playbook** session if attendance
+is feasible. It is the only verified current route that combines a live
+registration path, owner/SME relevance, recurring-format potential, and a
+Thailand-context setting. The entry purpose is to listen and contribute one
+useful decision question, not to sell a service, collect contacts, or diagnose
+any participant.
+
+If the founder cannot attend it, the responsible substitute is not to force a
+second-best public event. Use one existing relationship that already contains
+owners, MDs, COOs, or trusted advisers, then run the same small trust loop.
