@@ -185,6 +185,16 @@ const structuredData = [
 						</section>
 					)}
 
+					{article.sources && article.sources.length > 0 && (
+						<section class="article-sources" aria-labelledby="sources-heading">
+							<p class="eyebrow-label">{th ? "แหล่งอ้างอิง" : "Sources"}</p>
+							<h2 id="sources-heading">{th ? "อ่านต่อจากแหล่งข้อมูลต้นทาง" : "Read the primary sources"}</h2>
+							<ul>
+								{article.sources.map((source) => <li><a href={source.href} target="_blank" rel="noreferrer">{source.label} <span aria-hidden="true">↗</span></a></li>)}
+							</ul>
+						</section>
+					)}
+
 					<section class="article-cta">
 					<p class="eyebrow-label">{th ? "ไปต่อในจังหวะที่เหมาะกับคุณ" : "Continue at the pace your decision needs"}</p>
 						<h2>{th ? "ยังไม่ต้องติดต่อก็ได้ เริ่มจากคำถามที่ใกล้กับสิ่งที่กำลังเกิดขึ้น" : "You do not need to contact us yet. Start with the question closest to what is happening."}</h2>
@@ -278,6 +288,30 @@ const structuredData = [
 		flex-wrap: wrap;
 		font-size: 0.86rem;
 		gap: 0.45rem;
+	}
+
+	.article-sources {
+		border-top: 1px solid var(--line);
+		margin-top: clamp(2.5rem, 6vw, 4rem);
+		padding-top: clamp(1.5rem, 3vw, 2.25rem);
+	}
+
+	.article-sources h2 {
+		font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+		margin: 0.5rem 0 1rem;
+	}
+
+	.article-sources ul {
+		display: grid;
+		gap: 0.7rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.article-sources a {
+		color: var(--accent-indigo-deep);
+		font-weight: 500;
 	}
 
 	.article-hero-image {

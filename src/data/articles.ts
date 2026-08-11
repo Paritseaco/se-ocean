@@ -40,6 +40,7 @@ export interface Article {
 	language?: "th" | "en";
 	translationSlug?: string;
 	relatedLinks?: ArticleRelatedLink[];
+	sources?: ArticleRelatedLink[];
 }
 
 export const ARTICLE_SLUG_MAX_LENGTH = 60;
@@ -1223,6 +1224,236 @@ export const articles: Article[] = [
 			{ href: "/th/problems/different-explanations-same-problem", label: "เมื่อหลายฝ่ายอธิบายปัญหาเดียวกันคนละแบบ" },
 			{ href: "/th/how-we-work", label: "ดูวิธีทำงานที่แยกหลักฐานออกจากสมมติฐาน" },
 			{ href: "/th/services/problem-first-read", label: "เริ่มจาก Problem First Read" },
+		],
+	},
+	{
+		slug: "ai-adoption-vs-transformation",
+		translationSlug: "ai-adoption-vs-transformation-th",
+		language: "en",
+		title: "AI Adoption vs AI Transformation: What Actually Changes?",
+		seoTitle: "AI Adoption vs AI Transformation: What Changes?",
+		description:
+			"AI access, adoption, and transformation describe different scopes of change. Learn how to choose a responsible next step without buying a bigger programme than evidence supports.",
+		excerpt:
+			"Giving people AI access is not the same as changing how work happens. Adoption is a bounded operating change; transformation is needed only when the wider system must change with it.",
+		kicker: "Technology Adoption · Decision Scope",
+		publishedAt: "2026-08-11T19:30:00+07:00",
+		updatedAt: "2026-08-11T19:30:00+07:00",
+		readingTime: "8 min",
+		targetKeyword: "AI adoption vs AI transformation",
+		secondaryKeywords: [
+			"AI transformation strategy",
+			"AI workflow adoption",
+			"human AI accountability",
+		],
+		image: "/articles/before-ai-into-work.svg",
+		imageAlt:
+			"Illustrative decision map separating AI access, bounded adoption, and cross-system transformation",
+		summary: [
+			"Access means people can use a tool. Adoption means one real workflow has a named owner, human review, an exception route, and a way to observe whether it helps.",
+			"Transformation is not a premium label for adoption. It becomes relevant only when several workflows, roles, decision rights, information flows, and governance conditions must change together.",
+			"SE Ocean starts with the smallest responsible scope: read one live decision when the situation is unclear; test a bounded workflow when it is ready; diagnose the system only when cross-system change is evidenced.",
+		],
+		sections: [
+			{
+				heading: "The terms are not a maturity ladder",
+				paragraphs: [
+					"The market uses AI adoption and AI transformation in many ways. That makes the labels easy to sell and hard to use. An organization can have thousands of licenses and no reliable adoption. It can also have one carefully designed workflow that creates real value without needing a company-wide transformation.",
+					"The useful distinction is not which label sounds more ambitious. It is the scope of change that the work actually requires. Start with the smallest scope that can carry the decision safely, then go deeper only when the evidence asks for it.",
+				],
+			},
+			{
+				heading: "Access, adoption, and transformation answer different questions",
+				paragraphs: [
+					"Separating these three states prevents a common mistake: treating a tool rollout as proof that the organization has changed, or treating every difficult workflow as proof that a transformation programme is necessary.",
+				],
+				table: {
+					headers: ["State", "What is true", "Question to answer next"],
+					rows: [
+						["Access", "People have a license, tool, prompt library, or introductory training.", "What work should this tool help people do better, and what must remain human?"],
+						["AI adoption", "A defined group can operate one workflow with an owner, review rule, exception route, and operating measure.", "Can this workflow remain useful, accountable, and safe in real conditions?"],
+						["AI transformation", "Several roles, workflows, decision rights, information flows, and governance conditions need to change together.", "Which cross-system changes are truly required, and in what sequence?"],
+					],
+				},
+			},
+			{
+				heading: "Adoption begins in one real workflow",
+				paragraphs: [
+					"A team has not adopted AI because it attended training or opened an account. Adoption begins when the people doing a real piece of work can explain when to use the tool, when not to use it, who remains responsible for the outcome, what must be reviewed, and where an exception goes.",
+					"This is why usage alone is a weak signal. People can log in because they are asked to, then quietly avoid the tool when quality, customer impact, or accountability becomes unclear. Non-use and workarounds are not proof of resistance. They may be evidence that the operating conditions are still incomplete.",
+				],
+				bullets: [
+					"One bounded workflow and a named decision owner",
+					"A clear use and non-use boundary",
+					"Human review that has time, context, and authority to matter",
+					"An exception route for cases that do not fit the normal rule",
+					"A measure of operating value, quality, rework, or risk—not only logins",
+				],
+			},
+			{
+				heading: "Transformation begins when the workflow exposes the system around it",
+				paragraphs: [
+					"A single workflow can reveal that the problem is wider. Perhaps customer-facing staff cannot use an AI assistant safely because data ownership is unclear. Perhaps the output changes what a manager can approve, how legal review enters the work, which team owns knowledge, or what quality means across functions.",
+					"That does not automatically mean the organization needs an AI transformation programme. It means there is a cross-system question to inspect. Transformation becomes a responsible description when several interdependent operating conditions must change together—not when a tool vendor needs a larger scope.",
+				],
+			},
+			{
+				heading: "People are not an obstacle to work around",
+				paragraphs: [
+					"Employees often ask a reasonable question that a rollout plan has not answered: what happens to the standard of good work, to my judgment, and to my responsibility when this tool enters the workflow? If the answer is vague, concern may look like resistance even when people are trying to protect customers, quality, and their own accountability.",
+					"A responsible adoption conversation does not promise that people will never feel uncertainty. It makes the changed role credible: what the technology is for, what remains human, when a person can disagree or escalate, and how capability will be built without treating someone as replaceable by default.",
+				],
+			},
+			{
+				heading: "Where SE Ocean enters—and where it does not",
+				paragraphs: [
+					"If the live question is still unclear or contested, Problem First Read helps a decision owner separate visible symptoms, hypotheses, missing evidence, and the responsible next decision. It does not diagnose the whole organization or sell a transformation by default.",
+					"When one workflow is ready to test, SE Ocean can help design the operating experiment and, when capability is the actual constraint, facilitate an Applied Adoption Lab using the client’s real work. When multiple systems must change together, the route is System Diagnostic, then System Architecture and implementation stewardship only where evidence supports that depth.",
+					"SE Ocean does not resell AI tools, build an entire platform alone, take decision authority from leaders, or promise employee adoption through a workshop. Technical, legal, security, data, and HR specialists remain essential partners in their own domains.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "Is AI access the same as AI adoption?",
+				answer:
+					"No. Access means people can use a tool. Adoption means a defined workflow can operate with a responsible owner, meaningful human review, an exception path, and a way to observe whether the tool improves the work.",
+			},
+			{
+				question: "Does every AI pilot need an AI transformation programme?",
+				answer:
+					"No. A bounded pilot may be the responsible answer. Broader transformation is warranted only when evidence shows that several roles, decision rights, information flows, workflows, and governance conditions need to change together.",
+			},
+			{
+				question: "How can we introduce AI without making employees feel replaceable?",
+				answer:
+					"Start with a real piece of work and make the changed role credible: state what the tool is for, what remains human, who reviews, how exceptions are handled, and how people will build the capability to work differently. Do not frame concern as resistance before hearing what risk or responsibility is unresolved.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/technology-adoption", label: "Explore human-centered technology adoption" },
+			{ href: "/services/problem-first-read", label: "Start with one live decision" },
+			{ href: "/how-we-work", label: "See how SE Ocean works with evidence and agency" },
+		],
+		sources: [
+			{ href: "https://www.oecd.org/en/publications/the-adoption-of-artificial-intelligence-in-firms_f9ef33c3-en/full-report.html", label: "OECD: The Adoption of Artificial Intelligence in Firms (2025)" },
+			{ href: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/", label: "NIST AI RMF: Govern, Map, Measure, Manage" },
+			{ href: "https://www.weforum.org/publications/organizational-transformation-in-the-age-of-ai-how-organizations-maximize-ais-potential/", label: "World Economic Forum: Organizational Transformation in the Age of AI (2026)" },
+		],
+	},
+	{
+		slug: "ai-adoption-vs-transformation-th",
+		translationSlug: "ai-adoption-vs-transformation",
+		language: "th",
+		title: "AI Adoption กับ AI Transformation ต่างกันอย่างไร เมื่อคน งาน และความรับผิดชอบยังไม่เปลี่ยนพร้อมกัน",
+		seoTitle: "AI Adoption กับ AI Transformation ต่างกันอย่างไร",
+		description:
+			"การมี AI ใช้ การนำ AI มาใช้ในงานจริง และการเปลี่ยนระดับองค์กร เป็นการเปลี่ยนคนละขอบเขต เริ่มจากระดับที่หลักฐานรองรับก่อน ไม่จำเป็นต้องซื้อโครงการใหญ่เกินจำเป็น.",
+		excerpt:
+			"ให้คนมี AI ใช้ ไม่ได้แปลว่าวิธีทำงานเปลี่ยนแล้ว การนำมาใช้จริงเป็นการเปลี่ยนงานหนึ่งเรื่องแบบมีเจ้าของ การตรวจโดยมนุษย์ และทางไปของข้อยกเว้น.",
+		kicker: "Technology Adoption · ขอบเขตของการเปลี่ยนแปลง",
+		publishedAt: "2026-08-11T19:30:00+07:00",
+		updatedAt: "2026-08-11T19:30:00+07:00",
+		readingTime: "8 นาที",
+		targetKeyword: "AI Adoption กับ AI Transformation ต่างกันอย่างไร",
+		secondaryKeywords: [
+			"การนำ AI มาใช้ในองค์กร",
+			"AI transformation strategy",
+			"human AI accountability",
+		],
+		image: "/articles/before-ai-into-work.svg",
+		imageAlt:
+			"แผนที่การตัดสินใจที่แยกการเข้าถึง AI การนำมาใช้ในงานจริง และการเปลี่ยนระดับองค์กร",
+		summary: [
+			"การเข้าถึงคือการมีเครื่องมือใช้ การนำ AI มาใช้จริงคือการที่งานหนึ่งเรื่องมีเจ้าของ กติกาการตรวจโดยมนุษย์ ทางไปของข้อยกเว้น และวิธีดูว่ามันช่วยงานได้จริงหรือไม่.",
+			"AI Transformation ไม่ใช่ชื่อที่ดูใหญ่กว่าของการนำ AI มาใช้ แต่เกิดขึ้นเมื่อหลายงาน หลายบทบาท อำนาจตัดสินใจ ข้อมูล และกติกาการกำกับต้องเปลี่ยนไปพร้อมกัน.",
+			"SE Ocean เริ่มจากขอบเขตที่รับผิดชอบที่สุด: อ่านการตัดสินใจจริงเมื่อโจทย์ยังไม่ชัด ทดลองงานหนึ่งเรื่องเมื่อพร้อม และตรวจระบบเมื่อหลักฐานชี้ว่าต้องเปลี่ยนข้ามหลายส่วน.",
+		],
+		sections: [
+			{
+				heading: "คำเหล่านี้ไม่ใช่บันไดวัดความเก่งขององค์กร",
+				paragraphs: [
+					"ตลาดใช้คำว่า AI Adoption และ AI Transformation หลายความหมาย จนคำฟังดูใหญ่แต่ใช้ตัดสินใจยาก องค์กรอาจมี license จำนวนมาก แต่ยังไม่มีการนำมาใช้ที่พึ่งพาได้ หรืออาจมีงานหนึ่งเรื่องที่ออกแบบอย่างดีและสร้างคุณค่าได้จริง โดยไม่จำเป็นต้องเปลี่ยนทั้งองค์กร.",
+					"สิ่งที่ควรแยกจึงไม่ใช่ว่าคำไหนดูทะเยอทะยานกว่า แต่คือการเปลี่ยนระดับไหนที่งานต้องการจริง เริ่มจากขอบเขตเล็กที่สุดที่ทำให้การตัดสินใจนั้นปลอดภัยและใช้งานได้ แล้วค่อยลงลึกเมื่อหลักฐานเรียกร้อง.",
+				],
+			},
+			{
+				heading: "การเข้าถึง การนำมาใช้ และการเปลี่ยนระดับองค์กร ตอบคนละคำถาม",
+				paragraphs: [
+					"การแยกสามระดับนี้ช่วยไม่ให้เราคิดว่าการแจกเครื่องมือเท่ากับองค์กรเปลี่ยนแล้ว หรือคิดว่างานที่ยากหนึ่งเรื่องคือหลักฐานว่าต้องทำโครงการใหญ่เสมอไป.",
+				],
+				table: {
+					headers: ["ระดับ", "สิ่งที่เกิดขึ้นจริง", "คำถามถัดไป"],
+					rows: [
+						["การเข้าถึง", "คนมี license เครื่องมือ ชุดคำสั่ง หรือการแนะนำเบื้องต้น.", "เครื่องมือนี้ควรช่วยให้งานอะไรดีขึ้น และอะไรควรอยู่กับมนุษย์?"],
+						["AI Adoption", "คนกลุ่มหนึ่งทำงานหนึ่งเรื่องได้จริง พร้อมเจ้าของ กติกาการตรวจ ทางไปของข้อยกเว้น และวิธีดูผล.", "งานนี้ยังมีประโยชน์ มีเจ้าของ และปลอดภัยเมื่ออยู่ในเงื่อนไขจริงหรือไม่?"],
+						["AI Transformation", "หลายบทบาท หลายงาน อำนาจตัดสินใจ ข้อมูล และกติกาการกำกับต้องเปลี่ยนไปพร้อมกัน.", "อะไรต้องเปลี่ยนข้ามระบบจริง และควรทำตามลำดับใด?"],
+					],
+				},
+			},
+			{
+				heading: "การนำ AI มาใช้จริง เริ่มในงานหนึ่งเรื่อง",
+				paragraphs: [
+					"ทีมไม่ได้ ‘นำ AI มาใช้แล้ว’ เพียงเพราะเข้าร่วม training หรือเปิดบัญชี การนำมาใช้เริ่มเมื่อคนที่ทำงานจริงอธิบายได้ว่าใช้เมื่อใด ไม่ใช้เมื่อใด ใครยังรับผิดชอบผลลัพธ์ อะไรต้องมีคนตรวจ และกรณีที่ไม่เข้ากติกาจะไปที่ไหน.",
+					"เพราะฉะนั้นการวัดจำนวนผู้ใช้จึงยังไม่พอ คนอาจเข้าใช้งานเพราะถูกขอ แล้วเลี่ยงเครื่องมือเงียบ ๆ เมื่อต้องรับผิดชอบต่อคุณภาพ ลูกค้า หรือผลกระทบที่ไม่ชัด การไม่ใช้และวิธีเลี่ยงงานไม่ใช่หลักฐานว่าคนต่อต้านเสมอไป แต่อาจบอกว่าสภาพการทำงานยังออกแบบไม่ครบ.",
+				],
+				bullets: [
+					"งานหนึ่งเรื่องที่มีขอบเขต และมีเจ้าของการตัดสินใจชัด",
+					"กติกาว่าใช้ได้เมื่อใดและไม่ควรใช้เมื่อใด",
+					"การตรวจโดยมนุษย์ที่มีเวลา บริบท และอำนาจพอจะมีความหมาย",
+					"ทางไปของกรณีที่ไม่เข้ากติกา",
+					"วิธีดูคุณค่า คุณภาพ งานแก้ซ้ำ หรือความเสี่ยง ไม่ใช่ดูเพียงจำนวน login",
+				],
+			},
+			{
+				heading: "การเปลี่ยนระดับองค์กร เริ่มเมื่อ workflow เปิดเผยปัญหาของระบบรอบมัน",
+				paragraphs: [
+					"งานหนึ่งเรื่องอาจทำให้เห็นว่าปัญหากว้างกว่านั้น เช่น ทีมหน้าบ้านใช้ผู้ช่วย AI อย่างปลอดภัยไม่ได้เพราะเจ้าของข้อมูลไม่ชัด หรือผลลัพธ์ของเครื่องมือกำลังเปลี่ยนว่าใครอนุมัติอะไร งานกฎหมายเข้ามาตรงไหน ทีมใดเป็นเจ้าของความรู้ และคุณภาพควรหมายถึงอะไรข้ามหลายฝ่าย.",
+					"แต่นั่นยังไม่ใช่หลักฐานอัตโนมัติว่าต้องทำ AI Transformation มันหมายถึงมีคำถามข้ามระบบที่ต้องตรวจ การเปลี่ยนระดับองค์กรจึงเป็นคำอธิบายที่รับผิดชอบเมื่อเงื่อนไขการทำงานหลายส่วนต้องเปลี่ยนพร้อมกันจริง ๆ ไม่ใช่เพราะผู้ขายเครื่องมือต้องการขอบเขตงานที่ใหญ่ขึ้น.",
+				],
+			},
+			{
+				heading: "คนไม่ใช่อุปสรรคที่ต้องทำให้ผ่านไป",
+				paragraphs: [
+					"คนทำงานมักถามคำถามที่แผน rollout ยังตอบไม่ได้: มาตรฐานของงานที่ดีจะเป็นอย่างไรต่อ judgment ของฉันอยู่ตรงไหน และเมื่อเครื่องมือนี้เข้ามา ความรับผิดชอบของฉันเปลี่ยนอย่างไร หากคำตอบยังคลุมเครือ ความกังวลอาจดูเหมือนการต่อต้าน ทั้งที่คนกำลังพยายามปกป้องลูกค้า คุณภาพ และความรับผิดชอบของตัวเอง.",
+					"การนำ AI มาใช้แบบรับผิดชอบไม่ได้สัญญาว่าทุกคนจะไม่รู้สึกไม่แน่ใจ แต่ต้องทำให้บทบาทใหม่จับต้องได้: เครื่องมือนี้มีไว้เพื่ออะไร อะไรยังเป็นของมนุษย์ เมื่อใดที่คนสามารถไม่เห็นด้วยหรือส่งต่อ และจะสร้างความสามารถใหม่โดยไม่ปฏิบัติต่อใครเหมือนถูกแทนที่โดยปริยายได้อย่างไร.",
+				],
+			},
+			{
+				heading: "SE Ocean ช่วยตรงไหน และไม่ช่วยตรงไหน",
+				paragraphs: [
+					"หากโจทย์จริงยังไม่ชัดหรือมีหลายฝ่ายเห็นต่าง Problem First Read ช่วยให้ผู้ถือการตัดสินใจแยกสิ่งที่มองเห็น สมมติฐาน หลักฐานที่ยังขาด และการตัดสินใจถัดไปที่รับผิดชอบได้ งานนี้ไม่อ้างว่าวินิจฉัยทั้งองค์กร หรือขายการเปลี่ยนระดับองค์กรเป็นคำตอบตั้งแต่แรก.",
+					"เมื่อมีงานหนึ่งเรื่องที่พร้อมทดลอง SE Ocean ช่วยออกแบบ operating experiment และเมื่อข้อจำกัดจริงคือความสามารถของคน จึงทำ Applied Adoption Lab โดยใช้บริบทงานจริงของลูกค้า หากมีหลายระบบที่ต้องเปลี่ยนพร้อมกัน เส้นทางคือ System Diagnostic แล้วจึง System Architecture และ Implementation Stewardship เท่าที่หลักฐานรองรับ.",
+					"SE Ocean ไม่ได้ขายหรือ resell เครื่องมือ AI ไม่ได้สร้าง platform ทั้งหมดแทนลูกค้า ไม่ยึดอำนาจตัดสินใจจากผู้นำ และไม่สัญญาว่า workshop ครั้งเดียวจะทำให้ทุกคนยอมรับการเปลี่ยนแปลง ผู้เชี่ยวชาญด้านเทคนิค กฎหมาย ความปลอดภัย ข้อมูล และ HR ยังคงสำคัญในขอบเขตของตน.",
+				],
+			},
+		],
+		faqs: [
+			{
+				question: "การมี AI ใช้ เท่ากับนำ AI มาใช้ในองค์กรแล้วหรือไม่",
+				answer:
+					"ไม่เท่ากัน การเข้าถึงคือการมีเครื่องมือใช้ การนำมาใช้จริงหมายถึงงานหนึ่งเรื่องทำงานได้พร้อมเจ้าของ การตรวจโดยมนุษย์ที่มีความหมาย ทางไปของข้อยกเว้น และวิธีดูว่าเครื่องมือช่วยงานได้จริงหรือไม่.",
+			},
+			{
+				question: "ทุก pilot ของ AI ต้องทำ AI Transformation หรือไม่",
+				answer:
+					"ไม่จำเป็น pilot ที่มีขอบเขตอาจเป็นคำตอบที่รับผิดชอบกว่า การเปลี่ยนระดับองค์กรจึงเหมาะเมื่อหลักฐานชี้ว่าหลายบทบาท อำนาจตัดสินใจ ข้อมูล workflow และกติกาการกำกับต้องเปลี่ยนพร้อมกัน.",
+			},
+			{
+				question: "จะนำ AI มาใช้โดยไม่ทำให้พนักงานรู้สึกถูกแทนที่ได้อย่างไร",
+				answer:
+					"เริ่มจากงานจริงหนึ่งเรื่อง แล้วทำให้บทบาทที่เปลี่ยนไปน่าเชื่อถือ: เครื่องมือมีไว้เพื่ออะไร อะไรยังเป็นของมนุษย์ ใครตรวจ ข้อยกเว้นไปทางไหน และคนจะสร้างความสามารถใหม่อย่างไร อย่าเรียกความกังวลว่าต่อต้านก่อนฟังว่าความเสี่ยงหรือความรับผิดชอบใดยังไม่มีคำตอบ.",
+			},
+		],
+		relatedLinks: [
+			{ href: "/th/technology-adoption", label: "ดูการนำเทคโนโลยีมาใช้โดยไม่ทิ้งมนุษย์" },
+			{ href: "/th/services/problem-first-read", label: "เริ่มจากการตัดสินใจจริงหนึ่งเรื่อง" },
+			{ href: "/th/how-we-work", label: "ดูวิธีอ่านหลักฐานโดยไม่ยึดอำนาจตัดสินใจ" },
+		],
+		sources: [
+			{ href: "https://www.oecd.org/en/publications/the-adoption-of-artificial-intelligence-in-firms_f9ef33c3-en/full-report.html", label: "OECD: The Adoption of Artificial Intelligence in Firms (2025)" },
+			{ href: "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/", label: "NIST AI RMF: Govern, Map, Measure, Manage" },
+			{ href: "https://www.weforum.org/publications/organizational-transformation-in-the-age-of-ai-how-organizations-maximize-ais-potential/", label: "World Economic Forum: Organizational Transformation in the Age of AI (2026)" },
 		],
 	},
 ];

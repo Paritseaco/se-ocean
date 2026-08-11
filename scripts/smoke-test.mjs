@@ -180,6 +180,8 @@ try {
 		["/th/blog/founder-bottleneck", ["เจ้าของธุรกิจต้องตัดสินใจทุกเรื่อง", "Founder bottleneck คืออะไร", "ดูปัญหาที่ SE Ocean ช่วยอ่าน", "มีโจทย์จริงที่อยากเล่า"]],
 		["/blog/before-costly-change", ["Before You Hire, Restructure, or Add Approval", "Ask what the change is expected to relieve", "Start with Problem First Read"]],
 		["/th/blog/before-costly-change-th", ["ก่อนเพิ่มคน ปรับโครงสร้าง หรือเพิ่มขั้นอนุมัติ", "ถามให้ชัดว่า การเปลี่ยนนี้ควรช่วยอะไร", "เริ่มจาก Problem First Read"]],
+		["/blog/ai-adoption-vs-transformation", ["AI Adoption vs AI Transformation: What Actually Changes?", "Access, adoption, and transformation answer different questions", "Read the primary sources"]],
+		["/th/blog/ai-adoption-vs-transformation-th", ["AI Adoption กับ AI Transformation ต่างกันอย่างไร", "การเข้าถึง การนำมาใช้ และการเปลี่ยนระดับองค์กร ตอบคนละคำถาม", "อ่านต่อจากแหล่งข้อมูลต้นทาง"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],
 		["/articles/ai-accountability-undefined.svg", ["<svg", "Accountability still needs a name"]],
 		["/articles/decision-path-before-workflow.svg", ["<svg", "The decision path shows where consequence changes"]],
@@ -271,6 +273,18 @@ try {
 		description: "ก่อนเพิ่มคน ปรับโครงสร้าง หรือเพิ่มขั้นอนุมัติ ควรแยกสิ่งที่การเปลี่ยนจะช่วย สิ่งที่อาจย้ายภาระ และหลักฐานที่ยังขาดให้ชัดก่อน.",
 		canonical: "https://seocean.co.th/th/blog/before-costly-change-th",
 		alternate: { lang: "en", href: "https://seocean.co.th/blog/before-costly-change" },
+	});
+	await expectDiscoveryMetadata("/blog/ai-adoption-vs-transformation", {
+		title: "AI Adoption vs AI Transformation: What Changes?",
+		description: "AI access, adoption, and transformation describe different scopes of change. Learn how to choose a responsible next step without buying a bigger programme than evidence supports.",
+		canonical: "https://seocean.co.th/blog/ai-adoption-vs-transformation",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/blog/ai-adoption-vs-transformation-th" },
+	});
+	await expectDiscoveryMetadata("/th/blog/ai-adoption-vs-transformation-th", {
+		title: "AI Adoption กับ AI Transformation ต่างกันอย่างไร",
+		description: "การมี AI ใช้ การนำ AI มาใช้ในงานจริง และการเปลี่ยนระดับองค์กร เป็นการเปลี่ยนคนละขอบเขต เริ่มจากระดับที่หลักฐานรองรับก่อน ไม่จำเป็นต้องซื้อโครงการใหญ่เกินจำเป็น.",
+		canonical: "https://seocean.co.th/th/blog/ai-adoption-vs-transformation-th",
+		alternate: { lang: "en", href: "https://seocean.co.th/blog/ai-adoption-vs-transformation" },
 	});
 
 	for (const path of [

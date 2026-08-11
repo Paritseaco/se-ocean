@@ -1,6 +1,6 @@
 # SE Ocean Content Briefs 01 — English-First Demand Creation
 
-Status: Brief 01 is published and distributed through the founder's bilingual LinkedIn post. Brief 02 is implemented as a bilingual Insight and awaits review before distribution. Brief 03 remains ready for founder review before publication.
+Status: Brief 01 is published and distributed through the founder's bilingual LinkedIn post. Brief 02 is published as a bilingual Insight and awaits review before distribution. Brief 03 is implemented locally as a bilingual Insight with a research-backed service-boundary reference; it awaits deployment and founder-review distribution.
 
 Parent plan: [Integrated Brand, Marketing and First-Client Playbook](./se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md)
 
@@ -88,7 +88,7 @@ one person's judgment.
 
 ## Brief 02 — Before an expensive organizational change
 
-**Implementation status:** Published as the bilingual Insight pair
+**Implementation status:** Implemented locally as the bilingual Insight pair
 `/blog/before-costly-change` and `/th/blog/before-costly-change-th`.
 Distribution remains founder-review work; publication of a website Insight does
 not require a sales post to follow immediately.
@@ -143,6 +143,12 @@ wrong.
 - **YouTube prompt:** “How to make an organizational change more reversible.”
 
 ## Brief 03 — AI access, adoption, and transformation
+
+**Implementation status:** Published as the bilingual Insight pair
+`/blog/ai-adoption-vs-transformation` and
+`/th/blog/ai-adoption-vs-transformation-th`. The operational distinction and
+offer boundary are governed by
+[AI Adoption and AI Transformation: Service Boundary 2026](./se-ocean-ai-adoption-and-transformation-service-boundary-2026.md).
 
 ### Search and audience
 
