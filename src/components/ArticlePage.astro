@@ -186,12 +186,15 @@ const structuredData = [
 					)}
 
 					<section class="article-cta">
-					<p class="eyebrow-label">{th ? "ก้าวถัดไป" : "Next step"}</p>
-						<h2>{th ? "ถ้าอยากเห็นภาพชัดขึ้น — เริ่มจากเล่าบริบทให้ฟัง" : "Need a clearer view? Start with the real context."}</h2>
+					<p class="eyebrow-label">{th ? "ไปต่อในจังหวะที่เหมาะกับคุณ" : "Continue at the pace your decision needs"}</p>
+						<h2>{th ? "ยังไม่ต้องติดต่อก็ได้ เริ่มจากคำถามที่ใกล้กับสิ่งที่กำลังเกิดขึ้น" : "You do not need to contact us yet. Start with the question closest to what is happening."}</h2>
 						<p>
-							{th ? "เราจะช่วยประเมินว่าควรเริ่มที่จุดไหน และก้าวแรกที่ใช้ได้จริงคืออะไร" : "We assess the right starting point and the first practical move."}
+							{th ? "เมื่อมีการตัดสินใจจริงที่ต้องถืออยู่ คุณจึงค่อยเล่าสถานการณ์เพื่อให้ SE Ocean ประเมินจุดเริ่มที่รับผิดชอบได้" : "When a real decision is live, share the situation and SE Ocean can assess the responsible starting point."}
 						</p>
-						<a href={`${prefix}/apply`} class="btn btn-primary">{th ? "เล่าบริบท" : "Share your context"} →</a>
+						<div class="article-cta__actions">
+							<a href={`${prefix}/problems`} class="btn btn-secondary">{th ? "ดูปัญหาที่ SE Ocean ช่วยอ่าน" : "Explore problem patterns"} →</a>
+							<a href={`${prefix}/apply#contact-choice-title`} class="btn btn-primary">{th ? "มีโจทย์จริงที่อยากเล่า" : "Share a live situation"} →</a>
+						</div>
 					</section>
 
 					<section class="faq-section" aria-labelledby="faq-heading">
@@ -432,9 +435,17 @@ const structuredData = [
 		color: var(--ink-on-dark-soft);
 	}
 
-	.article-cta .btn {
-		margin-top: 0.5rem;
+
+	.article-cta__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: .75rem;
+		margin-top: 1.25rem;
 	}
+
+	.article-cta .btn { margin-top: 0; }
+	.article-cta .btn-secondary { border-color: color-mix(in srgb, var(--paper) 50%, transparent); color: var(--paper); }
+	.article-cta .btn-secondary:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
 
 	.faq-list {
 		display: grid;
