@@ -1,6 +1,6 @@
 # SE Ocean Content Briefs 01 — English-First Demand Creation
 
-Status: Brief 01 is published and distributed through the founder's bilingual LinkedIn post. Brief 02 is published as a bilingual Insight and awaits review before distribution. Brief 03 is implemented locally as a bilingual Insight with a research-backed service-boundary reference; it awaits deployment and founder-review distribution.
+Status: Brief 01 is published and distributed through the founder's bilingual LinkedIn post. Brief 02 is published as a bilingual Insight and awaits founder-review distribution. Brief 03 is published as a bilingual Insight, and its founder LinkedIn post was published on 11 August 2026. Publication does not by itself establish market recognition or demand.
 
 Parent plan: [Integrated Brand, Marketing and First-Client Playbook](./se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md)
 
@@ -21,7 +21,7 @@ calendar. The archive already covers several adjacent questions:
 
 | Existing asset | It already answers | What the next asset must add instead |
 | --- | --- | --- |
-| `founder-bottleneck` (Thai) / `decisions-return-to-leader` (English, pending deployment) | Why work and decisions keep returning to one leader | A later asset may focus on a distinct decision, such as senior-hire or succession risk—not delegation advice again |
+| `founder-bottleneck` (Thai) / `decisions-return-to-leader` (English) | Why work and decisions keep returning to one leader | A later asset may focus on a distinct decision, such as senior-hire or succession risk—not delegation advice again |
 | `before-you-adopt-ai` | Human-centered adoption: work, role, review, and experiment | The comparison between adoption and transformation, including how to choose the scope |
 | `ai-accountability-undefined` | Accountability and human review around an AI workflow | Decision rights and operating-model change only where adoption becomes cross-system |
 | `tools-make-confusion-faster` | Workarounds, exception routes, and technology adoption boundaries | A cross-functional decision that cannot be solved by tool governance alone |

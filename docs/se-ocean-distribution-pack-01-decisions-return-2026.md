@@ -1,6 +1,6 @@
 # SE Ocean Distribution Pack 01 — Decisions Return to One Leader
 
-Status: founder-review draft; publish only after the English Insight is committed and deployed
+Status: English and Thai Insight routes are live. The founder bilingual LinkedIn post has been published; retain this pack as the canonical content and visual record. Capture a canonical LinkedIn activity URL only when it can be verified directly.
 
 Source insight: `https://seocean.co.th/blog/decisions-return-to-leader`
 
