@@ -1,9 +1,9 @@
 # SE Ocean Trust-Led Discovery and Search Plan 2026
 
-Status: active distribution plan; use with the pre-market website baseline
+Status: historical supporting implementation detail; use with the active integrated marketing playbook and the pre-market website baseline.
 Owner: SE Ocean founder/operator
 Effective: 9 August 2026
-Parent strategy: [Market Entry and First-Client System](./se-ocean-market-entry-and-first-client-system-2026.md)
+Parent strategy: [Integrated Brand, Marketing and First-Client Playbook](./se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md). This document remains supporting implementation detail where it does not conflict with the active playbook.
 
 ## 1. Decision
 

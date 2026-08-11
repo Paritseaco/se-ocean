@@ -1,6 +1,6 @@
 # SE Ocean Market Entry and First-Client System 2026
 
-Status: Phase 9 working commercial source of truth
+Status: historical supporting context. For active market choice, demand creation, distribution, and first-client acquisition decisions, use [Integrated Brand, Marketing and First-Client Playbook](./se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md). This document remains useful where it does not conflict with that playbook or the approved service/evidence boundaries.
 Owner: SE Ocean founder/operator
 Effective: 9 August 2026
 Review cadence: weekly during the first 90 days, then every 90 days

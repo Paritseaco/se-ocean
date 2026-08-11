@@ -12,7 +12,7 @@ This roadmap is the single source of truth for the SE Ocean redesign program.
 The programme has moved from architecture into a live operating system. The following hierarchy prevents historical phase documents from overriding current commercial decisions:
 
 1. `docs/se-ocean-positioning-and-service-strategy-2026.md` governs current positioning, public category language, service family, prices, entry/exit rules, authority model, and evidence boundaries.
-2. `docs/se-ocean-market-entry-and-first-client-system-2026.md` governs Phase 9 target-market focus, demand creation, distribution, first-client acquisition, commercial experiments, and learning metrics. Its market hypotheses remain subject to real-client validation and cannot override service or evidence boundaries in source 1.
+2. `docs/se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md` governs Phase 9 target-market focus, demand creation, distribution, first-client acquisition, commercial experiments, and learning metrics. Its market hypotheses remain subject to real-client validation and cannot override service or evidence boundaries in source 1. `docs/se-ocean-market-entry-and-first-client-system-2026.md` remains historical supporting context where it does not conflict.
 3. `docs/se-ocean-information-architecture.md` governs current public navigation, page roles, canonical route intent, and discovery hierarchy.
 4. `docs/se-ocean-program-closeout-2026.md` governs current implementation, launch, verification, and Phase 9 state.
 5. Phase 1–8 architecture documents remain approved historical inputs and governance records. Older product, navigation, and naming tables are superseded wherever they conflict with the current sources above.
@@ -67,7 +67,7 @@ The redesign must reinforce:
 | Phase 6.5 | Design Validation & Readiness Review | Approved for Development Architecture | `docs/se-ocean-design-validation-readiness-review.md` |
 | Phase 7 | Development Architecture | Approved for Phase 8 | `docs/se-ocean-development-architecture.md` |
 | Phase 8 | Implementation | Complete and live | `docs/se-ocean-development-execution-plan.md`; `docs/se-ocean-program-closeout-2026.md` |
-| Phase 9 | Optimization | Active — market entry, provider-neutral monitoring, and learning | `docs/se-ocean-program-closeout-2026.md`; `docs/se-ocean-market-entry-and-first-client-system-2026.md` |
+| Phase 9 | Optimization | Active — market entry, provider-neutral monitoring, and learning | `docs/se-ocean-program-closeout-2026.md`; `docs/se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md` |
 
 Status rules:
 

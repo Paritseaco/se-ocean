@@ -43,13 +43,14 @@ The repeated commercial promise is not “we can solve everything.” It is:
 
 | Priority | Buyer | Moment of attention | Initial geography |
 | --- | --- | --- | --- |
-| 1 | MD, COO, owner, or organizational decision owner | Important decisions return to one person, fixes repeat, or a costly change is approaching | Thailand |
-| 2 | Technology, transformation, operations, or people leader with an accountable sponsor | AI/tool rollout is creating uncertainty, duplicate work, or resistance that should not be blamed on people | Thailand, then Singapore / distributed regional teams |
-| 3 | Trusted specialist, adviser, implementer, or partner | They can see a cross-system problem but should not be asked to solve the organizational definition alone | Thailand and regional referral routes |
+| 1 | MD, COO, owner, or organizational decision owner | Important decisions return to one person, fixes repeat, or a costly change is approaching | Thailand for high-context launch; English-language international inbound and referrals in parallel |
+| 2 | Technology, transformation, operations, or people leader with an accountable sponsor | AI/tool rollout is creating uncertainty, duplicate work, or resistance that should not be blamed on people | Thailand and English-language regional/international markets in parallel |
+| 3 | Trusted specialist, adviser, implementer, or partner | They can see a cross-system problem but should not be asked to solve the organizational definition alone | Thailand and international referral routes |
 
-Australia and the UK remain English inbound/referral markets. They do not need
-their own outbound motion before SE Ocean has a repeatable English content and
-case base.
+Singapore, Australia, the UK, and other English-language markets are active
+inbound/referral markets from the start. They do not need a cold sales motion;
+they need English commercial clarity, founder authority, relevant discovery,
+and a credible route to a fit conversation.
 
 ## 4. Marketing system — no client data required
 
