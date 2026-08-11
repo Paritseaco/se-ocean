@@ -1,6 +1,6 @@
 # SE Ocean Content Briefs 01 — English-First Demand Creation
 
-Status: ready for founder review before publication
+Status: Brief 01 is implemented locally as an English Insight and awaits commit/deployment. Briefs 02–03 are ready for founder review before publication.
 
 Parent plan: [Integrated Brand, Marketing and First-Client Playbook](./se-ocean-integrated-brand-marketing-and-first-client-playbook-2026.md)
 
@@ -14,7 +14,25 @@ Search Console or specialist keyword dataset is connected. Treat the phrases
 below as query hypotheses to validate through Search Console, organic search
 results, and the language that qualified readers use.
 
+## Existing-content guardrail
+
+Do not create a second article merely because the topic appears in the
+calendar. The archive already covers several adjacent questions:
+
+| Existing asset | It already answers | What the next asset must add instead |
+| --- | --- | --- |
+| `founder-bottleneck` (Thai) / `decisions-return-to-leader` (English, pending deployment) | Why work and decisions keep returning to one leader | A later asset may focus on a distinct decision, such as senior-hire or succession risk—not delegation advice again |
+| `before-you-adopt-ai` | Human-centered adoption: work, role, review, and experiment | The comparison between adoption and transformation, including how to choose the scope |
+| `ai-accountability-undefined` | Accountability and human review around an AI workflow | Decision rights and operating-model change only where adoption becomes cross-system |
+| `tools-make-confusion-faster` | Workarounds, exception routes, and technology adoption boundaries | A cross-functional decision that cannot be solved by tool governance alone |
+
+This prevents keyword cannibalization and keeps each insight useful on its own.
+
 ## Brief 01 — Decisions keep returning to one leader
+
+**Implementation status:** English Insight written locally at
+`/blog/decisions-return-to-leader`, paired with the Thai Founder Bottleneck
+article. It must be committed and deployed before distribution begins.
 
 ### Search and audience
 

@@ -176,6 +176,8 @@ try {
 		["/th/blog/tools-make-confusion-faster-th", ["เมื่อเครื่องมือทำให้ความสับสนเดิมเร็วขึ้น", "Synthetic Decision Gate", "ความเร็วไม่เท่ากับการนำไปใช้ที่ดี", "ดู Synthetic System Map"]],
 		["/blog/before-you-adopt-ai", ["Before You Ask People to Adopt AI", "The tool is not the adoption problem", "review boundary"]],
 		["/th/blog/before-ai-into-work", ["ก่อนบังคับให้คนใช้ AI", "ปัญหาไม่ใช่ตัวเครื่องมืออย่างเดียว", "ความรับผิดชอบ"]],
+		["/blog/decisions-return-to-leader", ["Why Important Decisions Keep Returning to One Leader", "Delegating work is not the same as delegating decision safety", "Explore problem patterns", "Share a live situation"]],
+		["/th/blog/founder-bottleneck", ["เจ้าของธุรกิจต้องตัดสินใจทุกเรื่อง", "Founder bottleneck คืออะไร", "ดูปัญหาที่ SE Ocean ช่วยอ่าน", "มีโจทย์จริงที่อยากเล่า"]],
 		["/articles/before-ai-into-work.svg", ["<svg", "Technology earns its place"]],
 		["/articles/ai-accountability-undefined.svg", ["<svg", "Accountability still needs a name"]],
 		["/articles/decision-path-before-workflow.svg", ["<svg", "The decision path shows where consequence changes"]],
@@ -249,6 +251,12 @@ try {
 		description: "งานประจำถูกมอบหมายแล้ว แต่เมื่อเคสไม่ตรงกฎ ข้ามทีม หรือมีความเสี่ยงที่มองเห็น ทุกอย่างจะไหลขึ้นมาหาผู้นำคนเดิม ผู้นำจึงเป็นทั้งกลไกความปลอดภัยและจุดที่ทำให้งานรอ",
 		canonical: "https://seocean.co.th/th/problems/leaders-hold-every-exception",
 		alternate: { lang: "en", href: "https://seocean.co.th/problems/leaders-hold-every-exception" },
+	});
+	await expectDiscoveryMetadata("/blog/decisions-return-to-leader", {
+		title: "Why Decisions Keep Returning to One Leader",
+		description: "When important decisions keep returning to a founder or leader, the problem may be a missing decision path—not a team that cannot be trusted.",
+		canonical: "https://seocean.co.th/blog/decisions-return-to-leader",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/blog/founder-bottleneck" },
 	});
 
 	for (const path of [

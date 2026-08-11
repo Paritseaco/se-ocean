@@ -229,6 +229,11 @@ work, and how acceptance is judged. Where capability is the true constraint,
 training or an Applied Adoption Lab can be separately scoped; it is never
 silently included or automatically required.
 
+The buyer-facing text is maintained in the
+[Problem First Read One-Page Brief](./se-ocean-problem-first-read-one-page-brief-2026.md).
+The equivalent partner-facing boundary is maintained in the
+[Partner Referral Note](./se-ocean-partner-referral-note-2026.md).
+
 ## 7. Channel roles and cadence
 
 | Channel | Role | Cadence | Avoid |
@@ -258,10 +263,10 @@ earned.
    - what a Problem First Read buys, produces, and does not claim.
 2. Derive one English-first LinkedIn post, one Thai contextual adaptation, and
    one focused video from each anchor. Do not create unrelated weekly topics.
-3. Produce a bilingual, shareable one-page PFR brief for internal buying-group
-   alignment.
-4. Normalize the founder profile, email signature, website, and partner note
-   to the same message hierarchy.
+3. Keep the bilingual, shareable [PFR one-page brief](./se-ocean-problem-first-read-one-page-brief-2026.md) current for internal buying-group alignment.
+4. Normalize the founder profile, email signature, website, and
+   [partner note](./se-ocean-partner-referral-note-2026.md) to the same message
+   hierarchy.
 
 ### Days 31–60: build trust density
 
@@ -315,6 +320,8 @@ The first search-led website content backlog is:
 
 The detailed private-learning, permission, proof, and service-change rules are
 in the [Client Learning and Proof System](./se-ocean-client-learning-and-proof-system-2026.md).
+The channel and conversion measurement definitions are in the
+[Marketing Learning Scorecard](./se-ocean-marketing-learning-scorecard-2026.md).
 
 ### Leading measures before a first client
 
