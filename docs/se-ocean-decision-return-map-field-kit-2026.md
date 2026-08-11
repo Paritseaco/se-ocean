@@ -16,6 +16,17 @@ where owners, MDs, COOs, operators, or advisers already meet. If neither route
 is available, do not manufacture a room, request an attendee list, or convert
 this into cold outreach.
 
+### Optional TMA 27 August adaptation — Cost Down, Value Up
+
+Attend as a learner unless the host explicitly invites a contribution. If a
+short question is invited, use only this question—not a mini-presentation:
+
+> ก่อนลดต้นทุน เพิ่มขั้นควบคุม หรือบอกให้ทีมทำงานเร็วขึ้น เรารู้หรือยังว่าต้นทุนที่เห็นกำลังเกิดจากงานเอง หรือเกิดจากการตัดสินใจที่ต้องย้อนกลับมาแก้ซ้ำ?
+
+It connects the public event topic to a decision risk without asserting that
+any attendee has the pattern. Do not introduce the service, price, or a QR in
+response to this question.
+
 ## 1. The outcome to test
 
 After the 12–15 minute interaction, a participant should be able to say in
