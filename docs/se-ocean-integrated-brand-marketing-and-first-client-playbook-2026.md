@@ -313,6 +313,9 @@ The first search-led website content backlog is:
 
 ## 10. Metrics and learning without exploiting clients
 
+The detailed private-learning, permission, proof, and service-change rules are
+in the [Client Learning and Proof System](./se-ocean-client-learning-and-proof-system-2026.md).
+
 ### Leading measures before a first client
 
 - qualified organic impressions for problem-language queries;

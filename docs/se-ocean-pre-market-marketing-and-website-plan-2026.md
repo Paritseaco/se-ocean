@@ -129,7 +129,7 @@ Each asset must contain:
 - [x] Low-pressure Apply path with form, direct email, and follow options.
 - [x] Search metadata, canonicals, hreflang, sitemap, and machine-readable
   surfaces for the primary entry routes.
-- [ ] Add quick in-page links on the Problem First Read page for skimming.
+- [x] Add quick in-page links on the Problem First Read page for skimming.
 - [ ] Create the three planned insight pages: expensive-change decision gate,
   AI adoption versus transformation, and authority without decision rights.
 - [ ] Create one reusable visual system for those assets: decision path,
