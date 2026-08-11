@@ -1,8 +1,11 @@
 # SE Ocean Distribution Pack 03 — AI Adoption and Transformation
 
-Status: founder-review draft; publish only after the paired Insights are live
-and their titles, alternates, source links, and sitemap entries have been
-verified.
+Status: published founder post; paired Insights verified live on 11 August 2026.
+
+Publication record: the post was published from Parit Ritchai’s LinkedIn profile
+after the English and Thai Insight routes returned `200` and the sitemap
+contained the new routes. Capture the canonical LinkedIn activity URL in the
+next weekly review; do not infer it from a feed URL.
 
 Source insights:
 

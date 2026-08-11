@@ -118,10 +118,15 @@ English-speaking markets are active inbound/referral markets from the outset,
 not markets held back until a later phase.
 
 Every core commercial page, Problem First Read brief, founder profile, and
-anchor asset must therefore have a non-literal English version. The initial
-content ratio is **one English-first public asset and one Thai contextual
-adaptation for each anchor**, unless the starting situation is specifically
-Thai-local.
+anchor asset must therefore have a non-literal English version. For founder
+LinkedIn posts intended to travel across both Thai and international networks,
+use the founder-approved bilingual format: a standalone Thai headline, then
+`[English below.]`, then a Thai argument and a complete English argument
+separated by a visible rule. The English must carry the same commercial and
+ethical meaning, but does not need to mirror Thai sentence by sentence. The
+paired English Insight remains the canonical depth destination for
+international readers. For a situation that is specifically Thai-local,
+publish Thai only rather than creating an artificial English version.
 
 ### Priority buyer situations
 
@@ -239,7 +244,7 @@ The equivalent partner-facing boundary is maintained in the
 | Channel | Role | Cadence | Avoid |
 | --- | --- | --- | --- |
 | Website / Google | Private discovery and detailed commercial clarity in Thai and English | One anchor asset monthly; maintain internal links and language parity | Generic consulting keywords or service-catalogue pages |
-| LinkedIn | Founder authority and international discovery | One English-first considered post per anchor asset; Thai contextual adaptation where useful | Daily opinion volume, cold sales DMs, claims beyond evidence |
+| LinkedIn | Founder authority and international discovery | One considered founder post per anchor asset. Where both audiences matter, use the approved Thai headline → `[English below.]` → Thai/English format | Daily opinion volume, cold sales DMs, claims beyond evidence |
 | YouTube | Nuance, emotional safety, and visible reasoning for Thai and international audiences | One focused 5–10 minute explanation per anchor when feasible, with the language chosen for the buyer situation | Broad “thoughts on AI” content disconnected from a buyer decision |
 | Paritsea Journal | Intellectual provenance and deeper protocols | Link outward only when commercial explanation needs source depth | Product lead generation or commercial promises |
 | Executive/peer rooms | Trust, language learning, and permissioned conversations | Join one recurring context before proposing a session | Capturing lists, diagnosing participants, or hard selling |
@@ -261,8 +266,10 @@ earned.
    - decisions returning to the founder;
    - responsibility without authority; and
    - what a Problem First Read buys, produces, and does not claim.
-2. Derive one English-first LinkedIn post, one Thai contextual adaptation, and
-   one focused video from each anchor. Do not create unrelated weekly topics.
+2. Derive one considered bilingual LinkedIn post, using the approved Thai
+   headline → `[English below.]` → Thai/English format when both audiences
+   matter, and one focused video from each anchor. Do not create unrelated
+   weekly topics.
 3. Keep the bilingual, shareable [PFR one-page brief](./se-ocean-problem-first-read-one-page-brief-2026.md) current for internal buying-group alignment.
 4. Normalize the founder profile, email signature, website, and
    [partner note](./se-ocean-partner-referral-note-2026.md) to the same message

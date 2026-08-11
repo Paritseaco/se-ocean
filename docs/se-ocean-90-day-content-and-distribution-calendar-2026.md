@@ -14,16 +14,17 @@ One monthly anchor creates a small, coherent set of expressions:
 
 ```text
 Anchor article or decision note
-  → one English-first founder post + one Thai contextual adaptation
+  → one founder post in the approved Thai headline + `[English below.]` bilingual format when both audiences matter
   → one 5–10 minute YouTube explanation
   → one simple system visual or decision map
   → one relevant internal link on seocean.co.th
 ```
 
 The website retains the commercial explanation. LinkedIn and YouTube make the
-founder's reasoning visible. Paritsea receives the independent intellectual
-protocol only when it genuinely adds source depth; it must not be used as a
-lead-capture route.
+founder’s reasoning visible. A Thai-local situation can remain Thai-only; the
+English Insight is still the depth destination when a cross-border reader needs
+the argument. Paritsea receives the independent intellectual protocol only when
+it genuinely adds source depth; it must not be used as a lead-capture route.
 
 ## Month 1 — Name the decision bottleneck
 
