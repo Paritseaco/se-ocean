@@ -34,9 +34,10 @@ const failedMoves = th
 
 <style>
 	.problem-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
-	.problem-hero__grid { display: grid; min-height: min(68svh, 42rem); grid-template-columns: 1.15fr .85fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6rem); }
+	.problem-hero__grid { display: grid; min-height: min(58svh, 36rem); grid-template-columns: 1.12fr .88fr; gap: clamp(2.5rem, 5vw, 4.75rem); align-items: center; padding-block: clamp(2.75rem, 5vw, 4.75rem); }
 	.problem-hero a:not(.btn) { color: var(--ink-3); font-size: .82rem; text-decoration: none; }
-	.problem-hero h1 { max-width: 13ch; margin-top: .5rem; font-size: clamp(3rem, 6vw, 5.5rem); line-height: .96; letter-spacing: -.04em; }
+	.problem-hero h1 { max-width: 17ch; margin-top: .5rem; font-size: clamp(2.45rem, 3.8vw, 3.9rem); line-height: 1.06; letter-spacing: -.03em; }
+	:global(html[lang="th"]) .problem-hero h1 { font-size: clamp(2.35rem, 3.5vw, 3.6rem); line-height: 1.1; letter-spacing: -.02em; }
 	.problem-hero div > p:not(.eyebrow) { max-width: 45rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
 	.problem-hero div > div { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.8rem; }
 	.problem-hero aside { border-top: 2px solid var(--accent-amber); background: var(--paper-2); padding: clamp(1.3rem, 3vw, 2rem); }
@@ -45,7 +46,7 @@ const failedMoves = th
 	.problem-hero aside small { color: var(--ink-3); line-height: 1.55; }
 	.signals { background: var(--paper-2); }
 	.signals__grid, .interpretation__grid, .offer__grid, .proof-path__grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.signals h2, .interpretation h2, .failed h2, .offer h2, .proof-path h2 { max-width: 22ch; font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.08; }
+	.signals h2, .interpretation h2, .failed h2, .offer h2, .proof-path h2 { max-width: 24ch; font-size: clamp(1.9rem, 2.7vw, 2.85rem); line-height: 1.14; }
 	.signals__grid > div { border-top: 1px solid var(--ink-1); }
 	.signals article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 	.signals span, .failed article > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
@@ -70,7 +71,7 @@ const failedMoves = th
 	.offer { border-block: 1px solid var(--line); background: var(--paper-2); }
 	.offer header > p:last-child { margin-top: 1.2rem; color: var(--ink-2); line-height: 1.8; }
 	.offer aside { border-top: 2px solid var(--accent-indigo-deep); background: var(--paper); padding: clamp(1.3rem, 3vw, 2rem); }
-	.offer aside > strong { display: block; font-family: var(--font-heading); font-size: 2.6rem; font-weight: 400; }
+	.offer aside > strong { display: block; font-family: var(--font-heading); font-size: 1.9rem; font-weight: 400; }
 	.offer aside > p { margin-top: .7rem; color: var(--ink-2); }
 	.offer ul { display: grid; gap: .55rem; margin: 1.2rem 0; padding: 0; list-style: none; }
 	.offer li { color: var(--ink-2); }
@@ -82,5 +83,5 @@ const failedMoves = th
 	.proof-path a span { color: var(--accent-amber-readable); font-size: .7rem; }
 	.proof-path a strong { font-size: 1rem; }
 	@media (max-width: 900px) { .problem-hero__grid, .signals__grid, .interpretation__grid, .failed header, .offer__grid, .proof-path__grid { grid-template-columns: 1fr; } }
-	@media (max-width: 620px) { .problem-hero__grid { min-height: auto; padding-block: 2.5rem 3.5rem; } .problem-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem) !important; } .cause-map ul, .failed > .container > div { grid-template-columns: 1fr; } }
+	@media (max-width: 620px) { .problem-hero__grid { min-height: auto; padding-block: 2.5rem 3.25rem; } .problem-hero h1 { font-size: clamp(2.2rem, 9vw, 2.95rem) !important; line-height: 1.1; } .cause-map ul, .failed > .container > div { grid-template-columns: 1fr; } }
 </style>

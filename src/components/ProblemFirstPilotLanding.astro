@@ -136,8 +136,9 @@ const serviceSchema = {
 <style>
 	.pilot-page { overflow: clip; }
 	.pilot-hero { background: var(--paper); border-bottom: 1px solid var(--line); }
-	.pilot-hero__grid { min-height: min(75svh, 48rem); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .85fr); gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(4rem, 9vw, 7.5rem); }
-	.pilot-hero h1 { max-width: 14ch; margin-top: .5rem; font-size: clamp(2.75rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+	.pilot-hero__grid { min-height: min(62svh, 38rem); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(18rem, .88fr); gap: clamp(2.5rem, 5vw, 4.75rem); align-items: center; padding-block: clamp(3rem, 5vw, 5rem); }
+	.pilot-hero h1 { max-width: 16ch; margin-top: .5rem; font-size: clamp(2.55rem, 4vw, 4.1rem); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+	:global(html[lang="th"]) .pilot-hero h1 { max-width: 15ch; font-size: clamp(2.4rem, 3.55vw, 3.7rem); line-height: 1.1; letter-spacing: -.02em; }
 	.pilot-hero__lede { max-width: 42rem; margin-top: 1.5rem; color: var(--ink-2); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.75; }
 	.pilot-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
 	.pilot-hero__actions > a:not(.btn), .founder a { color: var(--accent-indigo-deep); font-size: .9rem; text-decoration: none; }
@@ -149,7 +150,7 @@ const serviceSchema = {
 	.problem-loop strong { padding: 1.25rem; background: var(--paper-dark); color: #fff; font-family: var(--font-heading); font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 400; line-height: 1.15; }
 	.recognition { background: var(--paper-2); }
 	.recognition__grid, .outcomes__grid, .boundary__grid, .founder__grid, .lead__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.recognition h2, .section-intro h2, .outcomes h2, .boundary h2, .founder h2, .lead h2 { max-width: 22ch; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.08; }
+	.recognition h2, .section-intro h2, .outcomes h2, .boundary h2, .founder h2, .lead h2 { max-width: 24ch; font-size: clamp(1.9rem, 2.8vw, 2.9rem); line-height: 1.14; }
 	.recognition header > p:last-child, .section-intro > p, .boundary p, .founder p, .lead p { margin-top: 1.2rem; color: var(--ink-2); line-height: 1.75; }
 	.recognition ol, .format__steps { margin: 0; padding: 0; border-top: 1px solid var(--ink-1); list-style: none; }
 	.recognition li, .format__steps li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
@@ -195,11 +196,11 @@ const serviceSchema = {
 	.evidence a { display: inline-block; margin-top: 1.5rem; color: var(--accent-indigo-deep); font-size: .87rem; text-decoration: none; }
 	.price { background: var(--paper-dark); color: var(--ink-on-dark-soft); }
 	.price__grid { display: grid; grid-template-columns: 1fr minmax(18rem, .72fr); gap: clamp(3rem, 9vw, 8rem); align-items: center; }
-	.price h2 { color: #fff; font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: .98; }
+	.price h2 { color: #fff; font-size: clamp(2.15rem, 3.2vw, 3.2rem); line-height: 1.06; }
 	.price > div > div > p:last-child { margin-top: 1.3rem; line-height: 1.75; }
 	.price aside { padding: clamp(1.4rem, 3vw, 2.2rem); border-top: 2px solid var(--accent-amber); background: var(--paper-dark-raised); }
 	.price aside > span { color: var(--accent-amber-on-dark); font-size: .72rem; }
-	.price aside > strong { display: block; margin-top: .5rem; color: #fff; font-family: var(--font-heading); font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; line-height: 1; }
+	.price aside > strong { display: block; margin-top: .5rem; color: #fff; font-family: var(--font-heading); font-size: clamp(2rem, 2.8vw, 2.8rem); font-weight: 400; line-height: 1.08; }
 	.price aside > small { display: block; margin-top: .4rem; color: var(--ink-on-dark-mute); }
 	.price aside > p { margin-top: 1rem; }
 	.price ul { display: grid; gap: .55rem; margin: 1.2rem 0; padding: 0; list-style: none; }
@@ -229,5 +230,5 @@ const serviceSchema = {
 	.pilot-success p:last-child { color: var(--ink-2); line-height: 1.7; }
 	.pilot-sticky { display: none; }
 	@media (max-width: 900px) { .pilot-hero__grid, .recognition__grid, .outcomes__grid, .boundary__grid, .founder__grid, .evidence__grid, .price__grid, .lead__grid { grid-template-columns: 1fr; } .format__steps { grid-template-columns: 1fr; } .format__steps li { min-height: auto; border-right: 0; } .founder figure { max-width: 34rem; } }
-	@media (max-width: 620px) { .pilot-hero__grid { min-height: auto; padding-block: 2.7rem 5rem; } .pilot-hero h1 { font-size: clamp(2.4rem, 10.5vw, 3.3rem) !important; line-height: 1.05; } .symptom-map, .symptom-map ul, .form-two { grid-template-columns: 1fr; } .pilot-sticky { position: fixed; right: 1rem; bottom: 1rem; z-index: 15; display: block; padding: .8rem 1rem; background: var(--accent-indigo-deep); box-shadow: 0 8px 25px rgba(0, 0, 0, .2); color: #fff; font-size: .86rem; text-decoration: none; } }
+	@media (max-width: 620px) { .pilot-hero__grid { min-height: auto; padding-block: 2.7rem 4rem; } .pilot-hero h1 { font-size: clamp(2.2rem, 9vw, 2.9rem) !important; line-height: 1.1; } .symptom-map, .symptom-map ul, .form-two { grid-template-columns: 1fr; } .pilot-sticky { position: fixed; right: 1rem; bottom: 1rem; z-index: 15; display: block; padding: .8rem 1rem; background: var(--accent-indigo-deep); box-shadow: 0 8px 25px rgba(0, 0, 0, .2); color: #fff; font-size: .86rem; text-decoration: none; } }
 </style>

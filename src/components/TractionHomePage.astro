@@ -187,8 +187,9 @@ const serviceSchema = {
 
 <style>
 	.traction-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
-	.traction-hero__grid { display: grid; min-height: min(78svh, 48rem); grid-template-columns: minmax(0, 1.08fr) minmax(20rem, .92fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(4rem, 8vw, 7rem); }
-	.traction-hero h1 { max-width: 15ch; font-size: clamp(2.7rem, 5.1vw, 4.8rem); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
+	.traction-hero__grid { display: grid; min-height: min(64svh, 39rem); grid-template-columns: minmax(0, 1.08fr) minmax(19rem, .86fr); gap: clamp(2.5rem, 5vw, 4.75rem); align-items: center; padding-block: clamp(3rem, 5vw, 5rem); }
+	.traction-hero h1 { max-width: 16ch; font-size: clamp(2.55rem, 3.8vw, 3.95rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+	:global(html[lang="th"]) .traction-hero h1 { max-width: 15ch; font-size: clamp(2.45rem, 3.55vw, 3.7rem); line-height: 1.1; letter-spacing: -.025em; }
 	.traction-hero__lede { max-width: 43rem; margin-top: 1.6rem; color: var(--ink-2); font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.75; }
 	.traction-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; margin-top: 2rem; }
 	.text-link, .depth-link, .founder a, .other-problems header a, .final-cta__grid > div:last-child > a:not(.btn), .section-split a { color: var(--accent-indigo-deep); font-weight: 600; text-decoration: none; }
@@ -208,7 +209,7 @@ const serviceSchema = {
 	.decision-return > p { max-width: 31rem; margin: 1.5rem auto 0; color: var(--ink-2); font-size: .86rem; line-height: 1.65; text-align: center; }
 	.recognition { background: var(--paper-2); }
 	.recognition__grid, .causes__grid, .evidence__grid, .other-problems__grid, .founder__grid, .final-cta__grid { display: grid; grid-template-columns: minmax(16rem, .72fr) minmax(0, 1.28fr); gap: clamp(3rem, 9vw, 8rem); align-items: start; }
-	.recognition h2, .causes h2, .evidence h2, .other-problems h2, .founder h2, .final-cta h2, .section-split h2 { max-width: 20ch; font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.08; text-wrap: balance; }
+	.recognition h2, .causes h2, .evidence h2, .other-problems h2, .founder h2, .final-cta h2, .section-split h2 { max-width: 23ch; font-size: clamp(1.9rem, 2.7vw, 2.85rem); line-height: 1.14; text-wrap: balance; }
 	.recognition header > p:last-child, .causes header > p:last-child, .founder div > p, .final-cta div > p { max-width: 40rem; margin-top: 1.3rem; color: var(--ink-2); line-height: 1.8; }
 	.recognition__list { border-top: 1px solid var(--ink-1); }
 	.recognition__list article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
@@ -229,7 +230,7 @@ const serviceSchema = {
 	.offer-contract li strong { font-size: 1.05rem; }
 	.offer-contract li p { margin-top: .35rem; color: var(--ink-2); font-size: .9rem; line-height: 1.65; }
 	.offer-contract__terms { padding: clamp(1.2rem, 3vw, 2rem); }
-	.offer-contract__terms > strong { display: block; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 400; line-height: 1; }
+	.offer-contract__terms > strong { display: block; font-family: var(--font-heading); font-size: clamp(1.7rem, 2.25vw, 2.25rem); font-weight: 400; line-height: 1.08; }
 	.offer-contract__terms dl { margin: 1.5rem 0; border-top: 1px solid var(--line); }
 	.offer-contract__terms dl div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
 	.offer-contract__terms dt { color: var(--ink-3); font-size: .68rem; }
@@ -289,7 +290,7 @@ const serviceSchema = {
 	}
 	@media (max-width: 620px) {
 		.traction-hero__grid { padding-block: 3rem 4rem; }
-		.traction-hero h1 { font-size: clamp(2.45rem, 10.5vw, 3.35rem) !important; line-height: 1.04; }
+		.traction-hero h1 { font-size: clamp(2.3rem, 9.5vw, 3rem) !important; line-height: 1.08; }
 		.decision-return__teams { grid-template-columns: 1fr; }
 		.decision-return__lines { height: 4rem; }
 		.depth-path, .evidence-case dl { grid-template-columns: 1fr; }
