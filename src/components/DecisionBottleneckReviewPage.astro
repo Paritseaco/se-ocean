@@ -8,6 +8,7 @@ const th = lang === "th";
 const prefix = th ? "/th" : "";
 const startPath = experimentPath("start", lang);
 const problemPath = experimentPath("problem", lang);
+const price = commercialExperiment.price[lang];
 const serviceSchema = {
 	"@context": "https://schema.org",
 	"@type": "Service",
@@ -17,8 +18,8 @@ const serviceSchema = {
 	audience: { "@type": "Audience", audienceType: th ? "เจ้าของธุรกิจและผู้นำฝ่ายปฏิบัติการ" : "Founders and operating leaders" },
 	offers: {
 		"@type": "Offer",
-		price: String(commercialExperiment.price.amount),
-		priceCurrency: commercialExperiment.price.currency,
+		price: String(price.amount),
+		priceCurrency: price.currency,
 		availability: "https://schema.org/LimitedAvailability",
 		url: `https://seocean.co.th${experimentPath("offer", lang)}`,
 	},
@@ -49,7 +50,7 @@ const steps = th
 	<section class="review-hero" data-track-offer-view>
 		<div class="container review-hero__grid">
 			<div><a href={problemPath}>← {th ? "กลับไปดูรูปแบบปัญหา" : "Back to the problem pattern"}</a><p class="eyebrow">{commercialExperiment.experimentLabel[lang]}</p><h1>{commercialExperiment.offerName[lang]}</h1><p>{commercialExperiment.proposition[lang]}</p><div class="hero-actions"><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="review-start">{th ? "เริ่มทบทวนหนึ่งเรื่อง" : "Start one review"} →</a><a href="#scope">{th ? "ดูขอบเขต" : "See the scope"} ↓</a></div></div>
-			<aside data-track-pricing><span>{th ? "ราคาทดลองสำหรับลูกค้ากลุ่มแรก" : "Founding Client / Pilot Price"}</span><strong>{commercialExperiment.price.label[lang]}</strong><p>{commercialExperiment.duration[lang]}</p><small>{commercialExperiment.price.note[lang]}</small></aside>
+			<aside data-track-pricing><span>{th ? "ราคาทดลองสำหรับลูกค้ากลุ่มแรก" : "Founding Client / Pilot Price"}</span><strong>{price.label}</strong><p>{commercialExperiment.duration[lang]}</p><small>{price.note}</small></aside>
 		</div>
 	</section>
 
@@ -80,7 +81,7 @@ const steps = th
 			<div class="contract-grid">
 				<article><span>01</span><h3>{th ? "ข้อมูลที่ต้องใช้" : "Inputs required"}</h3><ul>{(th ? ["คำอธิบายปัญหา 1–3 ย่อหน้า", "สิ่งที่เคยลอง", "ตัวอย่างการตัดสินใจหรือข้อยกเว้น 1–3 ครั้ง", "เอกสารที่เกี่ยวข้องไม่เกิน 3 ชิ้น หากมี"] : ["A 1–3 paragraph description", "What you have already tried", "One to three examples of the recurring decision or exception", "Up to three relevant artifacts, if available"]).map((item) => <li>{item}</li>)}</ul></article>
 				<article><span>02</span><h3>{th ? "ระยะเวลา" : "Duration"}</h3><p>{commercialExperiment.duration[lang]}</p><p>{th ? "นัดติดตามสั้น ๆ เฉพาะเมื่อบันทึกต้องการคำอธิบายเพิ่ม" : "A short follow-up is included only when the note needs clarification."}</p></article>
-				<article data-track-pricing><span>03</span><h3>{th ? "ราคา" : "Price"}</h3><strong>{commercialExperiment.price.label[lang]}</strong><p>{commercialExperiment.price.note[lang]}</p></article>
+				<article data-track-pricing><span>03</span><h3>{th ? "ราคา" : "Price"}</h3><strong>{price.label}</strong><p>{price.note}</p></article>
 				<article><span>04</span><h3>{th ? "จุดหยุด" : "Stopping point"}</h3><p>{th ? "หยุดเมื่อคุณเห็นเส้นทางปัจจุบัน จุดพึ่งพาที่ควรตรวจ และสิ่งที่ควรทดลองเปลี่ยน 2–3 ข้อ พร้อมรู้ว่างานนี้ยังสรุปอะไรไม่ได้" : "Stop when you can see the current flow, the dependency worth examining, and two or three changes worth testing—plus what the review cannot conclude."}</p></article>
 			</div>
 	</section>
@@ -96,7 +97,7 @@ const steps = th
 	.review-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
 	.review-hero__grid { display: grid; min-height: min(64svh, 40rem); grid-template-columns: 1.15fr .85fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6rem); }
 	.review-hero a:not(.btn) { color: var(--ink-3); font-size: .82rem; text-decoration: none; }
-	.review-hero h1 { max-width: 14ch; margin-top: .6rem; font-size: clamp(3rem, 6vw, 5.5rem); line-height: .96; letter-spacing: -.04em; }
+	.review-hero h1 { max-width: 16ch; margin-top: .6rem; font-size: clamp(2.6rem, 4.8vw, 4.6rem); line-height: 1; letter-spacing: -.035em; }
 	.review-hero div > p:not(.eyebrow) { max-width: 46rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
 	.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.8rem; }
 	.review-hero aside { border-top: 2px solid var(--accent-amber); background: var(--paper-2); padding: clamp(1.2rem, 3vw, 2rem); }

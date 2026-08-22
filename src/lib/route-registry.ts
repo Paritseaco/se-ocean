@@ -45,6 +45,17 @@ export const CANONICAL_ROUTES = [
 		robots: "index",
 	},
 	{
+		id: "problem-first-pilot",
+		path: "/problem-first-review",
+		thPath: "/th/problem-first-review",
+		title: "Problem First Review — SE Ocean",
+		description: "A 90-minute paid pilot for one recurring organizational problem, with a written direction for what to examine, test, change, or leave alone next.",
+		priority: .97,
+		changefreq: monthly,
+		sitemap: true,
+		robots: "index",
+	},
+	{
 		id: "problem-decision-bottleneck",
 		path: "/problems/decision-bottleneck",
 		thPath: "/th/problems/decision-bottleneck",

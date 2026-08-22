@@ -107,6 +107,13 @@ const rules: ContextRule[] = [
 		description: (_path, lang) => t(lang, "How a live problem becomes bounded work and where the work stops.", "วิธีเปลี่ยนปัญหาจริงให้เป็นงานที่มีขอบเขต และงานหยุดตรงไหน"),
 	},
 	{
+		test: (path) => path === "/problem-first-review",
+		area: { en: "Start work with SE Ocean", th: "เริ่มงานกับ SE Ocean" },
+		areaPath: "/services/problem-first-read",
+		role: (_path, lang) => t(lang, "Paid pilot", "งานนำร่องแบบมีขอบเขต"),
+		description: (_path, lang) => t(lang, "A 90-minute review of one recurring organizational problem, with written direction afterward.", "ทบทวนปัญหาองค์กรที่เกิดซ้ำหนึ่งเรื่อง 90 นาที พร้อมบันทึกแนวทางหลังจบงาน"),
+	},
+	{
 		test: (path) => path === "/start",
 		area: { en: "Start work with SE Ocean", th: "เริ่มงานกับ SE Ocean" },
 		areaPath: "/services/decision-bottleneck-review",

@@ -16,6 +16,7 @@ const featuredCase = caseStudies.find((entry) => entry.id === commercialExperime
 const offerPath = experimentPath("offer", lang);
 const problemPath = experimentPath("problem", lang);
 const startPath = experimentPath("start", lang);
+const price = commercialExperiment.price[lang];
 const symptoms = th
 	? [
 		"พอคุณไม่อยู่ งานบางเรื่องก็หยุด",
@@ -67,8 +68,8 @@ const serviceSchema = {
 	provider: { "@id": "https://seocean.co.th/#organization" },
 	offers: {
 		"@type": "Offer",
-		price: String(commercialExperiment.price.amount),
-		priceCurrency: commercialExperiment.price.currency,
+		price: String(price.amount),
+		priceCurrency: price.currency,
 		url: `https://seocean.co.th${offerPath}`,
 	},
 };
@@ -90,7 +91,7 @@ const serviceSchema = {
 					<a class="btn btn-primary btn-lg" href={offerPath} data-track-cta="hero-offer">{commercialExperiment.primaryCta[lang]} →</a>
 					<a class="text-link" href="#how-it-works">{th ? "ดูว่างานนี้ทำอย่างไร" : "See how the review works"} ↓</a>
 				</div>
-				<p class="hero-price"><strong>{commercialExperiment.price.label[lang]}</strong><span>{th ? "งานหนึ่งเรื่อง · ไม่มีข้อผูกมัดให้จ้างต่อ" : "One problem · no commitment to continue"}</span></p>
+				<p class="hero-price"><strong>{price.label}</strong><span>{th ? "งานหนึ่งเรื่อง · ไม่มีข้อผูกมัดให้จ้างต่อ" : "One problem · no commitment to continue"}</span></p>
 			</div>
 			<div class="decision-return" role="img" aria-label={th ? "แผนภาพข้อยกเว้นจากสามทีมย้อนกลับมาที่ผู้นำ" : "Diagram showing exceptions from three teams returning to one leader"}>
 				<div class="decision-return__teams"><span>{th ? "ฝ่ายขาย" : "Sales"}</span><span>{th ? "ฝ่ายปฏิบัติการ" : "Operations"}</span><span>{th ? "ฝ่ายการเงิน" : "Finance"}</span></div>
@@ -128,7 +129,7 @@ const serviceSchema = {
 				</div>
 				<aside class="offer-contract__terms" data-track-pricing>
 					<p class="eyebrow">{th ? "ราคาทดลองสำหรับลูกค้ากลุ่มแรก" : "Founding Client / Pilot Price"}</p>
-					<strong>{commercialExperiment.price.label[lang]}</strong>
+					<strong>{price.label}</strong>
 					<dl><div><dt>{th ? "เวลา" : "Time"}</dt><dd>{commercialExperiment.duration[lang]}</dd></div><div><dt>{th ? "สิ่งที่ได้รับ" : "You receive"}</dt><dd>{th ? "แผนภาพ + สิ่งที่ควรทดลอง 2–3 ข้อ + บันทึกแนวทาง" : "Flow map + 2–3 tests + concise action note"}</dd></div><div><dt>{th ? "จุดหยุด" : "Stopping point"}</dt><dd>{th ? "จบเมื่อคุณมีแนวทางที่รับผิดชอบสำหรับปัญหาหนึ่งเรื่อง" : "Stop when you have a responsible next move for one problem"}</dd></div></dl>
 					<a class="btn btn-primary" href={startPath} data-track-cta="offer-start">{th ? "เริ่มจากคอขวดหนึ่งเรื่อง" : "Start with one bottleneck"} →</a>
 				</aside>
@@ -187,7 +188,7 @@ const serviceSchema = {
 <style>
 	.traction-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
 	.traction-hero__grid { display: grid; min-height: min(78svh, 48rem); grid-template-columns: minmax(0, 1.08fr) minmax(20rem, .92fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: clamp(4rem, 8vw, 7rem); }
-	.traction-hero h1 { max-width: 13ch; font-size: clamp(3rem, 6.8vw, 6.2rem); line-height: .94; letter-spacing: -.045em; text-wrap: balance; }
+	.traction-hero h1 { max-width: 15ch; font-size: clamp(2.7rem, 5.1vw, 4.8rem); line-height: 1; letter-spacing: -.04em; text-wrap: balance; }
 	.traction-hero__lede { max-width: 43rem; margin-top: 1.6rem; color: var(--ink-2); font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.75; }
 	.traction-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.25rem; align-items: center; margin-top: 2rem; }
 	.text-link, .depth-link, .founder a, .other-problems header a, .final-cta__grid > div:last-child > a:not(.btn), .section-split a { color: var(--accent-indigo-deep); font-weight: 600; text-decoration: none; }
@@ -288,7 +289,7 @@ const serviceSchema = {
 	}
 	@media (max-width: 620px) {
 		.traction-hero__grid { padding-block: 3rem 4rem; }
-		.traction-hero h1 { font-size: clamp(2.8rem, 14vw, 4.2rem) !important; }
+		.traction-hero h1 { font-size: clamp(2.45rem, 10.5vw, 3.35rem) !important; line-height: 1.04; }
 		.decision-return__teams { grid-template-columns: 1fr; }
 		.decision-return__lines { height: 4rem; }
 		.depth-path, .evidence-case dl { grid-template-columns: 1fr; }

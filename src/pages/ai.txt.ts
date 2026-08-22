@@ -64,7 +64,7 @@ ${concepts}
 ${workFormats}
 
 [Access and pricing]
-- The current commercial experiment is ${commercialExperiment.offerName.en} at a ${commercialExperiment.price.label.en} pilot fee for one recurring decision, approval, exception, workflow, or leader-dependency problem.
+- The current commercial experiment is ${commercialExperiment.offerName.en} at a ${commercialExperiment.price.en.label} pilot fee for one recurring decision, approval, exception, workflow, or leader-dependency problem.
 - The review ends with a current-flow map, plausible dependency sources, two or three practical changes worth testing, and a concise action note. It is not a company-wide diagnosis or guaranteed solution.
 - A buyer whose problem does not fit this pattern may bring one messy problem without choosing a service first, then go only as deep as the evidence requires.
 - Problem First Read is a paid standalone first step, not a full diagnosis or root-cause claim.

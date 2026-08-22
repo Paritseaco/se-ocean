@@ -15,16 +15,22 @@ const experimentId = commercialExperiment.id;
 			"assessment_completed", "first_read_started", "apply_started", "inquiry_submitted",
 			"roundtable_interest", "adoption_offer_interest", "partner_referral_opened",
 			"entry_offer_view", "entry_offer_cta_click", "problem_page_view", "case_view",
-			"pricing_view", "contact_start", "contact_submit",
+			"pricing_view", "contact_start", "contact_submit", "landing_page_view",
+			"primary_cta_click", "lead_form_start", "lead_form_submit",
 		]);
 		const language = document.documentElement.lang === "th" ? "th" : "en";
 		const publicPath = location.pathname;
+		const activeExperimentId = /^\/(th\/)?problem-first-review$/.test(publicPath)
+			? "problem_first_pilot_v1"
+			: experimentId;
 		const parameters = new URLSearchParams(location.search);
 		const campaign = {
 			utm_source: parameters.get("utm_source") || sessionStorage.getItem("se_ocean_utm_source") || undefined,
+			utm_medium: parameters.get("utm_medium") || sessionStorage.getItem("se_ocean_utm_medium") || undefined,
 			utm_campaign: parameters.get("utm_campaign") || sessionStorage.getItem("se_ocean_utm_campaign") || undefined,
 		};
 		if (parameters.get("utm_source")) sessionStorage.setItem("se_ocean_utm_source", parameters.get("utm_source"));
+		if (parameters.get("utm_medium")) sessionStorage.setItem("se_ocean_utm_medium", parameters.get("utm_medium"));
 		if (parameters.get("utm_campaign")) sessionStorage.setItem("se_ocean_utm_campaign", parameters.get("utm_campaign"));
 		let referringPage;
 		try {
@@ -38,12 +44,13 @@ const experimentId = commercialExperiment.id;
 			const key = `${event}:${extra.location || extra.cta || "page"}`;
 			if (emitted.has(key)) return;
 			emitted.add(key);
-			layer.push({ event, path: publicPath, language, referring_page: referringPage, experiment_id: experimentId, ...campaign, ...extra });
+			layer.push({ event, path: publicPath, language, referring_page: referringPage, experiment_id: activeExperimentId, ...campaign, ...extra });
 		};
 		emit("page_viewed");
 		if (/^\/(th\/)?services\//.test(publicPath)) emit("service_path_viewed", { service: publicPath.split("/").filter(Boolean).at(-1) });
 		if (/^\/(th\/)?problems\//.test(publicPath)) emit("problem_path_opened", { service: "problem-language" });
 		if (/^\/(th\/)?services\/decision-bottleneck-review$/.test(publicPath)) emit("entry_offer_view");
+		if (/^\/(th\/)?problem-first-review$/.test(publicPath)) emit("landing_page_view", { landing: "problem_first_pilot_v1" });
 		if (/^\/(th\/)?problems\//.test(publicPath)) emit("problem_page_view");
 		if (/^\/(th\/)?case-studies\//.test(publicPath)) emit("case_view", { case: publicPath.split("/").filter(Boolean).at(-1) });
 		if (/^\/(th\/)?decision-risk-self-assessment$/.test(publicPath)) emit("assessment_started");
@@ -68,6 +75,7 @@ const experimentId = commercialExperiment.id;
 			if (link.dataset.trackCta || /^\/(th\/)?(start|services\/decision-bottleneck-review)$/.test(path)) {
 				emit("entry_offer_cta_click", { cta: link.dataset.trackCta || path });
 			}
+			if (link.dataset.trackPilotCta) emit("primary_cta_click", { cta: link.dataset.trackPilotCta });
 			if (/^\/(th\/)?services\/problem-first-read$/.test(path)) emit("first_read_started");
 			else if (/^\/(th\/)?apply$/.test(path)) emit("apply_started");
 			else if (/^\/(th\/)?decision-roundtable$/.test(path)) emit("roundtable_interest");
@@ -76,6 +84,8 @@ const experimentId = commercialExperiment.id;
 		});
 		const contactForm = document.getElementById("inquiry-form");
 		contactForm?.addEventListener("focusin", () => emit("contact_start"), { once: true });
+		const pilotForm = document.getElementById("problem-first-pilot-form");
+		pilotForm?.addEventListener("focusin", () => emit("lead_form_start"), { once: true });
 		document.addEventListener("submit", (event) => {
 			const form = event.target;
 			if (!(form instanceof HTMLFormElement)) return;
@@ -85,5 +95,6 @@ const experimentId = commercialExperiment.id;
 			}
 		});
 		document.addEventListener("se-ocean:contact-submit", () => emit("contact_submit"));
+		document.addEventListener("se-ocean:lead-submit", () => emit("lead_form_submit"));
 	})();
 </script>

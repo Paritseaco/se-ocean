@@ -1,0 +1,233 @@
+---
+import { Image } from "astro:assets";
+import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
+import Base from "../layouts/Base.astro";
+import { problemFirstPilot, type ProblemFirstPilotLanguage } from "../data/problem-first-pilot";
+
+interface Props {
+	lang?: ProblemFirstPilotLanguage;
+	caseStudies?: any[];
+}
+
+const { lang = "en", caseStudies = [] } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const price = problemFirstPilot.price[lang];
+const featuredCase = caseStudies.find((entry) => entry.id === "trust-under-constraints") || caseStudies[0];
+const recognition = th
+	? ["เปลี่ยนขั้นตอนแล้ว แต่ปัญหาเดิมกลับมา", "แต่ละฝ่ายอธิบายปัญหาเดียวกันคนละแบบ", "เปลี่ยนคน เครื่องมือ หรือนโยบายแล้ว ความฝืดยังอยู่", "แก้จุดหนึ่งแล้ว ปัญหาเหมือนย้ายไปอีกจุด", "กำลังจะเปลี่ยนเรื่องสำคัญ แต่ยังไม่มั่นใจว่าแก้ถูกจุด"]
+	: ["You changed the process, but the issue returned.", "Different teams give completely different explanations.", "You replaced a person, tool, or policy, but the friction remained.", "Fixing one issue seems to move the problem somewhere else.", "You are about to make a consequential change but are not confident you are solving the right problem."];
+const symptomMap: Array<[string, string[]]> = th
+	? [["การตัดสินใจช้า", ["อำนาจตัดสินใจไม่ชัด", "ข้อมูลไม่พอ", "แรงจูงใจขัดกัน", "กติกาความเสี่ยง"]], ["ผลงานไม่เป็นไปตามที่หวัง", ["ความรับผิดชอบไม่ตรงกัน", "ต้องพึ่งพาหลายฝ่าย", "เงื่อนไขการทำงานเป็นไปไม่ได้", "การตัดสินใจล่าช้า"]]]
+	: [["Slow decisions", ["Unclear authority", "Missing information", "Conflicting incentives", "Risk rules"]], ["Poor performance", ["Responsibility mismatch", "Dependencies", "Impossible operating conditions", "Decision delay"]]];
+const faqs = th
+	? [
+		["ต้องรู้ต้นตอของปัญหาก่อนหรือไม่", "ไม่จำเป็น นั่นคือเหตุผลที่มีงานนี้ เราจะเริ่มจากสิ่งที่เกิดขึ้นจริงและสิ่งที่เคยลอง ไม่ใช่จากการเดาสาเหตุให้เสร็จก่อน"],
+		["รับประกันว่าแก้ปัญหาได้ไหม", "ไม่ได้ งานนี้มีไว้เพื่อทำให้ปัญหาชัดขึ้นและเลือกก้าวถัดไปที่รับผิดชอบ ไม่รับปากผลลัพธ์ที่หลักฐานยังไม่รองรับ"],
+		["ถ้าปัญหาใหญ่กว่าที่คิดล่ะ", "เราจะอธิบายสิ่งที่หลักฐานชี้ งานที่ลึกขึ้นต้องกำหนดขอบเขตและตัดสินใจใหม่เสมอ ไม่เกิดขึ้นโดยอัตโนมัติ"],
+		["เหมาะเฉพาะบริษัทใหญ่หรือไม่", "ไม่จำเป็น เหมาะเมื่อความซับซ้อนของงานเริ่มมีผลต่อการตัดสินใจ และการเปลี่ยนผิดจุดมีต้นทุนที่มีนัยสำคัญ"],
+		["มีผู้นำมากกว่าหนึ่งคนเข้าร่วมได้ไหม", "ได้ หากคนเหล่านั้นช่วยให้เห็นข้อเท็จจริงหรือจุดตัดสินใจเดียวกันชัดขึ้น เราจะตกลงจำนวนผู้เข้าร่วมที่เหมาะกับปัญหาก่อนนัด"],
+	]
+	: [
+		["Do I need to know the root cause already?", "No. That is part of why this engagement exists. We begin with what is happening and what has already been tried—not a finished diagnosis."],
+		["Can you guarantee the problem will be solved?", "No. The review improves problem definition and helps determine the most responsible next move. It does not promise an outcome the evidence cannot support."],
+		["What if the issue turns out to be much bigger?", "We will explain what the evidence suggests. Any deeper work would be separately scoped and decided; it is never automatic."],
+		["Is this only for large companies?", "No. It is useful when organizational complexity has become consequential enough that changing the wrong thing carries meaningful cost."],
+		["Can more than one leader attend?", "Yes, when those people help establish the facts around one shared problem. We will agree an appropriate attendance level before scheduling."],
+	];
+const serviceSchema = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: problemFirstPilot.name[lang],
+	description: problemFirstPilot.subheadline[lang],
+	provider: { "@id": "https://seocean.co.th/#organization" },
+	offers: { "@type": "Offer", price: String(price.amount), priceCurrency: price.currency, url: `https://seocean.co.th${problemFirstPilot.paths.landing[lang]}` },
+};
+---
+
+<Base lang={lang} title={`${problemFirstPilot.name[lang]} — SE Ocean`} description={problemFirstPilot.subheadline[lang]} structuredData={serviceSchema}>
+	<div class="pilot-page" data-problem-first-pilot data-track-offer-view>
+		<section class="pilot-hero">
+			<div class="container pilot-hero__grid">
+				<div>
+					<p class="eyebrow">{th ? "งานนำร่องแบบมีขอบเขต" : "A bounded pilot engagement"}</p>
+					<h1>{problemFirstPilot.headline[lang]}</h1>
+					<p class="pilot-hero__lede">{problemFirstPilot.subheadline[lang]}</p>
+					<div class="pilot-hero__actions"><a class="btn btn-primary btn-lg" href="#bring-a-problem" data-track-pilot-cta="hero">{problemFirstPilot.primaryCta[lang]} →</a><a href="#what-happens">{th ? "ดูว่ามีอะไรเกิดขึ้นบ้าง" : "See what happens"} ↓</a></div>
+					<p class="pilot-hero__meta"><strong>{problemFirstPilot.format[lang]}</strong><span>{th ? `นำร่อง: ${price.label} · ประมาณ USD 450` : `Pilot: ${price.label}`}</span></p>
+				</div>
+				<aside class="problem-loop" aria-label={th ? "แผนภาพปัญหาที่กลับมา" : "Diagram of a recurring problem loop"}>
+					<span>{th ? "แก้ตามอาการ" : "Fix the symptom"}</span><i aria-hidden="true">↓</i><span>{th ? "ปัญหากลับมา" : "The problem returns"}</span><i aria-hidden="true">↓</i><strong>{th ? "ต้องหาว่าจุดไหนกำลังสร้างมัน" : "Find what may be producing it"}</strong>
+				</aside>
+			</div>
+		</section>
+
+		<section class="recognition section">
+			<div class="container recognition__grid"><header><p class="eyebrow">{th ? "งานนี้อาจมีประโยชน์เมื่อ" : "This may be useful when"}</p><h2>{th ? "คุณแก้ไปแล้ว แต่เรื่องเดิมยังกลับมาในรูปแบบใหม่" : "You have already tried to fix it, but the same problem keeps returning."}</h2><p>{th ? "คุณไม่ต้องรู้ชื่อปัญหาทางเทคนิค เพียงรู้ว่าการเปลี่ยนครั้งต่อไปมีต้นทุน และไม่อยากแก้ผิดจุดอีก" : "You do not need a technical diagnosis. You only need to know that the next change has a cost—and you do not want to change the wrong thing again."}</p></header><ol>{recognition.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol></div>
+		</section>
+
+		<section class="symptoms section">
+			<div class="container"><header class="section-intro"><p class="eyebrow">{th ? "ทำไมปัญหาจึงกลับมา" : "Why problems return"}</p><h2>{th ? "อาการที่เห็น อาจเริ่มต้นจากที่อื่น" : "A visible symptom can originate somewhere else."}</h2><p>{th ? "นี่ไม่ใช่รายการสาเหตุสำเร็จรูป แต่เป็นเหตุผลที่คำอธิบายแรกไม่ควรถูกถือว่าเป็นคำตอบสุดท้ายโดยอัตโนมัติ" : "These are not ready-made diagnoses. They show why the first explanation is not automatically the right one."}</p></header><div class="symptom-map">{symptomMap.map(([symptom, causes]) => <article><h3>{symptom}</h3><i aria-hidden="true"></i><ul>{causes.map((cause) => <li>{cause}</li>)}</ul></article>)}</div></div>
+		</section>
+
+		<section id="what-happens" class="format section">
+			<div class="container"><header class="section-intro"><p class="eyebrow">{th ? "มีอะไรเกิดขึ้นบ้าง" : "What happens"}</p><h2>{th ? "หนึ่งปัญหา สามช่วง และข้อสรุปที่ใช้ตัดสินใจต่อได้" : "One problem, three stages, and a direction you can use."}</h2></header><ol class="format__steps"><li><span>01</span><div><h3>{th ? "ก่อนเริ่ม" : "Before"}</h3><p>{th ? "คุณส่งบริบทสั้น ๆ ว่าอะไรเกิดขึ้น เหตุใดจึงสำคัญ และเคยลองอะไรมา ปาริศอ่านก่อนนัด" : "You send short context: what is happening, why it matters, and what has already been tried. Parit reads it before the session."}</p></div></li><li><span>02</span><div><h3>{th ? "คุย 90 นาที" : "90-minute session"}</h3><p>{th ? "ตั้งสิ่งที่รู้ให้ชัด แยกข้อเท็จจริงออกจากคำอธิบาย ดูความสัมพันธ์ที่เกี่ยวข้อง และทดสอบสมมติฐานที่อาจพาองค์กรไปผิดทาง" : "Establish what is known, separate observations from interpretations, map important relationships, and test assumptions that may be misdirecting the organization."}</p></div></li><li><span>03</span><div><h3>{th ? "หลังจบงาน" : "After"}</h3><p>{th ? "คุณได้รับบันทึกแนวทางที่บอกสิ่งที่ดูเหมือนกำลังเกิดขึ้น สิ่งที่ยังไม่รู้ จุดที่ควรตรวจต่อ และสิ่งที่ยังไม่ควรรีบเปลี่ยน" : "You receive a written direction: what appears to be happening, what is still unknown, what is worth examining next, and what not to change prematurely."}</p></div></li></ol></div>
+		</section>
+
+		<section class="outcomes section">
+			<div class="container outcomes__grid"><header><p class="eyebrow">{th ? "สิ่งที่คุณจะถือกลับไป" : "What you leave with"}</p><h2>{th ? "ไม่ใช่คำตอบใหญ่เกินหลักฐาน แต่เป็นทางที่ชัดกว่าในการเดินต่อ" : "Not a bigger answer than the evidence supports—a clearer way to move."}</h2></header><div>{problemFirstPilot.outputs[lang].map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div></div>
+		</section>
+
+		<section class="boundary section">
+			<div class="container boundary__grid"><div><p class="eyebrow">{th ? "สิ่งที่งานนี้ไม่ใช่" : "What this is not"}</p><h2>{th ? "งานนี้มีขอบเขต เพื่อให้เริ่มได้อย่างซื่อสัตย์" : "It is bounded so you can begin honestly."}</h2><p>{th ? "หากหลักฐานไม่รองรับงานที่ลึกกว่า SE Ocean จะไม่แนะนำให้ลงลึกต่อ" : "If the evidence does not justify deeper work, SE Ocean will not recommend deeper work."}</p></div><ul>{problemFirstPilot.notIncluded[lang].map((item) => <li>{item}</li>)}</ul></div>
+		</section>
+
+		<section class="founder section">
+			<div class="container founder__grid"><figure><Image src={founderPortrait} alt={th ? "ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean" : "Parit Ritchai, founder of SE Ocean"} widths={[480, 720, 960]} sizes="(max-width: 800px) 100vw, 38vw" loading="lazy" /><figcaption>Parit Ritchai · {th ? "ผู้ก่อตั้งและผู้รับผิดชอบคุณภาพงาน" : "Founder and accountable practice lead"}</figcaption></figure><div><p class="eyebrow">{th ? "ใครเป็นคนทำงาน" : "Why Parit"}</p><h2>{th ? "ปาริศเป็นคนอ่านบริบท นำการคุย และรับผิดชอบคุณภาพของข้อสรุปด้วยตัวเอง" : "Parit personally reads the context, leads the session, and holds the quality of the conclusion."}</h2><p>{th ? "คุณค่าของงานไม่ได้อยู่ที่การอ้างว่ารู้ทุกอุตสาหกรรม แต่อยู่ที่การแยกหลักฐานออกจากความเห็น เห็นความสัมพันธ์ข้ามฝ่าย และทำงานกับสถานการณ์ที่ยังไม่แน่ชัดโดยไม่แสร้งว่ารู้คำตอบ" : "The value is not a claim to know every industry. It is the discipline of separating evidence from opinion, seeing relationships across functions, and working with unfamiliar situations without pretending certainty."}</p><a href={`${prefix}/about`}>{th ? "อ่านเพิ่มเติมเกี่ยวกับ SE Ocean และปาริศ" : "Read more about SE Ocean and Parit"} →</a></div></div>
+		</section>
+
+		<section class="evidence section">
+			<div class="container evidence__grid"><header><p class="eyebrow">{th ? "หลักฐานจริง ขอบเขตชัดเจน" : "Real evidence, clear limits"}</p><h2>{th ? "ความน่าเชื่อถือไม่ได้มาจากการอ้างเกินกว่าที่พิสูจน์ได้" : "Credibility does not come from claiming more than the evidence proves."}</h2></header>{featuredCase ? <article><div><span>{th ? "กรณีจริง" : "Published case"}</span><h3>{featuredCase.data.client_display_name || featuredCase.data.title}</h3><p>{featuredCase.data.one_line_summary || featuredCase.data.context}</p></div><dl><div><dt>{th ? "สิ่งที่เปลี่ยนคำอธิบาย" : "What changed the interpretation"}</dt><dd>{featuredCase.data.method || (th ? "อ่านข้อจำกัด สร้างหลักฐาน และออกแบบทางเลือกที่นำไปใช้ได้" : "Reading constraints, building evidence, and designing a viable path.")}</dd></div><div><dt>{th ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}</dt><dd>{featuredCase.data.proof_level || (th ? "อ่านผลลัพธ์ตามหลักฐานและบทบาทที่ระบุในกรณี" : "Read outcomes within the evidence and role stated in the case.")}</dd></div></dl><a href={`${prefix}/case-studies/${featuredCase.id}`} data-track-cta="case">{th ? "อ่านกรณีเต็มและสิ่งที่ยังสรุปไม่ได้" : "Read the full case and what it does not prove"} →</a></article> : <p>{th ? "กรณีจะเผยแพร่เมื่อมีสิทธิ์และหลักฐานเพียงพอ" : "Cases are published only when evidence and permission are sufficient."}</p>}</div>
+		</section>
+
+		<section class="price section" data-track-pricing>
+			<div class="container price__grid"><div><p class="eyebrow">{th ? "ราคาและขอบเขต" : "Price and boundary"}</p><h2>{problemFirstPilot.name[lang]}</h2><p>{th ? "กำลังทำงานใกล้ชิดกับบริษัทจำนวนจำกัด เพื่อปรับรูปแบบนี้กับปัญหาองค์กรจริง โดยไม่ลดมาตรฐานการอ่านปัญหา" : "We are working closely with a small number of companies while refining this format around real organizational problems—not experimenting with whether the work deserves care."}</p></div><aside><span>{th ? "ราคานำร่อง" : "Pilot engagement"}</span><strong>{price.label}</strong>{th && <small>ประมาณ USD 450</small>}<p>{problemFirstPilot.format[lang]}</p><ul><li>{th ? "อ่านบริบทก่อนนัด" : "Pre-read"}</li><li>{th ? "คุย 90 นาที" : "90-minute session"}</li><li>{th ? "บันทึกแนวทาง" : "Written direction"}</li><li>{th ? "ติดตามสั้น ๆ หากจำเป็นต้องอธิบายเพิ่ม" : "Short clarification follow-up when useful"}</li></ul><p class="price__boundary">{th ? "หนึ่งปัญหา หนึ่งงานที่มีขอบเขต ไม่มีข้อผูกมัดให้เดินต่อ" : "One problem. One bounded engagement. No obligation to continue."}</p><a class="btn btn-primary btn-lg" href="#bring-a-problem" data-track-pilot-cta="price">{problemFirstPilot.primaryCta[lang]} →</a></aside></div>
+		</section>
+
+		<section class="faq section"><div class="container"><header class="section-intro"><p class="eyebrow">{th ? "คำถามที่มักมี" : "Useful questions"}</p><h2>{th ? "ก่อนนำปัญหามาให้ดู" : "Before you bring the problem"}</h2></header><div class="faq__list">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+
+		<section id="bring-a-problem" class="lead section">
+			<div class="container lead__grid"><div><p class="eyebrow">{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Begin with one problem"}</p><h2>{th ? "ปัญหาอะไรที่กลับมา แม้คุณจะพยายามแก้ไปแล้ว" : "What problem keeps coming back?"}</h2><p>{th ? "เล่าสิ่งที่เกิดขึ้นและสิ่งที่เคยลอง ปาริศจะอ่านก่อนตอบกลับ การส่งข้อมูลยังไม่ใช่การชำระเงิน" : "Tell us what is happening and what you have already tried. Parit reads it before replying. Submitting context is not payment."}</p></div><div><form id="problem-first-pilot-form" class="pilot-form" data-lang={lang} data-experiment={problemFirstPilot.id}><input type="hidden" name="language" value={lang} /><input type="hidden" name="interest" value="problem-first-review" /><input type="hidden" name="timezone" value="" /><div class="form-two"><label>{th ? "ชื่อ" : "Name"}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? "อีเมลที่ทำงาน" : "Work email"}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div><div class="form-two"><label>{th ? "บริษัท" : "Company"}<input name="organization" autocomplete="organization" maxlength="200" required /></label><label>{th ? "บทบาท" : "Role"}<input name="role" autocomplete="organization-title" maxlength="160" required /></label></div><label>{th ? "ปัญหาอะไรที่ยังกลับมา" : "What is the problem that keeps returning?"}<span>{th ? "อธิบายสถานการณ์ที่องค์กรพยายามแก้แล้ว แต่ยังสร้างความฝืดอยู่" : "Describe one situation your organization has already tried to fix but that continues to create friction."}</span><textarea name="problem_context" rows="6" maxlength="3000" required></textarea></label><label>{th ? "เคยลองแก้อะไรแล้ว (ไม่บังคับ)" : "What have you already tried? (optional)"}<textarea name="tried" rows="3" maxlength="1800"></textarea></label><label>{th ? "ต้องการให้ตอบกลับทางไหน (ไม่บังคับ)" : "Preferred reply method (optional)"}<select name="preferred_contact"><option value="">{th ? "อีเมล" : "Email"}</option><option value="phone">{th ? "โทรศัพท์" : "Phone"}</option><option value="line">LINE</option><option value="whatsapp">WhatsApp</option></select></label><p class="privacy">{th ? "เราใช้ข้อมูลนี้เพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น กรุณาอย่าส่งรหัสผ่าน ข้อมูลบัตร ข้อมูลสุขภาพ หรือเอกสารลับที่ยังไม่จำเป็น" : "We use this information only to assess fit and reply. Please do not send passwords, card details, health data, or confidential files that are not needed yet."}</p><p class="form-error" role="alert"></p><button class="btn btn-primary btn-lg" type="submit" data-error-message={th ? "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึง hello@seocean.co.th" : "Submission failed. Please try again or email hello@seocean.co.th."}>{problemFirstPilot.primaryCta[lang]} →</button></form><div id="pilot-success" class="pilot-success" hidden tabindex="-1"><p class="eyebrow">{th ? "ได้รับข้อมูลแล้ว" : "Context received"}</p><h3>{th ? "ขอบคุณ ปาริศจะอ่านปัญหานี้ด้วยตัวเองก่อนตอบกลับ" : "Thank you. Parit will review the problem personally before replying."}</h3><p>{th ? "การส่งข้อมูลยังไม่ใช่การชำระเงิน หากงานนี้เหมาะสม เราจะอธิบายขั้นตอนนัดหมายและชำระเงินอย่างชัดเจน" : "This is not payment. If the review is a fit, we will explain scheduling and payment clearly."}</p></div></div></div>
+		</section>
+	</div>
+	<a class="pilot-sticky" href="#bring-a-problem" data-track-pilot-cta="sticky">{problemFirstPilot.primaryCta[lang]} →</a>
+
+	<script is:inline>
+		const form = document.getElementById("problem-first-pilot-form");
+		form?.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			const button = form.querySelector("button[type=submit]");
+			const error = form.querySelector(".form-error");
+			if (!(button instanceof HTMLButtonElement) || !(error instanceof HTMLElement)) return;
+			button.disabled = true;
+			error.textContent = "";
+			const timezone = form.querySelector('input[name="timezone"]');
+			if (timezone instanceof HTMLInputElement) timezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+			const payload = Object.fromEntries(new FormData(form).entries());
+			const preference = String(payload.preferred_contact || "");
+			if (preference && preference !== "Email") payload.problem_context = `${payload.problem_context}\n\nPreferred reply method: ${preference}`;
+			delete payload.preferred_contact;
+			try {
+				const response = await fetch("/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+				const result = await response.json();
+				if (!response.ok) throw new Error(result.error || "submit_failed");
+				document.dispatchEvent(new CustomEvent("se-ocean:lead-submit"));
+				form.hidden = true;
+				const success = document.getElementById("pilot-success");
+				if (success instanceof HTMLElement) { success.hidden = false; success.focus(); }
+			} catch {
+				error.textContent = button.dataset.errorMessage || "Submission failed.";
+				button.disabled = false;
+			}
+		});
+	</script>
+</Base>
+
+<style>
+	.pilot-page { overflow: clip; }
+	.pilot-hero { background: var(--paper); border-bottom: 1px solid var(--line); }
+	.pilot-hero__grid { min-height: min(75svh, 48rem); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(18rem, .85fr); gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(4rem, 9vw, 7.5rem); }
+	.pilot-hero h1 { max-width: 14ch; margin-top: .5rem; font-size: clamp(2.75rem, 5.4vw, 5rem); line-height: 1; letter-spacing: -.045em; text-wrap: balance; }
+	.pilot-hero__lede { max-width: 42rem; margin-top: 1.5rem; color: var(--ink-2); font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.75; }
+	.pilot-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+	.pilot-hero__actions > a:not(.btn), .founder a { color: var(--accent-indigo-deep); font-size: .9rem; text-decoration: none; }
+	.pilot-hero__meta { display: flex; flex-wrap: wrap; gap: .8rem 1.25rem; margin-top: 1.5rem; color: var(--ink-3); font-size: .82rem; }
+	.pilot-hero__meta strong { color: var(--ink-1); font-weight: 600; }
+	.problem-loop { display: grid; gap: .8rem; padding: clamp(1.5rem, 4vw, 2.4rem); border: 1px solid var(--line); background: var(--paper-2); text-align: center; }
+	.problem-loop span { padding: .75rem; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); font-size: .85rem; }
+	.problem-loop i { color: var(--accent-amber-readable); font-style: normal; }
+	.problem-loop strong { padding: 1.25rem; background: var(--paper-dark); color: #fff; font-family: var(--font-heading); font-size: clamp(1.45rem, 2.3vw, 2rem); font-weight: 400; line-height: 1.15; }
+	.recognition { background: var(--paper-2); }
+	.recognition__grid, .outcomes__grid, .boundary__grid, .founder__grid, .lead__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.recognition h2, .section-intro h2, .outcomes h2, .boundary h2, .founder h2, .lead h2 { max-width: 22ch; font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.08; }
+	.recognition header > p:last-child, .section-intro > p, .boundary p, .founder p, .lead p { margin-top: 1.2rem; color: var(--ink-2); line-height: 1.75; }
+	.recognition ol, .format__steps { margin: 0; padding: 0; border-top: 1px solid var(--ink-1); list-style: none; }
+	.recognition li, .format__steps li { display: grid; grid-template-columns: 2.75rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.recognition li span, .format__steps > li > span, .outcomes article span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .7rem; }
+	.recognition li p { line-height: 1.5; }
+	.section-intro { max-width: 47rem; }
+	.symptoms { border-block: 1px solid var(--line); background: var(--paper); }
+	.symptom-map { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; margin-top: 3rem; background: var(--line); }
+	.symptom-map article { background: var(--paper-2); padding: clamp(1.4rem, 3vw, 2rem); }
+	.symptom-map h3 { font-family: var(--font-heading); font-size: clamp(1.55rem, 2.8vw, 2.4rem); font-weight: 400; }
+	.symptom-map i { display: block; width: 1px; height: 2.3rem; margin: 1.1rem 0; background: var(--accent-amber-readable); }
+	.symptom-map ul { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+	.symptom-map li { padding: .65rem; border: 1px solid var(--line); color: var(--ink-2); font-size: .85rem; }
+	.format { background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.format h2 { color: #fff; }
+	.format :global(.eyebrow) { color: var(--accent-amber-on-dark); }
+	.format__steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; border-color: var(--line-on-dark); }
+	.format__steps li { min-height: 15rem; padding: 1.4rem; border-color: var(--line-on-dark); border-right: 1px solid var(--line-on-dark); }
+	.format__steps li:last-child { border-right: 0; }
+	.format__steps h3 { color: #fff; font-size: 1.3rem; }
+	.format__steps p { margin-top: .8rem; color: var(--ink-on-dark-soft); line-height: 1.7; }
+	.outcomes { background: var(--paper); }
+	.outcomes > div > div { border-top: 1px solid var(--ink-1); }
+	.outcomes article { display: grid; grid-template-columns: 2.7rem 1fr; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.outcomes article p { color: var(--ink-2); line-height: 1.55; }
+	.boundary { background: var(--paper-2); border-block: 1px solid var(--line); }
+	.boundary ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+	.boundary li { padding: 1rem 1.1rem; border-left: 2px solid var(--crit); background: var(--paper-pure); color: var(--ink-2); }
+	.founder { background: var(--paper); }
+	.founder figure { margin: 0; }
+	.founder figure :global(img) { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+	.founder figcaption { margin-top: .6rem; color: var(--ink-3); font-family: var(--font-mono); font-size: .68rem; }
+	.founder h2 { margin-top: .5rem; }
+	.founder a { display: inline-block; margin-top: 1.5rem; }
+	.evidence { background: var(--paper-2); }
+	.evidence__grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.evidence article { padding: clamp(1.4rem, 3vw, 2.2rem); border-top: 2px solid var(--accent-amber); background: var(--paper-pure); }
+	.evidence article > div > span { color: var(--accent-amber-readable); font-size: .72rem; }
+	.evidence h3 { margin-top: .5rem; font-family: var(--font-heading); font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 400; }
+	.evidence article > div > p, .evidence dd { margin-top: .8rem; color: var(--ink-2); line-height: 1.7; }
+	.evidence dl { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+	.evidence dt { color: var(--ink-3); font-size: .7rem; }
+	.evidence a { display: inline-block; margin-top: 1.5rem; color: var(--accent-indigo-deep); font-size: .87rem; text-decoration: none; }
+	.price { background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.price__grid { display: grid; grid-template-columns: 1fr minmax(18rem, .72fr); gap: clamp(3rem, 9vw, 8rem); align-items: center; }
+	.price h2 { color: #fff; font-size: clamp(2.7rem, 5vw, 4.8rem); line-height: .98; }
+	.price > div > div > p:last-child { margin-top: 1.3rem; line-height: 1.75; }
+	.price aside { padding: clamp(1.4rem, 3vw, 2.2rem); border-top: 2px solid var(--accent-amber); background: var(--paper-dark-raised); }
+	.price aside > span { color: var(--accent-amber-on-dark); font-size: .72rem; }
+	.price aside > strong { display: block; margin-top: .5rem; color: #fff; font-family: var(--font-heading); font-size: clamp(2.8rem, 5vw, 4.5rem); font-weight: 400; line-height: 1; }
+	.price aside > small { display: block; margin-top: .4rem; color: var(--ink-on-dark-mute); }
+	.price aside > p { margin-top: 1rem; }
+	.price ul { display: grid; gap: .55rem; margin: 1.2rem 0; padding: 0; list-style: none; }
+	.price li::before { content: "—"; margin-right: .5rem; color: var(--accent-amber-on-dark); }
+	.price__boundary { padding-top: 1rem; border-top: 1px solid var(--line-on-dark); font-size: .85rem; }
+	.faq { background: var(--paper); }
+	.faq__list { margin-top: 2.5rem; border-top: 1px solid var(--ink-1); }
+	.faq details { border-bottom: 1px solid var(--line); }
+	.faq summary { cursor: pointer; padding: 1.15rem 2rem 1.15rem 0; color: var(--ink-1); font-weight: 600; }
+	.faq summary::marker { color: var(--accent-amber-readable); }
+	.faq details p { max-width: 47rem; padding: 0 0 1.2rem; color: var(--ink-2); line-height: 1.7; }
+	.lead { border-top: 3px solid var(--accent-amber); background: var(--paper-2); }
+	.lead h2 { margin-top: .5rem; }
+	.pilot-form, .pilot-success { display: grid; gap: 1rem; padding: clamp(1.3rem, 3vw, 2rem); border: 1px solid var(--line); background: var(--paper-pure); }
+	.pilot-form label { display: grid; gap: .45rem; color: var(--ink-1); font-size: .88rem; font-weight: 600; }
+	.pilot-form label span { color: var(--ink-3); font-size: .77rem; font-weight: 400; line-height: 1.55; }
+	.pilot-form input, .pilot-form textarea, .pilot-form select { width: 100%; border: 1px solid var(--line-strong); border-radius: 2px; background: #fff; padding: .85rem .9rem; color: var(--ink-1); font: inherit; font-weight: 400; }
+	.pilot-form input, .pilot-form select { min-height: 50px; }
+	.pilot-form textarea { resize: vertical; }
+	.pilot-form input:focus, .pilot-form textarea:focus, .pilot-form select:focus { outline: 2px solid var(--accent-indigo-soft); border-color: var(--accent-indigo-deep); }
+	.form-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+	.privacy { padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .8rem; line-height: 1.6; }
+	.form-error { color: var(--crit); font-size: .84rem; }
+	.pilot-form button:disabled { opacity: .6; }
+	.pilot-success { border-top: 2px solid var(--accent-amber); }
+	.pilot-success h3 { font-family: var(--font-heading); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; line-height: 1.15; }
+	.pilot-success p:last-child { color: var(--ink-2); line-height: 1.7; }
+	.pilot-sticky { display: none; }
+	@media (max-width: 900px) { .pilot-hero__grid, .recognition__grid, .outcomes__grid, .boundary__grid, .founder__grid, .evidence__grid, .price__grid, .lead__grid { grid-template-columns: 1fr; } .format__steps { grid-template-columns: 1fr; } .format__steps li { min-height: auto; border-right: 0; } .founder figure { max-width: 34rem; } }
+	@media (max-width: 620px) { .pilot-hero__grid { min-height: auto; padding-block: 2.7rem 5rem; } .pilot-hero h1 { font-size: clamp(2.4rem, 10.5vw, 3.3rem) !important; line-height: 1.05; } .symptom-map, .symptom-map ul, .form-two { grid-template-columns: 1fr; } .pilot-sticky { position: fixed; right: 1rem; bottom: 1rem; z-index: 15; display: block; padding: .8rem 1rem; background: var(--accent-indigo-deep); box-shadow: 0 8px 25px rgba(0, 0, 0, .2); color: #fff; font-size: .86rem; text-decoration: none; } }
+</style>

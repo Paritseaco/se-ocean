@@ -25,6 +25,10 @@ export const PRODUCT_EVENTS = [
 	"pricing_view",
 	"contact_start",
 	"contact_submit",
+	"landing_page_view",
+	"primary_cta_click",
+	"lead_form_start",
+	"lead_form_submit",
 ] as const;
 
 export type ProductEventName = (typeof PRODUCT_EVENTS)[number];
@@ -40,5 +44,6 @@ export type ProductEventPayload = {
 	referring_page?: string;
 	experiment_id?: string;
 	utm_source?: string;
+	utm_medium?: string;
 	utm_campaign?: string;
 };

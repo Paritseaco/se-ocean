@@ -14,17 +14,19 @@ export const commercialExperiment = {
 		apply: { en: "/apply?interest=decision-bottleneck-review", th: "/th/apply?interest=decision-bottleneck-review" },
 	},
 	price: {
-		currency: "USD",
-		amount: 450,
-		label: {
-			en: "USD 450 fixed fee",
-			th: "USD 450 ราคาคงที่",
-		} satisfies Localized<string>,
-		note: {
-			en: "Founding Client / Pilot Price. The price may change after the pilot; the agreed fee for a confirmed engagement will not.",
-			th: "ราคาทดลองสำหรับลูกค้ากลุ่มแรก ราคาอาจเปลี่ยนหลังจบช่วงทดลอง แต่ค่าบริการของงานที่ยืนยันแล้วจะไม่เปลี่ยน",
-		} satisfies Localized<string>,
-	},
+		en: {
+			currency: "USD",
+			amount: 450,
+			label: "USD 450 fixed fee",
+			note: "Founding Client / Pilot Price. The price may change after the pilot; the agreed fee for a confirmed engagement will not.",
+		},
+		th: {
+			currency: "THB",
+			amount: 15000,
+			label: "15,000 บาท ราคาคงที่",
+			note: "ราคาทดลองสำหรับลูกค้ากลุ่มแรก ราคาอาจเปลี่ยนหลังจบช่วงทดลอง แต่ค่าบริการของงานที่ยืนยันแล้วจะไม่เปลี่ยน",
+		},
+	} satisfies Localized<{ currency: "USD" | "THB"; amount: number; label: string; note: string }>,
 	offerName: {
 		en: "Decision Bottleneck Review",
 		th: "ทบทวนคอขวดการตัดสินใจ",
