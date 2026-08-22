@@ -144,10 +144,12 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["The work is still moving", "Featured case", "Farm Fun Village Organic", "Explore cases and evidence of the work", "You do not need the right diagnosis", "Primary starting point", "Problem First Read", "Share what is happening"]],
-		["/th", ["งานยังเดินอยู่", "กรณีที่เลือกมาเล่า", "Farm Fun Village Organic", "ดูกรณีจริงและหลักฐานของวิธีทำงาน", "ไม่ต้องรู้ชื่อปัญหา", "จุดเริ่มหลัก", "อ่านปัญหาก่อนตัดสินใจ", "เล่าสิ่งที่กำลังเกิดขึ้น"]],
-		["/problems", ["Everyone sees the problem", "Eight recurring realities", "Work moves. Decisions do not."]],
-		["/th/problems", ["ทุกคนเห็นว่ามีปัญหา", "แปดความจริงที่พบบ่อย", "งานเดิน แต่การตัดสินใจไม่เดิน"]],
+		["/", ["Too many decisions still come back to you.", "Decision Bottleneck Review", "USD 450 fixed fee", "Same symptom, different causes", "Farm Fun Village Organic", "Not every difficult problem starts with a founder bottleneck", "What keeps coming back to you?"]],
+		["/th", ["มอบหมายงานแล้ว แต่การตัดสินใจยังย้อนกลับมาที่คุณ", "ทบทวนคอขวดการตัดสินใจ", "USD 450 ราคาคงที่", "อาการเดียวกัน สาเหตุต่างกัน", "Farm Fun Village Organic", "ไม่ใช่ทุกปัญหาจะเริ่มที่ผู้นำ", "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้"]],
+		["/problems", ["Current commercial focus", "Too many decisions still come back to you.", "Everyone sees the problem", "Eight recurring realities", "Work moves. Decisions do not."]],
+		["/th/problems", ["ปัญหาหลักที่กำลังทดสอบกับตลาด", "มอบหมายงานแล้ว แต่การตัดสินใจยังย้อนกลับมาที่คุณ", "ทุกคนเห็นว่ามีปัญหา", "แปดความจริงที่พบบ่อย", "งานเดิน แต่การตัดสินใจไม่เดิน"]],
+		["/problems/decision-bottleneck", ["Too many decisions still come back to you.", "A better first question", "What you may be seeing", "Work was delegated. Decision safety was not.", "Decision Bottleneck Review", "USD 450 fixed fee", "This is not a company-wide diagnosis"]],
+		["/th/problems/decision-bottleneck", ["มอบหมายงานแล้ว แต่การตัดสินใจยังย้อนกลับมาที่คุณ", "คำถามที่ควรถามก่อน", "สิ่งที่คุณอาจกำลังเห็น", "งานถูกมอบหมายแล้ว แต่ความปลอดภัยในการตัดสินใจยังไม่ถูกมอบตาม", "ทบทวนคอขวดการตัดสินใจ", "USD 450 ราคาคงที่", "งานนี้ไม่ใช่การวินิจฉัยทั้งองค์กร"]],
 		["/problems/decisions-do-not-move", ["Work moves. Decisions do not.", "What this does not yet prove", "Evidence worth checking", "The first thing you can buy is not a ready-made answer."]],
 		["/th/problems/decisions-do-not-move", ["งานเดิน แต่การตัดสินใจไม่เดิน", "สิ่งที่ยังพิสูจน์ไม่ได้", "หลักฐานที่ควรตรวจก่อน", "สิ่งที่คุณซื้อได้ก่อน ไม่ใช่คำตอบสำเร็จรูป"]],
 		["/how-we-think", ["I do not need to know everything at the beginning", "Observation", "Treat constraints as design material", "A responsible answer changes only what the evidence and consequence require", "Help without taking authority", "See how the work proceeds", "Explore cases and evidence", "Core thinking"], ["Farm Fun Village Organic", "Retail-priced input"]],
@@ -193,8 +195,10 @@ try {
 		["/th/technology-adoption/lab", ["ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง", "ทำงานร่วมกัน", "ข้อตกลงการนำเทคโนโลยีไปใช้", "แผนทดลองกับงานจริง 30 วัน", "บันทึกการทบทวนและก้าวถัดไป"]],
 		["/technology-adoption/workbook", ["noindex,follow", "Technology Adoption Working Preview", "Everything stays in your browser", "30-day experiment"]],
 		["/th/technology-adoption/workbook", ["noindex,follow", "ตัวอย่างแบบทำงานสำหรับการนำเทคโนโลยีไปใช้", "ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์", "แผนที่ผลกระทบต่อบทบาท", "พิมพ์ / บันทึก PDF"]],
-		["/services", ["Commissionable work", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory", "What you can carry forward"]],
-		["/th/services", ["งานที่ว่าจ้างได้", "อ่านปัญหาก่อนตัดสินใจ", "ตรวจระบบเพื่อระบุตำแหน่งของปัญหา", "ออกแบบระบบที่ต้องเปลี่ยน", "กำกับการนำแบบไปใช้จริง", "ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์", "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ"]],
+		["/services", ["Current commercial experiment", "Decision Bottleneck Review", "USD 450 fixed fee", "Commissionable work", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory", "What you can carry forward"]],
+		["/th/services", ["ข้อเสนอที่กำลังทดสอบกับตลาด", "ทบทวนคอขวดการตัดสินใจ", "USD 450 ราคาคงที่", "งานที่ว่าจ้างได้", "อ่านปัญหาก่อนตัดสินใจ", "ตรวจระบบเพื่อระบุตำแหน่งของปัญหา", "ออกแบบระบบที่ต้องเปลี่ยน", "กำกับการนำแบบไปใช้จริง", "ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์", "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ"]],
+		["/services/decision-bottleneck-review", ["Decision Bottleneck Review", "USD 450 fixed fee", "One problem. One decision flow. One responsible next move.", "What you receive", "Not designed for", "This engagement stands alone"]],
+		["/th/services/decision-bottleneck-review", ["ทบทวนคอขวดการตัดสินใจ", "USD 450 ราคาคงที่", "หนึ่งปัญหา หนึ่งเส้นทางการตัดสินใจ หนึ่งก้าวถัดไปที่รับผิดชอบ", "สิ่งที่คุณได้รับ", "ไม่เหมาะเมื่อ", "งานนี้จบในตัวเอง"]],
 		["/services/problem-first-read", ["What is a Problem First Read?", "USD 750", "90 minutes", "What you are buying", "See what you receive", "See what this does not include", "What you will hold after the work ends.", "Evidence check plan", "How to use it", "Not a full organizational diagnosis", "Stop, proceed internally, refer elsewhere"]],
 		["/th/services/problem-first-read", ["อ่านปัญหาก่อนตัดสินใจคืออะไร", "25,000 บาท", "90 นาที", "คุณกำลังซื้ออะไร", "ดูสิ่งที่จะได้รับ", "ดูสิ่งที่งานนี้ยังไม่รวม", "หลังจบงาน คุณจะถืออะไรกลับไป", "บันทึกอ่านปัญหา", "รายการหลักฐานที่ควรตรวจต่อ", "นำไปใช้อย่างไร", "ไม่ใช่การวินิจฉัยทั้งองค์กร", "หยุด เดินต่อภายใน ส่งต่อ"]],
 		["/services/system-diagnostic", ["System Diagnostic", "Focused Diagnostic", "Cross-System Diagnostic", "USD 2,500–5,000", "Current system map", "Evidence-backed problem definition", "Change boundary and action brief"]],
@@ -217,6 +221,8 @@ try {
 		["/th/about", ["Independent decision &amp; operating systems practice", "Founder-led", "องค์กรถือ", "ดูกรณีจริงและบริบทของงาน", "ความไว้วางใจอาจต้องใช้เวลา", "ภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
 		["/apply", ["Parit reads every message personally", "You do not need to be ready to explain everything today", "one to three sentences", "Add supporting context (optional)", "usually within two working days", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
 		["/th/apply", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้", "ไม่ต้องเตรียมข้อมูลตั้งต้นให้สมบูรณ์", "ประเมินความเหมาะสมก่อนรับงาน", "แบบสำรวจความเสี่ยงในการตัดสินใจ", "เงื่อนไขการว่าจ้าง", "1–3 ประโยค", "เพิ่มข้อมูลประกอบ (ไม่บังคับ)", "โดยปกติภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
+		["/start", ["Start here", "What keeps coming back to you?", "What have you already tried?", "Decision Bottleneck Review", "USD 450 fixed fee", "Parit reviews the context personally"]],
+		["/th/start", ["เริ่มจากเรื่องเดียว", "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้", "เคยลองแก้อะไรแล้ว", "ทบทวนคอขวดการตัดสินใจ", "USD 450 ราคาคงที่", "ปาริศอ่านข้อมูลด้วยตัวเอง"]],
 		["/apply?interest=decision-roundtable", ["Parit reads every message personally", "You do not need to be ready to explain everything today"]],
 		["/th/apply?interest=decision-roundtable", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้"]],
 		["/apply/thanks?ref=smoke", ["Application received", "SE Ocean", "Parit will read this personally", "within two working days", "not a purchase or a promise that a proposal will follow"], ["smoke"]],
@@ -229,7 +235,7 @@ try {
 		["/th/insights", ["อ่านเพื่อเห็นระบบ", "ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/blog", ["See the system clearly", "Why Recurring Problems Survive New Tools and Reorganizations"], ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
-		["/sitemap.xml", ["https://seocean.co.th/problems/decisions-do-not-move", "https://seocean.co.th/th/problems/decisions-do-not-move", "https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/th/services/problem-first-read", "https://seocean.co.th/case-studies/trust-under-constraints", "xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\""], ["/work-with-us", "/booking", "_emdash", "xmlns:xhtml"]],
+		["/sitemap.xml", ["https://seocean.co.th/start", "https://seocean.co.th/th/start", "https://seocean.co.th/problems/decision-bottleneck", "https://seocean.co.th/th/problems/decision-bottleneck", "https://seocean.co.th/services/decision-bottleneck-review", "https://seocean.co.th/th/services/decision-bottleneck-review", "https://seocean.co.th/problems/decisions-do-not-move", "https://seocean.co.th/th/problems/decisions-do-not-move", "https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/th/services/problem-first-read", "https://seocean.co.th/case-studies/trust-under-constraints", "xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\""], ["/work-with-us", "/booking", "_emdash", "xmlns:xhtml"]],
 		["/llms.txt", ["Machine-readable registry", "felt recognition", "accountable problem reading", "Problem First Read", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/ai.txt", ["Machine-Readable-Registry", "Felt Recognition", "Problem First Read", "Stop, self-handle", "AI Adoption is bounded use in a tool, workflow, use case, or team", "AI Transformation is cross-system operating-model change", "SE Ocean may hold readiness diagnosis, human-AI operating-system architecture, and design stewardship", "Data/platform engineering, technical build, security, legal work, and enterprise rollout require accountable client owners or specialists", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
@@ -243,6 +249,30 @@ try {
 		description: "A bounded paid first step for one live problem: pre-read, a 90-minute session, and a 3–5 page decision note within three working days—without claiming a full diagnosis.",
 		canonical: "https://seocean.co.th/services/problem-first-read",
 		alternate: { lang: "th", href: "https://seocean.co.th/th/services/problem-first-read" },
+	});
+	await expectDiscoveryMetadata("/services/decision-bottleneck-review", {
+		title: "Decision Bottleneck Review",
+		description: "Bring one area where decisions, approvals, or exceptions keep returning to you. We will help identify why that dependency exists and what is worth changing first.",
+		canonical: "https://seocean.co.th/services/decision-bottleneck-review",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/services/decision-bottleneck-review" },
+	});
+	await expectDiscoveryMetadata("/th/services/decision-bottleneck-review", {
+		title: "ทบทวนคอขวดการตัดสินใจ",
+		description: "เลือกมาหนึ่งเรื่องที่การตัดสินใจ การอนุมัติ หรือข้อยกเว้นยังย้อนกลับมาที่คุณ เราจะช่วยดูว่าการพึ่งพานี้เกิดจากอะไร และควรทดลองเปลี่ยนตรงไหนก่อน",
+		canonical: "https://seocean.co.th/th/services/decision-bottleneck-review",
+		alternate: { lang: "en", href: "https://seocean.co.th/services/decision-bottleneck-review" },
+	});
+	await expectDiscoveryMetadata("/start", {
+		title: "Start with one decision bottleneck",
+		description: "Share one recurring decision, approval, or exception so SE Ocean can assess fit for a Decision Bottleneck Review.",
+		canonical: "https://seocean.co.th/start",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/start" },
+	});
+	await expectDiscoveryMetadata("/problems/decision-bottleneck", {
+		title: "Why do decisions still come back to you?",
+		description: "A founder, owner, managing director, or operating leader has a functioning team, yet decisions, approvals, exceptions, and clarifications keep returning to them.",
+		canonical: "https://seocean.co.th/problems/decision-bottleneck",
+		alternate: { lang: "th", href: "https://seocean.co.th/th/problems/decision-bottleneck" },
 	});
 	await expectDiscoveryMetadata("/th/services/problem-first-read", {
 		title: "อ่านปัญหาก่อนตัดสินใจคืออะไร: สิ่งที่จะได้รับและสิ่งที่งานนี้ยังไม่อ้าง",
@@ -288,6 +318,9 @@ try {
 	});
 
 	for (const path of [
+		"/th/start",
+		"/th/problems/decision-bottleneck",
+		"/th/services/decision-bottleneck-review",
 		"/th/services",
 		"/th/services/problem-first-read",
 		"/th/services/system-diagnostic",
@@ -353,6 +386,15 @@ try {
 		language: "en",
 	}, 201);
 	await expectPost("/api/inquiries", {
+		name: "Decision Bottleneck Smoke Test",
+		email: "bottleneck-smoke@example.com",
+		organization: "SE Ocean QA",
+		interest: "decision-bottleneck-review",
+		problem_context: "A recurring approval keeps returning to the founder during local verification.",
+		tried: "Documented an approval threshold.",
+		language: "en",
+	}, 201);
+	await expectPost("/api/inquiries", {
 		name: "Adoption Smoke Test",
 		email: "adoption-smoke@example.com",
 		organization: "SE Ocean QA",
@@ -383,7 +425,7 @@ try {
 		language: "en",
 	}, 201);
 
-	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 17 redirects, 1 admin redirect, 6 API contracts.`);
+	console.log(`Smoke tests passed: ${pages.length} pages/files, 1 knowledge registry, 17 redirects, 1 admin redirect, 7 API contracts.`);
 } finally {
 	server.kill("SIGTERM");
 }

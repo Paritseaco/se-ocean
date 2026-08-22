@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { coreServicePathway, getService, servicePath, type ServiceLang } from "../data/service-pathway";
+import { commercialExperiment, experimentPath } from "../data/commercial-experiment";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: ServiceLang }
@@ -31,6 +32,13 @@ const heroHeadline = th && managedHero?.headline === "เมื่อรู้�
 		<div class="container work-hero__grid">
 			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "งานที่ว่าจ้างได้" : "Commissionable work")}</p><h1>{heroHeadline}</h1></div>
 			<aside><p>{managedHero?.principle || (th ? "แต่ละระดับจบในตัวเอง" : "Every depth stands alone.")}</p><strong>{managedHero?.lede || (th ? "งานถัดไปเริ่มเมื่อหลักฐานรองรับ ไม่ใช่เพราะต้องเดินตามเส้นทางให้ครบ" : "Later work opens when the evidence supports it—not because the pathway must continue.")}</strong></aside>
+		</div>
+	</section>
+
+	<section class="current-entry section" data-track-offer-view>
+		<div class="container current-entry__grid">
+			<div><p class="eyebrow">{commercialExperiment.experimentLabel[lang]}</p><h2>{commercialExperiment.offerName[lang]}</h2><p>{commercialExperiment.proposition[lang]}</p><a href={experimentPath("offer", lang)}>{th ? "ดูขอบเขต สิ่งที่ได้รับ และจุดหยุด" : "See the scope, outputs, and stopping point"} →</a></div>
+			<aside data-track-pricing><strong>{commercialExperiment.price.label[lang]}</strong><span>{commercialExperiment.duration[lang]}</span><p>{th ? "สำหรับปัญหาที่การตัดสินใจ การอนุมัติ หรือข้อยกเว้นยังย้อนกลับมาที่ผู้นำ งานนี้เป็นประตูหน้าเฉพาะเรื่อง ส่วนงานอ่านปัญหาก่อนตัดสินใจยังคงเป็นจุดเริ่มสำหรับปัญหาอื่นที่ยังเรียกชื่อยาก" : "For recurring decisions, approvals, or exceptions that return to a leader, this is the specific front door. Problem First Read remains available for consequential problems that do not fit this pattern."}</p><a class="btn btn-primary" href={experimentPath("start", lang)} data-track-cta="services-start">{th ? "เริ่มจากคอขวดหนึ่งเรื่อง" : "Start with one bottleneck"} →</a></aside>
 		</div>
 	</section>
 
@@ -84,6 +92,16 @@ const heroHeadline = th && managedHero?.headline === "เมื่อรู้�
 	.work-hero aside { border-top: 1px solid var(--ink-1); background: var(--paper-2); padding: 1.2rem; }
 	.work-hero aside p { color: var(--accent-amber-readable); font-size: .7rem; }
 	.work-hero aside strong { display: block; margin-top: .8rem; color: var(--ink-2); font-weight: 400; line-height: 1.7; }
+	.current-entry { border-bottom: 1px solid var(--line); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.current-entry__grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; }
+	.current-entry h2 { color: #fff; font-size: clamp(2.2rem, 4vw, 3.7rem); line-height: 1.05; }
+	.current-entry :global(.eyebrow) { color: var(--accent-amber-on-dark); }
+	.current-entry__grid > div > p:last-of-type { max-width: 42rem; margin-top: 1rem; color: var(--ink-on-dark-soft); line-height: 1.8; }
+	.current-entry__grid > div > a { display: inline-block; margin-top: 1.2rem; color: #fff; font-weight: 600; text-decoration: none; }
+	.current-entry aside { border-top: 2px solid var(--accent-amber-on-dark); background: var(--paper-dark-raised); padding: clamp(1.2rem, 3vw, 2rem); }
+	.current-entry aside > strong { display: block; color: #fff; font-family: var(--font-heading); font-size: 2.6rem; font-weight: 400; }
+	.current-entry aside > span { display: block; margin-top: .65rem; color: var(--ink-on-dark-soft); font-size: .84rem; }
+	.current-entry aside > p { margin: 1rem 0; padding-top: 1rem; border-top: 1px solid var(--line-on-dark); color: var(--ink-on-dark-soft); font-size: .86rem; line-height: 1.65; }
 	.contract-rules__grid, .advisory__grid, .stop-logic__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
 	.contract-rules h2, .section-head h2, .advisory h2, .stop-logic h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
 	.contract-rules ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
@@ -130,6 +148,6 @@ const heroHeadline = th && managedHero?.headline === "เมื่อรู้�
 	.stop-logic h2 { color: var(--ink-1); }
 	.stop-logic__grid > div:last-child > p { color: var(--ink-2); }
 	.stop-logic .btn { margin-top: 1.5rem; }
-	@media (max-width: 900px) { .work-hero__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .section-head__guide { padding-left: 0; } .commission-list__body { grid-template-columns: 1fr; } .commission-list__contract { border-top: 1px solid var(--line); border-left: 0; } }
+	@media (max-width: 900px) { .work-hero__grid, .current-entry__grid, .contract-rules__grid, .section-head, .advisory__grid, .stop-logic__grid { grid-template-columns: 1fr; } .section-head__guide { padding-left: 0; } .commission-list__body { grid-template-columns: 1fr; } .commission-list__contract { border-top: 1px solid var(--line); border-left: 0; } }
 	@media (max-width: 620px) { .work-hero__grid { min-height: auto; padding-block: 2rem 3.25rem; } .work-hero h1 { font-size: clamp(2rem, 9vw, 2.65rem); } .commission-list__identity { grid-template-columns: 2rem minmax(0, 1fr); padding: 1rem; } .commission-list__identity b { grid-column: 2; justify-self: start; } .commission-list__situation, .commission-list__contract { padding: 1.25rem 1rem; } .commission-list__contract dl { grid-template-columns: 1fr; } .commission-list__output { grid-template-columns: 1fr; } }
 </style>

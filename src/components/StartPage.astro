@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import { commercialExperiment, experimentPath, type CommercialLanguage } from "../data/commercial-experiment";
+
+interface Props { lang?: CommercialLanguage }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const offerPath = experimentPath("offer", lang);
+---
+
+<Base
+	lang={lang}
+	title={th ? "เริ่มจากคอขวดการตัดสินใจหนึ่งเรื่อง — SE Ocean" : "Start with one decision bottleneck — SE Ocean"}
+	description={th ? "เล่าการตัดสินใจ การอนุมัติ หรือข้อยกเว้นหนึ่งเรื่องที่ย้อนกลับมาหาคุณ เพื่อประเมินความเหมาะสมของงานทบทวนคอขวดการตัดสินใจ" : "Share one recurring decision, approval, or exception so SE Ocean can assess fit for a Decision Bottleneck Review."}
+>
+	<section class="start-hero">
+		<div class="container start-hero__grid">
+			<div><a href={offerPath}>← {th ? "ดูขอบเขตงานทบทวน" : "Review the engagement scope"}</a><p class="eyebrow">{th ? "เริ่มจากเรื่องเดียว" : "Start here"}</p><h1>{th ? "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้" : "What keeps coming back to you?"}</h1><p>{th ? "เล่าเพียงหนึ่งการตัดสินใจ การอนุมัติ ข้อยกเว้น หรือพื้นที่งานที่ใช้เวลาของคุณมากเกินไป ไม่ต้องวินิจฉัยสาเหตุมาก่อน" : "Describe one decision, approval, exception, or area of work that requires more of your attention than it should. You do not need to diagnose the cause."}</p></div>
+			<aside data-track-pricing><p class="eyebrow">{commercialExperiment.offerName[lang]}</p><strong>{commercialExperiment.price.label[lang]}</strong><dl><div><dt>{th ? "ขอบเขต" : "Scope"}</dt><dd>{th ? "หนึ่งปัญหา หนึ่งขั้นตอน หรือหนึ่งรูปแบบการส่งเรื่องขึ้นมา" : "One problem, workflow, or escalation pattern"}</dd></div><div><dt>{th ? "เวลา" : "Time"}</dt><dd>{commercialExperiment.duration[lang]}</dd></div><div><dt>{th ? "สิ่งที่ได้รับ" : "Output"}</dt><dd>{th ? "แผนภาพ จุดพึ่งพาที่ควรตรวจ และสิ่งที่ควรทดลอง 2–3 ข้อ" : "Flow map, dependency hypotheses, and 2–3 practical tests"}</dd></div></dl><small>{th ? "การส่งข้อมูลยังไม่ใช่การซื้อบริการ ปาริศจะตอบกลับเพื่อยืนยันความเหมาะสมและขั้นตอนชำระเงิน" : "Submitting context is not a purchase. Parit will reply to confirm fit and the payment step."}</small></aside>
+		</div>
+	</section>
+
+	<section class="start-body section">
+		<div class="container start-grid">
+			<aside class="expectation">
+				<p class="eyebrow">{th ? "หลังจากส่งข้อมูล" : "After you submit"}</p>
+				<ol><li><span>01</span><p>{th ? "ปาริศอ่านข้อมูลด้วยตัวเอง" : "Parit reviews the context personally."}</p></li><li><span>02</span><p>{th ? "คุณจะได้รับคำตอบโดยปกติภายใน 2 วันทำการ" : "You can usually expect a reply within two working days."}</p></li><li><span>03</span><p>{th ? "หากไม่เหมาะกับงานนี้ เราจะบอกตรง ๆ และแนะนำทางอื่นเมื่อทำได้" : "If the review is not the right fit, we will say so and suggest another route when possible."}</p></li></ol>
+				<div><strong>{th ? "กรุณาอย่าส่ง" : "Please do not send"}</strong><p>{th ? "รหัสผ่าน ข้อมูลบัตร ข้อมูลสุขภาพ ข้อมูลส่วนบุคคลของพนักงาน หรือเอกสารลับที่ยังไม่จำเป็นต่อการประเมินเบื้องต้น" : "Passwords, card details, health data, employee personal data, or confidential files that are not necessary for an initial fit review."}</p></div>
+			</aside>
+
+			<form id="inquiry-form" class="start-form" data-lang={lang} data-experiment={commercialExperiment.id}>
+				<header><p class="eyebrow">{th ? "ข้อมูลที่พอสำหรับเริ่มต้น" : "Enough context to begin"}</p><h2>{th ? "ไม่ต้องเตรียมเอกสารให้สมบูรณ์" : "No polished brief required."}</h2><p>{th ? "ช่องที่จำเป็นมีเพียงข้อมูลติดต่อ บริษัท และสิ่งที่ย้อนกลับมาหาคุณ" : "The required fields are contact details, company, and the situation that keeps returning."}</p></header>
+				<input type="hidden" name="language" value={lang} />
+				<input type="hidden" name="interest" value="decision-bottleneck-review" />
+				<input type="hidden" name="timezone" value="" />
+				<div class="two"><label>{th ? "ชื่อ" : "Name"}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? "อีเมล" : "Email"}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
+				<label>{th ? "บริษัท" : "Company"}<input name="organization" autocomplete="organization" maxlength="200" required /></label>
+				<label for="problem_context">{th ? "อะไรยังย้อนกลับมาหาคุณ" : "What keeps coming back to you?"}<span>{th ? "เขียน 1–3 ประโยค อธิบายการตัดสินใจ การอนุมัติ ข้อยกเว้น หรือพื้นที่งานหนึ่งเรื่อง" : "In 1–3 sentences, describe one recurring decision, approval, exception, or area of work."}</span><textarea id="problem_context" name="problem_context" rows="5" maxlength="3000" placeholder={th ? "ตัวอย่าง: ผู้จัดการฝ่ายขายดูแลเป้าหมายเอง แต่ส่วนลดที่นอกกรอบเล็กน้อยยังต้องส่งมาให้ฉันตัดสินใจทุกครั้ง..." : "Example: Our sales manager owns the target, but every discount outside the standard range still comes to me..."} required></textarea></label>
+				<label>{th ? "เคยลองแก้อะไรแล้ว (ไม่บังคับ)" : "What have you already tried? (optional)"}<textarea name="tried" rows="3" maxlength="1800" placeholder={th ? "เช่น เพิ่มผู้จัดการ เขียนขั้นตอนใหม่ หรือกำหนดวงเงินอนุมัติ" : "For example: hired a manager, documented the process, or set approval limits."}></textarea></label>
+				<p class="privacy">{th ? "เราใช้ข้อมูลนี้เพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น ไม่เผยแพร่บริบทของคุณ และไม่สร้างคำวินิจฉัยอัตโนมัติ" : "We use this information only to assess fit and reply. We do not publish your context or generate an automatic diagnosis."}</p>
+				<p id="form-error" class="form-error" role="alert"></p>
+				<div class="submit-row"><button class="btn btn-primary btn-lg" type="submit" data-error-message={th ? "ส่งข้อมูลไม่สำเร็จ โปรดลองอีกครั้งหรือส่งอีเมลถึง hello@seocean.co.th" : "Submission failed. Please try again or email hello@seocean.co.th."}>{th ? "ส่งคอขวดให้ปาริศอ่าน" : "Send the bottleneck to Parit"} →</button><a href={`${prefix}/commercial-terms`}>{th ? "เงื่อนไขการว่าจ้าง" : "Commercial terms"}</a></div>
+			</form>
+		</div>
+	</section>
+
+	<script is:inline>
+		const form = document.getElementById("inquiry-form");
+		form?.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			const button = form.querySelector("button[type=submit]");
+			const error = document.getElementById("form-error");
+			if (!(button instanceof HTMLButtonElement) || !error) return;
+			button.disabled = true;
+			error.textContent = "";
+			const timezoneInput = form.querySelector('input[name="timezone"]');
+			if (timezoneInput instanceof HTMLInputElement) timezoneInput.value = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+			const body = Object.fromEntries(new FormData(form).entries());
+			try {
+				const response = await fetch("/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+				const result = await response.json();
+				if (!response.ok) throw new Error(result.error || "submit_failed");
+				document.dispatchEvent(new CustomEvent("se-ocean:contact-submit"));
+				const language = form.dataset.lang;
+				location.href = `${language === "th" ? "/th" : ""}/apply/thanks?ref=${encodeURIComponent(result.ref)}`;
+			} catch {
+				error.textContent = button.dataset.errorMessage || "Submission failed.";
+				button.disabled = false;
+			}
+		});
+	</script>
+</Base>
+
+<style>
+	.start-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.start-hero__grid { display: grid; min-height: min(62svh, 39rem); grid-template-columns: 1.08fr .92fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6rem); }
+	.start-hero a { color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.start-hero h1 { max-width: 15ch; margin-top: .5rem; font-size: clamp(3rem, 5.8vw, 5.3rem); line-height: .98; letter-spacing: -.04em; }
+	.start-hero div > p:not(.eyebrow) { max-width: 44rem; margin-top: 1.3rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
+	.start-hero aside { border-top: 2px solid var(--accent-amber); background: var(--paper-2); padding: clamp(1.2rem, 3vw, 2rem); }
+	.start-hero aside > strong { display: block; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 400; }
+	.start-hero dl { margin: 1.3rem 0; border-top: 1px solid var(--line); }
+	.start-hero dl div { padding: .75rem 0; border-bottom: 1px solid var(--line); }
+	.start-hero dt { color: var(--ink-3); font-size: .68rem; }
+	.start-hero dd { margin: .3rem 0 0; color: var(--ink-2); font-size: .86rem; line-height: 1.6; }
+	.start-hero aside small { display: block; color: var(--ink-3); line-height: 1.55; }
+	.start-body { background: var(--paper-2); }
+	.start-grid { display: grid; grid-template-columns: .68fr 1.32fr; gap: clamp(2.5rem, 7vw, 5rem); align-items: start; }
+	.expectation { position: sticky; top: 6rem; }
+	.expectation ol { margin: 1.2rem 0 0; padding: 0; border-top: 1px solid var(--ink-1); list-style: none; }
+	.expectation li { display: grid; grid-template-columns: 2.3rem 1fr; gap: .8rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+	.expectation li span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.expectation li p { color: var(--ink-2); font-size: .9rem; line-height: 1.6; }
+	.expectation > div { margin-top: 1.5rem; border-left: 2px solid var(--accent-amber); padding-left: 1rem; }
+	.expectation > div strong { font-size: .85rem; }
+	.expectation > div p { margin-top: .4rem; color: var(--ink-3); font-size: .8rem; line-height: 1.6; }
+	.start-form { display: grid; gap: 1.2rem; border: 1px solid var(--line); background: var(--paper-pure); padding: clamp(1.2rem, 3vw, 2rem); }
+	.start-form header { padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
+	.start-form h2 { font-size: clamp(1.7rem, 3vw, 2.5rem); }
+	.start-form header > p:last-child { margin-top: .7rem; color: var(--ink-2); }
+	.start-form label { display: grid; gap: .45rem; color: var(--ink-1); font-size: .9rem; font-weight: 600; }
+	.start-form label span { color: var(--ink-3); font-size: .77rem; font-weight: 400; line-height: 1.55; }
+	.start-form input, .start-form textarea { width: 100%; border: 1px solid var(--line-strong); border-radius: 2px; background: #fff; padding: .85rem .9rem; color: var(--ink-1); font: inherit; font-weight: 400; }
+	.start-form input { min-height: 50px; }
+	.start-form textarea { resize: vertical; }
+	.start-form input:focus, .start-form textarea:focus { outline: 2px solid var(--accent-indigo-soft); border-color: var(--accent-indigo-deep); }
+	.two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+	.privacy { padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .82rem; line-height: 1.6; }
+	.form-error { color: var(--crit); font-size: .85rem; }
+	.submit-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+	.submit-row a { color: var(--accent-indigo-deep); font-size: .84rem; }
+	.start-form button:disabled { opacity: .6; }
+	@media (max-width: 900px) { .start-hero__grid, .start-grid { grid-template-columns: 1fr; } .expectation { position: static; } }
+	@media (max-width: 620px) { .start-hero__grid { min-height: auto; padding-block: 2.5rem 3.5rem; } .start-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem) !important; } .two { grid-template-columns: 1fr; } }
+</style>

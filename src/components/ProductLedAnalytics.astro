@@ -1,45 +1,89 @@
+---
+import { commercialExperiment } from "../data/commercial-experiment";
+const experimentId = commercialExperiment.id;
+---
 <!--
 	First-party measurement bridge. It records only public route vocabulary and
-	never reads form values, query strings, names, emails, or problem context.
+	never reads form values, names, emails, company names, or problem context.
 	A future analytics provider can consume window.dataLayer without changing
 	page components.
 -->
-<script is:inline>
+<script is:inline define:vars={{ experimentId }}>
 	(() => {
 		const allowed = new Set([
 			"page_viewed", "problem_path_opened", "service_path_viewed", "assessment_started",
 			"assessment_completed", "first_read_started", "apply_started", "inquiry_submitted",
 			"roundtable_interest", "adoption_offer_interest", "partner_referral_opened",
+			"entry_offer_view", "entry_offer_cta_click", "problem_page_view", "case_view",
+			"pricing_view", "contact_start", "contact_submit",
 		]);
 		const language = document.documentElement.lang === "th" ? "th" : "en";
 		const publicPath = location.pathname;
+		const parameters = new URLSearchParams(location.search);
+		const campaign = {
+			utm_source: parameters.get("utm_source") || sessionStorage.getItem("se_ocean_utm_source") || undefined,
+			utm_campaign: parameters.get("utm_campaign") || sessionStorage.getItem("se_ocean_utm_campaign") || undefined,
+		};
+		if (parameters.get("utm_source")) sessionStorage.setItem("se_ocean_utm_source", parameters.get("utm_source"));
+		if (parameters.get("utm_campaign")) sessionStorage.setItem("se_ocean_utm_campaign", parameters.get("utm_campaign"));
+		let referringPage;
+		try {
+			const referrer = document.referrer ? new URL(document.referrer) : null;
+			referringPage = referrer ? (referrer.origin === location.origin ? referrer.pathname : referrer.hostname) : undefined;
+		} catch {}
 		const layer = window.dataLayer = window.dataLayer || [];
+		const emitted = new Set();
 		const emit = (event, extra = {}) => {
 			if (!allowed.has(event)) return;
-			layer.push({ event, path: publicPath, language, ...extra });
+			const key = `${event}:${extra.location || extra.cta || "page"}`;
+			if (emitted.has(key)) return;
+			emitted.add(key);
+			layer.push({ event, path: publicPath, language, referring_page: referringPage, experiment_id: experimentId, ...campaign, ...extra });
 		};
 		emit("page_viewed");
 		if (/^\/(th\/)?services\//.test(publicPath)) emit("service_path_viewed", { service: publicPath.split("/").filter(Boolean).at(-1) });
 		if (/^\/(th\/)?problems\//.test(publicPath)) emit("problem_path_opened", { service: "problem-language" });
+		if (/^\/(th\/)?services\/decision-bottleneck-review$/.test(publicPath)) emit("entry_offer_view");
+		if (/^\/(th\/)?problems\//.test(publicPath)) emit("problem_page_view");
+		if (/^\/(th\/)?case-studies\//.test(publicPath)) emit("case_view", { case: publicPath.split("/").filter(Boolean).at(-1) });
 		if (/^\/(th\/)?decision-risk-self-assessment$/.test(publicPath)) emit("assessment_started");
 		if (/^\/(th\/)?apply$/.test(publicPath)) emit("apply_started");
+		document.querySelectorAll("[data-track-offer-view]").forEach(() => emit("entry_offer_view"));
+		const pricingTargets = document.querySelectorAll("[data-track-pricing]");
+		if (pricingTargets.length && "IntersectionObserver" in window) {
+			const observer = new IntersectionObserver((entries) => {
+				if (entries.some((entry) => entry.isIntersecting)) {
+					emit("pricing_view");
+					observer.disconnect();
+				}
+			}, { threshold: .45 });
+			pricingTargets.forEach((target) => observer.observe(target));
+		}
 		document.addEventListener("click", (event) => {
 			const link = event.target.closest?.("a[href]");
 			if (!link) return;
 			const href = new URL(link.href, location.origin);
 			if (href.origin !== location.origin) return;
 			const path = href.pathname;
+			if (link.dataset.trackCta || /^\/(th\/)?(start|services\/decision-bottleneck-review)$/.test(path)) {
+				emit("entry_offer_cta_click", { cta: link.dataset.trackCta || path });
+			}
 			if (/^\/(th\/)?services\/problem-first-read$/.test(path)) emit("first_read_started");
 			else if (/^\/(th\/)?apply$/.test(path)) emit("apply_started");
 			else if (/^\/(th\/)?decision-roundtable$/.test(path)) emit("roundtable_interest");
 			else if (/^\/(th\/)?technology-adoption\/(kit|lab)$/.test(path)) emit("adoption_offer_interest");
 			else if (/^\/(th\/)?partners\/(referral-brief|referral)$/.test(path)) emit("partner_referral_opened");
 		});
+		const contactForm = document.getElementById("inquiry-form");
+		contactForm?.addEventListener("focusin", () => emit("contact_start"), { once: true });
 		document.addEventListener("submit", (event) => {
 			const form = event.target;
 			if (!(form instanceof HTMLFormElement)) return;
 			if (form.id === "risk-assessment") emit("assessment_completed");
-			if (form.id === "inquiry-form" || form.id === "assessment-lead-form") emit("inquiry_submitted");
+			if (form.id === "inquiry-form" || form.id === "assessment-lead-form") {
+				emit("inquiry_submitted");
+			}
 		});
+		document.addEventListener("se-ocean:contact-submit", () => emit("contact_submit"));
 	})();
 </script>

@@ -7,6 +7,7 @@ const RATE_LIMIT = 4;
 const RATE_WINDOW = 3600;
 const ALLOWED_INTERESTS = inquiryInterestValues;
 const WORK_FORMAT_BACKWARD_MAP: Record<string, string> = {
+	"decision-bottleneck-review": "decision-bottleneck-review",
 	"problem-first-read": "problem-first-read",
 	"system-clarity-review": "problem-first-read",
 	"decision-readiness-review": "problem-first-read",

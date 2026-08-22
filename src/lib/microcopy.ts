@@ -3,6 +3,7 @@ export type Locale = "en" | "th";
 export const inquiryInterestOptions: Record<Locale, Array<[value: string, label: string]>> = {
 	en: [
 		["not-sure", "Not sure — help me identify the right starting point"],
+		["decision-bottleneck-review", "Decision Bottleneck Review"],
 		["decision-roundtable", "Decision Roundtable"],
 		["technology-adoption-kit", "Human-Centered Technology Adoption Kit"],
 		["applied-adoption-lab", "Applied Adoption Lab"],
@@ -15,6 +16,7 @@ export const inquiryInterestOptions: Record<Locale, Array<[value: string, label:
 	],
 	th: [
 		["not-sure", "ยังไม่แน่ใจ ต้องการช่วยระบุจุดเริ่มต้น"],
+		["decision-bottleneck-review", "ทบทวนคอขวดการตัดสินใจ"],
 		["decision-roundtable", "วงสนทนาการตัดสินใจ"],
 		["technology-adoption-kit", "ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้"],
 		["applied-adoption-lab", "ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง"],

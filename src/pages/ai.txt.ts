@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getKnowledgeRegistry } from "../lib/knowledge-registry";
 import { SITE_DESCRIPTION_EN, SITE_DESCRIPTION_TH, SITE_NAME, SITE_URL } from "../lib/site";
+import { commercialExperiment } from "../data/commercial-experiment";
 
 export const GET: APIRoute = async () => {
 	const registry = await getKnowledgeRegistry();
@@ -40,6 +41,9 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 ${concepts}
 
 [Decision-first pages]
+- Current entry offer: ${SITE_URL}/services/decision-bottleneck-review
+- Decision bottleneck problem: ${SITE_URL}/problems/decision-bottleneck
+- Start: ${SITE_URL}/start
 - Problems: ${SITE_URL}/problems
 - How We Think: ${SITE_URL}/how-we-think
 - How We Work: ${SITE_URL}/how-we-work
@@ -60,7 +64,9 @@ ${concepts}
 ${workFormats}
 
 [Access and pricing]
-- A buyer may bring one messy problem without choosing a service first, then go only as deep as the evidence requires.
+- The current commercial experiment is ${commercialExperiment.offerName.en} at a ${commercialExperiment.price.label.en} pilot fee for one recurring decision, approval, exception, workflow, or leader-dependency problem.
+- The review ends with a current-flow map, plausible dependency sources, two or three practical changes worth testing, and a concise action note. It is not a company-wide diagnosis or guaranteed solution.
+- A buyer whose problem does not fit this pattern may bring one messy problem without choosing a service first, then go only as deep as the evidence requires.
 - Problem First Read is a paid standalone first step, not a full diagnosis or root-cause claim.
 - System Diagnostic, System Architecture, and Implementation Stewardship deepen only when evidence justifies the next commitment.
 - Strategic Decision Advisory is a parallel path for a defined consequential decision.

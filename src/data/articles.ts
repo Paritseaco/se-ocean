@@ -615,6 +615,11 @@ export const articles: Article[] = [
 					"ช่วยได้ถ้ามีอำนาจและขอบเขตตัดสินใจชัด แต่ถ้าจ้างมาแล้วทุกเรื่องยังต้องกลับไปหาเจ้าของ คอขวดเดิมจะยังอยู่",
 			},
 		],
+		relatedLinks: [
+			{ href: "/th/problems/decision-bottleneck", label: "ดูรูปแบบคอขวดการตัดสินใจ" },
+			{ href: "/th/services/decision-bottleneck-review", label: "ดูงานทบทวนคอขวดการตัดสินใจ" },
+			{ href: "/th/how-we-work", label: "ดูวิธีทำงานและจุดหยุด" },
+		],
 	},
 	{
 		slug: "decisions-return-to-leader",
@@ -694,10 +699,10 @@ export const articles: Article[] = [
 				],
 			},
 			{
-				heading: "When an independent first read is useful",
+				heading: "When a focused review is useful",
 				paragraphs: [
-					"If a real decision is approaching—such as a senior hire, restructure, delegation change, or system investment—and several explanations seem plausible, a bounded Problem First Read can help separate what is visible from what is hypothesized, identify the evidence gap, and clarify the next responsible decision.",
-					"It does not diagnose an entire organization in one session or decide for the leader. It gives the decision owner a written, evidence-aware way to determine whether to stop, handle the issue internally, refer it, or examine the system more deeply.",
+					"If one recurring decision, approval, or exception keeps returning to the leader, a Decision Bottleneck Review can map that flow, identify the most plausible sources of dependency, and select two or three practical changes worth testing.",
+					"It does not diagnose an entire organization in one session or decide for the leader. It produces a bounded action note and makes clear what the evidence cannot yet establish. Problems outside this pattern can still begin with the broader Problem First Read.",
 				],
 			},
 		],
@@ -716,8 +721,8 @@ export const articles: Article[] = [
 			},
 		],
 		relatedLinks: [
-			{ href: "/problems/leaders-hold-every-exception", label: "Explore the leader-exception problem pattern" },
-			{ href: "/services/problem-first-read", label: "Review the Problem First Read" },
+			{ href: "/problems/decision-bottleneck", label: "Explore the decision bottleneck problem" },
+			{ href: "/services/decision-bottleneck-review", label: "Review the Decision Bottleneck Review" },
 			{ href: "/how-we-work", label: "Read how SE Ocean works with evidence and agency" },
 		],
 	},

@@ -107,6 +107,13 @@ const rules: ContextRule[] = [
 		description: (_path, lang) => t(lang, "How a live problem becomes bounded work and where the work stops.", "วิธีเปลี่ยนปัญหาจริงให้เป็นงานที่มีขอบเขต และงานหยุดตรงไหน"),
 	},
 	{
+		test: (path) => path === "/start",
+		area: { en: "Start work with SE Ocean", th: "เริ่มงานกับ SE Ocean" },
+		areaPath: "/services/decision-bottleneck-review",
+		role: (_path, lang) => t(lang, "Share one bottleneck", "เล่าคอขวดหนึ่งเรื่อง"),
+		description: (_path, lang) => t(lang, "Share enough context for Parit to assess fit. Submitting this form is not a purchase.", "เล่าบริบทเท่าที่พอประเมินความเหมาะสม การส่งแบบฟอร์มยังไม่ใช่การซื้อบริการ"),
+	},
+	{
 		test: (path) => path === "/apply" || path.startsWith("/apply/"),
 		area: { en: "Start work with SE Ocean", th: "เริ่มงานกับ SE Ocean" },
 		areaPath: "/services",

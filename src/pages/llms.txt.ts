@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import { getKnowledgeRegistry } from "../lib/knowledge-registry";
 import { SITE_NAME, SITE_URL } from "../lib/site";
+import { commercialExperiment } from "../data/commercial-experiment";
 
 export const GET: APIRoute = async () => {
 	const registry = await getKnowledgeRegistry();
@@ -41,7 +42,9 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 ${concepts}
 
 ## Commercial model
-- Buyers do not need to choose a service first. They may bring one messy problem and go only as deep as the evidence requires.
+- The current commercial front door is ${commercialExperiment.offerName.en}: one recurring decision, approval, exception, workflow, or leader-dependency problem at a ${commercialExperiment.price.label.en} pilot fee.
+- Decision Bottleneck Review produces a current-flow map, plausible dependency sources, two or three changes worth testing, and a concise action note. It is not a company-wide diagnosis, restructuring engagement, coaching, or guaranteed solution.
+- Buyers whose problem does not fit the decision-bottleneck pattern may still bring one messy problem and go only as deep as the evidence requires.
 - The public pathway is Problem First Read, System Diagnostic, System Architecture, and Implementation Stewardship, with Strategic Decision Advisory as a parallel path.
 - This is a ladder of commitment, not sophistication. It is not a mandatory funnel or automatic upsell.
 - Problem First Read is a paid standalone first step. It produces hypotheses, evidence gaps, and written direction, not a full diagnosis or root-cause claim.
@@ -72,7 +75,8 @@ Additional authority pages:
 - Applied Adoption Lab: ${SITE_URL}/technology-adoption/lab
 
 ## Contact
-- Application: ${registry.contact.apply}
+- Start with one decision bottleneck: ${SITE_URL}/start
+- General context submission: ${SITE_URL}/apply
 - Email: ${registry.contact.email}
 - Machine-readable registry: ${SITE_URL}/knowledge.json
 

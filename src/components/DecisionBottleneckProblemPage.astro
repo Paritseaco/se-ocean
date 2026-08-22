@@ -1,0 +1,86 @@
+---
+import Base from "../layouts/Base.astro";
+import { commercialExperiment, experimentPath, type CommercialLanguage } from "../data/commercial-experiment";
+
+interface Props { lang?: CommercialLanguage }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const offerPath = experimentPath("offer", lang);
+const startPath = experimentPath("start", lang);
+const symptoms = th
+	? ["ถ้าคุณหยุดตาม งานจะช้าลง", "ผู้จัดการมีข้อเสนอ แต่ยังรอให้คุณยืนยัน", "เรื่องผิดปกติทุกแบบกลายเป็นข้อยกเว้นที่ต้องถาม", "คนมีหน้าที่ แต่ยังไม่แน่ใจว่าตัดสินใจได้แค่ไหน", "คุณใช้เวลาเชื่อมข้อมูลที่แต่ละทีมถือคนละส่วน"]
+	: ["If you stop following up, work slows down", "Managers have recommendations but still wait for your confirmation", "Every unusual situation becomes an exception that needs approval", "People have responsibility but cannot tell how far their authority extends", "You keep connecting information that sits across different teams"];
+const failedMoves = th
+	? [["บอกให้ทีมตัดสินใจเองมากขึ้น", "ถ้าขอบเขตความเสี่ยงและผลที่ยอมรับได้ยังไม่ชัด คำสั่งนี้เพิ่มความกังวลมากกว่าอำนาจ"], ["จ้างผู้จัดการที่อาวุโสขึ้น", "คนใหม่ยังย้อนกลับมาถาม หากอำนาจ ข้อมูล และทางรับข้อยกเว้นยังเหมือนเดิม"], ["เพิ่มขั้นตอนอนุมัติ", "ช่วยบางความเสี่ยง แต่ทำให้ทุกเรื่องช้าลงได้ หากยังไม่แยกเรื่องปกติออกจากข้อยกเว้น"], ["เปลี่ยนโครงสร้างทีม", "เส้นรายงานใหม่ไม่จำเป็นต้องเปลี่ยนสิทธิ์ตัดสินใจจริง"]]
+	: [["Tell the team to decide more", "If risk boundaries and acceptable outcomes remain unclear, the instruction creates anxiety rather than authority."], ["Hire a more senior manager", "The new person may still return to the founder when authority, information, and the exception route remain unchanged."], ["Add another approval step", "This may protect one risk while slowing everything if routine work and true exceptions are not separated."], ["Change the org chart", "New reporting lines do not automatically move real decision rights."]];
+---
+
+<Base lang={lang} title={th ? "มอบหมายงานแล้ว ทำไมการตัดสินใจยังกลับมาที่คุณ — SE Ocean" : "Why do decisions still come back to you? — SE Ocean"} description={commercialExperiment.targetSituation[lang]}>
+	<section class="problem-hero" data-track-problem-page>
+		<div class="container problem-hero__grid"><div><a href={`${prefix}/problems`}>← {th ? "ปัญหาอื่นที่ SE Ocean ช่วยอ่าน" : "Other problems SE Ocean can examine"}</a><p class="eyebrow">{th ? "คอขวดการตัดสินใจ" : "Decision bottleneck"}</p><h1>{commercialExperiment.headline[lang]}</h1><p>{commercialExperiment.targetSituation[lang]}</p><div><a class="btn btn-primary btn-lg" href={offerPath} data-track-cta="problem-offer">{commercialExperiment.primaryCta[lang]} →</a><a href="#signals">{th ? "ดูสัญญาณ" : "See the signals"} ↓</a></div></div><aside><span>{th ? "คำถามที่ควรถามก่อน" : "A better first question"}</span><blockquote>{th ? "ทีมไม่กล้าตัดสินใจ หรือระบบยังไม่ทำให้การตัดสินใจปลอดภัย" : "Is the team unwilling to decide—or has the system never made the decision safe?"}</blockquote><small>{th ? "หน้านี้ช่วยให้เห็นรูปแบบ ไม่ใช่การวินิจฉัยองค์กร" : "This page helps recognize a pattern. It is not an organizational diagnosis."}</small></aside></div>
+	</section>
+
+	<section id="signals" class="signals section"><div class="container signals__grid"><header><p class="eyebrow">{th ? "สิ่งที่คุณอาจกำลังเห็น" : "What you may be seeing"}</p><h2>{th ? "งานถูกมอบหมายแล้ว แต่ความปลอดภัยในการตัดสินใจยังไม่ถูกมอบตาม" : "Work was delegated. Decision safety was not."}</h2></header><div>{symptoms.map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div></div></section>
+
+	<section class="interpretation section"><div class="container interpretation__grid"><div><p class="eyebrow">{th ? "อย่ารีบสรุปว่าเป็นปัญหาคน" : "Do not collapse this into a people problem"}</p><h2>{th ? "อาการเหมือนกัน อาจเกิดจากโครงสร้างคนละแบบ" : "The same symptom can be produced by different structures."}</h2><p>{th ? "คอขวดอาจอยู่ที่เกณฑ์ตัดสินใจ อำนาจ ข้อมูล แรงจูงใจ ความรู้ที่ไม่ถูกถ่ายทอด หรือขั้นตอนที่ออกแบบรอบผู้นำ การเลือกทางแก้ก่อนรู้ว่ากำลังเกิดอะไร อาจเพียงย้ายปัญหาไปจุดใหม่" : "The bottleneck may sit in decision thresholds, authority, information, incentives, tacit knowledge, or a workflow designed around the leader. Choosing a fix before locating the dependency may only move the problem."}</p></div><div class="cause-map"><div><span>{th ? "อาการที่เห็น" : "Visible symptom"}</span><strong>{th ? "ทุกเรื่องกลับมาที่ผู้นำ" : "Everything returns to the leader"}</strong></div><i aria-hidden="true"></i><ul>{(th ? ["อำนาจไม่ตามความรับผิดชอบ", "ข้อมูลไม่พร้อมในจังหวะตัดสินใจ", "ไม่มีเกณฑ์แยกข้อยกเว้น", "ความรู้สำคัญยังอยู่ในหัวคนเดียว"] : ["Authority does not follow responsibility", "Information is not ready at the moment of choice", "No rule separates exceptions from routine work", "Critical judgment remains in one person's head"]).map((item) => <li>{item}</li>)}</ul></div></div></section>
+
+	<section class="failed section"><div class="container"><header><p class="eyebrow">{th ? "ทำไมทางแก้ที่สมเหตุสมผลยังไม่ช่วย" : "Why reasonable fixes may not work"}</p><h2>{th ? "ถ้าจุดพึ่งพายังอยู่ การเปลี่ยนคนหรือขั้นตอนอาจไม่ลดภาระของผู้นำ" : "If the dependency remains, changing people or process may not reduce the leader's load."}</h2></header><div>{failedMoves.map(([title, body], index) => <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
+
+	<section class="offer section" data-track-offer-view><div class="container offer__grid"><header><p class="eyebrow">{th ? "จุดเริ่มที่มีขอบเขต" : "A bounded first step"}</p><h2>{commercialExperiment.offerName[lang]}</h2><p>{commercialExperiment.proposition[lang]}</p></header><aside data-track-pricing><strong>{commercialExperiment.price.label[lang]}</strong><p>{commercialExperiment.duration[lang]}</p><ul>{commercialExperiment.deliverables[lang].slice(0, 4).map((item) => <li>{item}</li>)}</ul><a class="btn btn-primary" href={startPath} data-track-cta="problem-start">{th ? "เล่าคอขวดหนึ่งเรื่อง" : "Share one bottleneck"} →</a><small>{th ? "งานนี้ไม่ใช่การวินิจฉัยทั้งองค์กร และไม่บังคับให้จ้างงานถัดไป" : "This is not a company-wide diagnosis and creates no obligation to continue."}</small></aside></div></section>
+
+	<section class="proof-path section"><div class="container proof-path__grid"><div><p class="eyebrow">{th ? "อยากเห็นวิธีคิดก่อน" : "Need more evidence first?"}</p><h2>{th ? "อ่านกรณีจริง วิธีทำงาน หรือบทความที่อธิบายวงจรการตัดสินใจ" : "Read a real case, the working method, or the essay behind this pattern."}</h2></div><div><a href={`${prefix}/case-studies`}><span>{th ? "กรณีจริง" : "Cases"}</span><strong>{th ? "ดูสิ่งที่ทำ ผลลัพธ์ และขอบเขตที่ยังกล่าวอ้างไม่ได้" : "See what was done, what changed, and what remains unclaimed"}</strong></a><a href={`${prefix}/how-we-work`}><span>{th ? "วิธีทำงาน" : "How we work"}</span><strong>{th ? "ดูวิธีแยกข้อเท็จจริง สมมติฐาน และจุดหยุด" : "See how facts, hypotheses, authority, and stopping points are separated"}</strong></a><a href={th ? "/th/blog/founder-bottleneck" : "/blog/decisions-return-to-leader"}><span>{th ? "บทความ" : "Essay"}</span><strong>{th ? "เจ้าของธุรกิจต้องตัดสินใจทุกเรื่อง" : "Why important decisions keep returning to one leader"}</strong></a></div></div></section>
+</Base>
+
+<style>
+	.problem-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.problem-hero__grid { display: grid; min-height: min(68svh, 42rem); grid-template-columns: 1.15fr .85fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6rem); }
+	.problem-hero a:not(.btn) { color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.problem-hero h1 { max-width: 13ch; margin-top: .5rem; font-size: clamp(3rem, 6vw, 5.5rem); line-height: .96; letter-spacing: -.04em; }
+	.problem-hero div > p:not(.eyebrow) { max-width: 45rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
+	.problem-hero div > div { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.8rem; }
+	.problem-hero aside { border-top: 2px solid var(--accent-amber); background: var(--paper-2); padding: clamp(1.3rem, 3vw, 2rem); }
+	.problem-hero aside span { color: var(--accent-amber-readable); font-size: .72rem; }
+	.problem-hero blockquote { margin: 1rem 0; font-family: var(--font-heading); font-size: clamp(1.45rem, 2.6vw, 2.15rem); line-height: 1.35; }
+	.problem-hero aside small { color: var(--ink-3); line-height: 1.55; }
+	.signals { background: var(--paper-2); }
+	.signals__grid, .interpretation__grid, .offer__grid, .proof-path__grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
+	.signals h2, .interpretation h2, .failed h2, .offer h2, .proof-path h2 { max-width: 22ch; font-size: clamp(2rem, 3.8vw, 3.5rem); line-height: 1.08; }
+	.signals__grid > div { border-top: 1px solid var(--ink-1); }
+	.signals article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+	.signals span, .failed article > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.signals p { font-size: 1.05rem; }
+	.interpretation { background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.interpretation h2 { color: #fff; }
+	.interpretation :global(.eyebrow) { color: var(--accent-amber-on-dark); }
+	.interpretation__grid > div:first-child > p:last-child { margin-top: 1.2rem; color: var(--ink-on-dark-soft); line-height: 1.8; }
+	.cause-map { border: 1px solid var(--line-on-dark); padding: clamp(1.2rem, 3vw, 2rem); }
+	.cause-map > div { text-align: center; }
+	.cause-map span { display: block; color: var(--accent-amber-on-dark); font-size: .7rem; }
+	.cause-map strong { display: block; margin-top: .5rem; color: #fff; font-family: var(--font-heading); font-size: 1.7rem; font-weight: 400; }
+	.cause-map i { display: block; width: 1px; height: 3rem; margin: 1rem auto; background: var(--accent-amber-on-dark); }
+	.cause-map ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0; padding: 1px; background: var(--line-on-dark); list-style: none; }
+	.cause-map li { background: var(--paper-dark-raised); padding: 1rem; color: #fff; font-size: .84rem; }
+	.failed { background: var(--paper); }
+	.failed header { display: grid; grid-template-columns: .75fr 1.25fr; gap: 3rem; }
+	.failed > .container > div { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; border: 1px solid var(--line); background: var(--line); gap: 1px; }
+	.failed article { background: var(--paper-2); padding: 1.3rem; }
+	.failed h3 { margin-top: .8rem; font-size: 1.25rem; }
+	.failed article p { margin-top: .7rem; color: var(--ink-2); line-height: 1.7; }
+	.offer { border-block: 1px solid var(--line); background: var(--paper-2); }
+	.offer header > p:last-child { margin-top: 1.2rem; color: var(--ink-2); line-height: 1.8; }
+	.offer aside { border-top: 2px solid var(--accent-indigo-deep); background: var(--paper); padding: clamp(1.3rem, 3vw, 2rem); }
+	.offer aside > strong { display: block; font-family: var(--font-heading); font-size: 2.6rem; font-weight: 400; }
+	.offer aside > p { margin-top: .7rem; color: var(--ink-2); }
+	.offer ul { display: grid; gap: .55rem; margin: 1.2rem 0; padding: 0; list-style: none; }
+	.offer li { color: var(--ink-2); }
+	.offer li::before { content: "—"; margin-right: .5rem; color: var(--accent-amber-readable); }
+	.offer small { display: block; margin-top: 1rem; color: var(--ink-3); line-height: 1.55; }
+	.proof-path { background: var(--paper); }
+	.proof-path__grid > div:last-child { border-top: 1px solid var(--ink-1); }
+	.proof-path a { display: grid; gap: .35rem; padding: 1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+	.proof-path a span { color: var(--accent-amber-readable); font-size: .7rem; }
+	.proof-path a strong { font-size: 1rem; }
+	@media (max-width: 900px) { .problem-hero__grid, .signals__grid, .interpretation__grid, .failed header, .offer__grid, .proof-path__grid { grid-template-columns: 1fr; } }
+	@media (max-width: 620px) { .problem-hero__grid { min-height: auto; padding-block: 2.5rem 3.5rem; } .problem-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem) !important; } .cause-map ul, .failed > .container > div { grid-template-columns: 1fr; } }
+</style>

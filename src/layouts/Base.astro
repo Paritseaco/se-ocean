@@ -102,7 +102,7 @@ const schemaGraph = [
 
 const prefix = isThai ? "/th" : "";
 const navigationContext = getNavigationContext(pathname, lang);
-const navMenus = isThai
+const _navMenus = isThai
 	? [
 		{
 			label: "ปัญหาที่ช่วยแก้",
@@ -175,7 +175,7 @@ const navMenus = isThai
 			],
 		},
 	];
-const utilityNav = isThai
+const _utilityNav = isThai
 	? [
 		{ href: "/th/insights", label: "บทความ" },
 		{ href: "/th/search", label: "ค้นหา" },
@@ -186,6 +186,10 @@ const utilityNav = isThai
 		{ href: "/search", label: "Search" },
 		{ href: "/about", label: "About" },
 	];
+// Retained as the source for any future progressive-navigation treatment; the
+// commercial header intentionally exposes only the flat primary navigation.
+void _navMenus;
+void _utilityNav;
 const footerGroups = isThai
 	? [
 		{ title: "ปัญหาที่ช่วยแก้", text: "เริ่มจากปัญหา ไม่ใช่ชื่อบริการ", links: [["ดูปัญหาทั้งหมด", "/th/problems"], ["เครื่องมือช่วยเรียกชื่อปัญหา", "/th/problem-naming-tool"], ["ประเมินความเสี่ยงของการตัดสินใจ", "/th/decision-risk-self-assessment"], ["คำถามที่พบบ่อย", "/th/faq"]] },
@@ -198,6 +202,21 @@ const footerGroups = isThai
 		{ title: "Start work with SE Ocean", text: "See scope, outputs, and stopping points", links: [["Problem First Read", "/services/problem-first-read"], ["All commissionable work", "/services"], ["Working method", "/how-we-work"], ["Technology adoption", "/technology-adoption"], ["Insights", "/insights"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
 	];
 const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+const primaryNav = isThai
+	? [
+		{ href: "/th/problems", label: "ปัญหาที่ช่วยแก้" },
+		{ href: "/th/services", label: "วิธีที่ช่วย" },
+		{ href: "/th/case-studies", label: "กรณีจริง" },
+		{ href: "/th/insights", label: "บทความ" },
+		{ href: "/th/about", label: "เกี่ยวกับ" },
+	]
+	: [
+		{ href: "/problems", label: "Problems" },
+		{ href: "/services", label: "How We Help" },
+		{ href: "/case-studies", label: "Cases" },
+		{ href: "/insights", label: "Insights" },
+		{ href: "/about", label: "About" },
+	];
 ---
 
 <!doctype html>
@@ -251,23 +270,9 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 					<span></span><span></span><span></span><span class="sr-only">{isThai ? "เปิดเมนู" : "Open menu"}</span>
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
-					{navMenus.map((menu) => (
-						<details class:list={["nav-menu", isActiveHref(menu.href) && "is-active"]}>
-							<summary>{menu.label}</summary>
-							<div class="nav-menu-panel">
-								<p class="nav-menu-lede">{menu.lede}</p>
-								{menu.links.map((item, index) => (
-									<a href={item.href} class:list={[index === 0 && "is-start"]}>
-										<span class="nav-menu-label">{item.label}</span>
-										<small>{item.description}</small>
-									</a>
-								))}
-							</div>
-						</details>
-					))}
-					{utilityNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]}>{item.label}</a>)}
+					{primaryNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]}>{item.label}</a>)}
 					<a href={alternatePath ?? (isThai ? "/" : "/th")} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
-					<a href={`${prefix}/apply`} class="nav-cta">{isThai ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"}</a>
+					<a href={`${prefix}/start`} class="nav-cta" data-track-cta="nav-start">{isThai ? "เริ่มตรงนี้" : "Start Here"}</a>
 				</nav>
 			</div>
 		</header>
@@ -281,23 +286,10 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 					button.setAttribute("aria-expanded", String(!open));
 					panel.classList.toggle("is-open", !open);
 				});
-				const menus = [...panel.querySelectorAll(".nav-menu")];
-				const closeOtherMenus = (current) => {
-					menus.forEach((menu) => {
-						if (menu !== current) menu.removeAttribute("open");
-					});
-				};
-				menus.forEach((menu) => {
-					const summary = menu.querySelector("summary");
-					summary?.addEventListener("click", () => closeOtherMenus(menu));
-					menu.addEventListener("toggle", () => {
-						if (menu.hasAttribute("open")) closeOtherMenus(menu);
-					});
-				});
-				document.addEventListener("click", (event) => {
-					if (!(event.target instanceof Node) || panel.contains(event.target)) return;
-					menus.forEach((menu) => menu.removeAttribute("open"));
-				});
+				panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+					button.setAttribute("aria-expanded", "false");
+					panel.classList.remove("is-open");
+				}));
 			})();
 		</script>
 		{navigationContext && (
@@ -318,7 +310,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
 					<p>{isThai ? "อ่านปัญหาที่ซับซ้อนให้แม่น ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Read a complex problem accurately before changing the wrong people, structure, or technology."}</p>
-					<a href={`${prefix}/apply`} class="footer-apply">{isThai ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"}</a>
+					<a href={`${prefix}/start`} class="footer-apply">{isThai ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}</a>
 				</div>
 				{footerGroups.map((group) => (
 					<div class="footer-group"><h2>{group.title}</h2><p>{group.text}</p>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
@@ -357,7 +349,7 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	.body-shell .eyebrow { margin: 0 0 1rem; color: var(--accent-amber-readable); font-family: var(--font-body); font-size: .84rem; font-weight: 600; letter-spacing: .015em; text-transform: none; }
 	.btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border: 1px solid var(--ink-1); border-radius: 2px; padding: .78rem 1.2rem; font-size: .95rem; font-weight: 500; text-decoration: none; transition: background var(--transition-base), color var(--transition-base), transform var(--transition-base); }
 	.btn:hover { transform: translateY(-2px); }
-	.btn:focus-visible, .nav-link:focus-visible, .lang-switch:focus-visible, .nav-cta:focus-visible, .site-logo:focus-visible, .footer-group a:focus-visible, .footer-apply:focus-visible, .nav-menu summary:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 3px; }
+	.btn:focus-visible, .nav-link:focus-visible, .lang-switch:focus-visible, .nav-cta:focus-visible, .site-logo:focus-visible, .footer-group a:focus-visible, .footer-apply:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 3px; }
 	.btn-primary { border-color: var(--accent-indigo-deep); background: var(--accent-indigo-deep); color: #fff; }
 	.btn-secondary { background: transparent; color: var(--ink-1); }
 	.btn-lg { min-height: 50px; padding-inline: 1.3rem; }
@@ -367,9 +359,10 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 76%, transparent); background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(18px); }
 	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; gap: 1.5rem; }
 	.site-logo { display: inline-flex; text-decoration: none; }
-	.nav-links { display: flex; align-items: center; gap: .95rem; }
-	.nav-link, .lang-switch { color: var(--ink-2); font-size: .95rem; font-weight: 400; text-decoration: none; }
+	.nav-links { display: flex; align-items: center; gap: clamp(.7rem, 1.4vw, 1.25rem); }
+	.nav-link, .lang-switch { position: relative; color: var(--ink-2); font-size: .88rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
 	.nav-link:hover, .nav-link.is-active, .lang-switch:hover { color: var(--accent-indigo); }
+	.nav-link.is-active::after { content: ""; position: absolute; right: 0; bottom: -.55rem; left: 0; height: 1px; background: var(--accent-amber); }
 	.nav-menu { position: relative; }
 	.nav-menu summary { display: inline-flex; min-height: 2.25rem; align-items: center; color: var(--ink-2); cursor: pointer; font-size: .88rem; list-style: none; }
 	.nav-menu summary::-webkit-details-marker { display: none; }
@@ -386,7 +379,8 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 	.nav-menu-label { color: var(--ink-1); font-size: .92rem; font-weight: 500; }
 	.nav-menu-panel a:hover .nav-menu-label { color: var(--accent-indigo-deep); }
 	.nav-menu-panel small { color: var(--ink-3); font-size: .73rem; line-height: 1.5; }
-	.nav-cta { border-bottom: 1px solid var(--accent-indigo-deep); color: var(--accent-indigo-deep); padding: .38rem 0; font-size: .88rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+	.nav-cta { display: inline-flex; min-height: 2.5rem; align-items: center; border: 1px solid var(--accent-indigo-deep); background: var(--accent-indigo-deep); color: #fff; padding: .55rem .85rem; font-size: .82rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background var(--transition-fast), transform var(--transition-fast); }
+	.nav-cta:hover { background: var(--ocean-900); transform: translateY(-1px); }
 	.nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; flex-direction: column; gap: 4px; }
 	.nav-toggle:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
 	.nav-toggle span:not(.sr-only) { width: 20px; height: 1px; background: currentColor; }
@@ -425,7 +419,9 @@ const isActiveHref = (href: string) => pathname === href || pathname.startsWith(
 		.nav-toggle { display: flex; }
 		.nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; max-height: calc(100vh - var(--header-height)); overflow-y: auto; align-items: stretch; padding: 1.25rem; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; gap: .35rem; }
 		.nav-links.is-open { display: flex; }
-		.nav-link, .lang-switch, .nav-cta, .nav-menu summary { padding: .65rem; }
+		.nav-link, .lang-switch, .nav-cta { padding: .75rem; }
+		.nav-link.is-active::after { display: none; }
+		.nav-cta { justify-content: center; margin-top: .35rem; color: #fff; }
 		.nav-menu-panel { position: static; width: 100%; margin-top: .25rem; transform: none; box-shadow: none; }
 		.nav-menu-panel::before { display: none; }
 		.page-context__inner { grid-template-columns: 1fr; gap: .15rem; padding-block: .55rem; }

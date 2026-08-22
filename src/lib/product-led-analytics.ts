@@ -18,6 +18,13 @@ export const PRODUCT_EVENTS = [
 	"roundtable_interest",
 	"adoption_offer_interest",
 	"partner_referral_opened",
+	"entry_offer_view",
+	"entry_offer_cta_click",
+	"problem_page_view",
+	"case_view",
+	"pricing_view",
+	"contact_start",
+	"contact_submit",
 ] as const;
 
 export type ProductEventName = (typeof PRODUCT_EVENTS)[number];
@@ -28,4 +35,10 @@ export type ProductEventPayload = {
 	language: "th" | "en";
 	decision_state?: string;
 	service?: string;
+	case?: string;
+	cta?: string;
+	referring_page?: string;
+	experiment_id?: string;
+	utm_source?: string;
+	utm_campaign?: string;
 };

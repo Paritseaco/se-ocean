@@ -3,9 +3,9 @@ import { CANONICAL_ROUTES } from "./route-registry";
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
 export const SITE_DESCRIPTION_EN =
-	"SE Ocean helps leaders name and test complex organizational problems people can feel but cannot yet explain together, then carry that understanding into responsible system change.";
+	"SE Ocean helps leaders understand difficult organizational problems before changing the wrong people, structure, workflow, or technology.";
 export const SITE_DESCRIPTION_TH =
-	"SE Ocean ช่วยผู้นำตั้งชื่อและตรวจสอบปัญหาองค์กรที่ทุกคนรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้ แล้วพาความเข้าใจนั้นไปสู่การเปลี่ยนระบบอย่างรับผิดชอบ";
+	"SE Ocean ช่วยผู้นำเข้าใจปัญหาองค์กรที่ซับซ้อน ก่อนเปลี่ยนคน โครงสร้าง ขั้นตอนการทำงาน หรือเทคโนโลยีผิดจุด";
 export const SITE_DESCRIPTION = SITE_DESCRIPTION_EN;
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
 export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";

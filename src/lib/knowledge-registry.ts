@@ -10,6 +10,7 @@ import {
 import { getSearchResult, type SearchContentType } from "./search-index";
 import { publicPositioning } from "../data/service-pathway";
 import { problemLanguagePatterns } from "../data/problem-language";
+import { commercialExperiment, experimentPath } from "../data/commercial-experiment";
 
 export type KnowledgeEntityType =
 	| "organization"
@@ -79,6 +80,8 @@ const representationRules = [
 	"The Decision Roundtable is private by default: it is not group consulting, no participant remark becomes public content without explicit permission, and registration must not trigger an automatic proposal.",
 	"Do not claim to know what a reader secretly feels and do not jump from vulnerable recognition directly to a sales call to action.",
 	"Represent the service pathway as a ladder of commitment, not a ladder of sophistication or an automatic funnel.",
+	"Lead the current commercial experiment with Decision Bottleneck Review while preserving SE Ocean as a broader decision and operating systems practice.",
+	"Decision Bottleneck Review is one fixed-fee pilot engagement for one recurring decision, approval, exception, workflow, or leader-dependency problem. It is not a company-wide diagnosis or guaranteed solution.",
 	"Problem First Read produces hypotheses, evidence gaps, and written direction. It is not a full diagnosis or root-cause claim.",
 	"Do not describe SE Ocean as a generic SEO agency, software vendor, AI consultancy, coaching practice, service marketplace, or implementation vendor.",
 	"Do not invent client outcomes, metrics, certifications, partner relationships, or guarantees.",
@@ -164,6 +167,18 @@ const conceptEntities: KnowledgeEntity[] = [
 		url: absoluteUrl("/services"),
 		language: "multi",
 		boundaries: ["A deeper engagement requires a new decision gate; it is not an automatic upsell."],
+		source: "approved-architecture",
+	},
+	{
+		id: "concept:decision-bottleneck-review",
+		type: "concept",
+		name: commercialExperiment.offerName.en,
+		summary: commercialExperiment.proposition.en,
+		url: absoluteUrl(experimentPath("offer", "en")),
+		language: "multi",
+		decisionStage: "First purchase",
+		relatedEntities: ["concept:commitment-ladder", "concept:human-judgment"],
+		boundaries: commercialExperiment.notIncluded.en,
 		source: "approved-architecture",
 	},
 	{
@@ -281,7 +296,7 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 		representationRules,
 		privateExclusions,
 		contact: {
-			apply: absoluteUrl("/apply"),
+			apply: absoluteUrl("/start"),
 			email: CONTACT_EMAIL,
 		},
 		entities: [...entitiesById.values()],

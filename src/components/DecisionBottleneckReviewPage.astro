@@ -1,0 +1,147 @@
+---
+import Base from "../layouts/Base.astro";
+import { commercialExperiment, experimentPath, type CommercialLanguage } from "../data/commercial-experiment";
+
+interface Props { lang?: CommercialLanguage }
+const { lang = "en" } = Astro.props;
+const th = lang === "th";
+const prefix = th ? "/th" : "";
+const startPath = experimentPath("start", lang);
+const problemPath = experimentPath("problem", lang);
+const serviceSchema = {
+	"@context": "https://schema.org",
+	"@type": "Service",
+	name: commercialExperiment.offerName[lang],
+	description: commercialExperiment.proposition[lang],
+	provider: { "@id": "https://seocean.co.th/#organization" },
+	audience: { "@type": "Audience", audienceType: th ? "เจ้าของธุรกิจและผู้นำฝ่ายปฏิบัติการ" : "Founders and operating leaders" },
+	offers: {
+		"@type": "Offer",
+		price: String(commercialExperiment.price.amount),
+		priceCurrency: commercialExperiment.price.currency,
+		availability: "https://schema.org/LimitedAvailability",
+		url: `https://seocean.co.th${experimentPath("offer", lang)}`,
+	},
+};
+const steps = th
+	? [
+		["ข้อมูลตั้งต้น", "อธิบายหนึ่งการตัดสินใจ การอนุมัติ ข้อยกเว้น หรือพื้นที่งานที่ยังย้อนกลับมาหาคุณ พร้อมสิ่งที่เคยลอง"],
+		["คุยเจาะประเด็น 75 นาที", "วางเส้นทางจริงของงานและการส่งเรื่องขึ้นมา แยกสิ่งที่สังเกตได้ออกจากคำอธิบายที่ยังต้องตรวจ"],
+		["ระบุจุดพึ่งพา", "ดูว่าอำนาจ ความรับผิดชอบ ข้อมูล เกณฑ์ข้อยกเว้น หรือขั้นตอนตรงไหนอาจกำลังดึงการตัดสินใจกลับมาที่ผู้นำ"],
+		["เลือกสิ่งที่ควรทดลอง", "ระบุการเปลี่ยน 2–3 ข้อที่มีขอบเขตและความเสี่ยงเหมาะสมกับหลักฐานที่มี"],
+		["ส่งบันทึกแนวทาง", "รับแผนภาพ ข้อสังเกต สมมติฐาน สิ่งที่ควรทดลอง และสิ่งที่งานนี้ยังพิสูจน์ไม่ได้ภายใน 3 วันทำการ"],
+	]
+	: [
+		["Short pre-work", "Describe one recurring decision, approval, exception, or area of work, plus what you have already tried."],
+		["Focused 75-minute session", "Map the real decision and escalation flow, separating observable facts from explanations that still need testing."],
+		["Locate the dependency", "Examine where authority, responsibility, information, exception rules, or workflow may be pulling decisions back to the leader."],
+		["Choose practical tests", "Identify two or three bounded changes whose risk is proportionate to the evidence available."],
+		["Receive the action note", "Within three working days, receive the map, observations, hypotheses, tests, and what this review cannot yet establish."],
+	];
+---
+
+<Base
+	lang={lang}
+	title={`${commercialExperiment.offerName[lang]} — SE Ocean`}
+	description={commercialExperiment.proposition[lang]}
+	structuredData={serviceSchema}
+>
+	<section class="review-hero" data-track-offer-view>
+		<div class="container review-hero__grid">
+			<div><a href={problemPath}>← {th ? "กลับไปดูรูปแบบปัญหา" : "Back to the problem pattern"}</a><p class="eyebrow">{commercialExperiment.experimentLabel[lang]}</p><h1>{commercialExperiment.offerName[lang]}</h1><p>{commercialExperiment.proposition[lang]}</p><div class="hero-actions"><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="review-start">{th ? "เริ่มทบทวนหนึ่งเรื่อง" : "Start one review"} →</a><a href="#scope">{th ? "ดูขอบเขต" : "See the scope"} ↓</a></div></div>
+			<aside data-track-pricing><span>{th ? "ราคาทดลองสำหรับลูกค้ากลุ่มแรก" : "Founding Client / Pilot Price"}</span><strong>{commercialExperiment.price.label[lang]}</strong><p>{commercialExperiment.duration[lang]}</p><small>{commercialExperiment.price.note[lang]}</small></aside>
+		</div>
+	</section>
+
+	<section class="fit section">
+		<div class="container fit__grid">
+			<article><p class="eyebrow">{th ? "เหมาะเมื่อ" : "Designed for"}</p><h2>{th ? "ทีมทำงานได้ แต่ผู้นำยังเป็นจุดรับข้อยกเว้น" : "A functioning team that still routes exceptions to the leader."}</h2><ul>{(th ? ["ผู้จัดการมีความสามารถ แต่ยังลังเลเมื่อต้องใช้ดุลยพินิจ", "เรื่องเดิมถูกส่งขึ้นมาซ้ำ แม้เคยตกลงวิธีทำแล้ว", "คุณอยากมอบหมายเพิ่ม แต่ยังไม่รู้ว่าขอบเขตไหนปลอดภัย", "เลือกขั้นตอนหรือพื้นที่งานหนึ่งเรื่องที่จะตรวจได้"] : ["Managers are capable but hesitate when judgment is required", "The same issue escalates even after a process was agreed", "You want to delegate more but do not know which boundary is safe", "You can choose one workflow or business area to examine"]).map((item) => <li>{item}</li>)}</ul></article>
+			<article><p class="eyebrow">{th ? "ไม่เหมาะเมื่อ" : "Not designed for"}</p><h2>{th ? "คุณต้องการคำตอบสำหรับทั้งองค์กร หรือการยืนยันข้อสรุปที่ตัดสินไว้แล้ว" : "You need a company-wide answer or validation of a conclusion already made."}</h2><ul>{commercialExperiment.notIncluded[lang].map((item) => <li>{item}</li>)}</ul></article>
+		</div>
+	</section>
+
+	<section id="scope" class="process section">
+		<div class="container">
+			<header class="section-head"><div><p class="eyebrow">{th ? "สิ่งที่เกิดขึ้นในงานนี้" : "What happens"}</p><h2>{th ? "หนึ่งปัญหา หนึ่งเส้นทางการตัดสินใจ หนึ่งก้าวถัดไปที่รับผิดชอบ" : "One problem. One decision flow. One responsible next move."}</h2></div><p>{th ? "เราไม่เริ่มจากสมมติฐานว่าทีมไม่เก่งหรือผู้นำควรหายไปจากทุกเรื่อง เริ่มจากสิ่งที่เกิดขึ้นจริง แล้วให้หลักฐานเปลี่ยนคำอธิบายได้" : "We do not begin by assuming the team is weak or that the leader should disappear from every decision. We start with what happens and allow the evidence to change the explanation."}</p></header>
+			<ol class="process-list">{steps.map(([title, body], index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
+		</div>
+	</section>
+
+	<section class="deliverables section">
+		<div class="container deliverables__grid">
+			<header><p class="eyebrow">{th ? "สิ่งที่คุณได้รับ" : "What you receive"}</p><h2>{th ? "บันทึกสั้นที่ใช้ตัดสินใจและทดลองเปลี่ยนได้" : "A concise note you can use to decide and test."}</h2><p>{th ? "ไม่ใช่รายงานยาวเพื่อให้ดูครบ แต่เป็นสิ่งที่จำเป็นต่อปัญหานี้" : "Not a long report made to look complete—only what this problem requires."}</p></header>
+			<div class="deliverables__list">{commercialExperiment.deliverables[lang].map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div>
+		</div>
+	</section>
+
+	<section class="contract section">
+		<div class="container">
+			<header class="section-head"><div><p class="eyebrow">{th ? "ขอบเขตการว่าจ้าง" : "Commercial contract"}</p><h2>{th ? "รู้ว่าซื้ออะไร ต้องเตรียมอะไร และงานหยุดเมื่อใด" : "Know what you are buying, what is required, and where the work stops."}</h2></div><p>{th ? "งานนี้จบในตัวเอง งานถัดไปไม่ถูกเปิดหรือขายต่อโดยอัตโนมัติ" : "This engagement stands alone. Later work is neither opened nor sold automatically."}</p></header>
+			<div class="contract-grid">
+				<article><span>01</span><h3>{th ? "ข้อมูลที่ต้องใช้" : "Inputs required"}</h3><ul>{(th ? ["คำอธิบายปัญหา 1–3 ย่อหน้า", "สิ่งที่เคยลอง", "ตัวอย่างการตัดสินใจหรือข้อยกเว้น 1–3 ครั้ง", "เอกสารที่เกี่ยวข้องไม่เกิน 3 ชิ้น หากมี"] : ["A 1–3 paragraph description", "What you have already tried", "One to three examples of the recurring decision or exception", "Up to three relevant artifacts, if available"]).map((item) => <li>{item}</li>)}</ul></article>
+				<article><span>02</span><h3>{th ? "ระยะเวลา" : "Duration"}</h3><p>{commercialExperiment.duration[lang]}</p><p>{th ? "นัดติดตามสั้น ๆ เฉพาะเมื่อบันทึกต้องการคำอธิบายเพิ่ม" : "A short follow-up is included only when the note needs clarification."}</p></article>
+				<article data-track-pricing><span>03</span><h3>{th ? "ราคา" : "Price"}</h3><strong>{commercialExperiment.price.label[lang]}</strong><p>{commercialExperiment.price.note[lang]}</p></article>
+				<article><span>04</span><h3>{th ? "จุดหยุด" : "Stopping point"}</h3><p>{th ? "หยุดเมื่อคุณเห็นเส้นทางปัจจุบัน จุดพึ่งพาที่ควรตรวจ และสิ่งที่ควรทดลองเปลี่ยน 2–3 ข้อ พร้อมรู้ว่างานนี้ยังสรุปอะไรไม่ได้" : "Stop when you can see the current flow, the dependency worth examining, and two or three changes worth testing—plus what the review cannot conclude."}</p></article>
+			</div>
+	</section>
+
+	<section class="deeper section">
+		<div class="container deeper__grid"><div><p class="eyebrow">{th ? "ถ้าพบว่าปัญหาลึกกว่าเรื่องเดียว" : "If the problem is wider than one bottleneck"}</p><h2>{th ? "ผลลัพธ์อาจเป็นการหยุด ทำเอง ส่งต่อ หรือตรวจระบบให้ลึกขึ้น" : "The result may be to stop, self-handle, refer, or investigate more deeply."}</h2></div><div><p>{th ? "System Diagnostic, System Architecture หรือ Implementation Stewardship จะเกิดขึ้นก็ต่อเมื่อหลักฐานและการตัดสินใจใหม่รองรับ งานทบทวนนี้ไม่ใช่เงินมัดจำสำหรับงานที่ใหญ่กว่า" : "System Diagnostic, System Architecture, or Implementation Stewardship begins only when new evidence and a new decision justify it. This review is not a deposit on a larger engagement."}</p><a href={`${prefix}/services`}>{th ? "ดูเส้นทางงานทั้งหมด" : "See the full service pathway"} →</a></div></div>
+	</section>
+
+	<section class="review-cta section"><div class="container review-cta__grid"><div><p class="eyebrow">{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Begin with one problem"}</p><h2>{th ? "การตัดสินใจหรือข้อยกเว้นเรื่องไหนยังย้อนกลับมาที่คุณ" : "Which decision or exception still comes back to you?"}</h2></div><div><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="review-final">{th ? "เล่าคอขวด" : "Share the bottleneck"} →</a><p>{th ? "ปาริศอ่านข้อมูลด้วยตัวเอง โดยปกติตอบกลับภายใน 2 วันทำการ" : "Personally reviewed by Parit. Usually answered within two working days."}</p></div></div></section>
+</Base>
+
+<style>
+	.review-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
+	.review-hero__grid { display: grid; min-height: min(64svh, 40rem); grid-template-columns: 1.15fr .85fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6rem); }
+	.review-hero a:not(.btn) { color: var(--ink-3); font-size: .82rem; text-decoration: none; }
+	.review-hero h1 { max-width: 14ch; margin-top: .6rem; font-size: clamp(3rem, 6vw, 5.5rem); line-height: .96; letter-spacing: -.04em; }
+	.review-hero div > p:not(.eyebrow) { max-width: 46rem; margin-top: 1.4rem; color: var(--ink-2); font-size: 1.05rem; line-height: 1.8; }
+	.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.8rem; }
+	.review-hero aside { border-top: 2px solid var(--accent-amber); background: var(--paper-2); padding: clamp(1.2rem, 3vw, 2rem); }
+	.review-hero aside span { color: var(--accent-amber-readable); font-size: .72rem; }
+	.review-hero aside strong { display: block; margin-top: .7rem; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 400; }
+	.review-hero aside p { margin-top: 1rem; color: var(--ink-2); line-height: 1.65; }
+	.review-hero aside small { display: block; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink-3); line-height: 1.55; }
+	.fit { background: var(--paper-2); }
+	.fit__grid { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); background: var(--line); gap: 1px; }
+	.fit article { background: var(--paper); padding: clamp(1.3rem, 3vw, 2rem); }
+	.fit h2 { max-width: 22ch; font-size: clamp(1.6rem, 2.5vw, 2.2rem); line-height: 1.2; }
+	.fit ul, .contract-grid ul { display: grid; gap: .7rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+	.fit li, .contract-grid li { color: var(--ink-2); line-height: 1.6; }
+	.fit li::before, .contract-grid li::before { content: "—"; margin-right: .5rem; color: var(--accent-amber-readable); }
+	.section-head, .deliverables__grid, .deeper__grid, .review-cta__grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: clamp(3rem, 9vw, 8rem); align-items: end; }
+	.section-head h2, .deliverables h2, .deeper h2, .review-cta h2 { max-width: 22ch; font-size: clamp(2rem, 3.7vw, 3.4rem); line-height: 1.08; }
+	.section-head > p, .deeper__grid > div:last-child > p { color: var(--ink-2); font-size: 1.02rem; line-height: 1.8; }
+	.process { background: var(--paper); }
+	.process-list { display: grid; grid-template-columns: repeat(5, 1fr); margin: 3rem 0 0; padding: 0; border-block: 1px solid var(--line-strong); list-style: none; }
+	.process-list li { min-height: 18rem; padding: 1.2rem; border-right: 1px solid var(--line); }
+	.process-list li:last-child { border-right: 0; }
+	.process-list span, .deliverables__list span, .contract-grid article > span { color: var(--accent-amber-readable); font-family: var(--font-mono); font-size: .68rem; }
+	.process-list h3 { margin-top: 3rem; font-family: var(--font-body); font-size: .98rem; font-weight: 600; }
+	.process-list p { margin-top: .7rem; color: var(--ink-2); font-size: .84rem; line-height: 1.65; }
+	.deliverables { border-block: 1px solid var(--line); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.deliverables h2 { color: #fff; }
+	.deliverables :global(.eyebrow) { color: var(--accent-amber-on-dark); }
+	.deliverables header > p:last-child { margin-top: 1.2rem; color: var(--ink-on-dark-soft); }
+	.deliverables__list { border-top: 1px solid var(--line-on-dark); }
+	.deliverables__list article { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line-on-dark); }
+	.deliverables__list span { color: var(--accent-amber-on-dark); }
+	.deliverables__list p { color: #fff; }
+	.contract { background: var(--paper-2); }
+	.contract-grid { display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 3rem; border: 1px solid var(--line); background: var(--line); gap: 1px; }
+	.contract-grid article { background: var(--paper); padding: clamp(1.2rem, 3vw, 2rem); }
+	.contract-grid h3 { margin-top: .8rem; font-size: 1.35rem; }
+	.contract-grid p { margin-top: 1rem; color: var(--ink-2); line-height: 1.7; }
+	.contract-grid strong { display: block; margin-top: 1rem; font-family: var(--font-heading); font-size: 2.4rem; font-weight: 400; }
+	.deeper { background: var(--paper); }
+	.deeper a { display: inline-block; margin-top: 1rem; color: var(--accent-indigo-deep); font-weight: 600; text-decoration: none; }
+	.review-cta { border-top: 3px solid var(--accent-amber); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.review-cta h2 { color: #fff; }
+	.review-cta :global(.eyebrow) { color: var(--accent-amber-on-dark); }
+	.review-cta__grid > div:last-child { display: grid; justify-items: start; gap: 1rem; }
+	.review-cta__grid p { color: var(--ink-on-dark-soft); font-size: .84rem; }
+	@media (max-width: 900px) { .review-hero__grid, .fit__grid, .section-head, .deliverables__grid, .deeper__grid, .review-cta__grid { grid-template-columns: 1fr; } .process-list { grid-template-columns: 1fr 1fr; } .process-list li { min-height: 13rem; border-bottom: 1px solid var(--line); } }
+	@media (max-width: 620px) { .review-hero__grid { min-height: auto; padding-block: 2.5rem 3.5rem; } .review-hero h1 { font-size: clamp(2.7rem, 13vw, 4rem) !important; } .process-list, .contract-grid { grid-template-columns: 1fr; } .process-list li { min-height: auto; border-right: 0; } .process-list h3 { margin-top: 1.5rem; } }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
+import { commercialExperiment, experimentPath } from "../data/commercial-experiment";
 import { asStringArray, byOrder } from "../lib/cms-content";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
@@ -45,6 +46,13 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 				<p>{th ? "หน้านี้ไม่ได้วินิจฉัยองค์กรของคุณ" : "This page does not diagnose your organization."}</p>
 				<strong>{th ? "มันช่วยหาภาษาที่ใกล้กับสิ่งที่เกิดขึ้น เพื่อให้คุณรู้ว่าควรมองอะไรต่อ และยังไม่ควรสรุปอะไร" : "It helps find language close to the lived reality, so you can see what to inspect next—and what not to conclude."}</strong>
 			</aside>
+		</div>
+	</section>
+
+	<section class="featured-problem">
+		<div class="container featured-problem__grid">
+			<div><p class="eyebrow">{th ? "ปัญหาหลักที่กำลังทดสอบกับตลาด" : "Current commercial focus"}</p><h2>{commercialExperiment.headline[lang]}</h2><p>{commercialExperiment.targetSituation[lang]}</p></div>
+			<aside><span>{th ? "เริ่มจากภาษาของคนที่กำลังเจอปัญหา" : "Start with the buyer's own words"}</span><blockquote>“{th ? "ผู้จัดการของฉันเก่ง แต่เรื่องที่ไม่ปกติยังกลับมาให้ฉันตัดสินใจ" : "My managers are capable, but every unusual decision still comes back to me."}”</blockquote><a class="btn btn-primary" href={experimentPath("problem", lang)}>{th ? "ดูรูปแบบคอขวดการตัดสินใจ" : "Explore the decision bottleneck"} →</a></aside>
 		</div>
 	</section>
 
@@ -104,6 +112,14 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 	.problems-hero aside { border-top: 2px solid var(--accent-indigo-deep); background: var(--paper-2); padding: 1.25rem; }
 	.problems-hero aside p { color: var(--accent-amber-readable); font-size: .72rem; }
 	.problems-hero aside strong { display: block; margin-top: .8rem; color: var(--ink-2); font-size: .96rem; font-weight: 400; line-height: 1.7; }
+	.featured-problem { border-bottom: 1px solid var(--line); background: var(--paper-dark); color: var(--ink-on-dark-soft); padding-block: clamp(3rem, 6vw, 5rem); }
+	.featured-problem__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(3rem, 9vw, 8rem); align-items: center; }
+	.featured-problem h2 { max-width: 15ch; color: #fff; font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: 1.02; }
+	.featured-problem :global(.eyebrow) { color: var(--accent-amber-on-dark); }
+	.featured-problem__grid > div > p:last-child { max-width: 44rem; margin-top: 1rem; color: var(--ink-on-dark-soft); line-height: 1.8; }
+	.featured-problem aside { border-top: 2px solid var(--accent-amber-on-dark); background: var(--paper-dark-raised); padding: 1.4rem; }
+	.featured-problem aside > span { color: var(--accent-amber-on-dark); font-size: .7rem; }
+	.featured-problem blockquote { margin: 1rem 0 1.4rem; color: #fff; font-family: var(--font-heading); font-size: 1.45rem; line-height: 1.45; }
 	.how-to-read { border-bottom: 1px solid var(--line); }
 	.how-to-read__grid, .shared-question__grid, .quiet-invitation__grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(3rem, 9vw, 8rem); align-items: start; }
 	.how-to-read h2, .library-head h2, .shared-question h2, .quiet-invitation h2 { font-size: clamp(1.9rem, 3.1vw, 3rem); line-height: 1.15; text-wrap: balance; }
@@ -131,7 +147,7 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 	.quiet-invitation__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }
 	.quiet-invitation a { display: inline-block; margin-top: 1.4rem; color: var(--accent-indigo-deep); text-decoration: none; }
 	@media (max-width: 900px) {
-		.problems-hero__grid, .how-to-read__grid, .shared-question__grid, .quiet-invitation__grid, .library-head { grid-template-columns: 1fr; }
+		.problems-hero__grid, .featured-problem__grid, .how-to-read__grid, .shared-question__grid, .quiet-invitation__grid, .library-head { grid-template-columns: 1fr; }
 		.pattern-list > a { grid-template-columns: 2rem 1fr; }
 		.pattern-list__risk { grid-column: 2; }
 		.pattern-list b { display: none; }
