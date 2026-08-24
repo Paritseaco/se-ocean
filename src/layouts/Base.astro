@@ -36,6 +36,8 @@ interface Props {
 	lang?: SiteLang;
 	robots?: string;
 	languageAlternatePath?: string | null;
+	/** A self-contained campaign / offer page: no global navigation or full site footer. */
+	landing?: boolean;
 }
 
 const pathname = Astro.url.pathname;
@@ -53,6 +55,7 @@ const {
 	lang = inferLangFromPath(pathname),
 	robots,
 	languageAlternatePath,
+	landing = false,
 } = Astro.props;
 const isThai = lang === "th";
 const seoPage = findSeoPage(pathname);
@@ -263,6 +266,17 @@ const primaryNav = isThai
 	<body class:list={["body-shell", isThai ? "lang-th" : "lang-en"]}>
 		<EmDashBodyStart page={pageCtx} />
 		<a class="skip-link" href="#main-content">{isThai ? "ข้ามไปที่เนื้อหาหลัก" : "Skip to main content"}</a>
+		{landing ? (
+			<header class="landing-header" aria-label={isThai ? "ข้อมูลหน้าเสนอขาย" : "Offer page information"}>
+				<div class="landing-header__inner">
+					<a href="#top" class="landing-logo" aria-label="SE Ocean"><Logo variant="light" markSize={24} /></a>
+					<div class="landing-header__actions">
+						<a href={alternatePath ?? (isThai ? "/problem-first-review" : "/th/problem-first-review")} class="landing-language" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
+						<a href="#bring-a-problem" class="landing-header__cta">{isThai ? "เริ่มต้น" : "Start here"}</a>
+					</div>
+				</div>
+			</header>
+		) : <>
 		<header class="site-header">
 			<div class="nav-shell">
 				<a href={prefix || "/"} class="site-logo" aria-label="SE Ocean home"><Logo variant="light" markSize={24} /></a>
@@ -304,8 +318,16 @@ const primaryNav = isThai
 				</div>
 			</nav>
 		)}
+		</>}
 		<main id="main-content"><slot /></main>
-		<footer class="site-footer">
+		{landing ? (
+			<footer class="landing-footer">
+				<div class="landing-footer__inner">
+					<p>© {new Date().getFullYear()} SE Ocean Co., Ltd. · {isThai ? "งานนี้นำโดยปาริศ ฤทธิ์ชัย" : "This engagement is led by Parit Ritchai."}</p>
+					<a href="mailto:hello@seocean.co.th">hello@seocean.co.th</a>
+				</div>
+			</footer>
+		) : <footer class="site-footer">
 			<div class="container footer-grid">
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
@@ -321,6 +343,7 @@ const primaryNav = isThai
 				<a href={alternatePath ?? (isThai ? "/" : "/th")}>{isThai ? "English" : "ภาษาไทย"}</a>
 			</div>
 		</footer>
+		}
 		<EmDashBodyEnd page={pageCtx} />
 		<ProductLedAnalytics />
 	</body>
@@ -357,6 +380,14 @@ const primaryNav = isThai
 	.skip-link:focus { transform: translateY(0); }
 	.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 	.site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 76%, transparent); background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(18px); }
+	.landing-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(18px); }
+	.landing-header__inner { display: flex; width: min(calc(100% - 4rem), 76rem); min-height: 4.25rem; align-items: center; justify-content: space-between; margin-inline: auto; }
+	.landing-logo { display: inline-flex; text-decoration: none; }
+	.landing-header__actions { display: flex; align-items: center; gap: 1rem; }
+	.landing-language { color: var(--ink-2); font-size: .86rem; text-decoration: none; }
+	.landing-header__cta { display: inline-flex; min-height: 2.35rem; align-items: center; background: var(--accent-indigo-deep); color: #fff; padding: .5rem .78rem; font-size: .8rem; font-weight: 600; text-decoration: none; }
+	.landing-language:hover { color: var(--accent-indigo-deep); }
+	.landing-header__cta:hover { background: var(--ocean-900); }
 	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; gap: 1.5rem; }
 	.site-logo { display: inline-flex; text-decoration: none; }
 	.nav-links { display: flex; align-items: center; gap: clamp(.7rem, 1.4vw, 1.25rem); }
@@ -394,6 +425,9 @@ const primaryNav = isThai
 	.page-context li[aria-current="page"] { overflow: hidden; color: var(--ink-1); font-weight: 500; text-overflow: ellipsis; }
 	.page-context p { justify-self: end; overflow: hidden; color: var(--ink-3); font-size: .7rem; line-height: 1.4; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
 	.site-footer { border-top: 3px solid var(--accent-amber); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.landing-footer { border-top: 1px solid var(--line); background: var(--paper); }
+	.landing-footer__inner { display: flex; width: min(calc(100% - 4rem), 76rem); justify-content: space-between; gap: 1rem; margin-inline: auto; padding-block: 1.35rem; color: var(--ink-3); font-size: .75rem; }
+	.landing-footer a { color: inherit; }
 	.footer-grid { display: grid; grid-template-columns: minmax(15rem, 1.35fr) repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
 	.footer-brand { display: grid; align-content: start; gap: 1rem; max-width: 21rem; }
 	.footer-brand p { color: var(--ink-on-dark-soft); font-size: .9rem; }
@@ -442,7 +476,8 @@ const primaryNav = isThai
 		.section { padding-block: 3.5rem; }
 		main section:first-child h1 { font-size: 2.15rem !important; line-height: 1.12; }
 		body.lang-th main section:first-child h1 { font-size: 2rem !important; line-height: 1.2; }
-		.container, .nav-shell, .page-context__inner { width: min(calc(100% - 2rem), var(--max-site)); }
+		.container, .nav-shell, .page-context__inner, .landing-header__inner, .landing-footer__inner { width: min(calc(100% - 2rem), var(--max-site)); }
+		.landing-footer__inner { align-items: flex-start; flex-direction: column; }
 		.footer-grid { grid-template-columns: 1fr; }
 		.footer-bottom { align-items: flex-start; gap: 1rem; flex-direction: column; }
 	}
