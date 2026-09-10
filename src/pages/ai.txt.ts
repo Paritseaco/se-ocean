@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import { getKnowledgeRegistry } from "../lib/knowledge-registry";
 import { SITE_DESCRIPTION_EN, SITE_DESCRIPTION_TH, SITE_NAME, SITE_URL } from "../lib/site";
-import { commercialExperiment } from "../data/commercial-experiment";
 
 export const GET: APIRoute = async () => {
 	const registry = await getKnowledgeRegistry();
@@ -25,7 +24,7 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 - English: ${SITE_DESCRIPTION_EN}
 - Thai: ${SITE_DESCRIPTION_TH}
 - Category: ${registry.positioning.category}
-- Founder: Parit Ritchai
+- Founder: Parit Ritchai (she/her; Thai: ปาริศ or ฉัน)
 - Core philosophy: ${registry.positioning.corePhilosophy}
 - Core promise: ${registry.positioning.corePromise}
 - Public sequence: Felt Recognition -> Agency-preserving Clarity -> Judgment -> Orientation -> Concrete Commercial Contract
@@ -41,7 +40,11 @@ Machine-Readable-Registry: ${SITE_URL}/knowledge.json
 ${concepts}
 
 [Decision-first pages]
-- Current entry offer: ${SITE_URL}/services/decision-bottleneck-review
+- Primary entry: ${SITE_URL}/services/structural-diagnostic-sprint
+- AI workflow entry: ${SITE_URL}/services/ai-workflow-opportunity-scan
+- Urgent organisational entry: ${SITE_URL}/services/structural-crisis-chaos-room
+- Founder: ${SITE_URL}/founder
+- Curated cases and thinking: ${SITE_URL}/thinking
 - Decision bottleneck problem: ${SITE_URL}/problems/decision-bottleneck
 - Start: ${SITE_URL}/start
 - Problems: ${SITE_URL}/problems
@@ -64,24 +67,24 @@ ${concepts}
 ${workFormats}
 
 [Access and pricing]
-- The current commercial experiment is ${commercialExperiment.offerName.en} at a ${commercialExperiment.price.en.label} pilot fee for one recurring decision, approval, exception, workflow, or leader-dependency problem.
-- The review ends with a current-flow map, plausible dependency sources, two or three practical changes worth testing, and a concise action note. It is not a company-wide diagnosis or guaranteed solution.
+- Structural Diagnostic Sprint is the usual initial engagement. AI Workflow Opportunity Scan and Structural Crisis / Chaos Room are alternatives. Fees and timing are agreed in writing before work; do not invent a published price or duration.
+- The existing Decision Bottleneck Review ends with a current-flow map, plausible dependency sources, two or three practical changes worth testing, and a concise action note. It is not a company-wide diagnosis or guaranteed solution.
 - A buyer whose problem does not fit this pattern may bring one messy problem without choosing a service first, then go only as deep as the evidence requires.
 - Problem First Read is a paid standalone first step, not a full diagnosis or root-cause claim.
 - System Diagnostic, System Architecture, and Implementation Stewardship deepen only when evidence justifies the next commitment.
 - Strategic Decision Advisory is a parallel path for a defined consequential decision.
-- AI, automation, search, discovery, KPI, and governance are specialist applications, not primary service pillars.
+- The full capability system is Diagnose -> Redesign -> Build -> Monitor -> Intervene. Preserve Systems Diagnosis and Architecture, Organisational Transformation, AI Automation and System Implementation, Performance/Governance/Decision Systems, and Structural Intervention/Chaos Resolution.
 - Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
 - AI Adoption is bounded use in a tool, workflow, use case, or team. AI Transformation is cross-system operating-model change and is not established by tool count, training attendance, or successful pilots alone.
-- SE Ocean may hold readiness diagnosis, human-AI operating-system architecture, and design stewardship. Data/platform engineering, technical build, security, legal work, and enterprise rollout require accountable client owners or specialists.
+- SE Ocean may hold readiness diagnosis, human-AI operating-system architecture, scoped internal-tool implementation and design stewardship. Technical ownership, acceptance criteria and specialist boundaries are agreed for each engagement.
 - The browser-based working preview stores no answers on SE Ocean systems and is not a diagnosis.
 - Stop, self-handle, and referral can be successful outcomes. Deeper work is never automatic.
 - The first conversion is sharing one-problem context, not buying a package or requesting an automatic proposal.
 - Application: ${registry.contact.apply}
 
 [Paritsea]
-- Paritsea uses dual licensing.
-- SE Ocean is an authorised commercial user.
+- Paritsea is Parit Ritchai’s public body of intellectual work, with stated provenance, versions and use boundaries.
+- SE Ocean translates selected ideas and methods into applied organisational work and commercial services, respecting the source terms.
 - A client engagement is not Paritsea certification.
 
 [Accuracy]

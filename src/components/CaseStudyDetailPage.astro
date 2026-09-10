@@ -1,4 +1,5 @@
 ---
+import CaseStudyRecord from "./CaseStudyRecord.astro";
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Card, RelatedLinks, SectionHeader } from "./primitives";
 import { NextDecision } from "./ux";
@@ -125,6 +126,19 @@ const structuredData = [
 	<section class="case-detail-body section">
 		<div class="container case-detail-grid">
 			<article class="case-detail-main">
+                <details class="case-record-summary">
+                    <summary>{isThai ? "อ่านกรณีนี้ผ่านคำถาม 8 ข้อ" : "Read this case through eight questions"}</summary>
+                    <CaseStudyRecord lang={lang} sections={{
+                        situation: data.situation || data.context,
+                        initial: data.first_assumption,
+                        constraint: data.decision_risk,
+                        examination: data.what_se_ocean_checked,
+                        reframing: data.customer_reframe || data.shared_reality_created,
+                        intervention: data.what_changed_next,
+                        outcome: data.outcome_evidence,
+                        limits: notToClaim.join('\n') || data.boundaries,
+                    }} />
+                </details>
 				<section class="case-proof-table">
 					<SectionHeader
 						eyebrow={isThai ? "โจทย์ที่ต้องมองให้ออก" : "The problem that had to be seen"}
@@ -308,6 +322,9 @@ const structuredData = [
 </Base>
 
 <style>
+ .case-record-summary { border-block:1px solid var(--line);padding:1.2rem 0;margin-bottom:2rem; }
+ .case-record-summary summary { cursor:pointer;font-weight:500;margin-bottom:1rem; }
+ .case-record-summary summary:focus-visible {outline:2px solid var(--signal-700);outline-offset:4px;}
 	.case-detail-hero {
 		border-bottom: 1px solid var(--line);
 		padding-block: 5rem;

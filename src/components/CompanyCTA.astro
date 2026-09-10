@@ -1,0 +1,5 @@
+---
+interface Props {lang?:'en'|'th'}
+const {lang='en'}=Astro.props; const th=lang==='th',p=th?'/th':'';
+---
+<section class="band final"><div class="wrap split"><div><span class="kicker">{th?'เริ่มจากสิ่งที่ยังไม่ชัด':'Start with what is unclear'}</span><h2>{th?'ยังเรียกชื่อปัญหาไม่ได้ ก็คุยกันได้':'You do not need a name for the problem yet.'}</h2></div><div><p class="lede">{th?'เล่าว่าเกิดอะไรขึ้น อะไรที่ลองไปแล้ว และทำไมเรื่องนี้จึงสำคัญตอนนี้ ปาริศจะอ่านและพิจารณาว่าควรเริ่มตรงไหน':'Tell us what is happening, what you have tried and why it matters now. Parit will review the situation and consider a reasonable starting point.'}</p><div class="actions"><a class="btn btn-primary" href={`${p}/start`} data-track-cta="company-final">{th?'เล่าปัญหาให้ฟัง':'Start with the problem'} →</a><a class="link" href="mailto:hello@seocean.co.th">hello@seocean.co.th</a></div><p class="quiet">{th?'ไม่ต้องเลือกบริการ การติดต่อยังไม่ใช่การว่าจ้าง':'No service selection needed. Contacting us is not a commitment to buy.'}</p></div></div></section>

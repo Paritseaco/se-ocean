@@ -1,0 +1,10 @@
+---
+interface Props { lang?: 'en'|'th' }
+const { lang='en' }=Astro.props;
+const th=lang==='th', p=th?'/th':'';
+---
+<div class="proof-list">
+ <article><span class="kicker">{th?'กรณีจริง · บันทึกจากผู้ก่อตั้ง':'Applied case · Founder account'}</span><h3>Farm Fun Village Organic</h3><p>{th?'เมื่อต้นทุนซื้อวัตถุดิบแทบไม่เหลือกำไร การสร้างเหตุผลให้ลูกค้าเลือกต้องเริ่มจากสิ่งที่ตรวจสอบได้ ไม่ใช่ภาพลักษณ์อย่างเดียว':'When input costs left little room for margin, a reason to choose the product had to be supported by checks the business could actually perform.'}</p><a class="link" href={`${p}/case-studies/trust-under-constraints`}>{th?'อ่านเหตุผลและขอบเขตของผลลัพธ์':'Read the reasoning and its limits'} ↗</a></article>
+ <article><span class="kicker">{th?'วิธีคิดที่เผยแพร่ · Paritsea':'Public thinking · Paritsea'}</span><h3>{th?'ทีมไม่รับผิดชอบ หรือไม่มีอำนาจตัดสินใจ?':'When “lack of ownership” may be an authority problem'}</h3><p>{th?'ตัวอย่างการตรวจคำอธิบายเรื่องพฤติกรรม ย้อนกลับไปดูเงื่อนไขที่ทำให้คนเลือกส่งเรื่องขึ้นไป':'An example of testing a claim about behaviour against the conditions in which people are expected to decide. An explanatory article, not a client result.'}</p><a class="link" href="https://paritsea.co/journal/when-employees-lack-ownership">{th?'อ่านบทความต้นฉบับภาษาอังกฤษ':'Read the original article'} ↗</a></article>
+ <article><span class="kicker">{th?'แนวคิดอ้างอิง · Paritsea':'Reference work · Paritsea'}</span><h3>{th?'ความรับผิดชอบที่ตรวจสอบโครงสร้างได้':'Make authority and responsibility inspectable'}</h3><p>{th?'ศึกษาแนวคิดเรื่องความสอดคล้องของโครงสร้าง พร้อมฉบับอ้างอิงและข้อจำกัด ไม่ใช่ใบรับรองหรือหลักฐานว่าทุกองค์กรจะได้ผลเหมือนกัน':'A versioned framework for examining structural coherence, with declared limits. A lens for inquiry, not certification or proof of business outcomes.'}</p><a class="link" href="https://paritsea.co/system/frameworks/paritsea-framework">{th?'ศึกษา Framework ภาษาอังกฤษ':'Examine the framework'} ↗</a></article>
+</div>

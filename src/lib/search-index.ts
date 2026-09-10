@@ -2,6 +2,7 @@ import { getEmDashCollection } from "emdash";
 import type { CacheHint } from "emdash";
 import { getAllArticles } from "./articles";
 import { byOrder, caseStudyHref, isPublicContent } from "./cms-content";
+import { entryOffers } from "../data/company-positioning";
 import { servicePath, servicePathway } from "../data/service-pathway";
 import { problemLanguagePatterns } from "../data/problem-language";
 import type { SiteLang } from "./site";
@@ -319,8 +320,14 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 		[article.kicker, ...article.summary, article.targetKeyword, ...article.secondaryKeywords],
 	));
 
-	const items = [
-		...pages,
+const companyItems = [
+        ...entryOffers.map(offer => createItem(lang, 'work-format', offer.slug, offer.name, offer[lang].summary, `${prefix}/services/${offer.slug}`, {}, [offer[lang].question, ...offer[lang].inputs])),
+        createItem(lang, 'page', 'founder', lang==='th'?'ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean':'Parit Ritchai, Founder of SE Ocean', lang==='th'?'วิธีคิด งานจริง และการทำงานกับความไม่แน่นอน':'Public thinking, applied work and how Parit works with uncertainty.', `${prefix}/founder`),
+        createItem(lang, 'page', 'thinking', lang==='th'?'กรณีจริงและวิธีคิด':'Cases and thinking', lang==='th'?'ตรวจเหตุผลและหลักฐานจากงานที่เผยแพร่':'Inspect the reasoning and evidence behind published work.', `${prefix}/thinking`),
+    ];
+    const items = [
+        ...companyItems,
+		...pages.filter(item => !companyItems.some(company => company?.href === item?.href)),
 		...problems,
 		...gates,
 		...workFormats,

@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { saveJourneyEvent } from "../../lib/journey-analytics";
 import { getRuntimeEnv } from "../../lib/booking-service";
 import { ensureInquiryStorage, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
 import { inquiryDecisionStateValues, inquiryInterestValues } from "../../lib/microcopy";
@@ -93,7 +94,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
 	const data = {
 		name: clean(body.name, 160), email: clean(body.email, 320), organization: clean(body.organization, 200),
-		role: clean(body.role, 160), website: clean(body.website, 300), country: clean(body.country, 100),
+		role: clean(body.role, 160), preferred_contact: clean(body.preferred_contact, 300), website: clean(body.website, 300), country: clean(body.country, 100),
 		timezone: clean(body.timezone, 100), team_size: clean(body.team_size, 50), interest: clean(body.interest, 100),
 		decision_state: clean(body.decision_state, 100),
 		situation: clean(body.problem_context ?? body.situation, 3000), tried: clean(body.tried, 2000), decision_owner: clean(body.decision_owner, 1000),
@@ -105,6 +106,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	if (!ALLOWED_INTERESTS.has(data.interest)) return json({ error: "invalid_interest" }, 400);
 	if (data.decision_state && !inquiryDecisionStateValues.has(data.decision_state)) return json({ error: "invalid_decision_state" }, 400);
 	const relatedWorkFormat = WORK_FORMAT_BACKWARD_MAP[data.interest] ?? null;
+ const contactNote = data.preferred_contact ? `Preferred contact: ${data.preferred_contact}` : null;
 
 	const env = getRuntimeEnv(locals) ?? {};
 	const kv = env.SESSION as { get(k: string): Promise<string | null>; put(k: string, v: string, o: { expirationTtl: number }): Promise<void> } | undefined;
@@ -142,9 +144,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		// the EmDash row before the INSERT OR IGNORE above. Explicitly synchronize
 		// the new intake fields so the operator view never loses decision context.
 		await db.prepare(`UPDATE ec_engagement_inquiries
-			SET decision_state = ?, related_work_format = ?, updated_at = ?
+			SET decision_state = ?, related_work_format = ?, updated_at = ?, review_notes = COALESCE(?, review_notes)
 			WHERE ref = ?`)
-			.bind(data.decision_state || null, relatedWorkFormat, createdAt, ref).run();
+			.bind(data.decision_state || null, relatedWorkFormat, createdAt, contactNote, ref).run();
+        if(contactNote) await db.prepare("UPDATE engagement_inquiries SET review_notes = ? WHERE ref = ?").bind(contactNote,ref).run();
 	} catch (error) {
 		console.error("Inquiry DB error", error);
 		return json({ error: "database_error" }, 503);
@@ -154,11 +157,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		data.organization ? `Organization: ${data.organization}` : "", data.role ? `Role: ${data.role}` : "",
 		`Interest: ${data.interest}`, data.decision_state ? `Decision state: ${data.decision_state}` : "", `Country: ${data.country}`, `Language: ${data.language}`,
 		`Situation: ${data.situation.slice(0, 700)}`].filter(Boolean).join("\n");
-	const notification = await sendTelegramNotification(env, message);
+	// Local QA must never send test enquiries to the live notification channel.
+ const local = ['localhost','127.0.0.1'].includes(new URL(request.url).hostname);
+ const notification = local ? {status: 'failed' as const, error: 'local_test_notifications_disabled'} : await sendTelegramNotification(env, message);
 	try {
 		await updateNotificationStatus(db, ref, notification.status, notification.error);
 	} catch (error) {
 		console.error("Inquiry notification status update error", error);
 	}
-	return json({ ok: true, ref }, 201);
+	// Conversion is recorded only after successful durable inquiry storage.
+ if(request.headers.get('dnt')!=='1' && request.headers.get('sec-gpc')!=='1') {
+  await saveJourneyEvent(locals,{event:'contact_submit',path:data.language==='th'?'/th/start':'/start',journey:body.journey},ref).catch(()=>false);
+ }
+ return json({ ok: true, ref }, 201);
 };

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import CompanyCTA from './CompanyCTA.astro';
+import {principles,type Language} from '../data/company-positioning';
+import '../styles/company.css';
+interface Props {lang?:Language}
+const {lang='en'}=Astro.props;const th=lang==='th',p=th?'/th':'';
+const steps=th?[
+ ['เล่าสถานการณ์ที่เกิดขึ้น','บอกสิ่งที่เห็น ผลกระทบ และสิ่งที่เคยลอง ไม่ต้องเตรียมคำวินิจฉัยหรือเลือกบริการ'],
+ ['ปาริศอ่านและพิจารณาจุดเริ่ม','อาจขอข้อมูลเพิ่ม ชวนคุยเพื่อเข้าใจโจทย์ แนะนำทางอื่น หรือบอกตรง ๆ ว่างานนี้ไม่เหมาะ'],
+ ['ตกลงขอบเขตก่อนเริ่มงาน','ระบุคำถาม ข้อมูล ผู้ร่วมงาน ระยะเวลา ค่าบริการ สิ่งส่งมอบ และจุดหยุดเป็นลายลักษณ์อักษร'],
+ ['ตรวจคำอธิบายกับงานจริง','คุยกับคนที่เกี่ยวข้อง ดูบันทึกและขั้นตอนงาน แยกข้อค้นพบจากสมมติฐาน พร้อมระบุสิ่งที่ยังไม่รู้'],
+ ['เลือกการเปลี่ยนแปลงที่มีเหตุผลรองรับ','ตัดสินใจว่าจะทดลอง ออกแบบ สร้าง ติดตาม ส่งต่อ หรือหยุด ไม่จำเป็นต้องเป็นโครงการใหญ่'],
+ ['ทำให้ตรวจและทบทวนต่อได้','งานออกแบบหรือสร้างระบบต้องมีผู้รับผิดชอบ เกณฑ์รับงาน และสัญญาณที่บอกว่าควรทบทวน']
+]:[
+ ['Describe the situation','Share what you observe, its consequences and what you have tried. No diagnosis or service selection required.'],
+ ['Parit considers a starting point','She may ask for context, suggest a conversation, recommend another route or explain why the work is not a fit.'],
+ ['Agree the work before it begins','Put the question, evidence access, participants, timing, fee, deliverables and stopping point in writing.'],
+ ['Examine explanations against real work','Speak with the people involved, inspect relevant records and workflows, and separate findings from hypotheses and unknowns.'],
+ ['Choose a proportionate intervention','Decide whether to test, redesign, build, monitor, refer or stop. The result need not be a large project.'],
+ ['Make the work reviewable','Design and implementation need an owner, acceptance criteria and signals that trigger a review.']
+];
+---
+<Base hideContext lang={lang} title={th?'วิธีทำงานร่วมกับ SE Ocean':'How we work — SE Ocean'} description={th?'เริ่มจากสถานการณ์ที่เกิดขึ้น ตกลงขอบเขต ตรวจหลักฐาน และเลือกการเปลี่ยนแปลงที่เหมาะสม โดยปาริศร่วมทำงานด้วยตัวเอง':'What happens after you contact SE Ocean: personal context review, agreed scope, evidence-led examination and a proportionate next action.'}><div class="company"><section class="hero"><div class="wrap detail-hero"><span class="kicker">{th?'วิธีทำงานร่วมกัน':'How we work'}</span><h1>{th?'เริ่มจากสิ่งที่เกิดขึ้นจริง จบด้วยการตัดสินใจที่มีเหตุผลรองรับ':'Start with what is happening. Leave with a reasoned next move.'}</h1><p class="lede">{th?'เรายังไม่เลือกคำตอบก่อนตรวจโจทย์ และไม่ขยายงานเพียงเพราะทำได้ ทุกขั้นควรช่วยให้ตัดสินใจได้ดีขึ้น':'We agree what the work needs to establish before prescribing a solution. Each step should improve a real decision.'}</p></div></section>
+<section class="band"><div class="wrap split"><div><span class="kicker">{th?'หลังจากติดต่อ':'From first contact'}</span><h2>{th?'คุณจะรู้ว่าใครทำอะไร และตกลงเรื่องใดก่อนเริ่ม':'Know who does what, and what you are agreeing to.'}</h2><a class="link" href={`${p}/start`}>{th?'เริ่มเล่าสถานการณ์':'Share the situation'} →</a></div><ul class="rows">{steps.map(([title,body],i)=><li><span class="num">0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ul></div></section>
+<section class="band dark"><div class="wrap split"><div><span class="kicker">{th?'หลักฐาน → ข้อค้นพบ → การแก้ไข':'Evidence → Finding → Intervention'}</span><h2>{th?'แสดงเหตุผลที่เชื่อมข้อสังเกตกับสิ่งที่จะเปลี่ยน':'Make the reasoning between observation and action visible.'}</h2></div><div><p class="lede">{th?'คำบอกเล่าช่วยให้ตั้งคำถาม บันทึกและงานจริงช่วยตรวจคำอธิบาย ข้อค้นพบจึงต้องบอกทั้งสิ่งที่มีหลักฐานรองรับและสิ่งที่ยังสรุปไม่ได้':'Accounts help form questions. Records and real work help test explanations. Findings must state both what the evidence supports and what remains unresolved.'}</p><p class="lede">{th?'AI เพิ่มความเร็วในการตรวจข้อมูล สร้างเครื่องมือ และติดตามผล แต่ปาริศยังต้องทบทวนคุณภาพข้อสรุป และลูกค้ายังคงถืออำนาจตัดสินใจ':'AI can increase the speed of examination, tool building and monitoring. Parit remains responsible for reviewing the recommendation; the client retains decision authority.'}</p></div></div></section>
+<section class="band"><div class="wrap split"><div><span class="kicker">{th?'ขอบเขตและมาตรฐาน':'Principles and boundaries'}</span><h2>{th?'ความไม่แน่นอนต้องเห็นได้ ไม่ใช่ซ่อนด้วยความมั่นใจ':'Uncertainty belongs in the record.'}</h2></div><div>{principles[lang].map(([title,body])=><details><summary>{title}</summary><p>{body}</p></details>)}<details><summary>{th?'ไม่อ้างความเชี่ยวชาญที่ไม่มี':'Do not pretend expertise we do not have.'}</summary><p>{th?'ระบุเมื่อโจทย์ต้องอาศัยผู้เชี่ยวชาญด้านกฎหมาย การเงิน ความปลอดภัย หรือความรู้เฉพาะอุตสาหกรรม และตกลงหน้าที่ให้ชัดก่อนดำเนินการ':'Identify when legal, financial, safety or industry expertise is needed, and agree responsibilities before proceeding.'}</p></details></div></div></section><CompanyCTA lang={lang}/></div></Base>

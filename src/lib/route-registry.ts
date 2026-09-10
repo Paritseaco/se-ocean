@@ -22,11 +22,16 @@ export type RedirectRule = {
 const monthly = "monthly" as const;
 
 export const CANONICAL_ROUTES = [
+	{ id: "company-founder", path: "/founder", thPath: "/th/founder", title: "Parit Ritchai — Founder of SE Ocean", description: "Explore Parit Ritchai’s public thinking, applied work and approach to difficult organisational problems.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
+	{ id: "company-thinking", path: "/thinking", thPath: "/th/thinking", title: "Cases and thinking — SE Ocean", description: "Inspect applied cases, public reasoning and source frameworks before starting a conversation.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
+	{ id: "company-services-structural-diagnostic-sprint", path: "/services/structural-diagnostic-sprint", thPath: "/th/services/structural-diagnostic-sprint", title: "Structural Diagnostic Sprint — SE Ocean", description: "Examine recurring organisational problems before choosing what to change.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
+	{ id: "company-services-ai-workflow-opportunity-scan", path: "/services/ai-workflow-opportunity-scan", thPath: "/th/services/ai-workflow-opportunity-scan", title: "AI Workflow Opportunity Scan — SE Ocean", description: "Find where AI can improve work and what needs redesign first.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
+	{ id: "company-services-structural-crisis-chaos-room", path: "/services/structural-crisis-chaos-room", thPath: "/th/services/structural-crisis-chaos-room", title: "Structural Crisis / Chaos Room — SE Ocean", description: "Clarify decisions and support bounded action when organisational conditions become unstable.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
 	{
 		id: "home",
 		path: "/",
 		thPath: "/th",
-		title: "SE Ocean — Name the problem people can feel but cannot yet explain",
+		title: "SE Ocean — Understand recurring problems and build workable systems",
 		description: "SE Ocean helps leaders name and test complex organizational problems before changing people, buying tools, or restructuring the wrong part of the system.",
 		priority: 1,
 		changefreq: monthly,
@@ -37,8 +42,8 @@ export const CANONICAL_ROUTES = [
 		id: "start",
 		path: "/start",
 		thPath: "/th/start",
-		title: "Start with one decision bottleneck — SE Ocean",
-		description: "Share one recurring decision, approval, or exception for a personal fit review of the fixed-fee Decision Bottleneck Review.",
+		title: "Start with the problem — SE Ocean",
+		description: "Share what is happening with Parit at SE Ocean. No diagnosis or service selection required.",
 		priority: .98,
 		changefreq: monthly,
 		sitemap: true,

@@ -144,8 +144,8 @@ try {
 	await waitForServer();
 
 	const pages = [
-		["/", ["Too many decisions still come back to you.", "Decision Bottleneck Review", "USD 450 fixed fee", "Same symptom, different causes", "Farm Fun Village Organic", "Not every difficult problem starts with a founder bottleneck", "What keeps coming back to you?"]],
-		["/th", ["มอบหมายงานแล้ว แต่การตัดสินใจยังย้อนกลับมาที่คุณ", "ทบทวนคอขวดการตัดสินใจ", "15,000 บาท ราคาคงที่", "อาการเดียวกัน สาเหตุต่างกัน", "Farm Fun Village Organic", "ไม่ใช่ทุกปัญหาจะเริ่มที่ผู้นำ", "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้"], ["USD 450"]],
+		["/", ["The problem keeps returning.", "Structural Diagnostic Sprint", "AI Workflow Opportunity Scan", "Structural Crisis / Chaos Room", "Founder involvement is part of the engagement.", "Farm Fun Village Organic", "You do not need a name for the problem yet."]],
+		["/th", ["ปัญหากลับมาอีก", "Structural Diagnostic Sprint", "AI Workflow Opportunity Scan", "Farm Fun Village Organic", "ยังเรียกชื่อปัญหาไม่ได้ ก็คุยกันได้"]],
 		["/problems", ["Current commercial focus", "Too many decisions still come back to you.", "Everyone sees the problem", "Eight recurring realities", "Work moves. Decisions do not."]],
 		["/th/problems", ["ปัญหาหลักที่กำลังทดสอบกับตลาด", "มอบหมายงานแล้ว แต่การตัดสินใจยังย้อนกลับมาที่คุณ", "ทุกคนเห็นว่ามีปัญหา", "แปดความจริงที่พบบ่อย", "งานเดิน แต่การตัดสินใจไม่เดิน"]],
 		["/problems/decision-bottleneck", ["Too many decisions still come back to you.", "A better first question", "What you may be seeing", "Work was delegated. Decision safety was not.", "Decision Bottleneck Review", "USD 450 fixed fee", "This is not a company-wide diagnosis"]],
@@ -154,8 +154,8 @@ try {
 		["/th/problems/decisions-do-not-move", ["งานเดิน แต่การตัดสินใจไม่เดิน", "สิ่งที่ยังพิสูจน์ไม่ได้", "หลักฐานที่ควรตรวจก่อน", "สิ่งที่คุณซื้อได้ก่อน ไม่ใช่คำตอบสำเร็จรูป"]],
 		["/how-we-think", ["I do not need to know everything at the beginning", "Observation", "Treat constraints as design material", "A responsible answer changes only what the evidence and consequence require", "Help without taking authority", "See how the work proceeds", "Explore cases and evidence", "Core thinking"], ["Farm Fun Village Organic", "Retail-priced input"]],
 		["/th/how-we-think", ["ฉันไม่จำเป็นต้องรู้ทุกอย่างตั้งแต่ต้น", "สิ่งที่สังเกตได้", "ใช้ข้อจำกัดเป็นวัสดุในการออกแบบ", "ทางออกที่รับผิดชอบเปลี่ยนเท่าที่จำเป็น", "ช่วยโดยไม่เอาอำนาจการตัดสินใจไป", "ดูว่างานดำเนินต่ออย่างไร", "ดูกรณีจริงและหลักฐาน", "วิธีคิดฉบับเต็ม"], ["Farm Fun Village Organic", "วัตถุดิบราคาเท่าขายปลีก"]],
-		["/how-we-work", ["Begin with what is actually happening", "From an unnamed difficulty", "The reading discipline", "Responsibility without taking agency"]],
-		["/th/how-we-work", ["เริ่มจากสิ่งที่เกิดขึ้นจริง", "จากเรื่องที่ยังพูดไม่ออก", "วิธีอ่านปัญหา", "ช่วยตัดสินใจ โดยไม่ดึงอำนาจตัดสินใจไปจากคุณ"]],
+		["/how-we-work", ["Start with what is happening.", "Evidence → Finding → Intervention", "Uncertainty belongs in the record."]],
+		["/th/how-we-work", ["เริ่มจากสิ่งที่เกิดขึ้นจริง", "หลักฐาน → ข้อค้นพบ → การแก้ไข", "ความไม่แน่นอนต้องเห็นได้"]],
 		["/learning", ["Learning &amp; Capability Building", "USD 1,500-3,000"], ["THB"]],
 		["/th/learning", ["Learning &amp; Capability Building", "THB 50,000-100,000"], ["USD"]],
 		["/decision-risk-self-assessment", ["Decision Risk Self-Assessment", "Show Risk Pattern", "Want to start with this one problem?", "This is an initial pattern, not a diagnosis"]],
@@ -195,8 +195,8 @@ try {
 		["/th/technology-adoption/lab", ["ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง", "ทำงานร่วมกัน", "ข้อตกลงการนำเทคโนโลยีไปใช้", "แผนทดลองกับงานจริง 30 วัน", "บันทึกการทบทวนและก้าวถัดไป"]],
 		["/technology-adoption/workbook", ["noindex,follow", "Technology Adoption Working Preview", "Everything stays in your browser", "30-day experiment"]],
 		["/th/technology-adoption/workbook", ["noindex,follow", "ตัวอย่างแบบทำงานสำหรับการนำเทคโนโลยีไปใช้", "ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์", "แผนที่ผลกระทบต่อบทบาท", "พิมพ์ / บันทึก PDF"]],
-		["/services", ["Current commercial experiment", "Decision Bottleneck Review", "USD 450 fixed fee", "Commissionable work", "Problem First Read", "System Diagnostic", "System Architecture", "Implementation Stewardship", "Strategic Decision Advisory", "What you can carry forward"]],
-		["/th/services", ["ข้อเสนอที่กำลังทดสอบกับตลาด", "ทบทวนคอขวดการตัดสินใจ", "15,000 บาท ราคาคงที่", "งานที่ว่าจ้างได้", "อ่านปัญหาก่อนตัดสินใจ", "ตรวจระบบเพื่อระบุตำแหน่งของปัญหา", "ออกแบบระบบที่ต้องเปลี่ยน", "กำกับการนำแบบไปใช้จริง", "ที่ปรึกษาการตัดสินใจเชิงกลยุทธ์", "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ"], ["USD 450"]],
+		["/services", ["The full capability system", "Structural Diagnostic Sprint", "AI Workflow Opportunity Scan", "Structural Crisis / Chaos Room", "Existing focused formats"]],
+		["/th/services", ["ความสามารถทั้งระบบ", "Structural Diagnostic Sprint", "AI Workflow Opportunity Scan", "รูปแบบงานเฉพาะที่มีอยู่"]],
 		["/services/decision-bottleneck-review", ["Decision Bottleneck Review", "USD 450 fixed fee", "One problem. One decision flow. One responsible next move.", "What you receive", "Not designed for", "This engagement stands alone"]],
 		["/th/services/decision-bottleneck-review", ["ทบทวนคอขวดการตัดสินใจ", "15,000 บาท ราคาคงที่", "หนึ่งปัญหา หนึ่งเส้นทางการตัดสินใจ หนึ่งก้าวถัดไปที่รับผิดชอบ", "สิ่งที่คุณได้รับ", "ไม่เหมาะเมื่อ", "งานนี้จบในตัวเอง"], ["USD 450"]],
 		["/services/problem-first-read", ["What is a Problem First Read?", "USD 750", "90 minutes", "What you are buying", "See what you receive", "See what this does not include", "What you will hold after the work ends.", "Evidence check plan", "How to use it", "Not a full organizational diagnosis", "Stop, proceed internally, refer elsewhere"]],
@@ -219,14 +219,14 @@ try {
 		["/th/faq", ["คำตอบควรช่วยให้ตัดสินใจดีขึ้น", "ก่อนส่งบริบท"]],
 		["/about", ["Independent decision &amp; operating systems practice", "Founder-led", "The organization holds", "Explore real cases and practice contexts", "Trust may take time", "within two working days", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
 		["/th/about", ["Independent decision &amp; operating systems practice", "Founder-led", "องค์กรถือ", "ดูกรณีจริงและบริบทของงาน", "ความไว้วางใจอาจต้องใช้เวลา", "ภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
-		["/apply", ["Parit reads every message personally", "You do not need to be ready to explain everything today", "one to three sentences", "Add supporting context (optional)", "usually within two working days", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
-		["/th/apply", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้", "ไม่ต้องเตรียมข้อมูลตั้งต้นให้สมบูรณ์", "ประเมินความเหมาะสมก่อนรับงาน", "แบบสำรวจความเสี่ยงในการตัดสินใจ", "เงื่อนไขการว่าจ้าง", "1–3 ประโยค", "เพิ่มข้อมูลประกอบ (ไม่บังคับ)", "โดยปกติภายใน 2 วันทำการ", "YouTube", "Paritsea Journal", "LinkedIn", "https://www.linkedin.com/in/parit-ritchai/"], ["parit-ritchai-8b3a80324"]],
-		["/start", ["Start here", "What keeps coming back to you?", "What have you already tried?", "Decision Bottleneck Review", "USD 450 fixed fee", "Parit reviews the context personally"]],
-		["/th/start", ["เริ่มจากเรื่องเดียว", "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้", "เคยลองแก้อะไรแล้ว", "ทบทวนคอขวดการตัดสินใจ", "15,000 บาท ราคาคงที่", "ปาริศอ่านข้อมูลด้วยตัวเอง"], ["USD 450"]],
+		["/apply", ["Parit reviews it personally.", "I am not sure what the problem is yet.", "Add more context (optional)", "Send to Parit"]],
+		["/th/apply", ["ปาริศอ่านด้วยตัวเอง", "ฉันยังไม่แน่ใจว่าปัญหาคืออะไร", "เพิ่มบริบท (ไม่บังคับ)", "ส่งให้ปาริศอ่าน"]],
+		["/start", ["Tell me what is happening.", "Parit reviews it personally.", "I am not sure what the problem is yet.", "Send to Parit"]],
+		["/th/start", ["เล่าให้ฟังได้", "ปาริศอ่านด้วยตัวเอง", "ฉันยังไม่แน่ใจว่าปัญหาคืออะไร", "ส่งให้ปาริศอ่าน"]],
 		["/problem-first-review", ["You fixed the problem. Why does it keep coming back?", "Problem First Review", "USD 450", "90-minute review + written direction", "What problem keeps coming back?", "This is not payment."]],
 		["/th/problem-first-review", ["แก้ปัญหาไปแล้ว ทำไมมันยังกลับมาอีก", "ทบทวนปัญหาที่เกิดซ้ำ", "15,000 บาท", "ทบทวน 90 นาที + บันทึกแนวทางเป็นลายลักษณ์อักษร", "ปัญหาอะไรที่กลับมา แม้คุณจะพยายามแก้ไปแล้ว", "การส่งข้อมูลยังไม่ใช่การชำระเงิน"]],
-		["/apply?interest=decision-roundtable", ["Parit reads every message personally", "You do not need to be ready to explain everything today"]],
-		["/th/apply?interest=decision-roundtable", ["ปาริศอ่านทุกข้อความด้วยตัวเอง", "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้"]],
+		["/apply?interest=decision-roundtable", ["Parit reviews it personally.", "I am not sure what the problem is yet."]],
+		["/th/apply?interest=decision-roundtable", ["ปาริศอ่านด้วยตัวเอง", "ฉันยังไม่แน่ใจว่าปัญหาคืออะไร"]],
 		["/apply/thanks?ref=smoke", ["Application received", "SE Ocean", "Parit will read this personally", "within two working days", "not a purchase or a promise that a proposal will follow"], ["smoke"]],
 		["/th/apply/thanks?ref=smoke", ["ได้รับบริบทของคุณแล้ว", "SE Ocean", "ปาริศจะอ่านข้อมูลนี้ด้วยตัวเอง", "ภายใน 2 วันทำการ", "ข้อเสนอว่าจ้าง", "ดูเงื่อนไขการว่าจ้าง"], ["smoke"]],
 		["/commercial-terms", ["Commercial Terms", "Price architecture", "Problem First Read", "USD 750", "System Diagnostic", "USD 3,000–6,000 per month", "Stopping after one engagement"], ["THB"]],
@@ -239,12 +239,21 @@ try {
 		["/th/blog", ["ปัญหาธุรกิจแก้ไม่ตรงจุด"]],
 		["/sitemap.xml", ["https://seocean.co.th/start", "https://seocean.co.th/th/start", "https://seocean.co.th/problem-first-review", "https://seocean.co.th/th/problem-first-review", "https://seocean.co.th/problems/decision-bottleneck", "https://seocean.co.th/th/problems/decision-bottleneck", "https://seocean.co.th/services/decision-bottleneck-review", "https://seocean.co.th/th/services/decision-bottleneck-review", "https://seocean.co.th/problems/decisions-do-not-move", "https://seocean.co.th/th/problems/decisions-do-not-move", "https://seocean.co.th/services/problem-first-read", "https://seocean.co.th/th/services/problem-first-read", "https://seocean.co.th/case-studies/trust-under-constraints", "xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\""], ["/work-with-us", "/booking", "_emdash", "xmlns:xhtml"]],
 		["/llms.txt", ["Machine-readable registry", "felt recognition", "accountable problem reading", "Problem First Read", "Representation guidance"], ["engagement_inquiries", "_emdash", "pending_payment"]],
-		["/ai.txt", ["Machine-Readable-Registry", "Felt Recognition", "Problem First Read", "Stop, self-handle", "AI Adoption is bounded use in a tool, workflow, use case, or team", "AI Transformation is cross-system operating-model change", "SE Ocean may hold readiness diagnosis, human-AI operating-system architecture, and design stewardship", "Data/platform engineering, technical build, security, legal work, and enterprise rollout require accountable client owners or specialists", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
+		["/ai.txt", ["Machine-Readable-Registry", "Felt Recognition", "Problem First Read", "Stop, self-handle", "AI Adoption is bounded use in a tool, workflow, use case, or team", "AI Transformation is cross-system operating-model change", "scoped internal-tool implementation", "Technical ownership, acceptance criteria and specialist boundaries", "Structural Diagnostic Sprint", "Private exclusions"], ["engagement_inquiries", "_emdash", "pending_payment"]],
 		["/robots.txt", ["Sitemap: https://seocean.co.th/sitemap.xml"], []],
 		["/booking", ['content="noindex,nofollow"', "Private scheduling"]],
 	];
 
-	for (const [path, expected, unexpected = []] of pages) await expectPage(path, expected, unexpected);
+for (const prefix of ['', '/th']) {
+        for (const [slug, name] of [
+            ['structural-diagnostic-sprint', 'Structural Diagnostic Sprint'],
+            ['ai-workflow-opportunity-scan', 'AI Workflow Opportunity Scan'],
+            ['structural-crisis-chaos-room', 'Structural Crisis / Chaos Room'],
+        ]) pages.push([`${prefix}/services/${slug}`, [name, '"@type":"Service"', `https://seocean.co.th${prefix}/services/${slug}`]]);
+        pages.push([`${prefix}/founder`, ['Parit Ritchai', '"@type":"ProfilePage"', 'https://www.linkedin.com/in/parit-ritchai/']]);
+        pages.push([`${prefix}/thinking`, ['Farm Fun Village Organic', 'https://paritsea.co/journal/when-employees-lack-ownership']]);
+    }
+    for (const [path, expected, unexpected = []] of pages) await expectPage(path, expected, unexpected);
 
 	await expectDiscoveryMetadata("/services/problem-first-read", {
 		title: "What is a Problem First Read? A bounded paid first step for one difficult decision.",
@@ -265,8 +274,8 @@ try {
 		alternate: { lang: "en", href: "https://seocean.co.th/services/decision-bottleneck-review" },
 	});
 	await expectDiscoveryMetadata("/start", {
-		title: "Start with one decision bottleneck",
-		description: "Share one recurring decision, approval, or exception so SE Ocean can assess fit for a Decision Bottleneck Review.",
+		title: "Start with the problem",
+		description: "Contact Parit at SE Ocean even if you cannot name the problem yet. Share what is happening; no service selection or polished brief required.",
 		canonical: "https://seocean.co.th/start",
 		alternate: { lang: "th", href: "https://seocean.co.th/th/start" },
 	});
@@ -359,7 +368,11 @@ try {
 		if (!json.entities.some((entity) => entity.url === "https://seocean.co.th/case-studies/agensea")) {
 			throw new Error("knowledge.json: missing case-study detail entity");
 		}
-		if (privateLeakPattern.test(body)) throw new Error("knowledge.json: private data leak pattern found");
+		for (const language of ["en", "th"]) {
+            const faqs = json.entities.filter(entity => entity.type === "faq" && entity.language === language);
+            if (faqs.length < 2) throw new Error(`knowledge.json: FAQ records sharing a URL were lost for ${language}`);
+        }
+        if (privateLeakPattern.test(body)) throw new Error("knowledge.json: private data leak pattern found");
 	});
 
 	await expectRedirect("/work-with-us/reality-mapping", "/services/system-diagnostic");

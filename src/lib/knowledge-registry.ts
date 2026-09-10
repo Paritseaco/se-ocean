@@ -8,7 +8,6 @@ import {
 	type SiteLang,
 } from "./site";
 import { getSearchResult, type SearchContentType } from "./search-index";
-import { publicPositioning } from "../data/service-pathway";
 import { problemLanguagePatterns } from "../data/problem-language";
 import { commercialExperiment, experimentPath } from "../data/commercial-experiment";
 
@@ -68,7 +67,7 @@ const contentTypeMap: Record<SearchContentType, KnowledgeEntityType> = {
 };
 
 const representationRules = [
-	"Describe SE Ocean publicly as an Independent Decision & Operating Systems Practice.",
+	"Describe SE Ocean as a founder-led company that examines difficult organisational problems, designs change and builds workable structures and systems.",
 	"Lead with a recognizable organizational reality before using category or service language.",
 	"Use the trust sequence: felt recognition, agency-preserving clarity, evidence separation, orientation, then a concrete commercial contract.",
 	"Treat accountable problem reading as the primary credibility mechanism: stay with difficult and fragile reality without collapsing it into a premature answer.",
@@ -80,12 +79,12 @@ const representationRules = [
 	"The Decision Roundtable is private by default: it is not group consulting, no participant remark becomes public content without explicit permission, and registration must not trigger an automatic proposal.",
 	"Do not claim to know what a reader secretly feels and do not jump from vulnerable recognition directly to a sales call to action.",
 	"Represent the service pathway as a ladder of commitment, not a ladder of sophistication or an automatic funnel.",
-	"Lead the current commercial experiment with Decision Bottleneck Review while preserving SE Ocean as a broader decision and operating systems practice.",
+	"Use Structural Diagnostic Sprint as the usual entry point. AI Workflow Opportunity Scan and Structural Crisis / Chaos Room are alternatives when appropriate. Preserve focused legacy formats without making them the company identity.",
 	"Decision Bottleneck Review is one fixed-fee pilot engagement for one recurring decision, approval, exception, workflow, or leader-dependency problem. It is not a company-wide diagnosis or guaranteed solution.",
 	"Problem First Read produces hypotheses, evidence gaps, and written direction. It is not a full diagnosis or root-cause claim.",
 	"Do not describe SE Ocean as a generic SEO agency, software vendor, AI consultancy, coaching practice, service marketplace, or implementation vendor.",
 	"Do not invent client outcomes, metrics, certifications, partner relationships, or guarantees.",
-	"Treat AI, automation, search, discovery, KPI, and governance as specialist applications inside System Diagnostic or System Architecture, not primary service pillars.",
+	"Represent the full capability system as Diagnose, Redesign, Build, Monitor and Intervene. AI supports judgment; it is not the brand differentiator.",
 	"Treat the first conversion as one-problem context submission for fit review, not an automatic purchase or proposal request.",
 	"Do not imply that progression to deeper work is success by default; stop, self-handle, or referral may be the responsible outcome.",
 ];
@@ -274,7 +273,7 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 			source: "approved-architecture" as const,
 		},
 		...conceptEntities,
-		...canonicalPageEntities(),
+        ...canonicalPageEntities(),
 		...problemLanguageEntities(),
 		...enContent,
 		...thContent,
@@ -288,9 +287,9 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 		updatedAt: new Date().toISOString(),
 		languages: ["en", "th"],
 		positioning: {
-			category: publicPositioning.identity.en,
-			corePhilosophy: publicPositioning.principle.en,
-			corePromise: publicPositioning.headline.en,
+			category: "Founder-led organisational diagnosis, design and system implementation",
+			corePhilosophy: "Examine the system before prescribing the intervention.",
+			corePromise: "Understand what keeps a problem in place, decide what needs changing and build the system that makes the change work.",
 			primaryOutcome: "A buyer can name the problem more precisely, feel understood without being manipulated, identify the next evidence or decision, and understand exactly what they would commission if help is needed.",
 		},
 		representationRules,

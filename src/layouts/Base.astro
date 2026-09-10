@@ -17,6 +17,7 @@ import {
 	type SiteLang,
 } from "../lib/site";
 import Logo from "../components/Logo.astro";
+import JourneyAnalytics from "../components/JourneyAnalytics.astro";
 import ProductLedAnalytics from "../components/ProductLedAnalytics.astro";
 import { getNavigationContext } from "../lib/navigation-context";
 import "../styles/tokens.css";
@@ -38,6 +39,8 @@ interface Props {
 	languageAlternatePath?: string | null;
 	/** A self-contained campaign / offer page: no global navigation or full site footer. */
 	landing?: boolean;
+ canonicalPath?: string;
+ hideContext?: boolean;
 }
 
 const pathname = Astro.url.pathname;
@@ -56,6 +59,8 @@ const {
 	robots,
 	languageAlternatePath,
 	landing = false,
+ canonicalPath,
+ hideContext = false,
 } = Astro.props;
 const isThai = lang === "th";
 const seoPage = findSeoPage(pathname);
@@ -65,7 +70,7 @@ const fullTitle = resolvedTitle ? (resolvedTitle.includes(siteTitle) ? resolvedT
 const metaDescription = description || seoPage?.description || (isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN);
 const resolvedSocialTitle = socialTitle || fullTitle;
 const resolvedSocialDescription = socialDescription || metaDescription;
-const canonicalUrl = absoluteUrl(pathname);
+const canonicalUrl = absoluteUrl(canonicalPath || pathname);
 const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
 const usesDefaultSocialImage = !image || image === SITE_SOCIAL_IMAGE_PATH || socialImageUrl.endsWith(SITE_SOCIAL_IMAGE_PATH);
 const socialImageAlt = imageAlt || (usesDefaultSocialImage ? SITE_SOCIAL_IMAGE_ALT : resolvedSocialTitle);
@@ -197,29 +202,20 @@ const footerGroups = isThai
 	? [
 		{ title: "ปัญหาที่ช่วยแก้", text: "เริ่มจากปัญหา ไม่ใช่ชื่อบริการ", links: [["ดูปัญหาทั้งหมด", "/th/problems"], ["เครื่องมือช่วยเรียกชื่อปัญหา", "/th/problem-naming-tool"], ["ประเมินความเสี่ยงของการตัดสินใจ", "/th/decision-risk-self-assessment"], ["คำถามที่พบบ่อย", "/th/faq"]] },
 		{ title: "วิธีคิดและผลงานจริง", text: "ดูสายตา เหตุผล และหลักฐาน", links: [["วิธีคิดฉบับเต็ม", "/th/how-we-think"], ["กรณีจริงทั้งหมด", "/th/case-studies"], ["ผลงานและบริบท", "/th/work"], ["ที่มาของความน่าเชื่อถือและหลักฐาน", "/th/authority"]] },
-		{ title: "เริ่มงานกับ SE Ocean", text: "ดูขอบเขต ชิ้นงาน วิธีใช้ และจุดจบ", links: [["อ่านปัญหาก่อนตัดสินใจ", "/th/services/problem-first-read"], ["งานที่ว่าจ้างได้ทั้งหมด", "/th/services"], ["วิธีทำงาน", "/th/how-we-work"], ["นำเทคโนโลยีไปใช้ในองค์กร", "/th/technology-adoption"], ["บทความ", "/th/insights"], ["เกี่ยวกับ", "/th/about"], ["เงื่อนไขการว่าจ้าง", "/th/commercial-terms"]] },
+		{ title: "เริ่มงานกับ SE Ocean", text: "ดูขอบเขต ชิ้นงาน วิธีใช้ และจุดจบ", links: [["ตรวจปัญหาก่อนเปลี่ยนองค์กร", "/th/services/structural-diagnostic-sprint"], ["งานที่ว่าจ้างได้ทั้งหมด", "/th/services"], ["วิธีทำงาน", "/th/how-we-work"], ["นำเทคโนโลยีไปใช้ในองค์กร", "/th/technology-adoption"], ["บทความ", "/th/insights"], ["ปาริศ ผู้ก่อตั้ง", "/th/founder"], ["เกี่ยวกับบริษัท", "/th/about"], ["เงื่อนไขการว่าจ้าง", "/th/commercial-terms"]] },
 	]
 	: [
 		{ title: "Problems we help solve", text: "Start with the problem, not a service name", links: [["See every problem", "/problems"], ["Name the problem", "/problem-naming-tool"], ["Assess decision risk", "/decision-risk-self-assessment"], ["FAQ", "/faq"]] },
 		{ title: "Thinking and real work", text: "See the eye, reasoning, and evidence", links: [["Core thinking", "/how-we-think"], ["All real cases", "/case-studies"], ["Selected work and contexts", "/work"], ["Authority and proof", "/authority"]] },
-		{ title: "Start work with SE Ocean", text: "See scope, outputs, and stopping points", links: [["Problem First Read", "/services/problem-first-read"], ["All commissionable work", "/services"], ["Working method", "/how-we-work"], ["Technology adoption", "/technology-adoption"], ["Insights", "/insights"], ["About", "/about"], ["Commercial Terms", "/commercial-terms"]] },
+		{ title: "Start work with SE Ocean", text: "See scope, outputs, and stopping points", links: [["Structural Diagnostic Sprint", "/services/structural-diagnostic-sprint"], ["All commissionable work", "/services"], ["Working method", "/how-we-work"], ["Technology adoption", "/technology-adoption"], ["Insights", "/insights"], ["Founder", "/founder"], ["About the company", "/about"], ["Commercial Terms", "/commercial-terms"]] },
 	];
 const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-const primaryNav = isThai
-	? [
-		{ href: "/th/problems", label: "ปัญหาที่ช่วยแก้" },
-		{ href: "/th/services", label: "วิธีที่ช่วย" },
-		{ href: "/th/case-studies", label: "กรณีจริง" },
-		{ href: "/th/insights", label: "บทความ" },
-		{ href: "/th/about", label: "เกี่ยวกับ" },
-	]
-	: [
-		{ href: "/problems", label: "Problems" },
-		{ href: "/services", label: "How We Help" },
-		{ href: "/case-studies", label: "Cases" },
-		{ href: "/insights", label: "Insights" },
-		{ href: "/about", label: "About" },
-	];
+const primaryNav = [
+ {href: `${prefix}/services`, label: isThai ? 'บริการ' : 'Work / Services'},
+ {href: `${prefix}/how-we-work`, label: isThai ? 'วิธีทำงาน' : 'How We Work'},
+ {href: `${prefix}/thinking`, label: isThai ? 'กรณีจริงและวิธีคิด' : 'Cases / Thinking'},
+ {href: `${prefix}/founder`, label: isThai ? 'ปาริศ' : 'Founder'},
+];
 ---
 
 <!doctype html>
@@ -284,9 +280,9 @@ const primaryNav = isThai
 					<span></span><span></span><span></span><span class="sr-only">{isThai ? "เปิดเมนู" : "Open menu"}</span>
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
-					{primaryNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]}>{item.label}</a>)}
+					{primaryNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]} aria-current={isActiveHref(item.href) ? "page" : undefined}>{item.label}</a>)}
 					<a href={alternatePath ?? (isThai ? "/" : "/th")} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
-					<a href={`${prefix}/start`} class="nav-cta" data-track-cta="nav-start">{isThai ? "เริ่มตรงนี้" : "Start Here"}</a>
+					<a href={`${prefix}/start`} class="nav-cta" data-track-cta="nav-start">{isThai ? "เล่าปัญหาให้ฟัง" : "Start with the problem"}</a>
 				</nav>
 			</div>
 		</header>
@@ -300,13 +296,14 @@ const primaryNav = isThai
 					button.setAttribute("aria-expanded", String(!open));
 					panel.classList.toggle("is-open", !open);
 				});
-				panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+				document.addEventListener("keydown", (event) => { if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") { button.setAttribute("aria-expanded", "false"); panel.classList.remove("is-open"); button.focus(); } });
+                panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
 					button.setAttribute("aria-expanded", "false");
 					panel.classList.remove("is-open");
 				}));
 			})();
 		</script>
-		{navigationContext && (
+		{navigationContext && !hideContext && (
 			<nav class="page-context" aria-label={isThai ? "ตำแหน่งของหน้านี้" : "Page location"}>
 				<div class="page-context__inner">
 					<ol>
@@ -346,6 +343,7 @@ const primaryNav = isThai
 		}
 		<EmDashBodyEnd page={pageCtx} />
 		<ProductLedAnalytics />
+        <JourneyAnalytics />
 	</body>
 </html>
 

@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/founder/parit-ritchai-original.jpg';
+interface Props { lang?: 'en'|'th'; full?: boolean }
+const {lang='en',full=false}=Astro.props;
+const th=lang==='th',p=th?'/th':'';
+---
+<div class="split">
+ <figure class="portrait"><Image src={portrait} alt={th?'ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean':'Parit Ritchai, founder of SE Ocean'} widths={[400,640,900]} sizes="(max-width: 850px) 90vw, 38vw" loading="lazy" /><figcaption>{th?'ปาริศ ฤทธิ์ชัย · ผู้ก่อตั้ง SE Ocean':'Parit Ritchai · Founder, SE Ocean'}</figcaption></figure>
+ <div class="founder-copy"><span class="kicker">{th?'ผู้ที่จะร่วมคิดกับคุณ':'The person working through it with you'}</span><h2>{th?'ผู้ก่อตั้งร่วมทำงานตั้งแต่การตั้งคำถามจนถึงข้อสรุป':'Founder involvement is part of the engagement.'}</h2><p>{th?'ในระยะนี้ของ SE Ocean ปาริศเป็นผู้รับผิดชอบการตั้งโจทย์ ทบทวนหลักฐาน และคุณภาพของข้อเสนอด้วยตัวเอง คุณจึงได้ทำงานกับคนที่ถือเหตุผลของงาน ไม่ใช่เพียงคนที่มานำเสนอขาย':'At this stage of SE Ocean, Parit personally leads the problem framing, reviews the evidence and takes responsibility for the quality of the recommendation. You work with the person accountable for the reasoning.'}</p><p>{th?'ปาริศสนใจปัญหาที่เกิดซ้ำ โดยเฉพาะเมื่อคำอธิบายที่ฟังดูสมเหตุผลยังไม่ช่วยให้งานดีขึ้น ในบริบทที่ไม่คุ้นเคย ปาริศเริ่มจากข้อจำกัด หลักฐาน และคำถามที่ทดสอบได้ แล้วระบุว่าส่วนใดต้องอาศัยผู้เชี่ยวชาญเฉพาะทาง':'Her public work returns to recurring problems whose familiar explanations do not lead to useful change. In unfamiliar contexts, she starts with constraints, evidence and testable questions, then identifies where specialist expertise is needed.'}</p><p>{th?'SE Ocean ทำให้ดุลยพินิจนั้นถ่ายทอดผ่านแผนภาพ ข้อค้นพบ บันทึกการตัดสินใจ เครื่องมือ และวิธีทบทวนงาน เพื่อให้ลูกค้านำไปใช้ต่อได้ ไม่ต้องอาศัยการตีความของคนคนเดียวตลอดไป':'SE Ocean turns that judgment into documented findings, decision records, tools and review methods that people can use and maintain. The work should become usable beyond a conversation with the Founder.'}</p>
+ <div class="actions">{!full&&<a class="link" href={`${p}/founder`}>{th?'รู้จักวิธีทำงานของปาริศ':'How Parit works'} →</a>}<a class="link" href="https://www.linkedin.com/in/parit-ritchai/">LinkedIn ↗</a><a class="link" href="https://www.youtube.com/@paritsea">YouTube ↗</a><a class="link" href="https://paritsea.co/">Paritsea ↗</a></div></div>
+</div>

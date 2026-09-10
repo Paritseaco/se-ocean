@@ -80,7 +80,7 @@ export const problemLanguagePatterns: ProblemLanguagePattern[] = [
 			th: "คนที่ไว้ใจได้ไม่กี่คนรู้ว่าต้องโทรหาใคร ต้องตีความกฎอย่างไร และข้อยกเว้นใดรอไม่ได้ งานของเขาดูเหมือนการช่วยเหลือ จนองค์กรไม่เห็นว่ามันกลายเป็นโครงสร้างพื้นฐานไปแล้ว",
 		},
 		thingsPeopleSay: {
-			en: ["Ask her—she knows how this really works.", "He always finds a way.", "We cannot afford for them to leave right now."],
+			en: ["Ask her—she knows how this really works.", "She always finds a way.", "We cannot afford for them to leave right now."],
 			th: ["ถามเขาเลย เขารู้ว่าเรื่องนี้ทำจริงอย่างไร", "เดี๋ยวเขาก็หาทางได้", "ตอนนี้เราเสียคนนี้ไปไม่ได้"],
 		},
 		visible: {

@@ -1,11 +1,4 @@
 ---
-import { getEmDashCollection } from "emdash";
-import TractionHomePage from "../components/TractionHomePage.astro";
-import { byOrder, isPublicContent } from "../lib/cms-content";
-
-const lang = "en";
-const { entries: rawCases, cacheHint } = await getEmDashCollection("case_studies", { status: "published", limit: 10, orderBy: { order: "asc" } });
-Astro.cache.set(cacheHint);
-const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+import CompanyHome from '../components/CompanyHome.astro';
 ---
-<TractionHomePage lang={lang} caseStudies={caseStudies} />
+<CompanyHome lang="en" />

@@ -10,7 +10,9 @@ const experimentId = commercialExperiment.id;
 -->
 <script is:inline define:vars={{ experimentId }}>
 	(() => {
-		const allowed = new Set([
+		if(navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+        const storage = {getItem: (key) => { try { return sessionStorage.getItem(key); } catch { return null; } }, setItem: (key,value) => { try { sessionStorage.setItem(key,value); } catch {} }};
+        const allowed = new Set([
 			"page_viewed", "problem_path_opened", "service_path_viewed", "assessment_started",
 			"assessment_completed", "first_read_started", "apply_started", "inquiry_submitted",
 			"roundtable_interest", "adoption_offer_interest", "partner_referral_opened",
@@ -25,13 +27,13 @@ const experimentId = commercialExperiment.id;
 			: experimentId;
 		const parameters = new URLSearchParams(location.search);
 		const campaign = {
-			utm_source: parameters.get("utm_source") || sessionStorage.getItem("se_ocean_utm_source") || undefined,
-			utm_medium: parameters.get("utm_medium") || sessionStorage.getItem("se_ocean_utm_medium") || undefined,
-			utm_campaign: parameters.get("utm_campaign") || sessionStorage.getItem("se_ocean_utm_campaign") || undefined,
+			utm_source: parameters.get("utm_source") || storage.getItem("se_ocean_utm_source") || undefined,
+			utm_medium: parameters.get("utm_medium") || storage.getItem("se_ocean_utm_medium") || undefined,
+			utm_campaign: parameters.get("utm_campaign") || storage.getItem("se_ocean_utm_campaign") || undefined,
 		};
-		if (parameters.get("utm_source")) sessionStorage.setItem("se_ocean_utm_source", parameters.get("utm_source"));
-		if (parameters.get("utm_medium")) sessionStorage.setItem("se_ocean_utm_medium", parameters.get("utm_medium"));
-		if (parameters.get("utm_campaign")) sessionStorage.setItem("se_ocean_utm_campaign", parameters.get("utm_campaign"));
+		if (parameters.get("utm_source")) storage.setItem("se_ocean_utm_source", parameters.get("utm_source"));
+		if (parameters.get("utm_medium")) storage.setItem("se_ocean_utm_medium", parameters.get("utm_medium"));
+		if (parameters.get("utm_campaign")) storage.setItem("se_ocean_utm_campaign", parameters.get("utm_campaign"));
 		let referringPage;
 		try {
 			const referrer = document.referrer ? new URL(document.referrer) : null;
@@ -90,11 +92,9 @@ const experimentId = commercialExperiment.id;
 			const form = event.target;
 			if (!(form instanceof HTMLFormElement)) return;
 			if (form.id === "risk-assessment") emit("assessment_completed");
-			if (form.id === "inquiry-form" || form.id === "assessment-lead-form") {
-				emit("inquiry_submitted");
-			}
+
 		});
-		document.addEventListener("se-ocean:contact-submit", () => emit("contact_submit"));
+		document.addEventListener("se-ocean:contact-submit", () => { emit("contact_submit"); emit("inquiry_submitted"); });
 		document.addEventListener("se-ocean:lead-submit", () => emit("lead_form_submit"));
 	})();
 </script>

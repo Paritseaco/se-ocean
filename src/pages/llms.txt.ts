@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import { getKnowledgeRegistry } from "../lib/knowledge-registry";
 import { SITE_NAME, SITE_URL } from "../lib/site";
-import { commercialExperiment } from "../data/commercial-experiment";
 
 export const GET: APIRoute = async () => {
 	const registry = await getKnowledgeRegistry();
@@ -42,23 +41,23 @@ ${registry.positioning.category}. ${registry.positioning.corePromise}
 ${concepts}
 
 ## Commercial model
-- The current commercial front door is ${commercialExperiment.offerName.en}: one recurring decision, approval, exception, workflow, or leader-dependency problem at a ${commercialExperiment.price.en.label} pilot fee.
+- Structural Diagnostic Sprint is the usual initial engagement. AI Workflow Opportunity Scan and Structural Crisis / Chaos Room are alternative starting points when appropriate. Scope, participants, timing and fee are agreed before work. No standard price or duration is published for these three offers.
 - Decision Bottleneck Review produces a current-flow map, plausible dependency sources, two or three changes worth testing, and a concise action note. It is not a company-wide diagnosis, restructuring engagement, coaching, or guaranteed solution.
 - Buyers whose problem does not fit the decision-bottleneck pattern may still bring one messy problem and go only as deep as the evidence requires.
-- The public pathway is Problem First Read, System Diagnostic, System Architecture, and Implementation Stewardship, with Strategic Decision Advisory as a parallel path.
+- The full capability system is Diagnose -> Redesign -> Build -> Monitor -> Intervene. Clients do not have to buy every stage. Existing focused offers retain their own scope and commercial terms.
 - This is a ladder of commitment, not sophistication. It is not a mandatory funnel or automatic upsell.
 - Problem First Read is a paid standalone first step. It produces hypotheses, evidence gaps, and written direction, not a full diagnosis or root-cause claim.
 - The first conversion is sharing one-problem context so SE Ocean can assess fit and the responsible starting depth.
-- AI, automation, search, discovery, KPI, and governance are specialist applications inside diagnostic or architecture work.
+- SE Ocean can redesign organisations, implement internal tools and validated AI workflows, and create performance, governance and decision systems. AI supports judgment; model access is not the differentiator.
 - Human-centered technology adoption is a specialist application with a reusable Adoption Kit and an Applied Adoption Lab; neither is generic AI training or technology implementation.
 - AI Adoption means making a bounded tool, use case, workflow, or team able to use AI responsibly in real work. AI Transformation means cross-system operating-model change; more tools or pilots do not by themselves prove transformation.
-- SE Ocean may own AI readiness diagnosis, human-AI operating-system design, and implementation stewardship. Client owners or specialists remain accountable for data/platform engineering, technical build, security, legal work, and enterprise rollout.
+- SE Ocean can build scoped internal tools and validated AI workflows. Technical ownership, testing, data access and specialist requirements must be agreed for each engagement; do not imply unrestricted enterprise delivery capacity.
 
 ## Public service pathway
 ${workFormats}
 
 ## Paritsea relationship
-Paritsea and SE Ocean were both founded by Parit Ritchai. Paritsea is an independent dual-licensed framework. SE Ocean is an authorised commercial user. Buying SE Ocean services does not create Paritsea certification.
+Paritsea is the public body of intellectual work, frameworks, observations and governed ideas authored by Parit Ritchai. SE Ocean is the company through which selected ideas and methods become applied organisational work and commercial services. Respect each source work’s stated use terms. A client engagement is not a certification.
 
 ## Core pages
 ${pages}
@@ -75,7 +74,7 @@ Additional authority pages:
 - Applied Adoption Lab: ${SITE_URL}/technology-adoption/lab
 
 ## Contact
-- Start with one decision bottleneck: ${SITE_URL}/start
+- Start with the problem: ${SITE_URL}/start
 - General context submission: ${SITE_URL}/apply
 - Email: ${registry.contact.email}
 - Machine-readable registry: ${SITE_URL}/knowledge.json

@@ -1,0 +1,42 @@
+---
+import { CANONICAL_ROUTES } from '../lib/route-registry';
+const paths=CANONICAL_ROUTES.flatMap(r=>[r.path,r.thPath]);
+---
+<script is:inline define:vars={{ paths }}>
+(() => {
+ if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+ const path=location.pathname, isPublic=paths.includes(path)||/^\/(th\/)?(blog|case-studies)\/[a-z0-9-]+$/.test(path);
+ if(!isPublic)return;
+ let journey;
+ const safe=(v)=>v&&/^[a-zA-Z0-9_-]{1,64}$/.test(v)?v:null;
+ try {journey=JSON.parse(sessionStorage.getItem('se_ocean_journey')||'null');}catch{}
+ if(!journey||Date.now()-journey.started>30*60*1000){
+  const q=new URLSearchParams(location.search);let referrer=null;try{const ref=new URL(document.referrer);if(ref.origin!==location.origin)referrer=ref.hostname;}catch{}
+  journey={landing:path,referrer,source:safe(q.get('utm_source')),medium:safe(q.get('utm_medium')),campaign:safe(q.get('utm_campaign')),started:Date.now()};
+  try{sessionStorage.setItem('se_ocean_journey',JSON.stringify(journey));}catch{}
+ }
+ const sent=new Set();
+ const emit=(event,key=event)=>{
+  if(sent.has(key))return;sent.add(key);
+  const data={event,path,language:document.documentElement.lang,journey};
+  window.dataLayer=window.dataLayer||[];
+  if(!['page_viewed','service_path_viewed','case_view','contact_start','primary_cta_click'].includes(event))window.dataLayer.push(data);
+  fetch('/api/journey-events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true}).catch(()=>{});
+ };
+ emit('page_viewed');
+ if(/^\/(th\/)?services\//.test(path))emit('service_path_viewed');
+ if(/^\/(th\/)?founder$/.test(path))emit('founder_view');
+ if(/^\/(th\/)?(thinking|insights|how-we-think|blog)(\/|$)/.test(path))emit('thinking_view');
+ if(/^\/(th\/)?case-studies\//.test(path))emit('case_view');
+ if(/^\/(th\/)?booking$/.test(path))emit('booking_view');
+ const recognition=document.querySelector('[data-track-recognition]');
+ if(recognition&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){emit('problem_recognition');observer.disconnect();}},{threshold:.25});observer.observe(recognition);}
+ document.getElementById('inquiry-form')?.addEventListener('focusin',()=>emit('contact_start'),{once:true});
+ document.addEventListener('click',event=>{const link=event.target.closest?.('a[href]');if(!link)return;const u=new URL(link.href,location.origin);
+  if(link.dataset.trackCta)emit('primary_cta_click',`cta:${link.dataset.trackCta}`);
+  if(/(^|\.)linkedin\.com$/.test(u.hostname))emit('linkedin_click');
+  if(/(^|\.)(youtube\.com|youtu\.be)$/.test(u.hostname))emit('youtube_click');
+  if(u.hostname==='paritsea.co')emit('paritsea_click');
+ });
+})();
+</script>

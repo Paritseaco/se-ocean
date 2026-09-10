@@ -1,0 +1,8 @@
+---
+/** Reusable evidence-first record. Missing evidence is explicit, never inferred. */
+interface Props { lang?:'en'|'th'; sections: Partial<Record<'situation'|'initial'|'constraint'|'examination'|'reframing'|'intervention'|'outcome'|'limits',string>> }
+const {lang='en',sections}=Astro.props;const th=lang==='th';
+const labels=[['situation',th?'สถานการณ์':'Situation'],['initial',th?'คำอธิบายตั้งต้น':'Initial explanation'],['constraint',th?'ข้อจำกัด':'Constraint'],['examination',th?'สิ่งที่ตรวจ':'Examination'],['reframing',th?'การตั้งโจทย์ใหม่':'Reframing'],['intervention',th?'สิ่งที่เปลี่ยนหรือสร้าง':'Intervention'],['outcome',th?'ผลลัพธ์':'Outcome'],['limits',th?'สิ่งที่กรณีนี้ไม่ได้พิสูจน์':'What this case does NOT prove']] as const;
+---
+<div class="case-record">{labels.map(([key,label])=><section><h3>{label}</h3><p>{sections[key]||(th?'ยังไม่มีข้อมูลที่ยืนยันได้ในบันทึกนี้':'Not established in this record.')}</p></section>)}</div>
+<style>.case-record{display:grid;gap:1.5rem}.case-record section{border-top:1px solid var(--line);padding-top:1rem}.case-record h3{font-family:var(--font-body);font-size:1rem;margin-bottom:.5rem}.case-record p{white-space:pre-line;color:var(--ink-2)}</style>
