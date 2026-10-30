@@ -1,0 +1,9 @@
+/** Restore only reviewed PDF pointers, preserving new inquiry data and all files. */
+import {Kysely} from 'kysely';import {readFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';
+if(!process.argv.includes('--remote')||!process.argv.includes('--restore-reviewed-values'))throw Error('Use --remote --restore-reviewed-values');
+const out='output/completion-2026-10-30';const {ContentRepository,D1RestDialect}=await import(path.resolve(`${out}/native/media-runtime.mjs`));
+const token=JSON.parse(execFileSync('./node_modules/.bin/wrangler',['auth','token','--json'],{encoding:'utf8',stdio:['ignore','pipe','pipe']})).token;
+const db=new Kysely({dialect:new D1RestDialect({accountId:'216d45a130dea4ce4bf8ca967623dcff',databaseId:'574684dd-33d8-4fed-833a-ef51b7f94234',token})}),repo=new ContentRepository(db);
+try{const saved=JSON.parse(readFileSync(`${out}/production-media-content-before.json`)),applied=JSON.parse(readFileSync(`${out}/production-media-result.json`));const plan=[];
+for(const row of saved){const current=await db.selectFrom('ec_site_media').selectAll().where('id','=',row.id).executeTakeFirstOrThrow();const a=applied.find(a=>a.sourcePath===row.source_path);const expected={id:a.id,url:`/_emdash/api/media/file/${a.storageKey}`,filename:row.source_path.split('/').at(-1)};if(current.draft_revision_id||JSON.stringify(JSON.parse(current.file))!==JSON.stringify(expected))throw Error(`Review live edits before rollback: ${row.source_path}`);plan.push(row);}
+for(const row of plan){await repo.updateDraftAware('site_media',row.id,{data:{file:JSON.parse(row.file)}});await repo.publish('site_media',row.id,row.published_at);}console.log('Restored two reviewed PDF pointers. Immutable files and inquiries preserved.');}finally{await db.destroy();}

@@ -30,7 +30,7 @@ export async function loadWebsiteContent(routePattern?:string,db?:D1DB): Promise
  } while (cursor);
  if (!records.size) throw new Error('The website content migration has not been applied');
  // XML uses only published route metadata; it has no images or file widgets.
- if(routePattern==='/sitemap.xml')return {records,cacheHints:[cacheHint]};
+ if(['/sitemap.xml','/llms.txt','/ai.txt','/knowledge.json'].includes(routePattern||''))return {records,cacheHints:[cacheHint]};
  const media=await getEmDashCollection('site_media',{status:'published',limit:100});
  if(media.error)throw new Error('Website media could not be loaded from EmDash');
  const pendingFiles=media.entries.map(entry=>entry.data.file).filter((file):file is NonNullable<typeof file>=>Boolean(file?.id&&!file.url&&!file.src&&!file.meta?.storageKey));

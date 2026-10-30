@@ -128,6 +128,8 @@ async function publicContentEntities(lang: SiteLang): Promise<KnowledgeEntity[]>
 }
 
 export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
+ const serviceDesign=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default').en.serviceDesign;
+ const currentFormats:KnowledgeEntity[]=serviceDesign.formats.map(([name,summary],i)=>({id:`work-format:current-${i}`,type:'work-format',name,summary,url:`${SITE_URL}/en/services#${i===0?'advisory':'ways-to-work'}`,language:'en',boundaries:[serviceDesign.formatsIntro],source:'cms-public-content'}));
 	const [enContent, thContent] = await Promise.all([
 		publicContentEntities("en"),
 		publicContentEntities("th"),
@@ -147,6 +149,7 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 		},
 		...conceptEntities,
         ...canonicalPageEntities(),
+        ...currentFormats,
 		...problemLanguageEntities(),
 		...enContent,
 		...thContent,
@@ -162,7 +165,7 @@ export async function getKnowledgeRegistry(): Promise<KnowledgeRegistry> {
 		positioning: {
 			category: companyDescription.en.category,
 			corePhilosophy: __cms("text_1503140a"),
-			corePromise: __cms("text_d1e24e13"),
+			corePromise: serviceDesign.intro,
 			primaryOutcome: __cms("text_efec63f8"),
 		},
 		representationRules,

@@ -883,5 +883,14 @@
     "data-navigation-copy",
     "data-page-headlines",
     "data-site"
+  ],
+  "/llms.txt": [
+    "data-company-release"
+  ],
+  "/ai.txt": [
+    "data-company-release"
+  ],
+  "/sitemap.xml": [
+    "data-site"
   ]
 }

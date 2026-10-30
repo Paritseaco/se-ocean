@@ -1,3 +1,4 @@
+import {publicSitemap} from './lib/public-sitemap';
 import handler from "@astrojs/cloudflare/entrypoints/server";
 import { SITE_URL } from "./lib/site";
 import { retryOwnerEmails } from './lib/owner-email';
@@ -18,6 +19,10 @@ export default {
 			return Response.redirect(`${url.origin}/_emdash/api/auth/oauth/github`, 302);
 		}
 
+        if(url.pathname==='/sitemap.xml'&&['GET','HEAD'].includes(request.method)&&env.DB){
+            const response=await publicSitemap(env.DB);
+            return request.method==='HEAD'?new Response(null,response):response;
+        }
 		return handler.fetch(request, env, ctx);
 	},
 };

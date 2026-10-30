@@ -9,4 +9,5 @@ function dependencies(file,seen=new Set()){
  cache.set(file,[...keys]);return keys;
 }
 const map={};for(const file of walk('src/pages').filter(f=>f.endsWith('.astro')&&!f.includes('/en/'))){const route='/'+path.relative('src/pages',file).replace(/(?:\/index|^index)?\.astro$/,'').replace(/\/$/,'');map[route||'/']=[...dependencies(path.resolve(file))].sort();}
+for(const route of ['/llms.txt','/ai.txt','/sitemap.xml'])map[route]=[...dependencies(path.resolve(`src/pages/${route.slice(1)}.ts`))].sort();
 writeFileSync('src/lib/website-content-map.json',JSON.stringify(map,null,2)+'\n');console.log({mappedPagePatterns:Object.keys(map).length,homeSources:map['/'].length});
