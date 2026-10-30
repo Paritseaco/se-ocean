@@ -1,0 +1,35 @@
+---
+import {emdashComponents} from 'emdash/ui';
+import {PortableText as InlineText} from 'astro-portabletext';
+import {normalizePortableTextTable,createPortableTextTableCellMarkResolver,getPortableTextTableColumnWidths,type PortableTextTableCell} from '@emdash-cms/admin/portable-text-table';
+interface Props {node:unknown;}
+let key=0;
+const normalized=normalizePortableTextTable(Astro.props.node,{path:'public:table',createKey:()=>`table-${key++}`});
+const table=normalized.ok?normalized.table:undefined;
+const simple=table?.hasHeaderRow&&table.rows.length>1&&table.rows[0].cells.every(c=>c.isHeader)&&table.rows.every(row=>row.cells.length===table.rows[0].cells.length&&row.cells.every(c=>(c.colspan||1)===1&&(c.rowspan||1)===1));
+const headers=simple?table!.rows[0].cells:[];
+const rows=simple?table!.rows.slice(1):[];
+const id=`content-table-${crypto.randomUUID()}`;
+const resolveMarks=table?createPortableTextTableCellMarkResolver(table):undefined;
+const block=(cell:PortableTextTableCell)=>[{_type:'block',_key:cell._key,style:'normal',children:cell.content,markDefs:resolveMarks?.(cell)||[]}];
+const label=(cell:PortableTextTableCell)=>cell.content.map(span=>'text'in span?String(span.text):'').join('');
+const widths=table?getPortableTextTableColumnWidths(table):undefined;
+const widthTotal=widths?.reduce((sum,width)=>sum+width,0)||1;
+const inlineComponents={mark:emdashComponents.mark};
+const NativeTable=emdashComponents.type.table;
+---
+{simple?(
+ <div class="responsive-content-table" data-responsive-table>
+  <table class="content-table" role="table">
+   <colgroup>{headers.map((_,i)=><col style={widths?`width:${widths[i]/widthTotal*100}%`:headers.length===3?`width:${i===0?24:38}%`:undefined}/>)}</colgroup>
+   <thead role="rowgroup"><tr role="row">{headers.map((cell,i)=><th id={`${id}-col-${i}`} scope="col" role="columnheader"><InlineText value={block(cell)} components={inlineComponents}/></th>)}</tr></thead>
+   <tbody role="rowgroup">{rows.map((row,rowIndex)=><tr role="row">{row.cells.map((cell,i)=>{
+    const Cell=i===0?'th':'td';
+    return <Cell role={i===0?'rowheader':'cell'} scope={i===0?'row':undefined} id={i===0?`${id}-row-${rowIndex}`:undefined} headers={`${id}-col-${i}${i===0?'':` ${id}-row-${rowIndex}`}`} style={cell.textAlign?`text-align:${cell.textAlign}`:undefined}>
+     <span class="table-cell-label" aria-hidden="true">{label(headers[i])}</span>
+     <div class="table-cell-value"><InlineText value={block(cell)} components={inlineComponents}/></div>
+    </Cell>;
+   })}</tr>)}</tbody>
+  </table>
+ </div>
+):<NativeTable node={Astro.props.node}/>}

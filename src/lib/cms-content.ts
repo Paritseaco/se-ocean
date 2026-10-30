@@ -14,7 +14,7 @@ export const textLines = (value: unknown) => {
 export const caseStudyHref = (entry: { id?: string; data?: { canonical_path?: string } }, lang: "en" | "th") => {
 	const canonicalPath = String(entry.data?.canonical_path || "").trim();
 	if (canonicalPath && !/\/case-studies\/?$/.test(canonicalPath)) return canonicalPath;
-	return `${lang === "th" ? "/th" : ""}/case-studies/${entry.id ?? ""}`;
+	return `${lang === "th" ? '' : '/en'}/case-studies/${entry.id ?? ""}`;
 };
 
 export const isPublicContent = (entry: { data?: { status?: string; visibility?: string; language?: string } }, lang: "en" | "th") => {

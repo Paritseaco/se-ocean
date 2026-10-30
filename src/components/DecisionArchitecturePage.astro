@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-DecisionArchitecturePage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import {
 	decisionGates,
@@ -17,7 +21,7 @@ interface Props {
 
 const { lang = "en", page, variant = "standard" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
 const relatedProblems = problemPages.filter((item) => item.slug !== page.slug).slice(0, 3);
 const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(0, 3);
@@ -28,7 +32,7 @@ const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(
 		<div class="container decision-hero-grid">
 			<div>
 				<p class="eyebrow">{t(page.kicker)}</p>
-				<h1>{t(page.headline)}</h1>
+				<PageHeadline>{t(page.headline)}</PageHeadline>
 				<p>{t(page.lede)}</p>
 				<div class="hero-actions">
 					<a class="btn btn-primary btn-lg" href={t(page.ctaHref)}>{t(page.ctaLabel)} →</a>
@@ -38,7 +42,7 @@ const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(
 				</div>
 			</div>
 			<aside class="decision-state">
-				<span>{th ? "Decision state" : "Decision state"}</span>
+				<span>{th ? __cms("copy_2c8a29c6") : __cms("copy_2c8a29c6")}</span>
 				<p>{t(page.decisionState)}</p>
 			</aside>
 		</div>
@@ -73,11 +77,11 @@ const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(
 		<section class="gate-band section">
 			<div class="container split-head">
 				<div>
-					<p class="eyebrow">{th ? "Decision Gate" : "Decision Gate"}</p>
-					<h2>{th ? "ก่อนตัดสินใจครั้งใหญ่ หยุดถามคำถามนี้" : "Before a major decision, pause here."}</h2>
+					<p class="eyebrow">{th ? __cms("copy_0ce240e9") : __cms("copy_0ce240e9")}</p>
+					<h2>{th ? __cms("copy_0c66cd3c") : __cms("copy_2bcc5360")}</h2>
 				</div>
 				<div>
-					<p>{th ? "Are we solving the right problem? คำถามนี้ควรปรากฏก่อนองค์กรเปลี่ยนคน ซื้อระบบ ใช้ AI ปรับโครงสร้าง หรือเริ่มโครงการใหญ่" : "Are we solving the right problem? This question belongs before replacing people, buying systems, adopting AI, restructuring, or launching major initiatives."}</p>
+					<p>{th ? __cms("copy_19005c60") : __cms("copy_754307e2")}</p>
 				</div>
 			</div>
 			<div class="container component-grid">
@@ -95,8 +99,8 @@ const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(
 		<section class="principles-band section">
 			<div class="container split-head">
 				<div>
-					<p class="eyebrow">{th ? "UX principles" : "UX principles"}</p>
-					<h2>{th ? "หน้าเว็บต้องช่วยให้ visitor ตัดสินใจดีขึ้น" : "Every page should improve visitor judgment."}</h2>
+					<p class="eyebrow">{th ? __cms("copy_ce062833") : __cms("copy_ce062833")}</p>
+					<h2>{th ? __cms("copy_6267fe55") : __cms("copy_dceafa0c")}</h2>
 				</div>
 				<div class="component-grid compact">
 					{decisionPrinciples.map((principle) => (
@@ -113,20 +117,20 @@ const relatedWork = workFormats.filter((item) => item.slug !== page.slug).slice(
 	<section class="related-band section">
 		<div class="container split-head">
 			<div>
-				<p class="eyebrow">{th ? "Next decision" : "Next decision"}</p>
-				<h2>{th ? "อ่านต่อจากจุดที่คุณกำลังตัดสินใจ" : "Continue from the decision you are facing."}</h2>
+				<p class="eyebrow">{th ? __cms("copy_99482876") : __cms("copy_99482876")}</p>
+				<h2>{th ? __cms("copy_4cb0d4fe") : __cms("copy_cd76b80f")}</h2>
 			</div>
 			<div class="related-list">
 				{(variant === "work" ? relatedWork : relatedProblems).map((item) => (
-					<a href={variant === "work" ? `${prefix}/work-with-us/${item.slug}` : `${prefix}/problems/${item.slug}`}>
-						<span>{variant === "work" ? (th ? "Work format" : "Work format") : (th ? "Problem pattern" : "Problem pattern")}</span>
+					<a href={variant === "work" ? __cms.format("link_a2032cc2",[prefix,item.slug]) : __cms.format("link_eff4e530",[prefix,item.slug])}>
+						<span>{variant === "work" ? (th ? __cms("copy_d7dfac31") : __cms("copy_d7dfac31")) : (th ? __cms("copy_84754a5e") : __cms("copy_84754a5e"))}</span>
 						<strong>{t(item.title)}</strong>
 						<em>→</em>
 					</a>
 				))}
-				<a href={`${prefix}/apply`}>
-					<span>{th ? "Conversation" : "Conversation"}</span>
-					<strong>{th ? "เล่าบริบทจริงขององค์กรคุณ" : "Share the real context of your organization"}</strong>
+				<a href={__cms.format("link_66b23009",[prefix])}>
+					<span>{th ? __cms("copy_ccca1817") : __cms("copy_ccca1817")}</span>
+					<strong>{th ? __cms("copy_be61e7c4") : __cms("copy_acffc280")}</strong>
 					<em>→</em>
 				</a>
 			</div>

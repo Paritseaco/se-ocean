@@ -1,0 +1,16 @@
+import {build} from 'esbuild';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import assert from 'node:assert/strict';
+await mkdir('tmp/company-redesign/contracts',{recursive:true});
+const bundled=await build({entryPoints:['src/pages/api/resource-requests.ts'],bundle:true,platform:'node',format:'esm',write:false,plugins:[{name:'isolated-cloudflare-env',setup(b){b.onResolve({filter:/^cloudflare:workers$/},()=>({path:'cloudflare-env',namespace:'qa'}));b.onLoad({filter:/.*/,namespace:'qa'},()=>({contents:'export const env = undefined;',loader:'js'}));}}]});
+const file='tmp/company-redesign/contracts/resource-route.mjs';await writeFile(file,bundled.outputFiles[0].text);const {POST}=await import(pathToFileURL(process.cwd()+'/'+file));
+const request=(body,origin='http://localhost:4321')=>new Request('http://localhost:4321/api/resource-requests',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(body)});
+const valid={email:'resource-unit@example.test',resource:'business-next-step'};
+for(const [body,expected] of [[null,400],[{},400],[{...valid,marketing_opt_in:'yes'},400],[{...valid,resource:'invalid'},400]])assert.equal((await POST({request:request(body),locals:{}})).status,expected);
+assert.equal((await POST({request:request(valid,'https://external.example.test'),locals:{}})).status,403);
+assert.equal((await POST({request:request(valid),locals:{}})).status,503);
+assert.equal((await POST({request:request(valid),locals:{runtime:{SESSION:{get:async()=> '8',put:async()=>{throw Error('Should not write when limited')}}}}})).status,429);
+const dbFailure={prepare:()=>({bind(){return this},run:async()=>{throw Error('intentional QA storage failure')}})};
+assert.equal((await POST({request:request(valid),locals:{runtime:{DB:dbFailure}}})).status,503);
+console.log('Resource route contracts passed: invalid payload, origin, missing storage, failed storage and rate limit. No external requests.');

@@ -1,27 +1,40 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ArticlePage");
+
+import ResourceCapture from './ResourceCapture.astro';
 import Base from "../layouts/Base.astro";
+import { Image as EmDashImage } from "emdash/ui";
+import PortableText from './SitePortableText.astro';
+import ResponsiveContentTable from './ResponsiveContentTable.astro';
+import {plainTextTable} from '../lib/table-blocks';
+import {readingSections} from '../lib/article-structure';
+import '../styles/reading.css';
 import type { UnifiedArticle } from "../lib/articles";
 import { SITE_NAME, absoluteUrl, type SiteLang } from "../lib/site";
 
 interface Props { article: UnifiedArticle; articles: UnifiedArticle[]; lang: SiteLang }
 const { article, articles, lang } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 
 const articleUrl = absoluteUrl(`${prefix}/blog/${article.slug}`);
 const languageAlternatePath = article.translationSlug
-	? `${th ? "" : "/th"}/blog/${article.translationSlug}`
+	? `${th ? '/en' : ''}/blog/${article.translationSlug}`
 	: null;
 const articleImageUrl = absoluteUrl(article.image);
-const relatedArticles = articles
-	.filter((item) => item.slug !== article.slug)
-	.slice(0, 3);
+const articleSections=readingSections(article.richBody||[],['quick-answer','continue-exploring','sources-heading','faq-heading']);
+const contents=articleSections.filter(section=>section.title);
+const displayTopics=[...article.categories,...article.tags.slice(0,2)];
+const topicKeywords = [...new Set([article.targetKeyword,...article.secondaryKeywords].filter(Boolean))];
+const keywordSet = new Set(topicKeywords.map(word=>word.toLocaleLowerCase()));
+const relatedArticles = articles.filter(item=>item.slug!==article.slug).map(item=>({item,score:item.categories.filter(term=>article.categories.some(t=>t.id===term.id)).length*4+item.tags.filter(term=>article.tags.some(t=>t.id===term.id)).length*2+[item.targetKeyword,...item.secondaryKeywords].filter(word=>keywordSet.has(word.toLocaleLowerCase())).length})).sort((a,b)=>b.score-a.score||b.item.publishedAt.localeCompare(a.item.publishedAt)).slice(0,3).map(({item})=>item);
 const sectionId = (heading: string) =>
 	heading
 		.toLowerCase()
-		.replace(/[^\p{L}\p{N}]+/gu, "-")
+		.replace(/[^\p{L}\p{N}\p{M}]+/gu, "-")
 		.replace(/^-+|-+$/g, "");
-const sectionsWithIds = article.sections.map((section, index) => ({
+const sectionsWithIds = article.richBody ? [] : article.sections.map((section, index) => ({
 	...section,
 	id: sectionId(section.heading) || `section-${index + 1}`,
 }));
@@ -35,6 +48,7 @@ const structuredData = [
 		image: articleImageUrl,
 		url: articleUrl,
 		inLanguage: lang,
+        articleSection:article.categories.map(term=>term.label),
 		datePublished: article.publishedAt,
 		dateModified: article.updatedAt,
 		author: {
@@ -76,13 +90,13 @@ const structuredData = [
 			{
 				"@type": "ListItem",
 				position: 1,
-				name: th ? "หน้าแรก" : "Home",
+				name: th ? __cms("page_4e7df889") : __cms("text_3a786953"),
 				item: absoluteUrl(prefix || "/"),
 			},
 			{
 				"@type": "ListItem",
 				position: 2,
-				name: th ? "บทความ" : "Insights",
+				name: th ? __cms("page_562a7016") : __cms("copy_2a932f90"),
 				item: absoluteUrl(`${prefix}/blog`),
 			},
 			{
@@ -98,58 +112,69 @@ const structuredData = [
 
 <Base
 	lang={lang}
+ cmsSeo={article.seo}
 	title={article.seoTitle}
 	description={article.description}
 	image={article.image}
 	imageAlt={article.imageAlt}
 	ogType="article"
-	structuredData={structuredData}
+	structuredData={structuredData.filter(item => item["@type"] !== "FAQPage" || article.faqs.length > 0)}
 	languageAlternatePath={languageAlternatePath}
 >
-	<article class="article-page">
+	<article class="article-page" aria-labelledby="article-title">
 		<header class="article-hero section">
 			<div class="container article-hero-grid">
 				<div class="article-hero-copy">
-					<a href={`${prefix}/blog`} class="article-back">{th ? "บทความ" : "Insights"}</a>
-					<p class="eyebrow-label">{article.kicker}</p>
-					<h1>{article.title}</h1>
+					<a href={__cms.format("link_b98e0825",[prefix])} class="article-back">{th ? __cms("page_562a7016") : __cms("copy_2a932f90")}</a>
+					<p class="eyebrow-label">{article.kicker || article.categories[0]?.label}</p>
+					<h1 id="article-title">{article.title}</h1>
 					<p class="article-excerpt">{article.excerpt}</p>
 					<div class="article-meta">
 						<span>{article.readingTime}</span>
-						<span aria-hidden="true">·</span>
-						<span>{article.targetKeyword}</span>
+						<span aria-hidden="true">·</span><time datetime={article.publishedAt}>{new Intl.DateTimeFormat(th?"th-TH":"en-GB",{day:"numeric",month:"short",year:"numeric"}).format(new Date(article.publishedAt))}</time>
 					</div>
 				</div>
-				<div class="article-hero-image">
-					<img src={article.image} alt={article.imageAlt} fetchpriority="high" />
-				</div>
+				<figure class="article-hero-visual">
+					<div class="article-hero-image">{article.coverImage ? <EmDashImage image={article.coverImage} alt={article.imageAlt} width={article.coverImage.width||1200} height={article.coverImage.height||630} priority /> : <img src={article.image} alt={article.imageAlt} width="1536" height="1024" fetchpriority="high" />}</div>
+					<figcaption class="article-image-caption"><span>{article.coverImage?.caption || (th ? __cms("copy_7b26d648") : __cms("copy_4f82f500"))}</span><a href={article.image} target="_blank" rel="noopener noreferrer">{th ? __cms("copy_6f904510") : __cms("copy_f26485ae")} ↗</a></figcaption>
+				</figure>
 			</div>
 		</header>
 
 		<div class="article-body-wrap section">
-			<div class="container article-body-grid">
-				<aside class="article-sidebar">
-					<div class="sidebar-box">
-						<p class="sidebar-label">{th ? "ในบทความนี้" : "In this article"}</p>
+			<div class:list={["container article-body-grid", { "article-body-grid--rich": article.richBody }]}>
+				{contents.length > 0 && <aside class="article-sidebar">
+					<nav class="sidebar-box" aria-label={th?__cms("aria_label_b07a6a83"):__cms("aria_label_9cb85f6d")}>
+						<p class="sidebar-label">{th ? __cms("copy_ea913aae") : __cms("copy_8659a69c")}</p>
 						<ul>
-							{sectionsWithIds.map((section) => (
-								<li><a href={`#${section.id}`}>{section.heading}</a></li>
+							{contents.map((section) => (
+								<li><a href={__cms.format("link_5be320aa",[section.id])}>{section.title}</a></li>
 							))}
 						</ul>
-					</div>
-				</aside>
+					</nav>
+				</aside>}
 
 				<div class="article-content">
+					{contents.length > 0 && <details class="article-mobile-contents">
+						<summary>{th ? __cms("copy_ea913aae") : __cms("copy_8659a69c")}</summary>
+						<nav aria-label={th ? __cms("aria_label_b07a6a83") : __cms("aria_label_9cb85f6d")}>
+							{contents.map((section) => <a href={__cms.format("link_5be320aa",[section.id])}>{section.title}</a>)}
+						</nav>
+					</details>}
 					<section class="summary-box" aria-labelledby="quick-answer">
-						<h2 id="quick-answer">{th ? "คำตอบสั้น ๆ" : "In brief"}</h2>
+						<h2 id="quick-answer">{th ? __cms("copy_3a7a13fb") : __cms("copy_d088d2bd")}</h2>
 						<ul>
 							{article.summary.map((item) => <li>{item}</li>)}
 						</ul>
 					</section>
 
+					{articleSections.map(section=><section class="content-section rich-article" id={section.id} aria-labelledby={section.title?`${section.id}-heading`:undefined}>
+                      {section.title&&<h2 id={`${section.id}-heading`}>{section.title}</h2>}
+                      <PortableText value={section.title?section.blocks.slice(1):section.blocks} tablePlaceholder={th ? __cms("tablePlaceholder_f2388fe9") : __cms("text_16d1c905")}/>
+                    </section>)}
 					{sectionsWithIds.map((section) => (
-						<section id={section.id} class="content-section">
-							<h2>{section.heading}</h2>
+						<section id={section.id} class="content-section" aria-labelledby={`${section.id}-heading`}>
+							<h2 id={`${section.id}-heading`}>{section.heading}</h2>
 							{section.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
 							{section.bullets && (
 								<ul>
@@ -157,28 +182,15 @@ const structuredData = [
 								</ul>
 							)}
 							{section.table && (
-								<div class="table-wrap">
-									<table>
-										<thead>
-											<tr>
-												{section.table.headers.map((header) => <th>{header}</th>)}
-											</tr>
-										</thead>
-										<tbody>
-											{section.table.rows.map((row) => (
-												<tr>{row.map((cell) => <td>{cell}</td>)}</tr>
-											))}
-										</tbody>
-									</table>
-								</div>
+								<ResponsiveContentTable node={plainTextTable(section.table.headers,section.table.rows)}/>
 							)}
 						</section>
 					))}
 
 					{article.relatedLinks && article.relatedLinks.length > 0 && (
 						<section class="article-connections" aria-labelledby="continue-exploring">
-							<p class="eyebrow-label">{th ? "อ่านต่อจากคำถามนี้" : "Continue exploring"}</p>
-							<h2 id="continue-exploring">{th ? "พาคำถามถัดไปยังจุดที่เหมาะสม" : "Take the next question to the right place."}</h2>
+							<p class="eyebrow-label">{th ? __cms("copy_cb21e224") : __cms("copy_ba12ecef")}</p>
+							<h2 id="continue-exploring">{th ? __cms("copy_c1919246") : __cms("copy_c37f9460")}</h2>
 							<ul>
 								{article.relatedLinks.map((link) => <li><a href={link.href}>{link.label} →</a></li>)}
 							</ul>
@@ -187,28 +199,20 @@ const structuredData = [
 
 					{article.sources && article.sources.length > 0 && (
 						<section class="article-sources" aria-labelledby="sources-heading">
-							<p class="eyebrow-label">{th ? "แหล่งอ้างอิง" : "Sources"}</p>
-							<h2 id="sources-heading">{th ? "อ่านต่อจากแหล่งข้อมูลต้นทาง" : "Read the primary sources"}</h2>
+							<p class="eyebrow-label">{th ? __cms("copy_ce9f25f3") : __cms("copy_caf85b08")}</p>
+							<h2 id="sources-heading">{th ? __cms("copy_038ad757") : __cms("copy_c69e8d0d")}</h2>
 							<ul>
 								{article.sources.map((source) => <li><a href={source.href} target="_blank" rel="noreferrer">{source.label} <span aria-hidden="true">↗</span></a></li>)}
 							</ul>
 						</section>
 					)}
 
-					<section class="article-cta">
-					<p class="eyebrow-label">{th ? "ไปต่อในจังหวะที่เหมาะกับคุณ" : "Continue at the pace your decision needs"}</p>
-						<h2>{th ? "ยังไม่ต้องติดต่อก็ได้ เริ่มจากคำถามที่ใกล้กับสิ่งที่กำลังเกิดขึ้น" : "You do not need to contact us yet. Start with the question closest to what is happening."}</h2>
-						<p>
-							{th ? "เมื่อมีการตัดสินใจจริงที่ต้องถืออยู่ คุณจึงค่อยเล่าสถานการณ์เพื่อให้ SE Ocean ประเมินจุดเริ่มที่รับผิดชอบได้" : "When a real decision is live, share the situation and SE Ocean can assess the responsible starting point."}
-						</p>
-						<div class="article-cta__actions">
-							<a href={`${prefix}/problems`} class="btn btn-secondary">{th ? "ดูปัญหาที่ SE Ocean ช่วยอ่าน" : "Explore problem patterns"} →</a>
-							<a href={`${prefix}/apply#contact-choice-title`} class="btn btn-primary">{th ? "มีโจทย์จริงที่อยากเล่า" : "Share a live situation"} →</a>
-						</div>
-					</section>
+					{displayTopics.length > 0 && <nav class="article-topic-links" aria-label={th?__cms("aria_label_3f4c6fea"):__cms("aria_label_5a38da0d")}>{displayTopics.map(term=><a href={`${prefix}/blog?${term.name==='category'?'category':'tag'}=${encodeURIComponent(term.slug)}`}>{term.label}</a>)}</nav>}
+                    <ResourceCapture lang={lang}/>
+                    <section class="reader-next-steps" aria-label={th?__cms("aria_label_2b13e173"):__cms("aria_label_7f138468")}><a href={__cms.format("link_db71aa92",[prefix])}><strong>{th?__cms("copy_a8ea0bbb"):__cms("copy_07633401")} ↗</strong><span>{th?__cms("copy_4c28cd4d"):__cms("copy_61856446")}</span></a><a href={__cms.format("link_b583d604",[prefix])}><strong>{th?__cms("copy_05c3c19d"):__cms("copy_ccdb4cc0")} ↗</strong><span>{th?__cms("copy_8c84a849"):__cms("copy_11d377a0")}</span></a></section>
 
-					<section class="faq-section" aria-labelledby="faq-heading">
-						<h2 id="faq-heading">{th ? "คำถามที่เกี่ยวข้อง" : "Related questions"}</h2>
+					{article.faqs.length > 0 && <section class="faq-section" aria-labelledby="faq-heading">
+						<h2 id="faq-heading">{th ? __cms("copy_5e4ac1e7") : __cms("copy_3b91cba1")}</h2>
 						<div class="faq-list">
 							{article.faqs.map((faq) => (
 								<details class="faq-item">
@@ -217,21 +221,21 @@ const structuredData = [
 								</details>
 							))}
 						</div>
-					</section>
+					</section>}
 				</div>
 			</div>
 		</div>
 
-		<section class="related-section section">
+		<section class="related-section section" aria-labelledby="related-heading">
 			<div class="container">
 				<div class="section-heading">
-					<p class="eyebrow-label">{th ? "อ่านต่อ" : "Continue reading"}</p>
-					<h2>{th ? "บทความที่ช่วยเห็นโครงสร้างชัดขึ้น" : "More analysis on the system beneath the issue"}</h2>
+					<p class="eyebrow-label">{th ? __cms("copy_f00a9d3d") : __cms("copy_66e7853c")}</p>
+					<h2 id="related-heading">{th ? __cms("copy_996cba8a") : __cms("copy_947e25ff")}</h2>
 				</div>
 				<div class="related-grid">
 					{relatedArticles.map((item) => (
-						<a href={`${prefix}/blog/${item.slug}`} class="related-card">
-							<img src={item.image} alt={item.imageAlt} loading="lazy" />
+						<a href={__cms.format("link_65092118",[prefix,item.slug])} class="related-card">
+							{item.coverImage?<EmDashImage image={item.coverImage} alt={item.imageAlt} width={600} height={400}/>:<img src={item.image} alt={item.imageAlt} width="600" height="400" loading="lazy"/>}
 							<div>
 								<p>{item.kicker}</p>
 								<h3>{item.title}</h3>
@@ -243,395 +247,3 @@ const structuredData = [
 		</section>
 	</article>
 </Base>
-
-<style>
-	.article-hero {
-		padding-top: clamp(3rem, 7vw, 5rem);
-		padding-bottom: clamp(2.5rem, 5vw, 4rem);
-	}
-
-	.article-hero-grid,
-	.article-body-grid {
-		display: grid;
-		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-		gap: clamp(2rem, 5vw, 4rem);
-		align-items: start;
-	}
-
-	.article-hero-copy {
-		display: grid;
-		gap: 1rem;
-	}
-
-	.article-back {
-		color: var(--accent-indigo-deep);
-		font-size: 0.9rem;
-		font-weight: 500;
-	}
-
-	.article-hero h1 {
-		font-size: clamp(32px, 5vw, 48px);
-		line-height: 1.15;
-		margin: 0;
-	}
-
-	.article-excerpt {
-		color: var(--ink-2);
-		font-size: 1.08rem;
-		line-height: 1.78;
-		margin: 0;
-	}
-
-	.article-meta {
-		color: var(--ink-3);
-		display: flex;
-		flex-wrap: wrap;
-		font-size: 0.86rem;
-		gap: 0.45rem;
-	}
-
-	.article-sources {
-		border-top: 1px solid var(--line);
-		margin-top: clamp(2.5rem, 6vw, 4rem);
-		padding-top: clamp(1.5rem, 3vw, 2.25rem);
-	}
-
-	.article-sources h2 {
-		font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-		margin: 0.5rem 0 1rem;
-	}
-
-	.article-sources ul {
-		display: grid;
-		gap: 0.7rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.article-sources a {
-		color: var(--accent-indigo-deep);
-		font-weight: 500;
-	}
-
-	.article-hero-image {
-		aspect-ratio: 1200 / 630;
-		background: var(--bg-soft);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-md);
-		overflow: hidden;
-	}
-
-	.article-hero-image img {
-		height: 100%;
-		object-fit: cover;
-		width: 100%;
-	}
-
-	.article-body-wrap {
-		background: var(--bg-soft);
-	}
-
-	.article-body-grid {
-		grid-template-columns: 16rem minmax(0, 42rem);
-	}
-
-	.article-sidebar {
-		position: sticky;
-		top: 6rem;
-	}
-
-	.sidebar-box {
-		background: var(--paper-pure);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-md);
-		padding: 1.1rem;
-	}
-
-	.sidebar-label {
-		color: var(--accent-indigo-deep);
-		font-size: 0.78rem;
-		font-weight: 500;
-		margin: 0 0 0.8rem;
-	}
-
-	.sidebar-box ul {
-		display: grid;
-		gap: 0.65rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.sidebar-box a {
-		color: var(--ink-2);
-		font-size: 0.9rem;
-		line-height: 1.45;
-	}
-
-	.article-content {
-		display: grid;
-		gap: 1.5rem;
-		grid-template-columns: minmax(0, 1fr);
-		min-width: 0;
-	}
-
-	.summary-box,
-	.content-section,
-	.article-connections,
-	.article-cta,
-	.faq-section {
-		background: var(--paper-pure);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-md);
-		padding: clamp(1.35rem, 3vw, 2rem);
-	}
-
-	.article-content h2 {
-		font-size: clamp(22px, 3vw, 28px);
-		margin: 0 0 1rem;
-	}
-
-	.article-content p,
-	.article-content li,
-	.article-content td,
-	.article-content th {
-		color: var(--ink-2);
-		font-size: 1rem;
-		line-height: 1.78;
-	}
-
-	.article-content p {
-		margin: 0 0 1rem;
-	}
-
-	.article-content p:last-child {
-		margin-bottom: 0;
-	}
-
-	.article-content ul {
-		margin: 0;
-		padding-left: 1.2rem;
-	}
-
-	.article-connections ul {
-		display: grid;
-		gap: 0.72rem;
-		list-style: none;
-		padding: 0;
-	}
-
-	.article-connections a {
-		color: var(--accent-indigo-deep);
-		font-weight: 500;
-	}
-
-	.article-content li + li {
-		margin-top: 0.5rem;
-	}
-
-	.table-wrap {
-		margin-top: 1.2rem;
-		overflow-x: auto;
-	}
-
-	table {
-		border-collapse: collapse;
-		min-width: 620px;
-		width: 100%;
-	}
-
-	th,
-	td {
-		border: 0.5px solid var(--line);
-		padding: 0.8rem;
-		text-align: left;
-		vertical-align: top;
-	}
-
-	th {
-		background: var(--bg-soft);
-		color: var(--ink);
-		font-weight: 500;
-	}
-
-	.article-cta {
-		background: var(--ink);
-		color: var(--ink-on-dark);
-	}
-
-	.article-cta h2,
-	.article-cta p {
-		color: var(--ink-on-dark);
-	}
-
-	.article-cta p {
-		color: var(--ink-on-dark-soft);
-	}
-
-
-	.article-cta__actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: .75rem;
-		margin-top: 1.25rem;
-	}
-
-	.article-cta .btn { margin-top: 0; }
-	.article-cta .btn-secondary { border-color: color-mix(in srgb, var(--paper) 50%, transparent); color: var(--paper); }
-	.article-cta .btn-secondary:hover { background: color-mix(in srgb, var(--paper) 12%, transparent); }
-
-	.faq-list {
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.faq-item {
-		border-top: 0.5px solid var(--line);
-		padding-top: 0.75rem;
-	}
-
-	.faq-item summary {
-		color: var(--ink);
-		cursor: pointer;
-		font-weight: 500;
-	}
-
-	.faq-item p {
-		margin-top: 0.75rem;
-	}
-
-	.related-section {
-		background: var(--bg);
-	}
-
-	.related-section .section-heading {
-		margin-bottom: clamp(1.5rem, 3vw, 2rem);
-	}
-
-	.related-grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem;
-	}
-
-	.related-card {
-		background: var(--paper-pure);
-		border: 0.5px solid var(--line);
-		border-radius: var(--radius-md);
-		display: grid;
-		overflow: hidden;
-	}
-
-	.related-card img {
-		aspect-ratio: 1200 / 630;
-		object-fit: cover;
-		width: 100%;
-	}
-
-	.related-card div {
-		display: grid;
-		gap: 0.5rem;
-		padding: 1rem;
-	}
-
-	.related-card p {
-		color: var(--accent-indigo-deep);
-		font-size: 0.78rem;
-		font-weight: 500;
-		margin: 0;
-	}
-
-	.related-card h3 {
-		font-size: 1rem;
-		line-height: 1.4;
-		margin: 0;
-	}
-
-	@media (max-width: 840px) {
-		.article-hero-grid,
-		.article-body-grid,
-		.related-grid {
-			grid-template-columns: 1fr;
-		}
-
-		.article-sidebar {
-			display: none;
-		}
-	}
-
-	/* 2026 editorial reset — a field note, not a stack of cards. */
-	.article-hero {
-		padding-block: clamp(3.75rem, 7vw, 6.25rem);
-		background:
-			radial-gradient(circle at 76% 24%, rgba(211, 229, 219, .1), transparent 25rem),
-			var(--paper-dark);
-	}
-	.article-hero-grid {
-		grid-template-columns: minmax(0, 1.08fr) minmax(24rem, .92fr);
-		gap: clamp(3rem, 7vw, 6rem);
-		align-items: center;
-	}
-	.article-hero h1,
-	.article-hero .article-excerpt { color: #fff; }
-	.article-hero .article-excerpt { color: var(--ink-on-dark-soft); max-width: 42rem; }
-	.article-hero .article-back,
-	.article-hero .eyebrow-label { color: var(--accent-amber-on-dark); }
-	.article-hero .article-meta { color: var(--ink-on-dark-mute); }
-	.article-hero-image {
-		border: 1px solid rgba(255,255,255,.18);
-		border-radius: 0;
-		background: var(--paper-2);
-		box-shadow: 1.25rem 1.25rem 0 rgba(0,0,0,.14);
-	}
-	.article-hero-image img { display: block; }
-	.article-body-wrap { background: var(--paper); }
-	.article-body-grid {
-		grid-template-columns: 13rem minmax(0, 43rem);
-		gap: clamp(2.5rem, 6vw, 5rem);
-		justify-content: center;
-	}
-	.sidebar-box {
-		border: 0;
-		border-top: 2px solid var(--accent-indigo-deep);
-		border-radius: 0;
-		background: transparent;
-		padding: 1rem 0;
-	}
-	.summary-box {
-		border: 0;
-		border-left: 3px solid var(--accent-amber);
-		border-radius: 0;
-		background: var(--accent-indigo-soft);
-	}
-	.content-section,
-	.article-connections,
-	.faq-section {
-		border: 0;
-		border-top: 1px solid var(--line);
-		border-radius: 0;
-		background: transparent;
-		padding: clamp(1.75rem, 3vw, 2.5rem) 0;
-	}
-	.article-content { gap: 0; }
-	.article-content p,
-	.article-content li { font-size: 1.04rem; line-height: 1.86; }
-	.article-cta {
-		margin-top: 1.5rem;
-		border: 0;
-		border-radius: 0;
-		background: var(--paper-dark);
-		padding: clamp(1.75rem, 4vw, 2.75rem);
-	}
-	.related-section { border-top: 1px solid var(--line); background: var(--paper-2); }
-	.related-card { border-radius: 0; background: var(--paper); transition: transform var(--transition-base), border-color var(--transition-base); }
-	.related-card:hover { transform: translateY(-4px); border-color: var(--accent-indigo); }
-	@media (max-width: 840px) {
-		.article-hero { padding-block: 3.5rem; }
-		.article-hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
-		.article-hero-image { box-shadow: .75rem .75rem 0 rgba(0,0,0,.14); }
-		.article-body-grid { grid-template-columns: 1fr; }
-		.article-content p,
-		.article-content li { font-size: 1rem; }
-	}
-</style>

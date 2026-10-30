@@ -1,61 +1,67 @@
 ---
+import {cmsData,type WebsiteLibrary} from '../lib/website-content';
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyContact");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from '../layouts/Base.astro';
-import {type Language} from '../data/company-positioning';
+import {projectTypes, entryOffers, type Language} from '../data/company-positioning';
+import { inquiryInterestOptions } from '../lib/microcopy';
 import '../styles/company.css';
 interface Props {lang?:Language}
-const {lang='en'}=Astro.props;const th=lang==='th',p=th?'/th':'';
+const {lang='en'}=Astro.props;const th=lang==='th',p=th?'':'/en';
+const design=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default')[lang].serviceDesign;
+const entry=Astro.url.searchParams.get('entry');
+const from=Astro.url.searchParams.get('from')||'';
+const sourcePath=from.startsWith('/')&&!from.startsWith('//')?from.split(/[?#]/)[0].slice(0,500):Astro.url.pathname;
+const query=new URLSearchParams();if(entry)query.set('entry',entry);if(sourcePath!==Astro.url.pathname)query.set('from',sourcePath);
+const selectedProject=projectTypes.find(project=>project.id===entry);
+const selectedOffer=entryOffers.find(offer=>offer.slug===entry);
+const selectedExisting=inquiryInterestOptions[lang].find(([value])=>value===entry);
+const interest=(entry&&design.formatEntries.includes(entry)?entry:null) || selectedProject?.id || selectedOffer?.slug || selectedExisting?.[0] || 'not-sure';
+const selectedTitle=(entry&&design.formatEntries.includes(entry)?design.formats[design.formatEntries.indexOf(entry)][0]:null) || selectedProject?.[lang].title || selectedOffer?.name || selectedExisting?.[1];
 ---
-<Base hideContext canonicalPath={`${p}/start`} languageAlternatePath={`${th?"":"/th"}/start`} lang={lang} title={th?'เล่าปัญหาให้ปาริศฟัง — SE Ocean':'Start with the problem — SE Ocean'} description={th?'ยังไม่รู้สาเหตุก็ติดต่อได้ เล่าสถานการณ์ให้ปาริศอ่าน ไม่ต้องเลือกบริการหรือเตรียมเอกสารให้สมบูรณ์':'Contact Parit at SE Ocean even if you cannot name the problem yet. Share what is happening; no service selection or polished brief required.'}><div class="company">
-<section class="hero"><div class="wrap detail-hero"><span class="kicker">{th?'เริ่มคุยกัน':'Start a conversation'}</span><h1>{th?'เล่าให้ฟังได้ แม้ยังไม่แน่ใจว่าปัญหาคืออะไร':'Tell me what is happening. It does not need a name yet.'}</h1><p class="lede">{th?'ฉันจะอ่านสิ่งที่คุณเล่า แล้วพิจารณาว่าควรเริ่มตรงไหน คุณไม่ต้องวินิจฉัยตัวเองหรือเลือกบริการก่อน — ปาริศ':'I will read the situation and consider where it makes sense to begin. You do not need to diagnose it or choose a service first. — Parit'}</p></div></section>
-<section class="band"><div class="wrap split contact-layout"><aside><span class="kicker">{th?'หลังจากส่งข้อมูล':'What happens next'}</span><h2>{th?'ปาริศอ่านด้วยตัวเอง':'Parit reviews it personally.'}</h2><ol class="steps"><li>{th?'อ่านสถานการณ์และสิ่งที่คุณอยากให้ช่วย อาจขอข้อมูลเพิ่มหรือชวนคุย':'She reviews the context and may ask a clarifying question or suggest a conversation.'}</li><li>{th?'พิจารณาว่าการตรวจปัญหา การสำรวจ AI งานเร่งด่วน หรือทางอื่นเหมาะกว่า':'She considers diagnosis, an AI workflow scan, urgent intervention or another route.'}</li><li>{th?'หากมีงานที่เหมาะสม จะระบุขอบเขต ระยะเวลา ค่าบริการ และสิ่งส่งมอบก่อนให้คุณตัดสินใจ':'If paid work makes sense, you receive the scope, timing, fee and deliverables before deciding.'}</li></ol><p>{th?'การติดต่อยังไม่ใช่การว่าจ้าง และไม่มีข้อผูกมัดให้ซื้อบริการ':'An enquiry is not a purchase or a commitment to continue.'}</p><a class="link" href="mailto:hello@seocean.co.th">hello@seocean.co.th</a><p class="quiet">{th?'ถ้าเป็นเรื่องเร่งด่วน โปรดบอกไว้ เราต้องยืนยันความพร้อมก่อนรับงาน ไม่ใช่ช่องทางฉุกเฉินตลอด 24 ชั่วโมง':'If the situation is urgent, say so. Availability must be confirmed; this is not a 24/7 emergency channel.'}</p></aside>
-<div><form id="inquiry-form" class="company-form" data-lang={lang}>
-<input type="hidden" name="language" value={lang}/><input type="hidden" name="interest" value="not-sure"/>
-<div class="pair"><label>{th?'ชื่อ *':'Name *'}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th?'อีเมลสำหรับติดต่อกลับ *':'Email for our reply *'}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
-<div class="pair"><label>{th?'องค์กร (ไม่บังคับ)':'Organisation (optional)'}<input name="organization" autocomplete="organization" maxlength="200" /></label><label>{th?'บทบาท (ไม่บังคับ)':'Role (optional)'}<input name="role" autocomplete="organization-title" maxlength="160" /></label></div>
-<label for="situation">{th?'กำลังเกิดอะไรขึ้น? *':'What is happening? *'}<span>{th?'สัก 1–3 ประโยคก็พอ เล่าอาการที่เห็นได้ ไม่ต้องสรุปสาเหตุ':'One to three sentences is enough. Describe what you see; you do not need to explain the cause.'}</span></label><label class="uncertain"><input type="checkbox" id="uncertain"/>{th?'ฉันยังไม่แน่ใจว่าปัญหาคืออะไร':'I am not sure what the problem is yet.'}</label><textarea id="situation" name="situation" rows="5" maxlength="3000" required placeholder={th?'เช่น ปรับโครงสร้างแล้ว แต่งานยังต้องรอเจ้าของตัดสินใจเหมือนเดิม':'For example: We restructured, but work still waits for the same person to decide.'}></textarea>
-<details><summary>{th?'เพิ่มบริบท (ไม่บังคับ)':'Add more context (optional)'}</summary><label>{th?'เคยลองแก้อะไรไปแล้ว?':'What have you already tried?'}<textarea name="tried" rows="3" maxlength="2000" /></label><label>{th?'ทำไมเรื่องนี้จึงสำคัญตอนนี้?':'Why does this matter now?'}<textarea name="desired_outcome" rows="3" maxlength="2000" /></label><label>{th?'สะดวกให้ติดต่อทางอื่นไหม?':'Prefer another way to talk?'}<input name="preferred_contact" maxlength="300" placeholder={th?'เช่น โทรศัพท์หรือ LINE พร้อมเวลาที่สะดวก':'For example: phone or LINE, and a convenient time'} /></label></details>
-<p class="quiet">{th?'เราใช้ข้อมูลเพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น กรุณาส่งเฉพาะข้อมูลที่จำเป็นต่อการพูดคุยเบื้องต้น':'We use this information to assess fit and reply. Please share only what is necessary for the first conversation.'}</p><p id="form-error" role="alert" tabindex="-1"></p><button class="btn btn-primary" type="submit">{th?'ส่งให้ปาริศอ่าน':'Send to Parit'} →</button><noscript><p>{th?'แบบฟอร์มต้องใช้ JavaScript หากใช้งานไม่ได้ ส่งอีเมลถึง hello@seocean.co.th ได้เลย':'This form uses JavaScript. You can also email hello@seocean.co.th.'}</p></noscript>
-</form><div id="contact-success" tabindex="-1" role="status" hidden><span class="kicker">{th?'ส่งข้อมูลเรียบร้อย':'Your enquiry has been received'}</span><h2>{th?'ขอบคุณที่เล่าให้ฟัง':'Thank you for sharing the situation.'}</h2><p class="lede">{th?'ปาริศจะอ่านข้อมูลและติดต่อกลับทางอีเมล เพื่อพิจารณาจุดเริ่มต้นที่เหมาะสม':'Parit will review your context and reply by email to consider a suitable starting point.'}</p><p class="quiet" id="contact-reference"></p><a class="link" href={`${p}/founder`}>{th?'อ่านวิธีทำงานของปาริศระหว่างรอ':'Explore how Parit works'} →</a></div></div></div></section></div>
+<Base hideContext canonicalPath={`${p}/start`} languageAlternatePath={`${th?'/en':''}/start`} navigationLanguagePath={`${th?'/en':''}/start${query.size?`?${query}`:""}`} lang={lang} title={th?__cms("title_aa8af060"):__cms("title_3734a7dd")} description={th?__cms("description_fb41f4e1"):__cms("description_92c66734")}><div class="company">
+<section class="contact-workspace"><div class="wrap contact-grid">
+<header class="contact-intro"><span class="kicker">{th?__cms("copy_646c1758"):__cms("copy_6d8f9977")}</span><PageHeadline>{th?__cms("copy_95b62051"):__cms("copy_6ed72f38")}</PageHeadline><p>{th?__cms("copy_8fc2b954"):__cms("copy_84960714")}</p></header>
+<aside class="contact-next"><h2>{th?__cms("copy_41a14826"):__cms("copy_be96e877")}</h2><ol><li>{th?__cms("copy_cebf9123"):__cms("copy_d1ae15d7")}</li><li>{th?__cms("copy_109e56f6"):__cms("copy_48df922f")}</li></ol><p>{th?__cms("copy_e6f4f6f9"):__cms("copy_4ec67b24")}</p><a class="link" href={__cms("href_96e061fe")}>{__cms("a_d9e777cf")}</a><p class="quiet">{th?__cms("copy_9d35317c"):__cms("copy_44a5401e")}</p></aside>
+<div class="contact-form-area"><form id="inquiry-form" class="company-form" data-lang={lang}>
+<input type="hidden" name="source_path" value={sourcePath}/><input type="hidden" name="language" value={lang}/><label>{design.interestLabel}<select name="interest"><option value="not-sure" selected={interest==='not-sure'}>{design.notSure}</option><optgroup label={design.interestLabel}>{design.formats.map(([title],i)=><option value={design.formatEntries[i]} selected={interest===design.formatEntries[i]}>{title}</option>)}</optgroup><optgroup label={design.capabilityLabel}>{projectTypes.map(project=><option value={project.id} selected={interest===project.id}>{project[lang].title}</option>)}</optgroup></select></label><label class="inquiry-trap" aria-hidden="true">Website<input name="contact_website" tabindex="-1" autocomplete="off"/></label>
+{selectedTitle && <p class="selected-project">{th?__cms("copy_0a303de3"):__cms("copy_a43ea0fb")}<strong>{selectedTitle}</strong></p>}
+<div class="pair"><label>{th?__cms("copy_8b935958"):__cms("text_862fead0")}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th?__cms("copy_1e6c2669"):__cms("copy_bf8503d6")}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
+
+<label for="situation">{th?__cms("copy_b71d7f7a"):__cms("copy_50699f67")}<span>{th?__cms("copy_0f46a50f"):__cms("copy_bcd78051")}</span></label><label class="uncertain"><input type="checkbox" id="uncertain"/>{th?__cms("copy_2fc1a4b4"):__cms("copy_d2800ccd")}</label><textarea id="situation" name="situation" rows="5" maxlength="3000" required placeholder={th?__cms("placeholder_133fd735"):__cms("placeholder_f51f06e1")}></textarea>
+<details><summary>{th?__cms("copy_35af00bd"):__cms("copy_17b2b746")}</summary><div class="pair"><label>{th?__cms("copy_3454df9f"):__cms("copy_350be364")}<input name="organization" autocomplete="organization" maxlength="200" /></label><label>{th?__cms("copy_a70db498"):__cms("copy_14736a2e")}<input name="role" autocomplete="organization-title" maxlength="160" /></label></div><label>{th?__cms("copy_b2185dee"):__cms("copy_5f1102b7")}<textarea name="tried" rows="3" maxlength="2000" /></label><label>{th?__cms("copy_c9c44e71"):__cms("copy_0964dae4")}<textarea name="desired_outcome" rows="3" maxlength="2000" /></label><label>{th?__cms("copy_3a9596ea"):__cms("copy_11751f7b")}<input name="preferred_contact" maxlength="300" placeholder={th?__cms("placeholder_9e5ec2c5"):__cms("placeholder_b9afdc25")} /></label></details>
+<p class="quiet">{th?__cms("copy_d71a423d"):__cms("copy_4910dc44")}</p><p id="form-error" role="alert" tabindex="-1"></p><button class="btn btn-primary" type="submit">{th?__cms("copy_a0118eaf"):__cms("copy_fb1d72b7")} →</button><noscript><p>{th?__cms("copy_bbbc3d1b"):__cms("copy_f0e400db")}</p></noscript>
+</form><div id="contact-success" tabindex="-1" role="status" hidden><span class="kicker">{th?__cms("copy_55a582ec"):__cms("copy_00b4ad37")}</span><h2>{th?__cms("copy_fca6659e"):__cms("copy_14fb27c9")}</h2><p class="lede">{th?__cms("copy_4c677626"):__cms("copy_54a6efd8")}</p><p class="quiet" id="contact-reference"></p><a class="link" href={__cms.format("link_b2a55ed7",[p])}>{th?__cms("copy_ab7656d5"):__cms("copy_e3170309")} →</a></div></div></div></section></div>
 <script is:inline>
+const __cmsClient_components_CompanyContact = Object.assign((key) => JSON.parse(document.getElementById("cms-components-CompanyContact")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-CompanyContact")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 (() => {
  const form=document.getElementById('inquiry-form'); if(!form)return;
  const th=form.dataset.lang==='th', input=form.querySelector('#situation'), checkbox=form.querySelector('#uncertain');
- const uncertain=th?'ฉันยังไม่แน่ใจว่าปัญหาคืออะไร':'I am not sure what the problem is yet.';
+ const uncertain=th?__cmsClient_components_CompanyContact("copy_2fc1a4b4"):__cmsClient_components_CompanyContact("copy_d2800ccd");
  checkbox.addEventListener('change',()=>{if(checkbox.checked&&!input.value.trim())input.value=uncertain;else if(!checkbox.checked&&input.value===uncertain)input.value='';});
  form.addEventListener('submit',async e=>{
   e.preventDefault(); const button=form.querySelector('button[type=submit]'), error=document.getElementById('form-error');
-  if(button.disabled)return; button.disabled=true; const label=button.textContent; button.textContent=th?'กำลังส่ง…':'Sending…'; error.textContent='';
+  if(button.disabled)return; button.disabled=true; const label=button.textContent; button.textContent=th?__cmsClient_components_CompanyContact("message_19ac390a"):__cmsClient_components_CompanyContact("message_b8ed5279"); error.textContent='';
   const body=Object.fromEntries(new FormData(form).entries());
   body.timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
-  if(navigator.doNotTrack!=='1'&&!navigator.globalPrivacyControl){try { const journey=JSON.parse(sessionStorage.getItem('se_ocean_journey')||'null'); if(journey&&Date.now()-journey.started<=30*60*1000)body.journey=journey; } catch {}}
+
   try {
    const response=await fetch('/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
    const result=await response.json(); if(!response.ok||!result.ok||!result.ref)throw new Error(String(response.status));
    document.dispatchEvent(new CustomEvent('se-ocean:contact-submit'));
    form.hidden=true; const success=document.getElementById('contact-success');success.hidden=false;
-   document.getElementById('contact-reference').textContent=(th?'เลขอ้างอิง: ':'Reference: ')+result.ref;success.focus();
+   document.getElementById('contact-reference').textContent=(th?__cmsClient_components_CompanyContact("message_749bb326"):__cmsClient_components_CompanyContact("message_66d13194"))+result.ref;success.focus();
   } catch(err) {
-   error.textContent=String(err).includes('429')?(th?'ส่งข้อมูลหลายครั้งในช่วงเวลาสั้น ๆ โปรดรอสักครู่ หรือส่งอีเมลถึง hello@seocean.co.th':'Too many submissions. Please wait or email hello@seocean.co.th.'):(th?'ยังส่งไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ โปรดลองอีกครั้งหรือส่งอีเมลถึง hello@seocean.co.th':'Your enquiry could not be sent. Your text is still here. Please retry or email hello@seocean.co.th.');
+   error.textContent=String(err).includes('429')?(th?__cmsClient_components_CompanyContact("message_9b4a2af7"):__cmsClient_components_CompanyContact("message_af1b2134")):(th?__cmsClient_components_CompanyContact("message_0b1ff837"):__cmsClient_components_CompanyContact("message_eb2f852f"));
    error.focus();button.disabled=false;button.textContent=label;
   }
  });
 })();
-</script></Base>
-<style>
-.company-form { display:grid; gap:1.15rem; padding:clamp(1.2rem,3vw,2.2rem); background:var(--paper-pure); border:1px solid var(--line); }
-.company-form .pair { gap:1rem; }
-.company-form label { display:grid; gap:.4rem; font-size:.9rem; font-weight:500; }
-.company-form label span { font-size:.8rem; font-weight:400; color:var(--ink-3); }
-.company-form input:not([type=checkbox]),.company-form textarea { width:100%; min-width:0; padding:.8rem; border:1px solid var(--line-strong); background:white; color:var(--ink-1); border-radius:0; font:inherit; }
-.company-form input { min-height:48px; }
-.company-form textarea { resize:vertical; }
-.company-form .uncertain { display:flex; align-items:center; font-weight:400; font-size:.85rem; gap:.7rem; }
-.company-form .uncertain input { width:18px; min-height:20px; accent-color:var(--ocean-950); }
-.company-form details label { margin-top:1rem; }
-.company-form button { cursor:pointer; font:inherit; }
-.company-form button:disabled { opacity:.7; cursor:wait; }
-#form-error { color:var(--signal-700); }
-#form-error:empty { display:none; }
-#contact-success { border-top:2px solid var(--signal-700); padding-top:2rem; }
-@media(max-width:850px){.contact-layout > aside{order:2}.contact-layout > div{order:1}}
-</style>
+</script><script is:inline type="application/json" id="cms-components-CompanyContact" set:html={JSON.stringify(Object.fromEntries(["copy_2fc1a4b4","copy_d2800ccd","message_19ac390a","message_b8ed5279","message_749bb326","message_66d13194","message_9b4a2af7","message_af1b2134","message_0b1ff837","message_eb2f852f"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/></Base>
+
+<style>.inquiry-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}.company-form select{font:inherit;width:100%;min-height:48px;padding:.7rem;border:1px solid var(--line);background:var(--paper)}</style>

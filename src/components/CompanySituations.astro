@@ -1,0 +1,13 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanySituations");
+
+import { situations } from '../data/company-story';
+import type { Language } from '../data/company-positioning';
+interface Props { lang?: Language }
+const {lang='en'}=Astro.props; const th=lang==='th';
+---
+<section class="experience-section situations" id="your-next-step"><div class="experience-wrap">
+ <div class="section-intro"><h2>{th?__cms("copy_5762cc71"):__cms("copy_0ce444aa")}</h2><p>{th?__cms("copy_009cc707"):__cms("copy_b825f7c3")}</p></div>
+ <div class="situation-list">{situations[lang].map(([,title,body])=><article class="situation-row"><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
+</div></section>

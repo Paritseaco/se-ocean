@@ -1,9 +1,0 @@
----
-import BlogIndexPage from "../../../components/BlogIndexPage.astro";
-import { getAllArticles } from "../../../lib/articles";
-
-const { articles, cacheHint } = await getAllArticles("th");
-Astro.cache.set({ maxAge: 300, swr: 3600 });
-Astro.cache.set(cacheHint);
----
-<BlogIndexPage lang="th" articles={articles} />

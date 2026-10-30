@@ -1,73 +1,71 @@
 ---
+import { cmsCopy } from "../../../lib/website-content";
+const __cms = cmsCopy("pages-services-complex-navigation");
+
 import Base from "../../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Complex Navigation",
-	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
-	url: absoluteUrl("/en/services/complex-navigation"),
-	inLanguage: "en",
-	description: "Navigate complex situations, crises, or points where life and business won't separate.",
+	serviceType: __cms("page_e6df107e"),
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/complex-navigation"),
+	inLanguage: "th",
+	description:
+		__cms("page_43aa13f1"),
 };
 
 const situations = [
-	"Personal life and business are changing at once, pulling energy in opposite directions",
-	"Stuck in a tangled system — multiple parties, documents, legal, debt — no clear thread",
-	"Organisation is unstable, decisions are being blocked",
-	"You need a view that isn't pure business consulting and isn't therapy",
+	__cms("page_838e4c9d"),
+	__cms("page_ff438870"),
+	__cms("page_58ace037"),
+	__cms("page_f860745f"),
 ];
 
 const tiers = [
 	{
-		name: "Hybrid Intake Session",
-		price: "USD 150",
-		duration: "90 minutes",
-		detail: "Start here when life and business won't separate — both dimensions seen together.",
+		name: __cms("page_471569a7"),
+		price: __cms("page_7368f461"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_628e3541"),
 		featured: true,
-		link: "/en/hybrid-coaching",
-		linkLabel: "Hybrid Coaching →",
+		link: "/hybrid-coaching",
+		linkLabel: __cms("page_84fb7317"),
 	},
 	{
-		name: "Crisis Navigation: Crisis Intake",
-		price: "USD 210",
-		duration: "90 minutes",
-		detail: "Engagement entry — stabilise first, then map the path forward in urgent situations.",
-		link: "/en/services/crisis-navigation",
-		linkLabel: "Crisis Navigation →",
+		name: __cms("page_a0128ab0"),
+		price: __cms("page_42f8b29d"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_9176f278"),
+		link: "/services/crisis-navigation",
+		linkLabel: __cms("page_d5733ecf"),
 	},
 	{
-		name: "Systems Diagnosis: Diagnostic Session",
-		price: "USD 180",
-		duration: "90 minutes",
-		detail: "Engagement entry — read root cause across authority, workflow, and decision logic.",
-		link: "/en/services/systems-diagnosis",
-		linkLabel: "Systems Diagnosis →",
+		name: __cms("page_de9062bc"),
+		price: __cms("page_585f7440"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_51325b38"),
+		link: "/services/systems-diagnosis",
+		linkLabel: __cms("page_ea812222"),
 	},
 ];
 ---
 
 <Base
-	lang="en"
-	title="Complex Navigation — Through tangled or critical situations"
-	description="For cases where life and business won't separate, or where many layers stack — Hybrid Intake USD 150"
+	lang="th"
+	title={__cms("title_cadee483")}
+	description={__cms("description_25d5f620")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
-			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Complex Navigation</p>
-			<h1 class="hero-h1">The kind of problem<br /><em>without a template</em></h1>
-			<p class="hero-lede">
-				This track is for cases that need several views at once — people, systems, relationships, structure.
-				Not pure business consulting. Not therapy. Not legal. A way to sequence
-				the decisions in situations no one else has walked you through.
-			</p>
+			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("page_e6df107e")}</p>
+			<h1 class="hero-h1">{__cms("h1_eb4d8a64")}<em>{__cms("em_6610b26c")}</em><br />{__cms("h1_129f8380")}</h1>
+			<p class="hero-lede">{__cms("p_240d12f8")}</p>
 			<div class="hero-cta-cluster">
-				<a href="/en/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-					Book a session →
-				</a>
-				<a href="/en/hybrid-coaching" class="btn btn-secondary">How it works</a>
+				<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_f757ecd1")} class="btn btn-secondary">{__cms("a_ec82e993")}</a>
 			</div>
 		</div>
 	</section>
@@ -75,8 +73,8 @@ const tiers = [
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Fits situations like</p>
-				<h2>If any of these sound familiar</h2>
+				<p class="eyebrow">{__cms("p_14c8b784")}</p>
+				<h2>{__cms("h2_3d0a2368")}</h2>
 			</div>
 			<ul class="situation-list">
 				{situations.map((s) => <li>{s}</li>)}
@@ -87,8 +85,8 @@ const tiers = [
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Three shapes</p>
-				<h2>Start with Intake, decide later how to go on</h2>
+				<p class="eyebrow">{__cms("p_6cad0c4c")}</p>
+				<h2>{__cms("h2_80fb93f7")}</h2>
 			</div>
 			<div class="tier-grid">
 				{tiers.map((t) => (
@@ -101,9 +99,7 @@ const tiers = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href="/en/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-					Book Intake →
-				</a>
+				<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_8d5720e9")}</a>
 			</div>
 		</div>
 	</section>
@@ -111,12 +107,12 @@ const tiers = [
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">Personal only</p>
-				<h3><a href="/en/services/life-decision">Life Decisions →</a></h3>
+				<p class="eyebrow">{__cms("p_deddbae0")}</p>
+				<h3><a href={__cms("href_8f4cf98e")}>{__cms("a_2bb37800")}</a></h3>
 			</div>
 			<div>
-				<p class="eyebrow">Business only</p>
-				<h3><a href="/en/services/business-clarity">Business Clarity →</a></h3>
+				<p class="eyebrow">{__cms("p_4c78f1dd")}</p>
+				<h3><a href={__cms("href_a7d132e4")}>{__cms("a_3debc7f9")}</a></h3>
 			</div>
 		</div>
 	</section>

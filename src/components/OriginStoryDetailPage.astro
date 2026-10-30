@@ -1,9 +1,16 @@
 ---
+import { cmsCopy, cmsImage } from "../lib/website-content";
+const __cms = cmsCopy("components-OriginStoryDetailPage");
+
+import "../styles/case-reading.css";
+import SectionHeadline from './SectionHeadline.astro';
 import Base from "../layouts/Base.astro";
-import { NextDecision } from "./ux";
+import CaseOverview from "./CaseOverview.astro";
+import CompanyCTA from "./CompanyCTA.astro";
 import { caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
-import chiliEvidenceSocial from "../assets/evidence/chili-evidence-social.png";
+import {mediaUrl} from "../lib/articles";
+const chiliEvidenceSocial=cmsImage("case-evidence-social");
 
 interface Props {
 	lang?: "en" | "th";
@@ -13,7 +20,7 @@ interface Props {
 
 const { lang = "en", caseStudy, allCaseStudies = [] } = Astro.props;
 const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
+const prefix = isThai ? '' : '/en';
 const data = caseStudy.data;
 const caseContext = String(data.context || "")
 	.replace(/^Before SE Ocean existed,\s*/i, "")
@@ -24,21 +31,21 @@ const method = textLines(data.method_steps);
 const proves = textLines(data.what_this_proves);
 const capability = String(data.judgment_capability || "").split(/\n\s*\n/).map((item) => item.trim()).filter(Boolean);
 const alternateExists = allCaseStudies.some((item) => item.id === caseStudy.id && item.data.language !== lang);
-const languageAlternatePath = alternateExists ? `${isThai ? "" : "/th"}/case-studies/${caseStudy.id}` : null;
+const languageAlternatePath = alternateExists ? `${isThai ? '/en' : ''}/case-studies/${caseStudy.id}` : null;
 const canonicalPath = caseStudyHref(caseStudy, lang);
 const pageTitle = data.seo_title || data.title;
 const pageDescription = data.description || data.one_line_summary || caseContext;
 const socialTitle = data.social_title || (isThai
-	? "เคสพริก Farm Fun Village Organic: จากต้นทุนเสียเปรียบสู่กำไร 2 เท่า"
-	: "The Chili Case: Turning a Cost Disadvantage into Trust and Margin");
+	? __cms("page_043d396f")
+	: __cms("page_fa18f120"));
 const socialDescription = data.social_description || (isThai
-	? "เมื่อวัตถุดิบได้มาในราคาขายปลีกและควบคุมต้นน้ำไม่ได้ ปาริศช่วยสร้างระบบคัด ตรวจ และสื่อสารคุณค่าจนเกิด Margin ที่มีเหตุผล"
-	: "With retail-level input cost and no upstream control, Parit built selection, verification, and value logic that gave a higher margin a defensible reason.");
-const managedSocialImage = data.social_image?.src;
-const socialImage = managedSocialImage || chiliEvidenceSocial.src;
+	? __cms("page_61eb0d0b")
+	: __cms("page_406ba9a5"));
+const managedSocialImage = mediaUrl(data.social_image);
+const socialImage = managedSocialImage || mediaUrl(chiliEvidenceSocial);
 const socialImageAlt = data.social_image_alt || (isThai
-	? "พริกป่นและพริกแห้งพร้อมจุดตรวจเรื่องแหล่งที่มา การปนเปื้อน และคุณภาพ"
-	: "Ground and dried chili with evidence points for source, contamination, and quality");
+	? __cms("page_2336f01d")
+	: __cms("page_1e9c7dd8"));
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "CreativeWork",
@@ -47,16 +54,18 @@ const structuredData = {
 	description: pageDescription,
 	url: absoluteUrl(canonicalPath),
 	inLanguage: lang,
-	about: [data.topic_cluster, "organizational judgment", "business model design"].filter(Boolean),
+	about: [data.topic_cluster, __cms("page_60884818"), __cms("page_e6ac91b9")].filter(Boolean),
 		isPartOf: {
 			"@type": "CollectionPage",
-			name: isThai ? "กรณีจริงและหลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean real cases and practice evidence",
+			name: isThai ? __cms("page_6cc75c76") : __cms("page_9c080fd2"),
 			url: absoluteUrl(`${prefix}/case-studies`),
 		},
 };
 ---
 
 <Base
+ cmsSeo={data.seo}
+ cmsIdentity={{collection:"case_studies",id:data.id}}
 	lang={lang}
 	title={pageTitle}
 	description={pageDescription}
@@ -70,81 +79,59 @@ const structuredData = {
 	structuredData={structuredData}
 	languageAlternatePath={languageAlternatePath}
 >
-	<article class="origin-story">
-		<header class="story-hero">
-			<div class="story-hero__field" aria-hidden="true"><i></i><i></i><i></i></div>
-			<div class="container story-hero__inner">
-				<div class="story-hero__topline">
-					<a href={`${prefix}/case-studies`}>← {isThai ? "กรณีจริงและหลักฐาน" : "Real cases and evidence"}</a>
-					<span>{isThai ? "กรณีจริง" : "Case"} {data.origin_seed || "01"}</span>
-				</div>
-				<div class="story-hero__copy">
-					<p class="eyebrow">{isThai ? "วิธีคิดที่ใช้ได้ข้ามอุตสาหกรรม" : "Judgment that travels across industries"}</p>
-					<h1>{isThai ? "การสร้างทางออกไม่ได้เริ่มจากการรู้จักอุตสาหกรรมนั้นมาก่อน แต่เริ่มจากวิธีมองปัญหา" : "A way forward does not begin with knowing the industry. It begins with how the problem is seen."}</h1>
-					{capability[0] && <p class="story-hero__thesis" {...caseStudy.edit?.judgment_capability}>{capability[0]}</p>}
-					<div class="story-hero__brand">
-						<div>
-							<small>{isThai ? "กรณีจริงที่วิธีคิดนี้ถูกนำไปใช้" : "The real case behind this principle"}</small>
-							<span>{data.client_display_name || "Farm Fun Village Organic"}</span>
-						</div>
-						<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
-					</div>
-				</div>
-				<a class="story-scroll" href="#bridge">{isThai ? "ดูว่าสองโลกนี้เชื่อมกันอย่างไร" : "See how the two worlds connect"} <span aria-hidden="true">↓</span></a>
-			</div>
-		</header>
-
+	<CaseOverview data={data} lang={lang} origin />
+	<div class="container case-reading"><article class="case-full-story" id="case-full-story" aria-label={isThai ? __cms("aria_label_da1a6446") : __cms("aria_label_fca01332")}><div class="origin-story">
 		<section id="bridge" class="domain-bridge story-section">
 			<div class="container domain-bridge__grid">
-				<p class="chapter"><span>00</span>{isThai ? "ก่อนเข้าสู่เรื่องของพริก" : "Before the chili story begins"}</p>
+				<p class="chapter">{isThai ? __cms("copy_2b5288f6") : __cms("copy_f151c913")}</p>
 				<div class="domain-bridge__story">
-					<p class="eyebrow">{isThai ? "คำถามที่ลูกค้ามีสิทธิ์ถาม" : "A question every client is entitled to ask"}</p>
-					<h2>{isThai ? "จากโลกของ Tech และระบบ สู่ธุรกิจพริกแห้งที่ฉันไม่เคยรู้จัก" : "From technology and systems into a dried-chili business I had never known."}</h2>
+					<p class="eyebrow">{isThai ? __cms("copy_7195ed8d") : __cms("copy_8d6eb902")}</p>
+					<SectionHeadline>{isThai ? __cms("copy_4f84e387") : __cms("copy_dd75712e")}</SectionHeadline>
 					<p class="domain-bridge__background" {...caseStudy.edit?.first_assumption}>{data.first_assumption}</p>
 					<div class="domain-bridge__question">
-						<span>{isThai ? "แล้วฉันจะช่วยธุรกิจนี้ได้อย่างไร" : "Then how could I help this business?"}</span>
-						<p>{isThai ? "คำตอบไม่ใช่การทำเหมือนว่าฉันรู้เรื่องพริกอยู่แล้ว แต่คือการรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้อย่างไร จะหาหลักฐานจากตรงไหน และจะอ่านความสัมพันธ์ระหว่างคน งาน เงิน และความเสี่ยงร่วมกันอย่างไร" : "The answer was not to behave as if I already knew chili. It was to know how to organize what I did not yet know, where to look for evidence, and how to read people, work, money, and risk together."}</p>
+						<span>{isThai ? __cms("copy_47b6442f") : __cms("copy_48204c18")}</span>
+						<p>{isThai ? __cms("copy_190867f2") : __cms("copy_77fd085a")}</p>
 					</div>
 				</div>
 				<div class="domain-bridge__turn">
 					<div>
-						<p>{isThai ? "เมื่อวางชื่ออุตสาหกรรมไว้ข้างหนึ่ง โจทย์นี้กลับเป็นเรื่องที่คุ้นเคยอย่างยิ่ง" : "Once the industry label was set aside, the problem became deeply familiar."}</p>
-						<span>{isThai ? "มันคือระบบที่มี—" : "It was a system with—"}</span>
+						<p>{isThai ? __cms("copy_153bc848") : __cms("copy_a2fcec9a")}</p>
+						<span>{isThai ? __cms("copy_6a677d61") : __cms("copy_103e178b")}</span>
 					</div>
 					<ul>
-						<li>{isThai ? "โครงสร้างที่แตะไม่ได้ทั้งหมด" : "structures that could not simply be disturbed"}</li>
-						<li>{isThai ? "ข้อจำกัดที่ต้องออกแบบทางออกรอบมัน" : "constraints a solution had to work around"}</li>
-						<li>{isThai ? "ผู้มีส่วนได้เสียที่มีสิ่งสำคัญต้องรักษา" : "stakeholders with something important to protect"}</li>
-						<li>{isThai ? "การตัดสินใจที่ต้องรับผิดชอบต่อผลจริง" : "decisions accountable to real consequences"}</li>
+						<li>{isThai ? __cms("copy_62f028da") : __cms("copy_83897836")}</li>
+						<li>{isThai ? __cms("copy_c13361f4") : __cms("copy_47c0e6f5")}</li>
+						<li>{isThai ? __cms("copy_23eba3be") : __cms("copy_4f9361b1")}</li>
+						<li>{isThai ? __cms("copy_bdbec34e") : __cms("copy_98b32fdb")}</li>
 					</ul>
-					<blockquote>{isThai ? "สิ่งที่เปลี่ยนคือสินค้า สิ่งที่ไม่เปลี่ยนคือวิธีอ่านระบบ" : "The product changed. The discipline of reading the system did not."}</blockquote>
+					<blockquote>{isThai ? __cms("copy_eb31ad52") : __cms("copy_9f249b2a")}</blockquote>
 				</div>
 			</div>
 		</section>
 
 		<section id="begin" class="story-opening story-section">
 			<div class="container story-opening__grid">
-				<p class="chapter"><span>01</span>{isThai ? "เมื่อสินค้ายังไม่มีเหตุผลให้ถูกเลือก" : "When the category offered no reason to choose"}</p>
+				<p class="chapter">{isThai ? __cms("copy_1c5e6d41") : __cms("copy_95e5dbc9")}</p>
 				<div class="story-opening__copy">
-					<h2>{isThai ? "โจทย์จริงคือจะทำให้คนเห็นเหตุผลในการเลือกพริกแห้งยี่ห้อหนึ่ง เมื่อเดิมทีแทบไม่มีใครคิดว่ามันต่างกัน" : "The real question was how to give people a reason to choose one dried-chili brand when the category seemed to offer no meaningful difference."}</h2>
+					<SectionHeadline>{isThai ? __cms("copy_3b1d3841") : __cms("copy_6663146d")}</SectionHeadline>
 					<p class="story-lede" {...caseStudy.edit?.context}>{caseContext}</p>
-					<p>{isThai ? "ในตลาดที่พบตอนนั้น พริกแห้งและพริกป่นเป็นวัตถุดิบหลังครัวที่ผู้บริโภคยังไม่มีภาษาใช้แยกความแตกต่าง ไม่ได้รู้ว่าควรถามอะไร หรือเหตุใดต้องเลือกยี่ห้อหนึ่งเหนืออีกยี่ห้อหนึ่ง ปัญหาจึงไม่ใช่แค่ต้นทุนวัตถุดิบที่สูงถึงระดับราคาขายปลีก แต่คือคุณค่าที่อาจรองรับกำไรยังไม่เคยถูกทำให้มองเห็น ขณะเดียวกัน ข้อมูลต้นน้ำเปิดให้เห็นไม่หมด และทางออกใหม่ต้องไม่รบกวนโครงสร้างเดิมที่ผู้เกี่ยวข้องยังต้องพึ่งพา" : "In the market encountered at the time, dried and ground chili were back-of-kitchen ingredients for which buyers had little language of differentiation. They were not being shown what to ask or why one brand should be chosen over another. The problem was therefore not only input cost at the retail level; the value that could support a viable margin had never been made visible. Upstream visibility was incomplete, and a new path could not disturb a structure stakeholders still depended on."}</p>
+					<p>{isThai ? __cms("copy_f2843b44") : __cms("text_558179d0")}</p>
 				</div>
-				<div class="story-conditions" aria-label={isThai ? "ข้อจำกัดสำคัญ" : "Material constraints"}>
-					<div><span>01</span><p>{isThai ? "มองเห็นต้นน้ำได้ไม่ครบ" : "Upstream reality was only partly visible."}</p></div>
-					<div><span>02</span><p>{isThai ? "ตลาดยังไม่มีภาษาที่ทำให้ความแตกต่างมีความหมาย" : "The market had no language that made meaningful difference visible."}</p></div>
-					<div><span>03</span><p>{isThai ? "ต้นทุนอยู่ระดับราคาปลีก แต่ทางออกใหม่ต้องไม่เพิ่มความเสี่ยงให้ผู้เกี่ยวข้อง" : "Input cost was retail-level, while a new path could not shift more risk onto stakeholders."}</p></div>
-				</div>
+				<ol class="story-conditions case-step-list" role="list" aria-label={isThai ? __cms("aria_label_bde2e2cc") : __cms("aria_label_39ae0c17")}>
+					<li><span class="step-number" aria-hidden="true">01</span><p>{isThai ? __cms("copy_2f8a9f4c") : __cms("copy_a8a739c2")}</p></li>
+					<li><span class="step-number" aria-hidden="true">02</span><p>{isThai ? __cms("copy_db141065") : __cms("copy_dec6bd52")}</p></li>
+					<li><span class="step-number" aria-hidden="true">03</span><p>{isThai ? __cms("copy_6f05eed5") : __cms("copy_2f5ea8c5")}</p></li>
+				</ol>
 			</div>
 		</section>
 
 		<section class="human-reality story-section">
 			<div class="container human-reality__grid">
-				<p class="chapter"><span>02</span>{isThai ? "ความจริงของมนุษย์ในระบบ" : "The human reality inside the system"}</p>
-				<blockquote>{isThai ? "ข้อจำกัดบางอย่างไม่ได้อยู่ตรงนั้นเพราะไม่มีใครฉลาดพอจะแก้ แต่อยู่เพราะแต่ละคนมีบางอย่างที่ต้องรักษา" : "Some constraints remain not because nobody is clever enough to solve them, but because each person has something they need to protect."}</blockquote>
+				<p class="chapter">{isThai ? __cms("copy_6535c5be") : __cms("copy_89bdd47c")}</p>
+				<blockquote>{isThai ? __cms("copy_a8ed343f") : __cms("copy_18a266cf")}</blockquote>
 				<div class="human-reality__copy">
-					<p>{isThai ? "ทางออกที่รับผิดชอบจึงไม่อาจเริ่มจากการบังคับให้ใครเปิดเผยทุกอย่าง ไม่ตัดสินว่าใครคือปัญหา และไม่เรียกร้องให้โครงสร้างเดิมเปลี่ยนเพื่อพิสูจน์ว่าแนวคิดใหม่ถูกต้อง" : "A responsible way forward could not begin by forcing full disclosure, deciding that someone was the problem, or demanding that the existing structure change merely to prove a new idea right."}</p>
-					<p>{isThai ? "สิ่งที่ต้องทำคืออยู่กับความคลุมเครือนั้นให้นานพอ จนแยกออกว่าอะไรเปลี่ยนไม่ได้ อะไรไม่ควรถูกแตะ และตรงไหนยังสร้างทางเลือกใหม่ได้โดยไม่โยนต้นทุนหรือความเสี่ยงให้คนอื่นรับแทน" : "The work was to stay with the ambiguity long enough to separate what could not change, what should not be touched, and where a new option could be created without shifting cost or risk onto someone else."}</p>
+					<p>{isThai ? __cms("copy_461ea0d7") : __cms("copy_576bdda6")}</p>
+					<p>{isThai ? __cms("copy_e4acfc2e") : __cms("copy_6fb41adb")}</p>
 				</div>
 			</div>
 		</section>
@@ -153,58 +140,58 @@ const structuredData = {
 			<div class="story-turn__field" aria-hidden="true"></div>
 			<div class="container story-turn__grid">
 				<div>
-					<p class="chapter"><span>03</span>{isThai ? "สร้าง demand ที่ยังไม่มีภาษาเรียก" : "Making hidden demand visible"}</p>
-					<h2>{isThai ? "โจทย์ไม่ใช่แย่งลูกค้าจากยี่ห้ออื่น แต่ทำให้คนเห็นเหตุผลที่ไม่เคยใช้เลือกมาก่อน" : "The task was not to take demand from another brand. It was to reveal a reason for choosing that the category had never made visible."}</h2>
-					<p>{isThai ? "ฉันจึงไม่ได้เริ่มจากทำให้พริกดูแพงขึ้น แต่เริ่มจากมองหาสิ่งสำคัญที่ผู้บริโภคยังไม่เคยถูกชวนให้ตระหนัก: ความสะอาด การปนเปื้อน และสิ่งที่เกิดขึ้นก่อนวัตถุดิบถูกบด ล้วนเป็นสิ่งที่ตรวจด้วยตาไม่ได้หลังซื้อ หากธุรกิจสร้างกระบวนการและหลักฐานให้เรื่องเหล่านี้มองเห็นได้ ความตระหนักนั้นจะกลายเป็น demand ใหม่ และกำไรที่สูงขึ้นจะมีเหตุผลรองรับ" : "I did not begin by making the chili look more expensive. I looked for something important buyers had never been invited to notice: cleanliness, contamination, and what happened before the ingredient was ground cannot be inspected by eye after purchase. If the business could make these conditions visible through process and evidence, awareness could become new demand—and a higher margin would have a defensible reason."}</p>
+					<p class="chapter">{isThai ? __cms("copy_d653c3f9") : __cms("copy_29aaf107")}</p>
+					<SectionHeadline>{isThai ? __cms("copy_c1977728") : __cms("copy_6f805262")}</SectionHeadline>
+					<p>{isThai ? __cms("copy_accbc480") : __cms("copy_89714588")}</p>
 				</div>
-				<ol {...caseStudy.edit?.signature_sequence}>
-					{signature.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}
+				<ol class="case-step-list" role="list" {...caseStudy.edit?.signature_sequence}>
+					{signature.map((item, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}
 				</ol>
 			</div>
 		</section>
 
 		<section class="customer-truth story-section">
 			<div class="container customer-truth__grid">
-				<p class="chapter"><span>04</span>{isThai ? "เมื่อความตระหนักกลายเป็นคุณค่า" : "When awareness became value"}</p>
+				<p class="chapter">{isThai ? __cms("copy_07a5fe12") : __cms("copy_71c8a4e5")}</p>
 				<div class="customer-truth__lead">
-					<p class="customer-truth__transition">{isThai ? "Demand ไม่ได้เริ่มจากถามว่าลูกค้ายอมจ่ายเพิ่มไหม แต่เริ่มจากทำให้เขาเห็นสิ่งสำคัญที่ไม่เคยถูกนำมาใช้เลือก" : "Demand did not begin by asking whether people would pay more. It began by making an overlooked reason for choosing visible."}</p>
-					<h2>{isThai ? "พริกป่นอาจดูเหมือนสินค้าที่ไหนก็เหมือนกัน จนกระทั่งเราถามว่า—หลังมันถูกป่นแล้ว คุณรู้ได้อย่างไรว่ากำลังกินอะไร" : "Ground chili can look interchangeable—until we ask: once it is ground, how do you know what you are eating?"}</h2>
+					<p class="customer-truth__transition">{isThai ? __cms("copy_f0d5fc3f") : __cms("copy_e7c89d82")}</p>
+					<SectionHeadline>{isThai ? __cms("copy_4aa6be4c") : __cms("copy_3f4daeca")}</SectionHeadline>
 					<p class="story-lede" {...caseStudy.edit?.customer_reframe}>{data.customer_reframe}</p>
 				</div>
 				<aside>
-					<span>{isThai ? "ความเชื่อมั่นต้องมีที่มา" : "Trust needed a basis"}</span>
+					<span>{isThai ? __cms("copy_7218fc84") : __cms("copy_693345ec")}</span>
 					<p {...caseStudy.edit?.trust_evidence}>{data.trust_evidence}</p>
 				</aside>
 				<div class="customer-truth__research">
 					<div>
-						<span>{isThai ? "บริบทจากงานวิจัย" : "Research context"}</span>
-						<p>{isThai ? "งานวิจัยไม่ได้พิสูจน์ผลของ Farm Fun Village Organic แต่ช่วยอธิบายว่าทำไมความต้องการด้านความปลอดภัยอาจมีอยู่โดยที่ผู้ซื้อยังไม่มีข้อมูลหรือภาษาพอจะใช้เลือก" : "These studies do not prove the Farm Fun Village Organic outcome. They help explain how demand for safety can exist before buyers have enough information or language to use it as a choice criterion."}</p>
+						<span>{isThai ? __cms("copy_011450fe") : __cms("copy_ed1e0cd8")}</span>
+						<p>{isThai ? __cms("copy_b98b1af9") : __cms("copy_080d0b25")}</p>
 					</div>
 					<ul>
-						<li><a href="https://ph03.tci-thaijo.org/index.php/smt/article/view/657" target="_blank" rel="noreferrer">{isThai ? "งานสำรวจพริกแห้งในลำพูนพบผู้ตอบ 48% ไม่รู้จัก mycotoxins" : "A Lamphun dried-chili survey found 48% of respondents did not know mycotoxins."}</a></li>
-						<li><a href="https://pubmed.ncbi.nlm.nih.gov/24779933/" target="_blank" rel="noreferrer">{isThai ? "งานวิจัยสินค้าไทยที่ศึกษาพบการปนเปื้อน aflatoxin ในพริกป่นสูงที่สุดในกลุ่มตัวอย่าง" : "A study of selected Thai commodities found chilli powder had the highest aflatoxin contamination among its sampled categories."}</a></li>
-						<li><a href="https://www.sciencedirect.com/science/article/pii/S0306919217301811" target="_blank" rel="noreferrer">{isThai ? "งานผู้บริโภคไทยพบ willingness to pay ต่อฉลากและแบรนด์ด้าน food safety เมื่อข้อมูลและความน่าเชื่อถือเพียงพอ" : "Thai consumer research found willingness to pay for food-safety labels and brands when information and credibility were sufficient."}</a></li>
+						<li><a href={__cms("href_d48e21eb")} target="_blank" rel="noreferrer">{isThai ? __cms("copy_01124710") : __cms("copy_de16e56c")}</a></li>
+						<li><a href={__cms("href_43c494bc")} target="_blank" rel="noreferrer">{isThai ? __cms("copy_fc4669ee") : __cms("copy_4113c856")}</a></li>
+						<li><a href={__cms("href_cf943d01")} target="_blank" rel="noreferrer">{isThai ? __cms("copy_9dc3f9bb") : __cms("copy_c233c439")}</a></li>
 					</ul>
 				</div>
 			</div>
 		</section>
 
-		<section class="evidence-lens story-section" aria-label={isThai ? "โครงสร้างความเชื่อมั่นของเคส" : "Case trust structure"}>
+		<section class="evidence-lens story-section" aria-label={isThai ? __cms("aria_label_b88ff371") : __cms("aria_label_5eb10fd0")}>
 			<div class="container evidence-lens__grid">
 				<header>
-					<p class="chapter"><span>04A</span>{isThai ? "จากความกังวลสู่หลักฐาน" : "From concern to evidence"}</p>
-					<h2>{isThai ? "สิ่งที่ตาเปล่าตรวจไม่ได้ ต้องถูกเปลี่ยนให้เป็นสิ่งที่ธุรกิจรับผิดชอบและอธิบายได้" : "What the eye cannot inspect must become something the business can account for and explain."}</h2>
+					<p class="chapter">{isThai ? __cms("copy_443ec233") : __cms("copy_e62f5ec2")}</p>
+					<SectionHeadline>{isThai ? __cms("copy_ff1879a5") : __cms("copy_04f0ce4b")}</SectionHeadline>
 				</header>
 				<div class="evidence-lens__model">
 					<div class="evidence-lens__question">
-						<small>{isThai ? "คำถามก่อนซื้อ" : "The question before purchase"}</small>
-						<strong>{isThai ? "หลังถูกบดแล้ว เรารู้ได้อย่างไรว่ากำลังกินอะไร" : "Once it is ground, how do we know what we are eating?"}</strong>
+						<small>{isThai ? __cms("copy_4b05ce5f") : __cms("copy_160834c7")}</small>
+						<strong>{isThai ? __cms("copy_ef0f5cc8") : __cms("copy_d1213172")}</strong>
 					</div>
 					<div class="evidence-lens__path" aria-hidden="true"><i></i><i></i><i></i></div>
-					<ol>
-						<li><span>01</span><div><strong>{isThai ? "ยอมรับสิ่งที่ยังมองไม่เห็น" : "Name what remains unseen"}</strong><p>{isThai ? "ไม่อ้างว่าควบคุมต้นน้ำทั้งหมด" : "Do not claim complete upstream control."}</p></div></li>
-						<li><span>02</span><div><strong>{isThai ? "สร้างจุดตรวจที่ควบคุมได้" : "Build controllable checks"}</strong><p>{isThai ? "คัดวัตถุดิบและตรวจโดยห้องปฏิบัติการอิสระ" : "Select material and use independent laboratory testing."}</p></div></li>
-						<li><span>03</span><div><strong>{isThai ? "สื่อสารเท่าที่หลักฐานรองรับ" : "Communicate only what evidence supports"}</strong><p>{isThai ? "ให้ความไว้วางใจมีที่มา ไม่ใช่มีแค่ภาพลักษณ์" : "Give trust a basis beyond brand image."}</p></div></li>
+					<ol class="case-step-list" role="list">
+						<li><span class="step-number" aria-hidden="true">01</span><div><strong>{isThai ? __cms("copy_885724c5") : __cms("copy_1ff92f92")}</strong><p>{isThai ? __cms("copy_0dd5f271") : __cms("copy_c62b03b8")}</p></div></li>
+						<li><span class="step-number" aria-hidden="true">02</span><div><strong>{isThai ? __cms("copy_fcbb7fbc") : __cms("copy_c1d736f3")}</strong><p>{isThai ? __cms("copy_e3e26cd3") : __cms("copy_7b9ca792")}</p></div></li>
+						<li><span class="step-number" aria-hidden="true">03</span><div><strong>{isThai ? __cms("copy_44e59c40") : __cms("copy_9c597840")}</strong><p>{isThai ? __cms("copy_1761cf13") : __cms("copy_e25da60f")}</p></div></li>
 					</ol>
 				</div>
 			</div>
@@ -213,28 +200,28 @@ const structuredData = {
 		<section class="system-built story-section">
 			<div class="container system-built__grid">
 				<div class="system-built__intro">
-					<p class="chapter"><span>05</span>{isThai ? "เมื่อความคิดต้องกลายเป็นสิ่งที่ทำงานได้" : "When the idea had to become operable"}</p>
-					<h2>{isThai ? "ความน่าเชื่อถือไม่ได้เกิดจากคำพูด แต่ถูกสร้างเป็นระบบทีละชั้น" : "Credibility was not a message. It was built, layer by layer, into the work."}</h2>
+					<p class="chapter">{isThai ? __cms("copy_61c01739") : __cms("copy_feb5d271")}</p>
+					<SectionHeadline>{isThai ? __cms("copy_cda2a94d") : __cms("copy_715faec2")}</SectionHeadline>
 					<p {...caseStudy.edit?.what_se_ocean_checked}>{data.what_se_ocean_checked}</p>
 				</div>
-				<div class="system-built__path" {...caseStudy.edit?.artifacts_delivered}>
-					{artifacts.map((item, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></div>)}
-				</div>
+				<ol class="system-built__path case-step-list" role="list" {...caseStudy.edit?.artifacts_delivered}>
+					{artifacts.map((item, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}
+				</ol>
 				{data.decision_improved && <blockquote {...caseStudy.edit?.decision_improved}>{data.decision_improved}</blockquote>}
 			</div>
 		</section>
 
-		<section class="system-atlas story-section" aria-label={isThai ? "ลำดับวิธีอ่านระบบ" : "System-reading sequence"}>
+		<section class="system-atlas story-section" aria-label={isThai ? __cms("aria_label_efce1dce") : __cms("aria_label_180ae8f9")}>
 			<div class="container system-atlas__grid">
 				<header>
-					<p class="chapter"><span>05A</span>{isThai ? "วิธีเดินจากข้อมูลไม่ครบ" : "A route through incomplete information"}</p>
-					<h2>{isThai ? "ความไม่รู้ไม่ต้องถูกกลบด้วยคำตอบเร็ว ๆ แต่ต้องถูกจัดให้รู้ว่าควรตรวจอะไรต่อ" : "Uncertainty does not need a fast answer. It needs to be organized into what should be examined next."}</h2>
+					<p class="chapter">{isThai ? __cms("copy_3ee04c18") : __cms("copy_c9fa96f1")}</p>
+					<SectionHeadline>{isThai ? __cms("copy_fb74c575") : __cms("copy_e45c3ce7")}</SectionHeadline>
 				</header>
-				<ol class="system-atlas__path">
-					<li><span>01</span><strong>{isThai ? "จัดสิ่งที่ยังไม่รู้" : "Organize the unknowns"}</strong><p>{isThai ? "แยกข้อมูลที่ขาดออกจากข้อสรุป" : "Separate missing information from conclusions."}</p></li>
-					<li><span>02</span><strong>{isThai ? "อ่านระบบจริง" : "Read the real system"}</strong><p>{isThai ? "ดูคน งาน เงิน อำนาจ และข้อจำกัดร่วมกัน" : "Read people, work, money, authority, and constraints together."}</p></li>
-					<li><span>03</span><strong>{isThai ? "สร้างหลักฐาน" : "Build evidence"}</strong><p>{isThai ? "ตรวจเฉพาะสิ่งที่จะเปลี่ยนการตัดสินใจ" : "Test what can materially change the decision."}</p></li>
-					<li><span>04</span><strong>{isThai ? "ออกแบบเท่าที่จำเป็น" : "Design only what is needed"}</strong><p>{isThai ? "สร้างทางออกโดยไม่รื้อสิ่งที่ยังทำงานได้" : "Create a path without dismantling what still works."}</p></li>
+				<ol class="system-atlas__path case-step-list" role="list" id="reading-system">
+					<li><span class="step-number" aria-hidden="true">01</span><div><strong>{isThai ? __cms("copy_f11851d2") : __cms("copy_6648a7e1")}</strong><p>{isThai ? __cms("copy_5d1de66f") : __cms("copy_7952ccab")}</p></div></li>
+					<li><span class="step-number" aria-hidden="true">02</span><div><strong>{isThai ? __cms("copy_3637498f") : __cms("copy_68947530")}</strong><p>{isThai ? __cms("copy_fb6e7139") : __cms("copy_3606485c")}</p></div></li>
+					<li><span class="step-number" aria-hidden="true">03</span><div><strong>{isThai ? __cms("copy_4460ee39") : __cms("copy_787e54bc")}</strong><p>{isThai ? __cms("copy_1575796b") : __cms("copy_3b2c804c")}</p></div></li>
+					<li><span class="step-number" aria-hidden="true">04</span><div><strong>{isThai ? __cms("copy_51be9de3") : __cms("copy_27b5bb0c")}</strong><p>{isThai ? __cms("copy_0f2df17d") : __cms("copy_bb38c340")}</p></div></li>
 				</ol>
 			</div>
 		</section>
@@ -242,230 +229,40 @@ const structuredData = {
 		<section class="story-outcome story-section">
 			<div class="container story-outcome__grid">
 				<div>
-					<p class="chapter"><span>06</span>{isThai ? "สิ่งที่เกิดขึ้นจริง" : "What became real"}</p>
+					<p class="chapter">{isThai ? __cms("copy_d9fa496c") : __cms("copy_481dfc9c")}</p>
 					<strong>2×</strong>
 				</div>
 				<div>
-					<h2>{isThai ? "ขายได้จริง และทำกำไรได้เท่าตัว เพราะราคาที่สูงขึ้นมีเหตุผลรองรับ" : "It sold—and achieved a twofold profit result—because the higher price had a reason behind it."}</h2>
-					<p>{isThai ? "ความเป็นพรีเมียมเกิดขึ้นเป็นผลของการแก้สมการธุรกิจ ไม่ใช่จุดเริ่มต้นของการทำแบรนด์ เกณฑ์การเลือกใหม่ถูกสร้างขึ้นจากการดูแลที่ตรวจสอบได้ ความไว้วางใจ และการแยกขอบเขตอย่างรับผิดชอบ" : "Premium positioning emerged as the result of solving the business equation, not as the starting ambition. A new criterion for choosing was built around verifiable care, trust, and responsible separation."}</p>
-					<small>{isThai ? "ผลเชิงพาณิชย์ตามคำยืนยันของผู้ก่อตั้ง ยังไม่ได้ตรวจสอบโดยบุคคลที่สาม และกล่าวถึงเฉพาะช่วงที่ปาริศเข้าไปช่วยวางและพาโมเดลไปสู่การลงมือทำ" : "Founder-reported commercial outcome, not independently audited, covering the period in which Parit helped shape and carry the model into execution."}</small>
+					<SectionHeadline>{isThai ? __cms("copy_7d28d8c4") : __cms("copy_5c9e20c8")}</SectionHeadline>
+					<p>{isThai ? __cms("copy_d9b1033a") : __cms("copy_45e6e25c")}</p>
+					<small>{isThai ? __cms("copy_07ccb4e3") : __cms("copy_722a5505")}</small>
 				</div>
 			</div>
 		</section>
 
 		<section class="story-meaning story-section">
 			<div class="container story-meaning__grid">
-				<p class="chapter"><span>07</span>{isThai ? "เหตุผลที่เรื่องนี้กลายเป็น SE Ocean" : "Why this story became part of SE Ocean"}</p>
+				<p class="chapter">{isThai ? __cms("copy_84fb3e7e") : __cms("copy_6110e9df")}</p>
 				<div class="story-meaning__lead">
-					<h2>{isThai ? "เคสนี้ไม่ได้พิสูจน์เพียงว่าฉันสามารถเรียนรู้เรื่องพริกได้ แต่มันพิสูจน์ว่าฉันรู้ว่าจะจัดการกับสิ่งที่ยังไม่รู้ จนมองเห็นทางออกที่รับผิดชอบและทำได้จริงอย่างไร" : "This case is not merely proof that I could learn about chili. It shows how I work with what is not yet known until a responsible, viable path becomes visible."}</h2>
+					<SectionHeadline>{isThai ? __cms("copy_ec5e7b1e") : __cms("copy_0f6c22b0")}</SectionHeadline>
 					<div {...caseStudy.edit?.judgment_capability}>{capability.slice(1).map((paragraph) => <p>{paragraph}</p>)}</div>
 				</div>
 				{method.length > 0 && (
 					<div class="story-method" {...caseStudy.edit?.method_steps}>
-						<span>{isThai ? "วิธีคิดที่เดินผ่านเรื่องนี้" : "The reasoning that moved through this story"}</span>
-						{method.map((item, index) => <p><i>{String(index + 1).padStart(2, "0")}</i>{item}</p>)}
+						<span>{isThai ? __cms("copy_720d8f62") : __cms("copy_78348580")}</span>
+						<ol class="case-step-list" role="list">{method.map((item, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol>
 					</div>
 				)}
 				{proves.length > 0 && (
 					<div class="story-proves" {...caseStudy.edit?.what_this_proves}>
-						<p>{isThai ? "สิ่งที่ความสามารถนี้ทำได้ เมื่อเปลี่ยนอุตสาหกรรม" : "What this capability can do when the industry changes"}</p>
+						<p>{isThai ? __cms("copy_84b8e1e0") : __cms("copy_b18dd1e6")}</p>
 						<ul>{proves.map((item) => <li>{item}</li>)}</ul>
 					</div>
 				)}
 			</div>
 		</section>
 
-		<section class="story-close story-section">
-			<div class="container story-close__grid">
-				<p>{isThai ? "งานของ SE Ocean จึงไม่ใช่การเข้ามาพร้อมคำตอบสำเร็จรูป แต่คือการช่วยมองความจริงร่วมกัน โดยไม่ยุบความซับซ้อนให้เหลือคำตอบง่าย ๆ ไม่ตัดสินคนในระบบ และไม่ขโมยอำนาจการตัดสินใจจากคนที่ต้องอยู่กับผลของมัน" : "SE Ocean does not enter with a ready-made answer. It helps people face reality together—without flattening complexity, judging the people inside it, or taking authority from those who must live with the consequence."}</p>
-				<NextDecision
-					title={isThai ? "ถ้าคุณกำลังอยู่ในโจทย์ที่ไม่มีคำตอบตรงไปตรงมา" : "If you are inside a problem with no straightforward answer"}
-					body={isThai ? "เริ่มจากเล่าสิ่งที่กำลังเกิดขึ้นหนึ่งเรื่อง โดยไม่ต้องวินิจฉัยมันมาก่อน" : "Begin with one thing that is happening. You do not need to diagnose it first."}
-					primaryLabel={isThai ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"}
-					primaryHref={`${prefix}/apply`}
-					secondaryLabel={isThai ? "ดูเรื่องจริงอื่น" : "Explore other stories"}
-					secondaryHref={`${prefix}/case-studies`}
-				/>
-			</div>
-		</section>
-	</article>
-</Base>
 
-<style>
-	.origin-story { --story-dark: var(--paper-dark); --story-rust: var(--accent-amber-readable); --story-cream: var(--paper); background: var(--paper); }
-	.story-hero { position: relative; isolation: isolate; min-height: min(86svh, 52rem); overflow: hidden; background: var(--story-dark); color: var(--paper-pure); }
-	.story-hero :global(.eyebrow) { color: var(--accent-amber-on-dark); }
-	.story-hero__field { position: absolute; inset: 0; z-index: -1; opacity: .72; }
-	.story-hero__field::before { position: absolute; width: 60rem; height: 60rem; right: -9rem; top: -31rem; border: 1px solid rgba(255,255,255,.11); border-radius: 50%; box-shadow: 0 0 0 9rem rgba(255,255,255,.022), 0 0 0 18rem rgba(255,255,255,.014); content: ""; }
-	.story-hero__field i { position: absolute; width: .45rem; height: .45rem; border: 1px solid var(--accent-amber); border-radius: 50%; }
-	.story-hero__field i:nth-child(1) { top: 22%; right: 28%; } .story-hero__field i:nth-child(2) { top: 61%; right: 17%; } .story-hero__field i:nth-child(3) { bottom: 14%; right: 41%; }
-	.story-hero__inner { display: grid; min-height: inherit; grid-template-rows: auto 1fr auto; padding-block: 1.5rem 2rem; }
-	.story-hero__topline { display: flex; justify-content: space-between; gap: 2rem; border-bottom: 1px solid rgba(255,255,255,.18); padding-bottom: 1rem; color: rgba(255,255,255,.6); font-size: .75rem; }
-	.story-hero__topline a { color: inherit; text-decoration: none; }
-	.story-hero__copy { align-self: center; max-width: 68rem; padding-block: clamp(4.5rem, 8vw, 7rem); }
-	.story-hero .eyebrow { color: var(--accent-amber); }
-	.story-hero h1 { max-width: 23ch; margin-top: 1rem; color: inherit; font-size: clamp(2.7rem, 4.8vw, 4.9rem); font-weight: 400; line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; }
-	.story-hero__thesis { max-width: 48rem; margin: 1.8rem 0 0; color: rgba(255,255,255,.72); font-size: clamp(1.05rem, 1.5vw, 1.25rem); line-height: 1.75; }
-	.story-hero__brand { display: grid; grid-template-columns: minmax(12rem, .38fr) minmax(0, .75fr); gap: clamp(2rem, 6vw, 5rem); align-items: start; max-width: 60rem; margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid rgba(255,255,255,.3); padding-top: 1.25rem; }
-	.story-hero__brand > div { display: grid; gap: .45rem; }
-	.story-hero__brand small { color: rgba(255,255,255,.5); font-family: var(--font-mono); font-size: .66rem; letter-spacing: .03em; text-transform: uppercase; }
-	.story-hero__brand span { font-family: var(--font-heading); font-size: clamp(1.15rem, 1.8vw, 1.55rem); }
-	.story-hero__brand p { max-width: 42rem; margin: 0; color: rgba(255,255,255,.7); line-height: 1.75; }
-	.story-scroll { display: inline-flex; width: fit-content; gap: 1rem; align-items: center; color: rgba(255,255,255,.72); font-size: .78rem; text-decoration: none; }
-	.story-scroll span { color: var(--accent-amber); }
-	.story-section { padding-block: clamp(4.5rem, 6vw, 6.5rem); }
-	.chapter { display: flex; gap: .85rem; align-items: center; margin: 0; color: var(--story-rust); font-family: var(--font-body); font-size: clamp(.88rem, .92vw, .98rem); font-weight: 600; line-height: 1.45; letter-spacing: 0; }
-	.chapter::after { min-width: 2rem; flex: 1; border-top: 1px solid color-mix(in srgb, var(--story-rust) 32%, transparent); content: ""; }
-	.chapter span { flex: 0 0 auto; color: var(--story-rust); font-family: var(--font-mono); font-size: .78rem; font-weight: 500; letter-spacing: .04em; }
-	.domain-bridge { border-bottom: 1px solid var(--line); background: var(--story-cream); }
-	.domain-bridge__grid { display: grid; grid-template-columns: minmax(8rem, .22fr) minmax(0, 1fr); gap: clamp(2rem, 4.5vw, 4.5rem); }
-	.domain-bridge__grid > .chapter { grid-column: 1 / -1; }
-	.domain-bridge__story { grid-column: 2; }
-	.domain-bridge__story h2 { max-width: 25ch; margin: .8rem 0 0; font-size: clamp(2.05rem, 3vw, 3.05rem); line-height: 1.13; letter-spacing: -.025em; }
-	.domain-bridge__background { max-width: 48rem; margin: 1.6rem 0 0; color: var(--ink-2); font-family: var(--font-heading); font-size: clamp(1.15rem, 1.65vw, 1.45rem); line-height: 1.7; }
-	.domain-bridge__question { display: grid; grid-template-columns: minmax(11rem, .42fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); max-width: 52rem; margin-top: 2.2rem; border-top: 1px solid var(--line-strong); padding-top: 1.2rem; }
-	.domain-bridge__question span { color: var(--story-rust); font-family: var(--font-body); font-size: .9rem; font-weight: 600; line-height: 1.6; }
-	.domain-bridge__question p { margin: 0; color: var(--ink-2); line-height: 1.8; }
-	.domain-bridge__turn { grid-column: 2; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line-strong); padding-top: clamp(2rem, 4vw, 3rem); }
-	.domain-bridge__turn > div > p { max-width: 18ch; margin: 0; font-family: var(--font-heading); font-size: clamp(1.7rem, 2.6vw, 2.45rem); line-height: 1.25; }
-	.domain-bridge__turn > div > span { display: block; margin-top: 1.5rem; color: var(--story-rust); font-family: var(--font-body); font-size: .88rem; font-weight: 600; }
-	.domain-bridge__turn ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
-	.domain-bridge__turn li { padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-heading); font-size: clamp(1.1rem, 1.7vw, 1.4rem); line-height: 1.5; }
-	.domain-bridge__turn blockquote { grid-column: 1 / -1; max-width: 46rem; margin: .5rem 0 0 auto; border-left: 2px solid var(--story-rust); padding-left: 1.25rem; font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.55; }
-	.story-opening__grid { display: grid; grid-template-columns: minmax(8rem, .22fr) minmax(0, 1fr); gap: clamp(2rem, 4.5vw, 4.5rem); }
-	.story-opening__grid > .chapter { grid-column: 1 / -1; }
-	.story-opening__copy { grid-column: 2; }
-	.story-opening__copy h2 { max-width: 25ch; margin: 0; font-size: clamp(2.05rem, 3vw, 3.05rem); line-height: 1.13; letter-spacing: -.025em; }
-	.story-lede { font-family: var(--font-heading); font-size: clamp(1.15rem, 1.65vw, 1.45rem); line-height: 1.65; }
-	.story-opening__copy > p { max-width: 50rem; margin-top: 1.5rem; color: var(--ink-2); line-height: 1.85; }
-	.story-conditions { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 1rem; border-block: 1px solid var(--line); background: var(--line); }
-	.story-conditions div { min-height: 11rem; background: var(--paper); padding: 1.2rem; }
-	.story-conditions span { color: var(--story-rust); font-family: var(--font-mono); font-size: .78rem; }
-	.story-conditions p { margin: 2.5rem 0 0; color: var(--ink-1); font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.5; }
-	.human-reality { border-block: 1px solid var(--line); background: var(--story-cream); }
-	.human-reality__grid { display: grid; grid-template-columns: minmax(8rem, .22fr) minmax(0, .82fr) minmax(15rem, .48fr); gap: clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
-	.human-reality__grid > .chapter { grid-column: 1 / -1; }
-	.human-reality blockquote { grid-column: 2; max-width: 24ch; margin: 0; font-family: var(--font-heading); font-size: clamp(1.85rem, 2.7vw, 2.7rem); line-height: 1.25; }
-	.human-reality__copy { grid-column: 3; border-top: 1px solid var(--ink-2); padding-top: 1rem; }
-	.human-reality__copy p { margin: 0; color: var(--ink-2); line-height: 1.8; }
-	.human-reality__copy p + p { margin-top: 1.2rem; }
-	.story-turn { position: relative; isolation: isolate; overflow: hidden; background: var(--story-dark); color: var(--paper-pure); }
-	.story-turn__field { position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at 15% 90%, rgba(163,77,50,.22), transparent 28rem); }
-	.story-turn__grid { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: clamp(3rem, 9vw, 8rem); }
-	.story-turn .chapter { color: var(--accent-amber); }
-	.story-turn h2 { max-width: 21ch; margin-top: 1rem; color: inherit; font-size: clamp(2.05rem, 3vw, 3.05rem); line-height: 1.13; letter-spacing: -.025em; }
-	.story-turn__grid > div > p:last-child { max-width: 38rem; margin-top: 1.5rem; color: rgba(255,255,255,.66); line-height: 1.8; }
-	.story-turn ol { margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.28); list-style: none; }
-	.story-turn li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid rgba(255,255,255,.18); }
-	.story-turn li span { color: var(--accent-amber); font-family: var(--font-mono); font-size: .7rem; }
-	.story-turn li p { margin: 0; font-family: var(--font-heading); font-size: clamp(1.2rem, 1.8vw, 1.55rem); line-height: 1.45; }
-	.customer-truth { background: var(--paper); }
-	.customer-truth__grid { display: grid; grid-template-columns: minmax(8rem, .22fr) minmax(0, 1fr); gap: clamp(2rem, 4.5vw, 4.5rem); }
-	.customer-truth__grid > .chapter { grid-column: 1 / -1; }
-	.customer-truth__lead { grid-column: 2; }
-	.customer-truth__transition { max-width: 48rem; margin: 0 0 1.65rem; border-left: 2px solid var(--story-rust); padding-left: 1rem; color: var(--story-rust); font-family: var(--font-heading); font-size: clamp(1.05rem, 1.35vw, 1.25rem); font-weight: 500; line-height: 1.6; letter-spacing: 0; text-transform: none; }
-	.customer-truth h2 { max-width: 25ch; margin: 0; font-size: clamp(2.1rem, 3.1vw, 3.15rem); line-height: 1.12; letter-spacing: -.025em; }
-	.customer-truth .story-lede { max-width: 52rem; margin-top: 2rem; color: var(--ink-2); }
-	.customer-truth aside { grid-column: 2; display: grid; grid-template-columns: minmax(10rem, .3fr) 1fr; gap: 2rem; margin-top: 1rem; border-top: 1px solid var(--line-strong); padding-top: 1.2rem; }
-	.customer-truth aside span { color: var(--story-rust); font-family: var(--font-body); font-size: .88rem; font-weight: 600; }
-	.customer-truth aside p { max-width: 43rem; margin: 0; color: var(--ink-2); line-height: 1.8; }
-	.customer-truth__research { grid-column: 2; display: grid; grid-template-columns: minmax(12rem, .42fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); margin-top: 3rem; border-top: 1px solid var(--line-strong); padding-top: 1.4rem; }
-	.customer-truth__research span { color: var(--story-rust); font-family: var(--font-body); font-size: .88rem; font-weight: 600; }
-	.customer-truth__research > div p { margin: 1rem 0 0; color: var(--ink-2); line-height: 1.75; }
-	.customer-truth__research ul { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
-	.customer-truth__research li { border-bottom: 1px solid var(--line); }
-	.customer-truth__research a { display: block; padding: 1rem 0; color: var(--ink-1); line-height: 1.65; text-decoration-color: var(--accent-amber); text-underline-offset: .22em; }
-	.system-built { border-block: 1px solid var(--line); background: var(--paper-2); }
-	.system-built__grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: clamp(3rem, 8vw, 7rem); }
-	.system-built__intro h2 { max-width: 22ch; margin-top: 1rem; font-size: clamp(2rem, 2.8vw, 2.9rem); line-height: 1.14; }
-	.system-built__intro > p:last-child { max-width: 42rem; margin-top: 1.5rem; color: var(--ink-2); line-height: 1.85; }
-	.system-built__path { border-top: 1px solid var(--line-strong); }
-	.system-built__path div { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-	.system-built__path span { color: var(--story-rust); font-family: var(--font-mono); font-size: .78rem; }
-	.system-built__path p { margin: 0; font-family: var(--font-heading); font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.45; }
-	.system-built blockquote { grid-column: 1 / -1; max-width: 50rem; margin: 2rem 0 0 auto; border-left: 2px solid var(--story-rust); padding-left: 1.4rem; color: var(--ink-1); font-family: var(--font-heading); font-size: clamp(1.2rem, 1.8vw, 1.6rem); line-height: 1.6; }
-	.evidence-lens { border-block: 1px solid var(--line); background: var(--paper-pure); }
-	.evidence-lens__grid, .system-atlas__grid { display: grid; grid-template-columns: minmax(15rem, .72fr) minmax(0, 1.28fr); gap: clamp(3rem, 8vw, 7rem); align-items: start; }
-	.evidence-lens header h2, .system-atlas header h2 { max-width: 22ch; margin-top: 1.1rem; font-size: clamp(1.8rem, 2.7vw, 2.65rem); line-height: 1.17; }
-	.evidence-lens__model { position: relative; border: 1px solid var(--line-strong); background: var(--paper); padding: clamp(1.25rem, 3vw, 2.5rem); }
-	.evidence-lens__question { display: grid; gap: .55rem; max-width: 32rem; border-left: 3px solid var(--story-rust); padding-left: 1rem; }
-	.evidence-lens__question small { color: var(--story-rust); font-family: var(--font-mono); font-size: .7rem; text-transform: uppercase; }
-	.evidence-lens__question strong { font-family: var(--font-heading); font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 500; line-height: 1.35; }
-	.evidence-lens__path { display: grid; grid-template-columns: repeat(3, 1fr); margin: 2rem 0 0; border-top: 1px solid var(--line-strong); }
-	.evidence-lens__path i { position: relative; height: 1.5rem; }
-	.evidence-lens__path i::before { position: absolute; width: .55rem; height: .55rem; top: -.3rem; left: 0; border: 2px solid var(--paper-pure); border-radius: 50%; background: var(--accent-indigo); box-shadow: 0 0 0 1px var(--accent-indigo); content: ""; }
-	.evidence-lens__path i:last-child::before { background: var(--story-rust); box-shadow: 0 0 0 1px var(--story-rust); }
-	.evidence-lens__model ol { margin: 0; padding: 0; list-style: none; }
-	.evidence-lens__model li { display: grid; grid-template-columns: 2.5rem 1fr; gap: .8rem; padding: 1rem 0; border-top: 1px solid var(--line); }
-	.evidence-lens__model li > span { color: var(--story-rust); font-family: var(--font-mono); font-size: .72rem; }
-	.evidence-lens__model li strong { font-size: 1rem; font-weight: 600; }
-	.evidence-lens__model li p { margin: .3rem 0 0; color: var(--ink-2); font-size: .92rem; line-height: 1.6; }
-	.system-atlas { border-block: 1px solid var(--line); background: var(--paper-2); }
-	.system-atlas__path { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 0; border-top: 1px solid var(--line-strong); list-style: none; }
-	.system-atlas__path::before { position: absolute; top: 2.15rem; right: 0; left: 0; border-top: 1px solid var(--accent-indigo); content: ""; }
-	.system-atlas__path li { position: relative; min-height: 14rem; padding: 1.25rem 1rem 1.5rem 0; }
-	.system-atlas__path li::before { position: relative; z-index: 1; display: block; width: .75rem; height: .75rem; margin: .45rem 0 2.1rem; border: 3px solid var(--paper-2); border-radius: 50%; background: var(--accent-indigo); box-shadow: 0 0 0 1px var(--accent-indigo); content: ""; }
-	.system-atlas__path li:last-child::before { background: var(--story-rust); box-shadow: 0 0 0 1px var(--story-rust); }
-	.system-atlas__path span { position: absolute; top: .9rem; right: 1rem; color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; }
-	.system-atlas__path strong { display: block; max-width: 12ch; font-family: var(--font-heading); font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.35; }
-	.system-atlas__path p { max-width: 18ch; margin: .65rem 0 0; color: var(--ink-2); font-size: .88rem; line-height: 1.6; }
-	.story-outcome { overflow: hidden; background: var(--story-rust); color: #fff8ef; }
-	.story-outcome__grid { display: grid; grid-template-columns: minmax(12rem, .42fr) minmax(0, 1fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; }
-	.story-outcome .chapter { color: rgba(255,255,255,.68); }
-	.story-outcome .chapter span { color: rgba(255,255,255,.82); }
-	.story-outcome .chapter::after { border-color: rgba(255,255,255,.28); }
-	.story-outcome strong { display: block; margin-top: clamp(2.5rem, 5vw, 4.5rem); font-family: var(--font-heading); font-size: clamp(7rem, 13vw, 12rem); font-weight: 400; line-height: .72; letter-spacing: -.08em; }
-	.story-outcome h2 { max-width: 22ch; margin: 0; color: inherit; font-size: clamp(2.05rem, 3vw, 3.05rem); line-height: 1.13; }
-	.story-outcome__grid > div:last-child > p { max-width: 44rem; margin-top: 1.5rem; color: rgba(255,255,255,.78); line-height: 1.8; }
-	.story-outcome small { display: block; max-width: 43rem; margin-top: 2rem; border-top: 1px solid rgba(255,255,255,.3); padding-top: 1rem; color: rgba(255,255,255,.58); line-height: 1.65; }
-	.story-meaning { background: var(--story-cream); }
-	.story-meaning__grid { display: grid; grid-template-columns: minmax(8rem, .22fr) minmax(0, 1fr); gap: clamp(2rem, 4.5vw, 4.5rem); }
-	.story-meaning__grid > .chapter { grid-column: 1 / -1; }
-	.story-meaning__lead { grid-column: 2; }
-	.story-meaning__lead h2 { max-width: 24ch; margin: 0; font-size: clamp(2.05rem, 3vw, 3.05rem); line-height: 1.13; }
-	.story-meaning__lead > div { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2.5rem; }
-	.story-meaning__lead p { margin: 0; color: var(--ink-2); line-height: 1.85; }
-	.story-method, .story-proves { grid-column: 2; margin-top: 2rem; border-top: 1px solid var(--line-strong); padding-top: 1rem; }
-	.story-method > span, .story-proves > p { color: var(--story-rust); font-family: var(--font-body); font-size: .88rem; font-weight: 600; }
-	.story-method > p { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-heading); font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
-	.story-method i { color: var(--ink-3); font-family: var(--font-mono); font-size: .7rem; font-style: normal; }
-	.story-proves ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 2rem; margin: 1rem 0 0; padding: 0; list-style: none; }
-	.story-proves li { padding: 1rem 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
-	.story-close { background: var(--story-dark); color: var(--paper-pure); }
-	.story-close__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(3rem, 9vw, 8rem); align-items: center; }
-	.story-close__grid > p { max-width: 25ch; margin: 0; color: rgba(255,255,255,.88); font-family: var(--font-heading); font-size: clamp(1.65rem, 2.6vw, 2.45rem); line-height: 1.4; }
-	.story-close :global(.next-decision) { background: var(--paper-dark-raised); }
-	@media (max-width: 900px) {
-		.domain-bridge__grid, .domain-bridge__turn, .story-opening__grid, .human-reality__grid, .story-turn__grid, .customer-truth__grid, .system-built__grid, .evidence-lens__grid, .system-atlas__grid, .story-outcome__grid, .story-meaning__grid, .story-close__grid { grid-template-columns: 1fr; }
-		.domain-bridge__story, .domain-bridge__turn, .story-opening__copy, .story-conditions, .human-reality blockquote, .human-reality__copy, .customer-truth__lead, .customer-truth aside, .customer-truth__research, .story-meaning__lead, .story-method, .story-proves { grid-column: 1; }
-		.story-hero__brand { grid-template-columns: 1fr; }
-		.human-reality blockquote { max-width: 23ch; }
-		.story-outcome strong { margin-top: 2.5rem; font-size: clamp(7rem, 32vw, 12rem); }
-	}
-	@media (max-width: 620px) {
-		.story-hero { min-height: auto; }
-		.story-hero__topline { align-items: flex-start; flex-direction: column; gap: .6rem; }
-		.story-hero__copy { padding-block: 3.75rem 4.5rem; }
-		.story-hero h1 { max-width: none; font-size: clamp(2.35rem, 10.5vw, 3rem); line-height: 1.1; }
-		.story-hero__thesis { margin-top: 1.4rem; font-size: 1rem; }
-		.story-section { padding-block: 3.75rem; }
-		.chapter { gap: .7rem; font-size: .84rem; }
-		.chapter::after { min-width: 1rem; }
-		.domain-bridge__question { grid-template-columns: 1fr; }
-		.domain-bridge__turn > div > p { max-width: none; }
-		.domain-bridge__turn blockquote { grid-column: 1; margin-left: 0; }
-		.story-conditions { grid-template-columns: 1fr; }
-		.story-conditions div { min-height: auto; }
-		.story-conditions p { margin-top: 1.2rem; }
-		.customer-truth aside { grid-template-columns: 1fr; }
-		.customer-truth__research { grid-template-columns: 1fr; }
-		.system-atlas__path { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--accent-indigo); }
-		.system-atlas__path::before { display: none; }
-		.system-atlas__path li { min-height: auto; padding: 0 0 1.8rem 1.8rem; }
-		.system-atlas__path li::before { position: absolute; top: .2rem; left: -.42rem; margin: 0; }
-		.system-atlas__path span { top: 0; right: 0; }
-		.system-atlas__path strong, .system-atlas__path p { max-width: none; }
-		.story-meaning__lead > div, .story-proves ul { grid-template-columns: 1fr; }
-		.story-opening__copy h2, .story-turn h2, .customer-truth h2, .system-built__intro h2, .story-outcome h2, .story-meaning__lead h2 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
-	}
-</style>
+</div></article></div>
+<div class="company"><CompanyCTA lang={lang}/></div>
+</Base>

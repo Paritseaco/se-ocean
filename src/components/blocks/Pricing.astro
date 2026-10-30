@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-blocks-Pricing");
+
 interface Props {
 	node: {
 		headline?: string;
@@ -22,14 +25,14 @@ const { headline, plans } = node;
 	<div class="container">
 		{headline && (
 			<header class="pricing-header">
-				<p class="pricing-kicker">Engagement Models</p>
+				<p class="pricing-kicker">{__cms("p_c3b73a5c")}</p>
 				<h2 class="pricing-headline">{headline}</h2>
 			</header>
 		)}
 		<div class="pricing-grid">
 			{plans.map((plan) => (
 				<div class:list={["pricing-card", { "pricing-highlighted": plan.highlighted }]}>
-					{plan.highlighted && <div class="pricing-badge">Recommended starting point</div>}
+					{plan.highlighted && <div class="pricing-badge">{__cms("div_93b5c191")}</div>}
 					<div class="pricing-plan-header">
 						<h3 class="pricing-name">{plan.name}</h3>
 						<div class="pricing-price">

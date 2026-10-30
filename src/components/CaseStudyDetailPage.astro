@@ -1,8 +1,15 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CaseStudyDetailPage");
+
+import "../styles/case-reading.css";
+import {mediaUrl} from "../lib/articles";
+import SectionHeadline from './SectionHeadline.astro';
 import CaseStudyRecord from "./CaseStudyRecord.astro";
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Card, RelatedLinks, SectionHeader } from "./primitives";
-import { NextDecision } from "./ux";
+import CaseOverview from "./CaseOverview.astro";
+import CompanyCTA from "./CompanyCTA.astro";
 import { byOrder, caseStudyHref, textLines } from "../lib/cms-content";
 import { absoluteUrl } from "../lib/site";
 
@@ -15,9 +22,8 @@ interface Props {
 
 const { lang = "en", caseStudy, caseStudies = [], allCaseStudies = caseStudies } = Astro.props;
 const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
+const prefix = isThai ? '' : '/en';
 const data = caseStudy.data;
-const isNamedFounderCase = Boolean(data.client_display_name);
 const evidenceInputs = textLines(data.evidence_inputs);
 const artifacts = textLines(data.artifacts_delivered);
 const notToClaim = textLines(data.what_not_to_claim);
@@ -34,19 +40,19 @@ const relatedCases = caseStudies
 		label: item.data.title,
 		href: caseStudyHref(item, lang),
 		description: item.data.one_line_summary || item.data.context,
-		meta: item.data.proof_level || (isThai ? "บริบทการทำงาน" : "Practice context"),
+		meta: item.data.proof_level || (isThai ? __cms("page_8f1350b2") : __cms("page_ef3b0991")),
 	}));
 const alternateExists = allCaseStudies.some((item) => item.id === caseStudy.id && item.data.language !== lang);
-const languageAlternatePath = alternateExists ? `${isThai ? "" : "/th"}/case-studies/${caseStudy.id}` : null;
+const languageAlternatePath = alternateExists ? `${isThai ? '/en' : ''}/case-studies/${caseStudy.id}` : null;
 const canonicalPath = caseStudyHref(caseStudy, lang);
 const pageTitle = data.seo_title || data.title;
 const pageDescription = data.description || data.one_line_summary || data.context;
-const socialImage = data.social_image?.src;
+const socialImage = mediaUrl(data.social_image);
 const proofRows = [
-	[isThai ? "สถานการณ์" : "Situation", data.situation || data.context],
-	[isThai ? "สมมติฐานแรก" : "First assumption", data.first_assumption],
-	[isThai ? "สิ่งที่ถูกอ่านคลาดเคลื่อน" : "What was misread", data.misread_pattern],
-	[isThai ? "ความเสี่ยงของการตัดสินใจ" : "Decision risk", data.decision_risk],
+	[isThai ? __cms("page_608ae0b2") : __cms("text_b3aeeb32"), data.situation || data.context],
+	[isThai ? __cms("page_3b9f0683") : __cms("page_ce68f48b"), data.first_assumption],
+	[isThai ? __cms("page_0de5fb29") : __cms("page_ad4a52cc"), data.misread_pattern],
+	[isThai ? __cms("page_4a1da343") : __cms("page_7f2dfc49"), data.decision_risk],
 ].filter(([, value]) => value);
 const structuredData = [
 	{
@@ -58,15 +64,15 @@ const structuredData = [
 		abstract: data.one_line_summary || data.decision_improved || data.shared_reality_created,
 		url: absoluteUrl(canonicalPath),
 		inLanguage: lang,
-		about: [data.topic_cluster, data.proof_level].filter(Boolean),
-		isPartOf: { "@type": "CollectionPage", name: isThai ? "หลักฐานของวิธีทำงาน SE Ocean" : "SE Ocean practice evidence", url: absoluteUrl(`${prefix}/case-studies`) },
+		about: [...(data.terms?.category||[]).filter((term:{slug:string})=>term.slug.endsWith('-th')===isThai).map((term:{label:string})=>term.label), data.topic_cluster, data.proof_level].filter(Boolean),
+		isPartOf: { "@type": "CollectionPage", name: isThai ? __cms("page_0039f098") : __cms("page_cd86e788"), url: absoluteUrl(`${prefix}/case-studies`) },
 	},
 	{
 		"@context": "https://schema.org",
 		"@type": "BreadcrumbList",
 		itemListElement: [
-			{ "@type": "ListItem", position: 1, name: isThai ? "หน้าแรก" : "Home", item: absoluteUrl(prefix || "/") },
-			{ "@type": "ListItem", position: 2, name: isThai ? "หลักฐานของวิธีทำงาน" : "Practice Evidence", item: absoluteUrl(`${prefix}/case-studies`) },
+			{ "@type": "ListItem", position: 1, name: isThai ? __cms("page_4e7df889") : __cms("text_3a786953"), item: absoluteUrl(prefix || "/") },
+			{ "@type": "ListItem", position: 2, name: isThai ? __cms("page_31a98e40") : __cms("page_25774808"), item: absoluteUrl(`${prefix}/case-studies`) },
 			{ "@type": "ListItem", position: 3, name: data.title, item: absoluteUrl(canonicalPath) },
 		],
 	},
@@ -74,6 +80,8 @@ const structuredData = [
 ---
 
 <Base
+ cmsSeo={data.seo}
+ cmsIdentity={{collection:"case_studies",id:data.id}}
 	lang={lang}
 	title={pageTitle}
 	description={pageDescription}
@@ -85,49 +93,13 @@ const structuredData = [
 	structuredData={structuredData}
 	languageAlternatePath={languageAlternatePath}
 >
-	<section class="case-detail-hero section">
-		<div class="container case-detail-hero__grid">
-			<div>
-				<p class="eyebrow">{data.origin_seed ? `${isThai ? "กรณีจริง" : "Case"} ${data.origin_seed} · ${isThai ? "การทำงานในบริบทจริง" : "Reasoning in a real context"}` : (isNamedFounderCase ? (isThai ? "กรณีที่เข้าไปช่วยธุรกิจจริง" : "Real business intervention") : "Founder practice context")}</p>
-				<h1 {...caseStudy.edit?.title}>{data.title}</h1>
-				<p {...caseStudy.edit?.one_line_summary}>{data.one_line_summary || data.context}</p>
-			</div>
-			<aside class="case-detail-panel">
-				<dl>
-					{data.client_display_name && (
-						<div>
-							<dt>{isThai ? "แบรนด์" : "Brand"}</dt>
-							<dd>{data.client_display_name}</dd>
-						</div>
-					)}
-					{data.confidentiality_level && (
-						<div>
-							<dt>{isThai ? "ระดับการเปิดเผย" : "Confidentiality"}</dt>
-							<dd>{data.confidentiality_level}</dd>
-						</div>
-					)}
-					{data.proof_level && (
-						<div>
-							<dt>{isThai ? "สถานะของหลักฐาน" : "Evidence status"}</dt>
-							<dd>{data.proof_level}</dd>
-						</div>
-					)}
-					{data.origin_seed && (
-						<div>
-							<dt>{isThai ? "ลำดับกรณี" : "Case number"}</dt>
-							<dd>{isThai ? "กรณีจริง" : "Case"} {data.origin_seed}</dd>
-						</div>
-					)}
-				</dl>
-			</aside>
-		</div>
-	</section>
-
+	<CaseOverview data={data} lang={lang}/>
+<div class="container case-reading"><div class="case-full-story" id="case-full-story">
 	<section class="case-detail-body section">
 		<div class="container case-detail-grid">
 			<article class="case-detail-main">
                 <details class="case-record-summary">
-                    <summary>{isThai ? "อ่านกรณีนี้ผ่านคำถาม 8 ข้อ" : "Read this case through eight questions"}</summary>
+                    <summary>{isThai ? __cms("copy_30ccfd34") : __cms("copy_eae3e470")}</summary>
                     <CaseStudyRecord lang={lang} sections={{
                         situation: data.situation || data.context,
                         initial: data.first_assumption,
@@ -141,8 +113,8 @@ const structuredData = [
                 </details>
 				<section class="case-proof-table">
 					<SectionHeader
-						eyebrow={isThai ? "โจทย์ที่ต้องมองให้ออก" : "The problem that had to be seen"}
-							title={isNamedFounderCase ? (isThai ? "จากสิ่งที่ดูเหมือนงานบรรจุใหม่ สู่การสร้างสนามแข่งขันอีกแบบ" : "From what looked like repackaging to a different competitive field") : (isThai ? "ตัวอย่างนี้มีไว้ให้ตรวจวิธีคิด ไม่ใช่ยืนยันปัญหาแทนองค์กรของคุณ" : "This example makes the reasoning inspectable; it does not prove another organization’s problem.")}
+						eyebrow={isThai ? __cms("eyebrow_851c6681") : __cms("eyebrow_6952e44e")}
+							title={isThai ? __cms("title_e759ed5d") : __cms("text_c7a32392")}
 						lede={data.context}
 					/>
 					<div class="case-proof-table__rows">
@@ -158,12 +130,12 @@ const structuredData = [
 				{signatureSequence.length > 0 && (
 					<section class="judgment-signature">
 						<header>
-							<p class="eyebrow">{isThai ? "สิ่งที่ฉันมองเห็นต่างออกไป" : "What I saw differently"}</p>
-							<h2>{isThai ? "ฉันไม่ปล่อยให้ความไม่รู้เรื่องพริก บดบังสิ่งที่ฉันรู้ดีที่สุด" : "I did not let what I did not know about chili obscure what I knew how to do best."}</h2>
-							<p>{isThai ? "สร้างระบบให้มนุษย์เชื่อมั่นในสิ่งที่เดิมเชื่อถือไม่ได้" : "Build a system that allows people to trust what was previously difficult to trust."}</p>
+							<p class="eyebrow">{isThai ? __cms("copy_c1d77271") : __cms("copy_dc99a2a0")}</p>
+							<SectionHeadline>{isThai ? __cms("copy_abb397b6") : __cms("copy_428086f5")}</SectionHeadline>
+							<p>{isThai ? __cms("copy_b8f59f88") : __cms("copy_54fcd8d2")}</p>
 						</header>
-						<ol {...caseStudy.edit?.signature_sequence}>
-							{signatureSequence.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}
+						<ol class="case-step-list" role="list" {...caseStudy.edit?.signature_sequence}>
+							{signatureSequence.map((item, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><strong>{item}</strong></li>)}
 						</ol>
 					</section>
 				)}
@@ -171,13 +143,13 @@ const structuredData = [
 				{(data.customer_reframe || data.trust_evidence) && (
 					<section class="customer-reframe">
 						<div class="customer-reframe__question">
-							<p class="eyebrow">{isThai ? "สิ่งที่ลูกค้าของธุรกิจได้เห็นเป็นครั้งแรก" : "What the business’s customers could see for the first time"}</p>
-							<h2>{isThai ? "ลูกค้าไม่ได้จ่ายเพื่อพริกที่แพงขึ้น แต่จ่ายเพื่อรู้ว่ากำลังพาอะไรเข้าครัว" : "Customers were not paying more for chili. They were paying to know what was entering their kitchen."}</h2>
+							<p class="eyebrow">{isThai ? __cms("copy_d865c16b") : __cms("copy_a13c884d")}</p>
+							<SectionHeadline>{isThai ? __cms("copy_4454c3a2") : __cms("copy_978f3040")}</SectionHeadline>
 							{data.customer_reframe && <p {...caseStudy.edit?.customer_reframe}>{data.customer_reframe}</p>}
 						</div>
 						{data.trust_evidence && (
 							<aside {...caseStudy.edit?.trust_evidence}>
-								<span>{isThai ? "หลักฐานที่ทำให้ความเชื่อมั่นมีที่มา" : "What gave that trust a basis"}</span>
+								<span>{isThai ? __cms("copy_8b928ade") : __cms("copy_e8d15e55")}</span>
 								<p>{data.trust_evidence}</p>
 							</aside>
 						)}
@@ -187,8 +159,8 @@ const structuredData = [
 				{(capabilityParagraphs.length > 0 || readingSignals.length > 0 || methodSteps.length > 0) && (
 					<section class="transferable-judgment">
 						<header>
-							<p class="eyebrow">{isThai ? "ความสามารถที่ย้ายข้ามอุตสาหกรรมได้" : "A capability that travels across industries"}</p>
-							<h2>{isThai ? "สิ่งที่ทำซ้ำได้ไม่ใช่สูตรของอุตสาหกรรม แต่คือวิธีจัดการกับความไม่รู้" : "What repeats is not an industry formula. It is the way uncertainty is organized."}</h2>
+							<p class="eyebrow">{isThai ? __cms("copy_489d21e6") : __cms("copy_4a3eb77f")}</p>
+							<SectionHeadline>{isThai ? __cms("copy_287a00d0") : __cms("copy_21552013")}</SectionHeadline>
 						</header>
 						<div class="transferable-judgment__copy" {...caseStudy.edit?.judgment_capability}>
 							{capabilityParagraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -196,14 +168,14 @@ const structuredData = [
 						<div class="transferable-judgment__lenses">
 							{readingSignals.length > 0 && (
 								<article>
-									<p>{isThai ? "ฉันรู้ว่าจะมองหาอะไร" : "I know what to look for"}</p>
-									<ol {...caseStudy.edit?.reading_signals}>{readingSignals.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
+									<p>{isThai ? __cms("copy_927d6a9a") : __cms("copy_ddd3a87a")}</p>
+									<ol class="case-step-list" role="list" {...caseStudy.edit?.reading_signals}>{readingSignals.map((item, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
 								</article>
 							)}
 							{methodSteps.length > 0 && (
 								<article>
-									<p>{isThai ? "แนวคิดที่ฉันใช้" : "The method I used"}</p>
-									<ol {...caseStudy.edit?.method_steps}>{methodSteps.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
+									<p>{isThai ? __cms("copy_c34c02b9") : __cms("copy_6aea0690")}</p>
+									<ol class="case-step-list" role="list" {...caseStudy.edit?.method_steps}>{methodSteps.map((item, index) => <li><span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol>
 								</article>
 							)}
 						</div>
@@ -212,14 +184,14 @@ const structuredData = [
 
 				<section class="case-check">
 					<SectionHeader
-							eyebrow={isThai ? "วิธีคิดที่เปลี่ยนโจทย์" : "The way of thinking that changed the problem"}
-							title={isNamedFounderCase ? (isThai ? "แยกสิ่งที่เปลี่ยนไม่ได้ ออกจากสิ่งที่ยังออกแบบได้" : "Separate what could not be changed from what could still be designed") : (isThai ? "สิ่งที่ถูกตรวจในบริบทนี้ ไม่ใช่คำอ้างแทนงานของคุณ" : "What was examined in this context—not a claim about yours.")}
+							eyebrow={isThai ? __cms("eyebrow_7cf6cf53") : __cms("eyebrow_bdecd5ef")}
+							title={isThai ? __cms("title_80fbcfe8") : __cms("title_e59298d4")}
 						lede={data.what_se_ocean_checked}
 					/>
 					<div class="case-check__grid">
 						{evidenceInputs.length > 0 && (
 							<Card
-								eyebrow={isThai ? "สิ่งที่ใช้ตรวจความจริง" : "Evidence examined"}
+								eyebrow={isThai ? __cms("eyebrow_65fbe9bf") : __cms("eyebrow_5b4a09d9")}
 								title={evidenceInputs.join(" · ")}
 								titleAttrs={caseStudy.edit?.evidence_inputs}
 								tone="evidence"
@@ -227,7 +199,7 @@ const structuredData = [
 						)}
 						{data.shared_reality_created && (
 							<Card
-								eyebrow={isThai ? "สิ่งที่มองเห็นใหม่" : "What became visible"}
+								eyebrow={isThai ? __cms("eyebrow_d0275986") : __cms("eyebrow_8bf90aa5")}
 								title={data.shared_reality_created}
 								titleAttrs={caseStudy.edit?.shared_reality_created}
 								tone="evidence"
@@ -235,7 +207,7 @@ const structuredData = [
 						)}
 						{data.decision_improved && (
 							<Card
-								eyebrow={isThai ? "สิ่งที่การตัดสินใจถือได้" : "What the decision could hold"}
+								eyebrow={isThai ? __cms("eyebrow_a7d90612") : __cms("eyebrow_445eb76c")}
 								title={data.decision_improved}
 								titleAttrs={caseStudy.edit?.decision_improved}
 								tone="evidence"
@@ -247,8 +219,8 @@ const structuredData = [
 				{artifacts.length > 0 && (
 					<section class="artifact-list-panel">
 						<SectionHeader
-							eyebrow={isThai ? "สิ่งที่ถูกสร้างขึ้นจริง" : "What was built"}
-							title={isThai ? "การตัดสินใจถูกเปลี่ยนให้เป็นระบบที่ลงมือทำได้" : "The decisions became an operating system, not just an idea."}
+							eyebrow={isThai ? __cms("eyebrow_ac9aaa0c") : __cms("eyebrow_eabee67a")}
+							title={isThai ? __cms("title_e66b7e43") : __cms("title_4a854852")}
 						/>
 						<ul>
 							{artifacts.map((item) => <li>{item}</li>)}
@@ -259,8 +231,8 @@ const structuredData = [
 				{data.what_changed_next && (
 					<section class="case-next">
 						<SectionHeader
-							eyebrow={isThai ? "เมื่อเปลี่ยนวิธีตั้งโจทย์" : "Once the problem was reframed"}
-							title={isThai ? "กติกาของสนามเปลี่ยนอย่างไร" : "How the rules of the field changed"}
+							eyebrow={isThai ? __cms("eyebrow_e2784194") : __cms("eyebrow_bd33a311")}
+							title={isThai ? __cms("title_6000818f") : __cms("title_9ad04bcd")}
 							lede={data.what_changed_next}
 						/>
 					</section>
@@ -268,8 +240,8 @@ const structuredData = [
 
 				{data.outcome_evidence && (
 					<section class="case-outcome">
-						<p class="eyebrow">{isThai ? "ผลลัพธ์ที่เกิดขึ้นจริง" : "Real-world outcome"}</p>
-						<h2>{isThai ? "การเปลี่ยนกติกาสร้างผลลัพธ์อะไร" : "What the new rules made possible"}</h2>
+						<p class="eyebrow">{isThai ? __cms("copy_dd44e22b") : __cms("copy_c39a7e09")}</p>
+						<SectionHeadline>{isThai ? __cms("copy_dc7709a5") : __cms("copy_3d7d0b6f")}</SectionHeadline>
 						<p {...caseStudy.edit?.outcome_evidence}>{data.outcome_evidence}</p>
 					</section>
 				)}
@@ -277,48 +249,36 @@ const structuredData = [
 				{whatThisProves.length > 0 && (
 					<section class="case-proves">
 						<header>
-							<p class="eyebrow">{isThai ? "สิ่งที่เคสนี้พิสูจน์" : "What this case proves"}</p>
-							<h2>{isThai ? "เหตุผลที่ความสามารถนี้ไม่ได้จบอยู่ในธุรกิจพริก" : "Why this capability does not end with the chili business"}</h2>
+							<p class="eyebrow">{isThai ? __cms("copy_e44dcce8") : __cms("copy_7f99da6a")}</p>
+							<SectionHeadline>{isThai ? __cms("copy_533fdaa3") : __cms("copy_c0e9de47")}</SectionHeadline>
 						</header>
 						<ul {...caseStudy.edit?.what_this_proves}>{whatThisProves.map((item) => <li>{item}</li>)}</ul>
 					</section>
 				)}
 
-				{!isNamedFounderCase && (
-					<BoundaryNote
-						title={isThai ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}
+									<BoundaryNote
+						title={isThai ? __cms("title_2780e077") : __cms("title_57cc1405")}
 						body={data.boundaries}
 						bodyAttrs={caseStudy.edit?.boundaries}
 						items={notToClaim}
 					/>
-				)}
 			</article>
 
 			<aside class="case-detail-side">
 				<RelatedLinks
-					title={isThai ? "กรณีศึกษาอื่น" : "Other case studies"}
+					title={isThai ? __cms("title_30aee43a") : __cms("title_0ce63b5b")}
 					items={relatedCases}
 				/>
 				<div class="case-reading-note">
-					<span>{data.origin_seed ? `${isThai ? "กรณีจริง" : "Case"} ${data.origin_seed}` : (isThai ? "สิ่งที่เคสนี้แสดง" : "What this case demonstrates")}</span>
-					<p>{isThai ? "กรณีนี้เปิดให้เห็นวิธีมองทั้งโครงสร้าง กลยุทธ์ เศรษฐศาสตร์ของธุรกิจ และมนุษย์ที่อยู่ในระบบ โดยไม่ตัดสินแทนเจ้าของปัญหา จากนั้นจึงเปลี่ยนเฉพาะสิ่งที่จำเป็นหรือสร้างสิ่งใหม่ในจุดที่ควบคุมได้ เพื่อไม่เพิ่มความเสี่ยงและต้นทุนโดยไม่มีเหตุผล" : "This case makes visible a way of reading structure, strategy, business economics, and the humans inside the system without judging on behalf of the problem owner. It then changes only what is necessary—or builds something new where control is possible—so the business does not absorb avoidable risk or cost."}</p>
+					<span>{data.origin_seed ? `${isThai ? __cms("copy_f3227dbf") : __cms("copy_15f86e24")} ${data.origin_seed}` : (isThai ? __cms("copy_7d029f66") : __cms("copy_2e8e95fa"))}</span>
+					<p>{isThai ? __cms("copy_208f0472") : __cms("copy_e27ddc44")}</p>
 				</div>
 			</aside>
 		</div>
 	</section>
 
-	<section class="next-band section">
-		<div class="container">
-			<NextDecision
-				title={isThai ? "ถ้า pattern นี้คล้ายกับสิ่งที่คุณกำลังเจอ" : "If this pattern resembles your situation"}
-				body={isThai ? "เล่าบริบทจริงเพื่อดูว่าควรเริ่มจาก problem pattern, work format หรือหยุดตรวจสมมติฐานก่อน" : "Share context so SE Ocean can assess whether to begin from a problem pattern, a work format, or a safer pause."}
-				primaryLabel={isThai ? "เล่าบริบท" : "Share your context"}
-				primaryHref={`${prefix}/apply`}
-				secondaryLabel={isThai ? "กลับไปกรณีจริงและหลักฐาน" : "Back to real cases and evidence"}
-				secondaryHref={`${prefix}/case-studies`}
-			/>
-		</div>
-	</section>
+</div></div>
+<div class="company"><CompanyCTA lang={lang} source={Astro.url.pathname}/></div>
 </Base>
 
 <style>

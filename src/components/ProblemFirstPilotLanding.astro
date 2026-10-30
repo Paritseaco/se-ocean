@@ -1,6 +1,11 @@
 ---
-import { Image } from "astro:assets";
-import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ProblemFirstPilotLanding");
+
+import PageHeadline from './PageHeadline.astro';
+import {Image} from "emdash/ui";
+import {cmsImage} from "../lib/website-content";
+const founderPortrait=cmsImage("founder-portrait");
 import Base from "../layouts/Base.astro";
 import { problemFirstPilot, type ProblemFirstPilotLanguage } from "../data/problem-first-pilot";
 
@@ -11,29 +16,29 @@ interface Props {
 
 const { lang = "en", caseStudies = [] } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const price = problemFirstPilot.price[lang];
 const featuredCase = caseStudies.find((entry) => entry.id === "trust-under-constraints") || caseStudies[0];
 const recognition = th
-	? ["เปลี่ยนขั้นตอนแล้ว แต่ปัญหาเดิมกลับมา", "แต่ละฝ่ายอธิบายปัญหาเดียวกันคนละแบบ", "เปลี่ยนคน เครื่องมือ หรือนโยบายแล้ว ความฝืดยังอยู่", "แก้จุดหนึ่งแล้ว ปัญหาเหมือนย้ายไปอีกจุด", "กำลังจะเปลี่ยนเรื่องสำคัญ แต่ยังไม่มั่นใจว่าแก้ถูกจุด"]
-	: ["You changed the process, but the issue returned.", "Different teams give completely different explanations.", "You replaced a person, tool, or policy, but the friction remained.", "Fixing one issue seems to move the problem somewhere else.", "You are about to make a consequential change but are not confident you are solving the right problem."];
+	? [__cms("page_a8cd3a28"), __cms("page_92e7eebc"), __cms("page_adc3a2e3"), __cms("page_24a07fe9"), __cms("page_c0c18297")]
+	: [__cms("page_582e9e76"), __cms("page_e1fb3995"), __cms("page_9724a7ec"), __cms("page_d6d4b038"), __cms("page_833e4e64")];
 const symptomMap: Array<[string, string[]]> = th
-	? [["การตัดสินใจช้า", ["อำนาจตัดสินใจไม่ชัด", "ข้อมูลไม่พอ", "แรงจูงใจขัดกัน", "กติกาความเสี่ยง"]], ["ผลงานไม่เป็นไปตามที่หวัง", ["ความรับผิดชอบไม่ตรงกัน", "ต้องพึ่งพาหลายฝ่าย", "เงื่อนไขการทำงานเป็นไปไม่ได้", "การตัดสินใจล่าช้า"]]]
-	: [["Slow decisions", ["Unclear authority", "Missing information", "Conflicting incentives", "Risk rules"]], ["Poor performance", ["Responsibility mismatch", "Dependencies", "Impossible operating conditions", "Decision delay"]]];
+	? [[__cms("page_ae6ea2d5"), [__cms("page_cdc1efd6"), __cms("page_830efa4f"), __cms("page_6163b3ca"), __cms("page_e823ea82")]], [__cms("page_a8f0d138"), [__cms("page_2a233ba3"), __cms("page_e77244d6"), __cms("page_09bf2962"), __cms("page_66cd4fe5")]]]
+	: [[__cms("page_81b0169f"), [__cms("page_1aff5476"), __cms("page_374fc48b"), __cms("page_16cf77b8"), __cms("page_a02068a6")]], [__cms("page_19613ea5"), [__cms("page_cf972810"), __cms("text_2e41b118"), __cms("page_9fbb9997"), __cms("page_f370e3bb")]]];
 const faqs = th
 	? [
-		["ต้องรู้ต้นตอของปัญหาก่อนหรือไม่", "ไม่จำเป็น นั่นคือเหตุผลที่มีงานนี้ เราจะเริ่มจากสิ่งที่เกิดขึ้นจริงและสิ่งที่เคยลอง ไม่ใช่จากการเดาสาเหตุให้เสร็จก่อน"],
-		["รับประกันว่าแก้ปัญหาได้ไหม", "ไม่ได้ งานนี้มีไว้เพื่อทำให้ปัญหาชัดขึ้นและเลือกก้าวถัดไปที่รับผิดชอบ ไม่รับปากผลลัพธ์ที่หลักฐานยังไม่รองรับ"],
-		["ถ้าปัญหาใหญ่กว่าที่คิดล่ะ", "เราจะอธิบายสิ่งที่หลักฐานชี้ งานที่ลึกขึ้นต้องกำหนดขอบเขตและตัดสินใจใหม่เสมอ ไม่เกิดขึ้นโดยอัตโนมัติ"],
-		["เหมาะเฉพาะบริษัทใหญ่หรือไม่", "ไม่จำเป็น เหมาะเมื่อความซับซ้อนของงานเริ่มมีผลต่อการตัดสินใจ และการเปลี่ยนผิดจุดมีต้นทุนที่มีนัยสำคัญ"],
-		["มีผู้นำมากกว่าหนึ่งคนเข้าร่วมได้ไหม", "ได้ หากคนเหล่านั้นช่วยให้เห็นข้อเท็จจริงหรือจุดตัดสินใจเดียวกันชัดขึ้น เราจะตกลงจำนวนผู้เข้าร่วมที่เหมาะกับปัญหาก่อนนัด"],
+		[__cms("page_f352bd68"), __cms("page_cc8a5a8a")],
+		[__cms("page_8959ab98"), __cms("page_673b9b48")],
+		[__cms("page_1ed6db0f"), __cms("page_25e8198d")],
+		[__cms("page_447973d8"), __cms("page_139f06ee")],
+		[__cms("page_50659516"), __cms("page_d81fbf5b")],
 	]
 	: [
-		["Do I need to know the root cause already?", "No. That is part of why this engagement exists. We begin with what is happening and what has already been tried—not a finished diagnosis."],
-		["Can you guarantee the problem will be solved?", "No. The review improves problem definition and helps determine the most responsible next move. It does not promise an outcome the evidence cannot support."],
-		["What if the issue turns out to be much bigger?", "We will explain what the evidence suggests. Any deeper work would be separately scoped and decided; it is never automatic."],
-		["Is this only for large companies?", "No. It is useful when organizational complexity has become consequential enough that changing the wrong thing carries meaningful cost."],
-		["Can more than one leader attend?", "Yes, when those people help establish the facts around one shared problem. We will agree an appropriate attendance level before scheduling."],
+		[__cms("page_129d1102"), __cms("page_0551927c")],
+		[__cms("page_6ffefcf2"), __cms("page_f9a72a0a")],
+		[__cms("page_336e6769"), __cms("text_63a20b95")],
+		[__cms("page_1d2dd1be"), __cms("page_76f7a41f")],
+		[__cms("page_a95d9703"), __cms("page_50019606")],
 	];
 const serviceSchema = {
 	"@context": "https://schema.org",
@@ -45,70 +50,74 @@ const serviceSchema = {
 };
 ---
 
-<Base lang={lang} title={`${problemFirstPilot.name[lang]} — SE Ocean`} description={problemFirstPilot.subheadline[lang]} structuredData={serviceSchema} landing languageAlternatePath={problemFirstPilot.paths.landing[th ? "en" : "th"]}>
+<Base lang={lang} title={__cms.format("format_e94ac969",[problemFirstPilot.name[lang]])} description={problemFirstPilot.subheadline[lang]} structuredData={serviceSchema} landing languageAlternatePath={problemFirstPilot.paths.landing[th ? "en" : "th"]}>
 	<div id="top" class="pilot-page" data-problem-first-pilot data-track-offer-view>
 		<section class="pilot-hero">
 			<div class="container pilot-hero__grid">
 				<div>
-					<p class="eyebrow">{th ? "งานนำร่องแบบมีขอบเขต" : "A bounded pilot engagement"}</p>
-					<h1>{problemFirstPilot.headline[lang]}</h1>
+					<p class="eyebrow">{th ? __cms("copy_180f99bd") : __cms("copy_e53ea562")}</p>
+					<PageHeadline>{problemFirstPilot.headline[lang]}</PageHeadline>
 					<p class="pilot-hero__lede">{problemFirstPilot.subheadline[lang]}</p>
-					<div class="pilot-hero__actions"><a class="btn btn-primary btn-lg" href="#bring-a-problem" data-track-pilot-cta="hero">{problemFirstPilot.primaryCta[lang]} →</a><a href="#what-happens">{th ? "ดูว่ามีอะไรเกิดขึ้นบ้าง" : "See what happens"} ↓</a></div>
-					<p class="pilot-hero__meta"><strong>{problemFirstPilot.format[lang]}</strong><span>{th ? `นำร่อง: ${price.label} · ประมาณ USD 450` : `Pilot: ${price.label}`}</span></p>
+					<div class="pilot-hero__actions"><a class="btn btn-primary btn-lg" href={__cms("href_0d4d008e")} data-track-pilot-cta="hero">{problemFirstPilot.primaryCta[lang]} →</a><a href={__cms("href_c2505f15")}>{th ? __cms("copy_6b394a50") : __cms("copy_bab51d4e")} ↓</a></div>
+					<p class="pilot-hero__meta"><strong>{problemFirstPilot.format[lang]}</strong><span>{th ? __cms.format("format_a76d62e3",[price.label]) : `Pilot: ${price.label}`}</span></p>
 				</div>
-				<aside class="hero-offer" aria-label={th ? "สรุปข้อเสนอ" : "Offer summary"}>
-					<p>{th ? "งานนำร่องแบบมีขอบเขต" : "Bounded pilot"}</p>
+				<aside class="hero-offer" aria-label={th ? __cms("aria_label_6331d59e") : __cms("aria_label_3c9c8150")}>
+					<p>{th ? __cms("copy_180f99bd") : __cms("copy_606c9554")}</p>
 					<strong>{price.label}</strong>
-					<small>{th ? "ประมาณ USD 450" : "Fixed pilot price"}</small>
+					<small>{th ? __cms("copy_7b1925d6") : __cms("copy_47a6dd02")}</small>
 					<div class="hero-offer__line"></div>
 					<h2>{problemFirstPilot.format[lang]}</h2>
-					<ul><li>{th ? "หนึ่งปัญหาที่เกิดซ้ำ" : "One recurring problem"}</li><li>{th ? "สรุปแนวทางเป็นลายลักษณ์อักษร" : "Written direction afterward"}</li><li>{th ? "ไม่มีข้อผูกมัดให้จ้างต่อ" : "No obligation to continue"}</li></ul>
-					<a class="btn btn-primary" href="#bring-a-problem" data-track-pilot-cta="hero-card">{th ? "เริ่มจากปัญหานี้" : "Start with this problem"} →</a>
+					<ul><li>{th ? __cms("copy_76bf3c47") : __cms("copy_b95fa6f6")}</li><li>{th ? __cms("copy_b91a07de") : __cms("copy_9e3e7c58")}</li><li>{th ? __cms("copy_9b7208f2") : __cms("copy_62c9af5e")}</li></ul>
+					<a class="btn btn-primary" href={__cms("href_0d4d008e")} data-track-pilot-cta="hero-card">{th ? __cms("copy_8342a7db") : __cms("copy_99093a56")} →</a>
 				</aside>
 			</div>
 		</section>
 
 		<section class="recognition section">
-			<div class="container recognition__grid"><header><p class="eyebrow">{th ? "งานนี้อาจมีประโยชน์เมื่อ" : "This may be useful when"}</p><h2>{th ? "คุณแก้ไปแล้ว แต่เรื่องเดิมยังกลับมาในรูปแบบใหม่" : "You have already tried to fix it, but the same problem keeps returning."}</h2><p>{th ? "คุณไม่ต้องรู้ชื่อปัญหาทางเทคนิค เพียงรู้ว่าการเปลี่ยนครั้งต่อไปมีต้นทุน และไม่อยากแก้ผิดจุดอีก" : "You do not need a technical diagnosis. You only need to know that the next change has a cost—and you do not want to change the wrong thing again."}</p></header><ol>{recognition.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol></div>
+			<div class="container recognition__grid"><header><p class="eyebrow">{th ? __cms("copy_6c9a8d55") : __cms("copy_b93a93ec")}</p><h2>{th ? __cms("copy_c09f1588") : __cms("copy_ec727f05")}</h2><p>{th ? __cms("copy_80666eaf") : __cms("copy_686e8d06")}</p></header><ol>{recognition.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ol></div>
 		</section>
 
 		<section class="symptoms section">
-			<div class="container"><header class="section-intro"><p class="eyebrow">{th ? "ทำไมปัญหาจึงกลับมา" : "Why problems return"}</p><h2>{th ? "อาการที่เห็น อาจเริ่มต้นจากที่อื่น" : "A visible symptom can originate somewhere else."}</h2><p>{th ? "นี่ไม่ใช่รายการสาเหตุสำเร็จรูป แต่เป็นเหตุผลที่คำอธิบายแรกไม่ควรถูกถือว่าเป็นคำตอบสุดท้ายโดยอัตโนมัติ" : "These are not ready-made diagnoses. They show why the first explanation is not automatically the right one."}</p></header><div class="symptom-map">{symptomMap.map(([symptom, causes]) => <article><h3>{symptom}</h3><i aria-hidden="true"></i><ul>{causes.map((cause) => <li>{cause}</li>)}</ul></article>)}</div></div>
+			<div class="container"><header class="section-intro"><p class="eyebrow">{th ? __cms("copy_6e60c2d4") : __cms("copy_43f6de41")}</p><h2>{th ? __cms("copy_468f26fe") : __cms("copy_c62b4de1")}</h2><p>{th ? __cms("copy_020995ea") : __cms("copy_0ebb26a3")}</p></header><div class="symptom-map">{symptomMap.map(([symptom, causes]) => <article><h3>{symptom}</h3><i aria-hidden="true"></i><ul>{causes.map((cause) => <li>{cause}</li>)}</ul></article>)}</div></div>
 		</section>
 
 		<section id="what-happens" class="format section">
-			<div class="container"><header class="section-intro"><p class="eyebrow">{th ? "มีอะไรเกิดขึ้นบ้าง" : "What happens"}</p><h2>{th ? "หนึ่งปัญหา สามช่วง และข้อสรุปที่ใช้ตัดสินใจต่อได้" : "One problem, three stages, and a direction you can use."}</h2></header><ol class="format__steps"><li><span>01</span><div><h3>{th ? "ก่อนเริ่ม" : "Before"}</h3><p>{th ? "คุณส่งบริบทสั้น ๆ ว่าอะไรเกิดขึ้น เหตุใดจึงสำคัญ และเคยลองอะไรมา ปาริศอ่านก่อนนัด" : "You send short context: what is happening, why it matters, and what has already been tried. Parit reads it before the session."}</p></div></li><li><span>02</span><div><h3>{th ? "คุย 90 นาที" : "90-minute session"}</h3><p>{th ? "ตั้งสิ่งที่รู้ให้ชัด แยกข้อเท็จจริงออกจากคำอธิบาย ดูความสัมพันธ์ที่เกี่ยวข้อง และทดสอบสมมติฐานที่อาจพาองค์กรไปผิดทาง" : "Establish what is known, separate observations from interpretations, map important relationships, and test assumptions that may be misdirecting the organization."}</p></div></li><li><span>03</span><div><h3>{th ? "หลังจบงาน" : "After"}</h3><p>{th ? "คุณได้รับบันทึกแนวทางที่บอกสิ่งที่ดูเหมือนกำลังเกิดขึ้น สิ่งที่ยังไม่รู้ จุดที่ควรตรวจต่อ และสิ่งที่ยังไม่ควรรีบเปลี่ยน" : "You receive a written direction: what appears to be happening, what is still unknown, what is worth examining next, and what not to change prematurely."}</p></div></li></ol></div>
+			<div class="container"><header class="section-intro"><p class="eyebrow">{th ? __cms("copy_a02bfa98") : __cms("copy_70fbb54b")}</p><h2>{th ? __cms("copy_0ec3a21e") : __cms("copy_764d9164")}</h2></header><ol class="format__steps"><li><span>01</span><div><h3>{th ? __cms("copy_4cecc2aa") : __cms("copy_9bb72500")}</h3><p>{th ? __cms("copy_e48c8eb0") : __cms("copy_35e4017e")}</p></div></li><li><span>02</span><div><h3>{th ? __cms("copy_20c20f85") : __cms("copy_d4a98254")}</h3><p>{th ? __cms("copy_c4122b98") : __cms("copy_ecce5803")}</p></div></li><li><span>03</span><div><h3>{th ? __cms("copy_fdfe6874") : __cms("copy_7b68fe55")}</h3><p>{th ? __cms("copy_97e653aa") : __cms("copy_18f70c23")}</p></div></li></ol></div>
 		</section>
 
 		<section class="outcomes section">
-			<div class="container outcomes__grid"><header><p class="eyebrow">{th ? "สิ่งที่คุณจะถือกลับไป" : "What you leave with"}</p><h2>{th ? "ไม่ใช่คำตอบใหญ่เกินหลักฐาน แต่เป็นทางที่ชัดกว่าในการเดินต่อ" : "Not a bigger answer than the evidence supports—a clearer way to move."}</h2></header><div>{problemFirstPilot.outputs[lang].map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div></div>
+			<div class="container outcomes__grid"><header><p class="eyebrow">{th ? __cms("copy_fdf78cd1") : __cms("copy_707e4588")}</p><h2>{th ? __cms("copy_34c71cc9") : __cms("copy_a82c4708")}</h2></header><div>{problemFirstPilot.outputs[lang].map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div></div>
 		</section>
 
 		<section class="boundary section">
-			<div class="container boundary__grid"><div><p class="eyebrow">{th ? "สิ่งที่งานนี้ไม่ใช่" : "What this is not"}</p><h2>{th ? "งานนี้มีขอบเขต เพื่อให้เริ่มได้อย่างซื่อสัตย์" : "It is bounded so you can begin honestly."}</h2><p>{th ? "หากหลักฐานไม่รองรับงานที่ลึกกว่า SE Ocean จะไม่แนะนำให้ลงลึกต่อ" : "If the evidence does not justify deeper work, SE Ocean will not recommend deeper work."}</p></div><ul>{problemFirstPilot.notIncluded[lang].map((item) => <li>{item}</li>)}</ul></div>
+			<div class="container boundary__grid"><div><p class="eyebrow">{th ? __cms("copy_0e191168") : __cms("copy_9769bf0b")}</p><h2>{th ? __cms("copy_844b5cd3") : __cms("copy_fbcda9a6")}</h2><p>{th ? __cms("copy_a13df988") : __cms("copy_896ca16c")}</p></div><ul>{problemFirstPilot.notIncluded[lang].map((item) => <li>{item}</li>)}</ul></div>
 		</section>
 
 		<section class="founder section">
-			<div class="container founder__grid"><figure><Image src={founderPortrait} alt={th ? "ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean" : "Parit Ritchai, founder of SE Ocean"} widths={[480, 720, 960]} sizes="(max-width: 800px) 100vw, 38vw" loading="lazy" /><figcaption>Parit Ritchai · {th ? "ผู้ก่อตั้งและผู้รับผิดชอบคุณภาพงาน" : "Founder and accountable practice lead"}</figcaption></figure><div><p class="eyebrow">{th ? "ใครเป็นคนทำงาน" : "Why Parit"}</p><h2>{th ? "ปาริศเป็นคนอ่านบริบท นำการคุย และรับผิดชอบคุณภาพของข้อสรุปด้วยตัวเอง" : "Parit personally reads the context, leads the session, and holds the quality of the conclusion."}</h2><p>{th ? "คุณค่าของงานไม่ได้อยู่ที่การอ้างว่ารู้ทุกอุตสาหกรรม แต่อยู่ที่การแยกหลักฐานออกจากความเห็น เห็นความสัมพันธ์ข้ามฝ่าย และทำงานกับสถานการณ์ที่ยังไม่แน่ชัดโดยไม่แสร้งว่ารู้คำตอบ" : "The value is not a claim to know every industry. It is the discipline of separating evidence from opinion, seeing relationships across functions, and working with unfamiliar situations without pretending certainty."}</p><a href={`${prefix}/about`}>{th ? "อ่านเพิ่มเติมเกี่ยวกับ SE Ocean และปาริศ" : "Read more about SE Ocean and Parit"} →</a></div></div>
+			<div class="container founder__grid"><figure><Image image={founderPortrait} alt={th ? __cms("alt_0337e60e") : __cms("alt_22cd66a1")} sizes="(max-width: 800px) 100vw, 38vw" loading="lazy" /><figcaption>{__cms("figcaption_fcca5e64")}{th ? __cms("copy_87638101") : __cms("copy_7e4316c4")}</figcaption></figure><div><p class="eyebrow">{th ? __cms("copy_c46d2c35") : __cms("copy_1d94cbd7")}</p><h2>{th ? __cms("copy_6da40aec") : __cms("copy_7325d475")}</h2><p>{th ? __cms("copy_dbed6f83") : __cms("copy_751c0920")}</p><a href={__cms.format("link_bce782f2",[prefix])}>{th ? __cms("copy_2dcb7dfe") : __cms("copy_46c9c3f5")} →</a></div></div>
 		</section>
 
 		<section class="evidence section">
-			<div class="container evidence__grid"><header><p class="eyebrow">{th ? "หลักฐานจริง ขอบเขตชัดเจน" : "Real evidence, clear limits"}</p><h2>{th ? "ความน่าเชื่อถือไม่ได้มาจากการอ้างเกินกว่าที่พิสูจน์ได้" : "Credibility does not come from claiming more than the evidence proves."}</h2></header>{featuredCase ? <article><div><span>{th ? "กรณีจริง" : "Published case"}</span><h3>{featuredCase.data.client_display_name || featuredCase.data.title}</h3><p>{featuredCase.data.one_line_summary || featuredCase.data.context}</p></div><dl><div><dt>{th ? "สิ่งที่เปลี่ยนคำอธิบาย" : "What changed the interpretation"}</dt><dd>{featuredCase.data.method || (th ? "อ่านข้อจำกัด สร้างหลักฐาน และออกแบบทางเลือกที่นำไปใช้ได้" : "Reading constraints, building evidence, and designing a viable path.")}</dd></div><div><dt>{th ? "ขอบเขตของหลักฐาน" : "Evidence boundary"}</dt><dd>{featuredCase.data.proof_level || (th ? "อ่านผลลัพธ์ตามหลักฐานและบทบาทที่ระบุในกรณี" : "Read outcomes within the evidence and role stated in the case.")}</dd></div></dl><a href={`${prefix}/case-studies/${featuredCase.id}`} data-track-cta="case">{th ? "อ่านกรณีเต็มและสิ่งที่ยังสรุปไม่ได้" : "Read the full case and what it does not prove"} →</a></article> : <p>{th ? "กรณีจะเผยแพร่เมื่อมีสิทธิ์และหลักฐานเพียงพอ" : "Cases are published only when evidence and permission are sufficient."}</p>}</div>
+			<div class="container evidence__grid"><header><p class="eyebrow">{th ? __cms("copy_23fd5215") : __cms("copy_55fc055a")}</p><h2>{th ? __cms("copy_5f924659") : __cms("copy_2cadd5d1")}</h2></header>{featuredCase ? <article><div><span>{th ? __cms("copy_f3227dbf") : __cms("copy_27bb0342")}</span><h3>{featuredCase.data.client_display_name || featuredCase.data.title}</h3><p>{featuredCase.data.one_line_summary || featuredCase.data.context}</p></div><dl><div><dt>{th ? __cms("copy_3aef2736") : __cms("copy_f1c5909b")}</dt><dd>{featuredCase.data.method || (th ? __cms("copy_ba2a350b") : __cms("copy_b7426877"))}</dd></div><div><dt>{th ? __cms("copy_2780e077") : __cms("copy_57cc1405")}</dt><dd>{featuredCase.data.proof_level || (th ? __cms("copy_ee5d9791") : __cms("copy_bd1732ce"))}</dd></div></dl><a href={__cms.format("link_dab233ae",[prefix,featuredCase.id])} data-track-cta="case">{th ? __cms("copy_e45d372b") : __cms("copy_8a39d323")} →</a></article> : <p>{th ? __cms("copy_d4f45446") : __cms("copy_97f417d9")}</p>}</div>
 		</section>
 
 		<section class="price section" data-track-pricing>
-			<div class="container price__grid"><div><p class="eyebrow">{th ? "ราคาและขอบเขต" : "Price and boundary"}</p><h2>{problemFirstPilot.name[lang]}</h2><p>{th ? "กำลังทำงานใกล้ชิดกับบริษัทจำนวนจำกัด เพื่อปรับรูปแบบนี้กับปัญหาองค์กรจริง โดยไม่ลดมาตรฐานการอ่านปัญหา" : "We are working closely with a small number of companies while refining this format around real organizational problems—not experimenting with whether the work deserves care."}</p></div><aside><span>{th ? "ราคานำร่อง" : "Pilot engagement"}</span><strong>{price.label}</strong>{th && <small>ประมาณ USD 450</small>}<p>{problemFirstPilot.format[lang]}</p><ul><li>{th ? "อ่านบริบทก่อนนัด" : "Pre-read"}</li><li>{th ? "คุย 90 นาที" : "90-minute session"}</li><li>{th ? "บันทึกแนวทาง" : "Written direction"}</li><li>{th ? "ติดตามสั้น ๆ หากจำเป็นต้องอธิบายเพิ่ม" : "Short clarification follow-up when useful"}</li></ul><p class="price__boundary">{th ? "หนึ่งปัญหา หนึ่งงานที่มีขอบเขต ไม่มีข้อผูกมัดให้เดินต่อ" : "One problem. One bounded engagement. No obligation to continue."}</p><a class="btn btn-primary btn-lg" href="#bring-a-problem" data-track-pilot-cta="price">{problemFirstPilot.primaryCta[lang]} →</a></aside></div>
+			<div class="container price__grid"><div><p class="eyebrow">{th ? __cms("copy_b35e30c9") : __cms("copy_d3884c94")}</p><h2>{problemFirstPilot.name[lang]}</h2><p>{th ? __cms("copy_463f4479") : __cms("copy_ff5427ee")}</p></div><aside><span>{th ? __cms("copy_f6ded8db") : __cms("copy_b1b13252")}</span><strong>{price.label}</strong>{th && <small>{__cms("copy_7b1925d6")}</small>}<p>{problemFirstPilot.format[lang]}</p><ul><li>{th ? __cms("copy_e1ce8e77") : "Pre-read"}</li><li>{th ? __cms("copy_20c20f85") : __cms("copy_d4a98254")}</li><li>{th ? __cms("copy_2d2fe587") : __cms("copy_ffb9822f")}</li><li>{th ? __cms("copy_d0e0a092") : __cms("copy_121a68bd")}</li></ul><p class="price__boundary">{th ? __cms("copy_ae83dee3") : __cms("copy_378bd846")}</p><a class="btn btn-primary btn-lg" href={__cms("href_0d4d008e")} data-track-pilot-cta="price">{problemFirstPilot.primaryCta[lang]} →</a></aside></div>
 		</section>
 
-		<section class="faq section"><div class="container"><header class="section-intro"><p class="eyebrow">{th ? "คำถามที่มักมี" : "Useful questions"}</p><h2>{th ? "ก่อนนำปัญหามาให้ดู" : "Before you bring the problem"}</h2></header><div class="faq__list">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+		<section class="faq section"><div class="container"><header class="section-intro"><p class="eyebrow">{th ? __cms("copy_fc47739c") : __cms("copy_8765396e")}</p><h2>{th ? __cms("copy_fd597bdc") : __cms("copy_26080e4e")}</h2></header><div class="faq__list">{faqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
 
 		<section id="bring-a-problem" class="lead section">
-			<div class="container lead__grid"><div><p class="eyebrow">{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Begin with one problem"}</p><h2>{th ? "ปัญหาอะไรที่กลับมา แม้คุณจะพยายามแก้ไปแล้ว" : "What problem keeps coming back?"}</h2><p>{th ? "กรอกเพียงสิ่งที่จำเป็น ปาริศจะอ่านก่อนตอบกลับ การส่งข้อมูลยังไม่ใช่การชำระเงิน" : "Share only what is needed. Parit reads it before replying. Submitting context is not payment."}</p></div><div><form id="problem-first-pilot-form" class="pilot-form" data-lang={lang} data-experiment={problemFirstPilot.id}><input type="hidden" name="language" value={lang} /><input type="hidden" name="interest" value="problem-first-review" /><input type="hidden" name="timezone" value="" /><div class="form-two"><label>{th ? "ชื่อ" : "Name"}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? "อีเมลที่ทำงาน" : "Work email"}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div><label>{th ? "ปัญหาอะไรที่ยังกลับมา" : "What is the problem that keeps returning?"}<span>{th ? "อธิบายสั้น ๆ ว่าเกิดอะไรขึ้น เหตุใดจึงสำคัญ และเคยลองแก้อะไรไปแล้ว" : "Briefly describe what is happening, why it matters, and what you have already tried."}</span><textarea name="problem_context" rows="6" maxlength="3000" required></textarea></label><details class="form-more"><summary>{th ? "เพิ่มข้อมูลบริษัทหรือวิธีตอบกลับ (ไม่บังคับ)" : "Add company or reply details (optional)"}</summary><div class="form-more__fields"><div class="form-two"><label>{th ? "บริษัท" : "Company"}<input name="organization" autocomplete="organization" maxlength="200" /></label><label>{th ? "บทบาท" : "Role"}<input name="role" autocomplete="organization-title" maxlength="160" /></label></div><label>{th ? "ต้องการให้ตอบกลับทางไหน" : "Preferred reply method"}<select name="preferred_contact"><option value="">{th ? "อีเมล" : "Email"}</option><option value="phone">{th ? "โทรศัพท์" : "Phone"}</option><option value="line">LINE</option><option value="whatsapp">WhatsApp</option></select></label></div></details><p class="privacy">{th ? "เราใช้ข้อมูลนี้เพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น กรุณาอย่าส่งรหัสผ่าน ข้อมูลบัตร ข้อมูลสุขภาพ หรือเอกสารลับที่ยังไม่จำเป็น" : "We use this information only to assess fit and reply. Please do not send passwords, card details, health data, or confidential files that are not needed yet."}</p><p class="form-error" role="alert"></p><button class="btn btn-primary btn-lg" type="submit" data-error-message={th ? "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้งหรือส่งอีเมลถึง hello@seocean.co.th" : "Submission failed. Please try again or email hello@seocean.co.th."}>{th ? "ส่งปัญหาให้ปาริศอ่าน" : "Send the problem to Parit"} →</button></form><div id="pilot-success" class="pilot-success" hidden tabindex="-1"><p class="eyebrow">{th ? "ได้รับข้อมูลแล้ว" : "Context received"}</p><h3>{th ? "ขอบคุณ ปาริศจะอ่านปัญหานี้ด้วยตัวเองก่อนตอบกลับ" : "Thank you. Parit will review the problem personally before replying."}</h3><p>{th ? "การส่งข้อมูลยังไม่ใช่การชำระเงิน หากงานนี้เหมาะสม เราจะอธิบายขั้นตอนนัดหมายและชำระเงินอย่างชัดเจน" : "This is not payment. If the review is a fit, we will explain scheduling and payment clearly."}</p></div></div></div>
+			<div class="container lead__grid"><div><p class="eyebrow">{th ? __cms("copy_5a68f42e") : __cms("copy_9b21d124")}</p><h2>{th ? __cms("copy_c7d8c575") : __cms("copy_280e7907")}</h2><p>{th ? __cms("copy_ab5a8aa3") : __cms("copy_c47ef28b")}</p></div><div><form id="problem-first-pilot-form" class="pilot-form" data-lang={lang} data-experiment={problemFirstPilot.id}><input type="hidden" name="language" value={lang} /><input type="hidden" name="interest" value="problem-first-review" /><input type="hidden" name="timezone" value="" /><div class="form-two"><label>{th ? __cms("copy_9b449e21") : __cms("copy_dcd1d522")}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? __cms("copy_e7508344") : __cms("copy_932f8157")}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div><label>{th ? __cms("copy_09a73c1b") : __cms("copy_23af1ed0")}<span>{th ? __cms("copy_d929f2a4") : __cms("copy_1c73d6eb")}</span><textarea name="problem_context" rows="6" maxlength="3000" required></textarea></label><details class="form-more"><summary>{th ? __cms("copy_0afbfb03") : __cms("copy_2f94cc7f")}</summary><div class="form-more__fields"><div class="form-two"><label>{th ? __cms("copy_a2f7300c") : __cms("copy_de4743c8")}<input name="organization" autocomplete="organization" maxlength="200" /></label><label>{th ? __cms("copy_a70db498") : __cms("copy_14736a2e")}<input name="role" autocomplete="organization-title" maxlength="160" /></label></div><label>{th ? __cms("copy_e8f55aaa") : __cms("copy_1a8e943c")}<select name="preferred_contact"><option value="">{th ? __cms("copy_a486f0ed") : __cms("copy_969ccbd3")}</option><option value="phone">{th ? __cms("copy_8d03bd7c") : __cms("copy_63dceb88")}</option><option value="line">{__cms("option_81a0d84c")}</option><option value="whatsapp">{__cms("option_6a40edf1")}</option></select></label></div></details><p class="privacy">{th ? __cms("copy_7ce95f3d") : __cms("copy_99be2022")}</p><p class="form-error" role="alert"></p><button class="btn btn-primary btn-lg" type="submit" data-error-message={th ? __cms("data_error_message_be17ab5f") : __cms("data_error_message_502f32c6")}>{th ? __cms("copy_8835c134") : __cms("copy_9d86cc54")} →</button></form><div id="pilot-success" class="pilot-success" hidden tabindex="-1"><p class="eyebrow">{th ? __cms("copy_efaa1ea6") : __cms("copy_cf93fe9e")}</p><h3>{th ? __cms("copy_ca1194d2") : __cms("copy_c86db2f4")}</h3><p>{th ? __cms("copy_79a51953") : __cms("copy_a7ea7d28")}</p></div></div></div>
 		</section>
 	</div>
-	<a class="pilot-sticky" href="#bring-a-problem" data-track-pilot-cta="sticky">{problemFirstPilot.primaryCta[lang]} →</a>
+	<a class="pilot-sticky" href={__cms("href_0d4d008e")} data-track-pilot-cta="sticky">{problemFirstPilot.primaryCta[lang]} →</a>
 
 	<script is:inline>
+const __cmsClient_components_ProblemFirstPilotLanding = Object.assign((key) => JSON.parse(document.getElementById("cms-components-ProblemFirstPilotLanding")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-ProblemFirstPilotLanding")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 		const form = document.getElementById("problem-first-pilot-form");
 		form?.addEventListener("submit", async (event) => {
 			event.preventDefault();
@@ -121,7 +130,7 @@ const serviceSchema = {
 			if (timezone instanceof HTMLInputElement) timezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
 			const payload = Object.fromEntries(new FormData(form).entries());
 			const preference = String(payload.preferred_contact || "");
-			if (preference && preference !== "Email") payload.problem_context = `${payload.problem_context}\n\nPreferred reply method: ${preference}`;
+			if (preference && preference !== "Email") payload.problem_context = __cmsClient_components_ProblemFirstPilotLanding.format("format_6dfd78ee",[payload.problem_context,preference]);
 			delete payload.preferred_contact;
 			try {
 				const response = await fetch("/api/inquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
@@ -132,12 +141,12 @@ const serviceSchema = {
 				const success = document.getElementById("pilot-success");
 				if (success instanceof HTMLElement) { success.hidden = false; success.focus(); }
 			} catch {
-				error.textContent = button.dataset.errorMessage || "Submission failed.";
+				error.textContent = button.dataset.errorMessage || __cmsClient_components_ProblemFirstPilotLanding("message_2d31976e");
 				button.disabled = false;
 			}
 		});
 	</script>
-</Base>
+<script is:inline type="application/json" id="cms-components-ProblemFirstPilotLanding" set:html={JSON.stringify(Object.fromEntries(["format_6dfd78ee","message_2d31976e"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/></Base>
 
 <style>
 	.pilot-page { overflow: clip; }

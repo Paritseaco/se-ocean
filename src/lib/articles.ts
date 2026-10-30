@@ -1,177 +1,43 @@
-import { getEmDashCollection } from "emdash";
-import {
-	articles as staticArticles,
-	type Article,
-} from "../data/articles";
-import type { CacheHint } from "emdash";
-import type { SiteLang } from "./site";
+import {cleanThaiArticleSlug} from './locale-paths';
+import {getEmDashCollection,getEmDashEntry,getTaxonomyTermsWithCacheHint,type CacheHint,type ImageValue,type PortableTextBlock,type TaxonomyTerm} from 'emdash';
+import type {Article} from '../data/articles';
+import type {SiteLang} from './site';
 
-/**
- * Unified article source.
- *
- * Hybrid strategy:
- *   1. CMS-first: anything added via EmDash admin UI (collection "articles")
- *      becomes the canonical record for that slug.
- *   2. Static fallback: existing rich-content articles in src/data/articles.ts
- *      continue to render with their full sections/faqs structure when no
- *      CMS entry overrides them.
- *
- * Why hybrid: the static array has rich nested structure (sections,
- * paragraphs, tables, FAQs) that the CMS schema doesn't model yet.
- * Migrating those to CMS would require a richer block model. The hybrid
- * lets the user publish new posts via admin UI today without breaking
- * the 5 existing legacy posts.
- */
-
-export type ArticleSource = "cms" | "static";
-
-export type UnifiedArticle = Article & {
-	source: ArticleSource;
-	language: SiteLang;
-	translationSlug?: string;
-};
-
-export interface ArticleCollectionResult {
-	articles: UnifiedArticle[];
-	cacheHint: CacheHint;
+export type UnifiedArticle=Article&{source:'cms';cmsId?:string;language:SiteLang;translationSlug?:string;richBody?:PortableTextBlock[];coverImage?:ImageValue;seo?:unknown;categories:TaxonomyTerm[];tags:TaxonomyTerm[]};
+export interface ArticleCollectionResult{articles:UnifiedArticle[];cacheHint:CacheHint}
+const iso=(value:unknown)=>value instanceof Date?value.toISOString():typeof value==='string'?value:undefined;
+const lines=(value:unknown)=>typeof value==='string'?value.split('\n').map(line=>line.replace(/^[-*•]\s*/,'').trim()).filter(Boolean):[];
+const links=(value:unknown):Array<{label:string;href:string}>=>Array.isArray(value)?value.filter(item=>item&&typeof item.label==='string'&&typeof item.href==='string'):[];
+export function mediaUrl(image:ImageValue|undefined):string|undefined{
+ if(image?.src)return image.src;
+ const key=image?.meta?.storageKey;
+ return typeof key==='string'&&key?`/_emdash/api/media/file/${key.split('/').map(encodeURIComponent).join('/')}`:image?.previewUrl;
 }
-
-/**
- * Shape of a CMS article as stored in EmDash. Only fields we read here.
- * Field names match the seed.json `articles` collection.
- */
-interface CmsArticleData {
-	title?: string;
-	seo_title?: string;
-	description?: string;
-	excerpt?: string;
-	kicker?: string;
-	target_keyword?: string;
-	reading_time?: string;
-	image?: string;
-	image_alt?: string;
-	published_at?: string;
-	updated_at?: string;
-	publishedAt?: string | Date | null;
-	updatedAt?: string | Date | null;
-	summary?: string;
-	body?: string;
-	language?: string;
-	translation_slug?: string;
+function adaptArticle(entry:{id:string;data:unknown},preview=false):UnifiedArticle|null{
+ const data=entry.data as Record<string,any>;
+   if(data.visibility==='private'||!data.title||!data.description)return null;
+   const publishedAt=iso(data.publishedAt)||iso(data.published_at)||(preview?iso(data.createdAt):undefined);if(!publishedAt)return null;
+   const language:SiteLang=data.language==='th'?'th':'en';
+   return {categories:data.terms?.category||[],tags:data.terms?.tag||[],slug:language==='th'?cleanThaiArticleSlug(data.slug||entry.id):data.slug||entry.id,cmsId:data.id,title:data.title,seoTitle:data.seo?.title||data.seo_title||data.title,description:data.seo?.description||data.description,excerpt:data.excerpt||data.description,kicker:data.kicker||'',publishedAt,updatedAt:iso(data.updatedAt)||iso(data.authored_updated_at)||publishedAt,readingTime:data.reading_time||'',targetKeyword:data.target_keyword||'',secondaryKeywords:lines(data.secondary_keywords),image:mediaUrl(data.cover_image)||data.image||'/og-company.png',imageAlt:data.cover_image?.alt||data.image_alt||data.title,coverImage:data.cover_image||undefined,richBody:Array.isArray(data.rich_body)&&data.rich_body.length?data.rich_body:undefined,summary:lines(data.summary),sections:data.body?[{heading:data.title,paragraphs:String(data.body).split(/\n{2,}/).filter(Boolean)}]:[],faqs:Array.isArray(data.faqs)?data.faqs.filter(f=>f&&typeof f.question==='string'&&typeof f.answer==='string'):[],relatedLinks:links(data.related_links),sources:links(data.sources),seo:data.seo,source:'cms',language,translationSlug:data.translation_slug?(language==='en'?cleanThaiArticleSlug(data.translation_slug):data.translation_slug):undefined};
 }
-
-function toIsoString(value: string | Date | null | undefined): string | null {
-	if (!value) return null;
-	return value instanceof Date ? value.toISOString() : value;
+export async function getAllArticles(lang?:SiteLang):Promise<ArticleCollectionResult>{
+ const taxonomyHints=await Promise.all(['category','tag'].map(name=>getTaxonomyTermsWithCacheHint(name,{includeCounts:false})));
+ const articles:UnifiedArticle[]=[];let cursor:string|undefined,cacheHint:CacheHint={};
+ do{
+  const result=await getEmDashCollection('articles',{status:'published',limit:100,orderBy:{published_at:'desc'},...(cursor?{cursor}:{}),...(lang?{where:{language:lang}}:{})});
+  if(result.error)throw new Error('Articles could not be loaded from EmDash');
+  cacheHint=result.cacheHint;cursor=result.nextCursor;
+  for(const entry of result.entries){
+   const article=adaptArticle(entry);if(article)articles.push(article);
+  }
+ }while(cursor);
+ return {articles:articles.sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)),cacheHint:{...cacheHint,tags:[...(cacheHint.tags||[]),...taxonomyHints.flatMap(result=>result.cacheHint.tags||[])]}};
 }
-
-/**
- * Adapt a CMS article record into the static Article shape so all
- * consumers (sitemap, blog index, blog detail) can treat both uniformly.
- *
- * Limitations:
- *   - `sections` is synthesised from a single Markdown body paragraph
- *     until the CMS schema gets a richer block model.
- *   - `faqs` is empty for CMS articles; add a sibling collection later.
- */
-function adaptCmsArticle(
-	slug: string,
-	data: CmsArticleData,
-): UnifiedArticle | null {
-	const publishedAt = toIsoString(data.publishedAt) ?? data.published_at;
-	const updatedAt = toIsoString(data.updatedAt) ?? data.updated_at ?? publishedAt;
-	if (!data.title || !data.description || !publishedAt) return null;
-
-	const summaryBullets = (data.summary ?? "")
-		.split("\n")
-		.map((line) => line.replace(/^[-*•]\s*/, "").trim())
-		.filter(Boolean);
-
-	return {
-		slug,
-		title: data.title,
-		seoTitle: data.seo_title || data.title,
-		description: data.description,
-		excerpt: data.excerpt || data.description,
-		kicker: data.kicker || (data.language === "en" ? "Insight" : "บทความ"),
-		publishedAt,
-		updatedAt: updatedAt ?? publishedAt,
-		readingTime: data.reading_time || (data.language === "en" ? "5 min" : "5 นาที"),
-		targetKeyword: data.target_keyword || "",
-		secondaryKeywords: [],
-		image: data.image || "/og-image.png",
-		imageAlt: data.image_alt || data.title,
-		summary: summaryBullets.length > 0 ? summaryBullets : [data.description],
-		sections: [
-			{
-				heading: data.title,
-				paragraphs: (data.body || "").split(/\n{2,}/).filter(Boolean),
-			},
-		],
-		faqs: [],
-		source: "cms",
-		language: data.language === "en" ? "en" : "th",
-		translationSlug: data.translation_slug || undefined,
-	};
-}
-
-/**
- * Get all articles, CMS first then static.
- * CMS entries with matching slug override static.
- */
-export async function getAllArticles(lang?: SiteLang): Promise<ArticleCollectionResult> {
-	let cmsArticles: UnifiedArticle[] = [];
-	let cacheHint: CacheHint = {};
-	try {
-		const result = await getEmDashCollection("articles", {
-			orderBy: { published_at: "desc" },
-		});
-		cacheHint = result.cacheHint;
-		cmsArticles = result.entries
-			.map((entry) =>
-				adaptCmsArticle(entry.id, entry.data as CmsArticleData),
-			)
-			.filter((a): a is UnifiedArticle => a !== null);
-	} catch {
-		// Collection may not exist yet on a fresh DB — fall back to static only.
-		cmsArticles = [];
-	}
-
-	const cmsKeys = new Set(cmsArticles.map((article) => `${article.language}:${article.slug}`));
-	const staticOnly: UnifiedArticle[] = staticArticles
-		.filter((article) => !cmsKeys.has(`${article.language ?? "th"}:${article.slug}`))
-		.map((article) => ({
-			...article,
-			source: "static" as const,
-			language: article.language ?? "th",
-		}));
-
-	const merged = [...cmsArticles, ...staticOnly];
-	// Sort by publishedAt desc (newest first).
-	merged.sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
-	return {
-		articles: lang ? merged.filter((article) => article.language === lang) : merged,
-		cacheHint,
-	};
-}
-
-/**
- * Look up a single article by slug. CMS first, static fallback.
- * Returns null if neither has it.
- */
-export async function getArticleBySlug(
-	slug: string,
-	lang: SiteLang,
-): Promise<{ article: UnifiedArticle | null; articles: UnifiedArticle[]; cacheHint: CacheHint }> {
-	const result = await getAllArticles();
-	const sameLanguage = result.articles.filter((article) => article.language === lang);
-	const matched = sameLanguage.find((article) => article.slug === slug) ?? null;
-	const hasTranslation = matched?.translationSlug && result.articles.some((article) =>
-		article.language !== lang && article.slug === matched.translationSlug
-	);
-	return {
-		article: matched && !hasTranslation ? { ...matched, translationSlug: undefined } : matched,
-		articles: sameLanguage,
-		cacheHint: result.cacheHint,
-	};
+export async function getArticleBySlug(slug:string,lang:SiteLang){
+ const result=await getAllArticles(),same=result.articles.filter(a=>a.language===lang);
+ const published=same.find(a=>a.slug===slug);
+ const detail=await getEmDashEntry('articles',published?.cmsId||slug,{locale:lang});if(detail.error)throw detail.error;
+ let article=detail.entry?adaptArticle(detail.entry,detail.isPreview):null;if(article?.language!==lang)article=null;
+ if(article?.translationSlug&&!result.articles.some(a=>a.language!==lang&&a.slug===article?.translationSlug))article={...article,translationSlug:undefined};
+ return{article,articles:same,cacheHint:{...result.cacheHint,tags:[...(result.cacheHint.tags||[]),...(detail.cacheHint.tags||[])]}};
 }

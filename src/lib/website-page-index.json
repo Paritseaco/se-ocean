@@ -1,0 +1,155 @@
+[
+  {
+    "path": "/",
+    "component": "components-CompanyHome",
+    "title": {
+      "en": "title_80a9d975",
+      "th": "title_93084c02"
+    },
+    "description": {}
+  },
+  {
+    "path": "/services",
+    "component": "components-CompanyServices",
+    "title": {
+      "en": "title_8f4b05e6",
+      "th": "title_52b7d560"
+    },
+    "description": {}
+  },
+  {
+    "path": "/about",
+    "component": "components-AboutPage",
+    "title": {
+      "en": "title_ecdc4a3d",
+      "th": "title_e240123b"
+    },
+    "description": {}
+  },
+  {
+    "path": "/founder",
+    "component": "components-CompanyFounderPage",
+    "title": {
+      "en": "title_484fb1f2",
+      "th": "title_c1d7ff55"
+    },
+    "description": {
+      "en": "description_2495a374",
+      "th": "description_7e8d19fa"
+    }
+  },
+  {
+    "path": "/thinking",
+    "component": "components-CompanyThinking",
+    "title": {
+      "en": "title_2651067b",
+      "th": "title_a57fa595"
+    },
+    "description": {
+      "en": "description_0ac666b5",
+      "th": "description_c68082e3"
+    }
+  },
+  {
+    "path": "/how-we-work",
+    "component": "components-CompanyMethod",
+    "title": {
+      "en": "title_47fc9a72",
+      "th": "title_11de0b30"
+    },
+    "description": {
+      "en": "description_4639884b",
+      "th": "description_6c753698"
+    }
+  },
+  {
+    "path": "/learning",
+    "component": "components-LearningPage",
+    "title": {
+      "en": "title_a764c875",
+      "th": "title_062fae77"
+    },
+    "description": {
+      "en": "description_711bfc47",
+      "th": "description_6bd558c8"
+    }
+  },
+  {
+    "path": "/resources",
+    "component": "components-ResourcesPage",
+    "title": {
+      "en": "title_d8866093",
+      "th": "title_35cdc771"
+    },
+    "description": {
+      "en": "description_e7014058",
+      "th": "description_1dd52672"
+    }
+  },
+  {
+    "path": "/start",
+    "component": "components-CompanyContact",
+    "title": {
+      "en": "title_3734a7dd",
+      "th": "title_aa8af060"
+    },
+    "description": {
+      "en": "description_92c66734",
+      "th": "description_fb41f4e1"
+    }
+  },
+  {
+    "path": "/commercial-terms",
+    "component": "components-CommercialTermsPage",
+    "title": {
+      "en": "title_e05fc1c8",
+      "th": "title_f90c121a"
+    },
+    "description": {
+      "en": "description_b9e210fe",
+      "th": "description_7de0b489"
+    }
+  },
+  {
+    "path": "/privacy",
+    "component": "components-PrivacyPage",
+    "title": {
+      "en": "title_c507f7c3",
+      "th": "title_242183b4"
+    },
+    "description": {}
+  },
+  {
+    "path": "/case-studies",
+    "component": "components-CaseStudiesPage",
+    "title": {
+      "en": "title_3ee8a5cd",
+      "th": "title_a5cf1771"
+    },
+    "description": {
+      "en": "description_ac36c686",
+      "th": "description_8ba419ce"
+    }
+  },
+  {
+    "path": "/blog",
+    "component": "components-BlogIndexPage",
+    "title": {
+      "en": "title_c268e1a4",
+      "th": "title_3a93a658"
+    },
+    "description": {}
+  },
+  {
+    "path": "/faq",
+    "component": "components-FAQPage",
+    "title": {
+      "en": "title_dbc468a1",
+      "th": "title_28fa4761"
+    },
+    "description": {
+      "en": "description_55d2ba29",
+      "th": "description_11116d5f"
+    }
+  }
+]

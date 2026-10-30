@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ConceptPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import type { DecisionLang, DecisionPage } from "../data/decision-architecture";
 import { BoundaryNote, Button, Card, SectionHeader } from "./primitives";
@@ -13,7 +17,7 @@ interface Props {
 
 const { lang = "en", page, concept = "think" } = Astro.props;
 const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
+const prefix = isThai ? '' : '/en';
 const t = <T extends Record<DecisionLang, string>>(value: T) => value[lang];
 const structuredData = {
 	"@context": "https://schema.org",
@@ -30,7 +34,7 @@ const structuredData = {
 		<div class="container concept-hero__grid">
 			<div>
 				<p class="eyebrow" {...page.kickerAttrs}>{t(page.kicker)}</p>
-				<h1 {...page.headlineAttrs}>{t(page.headline)}</h1>
+				<PageHeadline {...page.headlineAttrs}>{t(page.headline)}</PageHeadline>
 				<p {...page.ledeAttrs}>{t(page.lede)}</p>
 				<div class="hero-actions">
 					<Button href={t(page.ctaHref)} variant="primary" size="lg">{t(page.ctaLabel)}</Button>
@@ -40,7 +44,7 @@ const structuredData = {
 				</div>
 			</div>
 			<aside class="decision-state">
-				<span>{isThai ? "Decision state" : "Decision state"}</span>
+				<span>{isThai ? __cms("copy_2c8a29c6") : __cms("copy_2c8a29c6")}</span>
 				<p {...page.decisionStateAttrs}>{t(page.decisionState)}</p>
 			</aside>
 		</div>
@@ -80,27 +84,27 @@ const structuredData = {
 	<section class="concept-boundary section">
 		<div class="container split-head">
 			<SectionHeader
-				eyebrow={isThai ? "Boundary" : "Boundary"}
+				eyebrow={isThai ? __cms("eyebrow_fcf4b1a7") : __cms("eyebrow_fcf4b1a7")}
 				title={concept === "think"
-					? (isThai ? "วิธีคิดมาก่อนวิธีทำงาน" : "Thinking comes before method.")
-					: (isThai ? "รูปแบบงานไม่ใช่ catalog" : "Work formats are not a catalog.")}
+					? (isThai ? __cms("title_d886f94d") : __cms("title_5048226b"))
+					: (isThai ? __cms("title_bf544751") : __cms("title_6fa0603e"))}
 				lede={concept === "think"
-					? (isThai ? "หน้านี้ยังไม่อธิบาย scope, ราคา หรือ deliverables เพราะผู้เข้าชมควรเข้าใจ worldview ก่อน" : "This page does not explain scope, pricing, or deliverables because the worldview should be understood first.")
-					: (isThai ? "การทำงานควรเริ่มจาก decision state ไม่ใช่การเลือก service จากเมนู" : "Work should begin from the decision state, not from choosing a service from a menu.")}
+					? (isThai ? __cms("lede_154a72c4") : __cms("lede_402b1963"))
+					: (isThai ? __cms("lede_056d7adb") : __cms("lede_41f4708c"))}
 			/>
 			<div class="concept-cards">
 				<Card
-					eyebrow={isThai ? "Next" : "Next"}
-					title={concept === "think" ? (isThai ? "ดูวิธีทำงาน" : "See how the thinking becomes practice") : (isThai ? "ดูระดับความลึกของงาน" : "Review the service depth pathway")}
-					body={concept === "think" ? (isThai ? "เมื่อวิธีคิดชัดแล้ว ค่อยดูว่าการทำงานเริ่มอย่างไร" : "Once the philosophy is clear, the working sequence becomes easier to judge.") : (isThai ? "เริ่มจากปัญหาหนึ่งเรื่องและลงลึกเมื่อหลักฐานรองรับ" : "Start with one problem and deepen only when the evidence supports it.")}
-					href={concept === "think" ? `${prefix}/how-we-work` : `${prefix}/services`}
+					eyebrow={isThai ? __cms("eyebrow_1ff57a29") : __cms("eyebrow_1ff57a29")}
+					title={concept === "think" ? (isThai ? __cms("title_fc952a28") : __cms("title_9fa53f1c")) : (isThai ? __cms("title_95f137d0") : __cms("title_b9a5a3c3"))}
+					body={concept === "think" ? (isThai ? __cms("body_23d542fe") : __cms("body_8914c825")) : (isThai ? __cms("body_80a79974") : __cms("body_7f62dfb3"))}
+					href={concept === "think" ? __cms.format("link_35aee28a",[prefix]) : __cms.format("link_919d44f9",[prefix])}
 				/>
 				<BoundaryNote
-					title={isThai ? "สิ่งที่หน้านี้ไม่พยายามทำ" : "What this page does not try to do"}
+					title={isThai ? __cms("title_54a3d75a") : __cms("title_9be81585")}
 					items={[
-						isThai ? "ไม่บังคับให้เลือกบริการทันที" : "It does not force an immediate service choice.",
-						isThai ? "ไม่ให้คำวินิจฉัยจากบริบทไม่พอ" : "It does not diagnose from incomplete context.",
-						isThai ? "ไม่สร้างความมั่นใจเร็วเกินจำเป็น" : "It does not create premature certainty.",
+						isThai ? __cms("items_5564f504") : __cms("items_59ba43d8"),
+						isThai ? __cms("items_6ac44786") : __cms("items_3d6d4751"),
+						isThai ? __cms("items_a5842ba4") : __cms("items_c03e14a3"),
 					]}
 				/>
 			</div>
@@ -110,8 +114,8 @@ const structuredData = {
 	<section class="next-band section">
 		<div class="container">
 			<NextDecision
-				title={isThai ? "ตัดสินใจต่อจากจุดนี้" : "Decide what should become clearer next."}
-				body={isThai ? "ถ้ายังอยู่ในช่วงสำรวจ อ่าน problem patterns ต่อ ถ้าการตัดสินใจเกิดขึ้นแล้ว ค่อยเล่าบริบท" : "If you are still exploring, continue through problem patterns. If the decision is active, share context without treating it as a proposal request."}
+				title={isThai ? __cms("title_0e3ce4c7") : __cms("title_eb4313de")}
+				body={isThai ? __cms("body_7dfbe3a2") : __cms("body_8eecfc9f")}
 				primaryLabel={t(page.ctaLabel)}
 				primaryHref={t(page.ctaHref)}
 				secondaryLabel={page.secondaryCtaLabel ? t(page.secondaryCtaLabel) : undefined}

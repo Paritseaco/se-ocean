@@ -1,0 +1,25 @@
+---
+import {getEmDashCollection,getEmDashEntry} from 'emdash';
+import {Image} from 'emdash/ui';
+import PortableText from '../components/SitePortableText.astro';
+import Base from '../layouts/Base.astro';
+import {mediaUrl} from '../lib/articles';
+import {inferLangFromPath} from '../lib/site';
+import {normalizeBodyHeadings} from '../lib/article-structure';
+const lang=inferLangFromPath(Astro.url.pathname);
+const route=Astro.url.pathname.replace(/^\/en(?=\/|$)/,'')||'/';
+const direct=await getEmDashCollection('site_pages',{status:'published',where:{route_path:route,language:lang},limit:2});Astro.cache.set(direct.cacheHint);
+const result=await getEmDashCollection('pages',{status:'published',where:{route_path:route,language:lang},limit:2});
+Astro.cache.set(result.cacheHint);
+let entry=[...direct.entries,...result.entries].find(e=>(e.data as {visibility?:string}).visibility!=='private'&&Array.isArray(e.data.rich_body)&&e.data.rich_body.length);
+const previewSlug=Astro.url.searchParams.get('cms_page');const lookupSlug=previewSlug&&previewSlug.length<=200?previewSlug:route.slice(1);
+if(!entry){const native=await getEmDashEntry('site_pages',lookupSlug);Astro.cache.set(native.cacheHint);const candidate=native.entry?native:await getEmDashEntry('pages',lookupSlug);Astro.cache.set(candidate.cacheHint);if(candidate.entry&&(candidate.entry.data as {visibility?:string}).visibility!=='private'&&(candidate.entry.data.language||'en')===lang&&Array.isArray(candidate.entry.data.rich_body)&&candidate.entry.data.rich_body.length)entry=candidate.entry;}
+if(!entry)return Astro.rewrite('/404');
+const data=entry.data;
+const actual=data.route_path||`/${entry.id}`;if(actual!==route&&actual.startsWith('/')&&!actual.startsWith('//'))return Astro.redirect((lang==='th'?'':'/en')+actual+Astro.url.search,301);
+const other=await getEmDashCollection('site_pages',{status:'published',where:{route_path:route,language:lang==='th'?'en':'th'},limit:2});Astro.cache.set(other.cacheHint);
+const hasTranslation=other.entries.some(e=>(e.data as {visibility?:string}).visibility!=='private'&&Array.isArray(e.data.rich_body)&&e.data.rich_body.length);
+const alternate=hasTranslation?`${lang==='th'?'/en':''}${route}`:null;
+---
+<Base lang={lang} cmsIdentity={{collection:direct.entries.some(e=>e.data.id===data.id)?"site_pages":"pages",id:data.id}} cmsSeo={(data as unknown as {seo?:unknown}).seo} image={mediaUrl(data.cover_image)} imageAlt={data.cover_image?.alt||data.title} languageAlternatePath={alternate} navigationLanguagePath={alternate||(lang==='th'?'/':'/')} title={data.title} description={data.seo_description}><article class="cms-page experience-wrap"><header><h1 {...entry.edit.title}>{data.title}</h1>{data.seo_description&&<p class="hero-lede">{data.seo_description}</p>}{data.cover_image&&<Image image={data.cover_image} width={1200} height={630}/>}</header><div class="cms-page-body"><PortableText value={normalizeBodyHeadings(data.rich_body||[])}/></div></article></Base>
+<style>.cms-page{padding-block:clamp(48px,8vw,96px)}.cms-page header{max-width:54rem;margin:0 auto 48px}.cms-page h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.4}.cms-page-body{max-width:44rem;margin:auto;font-size:1.125rem;line-height:1.9}.cms-page-body :global(h2){margin-block:2.5rem 1rem;font-size:clamp(1.5rem,3vw,2.2rem)}.cms-page-body :global(p){margin-block:1rem}.cms-page-body :global(img){max-width:100%;height:auto}.cms-page-body :global(a){text-decoration:underline}.cms-page-body :global(ul){padding-inline-start:1.5rem}</style>

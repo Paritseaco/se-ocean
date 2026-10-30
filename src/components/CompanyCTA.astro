@@ -1,5 +1,15 @@
 ---
-interface Props {lang?:'en'|'th'}
-const {lang='en'}=Astro.props; const th=lang==='th',p=th?'/th':'';
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyCTA");
+import PortableText from './SitePortableText.astro';
+import {siteSection,blockText} from '../lib/site-sections';
+
+interface Props {lang?:'th'|'en';source?:string}
+const {lang='en',source}=Astro.props;const th=lang==='th',p=th?'':'/en';
+const section=await siteSection(`company-invitation-${lang}`);
+const title=section.content.find(block=>block._type==='block'&&block.style==='h2');
+// EmDash 1.3 Sections do not emit cache invalidation hints on edit.
+// Render their live content on each request so saving a section is immediately visible.
+Astro.cache.set(false);
 ---
-<section class="band final"><div class="wrap split"><div><span class="kicker">{th?'เริ่มจากสิ่งที่ยังไม่ชัด':'Start with what is unclear'}</span><h2>{th?'ยังเรียกชื่อปัญหาไม่ได้ ก็คุยกันได้':'You do not need a name for the problem yet.'}</h2></div><div><p class="lede">{th?'เล่าว่าเกิดอะไรขึ้น อะไรที่ลองไปแล้ว และทำไมเรื่องนี้จึงสำคัญตอนนี้ ปาริศจะอ่านและพิจารณาว่าควรเริ่มตรงไหน':'Tell us what is happening, what you have tried and why it matters now. Parit will review the situation and consider a reasonable starting point.'}</p><div class="actions"><a class="btn btn-primary" href={`${p}/start`} data-track-cta="company-final">{th?'เล่าปัญหาให้ฟัง':'Start with the problem'} →</a><a class="link" href="mailto:hello@seocean.co.th">hello@seocean.co.th</a></div><p class="quiet">{th?'ไม่ต้องเลือกบริการ การติดต่อยังไม่ใช่การว่าจ้าง':'No service selection needed. Contacting us is not a commitment to buy.'}</p></div></div></section>
+<section class="experience-invitation" aria-labelledby="company-invitation-heading"><div class="experience-wrap invitation-composition"><div><h2 id="company-invitation-heading">{title?blockText(title):section.title}</h2><PortableText value={section.content.filter(block=>block!==title)}/></div><div class="invitation-actions"><a class="experience-button inverse-button" href={__cms.format("link_73768188",[p,source?__cms.format("link_47b8dec3",[encodeURIComponent(source)]):""])} data-track-cta="company-final">{th?__cms("copy_95b62051"):__cms("copy_6ed72f38")} ↗</a><a href={__cms("href_96e061fe")}>{__cms("a_d9e777cf")}</a><span class="caption">{th?__cms("copy_fbe1a22b"):__cms("copy_b4ca35d7")}</span></div></div></section>

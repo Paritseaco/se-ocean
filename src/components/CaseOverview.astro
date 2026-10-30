@@ -1,0 +1,30 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CaseOverview");
+
+import PageHeadline from './PageHeadline.astro';
+import { textLines } from '../lib/cms-content';
+interface Props { data: any; lang: 'en' | 'th'; origin?: boolean }
+const {data,lang,origin=false}=Astro.props;
+const th=lang==='th',p=th?'':'/en';
+const caseRole=origin ? (th?__cms("page_3ec5c761"):__cms("page_ce348326")) : (data.intervention || data.what_se_ocean_checked || data.method);
+const artifacts=textLines(data.artifacts_delivered).map(item=>th ? item.replace('คำแนะนำด้านโมเดลธุรกิจและ execution plan','คำแนะนำด้านโมเดลธุรกิจและแผนลงมือทำ') : item);
+const lenses=th ? [
+ [__cms("page_dc03ddc6"),__cms("page_cb069787")],
+ [__cms("page_84633b73"),__cms("page_eaca9747")],
+ [__cms("page_e4eef67b"),__cms("page_5ed832a8")]
+] : [
+ [__cms("text_76f68a75"),__cms("page_161eb798")],
+ [__cms("text_7db20897"),__cms("page_ae40abd8")],
+ [__cms("text_d9148b16"),__cms("page_744017e4")]
+];
+---
+<header class="case-workspace-head">
+ <div class="container case-overview-grid">
+  <div><a class="suite-back" href={__cms.format("link_f803034e",[p])}>← {th?__cms("copy_dfabf12a"):__cms("copy_992e6ece")}</a><p class="eyebrow">{origin ? (th?__cms("copy_dfd5a2f7"):__cms("copy_89da419c")) : (th?__cms("copy_4bb5f6dc"):__cms("copy_08f43de9"))}</p><PageHeadline>{origin ? (data.client_display_name || __cms("copy_45f0930c")) : data.title}</PageHeadline><p class="case-overview-lede">{origin ? (th?__cms("copy_ba9530f2"):__cms("copy_e5229db2")) : (data.one_line_summary || data.description || data.context)}</p><nav class="case-jump-links" aria-label={th?__cms("aria_label_c5dfc6d9"):__cms("aria_label_85fb5675")}><a href={__cms("href_c248dbcc")}>{th?__cms("copy_30e75f48"):__cms("copy_559c2980")} ↓</a><a href={__cms("href_bfcefc93")}>{th?__cms("copy_4091f5dc"):__cms("copy_230f7c08")} ↓</a><a href={__cms("href_95babe8a")}>{th?__cms("copy_d85a6c08"):__cms("copy_7abd7bbb")} ↓</a></nav></div>
+  <aside class="case-project-card"><span>{th?__cms("copy_9318e8c3"):__cms("copy_89e313e1")}</span><h2>{th?__cms("copy_e5bf25a6"):__cms("copy_83961066")}</h2><dl><div><dt>{th?__cms("copy_ee2235f1"):__cms("copy_ac40ae1e")}</dt><dd>{origin ? (th?__cms("copy_b12de1a6"):__cms("copy_873d9fb3")) : (data.problem_statement || data.context)}</dd></div>{caseRole && <div><dt>{th?__cms("copy_a70db498"):__cms("copy_14736a2e")}</dt><dd>{caseRole}</dd></div>}</dl></aside>
+ </div>
+</header>
+{origin && <section class="case-lenses"><div class="container"><h2>{th?__cms("copy_0b5766c8"):__cms("copy_90f29a03")}</h2><div class="case-lens-grid">{lenses.map(([title,body],index)=><article><span>0{index+1}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>}
+<section class="case-delivery-section" id="case-deliverables"><div class="container suite-split"><div><p class="eyebrow">{th?__cms("copy_37d045e2"):__cms("copy_108407f3")}</p><h2>{th?__cms("copy_f89bbda7"):__cms("copy_67397b29")}</h2><p>{th?__cms("copy_8cfbe550"):__cms("copy_f49eafef")}</p></div><ol class="suite-output-list">{artifacts.map((item,index)=><li><span>0{index+1}</span><p>{item}</p></li>)}{!artifacts.length && <li><p>{caseRole || (th?__cms("copy_e55a0f36"):__cms("copy_0ef6dfc8"))}</p></li>}</ol></div></section>
+<section class="case-result-section" id="case-result"><div class="container suite-split"><div><p class="eyebrow">{th?__cms("copy_81305b84"):__cms("copy_70685a76")}</p><h2>{th?__cms("copy_254c31fb"):__cms("copy_49fb456a")}</h2></div><div><p class="case-result-copy">{data.outcome_evidence || data.decision_improved || data.shared_reality_created || (th?__cms("copy_0d8f0bf6"):__cms("copy_7fc0ea2e"))}</p><p class="suite-evidence-note">{origin ? (th?__cms("copy_d2baaafa"):__cms("copy_1be31560")) : (data.proof_level || data.evidence_boundary || (th?__cms("copy_bb7ad141"):__cms("copy_665d86f7")))}</p></div></div></section>

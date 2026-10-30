@@ -1,111 +1,107 @@
 ---
+import { cmsCopy } from "../../../lib/website-content";
+const __cms = cmsCopy("pages-services-life-decision");
+
 import Base from "../../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Strategic Life Navigation",
-	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
-	url: absoluteUrl("/en/services/life-decision"),
-	inLanguage: "en",
+	serviceType: __cms("page_3bd03c4d"),
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/life-decision"),
+	inLanguage: "th",
 	description:
-		"Strategic Life Navigation — helping people facing major life decisions see patterns more clearly and move forward with confidence. Quick Read from USD 6.",
+		__cms("page_46e7a8f4"),
 	offers: {
 		"@type": "AggregateOffer",
-		priceCurrency: "USD",
+		priceCurrency: "THB",
 		lowPrice: "200",
 		highPrice: "1500",
 	},
 };
 
 const symptoms = [
-	"Circling the same thought over and over",
-	"Can't decide whether to keep going or stop",
-	"Noticing signals but unsure if you're reading them right",
-	"Know something needs to change — but can't find the first door",
-	"Exhausted from trying to understand others, with no one reflecting you back",
-	"Dealing with something too layered for most people to fully grasp",
-	"In the middle of a major transition — career, money, relationships, relocation, legal, debt, family, education, business",
-	"Need someone to reflect your real options, not just comfort you",
-	"Ready to hear what's true, even if it isn't easy",
+	__cms("page_3eb24b90"),
+	__cms("page_f5106723"),
+	__cms("page_ee4c9046"),
+	__cms("page_7cc1dd52"),
+	__cms("page_a6c5b869"),
+	__cms("page_8e0775c9"),
+	__cms("page_39ab9b76"),
+	__cms("page_472b0e5c"),
+	__cms("page_7efc48c6"),
 ];
 
 const answers = [
-	"What phase you're actually in right now",
-	"Where the real risk points are",
-	"What you should be deciding from",
-	"What patterns keep repeating in your life",
-	"Whether now is the time to move / wait / fix / launch",
-	"How to sequence your life in this period",
+	__cms("page_edb07ea7"),
+	__cms("page_5c324f88"),
+	__cms("page_6628af2f"),
+	__cms("page_3549b288"),
+	__cms("page_cd0d2b6e"),
+	__cms("page_dac73128"),
 ];
 
 const tiers = [
 	{
-		name: "Quick Read",
-		price: "USD 6",
-		duration: "Reply within 24–48 hrs",
-		detail: "Send your situation or question — receive a pattern analysis back within 24–48 hours.",
+		name: __cms("page_c0b8754e"),
+		price: __cms("page_1f7bb584"),
+		duration: __cms("page_6b6e757d"),
+		detail: __cms("page_986d1beb"),
 	},
 	{
-		name: "Life Decision Session",
-		price: "USD 30",
-		duration: "60 minutes",
-		detail: "Live 60-minute conversation. Read the situation using intuition + structural analysis.",
+		name: __cms("page_22f951e0"),
+		price: __cms("page_c4336aae"),
+		duration: __cms("page_ef855d1d"),
+		detail: __cms("page_ff1e6a38"),
 		featured: true,
 	},
 	{
-		name: "Deep Session",
-		price: "USD 45",
-		duration: "Video call + written summary",
-		detail: "In-depth video session + a written direction summary. For complex or high-stakes situations.",
+		name: __cms("page_4d925ab5"),
+		price: __cms("page_0fc4f895"),
+		duration: __cms("page_d6da5a94"),
+		detail: __cms("page_d52d0218"),
 	},
 ];
 
 const notFor = [
 	{
-		title: "People who want someone else to decide for them",
-		detail: "SE Ocean returns decision-making power to you — we don't take your agency.",
+		title: __cms("page_62500c5c"),
+		detail: __cms("page_58d9eec8"),
 	},
 	{
-		title: "People who need to vent but aren't ready to act",
-		detail: "These sessions have direction built in — if you're ready to move forward.",
+		title: __cms("page_7c529c9c"),
+		detail: __cms("page_8a47ef0d"),
 	},
 	{
-		title: "People who need psychiatric treatment",
-		detail: "That's outside SE Ocean's scope. We're honest about that boundary.",
+		title: __cms("page_77f512cb"),
+		detail: __cms("page_bfadb015"),
 	},
 ];
 ---
 
 <Base
-	lang="en"
-	title="Strategic Life Navigation — clarity for major life decisions"
-	description="Not fortune-telling — helps you see what phase you're in, where the real risks are, what patterns repeat, and when to move / wait / fix. Quick Read from USD 6."
+	lang="th"
+	title={__cms("title_fa49dc8d")}
+	description={__cms("description_a1df4d76")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Strategic Life Navigation</p>
-				<div class="phase-badges" aria-label="Reading">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("page_3bd03c4d")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_463816d0")}>
+					<span class="phase-badge phase-reading">{__cms("aria_label_463816d0")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">
-				Helping people facing major life decisions<br />
-				<em>see patterns clearly and move forward</em>
+			<h1 class="hero-h1">{__cms("h1_115271a9")}<br />
+				<em>{__cms("em_6f0d5aca")}</em>
 			</h1>
-			<p class="hero-lede">
-				Not just "what will happen" — but answers to what phase you're in,
-				where the real risk is, what patterns keep repeating,
-				and whether now is the time to move / wait / fix.
-			</p>
+			<p class="hero-lede">{__cms("p_e18dff02")}</p>
 			<div class="hero-cta-cluster">
-				<a href="/en/booking?service=life-decision-session" class="btn btn-primary btn-lg">
-					Book a session →
-				</a>
-				<a href="/en/reading" class="btn btn-secondary">See all tiers</a>
+				<a href={__cms("href_fdb3293e")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_1d4aec9e")} class="btn btn-secondary">{__cms("a_8978ab39")}</a>
 			</div>
 		</div>
 	</section>
@@ -113,8 +109,8 @@ const notFor = [
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">If any of these sound familiar</p>
-				<h2>When this service fits</h2>
+				<p class="eyebrow">{__cms("p_be62aae9")}</p>
+				<h2>{__cms("h2_e0c5369f")}</h2>
 			</div>
 			<ul class="situation-list">
 				{symptoms.map((s) => <li>{s}</li>)}
@@ -125,8 +121,8 @@ const notFor = [
 	<section class="hub-answers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">What this session answers</p>
-				<h2>Six questions you'll leave with answered</h2>
+				<p class="eyebrow">{__cms("p_f9f4f9e5")}</p>
+				<h2>{__cms("h2_62f10a79")}</h2>
 			</div>
 			<div class="answers-grid">
 				{answers.map((a, i) => (
@@ -142,8 +138,8 @@ const notFor = [
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Pick what fits</p>
-				<h2>Three depths</h2>
+				<p class="eyebrow">{__cms("p_e924ac50")}</p>
+				<h2>{__cms("h2_4c3efcc5")}</h2>
 			</div>
 			<div class="tier-grid">
 				{tiers.map((t) => (
@@ -155,10 +151,8 @@ const notFor = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href="/en/booking?service=life-decision-session" class="btn btn-primary btn-lg">
-					Book a session →
-				</a>
-				<a href="/en/reading" class="link-arrow">Full Strategic Life Navigation page →</a>
+				<a href={__cms("href_fdb3293e")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_1d4aec9e")} class="link-arrow">{__cms("a_0b0e17b5")}</a>
 			</div>
 		</div>
 	</section>
@@ -166,8 +160,8 @@ const notFor = [
 	<section class="hub-not-for section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Honest about fit</p>
-				<h2>Who this isn't for</h2>
+				<p class="eyebrow">{__cms("p_932eaa02")}</p>
+				<h2>{__cms("h2_40fcddd7")}</h2>
 			</div>
 			<div class="not-for-grid">
 				{notFor.map((item) => (
@@ -183,14 +177,14 @@ const notFor = [
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">If business is also part of it</p>
-				<h3><a href="/en/services/business-clarity">Business Clarity →</a></h3>
-				<p>When what's stuck is work, business, or decision structure.</p>
+				<p class="eyebrow">{__cms("p_aebdc655")}</p>
+				<h3><a href={__cms("href_a7d132e4")}>{__cms("a_3debc7f9")}</a></h3>
+				<p>{__cms("p_9ac44477")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">If both are tangled together</p>
-				<h3><a href="/en/services/complex-navigation">Complex Navigation →</a></h3>
-				<p>When life and business refuse to separate, or several crises stack.</p>
+				<p class="eyebrow">{__cms("p_d07fc150")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_5f0b1525")}</p>
 			</div>
 		</div>
 	</section>

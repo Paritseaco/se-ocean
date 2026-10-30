@@ -1,0 +1,31 @@
+/* Adapt to the available reading column, including CMS content in narrow layouts. */
+body.body-shell #main-content .responsive-content-table{container-type:inline-size;min-width:0;max-width:100%;margin-block:1.5rem 2rem}
+body.body-shell #main-content .content-table{display:block;width:100%;min-width:0;border:0;border-collapse:collapse;table-layout:fixed;background:transparent;color:var(--ink-1)}
+body.body-shell #main-content .content-table colgroup{display:none}
+body.body-shell #main-content .content-table thead{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.body-shell #main-content .content-table tbody{display:block}
+body.body-shell #main-content .content-table tbody tr{display:block;border:0;border-top:1px solid #9db2ac;padding:0 0 1rem;margin:0 0 1.25rem;background:transparent}
+body.body-shell #main-content .content-table tbody :is(th,td){display:block;width:100%;min-width:0;border:0;padding:1rem 0 0;margin:0;font-size:1rem;line-height:1.85;vertical-align:top;overflow-wrap:anywhere;word-break:keep-all;white-space:normal}
+body.body-shell #main-content .content-table tbody th{padding:.85rem 1rem;background:#e7eeeb;color:#12313a;font-weight:600;text-align:start}
+body.body-shell #main-content .content-table tbody th .table-cell-value{font-size:1.0625rem;line-height:1.65}
+body.body-shell #main-content .content-table .table-cell-label{display:block;margin:0 0 .35rem;color:#1e4e56;font-size:.8125rem;font-weight:600;line-height:1.65;text-align:start}
+body.body-shell #main-content .content-table .table-cell-value{min-width:0}
+body.body-shell #main-content .content-table .table-cell-value :is(p,ul,ol){margin:0;font-size:inherit;line-height:inherit}
+body.body-shell #main-content .content-table .table-cell-value p+p{margin-block-start:.65rem}
+body.body-shell #main-content .content-table .table-cell-value a{overflow-wrap:anywhere}
+@container(min-width:40rem){
+ body.body-shell #main-content .content-table{display:table;background:var(--paper-pure,#fff);border:1px solid var(--line)}
+ body.body-shell #main-content .content-table colgroup{display:table-column-group}
+ body.body-shell #main-content .content-table thead{display:table-header-group;position:static;width:auto;height:auto;margin:0;overflow:visible;clip-path:none;white-space:normal}
+ body.body-shell #main-content .content-table tbody{display:table-row-group}
+ body.body-shell #main-content .content-table :is(thead,tbody) tr{display:table-row;margin:0;padding:0;border:0}
+ body.body-shell #main-content .content-table :is(thead,tbody) :is(th,td){display:table-cell;width:auto;padding:1rem;border:1px solid var(--line);font-size:1rem;line-height:1.85;text-align:start;vertical-align:top;overflow-wrap:anywhere;white-space:normal}
+ body.body-shell #main-content .content-table thead th{background:#e7eeeb;color:#12313a;font-weight:600}
+ body.body-shell #main-content .content-table tbody th{background:transparent;color:var(--ink-1);font-weight:600}
+ body.body-shell #main-content .content-table .table-cell-label{display:none}
+ body.body-shell #main-content .content-table thead :is(p,ul,ol){margin:0;font-size:inherit;line-height:inherit}
+}
+@media print{
+ body.body-shell #main-content .responsive-content-table{break-inside:auto}
+ body.body-shell #main-content .content-table tbody tr{break-inside:avoid}
+}

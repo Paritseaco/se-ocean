@@ -1,0 +1,10 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ServiceOverview");
+
+import PageHeadline from './PageHeadline.astro';
+interface Props {lang:'en'|'th';name:string;description:string;outputs:readonly string[];entry:string;price?:string;duration?:string;priceNote?:string}
+const {lang,name,description,outputs,entry,price,duration,priceNote}=Astro.props;
+const th=lang==='th',p=th?'':'/en';
+---
+<header class="service-workspace-head"><div class="container service-overview-grid"><div><a class="suite-back" href={__cms.format("link_919d44f9",[p])}>← {th?__cms("copy_0d0fdd23"):__cms("copy_65cfb3e6")}</a><p class="eyebrow">{th?__cms("copy_bea44818"):__cms("copy_b7c4fc2d")}</p><PageHeadline>{name}</PageHeadline><p class="service-overview-lede">{description}</p><a class="btn btn-primary" href={__cms.format("link_d51d9889",[p,entry])} data-track-cta={`service-${entry}`}>{th?__cms("copy_a0dac37b"):__cms("copy_bb7aa04b")} ↗</a></div><aside class="service-output-preview"><h2>{th?__cms("copy_7f7632bd"):__cms("copy_9cd024f9")}</h2><ul>{outputs.map(output=><li>{output}</li>)}</ul>{(price||duration)&&<dl data-track-pricing>{price&&<div><dt>{th?__cms("copy_35730393"):__cms("copy_f842c3e1")}</dt><dd>{price}</dd></div>}{duration&&<div><dt>{th?__cms("copy_253ad477"):__cms("copy_fc4e8425")}</dt><dd>{duration}</dd></div>}</dl>}{priceNote&&<p class="service-price-note">{priceNote}</p>}</aside></div></header>

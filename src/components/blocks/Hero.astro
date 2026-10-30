@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-blocks-Hero");
+
 interface Props {
 	node: {
 		headline: string;
@@ -16,7 +19,7 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 
 <section class:list={["hero", { "hero-centered": centered, "hero-with-image": !!image }]}>
 	<div class="hero-content">
-		<p class="hero-kicker">Structural Examination Ocean</p>
+		<p class="hero-kicker">{__cms("p_b4e28ffa")}</p>
 		<h1 class="hero-headline">{headline}</h1>
 		{subheadline && <p class="hero-subheadline">{subheadline}</p>}
 		{(primaryCta || secondaryCta) && (
@@ -42,28 +45,28 @@ const { headline, subheadline, primaryCta, secondaryCta, image, centered } = nod
 		<div class="hero-visual" aria-hidden="true">
 			<div class="hero-panel">
 				<div class="hero-panel-row">
-					<span class="hero-panel-label">Authority</span>
-					<span class="hero-panel-value">Mapped</span>
+					<span class="hero-panel-label">{__cms("span_b80e403d")}</span>
+					<span class="hero-panel-value">{__cms("span_879a696a")}</span>
 				</div>
 				<div class="hero-panel-row">
-					<span class="hero-panel-label">Responsibility</span>
-					<span class="hero-panel-value">Aligned</span>
+					<span class="hero-panel-label">{__cms("span_c91217be")}</span>
+					<span class="hero-panel-value">{__cms("span_370c4c1e")}</span>
 				</div>
 				<div class="hero-panel-row">
-					<span class="hero-panel-label">Workflow</span>
-					<span class="hero-panel-value">Tested</span>
+					<span class="hero-panel-label">{__cms("span_2e2d5c56")}</span>
+					<span class="hero-panel-value">{__cms("span_acf9e372")}</span>
 				</div>
 				<div class="hero-panel-row">
-					<span class="hero-panel-label">Automation</span>
-					<span class="hero-panel-value">Validated</span>
+					<span class="hero-panel-label">{__cms("span_d909750b")}</span>
+					<span class="hero-panel-value">{__cms("span_eeab9cd4")}</span>
 				</div>
 			</div>
 			<div class="hero-diagram">
-				<div class="hero-node hero-node-primary">Diagnosis</div>
-				<div class="hero-node">Transformation</div>
-				<div class="hero-node">Automation</div>
-				<div class="hero-node">Performance</div>
-				<div class="hero-node hero-node-accent">Intervention</div>
+				<div class="hero-node hero-node-primary">{__cms("div_2e3074a1")}</div>
+				<div class="hero-node">{__cms("div_cf2a6337")}</div>
+				<div class="hero-node">{__cms("span_d909750b")}</div>
+				<div class="hero-node">{__cms("div_442aded8")}</div>
+				<div class="hero-node hero-node-accent">{__cms("div_0fae0571")}</div>
 			</div>
 		</div>
 	)}

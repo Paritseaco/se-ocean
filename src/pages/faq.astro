@@ -3,7 +3,7 @@ import { getEmDashCollection } from "emdash";
 import FAQPage from "../components/FAQPage.astro";
 import { byOrder, isPublicContent } from "../lib/cms-content";
 
-const lang = "en";
+const lang = "th";
 const { entries: rawFaqs, cacheHint } = await getEmDashCollection("faqs", {
 	status: "published",
 	limit: 100,

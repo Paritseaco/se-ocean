@@ -1,0 +1,7 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { editedPageHeadline } from '../lib/page-headlines';
+type Props=HTMLAttributes<'h1'>;
+const headline=editedPageHeadline(Astro.url.pathname);
+---
+<h1 {...Astro.props}>{headline ? headline : <slot/>}</h1>

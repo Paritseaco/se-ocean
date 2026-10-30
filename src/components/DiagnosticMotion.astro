@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-DiagnosticMotion");
+
 /**
  * DiagnosticMotion — inline section motif.
  *
@@ -14,11 +17,9 @@
 
 	<!-- Top row: readout / status -->
 	<div class="dx-head">
-		<span class="dx-mono">Diagnostic · Live</span>
+		<span class="dx-mono">{__cms("span_93a96c01")}</span>
 		<span class="dx-status">
-			<span class="dx-dot"></span>
-			Scanning · 7 systems
-		</span>
+			<span class="dx-dot"></span>{__cms("span_9de5dfbe")}</span>
 	</div>
 
 	<!-- Ambient wave layer — 2 waves, slow indigo drift -->
@@ -57,11 +58,11 @@
 
 	<!-- Bottom row: minimal structural read -->
 	<div class="dx-foot">
-		<span class="dx-mono">Goal</span>
+		<span class="dx-mono">{__cms("span_cdbf6975")}</span>
 		<span class="dx-arrow">→</span>
-		<span class="dx-mono">Flow</span>
+		<span class="dx-mono">{__cms("span_f1273dc7")}</span>
 		<span class="dx-arrow">→</span>
-		<span class="dx-mono">Outcome</span>
+		<span class="dx-mono">{__cms("span_4e80abb5")}</span>
 	</div>
 </div>
 

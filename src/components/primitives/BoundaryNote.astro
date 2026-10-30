@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-primitives-BoundaryNote");
+
 interface Props {
 	title?: string;
 	body?: string;
@@ -11,7 +14,7 @@ interface Props {
 const { title, body, items = [], tone = "boundary", titleAttrs, bodyAttrs } = Astro.props;
 ---
 
-<aside class:list={["boundary-note", `is-${tone}`]} aria-label={title ?? "Boundary note"}>
+<aside class:list={["boundary-note", `is-${tone}`]} aria-label={title ?? __cms("aria_label_a1fa831f")}>
 	{title && <h3 {...titleAttrs}>{title}</h3>}
 	{body && <p {...bodyAttrs}>{body}</p>}
 	{items.length > 0 && (

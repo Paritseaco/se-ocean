@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-blocks-FAQ");
+
 interface Props {
 	node: {
 		_key?: string;
@@ -18,7 +21,7 @@ const { _key, headline, items } = node;
 	<div class="container">
 		{headline && (
 			<header class="faq-header">
-				<p class="faq-kicker">Questions</p>
+				<p class="faq-kicker">{__cms("p_9a72221a")}</p>
 				<h2 class="faq-headline">{headline}</h2>
 			</header>
 		)}

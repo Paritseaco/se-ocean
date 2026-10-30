@@ -1,0 +1,37 @@
+---
+import type {MenuItem} from 'emdash';
+import {resolveWebsiteAsset,cmsData,type WebsiteLibrary} from '../lib/website-content';
+import {languageFromPath} from '../lib/locale-paths';
+interface Props {items:MenuItem[];pathname:string;variant:'primary'|'footer';}
+const {items,pathname,variant}=Astro.props;
+const labels=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default')[languageFromPath(pathname)].labels;
+const isProfile=(url:string)=>/company-profile-(th|en)\.pdf$/.test(url);
+const label=(item:MenuItem)=>isProfile(item.url)?`${labels.download} · ${item.label}`:item.label;
+const active=(url:string)=>url.startsWith('/')&&(pathname===url||pathname.startsWith(url+'/'));
+---
+{items.map(item=>variant==='primary'&&item.children.length>0?(
+ <details class="nav-submenu">
+  <summary class:list={['nav-link',{'is-active':active(item.url)}]}>{item.label}<span aria-hidden="true">⌄</span></summary>
+  <div class="nav-submenu-panel">
+   <a href={resolveWebsiteAsset(item.url)} class="nav-link" target={item.target} rel={item.target==='_blank'?'noopener noreferrer':undefined} title={item.titleAttr} download={isProfile(item.url)||undefined}>{label(item)}</a>
+   <Astro.self items={item.children} pathname={pathname} variant={variant} />
+  </div>
+ </details>
+):(
+ <>
+  <a href={resolveWebsiteAsset(item.url)} class:list={[variant==='primary'?'nav-link':undefined,item.cssClasses,{'is-active':variant==='primary'&&active(item.url)}]} aria-current={active(item.url)?'page':undefined} target={item.target} rel={item.target==='_blank'?'noopener noreferrer':undefined} title={item.titleAttr} download={isProfile(item.url)||undefined}>{label(item)}</a>
+  {item.children.length>0&&<div class="footer-submenu"><Astro.self items={item.children} pathname={pathname} variant={variant}/></div>}
+ </>
+))}
+<style is:global>
+ .nav-submenu{position:relative}
+ .nav-submenu>summary{display:flex;align-items:center;gap:.5rem;cursor:pointer;list-style:none;min-height:44px}
+ .nav-submenu>summary::-webkit-details-marker{display:none}
+ .nav-submenu[open]>summary>span{transform:rotate(180deg)}
+ .nav-submenu-panel{position:absolute;top:100%;left:0;z-index:40;min-width:16rem;max-width:min(24rem,calc(100vw - 2rem));padding:.6rem;background:var(--paper,#f4f0e7);border:1px solid var(--line,#ccd2cf);box-shadow:0 .5rem 1.5rem #12313a14}
+ .nav-submenu-panel .nav-link{display:block;white-space:normal;min-height:44px;padding:.65rem .75rem}
+ .footer-submenu{padding-inline-start:1rem;border-inline-start:1px solid var(--line,#ccd2cf)}
+ .footer-group h2>a{font:inherit!important;margin:0!important;color:inherit!important}
+ @media(max-width:1050px){.nav-submenu-panel{position:static;min-width:0;max-width:none;box-shadow:none;margin-block:.25rem .75rem}.nav-submenu{width:100%}.nav-submenu>summary{justify-content:space-between}}
+ @media(prefers-reduced-motion:reduce){.nav-submenu *{transition:none!important}}
+</style>

@@ -1,74 +1,71 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-services-complex-navigation");
+
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Complex Navigation",
+	serviceType: __cms("page_e6df107e"),
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
 	url: absoluteUrl("/services/complex-navigation"),
 	inLanguage: "th",
 	description:
-		"นำทางสถานการณ์ซับซ้อน วิกฤต หรือจุดที่ชีวิตกับธุรกิจแยกจากกันไม่ออก",
+		__cms("page_43aa13f1"),
 };
 
 const situations = [
-	"ชีวิตส่วนตัวและธุรกิจกำลังเปลี่ยนพร้อมกัน และทั้งสองดึงพลังไปคนละทาง",
-	"ติดอยู่ในระบบซับซ้อน หลายฝ่าย เอกสาร คดี หนี้ — ไม่รู้จะเริ่มเรียงลำดับยังไง",
-	"องค์กรอยู่ในจุดวิกฤต ระบบไม่เสถียร decision ถูก block",
-	"ต้องการมุมมองที่ไม่ใช่ที่ปรึกษาธุรกิจล้วน ๆ ไม่ใช่นักจิตวิทยาล้วน ๆ",
+	__cms("page_838e4c9d"),
+	__cms("page_ff438870"),
+	__cms("page_58ace037"),
+	__cms("page_f860745f"),
 ];
 
 const tiers = [
 	{
-		name: "Hybrid Intake Session",
-		price: "฿4,900",
-		duration: "90 นาที",
-		detail: "เริ่มต้นเมื่อชีวิตและธุรกิจแยกกันไม่ออก — มองทั้งสองมิติพร้อมกัน",
+		name: __cms("page_471569a7"),
+		price: __cms("page_7368f461"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_628e3541"),
 		featured: true,
 		link: "/hybrid-coaching",
-		linkLabel: "ดู Hybrid Coaching →",
+		linkLabel: __cms("page_84fb7317"),
 	},
 	{
-		name: "Crisis Navigation: Crisis Intake",
-		price: "฿6,900",
-		duration: "90 นาที",
-		detail: "Engagement entry — ตั้งหลักก่อน แล้วค่อยหาทางออกในวิกฤตเร่งด่วน",
+		name: __cms("page_a0128ab0"),
+		price: __cms("page_42f8b29d"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_9176f278"),
 		link: "/services/crisis-navigation",
-		linkLabel: "ดู Crisis Navigation →",
+		linkLabel: __cms("page_d5733ecf"),
 	},
 	{
-		name: "Systems Diagnosis: Diagnostic Session",
-		price: "฿5,900",
-		duration: "90 นาที",
-		detail: "Engagement entry — อ่าน root cause ของ authority, workflow และ decision logic",
+		name: __cms("page_de9062bc"),
+		price: __cms("page_585f7440"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_51325b38"),
 		link: "/services/systems-diagnosis",
-		linkLabel: "ดู Systems Diagnosis →",
+		linkLabel: __cms("page_ea812222"),
 	},
 ];
 ---
 
 <Base
 	lang="th"
-	title="Complex Navigation — นำทางสถานการณ์ซับซ้อนหรือวิกฤต"
-	description="สำหรับเคสที่ชีวิตและธุรกิจแยกกันไม่ออก หรือติดในระบบซับซ้อนหลายชั้น — Hybrid Intake ฿4,900"
+	title={__cms("title_cadee483")}
+	description={__cms("description_25d5f620")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
-			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Complex Navigation</p>
-			<h1 class="hero-h1">เรื่องที่<em>ไม่ง่าย</em><br />และไม่มีคำตอบสำเร็จรูป</h1>
-			<p class="hero-lede">
-				บริการรอบนี้สำหรับเคสที่ต้องการมุมมองหลายชั้น — มองทั้งคน ระบบ ความสัมพันธ์ และโครงสร้างพร้อมกัน
-				ไม่ใช่ที่ปรึกษาธุรกิจล้วน ไม่ใช่ therapy ไม่ใช่ legal — เป็นการช่วยจัดเรียง
-				ลำดับการตัดสินใจในสถานการณ์ที่ไม่มีใครเคยทำให้คุณดู
-			</p>
+			<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("page_e6df107e")}</p>
+			<h1 class="hero-h1">{__cms("h1_eb4d8a64")}<em>{__cms("em_6610b26c")}</em><br />{__cms("h1_129f8380")}</h1>
+			<p class="hero-lede">{__cms("p_240d12f8")}</p>
 			<div class="hero-cta-cluster">
-				<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-					จอง Session →
-				</a>
-				<a href="/hybrid-coaching" class="btn btn-secondary">อ่านวิธีทำงาน</a>
+				<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_f757ecd1")} class="btn btn-secondary">{__cms("a_ec82e993")}</a>
 			</div>
 		</div>
 	</section>
@@ -76,8 +73,8 @@ const tiers = [
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">เหมาะกับสถานการณ์แบบนี้</p>
-				<h2>ถ้าคุณกำลังเจอเรื่องเหล่านี้</h2>
+				<p class="eyebrow">{__cms("p_14c8b784")}</p>
+				<h2>{__cms("h2_3d0a2368")}</h2>
 			</div>
 			<ul class="situation-list">
 				{situations.map((s) => <li>{s}</li>)}
@@ -88,8 +85,8 @@ const tiers = [
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">3 แบบของงาน</p>
-				<h2>เริ่มที่ Intake แล้วค่อยตัดสินใจว่าไปต่อแบบไหน</h2>
+				<p class="eyebrow">{__cms("p_6cad0c4c")}</p>
+				<h2>{__cms("h2_80fb93f7")}</h2>
 			</div>
 			<div class="tier-grid">
 				{tiers.map((t) => (
@@ -102,9 +99,7 @@ const tiers = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-					จอง Intake →
-				</a>
+				<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_8d5720e9")}</a>
 			</div>
 		</div>
 	</section>
@@ -112,12 +107,12 @@ const tiers = [
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">ถ้าเป็นเรื่องส่วนตัวอย่างเดียว</p>
-				<h3><a href="/services/life-decision">Life Decisions →</a></h3>
+				<p class="eyebrow">{__cms("p_deddbae0")}</p>
+				<h3><a href={__cms("href_8f4cf98e")}>{__cms("a_2bb37800")}</a></h3>
 			</div>
 			<div>
-				<p class="eyebrow">ถ้าเป็นเรื่องธุรกิจอย่างเดียว</p>
-				<h3><a href="/services/business-clarity">Business Clarity →</a></h3>
+				<p class="eyebrow">{__cms("p_4c78f1dd")}</p>
+				<h3><a href={__cms("href_a7d132e4")}>{__cms("a_3debc7f9")}</a></h3>
 			</div>
 		</div>
 	</section>

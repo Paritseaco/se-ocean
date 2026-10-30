@@ -28,11 +28,11 @@
 	--ink-5: #d9dcd8;
 	--ink-cool-1: var(--ocean-950);
 
-	/* Warm editorial surfaces. Pure white is reserved for controls and plates. */
+	/* Soft paper and pale green surfaces. White is reserved for controls. */
 	--paper: #f4f0e7;
 	--paper-2: #e8e4da;
 	--paper-3: #d9d7ce;
-	--paper-pure: #fcfaf5;
+	--paper-pure: #ffffff;
 	--paper-dark: var(--ocean-950);
 	--paper-dark-raised: var(--ocean-900);
 
@@ -83,9 +83,9 @@
 	--indigo-soft: var(--ocean-100);
 
 	/* Mineral hairlines. */
-	--line: #cbc9bf;
+	--line: #d4dbd5;
 	--line-soft: #dfddd4;
-	--line-strong: #b5b6ae;
+	--line-strong: #b7c5bd;
 	--line-on-dark: rgba(255, 255, 255, 0.12);
 	/* Back-compat: legacy cool line for any v1 component still using it */
 	--line-cool: #e3e8f0;
@@ -103,7 +103,7 @@
 
 	/* ── Typography ──────────────────────────────────────── */
 	--font-en: "Manrope", system-ui, -apple-system, sans-serif;
-	--font-th: "Anuphan", system-ui, -apple-system, sans-serif;
+	--font-th: "Sarabun", system-ui, -apple-system, sans-serif;
 	--font-serif: "Newsreader", Georgia, serif;
 	--font-serif-th: "Noto Serif Thai", "Th Sarabun New", serif;
 	--font-serif-display: var(--font-serif);
@@ -132,7 +132,7 @@
 	/* ── Layout ──────────────────────────────────────────── */
 	--max-prose: 42rem;
 	--max-site: 78rem;
-	--header-height: 70px;
+	--header-height: 64px;
 
 	/* ── Shadows (CI dramatic hover lift) ────────────────── */
 	--shadow-card: 0 4px 12px rgba(15, 35, 64, 0.06),

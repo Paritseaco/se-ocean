@@ -1,10 +1,13 @@
 ---
-interface Props { lang?: 'en'|'th' }
-const { lang='en' }=Astro.props;
-const th=lang==='th', p=th?'/th':'';
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyProof");
+
+interface Props { lang?: 'en'|'th'; hideCase?: boolean }
+const { lang='en', hideCase=false }=Astro.props;
+const th=lang==='th',p=th?'':'/en';
 ---
-<div class="proof-list">
- <article><span class="kicker">{th?'กรณีจริง · บันทึกจากผู้ก่อตั้ง':'Applied case · Founder account'}</span><h3>Farm Fun Village Organic</h3><p>{th?'เมื่อต้นทุนซื้อวัตถุดิบแทบไม่เหลือกำไร การสร้างเหตุผลให้ลูกค้าเลือกต้องเริ่มจากสิ่งที่ตรวจสอบได้ ไม่ใช่ภาพลักษณ์อย่างเดียว':'When input costs left little room for margin, a reason to choose the product had to be supported by checks the business could actually perform.'}</p><a class="link" href={`${p}/case-studies/trust-under-constraints`}>{th?'อ่านเหตุผลและขอบเขตของผลลัพธ์':'Read the reasoning and its limits'} ↗</a></article>
- <article><span class="kicker">{th?'วิธีคิดที่เผยแพร่ · Paritsea':'Public thinking · Paritsea'}</span><h3>{th?'ทีมไม่รับผิดชอบ หรือไม่มีอำนาจตัดสินใจ?':'When “lack of ownership” may be an authority problem'}</h3><p>{th?'ตัวอย่างการตรวจคำอธิบายเรื่องพฤติกรรม ย้อนกลับไปดูเงื่อนไขที่ทำให้คนเลือกส่งเรื่องขึ้นไป':'An example of testing a claim about behaviour against the conditions in which people are expected to decide. An explanatory article, not a client result.'}</p><a class="link" href="https://paritsea.co/journal/when-employees-lack-ownership">{th?'อ่านบทความต้นฉบับภาษาอังกฤษ':'Read the original article'} ↗</a></article>
- <article><span class="kicker">{th?'แนวคิดอ้างอิง · Paritsea':'Reference work · Paritsea'}</span><h3>{th?'ความรับผิดชอบที่ตรวจสอบโครงสร้างได้':'Make authority and responsibility inspectable'}</h3><p>{th?'ศึกษาแนวคิดเรื่องความสอดคล้องของโครงสร้าง พร้อมฉบับอ้างอิงและข้อจำกัด ไม่ใช่ใบรับรองหรือหลักฐานว่าทุกองค์กรจะได้ผลเหมือนกัน':'A versioned framework for examining structural coherence, with declared limits. A lens for inquiry, not certification or proof of business outcomes.'}</p><a class="link" href="https://paritsea.co/system/frameworks/paritsea-framework">{th?'ศึกษา Framework ภาษาอังกฤษ':'Examine the framework'} ↗</a></article>
+<div class="proof-catalog">
+ {!hideCase && <article class="proof-case"><div><span class="kicker">{th ? __cms("copy_e85de9cf") : __cms("copy_9db05b01")}</span><h3>{__cms("h3_45f0930c")}</h3><p>{th ? __cms("copy_42869849") : __cms("copy_5c20d26c")}</p></div><a class="link" href={__cms.format("link_4512b9c8",[p])}>{th ? __cms("copy_a7922dff") : __cms("copy_73d97152")} →</a></article>}
+ <article class="proof-essay"><span class="kicker">{th ? __cms("copy_5659097a") : __cms("copy_ef62e341")}</span><h3>{th ? __cms("copy_a1e52351") : __cms("copy_543bfe31")}</h3><p>{th ? __cms("copy_ef7c934d") : __cms("copy_31aab5c6")}</p><a class="link" href={__cms.format("link_2fb1513a",[th?'/th':''])}>{th ? __cms("copy_f5ac606e") : __cms("copy_4fe390f1")} ↗</a></article>
+ <article class="proof-essay"><span class="kicker">{th ? __cms("copy_dfc05b04") : __cms("copy_a8049ffa")}</span><h3>{th ? __cms("copy_26aba0c2") : __cms("copy_702b0d56")}</h3><p>{th ? __cms("copy_9177bb9d") : __cms("copy_801646b6")}</p><a class="link" href={__cms.format("link_69afc9d2",[th?'/th':''])}>{th ? __cms("copy_f5ac606e") : __cms("copy_4fe390f1")} ↗</a></article>
 </div>

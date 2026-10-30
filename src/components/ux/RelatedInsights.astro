@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-RelatedInsights");
+
 import { RelatedLinks } from "../primitives";
 
 interface Item {
@@ -13,7 +16,7 @@ interface Props {
 	items?: Item[];
 }
 
-const { title = "Related insights", items = [] } = Astro.props;
+const { title = __cms("page_4ae836b3"), items = [] } = Astro.props;
 ---
 
 <RelatedLinks title={title} items={items} emptyLabel="No related insights have been selected yet." />

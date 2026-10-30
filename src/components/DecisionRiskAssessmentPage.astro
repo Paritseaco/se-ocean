@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-DecisionRiskAssessmentPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { countryOptions } from "../data/countries";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
@@ -9,63 +13,63 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
+const prefix = isThai ? '' : '/en';
 const countries = countryOptions(lang);
 const managed = await getManagedPageCopy("/decision-risk-self-assessment", lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
 	const copy = isThai
 	? {
-		title: "Decision Risk Self-Assessment",
-		description: "แบบประเมิน 10 ข้อเพื่อดูว่าการตัดสินใจครั้งถัดไปอาจอิงภาพที่ยังไม่ครบตรงไหน ก่อนเปลี่ยนคน ระบบ AI workflow หรือโครงสร้าง",
-		eyebrow: "Decision Risk Self-Assessment",
-		heroTitle: "ก่อนลงเงินกับการเปลี่ยนแปลงครั้งถัดไป ตรวจว่าภาพของปัญหาครบพอหรือยัง",
-		heroBody: "ตอบ 10 ข้อเพื่อดู Risk Pattern เบื้องต้น แบบประเมินนี้ไม่ใช่การวินิจฉัยเต็มรูปแบบ แต่ช่วยให้เห็นว่าความเสี่ยงตอนนี้อาจอยู่ที่คน workflow ระบบ AI โครงสร้าง หรือการตัดสินใจของผู้นำ",
-		questionTitle: "ตอบตามสิ่งที่เกิดขึ้นจริงใน 30-90 วันที่ผ่านมา",
-		scaleLow: "ไม่ใช่ / ไม่ค่อยเกิด",
-		scaleMid: "เกิดบางส่วน",
-		scaleHigh: "เกิดชัด",
-		calculate: "ดู Risk Pattern",
-		incomplete: "กรุณาตอบให้ครบทุกข้อก่อนดูผล",
-		resultEyebrow: "Risk Pattern",
-		leadTitle: "อยากเริ่มจากปัญหานี้หนึ่งเรื่องหรือไม่",
-		leadBody: "ส่งผลลัพธ์พร้อมบริบทสั้น ๆ ได้ เราจะประเมินว่าควรหยุด เริ่มจาก Problem First Read ตรวจระบบ หรือส่งต่อทางอื่น",
-		name: "ชื่อ",
-		email: "อีเมล",
-		country: "ประเทศ",
-		selectCountry: "เลือกประเทศ",
-		context: "บริบทเพิ่มเติม",
-		contextPlaceholder: "เช่น กำลังจะรับคนใหม่ ซื้อระบบ เริ่ม AI หรือปรับโครงสร้าง เพราะอะไร",
-		submit: "ส่งผลลัพธ์ให้ SE Ocean review",
-		submitError: "ส่งข้อมูลไม่สำเร็จ กรุณาลองอีกครั้ง",
-		submitSuccess: "ส่งผลลัพธ์แล้ว Ref:",
-		nextCta: "ผลลัพธ์เป็นเพียง pattern เบื้องต้น อ่าน checklist ที่เกี่ยวข้องก่อนตัดสินใจว่าจะเล่าบริบทหรือไม่",
+		title: __cms("page_513b2278"),
+		description: __cms("page_e2529e9a"),
+		eyebrow: __cms("page_513b2278"),
+		heroTitle: __cms("page_017671d9"),
+		heroBody: __cms("page_b169960e"),
+		questionTitle: __cms("page_fb734ab7"),
+		scaleLow: __cms("page_fb20d59b"),
+		scaleMid: __cms("page_42e74604"),
+		scaleHigh: __cms("page_ba22d864"),
+		calculate: __cms("page_b10110df"),
+		incomplete: __cms("page_d1baad36"),
+		resultEyebrow: __cms("page_27d7424d"),
+		leadTitle: __cms("page_0b7693de"),
+		leadBody: __cms("page_1927dc97"),
+		name: __cms("page_9b449e21"),
+		email: __cms("page_a486f0ed"),
+		country: __cms("page_c056f50a"),
+		selectCountry: __cms("page_b780e30e"),
+		context: __cms("page_4ca14129"),
+		contextPlaceholder: __cms("page_eca62fe5"),
+		submit: __cms("page_9f62a829"),
+		submitError: __cms("page_3eb6ed21"),
+		submitSuccess: __cms("page_d2991279"),
+		nextCta: __cms("page_fec98818"),
 	}
 	: {
-		title: "Decision Risk Self-Assessment",
-		description: "A 10-question assessment to identify where the next decision may be at risk before changing people, systems, AI, workflow, or structure.",
-		eyebrow: "Decision Risk Self-Assessment",
-		heroTitle: "Before committing to the next change, test whether you are solving the right problem.",
-		heroBody: "Answer 10 questions to see an initial Risk Pattern. This is not a full diagnosis. It helps reveal whether the risk is likely sitting in people assumptions, workflow, systems or AI, structure, or leadership decision logic.",
-		questionTitle: "Answer from what actually happened in the last 30-90 days",
-		scaleLow: "No / rarely",
-		scaleMid: "Partly true",
-		scaleHigh: "Clearly true",
-		calculate: "Show Risk Pattern",
-		incomplete: "Please answer every question before viewing the result.",
-		resultEyebrow: "Risk Pattern",
-		leadTitle: "Want to start with this one problem?",
-		leadBody: "Send the result with brief context. We will assess whether the responsible next step is to stop, begin with a Problem First Read, investigate the system, or refer elsewhere.",
-		name: "Name",
-		email: "Email",
-		country: "Country",
-		selectCountry: "Select country",
-		context: "Additional context",
-		contextPlaceholder: "For example, whether you are about to hire, buy software, start AI, or restructure, and why.",
-		submit: "Send result for SE Ocean review",
-		submitError: "Submission failed. Please try again.",
-		submitSuccess: "Result submitted. Ref:",
-		nextCta: "This is an initial pattern, not a diagnosis. Read the related checklist before deciding whether to share context.",
+		title: __cms("page_513b2278"),
+		description: __cms("page_fef34cdf"),
+		eyebrow: __cms("page_513b2278"),
+		heroTitle: __cms("page_2ea0525b"),
+		heroBody: __cms("page_9ed6660f"),
+		questionTitle: __cms("page_1b156a6e"),
+		scaleLow: __cms("text_715cf629"),
+		scaleMid: __cms("page_a15f1d4e"),
+		scaleHigh: __cms("page_3f3bb4df"),
+		calculate: __cms("page_3dd3568e"),
+		incomplete: __cms("page_1a2e2c5e"),
+		resultEyebrow: __cms("page_27d7424d"),
+		leadTitle: __cms("page_26037406"),
+		leadBody: __cms("page_cc1d9400"),
+		name: __cms("text_dcd1d522"),
+		email: __cms("text_969ccbd3"),
+		country: __cms("text_701d021d"),
+		selectCountry: __cms("page_c28f2f09"),
+		context: __cms("page_a748cb74"),
+		contextPlaceholder: __cms("page_0de4f7bb"),
+		submit: __cms("page_4179b86e"),
+		submitError: __cms("page_9ad64735"),
+		submitSuccess: __cms("page_54891fff"),
+		nextCta: __cms("page_668a5271"),
 		};
 	const resolvedCopy = {
 		...copy,
@@ -78,83 +82,83 @@ const managedHero = blockByKey(managed.entry, "hero");
 
 const questions = isThai
 	? [
-		["people", "ปัญหาถูกอธิบายว่าเป็นเรื่องความสามารถ ความรับผิดชอบ หรือหัวหน้าทีม"],
-		["people", "องค์กรกำลังคิดจะเปลี่ยนคน รับคนใหม่ หรือเพิ่มคน โดยยังไม่แน่ใจว่าระบบงานรองรับหรือไม่"],
-		["workflow", "ทีมประชุม ทำรายงาน หรือส่งงานมากขึ้น แต่ความคืบหน้าไม่ได้ดีขึ้นตาม"],
-		["workflow", "งานติดตรง handoff, exception, owner หรือข้อมูลที่ไม่ชัด มากกว่าติดที่ effort ของคน"],
-		["systems", "องค์กรกำลังคิดจะซื้อระบบ เริ่ม automation หรือใช้ AI เพื่อแก้ปัญหาที่นิยามยังไม่ชัด"],
-		["systems", "มีเครื่องมือหรือ dashboard แล้ว แต่คนยังทำงานแบบเดิมหรือไม่ใช้ข้อมูลตัดสินใจจริง"],
-		["structure", "กำลังคิดจะปรับโครงสร้าง บทบาท หรือเส้นรายงาน เพราะปัญหาเดิมกลับมา"],
-		["structure", "ความรับผิดชอบถูกกระจายแล้ว แต่อำนาจตัดสินใจหรือ escalation ยังกลับไปที่คนเดิม"],
-		["leadership", "การตัดสินใจสำคัญจำนวนมากยังต้องกลับมาที่ founder, CEO หรือผู้นำไม่กี่คน"],
-		["leadership", "ทุกคนอยากเดินหน้า แต่ไม่มีใครมั่นใจพอที่จะบอกว่าปัญหาจริงอยู่ตรงไหน"],
+		["people", __cms("page_d929591c")],
+		["people", __cms("page_34a7f114")],
+		["workflow", __cms("page_cb185d55")],
+		["workflow", __cms("page_6d7282f4")],
+		["systems", __cms("page_8f297597")],
+		["systems", __cms("page_c3595c6e")],
+		["structure", __cms("page_eb9856fc")],
+		["structure", __cms("page_63e69f19")],
+		["leadership", __cms("page_ec50dd1e")],
+		["leadership", __cms("page_a7bb8a4a")],
 	]
 	: [
-		["people", "The problem is being described as weak people, poor ownership, or an underperforming team lead."],
-		["people", "The organization is considering replacement, hiring, or adding headcount before knowing whether the work system can support them."],
-		["workflow", "The team is adding meetings, reports, or handoffs, but progress is not improving."],
-		["workflow", "Work gets stuck around handoffs, exceptions, ownership, or unclear information more than effort."],
-		["systems", "The organization is considering software, automation, or AI before the problem is clearly defined."],
-		["systems", "Tools or dashboards already exist, but people still work around them or do not use them for real decisions."],
-		["structure", "Restructuring, role changes, or reporting-line changes are being considered because the same problems returned."],
-		["structure", "Responsibility has been distributed, but decision rights or escalation still return to the same people."],
-		["leadership", "Important decisions still return to the founder, CEO, or a small leadership group."],
-		["leadership", "Everyone wants to move forward, but no one is confident enough to name where the real problem sits."],
+		["people", __cms("page_0eb183f6")],
+		["people", __cms("page_88402730")],
+		["workflow", __cms("page_7916c925")],
+		["workflow", __cms("page_b7b1ff05")],
+		["systems", __cms("page_124cdc0a")],
+		["systems", __cms("page_6ba2c23e")],
+		["structure", __cms("page_26ebc970")],
+		["structure", __cms("page_1c8fc561")],
+		["leadership", __cms("page_ed4074f1")],
+		["leadership", __cms("page_484dbce0")],
 	];
 
 const results = isThai
 	? {
 		people: {
-			title: "Role and Authority Misread Risk",
-			body: "องค์กรอาจกำลังอธิบายปัญหาเป็นเรื่องคนก่อนเห็นระบบงานครบ ทั้งที่ข้อจำกัดจริงอาจอยู่ที่อำนาจ การส่งต่องาน หรือความชัดเจนของบทบาท",
-			next: "ก่อนเปลี่ยนคนอีกครั้ง ควรตรวจว่าคนกำลังแบกรับระบบที่ออกแบบให้ทำงานดีได้ยากหรือไม่",
+			title: __cms("page_449e333d"),
+			body: __cms("page_984d9821"),
+			next: __cms("page_65699852"),
 		},
 		workflow: {
-			title: "Workflow and Handoff Risk",
-			body: "กิจกรรมเพิ่มขึ้น แต่การตัดสินใจและความคืบหน้าไม่ชัดขึ้น ความเสี่ยงอาจอยู่ที่การไหลของงาน ข้อมูล owner หรือ exception",
-			next: "ควรดู workflow ตามที่เกิดขึ้นจริง ไม่ใช่เฉพาะ process ที่เขียนไว้",
+			title: __cms("page_7754a998"),
+			body: __cms("page_f740dba4"),
+			next: __cms("page_c92fafba"),
 		},
 		systems: {
-			title: "Tool or AI Substitution Risk",
-			body: "องค์กรอาจกำลังใช้เครื่องมือ ระบบ หรือ AI เพื่อแก้ปัญหาที่ยังนิยามไม่ชัด ซึ่งเสี่ยงฝังความสับสนเดิมให้แก้ยากขึ้น",
-			next: "ก่อนซื้อหรือ automate ควรตรวจว่ากระบวนการ อำนาจตรวจทาน และ accountability พร้อมหรือยัง",
+			title: __cms("page_2bd8e9b1"),
+			body: __cms("page_b6534e09"),
+			next: __cms("page_c84be4cf"),
 		},
 		structure: {
-			title: "Reorganization Misread Risk",
-			body: "การเปลี่ยนโครงสร้างอาจไม่แก้ปัญหา หากตรรกะการตัดสินใจ อำนาจ และ escalation ยังเหมือนเดิม",
-			next: "ควรแยกให้ออกว่าปัญหาอยู่ที่โครงสร้างจริง หรืออยู่ที่สิทธิ์ตัดสินใจที่ไม่ชัด",
+			title: __cms("page_4e9f9ced"),
+			body: __cms("page_1b3d9e77"),
+			next: __cms("page_f7db2db9"),
 		},
 		leadership: {
-			title: "Decision Bottleneck Risk",
-			body: "ความซับซ้อนอาจไหลกลับไปที่ผู้นำ เพราะองค์กรยังไม่มีระบบตัดสินใจที่คนอื่นถือได้อย่างปลอดภัย",
-			next: "ควรตรวจว่าเป็นปัญหาความเด็ดขาดของผู้นำ หรือเป็นปัญหา decision architecture ขององค์กร",
+			title: __cms("page_d7d437ad"),
+			body: __cms("page_4d4d556e"),
+			next: __cms("page_8a21521f"),
 		},
 	}
 	: {
 		people: {
-			title: "Role and Authority Misread Risk",
-			body: "The organization may be naming the problem as people too quickly, while the real constraint may sit in work design, authority, or role clarity.",
-			next: "Before replacing people again, test whether capable people are absorbing a system that makes good work difficult.",
+			title: __cms("page_449e333d"),
+			body: __cms("page_edbf5a82"),
+			next: __cms("page_222537a1"),
 		},
 		workflow: {
-			title: "Workflow and Handoff Risk",
-			body: "Activity is increasing, but decisions and progress are not becoming clearer. The risk may sit in work flow, information, owners, or exceptions.",
-			next: "Read the workflow as it actually happens, not only as the process is documented.",
+			title: __cms("page_7754a998"),
+			body: __cms("page_ca06c06d"),
+			next: __cms("page_82854b87"),
 		},
 		systems: {
-			title: "Tool or AI Substitution Risk",
-			body: "The organization may be using software, systems, or AI to solve a problem that has not yet been defined clearly, hard-coding confusion.",
-			next: "Before buying or automating, test whether the workflow, review authority, and accountability are ready.",
+			title: __cms("page_2bd8e9b1"),
+			body: __cms("page_e1419a71"),
+			next: __cms("page_35c77715"),
 		},
 		structure: {
-			title: "Reorganization Misread Risk",
-			body: "A new structure may not solve the problem if decision logic, authority, and escalation remain unchanged.",
-			next: "Separate whether the issue is truly structure, or unclear decision rights inside the current structure.",
+			title: __cms("page_4e9f9ced"),
+			body: __cms("page_8d418dca"),
+			next: __cms("page_e396c90a"),
 		},
 		leadership: {
-			title: "Decision Bottleneck Risk",
-			body: "Complexity may keep returning to leadership because the organization lacks a decision system others can safely hold.",
-			next: "Test whether the issue is personal decisiveness or the organization’s decision architecture.",
+			title: __cms("page_d7d437ad"),
+			body: __cms("page_acba7603"),
+			next: __cms("page_9640a2e0"),
 		},
 	};
 
@@ -166,12 +170,12 @@ const resultPayload = { results, copy: resolvedCopy };
 		<div class="container assessment-hero__grid">
 			<div>
 				<p class="eyebrow">{resolvedCopy.eyebrow}</p>
-				<h1>{resolvedCopy.heroTitle}</h1>
+				<PageHeadline>{resolvedCopy.heroTitle}</PageHeadline>
 				<p>{resolvedCopy.heroBody}</p>
 			</div>
 			<aside>
-				<strong>{isThai ? "ใช้เวลาประมาณ 3-5 นาที" : "Takes about 3-5 minutes"}</strong>
-				<p>{isThai ? "ผลลัพธ์เป็น pattern เบื้องต้น ไม่ใช่คำวินิจฉัยหรือ proposal" : "The result is an initial pattern, not a diagnosis or proposal."}</p>
+				<strong>{isThai ? __cms("copy_63fc3e9c") : __cms("copy_e6f44e3b")}</strong>
+				<p>{isThai ? __cms("copy_278142ee") : __cms("copy_7b925d6b")}</p>
 			</aside>
 		</div>
 	</section>
@@ -199,18 +203,18 @@ const resultPayload = { results, copy: resolvedCopy };
 			<aside class="result-panel" aria-live="polite">
 				<div id="assessment-empty">
 					<p class="eyebrow">{copy.resultEyebrow}</p>
-					<h2>{isThai ? "ผลลัพธ์จะแสดงที่นี่" : "Your result will appear here."}</h2>
+					<h2>{isThai ? __cms("copy_7ac40b21") : __cms("copy_72f9b98a")}</h2>
 					<p>{copy.nextCta}</p>
 				</div>
-				<div id="assessment-result" hidden>
+				<div id="assessment-result" tabindex="-1" role="region" aria-labelledby="result-title" hidden>
 					<p class="eyebrow">{copy.resultEyebrow}</p>
 					<h2 id="result-title"></h2>
 					<p id="result-body"></p>
 					<p id="result-next" class="result-next"></p>
 					<dl id="score-list" class="score-list"></dl>
 					<div class="result-links">
-						<a href={`${prefix}/problems`}>{isThai ? "อ่าน checklist และ decision gates ที่เกี่ยวข้อง" : "Read the related checklists and decision gates"} →</a>
-						<a href={`${prefix}/services/problem-first-read`}>{isThai ? "ดูขอบเขต Problem First Read" : "Review the Problem First Read boundary"} →</a>
+						<a href={__cms.format("link_2b4d76c2",[prefix])}>{isThai ? __cms("copy_72a86bcc") : __cms("copy_b7104743")} →</a>
+						<a href={__cms.format("link_af5d10ad",[prefix])}>{isThai ? __cms("copy_56e57129") : __cms("copy_b05b4c48")} →</a>
 					</div>
 					<form id="assessment-lead-form" class="lead-form">
 						<h3>{copy.leadTitle}</h3>
@@ -227,12 +231,16 @@ const resultPayload = { results, copy: resolvedCopy };
 						<button class="btn btn-primary" type="submit">{copy.submit} →</button>
 					</form>
 				</div>
-				<a class="text-link" href={`${prefix}/apply`}>{isThai ? "หรือเล่าบริบทโดยไม่ทำแบบประเมิน" : "Or share context without the assessment"} →</a>
+				<a class="text-link" href={__cms.format("link_66b23009",[prefix])}>{isThai ? __cms("copy_0796e440") : __cms("copy_f1bee8c8")} →</a>
 			</aside>
 		</div>
 	</section>
 
 <script is:inline define:vars={{ resultPayload }}>
+const __cmsClient_components_DecisionRiskAssessmentPage = Object.assign((key) => JSON.parse(document.getElementById("cms-components-DecisionRiskAssessmentPage")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-DecisionRiskAssessmentPage")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 	const assessment = document.getElementById("risk-assessment");
 	const error = document.getElementById("assessment-error");
 	const empty = document.getElementById("assessment-empty");
@@ -269,15 +277,17 @@ const resultPayload = { results, copy: resolvedCopy };
 			.map(([key, value]) => `<div><dt>${resultPayload.results[key].title}</dt><dd>${value}/4</dd></div>`)
 			.join("");
 		latestSummary = [
-			`Decision Risk Self-Assessment result: ${detail.title}`,
+			__cmsClient_components_DecisionRiskAssessmentPage.format("format_f35bef19",[detail.title]),
 			`Scores: ${Object.entries(scores).map(([key, value]) => `${key}=${value}`).join(", ")}`,
 			`Interpretation: ${detail.body}`,
-			`Recommended next question: ${detail.next}`,
+			__cmsClient_components_DecisionRiskAssessmentPage.format("format_9426aee8",[detail.next]),
 		].join("\n");
 		if (situationInput) situationInput.value = latestSummary;
-		if (desiredOutcomeInput) desiredOutcomeInput.value = `Review ${detail.title} and assess whether to stop, begin with Problem First Read, or investigate the relevant system.`;
+		if (desiredOutcomeInput) desiredOutcomeInput.value = __cmsClient_components_DecisionRiskAssessmentPage.format("format_3cbdffe7",[detail.title]);
 		empty.hidden = true;
 		result.hidden = false;
+		result.focus({ preventScroll: true });
+		result.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
 	});
 
 	leadForm?.addEventListener("submit", async (event) => {
@@ -288,7 +298,7 @@ const resultPayload = { results, copy: resolvedCopy };
 		const fd = new FormData(leadForm);
 		const context = String(fd.get("context") || "").trim();
 		const body = Object.fromEntries(fd.entries());
-		body.situation = `${latestSummary}${context ? `\n\nAdditional context: ${context}` : ""}`;
+		body.situation = `${latestSummary}${context ? __cmsClient_components_DecisionRiskAssessmentPage.format("format_e886c810",[context]) : ""}`;
 		body.desired_outcome = body.desired_outcome || body.situation;
 		delete body.context;
 		try {
@@ -310,7 +320,7 @@ const resultPayload = { results, copy: resolvedCopy };
 		}
 	});
 </script>
-</Base>
+<script is:inline type="application/json" id="cms-components-DecisionRiskAssessmentPage" set:html={JSON.stringify(Object.fromEntries(["format_f35bef19","format_9426aee8","format_3cbdffe7","format_e886c810"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/></Base>
 
 <style>
 	.assessment-hero {

@@ -1,0 +1,27 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ResourceCapture");
+
+interface Props {lang?:'th'|'en';source?:string}
+const {lang='en',source=Astro.url.pathname}=Astro.props;const th=lang==='th',p=th?'':'/en';
+---
+<section class="resource-capture" aria-label={th?__cms("aria_label_a58278e5"):__cms("aria_label_0a24043e")}><div><h2>{th?__cms("copy_44b3c874"):__cms("copy_032e9909")}</h2><p>{th?__cms("copy_eaf99cd0"):__cms("copy_7cb8ce08")}</p></div><form method="post" action="/api/resource-requests" data-resource-form data-language={lang} data-source={source}><input type="hidden" name="resource" value="business-next-step"/><label>{th?__cms("copy_569e276c"):__cms("copy_65c445ce")}<input name="email" type="email" autocomplete="email" maxlength="320" required/></label><label class="resource-consent"><input name="marketing" type="checkbox"/><span>{th?__cms("copy_858236c7"):__cms("copy_1d0ec682")}</span></label><p class="caption">{th?__cms("copy_af0d6cc8"):__cms("copy_e8d8f1b6")} <a href={__cms.format("link_543e033a",[p])}>{th?__cms("copy_388ca587"):__cms("copy_c4bb143e")}</a></p><button class="experience-button" type="submit">{th?__cms("aria_label_a58278e5"):__cms("copy_1f6d768b")} ↓</button><p data-resource-status role="status" aria-live="polite"></p><a data-resource-download hidden class="experience-link" download>{th?__cms("copy_68b5f62e"):__cms("copy_63da7dc8")} ↓</a></form><noscript><style is:inline>[data-resource-form]{display:none}</style><p>{th?__cms("copy_2771ece1"):__cms("copy_e8a20f27")} <a href={__cms("href_96e061fe")}>{__cms("a_d9e777cf")}</a></p></noscript></section>
+<script is:inline type="application/json" id="cms-components-ResourceCapture" set:html={JSON.stringify(Object.fromEntries(["message_687e6a13","message_1e56474e","message_84fbe848","message_c0b5e6e1","message_0d35c126","message_ae0e4ab3"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/><script>
+const __cmsClient_components_ResourceCapture = Object.assign((key:string) => JSON.parse(document.getElementById("cms-components-ResourceCapture")?.textContent||'{}')[key],{format:(key:string,values:unknown[])=>JSON.parse(document.getElementById("cms-components-ResourceCapture")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match:string,index:string)=>String(values[Number(index)]??''))});
+
+
+
+ document.querySelectorAll<HTMLFormElement>('[data-resource-form]').forEach(form=>{
+  if(form.dataset.bound)return;form.dataset.bound='true';
+  form.addEventListener('submit',async event=>{
+   event.preventDefault();const button=form.querySelector<HTMLButtonElement>('button')!,status=form.querySelector<HTMLElement>('[data-resource-status]')!,link=form.querySelector<HTMLAnchorElement>('[data-resource-download]')!;
+   if(button.disabled)return;const th=form.dataset.language==='th';button.disabled=true;status.textContent=th?__cmsClient_components_ResourceCapture("message_687e6a13"):__cmsClient_components_ResourceCapture("message_1e56474e");
+   try{
+    const data=new FormData(form);const response=await fetch('/api/resource-requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:data.get('email'),resource:data.get('resource'),language:form.dataset.language,source:form.dataset.source,marketing_opt_in:data.get('marketing')==='on'})});
+    const result=await response.json() as {ok?:boolean;download?:string};if(!response.ok||!result.ok||!result.download)throw new Error();
+    link.href=result.download;link.hidden=false;status.textContent=th?__cmsClient_components_ResourceCapture("message_84fbe848"):__cmsClient_components_ResourceCapture("message_c0b5e6e1");link.focus();
+   }catch{status.textContent=th?__cmsClient_components_ResourceCapture("message_0d35c126"):__cmsClient_components_ResourceCapture("message_ae0e4ab3");}
+   finally{button.disabled=false;}
+  });
+ });
+</script>

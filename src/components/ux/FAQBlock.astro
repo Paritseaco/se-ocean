@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-FAQBlock");
+
 interface FAQItem {
 	question: string;
 	answer: string;
@@ -11,11 +14,12 @@ interface Props {
 	items?: FAQItem[];
 }
 
-const { title = "Questions leaders often ask", items = [] } = Astro.props;
+const { title = __cms("page_cd867d52"), items = [] } = Astro.props;
+const titleId = `faq-${title.replace(/[^\p{L}\p{N}]+/gu, '-').toLowerCase()}`;
 ---
 
-<section class="faq-block" aria-labelledby="faq-block-title">
-	<h2 id="faq-block-title">{title}</h2>
+<section class="faq-block" aria-labelledby={titleId}>
+	<h2 id={titleId}>{title}</h2>
 	<div class="faq-block__items">
 		{items.map((item) => (
 			<details>

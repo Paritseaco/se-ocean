@@ -1,0 +1,12 @@
+# SE Ocean — https://seocean.co.th
+# AI discovery guidance: https://seocean.co.th/ai.txt and /llms.txt
+User-agent: *
+Allow: /
+Allow: /_emdash/api/media/file/
+Disallow: /_emdash/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /pages/
+Disallow: /website_content/
+
+Sitemap: https://seocean.co.th/sitemap.xml

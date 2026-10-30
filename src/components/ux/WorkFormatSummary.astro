@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-WorkFormatSummary");
+
 import { Button, PricingVisibility } from "../primitives";
 
 interface WorkFormat {
@@ -16,7 +19,7 @@ interface Props {
 	formats?: WorkFormat[];
 }
 
-const { title = "Work formats", formats = [] } = Astro.props;
+const { title = __cms("page_535c5b5d"), formats = [] } = Astro.props;
 ---
 
 <section class="work-format-summary" aria-labelledby="work-format-summary-title">
@@ -30,13 +33,13 @@ const { title = "Work formats", formats = [] } = Astro.props;
 				{format.decisionState && <p class="work-format-summary__state">{format.decisionState}</p>}
 				{format.pricingVisibility && (
 					<PricingVisibility
-						label={format.pricingLabel ?? "Pricing visibility"}
+						label={format.pricingLabel ?? __cms("label_e6a5e629")}
 						visibility={format.pricingVisibility}
 					/>
 				)}
 				{format.href && (
 					<div class="work-format-summary__action">
-						<Button href={format.href} variant="text">View format</Button>
+						<Button href={format.href} variant="text">{__cms("Button_b60ab85f")}</Button>
 					</div>
 				)}
 			</article>

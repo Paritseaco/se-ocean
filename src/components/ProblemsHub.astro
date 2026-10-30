@@ -1,4 +1,9 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ProblemsHub");
+
+import SectionHeadline from './SectionHeadline.astro';
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { commercialExperiment, experimentPath } from "../data/commercial-experiment";
@@ -13,7 +18,7 @@ interface Props {
 
 const { lang = "en", problems = [], gates = [] } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const cmsBySlug = new Map(problems.toSorted(byOrder).map((problem) => [problem.id, problem]));
 const patterns = problemLanguagePatterns.map((pattern) => {
 	const cms = cmsBySlug.get(pattern.slug);
@@ -33,49 +38,49 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 
 <Base
 	lang={lang}
-	title={managed.entry?.data?.title || (th ? "สิ่งที่องค์กรกำลังเจอ แต่ยังเรียกชื่อไม่ได้" : "Organizational realities that are difficult to name")}
-	description={managed.entry?.data?.seo_description || (th ? "ภาษาสำหรับปัญหาองค์กรที่ผู้นำมองเห็นและรู้สึกได้ แต่ยังอธิบายร่วมกันไม่ได้" : "Language for organizational problems leaders can see and feel but cannot yet explain together.")}
+	title={managed.entry?.data?.title || (th ? __cms("title_5c5af516") : __cms("title_8c8ab584"))}
+	description={managed.entry?.data?.seo_description || (th ? __cms("description_8c17e20f") : __cms("description_064798bb"))}
 >
 	<section class="problems-hero">
 		<div class="container problems-hero__grid">
 			<div>
-				<p class="eyebrow">{managedHero?.eyebrow || (th ? "สิ่งที่กำลังเกิดขึ้น" : "What’s happening")}</p>
-				<h1>{managedHero?.title || (th ? "ทุกคนเห็นว่ามีปัญหา แต่แต่ละคนกำลังเห็นคนละส่วน" : "Everyone sees the problem. Each person may be seeing a different part of it.")}</h1>
+				<p class="eyebrow">{managedHero?.eyebrow || (th ? __cms("copy_a38fc6b3") : __cms("text_ce5188ba"))}</p>
+				<PageHeadline>{managedHero?.title || (th ? __cms("copy_cfc43ad2") : __cms("copy_50be67ad"))}</PageHeadline>
 			</div>
 			<aside>
-				<p>{th ? "หน้านี้ไม่ได้วินิจฉัยองค์กรของคุณ" : "This page does not diagnose your organization."}</p>
-				<strong>{th ? "มันช่วยหาภาษาที่ใกล้กับสิ่งที่เกิดขึ้น เพื่อให้คุณรู้ว่าควรมองอะไรต่อ และยังไม่ควรสรุปอะไร" : "It helps find language close to the lived reality, so you can see what to inspect next—and what not to conclude."}</strong>
+				<p>{th ? __cms("copy_cbe4d359") : __cms("copy_0ddb3444")}</p>
+				<strong>{th ? __cms("copy_93766868") : __cms("copy_a397d943")}</strong>
 			</aside>
 		</div>
 	</section>
 
 	<section class="featured-problem">
 		<div class="container featured-problem__grid">
-			<div><p class="eyebrow">{th ? "ปัญหาหลักที่กำลังทดสอบกับตลาด" : "Current commercial focus"}</p><h2>{commercialExperiment.headline[lang]}</h2><p>{commercialExperiment.targetSituation[lang]}</p></div>
-			<aside><span>{th ? "เริ่มจากภาษาของคนที่กำลังเจอปัญหา" : "Start with the buyer's own words"}</span><blockquote>“{th ? "ผู้จัดการของฉันเก่ง แต่เรื่องที่ไม่ปกติยังกลับมาให้ฉันตัดสินใจ" : "My managers are capable, but every unusual decision still comes back to me."}”</blockquote><a class="btn btn-primary" href={experimentPath("problem", lang)}>{th ? "ดูรูปแบบคอขวดการตัดสินใจ" : "Explore the decision bottleneck"} →</a></aside>
+			<div><p class="eyebrow">{th ? __cms("copy_902e3556") : __cms("copy_5f7aeee6")}</p><SectionHeadline>{commercialExperiment.headline[lang]}</SectionHeadline><p>{commercialExperiment.targetSituation[lang]}</p></div>
+			<aside><span>{th ? __cms("copy_b7ff4210") : __cms("copy_98dbefd2")}</span><blockquote>“{th ? __cms("copy_443e4e4f") : __cms("copy_86ec158c")}”</blockquote><a class="btn btn-primary" href={experimentPath("problem", lang)}>{th ? __cms("copy_cacbca92") : __cms("copy_23cb6c1b")} →</a></aside>
 		</div>
 	</section>
 
 	<section class="how-to-read section">
 		<div class="container how-to-read__grid">
-			<header><p class="eyebrow">{managedHowToRead?.eyebrow || (th ? "วิธีใช้หน้านี้" : "How to use this page")}</p><h2>{managedHowToRead?.title || (th ? "ไม่ต้องหาหมวดที่ตรงทุกคำ" : "You do not need a perfect match.")}</h2></header>
+			<header><p class="eyebrow">{managedHowToRead?.eyebrow || (th ? __cms("copy_ba4bd1cd") : __cms("copy_9ca39cb6"))}</p><SectionHeadline>{managedHowToRead?.title || (th ? __cms("copy_688e1780") : __cms("copy_9f74c9fd"))}</SectionHeadline></header>
 			<ol>
-				<li><span>01</span><p>{th ? "เลือกประโยคที่ทำให้หยุดคิด แม้ยังอธิบายเหตุผลไม่ได้" : "Choose the sentence that creates a pause, even if you cannot explain why yet."}</p></li>
-				<li><span>02</span><p>{th ? "ดูว่าสิ่งที่มองเห็นอาจเกิดจากแรงตึงแบบใดบ้าง" : "See which different system tensions could produce the same visible pattern."}</p></li>
-				<li><span>03</span><p>{th ? "เก็บคำถามหลักฐานไว้ใช้ก่อนตัดสินใจเปลี่ยนอะไร" : "Keep the evidence questions before deciding what to change."}</p></li>
+				<li><span>01</span><p>{th ? __cms("copy_929604af") : __cms("copy_3fc5ce8c")}</p></li>
+				<li><span>02</span><p>{th ? __cms("copy_3f86bebd") : __cms("copy_870a0f09")}</p></li>
+				<li><span>03</span><p>{th ? __cms("copy_8a2873bc") : __cms("copy_49da770b")}</p></li>
 			</ol>
 		</div>
 	</section>
 
 	<section class="pattern-library section">
 		<div class="container">
-			<header class="library-head"><p class="eyebrow">{th ? "แปดความจริงที่พบบ่อย" : "Eight recurring realities"}</p><h2>{th ? "สิ่งที่เห็นอาจเป็นเพียงจุดที่ปัญหาปรากฏ ไม่ใช่จุดที่มันถูกสร้าง" : "Where a problem appears may not be where it is produced."}</h2></header>
+			<header class="library-head"><p class="eyebrow">{th ? __cms("copy_6e4ce7ea") : __cms("copy_230b4e04")}</p><SectionHeadline>{th ? __cms("copy_b4f34a34") : __cms("copy_f8ee19bb")}</SectionHeadline></header>
 			<div class="pattern-list">
 				{patterns.map((pattern) => (
-					<a href={`${prefix}/problems/${pattern.slug}`}>
+					<a href={__cms.format("link_eff4e530",[prefix,pattern.slug])}>
 						<span>{String(pattern.order).padStart(2, "0")}</span>
 						<div class="pattern-list__main"><small>{pattern.category[lang]}</small><h3>{pattern.titleText}</h3><p>“{pattern.truthText}”</p></div>
-						<div class="pattern-list__risk"><small>{th ? "การตัดสินใจที่กำลังเสี่ยง" : "Decision at risk"}</small><p>{pattern.decisionAtRisk[lang]}</p></div>
+						<div class="pattern-list__risk"><small>{th ? __cms("copy_ccbb8e41") : __cms("copy_1e0446cf")}</small><p>{pattern.decisionAtRisk[lang]}</p></div>
 						<b aria-hidden="true">↗</b>
 					</a>
 				))}
@@ -84,14 +89,14 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 
 	<section class="shared-question section">
 		<div class="container shared-question__grid">
-			<header><p class="eyebrow">{th ? "ก่อนลงมือเปลี่ยน" : "Before changing anything"}</p><h2>{th ? "คำถามที่รับผิดชอบกว่าอาจไม่ใช่ “จะแก้อย่างไร” แต่คือ “เรารู้พอแล้วหรือยังว่ากำลังแก้อะไร”" : "The more responsible question may not be “How do we fix it?” but “Do we know enough about what we are fixing?”"}</h2></header>
+			<header><p class="eyebrow">{th ? __cms("copy_0cd8214e") : __cms("copy_de701a70")}</p><SectionHeadline>{th ? __cms("copy_e485b3d0") : __cms("copy_43c9eaa4")}</SectionHeadline></header>
 			<div class="gate-questions">
 				{gateQuestions.length > 0 ? gateQuestions.map((gate, index) => (
 					<article><span>{String(index + 1).padStart(2, "0")}</span><div><small>{gate.data.trigger}</small><p>{gate.data.question}</p></div></article>
 				)) : [
-					th ? "คนเป็นต้นเหตุจริง หรือกำลังแบกระบบที่ทำให้งานดีเกิดขึ้นยาก" : "Are people the cause, or are they absorbing a system that makes good work difficult?",
-					th ? "โครงสร้างใหม่จะเปลี่ยนอำนาจจริง หรือแค่เปลี่ยนเส้นรายงาน" : "Will a new structure change real authority, or only redraw reporting lines?",
-					th ? "งานชัดพอให้ใช้ AI โดยยังตรวจสอบและถือความรับผิดชอบได้หรือยัง" : "Is the work clear enough to automate while preserving review and accountability?",
+					th ? __cms("copy_da3a5e5d") : __cms("copy_4dbe70b5"),
+					th ? __cms("copy_3cf230d5") : __cms("copy_c027fd8a"),
+					th ? __cms("copy_7ed9c83a") : __cms("copy_312a0759"),
 				].map((question, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></article>)}
 			</div>
 		</div>
@@ -99,8 +104,8 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 
 	<section class="quiet-invitation section">
 		<div class="container quiet-invitation__grid">
-			<div><p class="eyebrow">{th ? "ถ้ายังไม่มีหน้าใดตรง" : "If nothing fits cleanly"}</p><h2>{th ? "นั่นอาจเป็นข้อมูลสำคัญ ไม่ใช่ความล้มเหลวในการอธิบาย" : "That may be useful information—not a failure to explain."}</h2></div>
-			<div><p>{th ? "คุณไม่จำเป็นต้องบีบปัญหาให้เข้าหมวด เล่าเพียงสิ่งที่เกิดขึ้น สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา" : "You do not need to force the problem into a category. Share what is happening, what has been tried, and which decision is approaching."}</p><a href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div>
+			<div><p class="eyebrow">{th ? __cms("copy_afc6de9b") : __cms("copy_a3c943a1")}</p><SectionHeadline>{th ? __cms("copy_1dbeb69c") : __cms("copy_002f1110")}</SectionHeadline></div>
+			<div><p>{th ? __cms("copy_9df86ee0") : __cms("copy_b2fb9486")}</p><a href={__cms.format("link_66b23009",[prefix])}>{th ? __cms("copy_f2219860") : __cms("copy_339b4680")} →</a></div>
 		</div>
 	</section>
 </Base>
@@ -141,7 +146,7 @@ const managedHowToRead = blockByKey(managed.entry, "how-to-read");
 	.shared-question h2 { color: var(--ink-1); }
 	.gate-questions { border-top-color: var(--line); }
 	.gate-questions article { border-bottom-color: var(--line); }
-	.gate-questions small { color: #b8cbc8; font-family: var(--font-mono); font-size: .65rem; text-transform: uppercase; }
+	.gate-questions small { color: var(--ink-2); font-family: var(--font-body); font-size: .78rem; }
 	.gate-questions p { margin-top: .35rem; color: var(--ink-2); line-height: 1.65; }
 	.quiet-invitation { padding-block: clamp(4.5rem, 8vw, 7rem); }
 	.quiet-invitation__grid > div:last-child > p { color: var(--ink-2); line-height: 1.8; }

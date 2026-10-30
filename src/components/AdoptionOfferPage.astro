@@ -1,78 +1,82 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-AdoptionOfferPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 const { lang = "en", offer = "kit" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const isKit = offer === "kit";
 
 const fallbackCopy = isKit
 	? (th ? {
-		title: "ชุดเครื่องมือออกแบบการนำเทคโนโลยีไปใช้",
-		eyebrow: "ชุดวิธีทำงานที่ซื้อครั้งเดียวและใช้ซ้ำได้",
-		lede: "ไฟล์ทำงานและคู่มือสำหรับทีมที่ต้องการออกแบบการนำเทคโนโลยีไปใช้ด้วยตัวเอง โดยไม่ลดปัญหาให้เหลือเพียงการอบรมหรือการบังคับใช้",
-		forWhen: ["มีเครื่องมือหรือกรณีใช้งานที่กำลังพิจารณา", "มีผู้รับผิดชอบที่จะถือการทดลองและการทบทวน", "ต้องการวิธีทำงานที่ใช้ซ้ำได้โดยไม่จ้าง SE Ocean ทุกครั้ง"],
+		title: __cms("page_2029b3c1"),
+		eyebrow: __cms("page_b2182a6c"),
+		lede: __cms("page_3a733b7f"),
+		forWhen: [__cms("page_eb2ef307"), __cms("page_acd7d8f6"), __cms("page_6eeed8f0")],
 		outputs: [
-			{ name: "แผนที่ผลกระทบต่อบทบาท", form: "ไฟล์ทำงานที่แยกว่างานใดอาจหยุด งานใดต้องเพิ่ม และความรับผิดชอบใดยังต้องเป็นของมนุษย์", use: "ใช้คุยกับผู้ทำงานจริงและผู้บริหาร ก่อนประกาศบทบาทใหม่หรือกำหนดเป้าหมายการใช้เครื่องมือ", value: "ช่วยให้การเปลี่ยนแปลงไม่ถูกตีความว่าเป็นเพียงการลดคนหรือเพิ่มงานโดยไม่มีคำอธิบาย" },
-			{ name: "ขอบเขตการใช้และความรับผิดชอบ", form: "แบบกำหนดว่าเมื่อใดควรใช้ ไม่ควรใช้ ต้องให้ใครตรวจ และใครเป็นผู้ตัดสินใจหรือรับผล", use: "ใช้เป็นข้อตกลงร่วมของทีมก่อนทดลอง และเป็นเกณฑ์อ้างอิงเมื่อพบข้อยกเว้น", value: "ช่วยไม่ให้ความรับผิดชอบหายไปหลังเครื่องมือหรือคำว่าอัตโนมัติ" },
-			{ name: "ชุดทดลองและทบทวน 30 วัน", form: "แผนการทดลอง รายการตรวจคุณภาพ บันทึกการตัดสินใจ คู่มือขอบเขต และตัวอย่างสมมติที่แก้ไขได้", use: "ใช้กำหนดสมมติฐาน เจ้าของงาน สัญญาณเตือน วันทบทวน และเงื่อนไขว่าจะหยุด ปรับ หรือขยาย", value: "ช่วยให้ทีมเรียนรู้จากการใช้จริงก่อนลงทุนหรือบังคับใช้ในวงกว้าง" },
+			{ name: __cms("page_be6a2353"), form: __cms("page_f523fd6a"), use: __cms("page_d129f5c3"), value: __cms("page_104bde70") },
+			{ name: __cms("page_659f78ac"), form: __cms("page_3f59c213"), use: __cms("page_aa183cbf"), value: __cms("page_291d070e") },
+			{ name: __cms("page_3ae05ecb"), form: __cms("page_1175c042"), use: __cms("page_0f1eb5ac"), value: __cms("page_0e3eddd5") },
 		],
-		process: ["รับไฟล์ที่แก้ไขได้ คู่มือ PDF และตัวอย่างสมมติ", "เลือกเครื่องมือหนึ่งอย่างและงานจริงหนึ่งเรื่องมาทดลองใช้", "ทบทวนตามเงื่อนไขการตัดสินใจที่กำหนดไว้ในชุดเครื่องมือ"],
-		delivery: "ไฟล์ที่แก้ไขได้ + คู่มือ PDF + ตัวอย่างสมมติ",
-		availability: "เข้าถึงผ่านการสอบถาม โดย SE Ocean จะประเมินความเหมาะสมของการนำไปใช้ก่อนยืนยันราคา สิทธิ์เข้าถึง การอัปเดต ขอบเขตการช่วยเหลือ และเงื่อนไขคืนเงินเป็นลายลักษณ์อักษร",
-		limit: "ชุดเครื่องมือนี้ไม่ได้อ่านระบบแทนองค์กร ไม่ใช่การวินิจฉัย และไม่เหมาะเมื่อมีความขัดแย้งด้านอำนาจ ความเสี่ยงสูง หรือไม่มีผู้รับผิดชอบถือการทดลอง",
-		cta: "ขอรายละเอียดชุดเครื่องมือ",
-		preview: "ลองตัวอย่างแบบทำงาน",
+		process: [__cms("page_0a002497"), __cms("page_9da6bdd9"), __cms("page_2b096122")],
+		delivery: __cms("page_adf0a87b"),
+		availability: __cms("page_45c59960"),
+		limit: __cms("page_b18e505c"),
+		cta: __cms("page_c1e2737c"),
+		preview: __cms("page_f1013b66"),
 	} : {
-		title: "Human-Centered Technology Adoption Kit",
-		eyebrow: "Reusable method product",
-		lede: "Reusable working tools for teams designing adoption themselves without reducing the problem to training or forced usage.",
-		forWhen: ["A tool or use case is already under consideration", "An owner can hold the experiment and review", "The team needs a reusable method without hiring SE Ocean for every step"],
+		title: __cms("page_74a190c3"),
+		eyebrow: __cms("page_9fa46d05"),
+		lede: __cms("page_9a00a2b0"),
+		forWhen: [__cms("page_670d2703"), __cms("page_102f0461"), __cms("page_2e874fb2")],
 		outputs: [
-			{ name: "Role-impact map", form: "An editable working file separating what a role may stop, begin, and remain accountable for.", use: "Use it with the people doing the work and the leaders setting expectations before announcing role changes.", value: "It prevents adoption from being understood only as headcount reduction or unexplained additional work." },
-			{ name: "Use and responsibility boundary", form: "A canvas defining use, non-use, human review, decision ownership, and consequence ownership.", use: "Use it as the team's operating agreement before the experiment and when exceptions appear.", value: "It prevents responsibility from disappearing behind the tool or the word automation." },
-			{ name: "30-day experiment and review pack", form: "Editable experiment sheet, quality checklist, decision log, boundary guide, and worked synthetic example.", use: "Use it to set the hypothesis, owner, warning signals, review date, and stop-revise-scale decision.", value: "It lets the team learn from real use before wider investment or mandate." },
+			{ name: __cms("page_a9035f49"), form: __cms("page_fc96d1ca"), use: __cms("page_2e10ee54"), value: __cms("page_23f5d782") },
+			{ name: __cms("page_3282d842"), form: __cms("page_1ebef8e9"), use: __cms("page_03cb761c"), value: __cms("page_2023c467") },
+			{ name: __cms("page_60568e46"), form: __cms("page_2ee08b2b"), use: __cms("page_e30ea8ad"), value: __cms("page_d8f303ab") },
 		],
-		process: ["Receive editable templates and a PDF reference", "Use them with one real tool and workflow", "Review against an explicit decision condition"],
-		delivery: "Editable files + PDF reference + worked synthetic example",
-		availability: "Available by inquiry and fit review. Price, access, updates, support boundary, and refund terms are confirmed in writing before payment.",
-		limit: "The Kit does not read the system for you. It is not a diagnosis and is not appropriate when authority conflict, high-stakes risk, or missing experiment ownership is present.",
-		cta: "Request Kit access details",
-		preview: "Try the Working Preview",
+		process: [__cms("page_0d66a00c"), __cms("page_73970956"), __cms("page_2f3f0fdf")],
+		delivery: __cms("page_10b8786d"),
+		availability: __cms("page_29e9dbac"),
+		limit: __cms("page_d31e3b58"),
+		cta: __cms("page_4db4cc9e"),
+		preview: __cms("page_01580a79"),
 	})
 	: (th ? {
-		title: "ห้องทดลองการนำเทคโนโลยีไปใช้กับงานจริง",
-		eyebrow: "เรียนรู้และออกแบบร่วมกับระบบจริง",
-		lede: "การทำงานร่วมกันด้วยเครื่องมือจริงหนึ่งอย่างและงานจริงหนึ่งเรื่อง เพื่อออกแบบบทบาท การตรวจทานโดยมนุษย์ และการทดลองที่ทีมถือไปใช้ต่อได้",
-		forWhen: ["คนยังไม่เห็นว่าเครื่องมือเข้ามาอยู่ตรงไหนของงาน", "ทีมต้องตัดสินร่วมกันว่าเมื่อใดควรใช้ ไม่ควรใช้ และต้องให้มนุษย์ตรวจเมื่อใด", "การบังคับใช้กำลังสร้างวิธีเลี่ยงหรือการไม่ใช้โดยไม่พูดออกมา"],
+		title: __cms("page_43eda5d9"),
+		eyebrow: __cms("page_52ce457e"),
+		lede: __cms("page_a56d688a"),
+		forWhen: [__cms("page_800d83e1"), __cms("page_d6318c7b"), __cms("page_3f5ce4b4")],
 		outputs: [
-			{ name: "ข้อตกลงการนำเทคโนโลยีไปใช้", form: "ข้อตกลงร่วมที่ระบุงานซึ่งเครื่องมือเข้ามาช่วย ขอบเขตการใช้และไม่ใช้ บทบาท ความรับผิดชอบ และกติกาการตรวจทาน", use: "ใช้เป็นหลักอ้างอิงของทีมระหว่างทดลอง แก้ข้อขัดแย้ง และอธิบายว่าการใช้ที่ดีหมายถึงอะไร", value: "ช่วยให้การนำไปใช้ไม่ขึ้นอยู่กับคำสั่งกว้าง ๆ หรือความเข้าใจของแต่ละคน" },
-			{ name: "แผนทดลองกับงานจริง 30 วัน", form: "แผนที่กำหนดสมมติฐาน ผู้รับผิดชอบ ขอบเขตงาน สัญญาณคุณภาพ ภาระที่เพิ่ม วิธีเลี่ยง และวันทบทวน", use: "นำไปทดลองในวงเล็ก เก็บสิ่งที่เกิดขึ้นจริง และทบทวนโดยไม่บังคับว่าต้องขยายผล", value: "ช่วยแยกความคาดหวังออกจากหลักฐานว่าทีมและระบบใช้เครื่องมือนี้ได้ดีจริงหรือไม่" },
-			{ name: "บันทึกการทบทวนและก้าวถัดไป", form: "บันทึกหลังการทบทวน 90 นาที ที่สรุปหลักฐาน สิ่งที่ต้องปรับ และข้อเสนอให้หยุด ปรับ ขยาย หรือส่งต่อ", use: "ใช้ตัดสินใจว่าควรลงทุนต่อ เปลี่ยนกติกา ขอผู้เชี่ยวชาญเพิ่ม หรือหยุดการทดลอง", value: "ช่วยให้องค์กรไม่ขยายการใช้เพียงเพราะซื้อเครื่องมือมาแล้ว" },
+			{ name: __cms("page_1bbd0a34"), form: __cms("page_0e30ac25"), use: __cms("page_b020fe9c"), value: __cms("page_a0fd5ae9") },
+			{ name: __cms("page_9929b2e0"), form: __cms("page_d92a0e9c"), use: __cms("page_a6f6704d"), value: __cms("page_bda32721") },
+			{ name: __cms("page_fd3d1ed3"), form: __cms("page_7e274102"), use: __cms("page_9a04eb47"), value: __cms("page_00a2d104") },
 		],
-		process: ["อ่านข้อมูลล่วงหน้าจากขั้นตอนการทำงาน บริบทของเครื่องมือ และผู้ถือการตัดสินใจ", "ทำงานร่วมกัน 1 วัน หรือ 2 ครั้ง ครั้งละครึ่งวัน", "ทดลองกับงานจริง 30 วันในขอบเขตที่ตกลง", "ทบทวน 90 นาทีเพื่อตัดสินใจว่าจะหยุด ปรับ ขยาย หรือส่งต่อ"],
-		delivery: "อ่านข้อมูลล่วงหน้า + ทำงานร่วมกัน 1 วันหรือ 2 ครึ่งวัน + ทดลอง 30 วัน + ทบทวน 90 นาที",
-		availability: "SE Ocean ประเมินความเหมาะสมและกำหนดขอบเขตเป็นรายกรณีก่อนรับงาน โดยยืนยันผู้เข้าร่วม งานที่นำมาทดลอง สิ่งส่งมอบ ราคา และเกณฑ์ทบทวนก่อนเริ่ม",
-		limit: "งานนี้ไม่ใช่คอร์สสอนคุณสมบัติของเครื่องมือ กิจกรรมสร้างแรงจูงใจ การรับติดตั้งระบบ หรือเครื่องมือใช้ประกาศว่าใครต่อต้านการเปลี่ยนแปลง",
-		cta: "เล่าบริบทของการทดลอง",
-		preview: "ดูตัวอย่างแบบทำงานที่ใช้",
+		process: [__cms("page_7256c011"), __cms("page_4d60ce68"), __cms("page_d033e447"), __cms("page_c3315f1c")],
+		delivery: __cms("page_7ae9b773"),
+		availability: __cms("page_3f763328"),
+		limit: __cms("page_c2679ee0"),
+		cta: __cms("page_5d730ee8"),
+		preview: __cms("page_6f464c7e"),
 	} : {
-		title: "Applied Adoption Lab",
-		eyebrow: "Applied capability building",
-		lede: "A training and working session around one real tool and one real workflow, designed to leave the team with role clarity, human review rules, and an experiment it can carry forward.",
-		forWhen: ["People cannot yet see where the tool belongs in the work", "The team must decide use, non-use, and human review together", "A mandate is producing workarounds or quiet non-use"],
+		title: __cms("page_f1f84be2"),
+		eyebrow: __cms("page_b5d012eb"),
+		lede: __cms("page_11a6c255"),
+		forWhen: [__cms("page_0c5f0425"), __cms("page_d8d5f11e"), __cms("page_1ce36ebc")],
 		outputs: [
-			{ name: "Adoption working agreement", form: "A shared agreement covering the work the tool enters, use and non-use, roles, accountability, and human review.", use: "Use it throughout the experiment to resolve exceptions and explain what responsible use means.", value: "It prevents adoption from depending on a broad mandate or each person's private interpretation." },
-			{ name: "30-day operating experiment", form: "A bounded plan naming the hypothesis, owner, work scope, quality signals, additional load, workarounds, and review date.", use: "Run it with a small group, collect what actually happens, and review without assuming the tool must scale.", value: "It separates expectation from evidence that the team and system can use the tool well." },
-			{ name: "Review and next-decision note", form: "A note after the 90-minute review summarizing evidence, revisions, and a stop-revise-scale-refer recommendation.", use: "Use it to decide whether to invest further, change the operating rules, add specialists, or end the experiment.", value: "It prevents expansion simply because the tool has already been purchased." },
+			{ name: __cms("page_b2f18cb0"), form: __cms("page_0c7c4c6a"), use: __cms("page_a84c681c"), value: __cms("page_ad016e97") },
+			{ name: __cms("page_a1f4984c"), form: __cms("page_942aa4ba"), use: __cms("page_b8f0c8ed"), value: __cms("page_6c8c8b4c") },
+			{ name: __cms("page_9fa394e3"), form: __cms("page_5770053b"), use: __cms("page_a5124a45"), value: __cms("page_caa87ab6") },
 		],
-		process: ["Pre-read of workflow, tool context, and decision ownership", "One full day or two half-day Labs", "30-day experiment", "90-minute review to stop, revise, scale, or refer"],
-		delivery: "Pre-read + one full day or two half-days + 30-day experiment + 90-minute review",
-		availability: "SE Ocean reviews fit before accepting the engagement, then scopes and prices it case by case. Participants, work scope, outputs, and review conditions are confirmed before work begins.",
-		limit: "The Lab is not feature training, a motivation session, technical implementation, or a way to label people as resistant to change.",
-		cta: "Share the Lab context",
-		preview: "See the Working Preview used in the Lab",
+		process: [__cms("page_aa9ae3cc"), __cms("page_dfb85c30"), __cms("page_c6eb4895"), __cms("page_f4f2c520")],
+		delivery: __cms("page_f06f3aba"),
+		availability: __cms("page_d9dae59f"),
+		limit: __cms("page_8dcdd907"),
+		cta: __cms("page_3d320bb6"),
+		preview: __cms("page_5a74ea42"),
 	});
 
 const managed = await getManagedPageCopy(`/technology-adoption/${isKit ? "kit" : "lab"}`, lang);
@@ -112,23 +116,23 @@ const interest = isKit ? "technology-adoption-kit" : "applied-adoption-lab";
 	<section class="offer-hero section">
 		<div class="container offer-hero__grid">
 			<div>
-				<a href={`${prefix}/technology-adoption`}>← {th ? "การนำเทคโนโลยีไปใช้ในองค์กร" : "Technology adoption"}</a>
+				<a href={__cms.format("link_7a00bfbf",[prefix])}>← {th ? __cms("copy_3701ca9f") : __cms("copy_173c489c")}</a>
 				<p class="eyebrow">{copy.eyebrow}</p>
-				<h1>{copy.title}</h1>
+				<PageHeadline>{copy.title}</PageHeadline>
 				<p class="lede">{copy.lede}</p>
-				<div class="offer-actions"><a class="btn btn-primary" href={`${prefix}/apply?interest=${interest}`}>{copy.cta}</a><a href={`${prefix}/technology-adoption/workbook`}>{copy.preview} →</a></div>
+				<div class="offer-actions"><a class="btn btn-primary" href={__cms.format("link_81537e6b",[prefix,interest])}>{copy.cta}</a><a href={__cms.format("link_6c4f2242",[prefix])}>{copy.preview} →</a></div>
 			</div>
 			<aside>
-				<span>{isKit ? (th ? "นำไปใช้เอง" : "SELF-DIRECTED") : (th ? "ทำงานร่วมกัน" : "FACILITATED")}</span>
-				<strong>{isKit ? (th ? "ซื้อหนึ่งครั้ง ใช้ซ้ำได้กับการตัดสินใจนำเทคโนโลยีไปใช้หลายเรื่อง" : "One purchase, reusable across adoption decisions") : (th ? "ทำงานกับระบบจริง และจบด้วยการทดลองที่ทีมถือไปใช้ต่อ" : "Work in the real system and leave with an owned experiment")}</strong>
-				<dl><div><dt>{th ? "รูปแบบส่งมอบ" : "Delivery"}</dt><dd>{copy.delivery}</dd></div><div><dt>{th ? "การเข้าถึงและราคา" : "Access and price"}</dt><dd>{copy.availability}</dd></div></dl>
+				<span>{isKit ? (th ? __cms("copy_c8b89786") : "SELF-DIRECTED") : (th ? __cms("copy_890c8cec") : __cms("copy_d9ea743f"))}</span>
+				<strong>{isKit ? (th ? __cms("copy_9b96575f") : __cms("copy_c055f363")) : (th ? __cms("copy_fbf1eafa") : __cms("copy_f832cb25"))}</strong>
+				<dl><div><dt>{th ? __cms("copy_27cd2d1f") : __cms("copy_52bfe584")}</dt><dd>{copy.delivery}</dd></div><div><dt>{th ? __cms("copy_a53bfced") : __cms("copy_9225309b")}</dt><dd>{copy.availability}</dd></div></dl>
 			</aside>
 		</div>
 	</section>
-	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? "เหมาะเมื่อ" : "Use this when"}</p><h2>{th ? "มีการเปลี่ยนแปลงจริงให้ตัดสินใจ" : "There is a real change to decide"}</h2></header><ul>{copy.forWhen.map((item) => <li>{item}</li>)}</ul></div></section>
-	<section class="offer-section offer-section--quiet section"><div class="container"><header class="output-intro"><p class="eyebrow">{th ? "สิ่งที่ได้รับเมื่อจบงาน" : "What you receive"}</p><h2>{th ? "หนึ่งชุดส่งมอบที่มีองค์ประกอบและวิธีใช้ชัดเจน" : "One delivery package with clear components and uses"}</h2></header><p class="output-note">{th ? "องค์ประกอบเหล่านี้ทำงานร่วมกันเป็นชุดเดียว และจะยืนยันรายละเอียดให้ตรงกับขอบเขตก่อนเริ่ม" : "These components work together as one package. Their exact form is confirmed against the agreed scope before work begins."}</p><div class="output-list">{copy.outputs.map((output, index) => <article><header><span>{String(index + 1).padStart(2, "0")}</span><h3>{output.name}</h3></header><dl><div><dt>{th ? "ส่วนนี้คืออะไร" : "What it is"}</dt><dd>{output.form}</dd></div><div><dt>{th ? "นำไปใช้อย่างไร" : "How to use it"}</dt><dd>{output.use}</dd></div><div><dt>{th ? "ช่วยอะไร" : "What it changes"}</dt><dd>{output.value}</dd></div></dl></article>)}</div></div></section>
-	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? "รูปแบบการใช้" : "How it works"}</p><h2>{th ? "จากบริบทจริง ไปสู่การทดลองและการตัดสินใจทบทวน" : "From context to a review decision"}</h2></header><ol>{copy.process.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></div></section>
-	<section class="offer-boundary section"><div class="container offer-boundary__grid"><p class="eyebrow">{th ? "ขอบเขต" : "Boundary"}</p><p>{copy.limit}</p><a class="btn btn-primary" href={`${prefix}/apply?interest=${interest}`}>{copy.cta}</a></div></section>
+	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? __cms("copy_2d3bac8c") : __cms("copy_da5f5937")}</p><h2>{th ? __cms("copy_3da790ca") : __cms("copy_159b750d")}</h2></header><ul>{copy.forWhen.map((item) => <li>{item}</li>)}</ul></div></section>
+	<section class="offer-section offer-section--quiet section"><div class="container"><header class="output-intro"><p class="eyebrow">{th ? __cms("copy_6ae29b02") : __cms("copy_9cd024f9")}</p><h2>{th ? __cms("copy_07384163") : __cms("copy_3c6ab82d")}</h2></header><p class="output-note">{th ? __cms("copy_0fde49f6") : __cms("copy_4a280310")}</p><div class="output-list">{copy.outputs.map((output, index) => <article><header><span>{String(index + 1).padStart(2, "0")}</span><h3>{output.name}</h3></header><dl><div><dt>{th ? __cms("copy_32b09bfd") : __cms("copy_1f36becc")}</dt><dd>{output.form}</dd></div><div><dt>{th ? __cms("copy_c6635b5d") : __cms("copy_ffa04c25")}</dt><dd>{output.use}</dd></div><div><dt>{th ? __cms("copy_cc0c11ce") : __cms("copy_09806456")}</dt><dd>{output.value}</dd></div></dl></article>)}</div></div></section>
+	<section class="offer-section section"><div class="container offer-grid"><header><p class="eyebrow">{th ? __cms("copy_559a7c63") : __cms("copy_9c870aa6")}</p><h2>{th ? __cms("copy_e973cd43") : __cms("copy_d90b713a")}</h2></header><ol>{copy.process.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{item}</li>)}</ol></div></section>
+	<section class="offer-boundary section"><div class="container offer-boundary__grid"><p class="eyebrow">{th ? __cms("copy_b9462a1a") : __cms("copy_fcf4b1a7")}</p><p>{copy.limit}</p><a class="btn btn-primary" href={__cms.format("link_81537e6b",[prefix,interest])}>{copy.cta}</a></div></section>
 </Base>
 
 <style>

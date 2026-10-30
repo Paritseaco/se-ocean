@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-ContextSubmission");
+
 import { BoundaryNote, Button } from "../primitives";
 
 interface FieldHint {
@@ -29,12 +32,12 @@ const {
 
 <section class="context-submission" aria-labelledby="context-submission-title">
 	<div class="context-submission__intro">
-		<p class="context-submission__eyebrow">Context submission</p>
+		<p class="context-submission__eyebrow">{__cms("p_9971ad48")}</p>
 		<h2 id="context-submission-title">{title}</h2>
 		{body && <p>{body}</p>}
 	</div>
 	{fields.length > 0 && (
-		<ul class="context-submission__fields" aria-label="Information to share">
+		<ul class="context-submission__fields" aria-label={__cms("aria_label_83a2f0e2")}>
 			{fields.map((field) => (
 				<li>
 					<strong>{field.label}</strong>
@@ -44,7 +47,7 @@ const {
 		</ul>
 	)}
 	{boundaries.length > 0 && (
-		<BoundaryNote title={boundaryTitle ?? "What this does not do"} items={boundaries} />
+		<BoundaryNote title={boundaryTitle ?? __cms("title_57557703")} items={boundaries} />
 	)}
 	{actionHref && actionLabel && (
 		<div>

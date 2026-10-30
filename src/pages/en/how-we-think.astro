@@ -1,0 +1,14 @@
+---
+import { getEmDashCollection } from "emdash";
+import HowWeThinkPage from "../../components/HowWeThinkPage.astro";
+import { standalonePages } from "../../data/decision-architecture";
+import { findManagedPage, managedPageToDecisionPage } from "../../lib/managed-pages";
+
+const lang = "en";
+const routePath = "/how-we-think";
+const { entries, cacheHint } = await getEmDashCollection("pages", { status: "published", limit: 100 });
+Astro.cache.set(cacheHint);
+const managedPage = findManagedPage(entries, routePath, lang);
+const page = managedPageToDecisionPage(managedPage, standalonePages["how-we-think"], lang);
+---
+<HowWeThinkPage lang={lang} page={page} />

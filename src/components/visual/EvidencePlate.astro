@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-visual-EvidencePlate");
+
 import { Image } from "astro:assets";
 import type { ImageMetadata } from "astro";
 
@@ -21,7 +24,7 @@ const {
 	eyebrow,
 	title,
 	caption,
-	index = "VISUAL EVIDENCE",
+	index = __cms("page_71dc889d"),
 	href,
 	linkLabel,
 	variant = "full",
@@ -54,6 +57,8 @@ const {
 </figure>
 
 <script>
+
+
 	const plates = document.querySelectorAll<HTMLElement>("[data-evidence-plate]:not([data-motion])");
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

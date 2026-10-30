@@ -1,5 +1,10 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-WorkPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
+import CompanyEvidence from "./CompanyEvidence.astro";
 import type { PracticeLang } from "../data/practices";
 import OperatingCurrents from "./visual/OperatingCurrents.astro";
 
@@ -9,32 +14,32 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const proofItems = th
 	? [
 		{
 			id: "agensea",
 			number: "01",
 			title: "AgenSea",
-			label: "Prototype",
-			body: "ต้นแบบด้าน structural transparency สำหรับระบบ agency-client ที่ออกแบบทั้งโจทย์ผลิตภัณฑ์ trust surface, data structure, user flow, governance rule และ platform architecture โดยไม่ลดความน่าเชื่อถือให้เหลือแค่ star rating",
-			shift: "จาก marketplace ที่จัดอันดับคนขาย ไปสู่ระบบที่ทำให้โครงสร้างความรับผิดชอบมองเห็นได้",
+			label: __cms("text_c570c5ba"),
+			body: __cms("page_650cae60"),
+			shift: __cms("page_38219454"),
 		},
 		{
 			id: "farm-fun",
 			number: "02",
-			title: "Farm Fun Village Organic",
-			label: "กรณีจริง · เข้าไปช่วยธุรกิจ",
-			body: "ปาริศเข้าไปช่วยวิเคราะห์ข้อจำกัด ตั้งโจทย์ธุรกิจใหม่ ให้คำแนะนำ วาง execution plan และพาการตัดสินใจภายใต้แรงกดดัน จนคุณค่าที่ผู้ซื้อไม่เคยใช้เป็นเกณฑ์เลือกถูกทำให้มองเห็นและเชื่อถือได้",
-			shift: "จากตลาดที่ลูกค้าแทบไม่เห็นเหตุผลให้เลือกแบรนด์ ไปสู่ระบบตรวจยืนยัน ภาษาคุณค่า และ Margin ใหม่ที่ทำกำไรได้เท่าตัว โดยไม่รบกวนโครงสร้างเดิม",
+			title: __cms("page_45f0930c"),
+			label: __cms("page_1eef3a78"),
+			body: __cms("page_913072cc"),
+			shift: __cms("page_fce8662c"),
 		},
 		{
 			id: "search",
 			number: "03",
-			title: "Search & Growth Systems",
-			label: "Selected experience",
-			body: "ประสบการณ์ enterprise และ independent ใน technical SEO, information architecture, search intent, content systems, conversion, customer acquisition และ AI-mediated discovery",
-			shift: "จาก traffic tactic แยกชิ้น ไปสู่ discovery system ที่เชื่อม product, content และตลาด",
+			title: __cms("page_bf3cfab0"),
+			label: __cms("page_6c0b875c"),
+			body: __cms("page_8052a3c5"),
+			shift: __cms("page_cf59d12d"),
 		},
 	]
 	: [
@@ -42,58 +47,58 @@ const proofItems = th
 			id: "agensea",
 			number: "01",
 			title: "AgenSea",
-			label: "Prototype",
-			body: "A structural-transparency prototype for agency-client systems. The work defines the product problem, trust surfaces, data structures, user flows, governance rules, and platform architecture without reducing legitimacy to a star rating.",
-			shift: "From a vendor-ranking marketplace to a system where responsibility becomes visible.",
+			label: __cms("text_c570c5ba"),
+			body: __cms("page_fbe53668"),
+			shift: __cms("page_77276432"),
 		},
 		{
 			id: "farm-fun",
 			number: "02",
-			title: "Farm Fun Village Organic",
-			label: "Real case · Business intervention",
-			body: "Parit entered the business context to diagnose constraints, reframe the business question, recommend actions, shape the execution plan, and carry high-pressure decisions until a previously invisible reason to choose became credible and visible.",
-			shift: "From a category where buyers saw little reason to choose one brand over another to verification, a new language of value, and margin that produced a reported twofold profit result without disturbing the existing structure.",
+			title: __cms("page_45f0930c"),
+			label: __cms("page_dfcfe196"),
+			body: __cms("page_5ffe8cad"),
+			shift: __cms("page_81e3e2ca"),
 		},
 		{
 			id: "search",
 			number: "03",
-			title: "Search & Growth Systems",
-			label: "Selected experience",
-			body: "Enterprise and independent experience across technical SEO, information architecture, search intent, content systems, conversion, customer acquisition, and AI-mediated discovery.",
-			shift: "From isolated traffic tactics to discovery systems that connect product, content, and markets.",
+			title: __cms("page_bf3cfab0"),
+			label: __cms("page_6c0b875c"),
+			body: __cms("page_5d245abe"),
+			shift: __cms("page_a5f05561"),
 		},
 	];
 
 const readingFrame = th
 	? [
-		["ไม่ใช่ portfolio โชว์โลโก้", "หลักฐานแต่ละชิ้นมีสถานะต่างกัน ทั้งกรณีจริง prototype และประสบการณ์ที่หล่อหลอมวิธีทำงาน จึงต้องอ่านตามขอบเขตที่ระบุ"],
-		["สิ่งที่ควรมอง", "ดูว่า SE Ocean ตั้งปัญหาใหม่อย่างไร แยกสิ่งที่รู้กับสิ่งที่ยังไม่รู้อย่างไร และสร้างทางเลือกที่ใช้ได้จริงตรงไหน"],
-		["สิ่งที่ไม่ควรสรุป", "อย่าสรุปว่างานทั้งหมดเป็น service package เดียวกัน หรือต้องจบด้วย implementation แบบเดียวกัน"],
+		[__cms("page_cfea6d44"), __cms("page_4480c017")],
+		[__cms("page_29cbfb4d"), __cms("page_99468459")],
+		[__cms("page_077f978a"), __cms("page_69cf2671")],
 	]
 	: [
-		["Not a logo wall", "Each item has a different evidence status: real intervention, prototype, or experience that shaped the practice. Read it within the boundary shown."],
-		["What to inspect", "Look at how SE Ocean reframes the problem, separates what is known from what remains unknown, and builds a workable option."],
-		["What not to infer", "Do not assume every example is the same service package or must end in the same implementation path."],
+		[__cms("page_ef8c75f9"), __cms("page_137477ba")],
+		[__cms("page_ae012336"), __cms("page_ef032b7e")],
+		[__cms("page_6491c704"), __cms("page_c4791e5c")],
 	];
 ---
 
 <Base
 	lang={lang}
-	title={th ? "งานที่เลือก" : "Selected Work"}
-	description={th ? "ต้นแบบ งานที่ปรึกษา และประสบการณ์เชิงระบบที่เป็นฐานของงาน SE Ocean" : "Prototypes, advisory, and systems experience informing SE Ocean's work."}
+	title={th ? __cms("title_25c6fdc6") : __cms("title_e93cba53")}
+	description={th ? __cms("description_8d7ac88e") : __cms("description_b5429904")}
 >
 	<section class="work-hero section">
 		<OperatingCurrents class="work-hero__currents" />
 		<div class="container work-hero__grid">
 			<div>
-				<p class="eyebrow">{th ? "Selected work" : "Selected work"}</p>
-				<h1>{th ? "ดูงานผ่านวิธีอ่านระบบ ไม่ใช่ผ่านหลักฐานที่แต่งให้ใหญ่เกินจริง" : "Read the work through the way the system was understood."}</h1>
-				<p>{th ? "SE Ocean ยังสร้าง category ของตัวเองอยู่ จึงแยก prototype, advisory contribution และ verified outcome ออกจากกันชัดเจน เพื่อให้ความน่าเชื่อถือมาจากขอบเขต ไม่ใช่การเล่าเกินจริง" : "SE Ocean is still building its category, so prototypes, advisory contribution, and verified outcomes are kept distinct. Trust should come from boundaries, not overclaiming."}</p>
+				<p class="eyebrow">{th ? __cms("copy_c6e9da06") : __cms("copy_c6e9da06")}</p>
+				<PageHeadline>{th ? __cms("copy_6aee3a24") : __cms("copy_e9c61c1c")}</PageHeadline>
+				<p>{th ? __cms("copy_cddeb890") : __cms("copy_94c663bc")}</p>
 			</div>
 			<aside class="work-hero__note">
-				<span>{th ? "วิธีอ่านหน้านี้" : "How to read this page"}</span>
-				<strong>{th ? "ดูว่าเราเปลี่ยนวิธีเข้าใจปัญหาและทางเลือกอย่างไร" : "See how we changed the understanding of the problem and its options."}</strong>
-				<p>{th ? "บางงานเป็นต้นแบบ บางงานเป็น advisory บางงานเป็นประสบการณ์ที่หล่อหลอมวิธีคิด สิ่งที่ต้องดูคือการเปลี่ยนภาพของปัญหา" : "Some work is prototype, some is advisory, and some is experience that shaped the method. The important signal is how the problem frame changed."}</p>
+				<span>{th ? __cms("copy_91049838") : __cms("copy_fde652c7")}</span>
+				<strong>{th ? __cms("copy_8412aafa") : __cms("copy_69671b64")}</strong>
+				<p>{th ? __cms("copy_47dfebae") : __cms("copy_5ca92928")}</p>
 			</aside>
 		</div>
 	</section>
@@ -113,8 +118,8 @@ const readingFrame = th
 	<section class="work-atlas section">
 		<div class="container">
 			<div class="atlas-head">
-				<p class="eyebrow">{th ? "Structural atlas" : "Structural atlas"}</p>
-				<h2>{th ? "แต่ละงานแสดงวิธีแปลงความคลุมเครือให้เป็นทางเลือกและโครงสร้างที่ลงมือต่อได้" : "Each work sample shows ambiguity becoming an option and structure that can be carried forward."}</h2>
+				<p class="eyebrow">{th ? __cms("copy_35d46fbf") : __cms("copy_35d46fbf")}</p>
+				<h2>{th ? __cms("copy_0b0737b0") : __cms("copy_a68b502d")}</h2>
 			</div>
 			<div class="work-rows">
 				{proofItems.map((item) => (
@@ -126,7 +131,7 @@ const readingFrame = th
 						</div>
 						<p>{item.body}</p>
 						<aside>
-							<span>{th ? "การเปลี่ยนมุมอ่าน" : "Frame shift"}</span>
+							<span>{th ? __cms("copy_1680622f") : __cms("copy_23f33a81")}</span>
 							<strong>{item.shift}</strong>
 						</aside>
 					</article>
@@ -138,16 +143,16 @@ const readingFrame = th
 	<section class="work-cta section">
 		<div class="container work-cta__grid">
 			<div>
-				<p class="eyebrow">{th ? "Next decision" : "Next decision"}</p>
-				<h2>{th ? "ถ้าระบบของคุณต้องถูกมองให้ชัดก่อนสร้างหรือเปลี่ยน" : "If your system needs to be seen clearly before it is built or changed"}</h2>
+				<p class="eyebrow">{th ? __cms("copy_99482876") : __cms("copy_99482876")}</p>
+				<h2>{th ? __cms("copy_0596bf02") : __cms("copy_b3f703dc")}</h2>
 			</div>
 			<div>
-				<p>{th ? "เริ่มจากการเล่าบริบทจริง ไม่ใช่เลือกแพ็กเกจจากหน้าเว็บ SE Ocean จะช่วยดูว่าควรเริ่มจากการอ่านปัญหาหนึ่งเรื่อง ตรวจระบบ ออกแบบการเปลี่ยนแปลง กำกับการลงมือ หรือส่งต่อให้ผู้เชี่ยวชาญทางอื่น" : "Start by sharing the real context, not by selecting a package from a page. SE Ocean will help determine whether to begin with a first read, investigate the system, design the change, steward implementation, or refer the work elsewhere."}</p>
-				<a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าบริบท" : "Share your context"}</a>
+				<p>{th ? __cms("copy_37661b38") : __cms("copy_c3be8d31")}</p>
+				<a class="btn btn-primary btn-lg" href={__cms.format("link_66b23009",[prefix])}>{th ? __cms("copy_49fc8945") : __cms("copy_47c8b1a2")}</a>
 			</div>
 		</div>
 	</section>
-</Base>
+<CompanyEvidence lang={lang} compact/></Base>
 
 <style>
 	.work-hero {

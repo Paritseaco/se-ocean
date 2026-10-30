@@ -1,4 +1,9 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-SearchPage");
+
+import PageHeadline from './PageHeadline.astro';
+import { projectTypes } from "../data/company-positioning";
 import Base from "../layouts/Base.astro";
 import { Button, EmptyState } from "./primitives";
 import type { SearchItem, SearchOption } from "../lib/search-index";
@@ -34,13 +39,13 @@ const {
 	topicClusterOptions,
 } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const hasActiveSearch = Boolean(query || selectedType || selectedDecisionStage || selectedProblemCategory || selectedTopicCluster);
 const visibleResults = hasActiveSearch ? results : results.slice(0, 10);
-const title = th ? "ค้นหาภายในเว็บไซต์" : "Search the site";
+const title = th ? __cms("page_4d98de9d") : __cms("page_67310a7c");
 const description = th
-	? "ค้นหาหน้าที่ต้องการ พร้อมรู้ว่าหน้านั้นเป็นหน้ารวม เนื้อหาฉบับเต็ม เครื่องมือ หรือรายละเอียดบริการ"
-	: "Find the page you need and see whether it is an overview, full detail, working tool, or service page.";
+	? __cms("page_88ec7825")
+	: __cms("page_bebccfdd");
 
 const optionLabel = (value: string) => value
 	.split(/[-_]/)
@@ -52,19 +57,19 @@ const selectOptions = (options: SearchOption[]) => options.map((option) => ({
 	label: option.label || optionLabel(option.value),
 }));
 const areaFor = (item: SearchItem) => {
-	if (item.type === "problem-pattern" || item.type === "decision-gate") return th ? "ปัญหาที่ช่วยแก้" : "Problems we help solve";
-	if (item.type === "case-study") return th ? "วิธีคิดและผลงานจริง" : "Thinking and real work";
-	if (item.type === "work-format") return th ? "เริ่มงานกับ SE Ocean" : "Start work with SE Ocean";
-	if (item.type === "insight") return th ? "บทความ" : "Insights";
-	return th ? "ข้อมูลอ้างอิง" : "Reference";
+	if (item.type === "problem-pattern" || item.type === "decision-gate") return th ? __cms("page_bff29bef") : __cms("page_9dfb82c4");
+	if (item.type === "case-study") return th ? __cms("page_62605cfb") : __cms("page_29f48b14");
+	if (item.type === "work-format") return th ? __cms("page_b90f0c74") : __cms("page_251761b4");
+	if (item.type === "insight") return th ? __cms("page_562a7016") : __cms("text_2a932f90");
+	return th ? __cms("page_e4172b00") : __cms("text_71bf9093");
 };
 const actionFor = (item: SearchItem) => {
-	if (item.type === "work-format") return th ? "เปิดรายละเอียดบริการ" : "Open service detail";
-	if (item.type === "case-study") return th ? "อ่านกรณีจริงฉบับเต็ม" : "Read the full case";
-	if (item.type === "insight") return th ? "อ่านบทความฉบับเต็ม" : "Read the full article";
-	if (item.type === "problem-pattern") return th ? "เปิดหน้าปัญหาฉบับเต็ม" : "Open full problem detail";
-	if (item.type === "decision-gate") return th ? "เปิดสิ่งที่ควรตรวจก่อนตัดสินใจ" : "Open the decision check";
-	return th ? "เปิดหน้า" : "Open page";
+	if (item.type === "work-format") return th ? __cms("page_a521c030") : __cms("page_16e6c0e0");
+	if (item.type === "case-study") return th ? __cms("page_40c026b7") : __cms("page_4e5726dd");
+	if (item.type === "insight") return th ? __cms("page_d90479a1") : __cms("page_c509336e");
+	if (item.type === "problem-pattern") return th ? __cms("page_4fb5d4fd") : __cms("page_d76ac23a");
+	if (item.type === "decision-gate") return th ? __cms("page_0dc6a714") : __cms("page_aeb28ae3");
+	return th ? __cms("page_c211c462") : __cms("page_af030334");
 };
 ---
 
@@ -72,61 +77,55 @@ const actionFor = (item: SearchItem) => {
 	<section class="search-hero">
 		<div class="container search-hero__grid">
 			<div>
-				<p class="eyebrow">{th ? "ค้นหาและนำทาง" : "Search and orient"}</p>
-				<h1>{th ? "ค้นหาหน้าที่ต้องการ โดยรู้ว่าหน้านั้นอยู่ตรงไหนของเว็บไซต์" : "Find the page you need—and know where it sits in the site."}</h1>
+				<p class="eyebrow">{th ? __cms("copy_04221cba") : __cms("copy_12a77ecd")}</p>
+				<PageHeadline>{th ? __cms("copy_544fb293") : __cms("copy_474a5486")}</PageHeadline>
 			</div>
 			<p>{description}</p>
 		</div>
 	</section>
 
-	<section class="search-routes" aria-label={th ? "เส้นทางหลัก" : "Primary paths"}>
-		<div class="container search-routes__grid">
-			<a href={`${prefix}/problems`}><span>01</span><strong>{th ? "ฉันต้องการให้ช่วยแก้ปัญหา" : "I need help with a problem"}</strong><small>{th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</small></a>
-			<a href={`${prefix}/how-we-think`}><span>02</span><strong>{th ? "ฉันต้องการดูวิธีคิดและผลงานจริง" : "I want to see the thinking and real work"}</strong><small>{th ? "ดูวิจารณญาณก่อนตัดสินใจจ้าง" : "See the judgment before deciding to hire"}</small></a>
-			<a href={`${prefix}/services`}><span>03</span><strong>{th ? "ฉันต้องการรู้ว่าจะเริ่มงานอย่างไร" : "I need to know how work begins"}</strong><small>{th ? "ดูสิ่งที่ซื้อ สิ่งที่ได้รับ และจุดหยุด" : "See what you buy, receive, and where it stops"}</small></a>
-		</div>
-	</section>
+	<section class="search-routes" aria-label={th?__cms("aria_label_d6aa5dfa"):__cms("aria_label_41438b47")}><div class="container search-routes__grid">{projectTypes.map((project,index)=><a href={__cms.format("link_745282f3",[prefix,project.id])}><span>0{index+1}</span><strong>{project[lang].short}</strong><small>{project[lang].title}</small></a>)}</div></section>
 
 	<section class="search-main section">
 		<div class="container search-layout">
 			<form class="search-panel" method="get" action={`${prefix}/search`}>
 				<label class="search-query">
-					<span>{th ? "ค้นหา" : "Search"}</span>
-					<input name="q" value={query} type="search" placeholder={th ? "เช่น ทุกเรื่องกลับมาที่ผู้นำ, AI, workflow" : "e.g. every decision returns to me, AI, workflow"} />
+					<span>{th ? __cms("copy_869156cc") : __cms("copy_49c266ba")}</span>
+					<input name="q" value={query} type="search" placeholder={th ? __cms("placeholder_ef7068bd") : __cms("placeholder_6d359a0c")} />
 				</label>
 				<label>
-					<span>{th ? "ต้องการเปิดหน้าแบบไหน" : "What kind of page do you need?"}</span>
+					<span>{th ? __cms("copy_d60e591a") : __cms("copy_1c3f1cba")}</span>
 					<select name="type">
-						<option value="">{th ? "ทุกประเภท" : "Every page type"}</option>
+						<option value="">{th ? __cms("copy_b9d02c3a") : __cms("copy_bae6fd77")}</option>
 						{selectOptions(typeOptions).map((option) => <option value={option.value} selected={option.value === selectedType}>{option.label}</option>)}
 					</select>
 				</label>
 				<details class="advanced-filters" open={Boolean(selectedDecisionStage || selectedProblemCategory || selectedTopicCluster)}>
-					<summary>{th ? "ตัวกรองเพิ่มเติม" : "Advanced filters"}</summary>
+					<summary>{th ? __cms("copy_525c57ef") : __cms("copy_db332598")}</summary>
 					<div>
-						<label><span>{th ? "สถานะการตัดสินใจ" : "Decision state"}</span><select name="decision_stage"><option value="">{th ? "ทั้งหมด" : "Any"}</option>{selectOptions(decisionStageOptions).map((option) => <option value={option.value} selected={option.value === selectedDecisionStage}>{option.label}</option>)}</select></label>
-						<label><span>{th ? "กลุ่มปัญหา" : "Problem category"}</span><select name="problem_category"><option value="">{th ? "ทั้งหมด" : "Any"}</option>{selectOptions(problemCategoryOptions).map((option) => <option value={option.value} selected={option.value === selectedProblemCategory}>{option.label}</option>)}</select></label>
-						<label><span>{th ? "หัวข้อ" : "Topic"}</span><select name="topic_cluster"><option value="">{th ? "ทั้งหมด" : "Any"}</option>{selectOptions(topicClusterOptions).map((option) => <option value={option.value} selected={option.value === selectedTopicCluster}>{option.label}</option>)}</select></label>
+						<label><span>{th ? __cms("copy_53986c7d") : __cms("copy_2c8a29c6")}</span><select name="decision_stage"><option value="">{th ? __cms("copy_040d29f3") : __cms("copy_2b505597")}</option>{selectOptions(decisionStageOptions).map((option) => <option value={option.value} selected={option.value === selectedDecisionStage}>{option.label}</option>)}</select></label>
+						<label><span>{th ? __cms("copy_f49310d6") : __cms("copy_8066e7d4")}</span><select name="problem_category"><option value="">{th ? __cms("copy_040d29f3") : __cms("copy_2b505597")}</option>{selectOptions(problemCategoryOptions).map((option) => <option value={option.value} selected={option.value === selectedProblemCategory}>{option.label}</option>)}</select></label>
+						<label><span>{th ? __cms("copy_a7ded3ab") : __cms("copy_7e61847d")}</span><select name="topic_cluster"><option value="">{th ? __cms("copy_040d29f3") : __cms("copy_2b505597")}</option>{selectOptions(topicClusterOptions).map((option) => <option value={option.value} selected={option.value === selectedTopicCluster}>{option.label}</option>)}</select></label>
 					</div>
 				</details>
 				<div class="search-actions">
-					<Button type="submit" variant="primary" label={th ? "ค้นหา" : "Search"} />
-					{hasActiveSearch && <Button href={`${prefix}/search`} variant="text" label={th ? "ล้างตัวกรอง" : "Clear filters"} />}
+					<Button type="submit" variant="primary" label={th ? __cms("copy_869156cc") : __cms("copy_49c266ba")} />
+					{hasActiveSearch && <Button href={__cms.format("link_ead8c9f3",[prefix])} variant="text" label={th ? __cms("label_ccaa8e83") : __cms("label_7179ea00")} />}
 				</div>
 			</form>
 
 			<div class="search-results" aria-live="polite">
 				<div class="results-head">
-					<p class="eyebrow">{th ? "หน้าที่ค้นพบ" : "Pages found"}</p>
-					<h2>{hasActiveSearch ? (th ? `${results.length} จาก ${totalCount} รายการ` : `${results.length} of ${totalCount} items`) : (th ? `10 จุดเริ่มจากทั้งหมด ${totalCount} รายการ` : `10 starting points from ${totalCount} pages`)}</h2>
-					<p>{th ? "แต่ละผลลัพธ์บอกหมวดและบทบาทของหน้า เพื่อให้รู้ว่ากำลังเปิดหน้ารวม เนื้อหาฉบับเต็ม หรือรายละเอียดบริการ" : "Each result shows its section and page role, so you know whether you are opening an overview, full detail, or service page."}</p>
+					<p class="eyebrow">{th ? __cms("copy_2a911f4f") : __cms("copy_514c137e")}</p>
+					<h2>{hasActiveSearch ? (th ? __cms.format("format_284a97c6",[results.length,totalCount]) : __cms.format("format_cf446bad",[results.length,totalCount])) : (th ? __cms.format("format_4fa52f55",[totalCount]) : __cms.format("format_4373e853",[totalCount]))}</h2>
+					<p>{th ? __cms("copy_def6ddf2") : __cms("copy_700a0592")}</p>
 				</div>
 
 				{visibleResults.length === 0 ? (
 					<EmptyState
-						title={th ? "ยังไม่พบผลลัพธ์ที่ตรงกัน" : "No matching public content yet"}
-						body={th ? "ลองลดตัวกรอง หรือเล่าบริบทถ้าการตัดสินใจนี้กำลังเกิดขึ้นตอนนี้" : "Try fewer filters, or share context if this decision is already active."}
-						actionLabel={th ? "เล่าบริบท" : "Share context"}
+						title={th ? __cms("title_13ddb128") : __cms("title_6f137edc")}
+						body={th ? __cms("body_ef50634b") : __cms("body_684c5979")}
+						actionLabel={th ? __cms("actionLabel_49fc8945") : __cms("actionLabel_4d035b49")}
 						actionHref={`${prefix}/apply`}
 					/>
 				) : (

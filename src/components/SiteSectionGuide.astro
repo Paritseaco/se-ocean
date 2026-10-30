@@ -1,0 +1,11 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-SiteSectionGuide");
+
+interface Props { lang: 'en'|'th'; family: string }
+const {lang,family}=Astro.props;
+const th=lang==='th',p=th?'':'/en';
+const labels:Record<string,string[]>={service:[th?__cms("page_d6aa5dfa"):__cms("page_41438b47"),`${p}/services`],case:[th?__cms("page_dfabf12a"):__cms("page_992e6ece"),`${p}/case-studies`],reading:[th?__cms("page_de7dfc58"):__cms("page_fa1eae7e"),`${p}/thinking`],tool:[th?__cms("page_15652ebc"):__cms("page_17f58e7e"),`${p}/thinking`],resource:[th?__cms("page_431155e7"):__cms("page_33c73406"),`${p}/thinking`],terms:[th?__cms("page_ae8b5ef1"):__cms("page_9dd76fb7"),`${p}/commercial-terms`],form:[th?__cms("page_d4768aec"):__cms("page_83a2e684"),`${p}/start`]};
+const current=labels[family];
+---
+{current && <nav class="suite-section-guide" aria-label={th?__cms("aria_label_b69eb48b"):__cms("aria_label_5db11291")}><div class="container"><a href={current[1]}>{current[0]}</a><div><a href={__cms.format("link_919d44f9",[p])}>{th?__cms("copy_a03f0b4c"):__cms("copy_84cb9a4a")} ↗</a><a href={__cms.format("link_b583d604",[p])}>{th?__cms("copy_a728de16"):__cms("copy_ed43933a")} ↗</a></div></div></nav>}

@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-BankTransferBlock");
+
 export interface Props {
 	amount: number;
 	tier?: string;
@@ -10,55 +13,55 @@ const isThai = lang === "th";
 
 <div class="btb-wrap">
 	<p class="btb-heading">
-		{isThai ? "โอนเงินเข้าบัญชีบริษัท" : "Transfer to company account"}
+		{isThai ? __cms("copy_3a8c1b9e") : __cms("copy_6cd60019")}
 	</p>
 	<div class="btb-card">
 		<div class="btb-amount-row">
 			<span class="btb-amount-label">
-				{isThai ? `ยอดชำระ${tier ? ` (${tier})` : ""}` : `Amount due${tier ? ` — ${tier}` : ""}`}
+				{isThai ? __cms.format("format_eb818488",[tier ? ` (${tier})` : ""]) : __cms.format("format_bac3235e",[tier ? ` — ${tier}` : ""])}
 			</span>
 			<span class="btb-amount">฿{amount.toLocaleString()}</span>
 		</div>
 		<hr class="btb-rule" />
 		<dl class="btb-dl">
 			<div class="btb-row">
-				<dt>{isThai ? "ชื่อบัญชี" : "Account name"}</dt>
+				<dt>{isThai ? __cms("copy_4773fdf5") : __cms("copy_a704d8d4")}</dt>
 				<dd>
-					<span data-copy-value={isThai ? "บจก. เอสอีโอเชี่ยน" : "SE Ocean Co., Ltd."}>
-						{isThai ? "บจก. เอสอีโอเชี่ยน" : "SE Ocean Co., Ltd."}
+					<span data-copy-value={isThai ? __cms("data_copy_value_567b9c5f") : __cms("data_copy_value_2bd615bf")}>
+						{isThai ? __cms("data_copy_value_567b9c5f") : __cms("data_copy_value_2bd615bf")}
 					</span>
-					<button class="btb-copy" type="button" data-copy-label={isThai ? "คัดลอกชื่อบัญชี" : "Copy name"}>
-						<span class="sr-only">{isThai ? "คัดลอก" : "Copy"}</span>
+					<button class="btb-copy" type="button" data-copy-label={isThai ? __cms("data_copy_label_9311e74c") : __cms("data_copy_label_a037e531")}>
+						<span class="sr-only">{isThai ? __cms("copy_5f727a4c") : __cms("copy_e21f935f")}</span>
 						<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
 						<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="display:none"><polyline points="20 6 9 17 4 12"/></svg>
 					</button>
 				</dd>
 			</div>
 			<div class="btb-row">
-				<dt>{isThai ? "เลขบัญชี" : "Account no."}</dt>
+				<dt>{isThai ? __cms("copy_f07bdd5c") : __cms("copy_ec8b7aeb")}</dt>
 				<dd>
 					<span class="btb-acct" data-copy-value="179-1-34399-9">179-1-34399-9</span>
-					<button class="btb-copy" type="button" data-copy-label={isThai ? "คัดลอกเลขบัญชี" : "Copy number"}>
-						<span class="sr-only">{isThai ? "คัดลอก" : "Copy"}</span>
+					<button class="btb-copy" type="button" data-copy-label={isThai ? __cms("data_copy_label_c434773f") : __cms("data_copy_label_f35c40de")}>
+						<span class="sr-only">{isThai ? __cms("copy_5f727a4c") : __cms("copy_e21f935f")}</span>
 						<svg class="icon-copy" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
 						<svg class="icon-check" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="display:none"><polyline points="20 6 9 17 4 12"/></svg>
 					</button>
 				</dd>
 			</div>
 			<div class="btb-row">
-				<dt>{isThai ? "ธนาคาร" : "Bank"}</dt>
-				<dd><span>{isThai ? "ธนาคารกสิกรไทย (KBank)" : "KBank (Kasikorn Bank)"}</span></dd>
+				<dt>{isThai ? __cms("copy_4266187a") : __cms("copy_676c471b")}</dt>
+				<dd><span>{isThai ? __cms("copy_4930d83d") : __cms("copy_9dde933a")}</span></dd>
 			</div>
 			<div class="btb-row">
-				<dt>{isThai ? "สาขา" : "Branch"}</dt>
-				<dd><span>{isThai ? "เซ็นทรัล พระราม 9" : "Central Rama 9"}</span></dd>
+				<dt>{isThai ? __cms("copy_4eb2be82") : __cms("copy_52656e81")}</dt>
+				<dd><span>{isThai ? __cms("copy_f565ddc0") : __cms("copy_f04d3b95")}</span></dd>
 			</div>
 		</dl>
 	</div>
 	<p class="btb-note">
 		{isThai
-			? "หลังโอนเงินแล้ว อัปโหลด slip ด้านล่างเพื่อยืนยันคิว — จะยืนยันภายใน 24 ชม."
-			: "After transferring, upload your slip below to confirm — we'll confirm within 24 hours."}
+			? __cms("copy_afaff7f1")
+			: __cms("copy_ce31bc02")}
 	</p>
 </div>
 

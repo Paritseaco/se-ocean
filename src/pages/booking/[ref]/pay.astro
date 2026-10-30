@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../../lib/website-content";
+const __cms = cmsCopy("pages-booking-[ref]-pay");
+
 import Base from "../../../layouts/Base.astro";
 import BankTransferBlock from "../../../components/BankTransferBlock.astro";
 import SlipUploadForm from "../../../components/SlipUploadForm.astro";
@@ -30,10 +33,10 @@ function fmtBkkTime(isoUtc: string) {
 	const d  = new Date(ms);
 	return d.toLocaleDateString("th-TH", {
 		weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
-	}) + " · " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + " น.";
+	}) + " · " + d.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" }) + __cms("page_5d9644da");
 }
 
-const serviceName = booking?.service_name ?? "Session";
+const serviceName = booking?.service_name ?? __cms("text_6959b415");
 const price       = booking?.price_thb    ?? 0;
 const slotLabel   = booking?.slot_start_utc ? fmtBkkTime(booking.slot_start_utc) : "";
 const confirmUrl  = ref ? `/booking/${ref}/confirmation` : "/services";
@@ -41,8 +44,8 @@ const confirmUrl  = ref ? `/booking/${ref}/confirmation` : "/services";
 
 <Base
 	lang="th"
-	title={`ชำระเงิน — ${serviceName} — SE Ocean`}
-	description="โอนเงินเข้าบัญชีบริษัทและอัปโหลด slip เพื่อยืนยันการจอง"
+	title={__cms.format("format_991ac612",[serviceName])}
+	description={__cms("description_888e4ee3")}
 	robots="noindex,nofollow"
 >
 	<section class="pay-section section">
@@ -50,10 +53,8 @@ const confirmUrl  = ref ? `/booking/${ref}/confirmation` : "/services";
 
 			<div class="pay-info">
 				<p class="eyebrow eyebrow-indigo">
-					<span class="eyebrow-sq" aria-hidden="true"></span>
-					ขั้นตอนชำระเงิน
-				</p>
-				<h1 class="pay-h1">ชำระ {serviceName}</h1>
+					<span class="eyebrow-sq" aria-hidden="true"></span>{__cms("p_f515c163")}</p>
+				<h1 class="pay-h1">{__cms("h1_6ea7a935")}{serviceName}</h1>
 
 				{slotLabel && (
 					<p class="pay-slot">
@@ -64,22 +65,21 @@ const confirmUrl  = ref ? `/booking/${ref}/confirmation` : "/services";
 
 				<ol class="pay-steps">
 					<li>
-						<span>โอนเงิน</span>
-						<p>โอนยอดชำระเข้าบัญชีบริษัทที่แสดงด้านขวา — ใช้ยอดที่ระบุ ไม่ต้องปัดเศษ</p>
+						<span>{__cms("span_17f83f91")}</span>
+						<p>{__cms("p_887ce56f")}</p>
 					</li>
 					<li>
-						<span>อัปโหลด slip</span>
-						<p>กรอกชื่อ อีเมล และอัปโหลดภาพหลักฐานการโอน</p>
+						<span>{__cms("span_0f196ab9")}</span>
+						<p>{__cms("p_95afb577")}</p>
 					</li>
 					<li>
-						<span>รอยืนยัน</span>
-						<p>เราจะยืนยันคิวและส่ง meeting link ภายใน 24 ชม.</p>
+						<span>{__cms("span_9f81582e")}</span>
+						<p>{__cms("p_fabeebc5")}</p>
 					</li>
 				</ol>
 
 				{ref && (
-					<p class="pay-ref">
-						Booking ref: <code class="pay-ref-code">{ref}</code>
+					<p class="pay-ref">{__cms("p_c93fb4ee")}<code class="pay-ref-code">{ref}</code>
 					</p>
 				)}
 			</div>
@@ -87,7 +87,7 @@ const confirmUrl  = ref ? `/booking/${ref}/confirmation` : "/services";
 			<div class="pay-action">
 				<BankTransferBlock amount={price} tier={serviceName} lang="th" />
 				<div class="pay-form-wrap">
-					<p class="pay-form-heading">อัปโหลด slip หลังโอนแล้ว</p>
+					<p class="pay-form-heading">{__cms("p_edb815f6")}</p>
 					<SlipUploadForm
 						tier={serviceName}
 						amount={price}

@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-DecisionTimeline");
+
 import JourneyTimeline from "./JourneyTimeline.astro";
 
 interface DecisionStep {
@@ -13,7 +16,7 @@ interface Props {
 	steps: DecisionStep[];
 }
 
-const { title = "Decision timeline", steps } = Astro.props;
+const { title = __cms("page_0b4773da"), steps } = Astro.props;
 ---
 
 <JourneyTimeline title={title} steps={steps} />

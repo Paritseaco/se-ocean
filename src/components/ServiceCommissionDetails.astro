@@ -1,0 +1,9 @@
+---
+import {cmsData,type WebsiteLibrary} from '../lib/website-content';
+interface Props{lang:'th'|'en';id:string}
+const {lang,id}=Astro.props;
+const c=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default')[lang];
+const service=c.services[id as keyof typeof c.services];
+---
+<div class="commission-details"><h3>{c.labels.outputs}</h3><ul>{service.outputs.map(item=><li>{item}</li>)}</ul><details><summary>{c.labels.ready} · {c.labels.process} · {c.labels.limits}</summary><dl>{(['ready','process','role','limits'] as const).map(key=><div><dt>{c.labels[key]}</dt><dd>{service[key]}</dd></div>)}</dl></details><details><summary>{c.labels.proof}</summary><ul>{service.proof.map(id=>{const e=c.evidence.find(e=>e.id===id)!;return <li><a href={e.url}>{e.title} ↗</a><p class="proof-boundary">{e.limit}</p></li>})}</ul></details></div>
+<style>.commission-details{margin-top:1.8rem}.commission-details details{border-top:1px solid var(--line);margin-top:1rem}.commission-details summary{cursor:pointer;padding:.9rem 0;min-height:48px;font-weight:600}.commission-details dl{margin:0}.commission-details dl>div{border-top:1px solid var(--line);padding:1rem 0}.commission-details dt{font-weight:600}.commission-details dd{margin:.4rem 0 0}.commission-details h3{margin-top:1.3rem}.proof-boundary{font-size:.85rem;color:var(--ink-3);margin:.3rem 0 1rem}</style>

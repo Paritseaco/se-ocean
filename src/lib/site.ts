@@ -1,23 +1,22 @@
-import { CANONICAL_ROUTES } from "./route-registry";
+import {cmsData,type WebsiteLibrary} from './website-content';
+import { CANONICAL_ROUTES, getRedirectTarget } from "./route-registry";
+import {localizedPath, languageFromPath, unprefixedPath} from './locale-paths';
+
 
 export const SITE_URL = "https://seocean.co.th";
 export const SITE_NAME = "SE Ocean";
-export const SITE_DESCRIPTION_EN =
-	"SE Ocean helps leaders understand difficult organizational problems before changing the wrong people, structure, workflow, or technology.";
-export const SITE_DESCRIPTION_TH =
-	"SE Ocean ช่วยผู้นำเข้าใจปัญหาองค์กรที่ซับซ้อน ก่อนเปลี่ยนคน โครงสร้าง ขั้นตอนการทำงาน หรือเทคโนโลยีผิดจุด";
-export const SITE_DESCRIPTION = SITE_DESCRIPTION_EN;
+export const getSiteDescription=(lang:SiteLang)=>cmsData<WebsiteLibrary['site']['descriptions']>('site','descriptions')[lang];
 export const SITE_LOGO_PATH = "/brand/se-ocean-logo.svg";
-export const SITE_SOCIAL_IMAGE_PATH = "/og-image.png";
+export const SITE_SOCIAL_IMAGE_PATH = "/og-company.png";
 export const SITE_SOCIAL_IMAGE_ALT =
-	"SE Ocean decision and operating systems map for one difficult organizational problem.";
+	"SE Ocean — Strategy and plans, new initiatives, organisation design, tools and systems.";
 export const CONTACT_EMAIL = "hello@seocean.co.th";
 export const FOUNDER_LINKEDIN_URL = "https://www.linkedin.com/in/parit-ritchai/";
 export const FOUNDER_YOUTUBE_URL = "https://www.youtube.com/@paritsea";
 export const PARITSEA_JOURNAL_URL = "https://paritsea.co/journal";
 
 export type SiteLang = "th" | "en";
-export const DEFAULT_LANG: SiteLang = "en";
+export const DEFAULT_LANG: SiteLang = "th";
 
 // Legacy slugs remain typed so archived pages compile, but the public booking
 // API only accepts services present in SERVICE_CONFIG.
@@ -32,80 +31,26 @@ export type BookingServiceSlug =
 	| "crisis-navigation"
 	| "problem-clarity-sprint";
 
-export function bookingUrl(serviceSlug: BookingServiceSlug, lang: SiteLang = "en") {
-	const prefix = lang === "th" ? "/th" : "";
+export function bookingUrl(serviceSlug: BookingServiceSlug, lang: SiteLang = "th") {
+	const prefix = lang === "th" ? '' : '/en';
 	return `${prefix}/booking?service=${serviceSlug}`;
 }
 
 export function localePath(lang: SiteLang, path: string) {
-	const normalized = path.startsWith("/") ? path : `/${path}`;
-	if (lang === "th") return normalized === "/" ? "/th" : `/th${normalized}`;
-	return normalized.replace(/^\/th(?=\/|$)/, "") || "/";
+	return localizedPath(lang,path);
 }
 
 export function altLangPath(lang: SiteLang, path: string) {
-	return lang === "th" ? (path.replace(/^\/th(?=\/|$)/, "") || "/") : localePath("th", path);
+	return localizedPath(lang === 'th' ? 'en' : 'th',unprefixedPath(path));
 }
 
 export function inferLangFromPath(pathname: string): SiteLang {
-	return pathname === "/th" || pathname.startsWith("/th/") ? "th" : "en";
+	return languageFromPath(pathname);
 }
 
-export const ORGANIZATION_SCHEMA = {
-	"@context": "https://schema.org",
-	"@type": "Organization",
-	"@id": `${SITE_URL}/#organization`,
-	name: SITE_NAME,
-	url: SITE_URL,
-	logo: new URL(SITE_LOGO_PATH, SITE_URL).toString(),
-	description: SITE_DESCRIPTION_EN,
-	slogan: "Understand the problem. Choose the change. Build what makes it work.",
-	founder: {
-		"@type": "Person",
-		name: "Parit Ritchai",
-		alternateName: "ปาริศ ฤทธิ์ชัย",
-		jobTitle: "Founder",
-        "@id": `${SITE_URL}/#parit-ritchai`,
-        url: `${SITE_URL}/founder`,
-		sameAs: [FOUNDER_LINKEDIN_URL, FOUNDER_YOUTUBE_URL],
-	},
-	areaServed: "Worldwide",
-	knowsAbout: [
-		"Complex organizational problem diagnosis",
-		"Decision systems",
-		"Shared organizational reality",
-		"Organizational integrity",
-		"Operating model design",
-		"Workflow architecture",
-		"Human-AI collaboration",
-		"Search and discovery systems",
-		"Implementation stewardship",
-		"Executive learning and organizational capability building",
-		"Reality mapping",
-	],
-	contactPoint: {
-		"@type": "ContactPoint",
-		contactType: "sales",
-		email: CONTACT_EMAIL,
-		availableLanguage: ["en", "th"],
-	},
-};
+export const ORGANIZATION_SCHEMA = cmsData<WebsiteLibrary["site"]["ORGANIZATION_SCHEMA"]>("site","ORGANIZATION_SCHEMA",false);
 
-export const WEBSITE_SCHEMA = {
-	"@context": "https://schema.org",
-	"@type": "WebSite",
-	"@id": `${SITE_URL}/#website`,
-	name: SITE_NAME,
-	url: SITE_URL,
-	description: SITE_DESCRIPTION_EN,
-	inLanguage: ["en", "th"],
-	publisher: { "@id": `${SITE_URL}/#organization` },
-	potentialAction: {
-		"@type": "SearchAction",
-		target: `${SITE_URL}/search?q={search_term_string}`,
-		"query-input": "required name=search_term_string",
-	},
-};
+export const WEBSITE_SCHEMA = cmsData<WebsiteLibrary["site"]["WEBSITE_SCHEMA"]>("site","WEBSITE_SCHEMA",false);
 
 export function absoluteUrl(pathname: string) {
 	return new URL(pathname, SITE_URL).toString();
@@ -125,16 +70,7 @@ export type SeoPage = {
 	alternate?: string;
 };
 
-export const SEO_PAGES: SeoPage[] = CANONICAL_ROUTES
-	.filter((route) => route.sitemap && route.robots === "index")
-	.flatMap((route) => {
-	const { path, title, description, priority, changefreq } = route;
-	const thPath = route.thPath;
-	return [
-		{ path, lang: "en", title, description, priority, changefreq, alternate: thPath },
-		{ path: thPath, lang: "th", title: `${title} ภาษาไทย`, description: SITE_DESCRIPTION_TH, priority: Math.max(.7, priority - .05), changefreq, alternate: path },
-	] as SeoPage[];
-});
+export const SEO_PAGES: SeoPage[] = cmsData<SeoPage[]>("site","SEO_PAGES",true);
 
 export function findSeoPage(pathname: string) {
 	const normalized = normalizePathname(pathname);

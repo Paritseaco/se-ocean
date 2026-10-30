@@ -6,6 +6,9 @@
 	],
 	"exclude": [
 		"dist",
-		"traction-os"
+		"traction-os",
+		"tmp",
+		"output",
+		"founder"
 	]
 }

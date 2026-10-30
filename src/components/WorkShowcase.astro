@@ -1,0 +1,67 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-WorkShowcase");
+
+import { projectTypes, type Language } from '../data/company-positioning';
+import WorkExample from './WorkExample.astro';
+interface Props { lang: Language; detailed?: boolean; id?: string }
+const { lang, detailed=false, id='commissionable-work' }=Astro.props;
+const th=lang==='th',p=th?'':'/en';
+---
+<section class="work-showcase" id={id} data-work-showcase data-detailed={String(detailed)}>
+ <div class="wrap">
+  {!detailed && <header class="work-showcase-heading"><div><span class="kicker">{th ? __cms("copy_df352221") : __cms("copy_df07edea")}</span><h2>{th ? __cms("copy_dc97e968") : __cms("copy_ec3f9e38")}</h2></div><p>{th ? __cms("copy_1f3f6822") : __cms("copy_ebd54f91")}</p></header>}
+  <nav class="work-tabs" aria-label={th ? __cms("aria_label_03b76996") : __cms("aria_label_98a4aa5a")}>{projectTypes.map((project,i) => <a href={__cms.format("link_5be320aa",[detailed ? project.id : __cms.format("link_515c1234",[id,project.id])])} id={`${id}-tab-${project.id}`} data-work-tab={project.id}><span>0{i+1}</span>{project[lang].short}</a>)}</nav>
+  <div class="work-panels">{projectTypes.map(project => <section class="work-panel" id={detailed ? project.id : `${id}-${project.id}`} data-work-panel={project.id} aria-labelledby={`${id}-heading-${project.id}`}>
+   <div class="work-description"><span class="kicker">{th ? __cms("copy_5a37b4a3") : __cms("copy_085b7868")}</span><h3 id={`${id}-heading-${project.id}`}>{project[lang].title}</h3><p class="work-summary">{project[lang].summary}</p><h4>{th ? __cms("copy_8b5252d7") : __cms("copy_9cd024f9")}</h4><ul class="work-outputs">{project[lang].outputs.map(output => <li>{output}</li>)}</ul><div class="actions"><a class="btn btn-primary" href={__cms.format("link_d51d9889",[p,project.id])} data-track-cta={`work-${project.id}`}>{th ? __cms("copy_a0dac37b") : __cms("copy_bb7aa04b")} ↗</a>{!detailed && <a class="link" href={__cms.format("link_745282f3",[p,project.id])}>{th ? __cms("copy_51b7081f") : __cms("copy_8715f7f4")} →</a>}</div></div>
+   <WorkExample kind={project.id as 'strategy'|'new-work'|'operating-design'|'systems'} lang={lang}/>
+   {detailed && <div class="work-scope"><div><h4>{th ? __cms("copy_a0f494cb") : __cms("copy_4fa67c94")}</h4><p>{project[lang].scope}</p></div><div><h4>{th ? __cms("copy_d71e377f") : __cms("copy_87dd0192")}</h4><p>{project[lang].boundary}</p></div></div>}
+  </section>)}</div>
+ </div>
+</section>
+<script>
+
+
+ document.querySelectorAll<HTMLElement>('[data-work-showcase]').forEach(root => {
+  const tabs=[...root.querySelectorAll<HTMLAnchorElement>('[data-work-tab]')];
+  const panels=[...root.querySelectorAll<HTMLElement>('[data-work-panel]')];
+  const detailed=root.dataset.detailed==='true';
+  const ids=tabs.map(tab=>tab.dataset.workTab!);
+  let selectedId='';
+  const select=(id:string,changeHash=false) => {
+   if(!ids.includes(id))return;
+   const changed=selectedId!==id;
+   tabs.forEach(tab=>{const active=tab.dataset.workTab===id;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;tab.classList.toggle('is-selected',active);});
+   panels.forEach(panel=>{panel.hidden=panel.dataset.workPanel!==id;});
+   // All visual information is visible immediately. Only user-driven tab changes fade in.
+   if(changed&&changeHash&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const scene=panels.find(panel=>panel.dataset.workPanel===id)?.querySelector('.illustration-scene');
+    scene?.animate([{opacity:.35},{opacity:1}],{duration:200,easing:'ease-out'});
+   }
+   selectedId=id;
+   if(detailed){
+    if(changeHash)history.replaceState(null,'',`#${id}`);
+    document.querySelectorAll<HTMLAnchorElement>('.lang-switch,.footer-bottom > a').forEach(link=>{const url=new URL(link.href);url.hash=id;link.href=url.href;});
+   }
+  };
+  root.querySelector('.work-tabs')?.setAttribute('role','tablist');
+  tabs.forEach((tab,i)=>{
+   tab.setAttribute('role','tab');
+   const panel=panels.find(panel=>panel.dataset.workPanel===tab.dataset.workTab)!;
+   tab.setAttribute('aria-controls',panel.id);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby',tab.id);
+   tab.addEventListener('click',event=>{event.preventDefault();select(tab.dataset.workTab!,true);});
+   tab.addEventListener('keydown',event=>{
+    let next=i;
+    if(event.key==='ArrowRight')next=(i+1)%tabs.length;
+    else if(event.key==='ArrowLeft')next=(i-1+tabs.length)%tabs.length;
+    else if(event.key==='Home')next=0;
+    else if(event.key==='End')next=tabs.length-1;
+    else return;
+    event.preventDefault();select(tabs[next].dataset.workTab!,true);tabs[next].focus();
+   });
+  });
+  const fromHash=location.hash.slice(1);
+  select(detailed&&ids.includes(fromHash)?fromHash:ids[0]);
+  if(detailed)window.addEventListener('hashchange',()=>select(location.hash.slice(1)));
+ });
+</script>

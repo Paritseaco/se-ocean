@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-HowWeWorkPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { coreServicePathway, servicePath, type ServiceLang } from "../data/service-pathway";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
@@ -6,7 +10,7 @@ import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 interface Props { lang?: ServiceLang }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const routePath = "/how-we-work";
 const managed = await getManagedPageCopy(routePath, lang);
 Astro.cache.set(managed.cacheHint);
@@ -18,42 +22,42 @@ const managedAuthority = blockByKey(managed.entry, "authority");
 const managedInvitation = blockByKey(managed.entry, "invitation");
 const fallbackTrustSequence = th
 	? [
-		["01", "เริ่มจากความจริงที่พูดออกมาได้", "ไม่ต้องมีชื่อปัญหาหรือ brief ที่สมบูรณ์ เราเริ่มจากสิ่งที่กำลังเกิดขึ้นและสิ่งที่คุณสังเกตเห็น"],
-		["02", "จัดความไม่รู้ โดยไม่รีบกลบมัน", "แยกสิ่งที่เห็น หลักฐาน สมมติฐาน และช่องว่าง เพื่อไม่ให้คำอธิบายที่ฟังดีถูกใช้แทนความจริง"],
-		["03", "มองทั้งระบบและมนุษย์ในนั้น", "ตามงาน อำนาจ ข้อมูล ข้อยกเว้น และภาระที่คนกำลังแบก โดยไม่ลดปัญหาให้เหลือเพียงคนหรือขั้นตอนเดียว"],
-		["04", "สร้างทางเลือกที่รับผิดชอบ", "หาสิ่งที่เปลี่ยนได้และควรเปลี่ยน พร้อมปกป้องสิ่งที่ไม่ควรถูกรบกวนหรือเพิ่มภาระเกินจำเป็น"],
-		["05", "คืนการตัดสินใจที่ชัดขึ้นให้คุณ", "เราบอกสิ่งที่รู้ สิ่งที่ยังไม่รู้ ผลของแต่ละทางเลือก และจุดที่งานควรหยุด โดยไม่ตัดสินใจแทน"],
+		["01", __cms("page_9c05a0a0"), __cms("page_3ae23394")],
+		["02", __cms("page_8a0fb624"), __cms("page_a5cbfec0")],
+		["03", __cms("page_7699225f"), __cms("page_3988ccfd")],
+		["04", __cms("page_b3616591"), __cms("page_962a4c71")],
+		["05", __cms("page_6ca25895"), __cms("page_0820d048")],
 	]
 	: [
-		["01", "Begin with the truth that can be said", "No diagnosis or polished brief is required. We begin with what is happening and what you can observe."],
-		["02", "Organize what is not yet known", "Separate observation, evidence, hypothesis, and gaps so a persuasive explanation does not replace reality."],
-		["03", "Read the system and the humans inside it", "Follow work, authority, information, exceptions, and human load without reducing the problem to one person or process."],
-		["04", "Build a responsible way forward", "Find what can and should change while protecting what should not be disturbed or burdened unnecessarily."],
-		["05", "Return a clearer decision to you", "State what is known, what remains uncertain, the consequences of each option, and where the work should stop—without deciding for you."],
+		["01", __cms("page_ca06177e"), __cms("page_b5123b80")],
+		["02", __cms("page_2c5d4cf2"), __cms("page_88c235a8")],
+		["03", __cms("page_47579fc1"), __cms("page_2c9fd441")],
+		["04", __cms("page_d79b2721"), __cms("page_c2c72dc7")],
+		["05", __cms("page_55640b0c"), __cms("page_0a7278bb")],
 	];
 const trustSequence = managedTrust?.items?.length
 	? managedTrust.items.map((item, index) => [String(index + 1).padStart(2, "0"), item.title ?? "", item.body ?? ""])
 	: fallbackTrustSequence;
 const fallbackDiscipline = th
-	? [["สิ่งที่สังเกต", "สิ่งที่เกิดขึ้นและตรวจสอบย้อนกลับได้"], ["หลักฐาน", "สิ่งที่สนับสนุนหรือขัดแย้งกับคำอธิบาย"], ["สมมติฐาน", "คำอธิบายที่มีเหตุผลแต่ยังต้องตรวจ"], ["การตีความ", "ความหมายที่อ่านจากหลักฐาน โดยเปิดให้เห็นเหตุผลและระดับความมั่นใจ"], ["คำแนะนำ", "การตัดสินใจถัดไปที่สมเหตุผลกับระดับความมั่นใจ"]]
-	: [["Observation", "What happened and can be traced."], ["Evidence", "What supports or contradicts an explanation."], ["Hypothesis", "A plausible explanation that still needs testing."], ["Interpretation", "Meaning drawn from evidence, with rationale and confidence made explicit."], ["Recommendation", "The next decision justified by the confidence available."]];
+	? [[__cms("page_5bcf48da"), __cms("page_0db0a5c0")], [__cms("page_0164f5ca"), __cms("page_ff48df2f")], [__cms("page_561364c3"), __cms("page_6902eda8")], [__cms("page_a73f4f77"), __cms("page_f16c7300")], [__cms("page_99d9fd99"), __cms("page_593008f3")]]
+	: [[__cms("text_d239e9cf"), __cms("page_bb8452f7")], [__cms("text_03867aea"), __cms("page_d6502346")], [__cms("text_3f3781cd"), __cms("page_7c047b74")], [__cms("text_d5da114b"), __cms("page_ef01b0e5")], [__cms("text_bc92e0e3"), __cms("page_3b591f36")]];
 const disciplineItems = managedDiscipline?.items?.length
 	? managedDiscipline.items.map((item) => [item.title ?? "", item.body ?? ""])
 	: fallbackDiscipline;
 ---
 
-	<Base lang={lang} title={managed.entry?.data?.title || (th ? "วิธีที่ SE Ocean อ่านปัญหาและพาไปถึงงานที่จับต้องได้" : "How SE Ocean reads difficult problems and turns them into concrete work")} description={managed.entry?.data?.seo_description}>
-		<section class="work-hero"><div class="container work-hero__grid"><div><p class="eyebrow">{managedHero?.eyebrow || (th ? "วิธีทำงาน" : "How we work")}</p><h1>{managedHero?.headline || (th ? "เริ่มจากสิ่งที่เกิดขึ้นจริง แล้วค่อยตัดสินว่าต้องลงลึกแค่ไหน" : "Begin with what is actually happening. Then decide how deep the work needs to go.")}</h1></div><aside><span>{th ? "หลักสำคัญ" : "Operating principle"}</span><strong>{managedHero?.principle || (th ? "เริ่มให้ง่าย แต่ไม่สรุปให้ง่ายเกินจริง" : "Make the start easier without making the conclusion simplistic.")}</strong></aside></div></section>
+	<Base lang={lang} title={managed.entry?.data?.title || (th ? __cms("title_b6b096e6") : __cms("title_08e61348"))} description={managed.entry?.data?.seo_description}>
+		<section class="work-hero"><div class="container work-hero__grid"><div><p class="eyebrow">{managedHero?.eyebrow || (th ? __cms("copy_6f0f0bee") : __cms("copy_44d3c489"))}</p><PageHeadline>{managedHero?.headline || (th ? __cms("copy_2557459d") : __cms("copy_b638ee57"))}</PageHeadline></div><aside><span>{th ? __cms("copy_0c44aadc") : __cms("copy_5c50ca40")}</span><strong>{managedHero?.principle || (th ? __cms("copy_cdc1f0ea") : __cms("copy_4fd91cd2"))}</strong></aside></div></section>
 
-	<section class="sequence section"><div class="container"><header class="section-head"><p class="eyebrow">{managedTrust?.eyebrow || (th ? "จากเรื่องที่ยังพูดไม่ออก สู่การตัดสินใจที่ถือได้" : "From an unnamed difficulty to a decision you can hold")}</p><h2>{managedTrust?.title || (th ? "วิธีทำงานของเราต้องช่วยให้คุณเห็นทางออกชัดขึ้น โดยยังเป็นเจ้าของการตัดสินใจ" : "The work should make a way forward clearer while leaving the decision in your hands.")}</h2></header><div class="sequence__list">{trustSequence.map(([number, title, body]) => <article><span>{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
+	<section class="sequence section"><div class="container"><header class="section-head"><p class="eyebrow">{managedTrust?.eyebrow || (th ? __cms("copy_544bc560") : __cms("copy_890e60cf"))}</p><h2>{managedTrust?.title || (th ? __cms("copy_1b9951ef") : __cms("copy_8aa8e215"))}</h2></header><div class="sequence__list">{trustSequence.map(([number, title, body]) => <article><span>{number}</span><h3>{title}</h3><p>{body}</p></article>)}</div></div></section>
 
-	<section class="discipline section"><div class="container discipline__grid"><header><p class="eyebrow">{managedDiscipline?.eyebrow || (th ? "วิธีอ่านปัญหา" : "The reading discipline")}</p><h2>{managedDiscipline?.title || (th ? "ความลึกอยู่ที่การไม่ทำให้สิ่งคนละชนิดปนกัน" : "Depth begins by refusing to mix different kinds of knowing.")}</h2></header><div>{disciplineItems.map(([title, body]) => <article><span>{title}</span><p>{body}</p></article>)}</div></div></section>
+	<section class="discipline section"><div class="container discipline__grid"><header><p class="eyebrow">{managedDiscipline?.eyebrow || (th ? __cms("copy_b0c654de") : __cms("copy_b6df7038"))}</p><h2>{managedDiscipline?.title || (th ? __cms("copy_57fd8c95") : __cms("copy_42a53883"))}</h2></header><div>{disciplineItems.map(([title, body]) => <article><span>{title}</span><p>{body}</p></article>)}</div></div></section>
 
-	<section class="depth section"><div class="container"><header class="section-head"><p class="eyebrow">{managedDepth?.eyebrow || (th ? "เมื่อพร้อมเริ่มงาน" : "When work is justified")}</p><div><h2>{managedDepth?.title || (th ? "หนึ่งแกนงานที่ลึกขึ้นเมื่อหลักฐานต้องการ" : "One body of work that deepens when the evidence requires it.")}</h2><p class="depth-note">{managedDepth?.note || (th ? "คุณไม่จำเป็นต้องเลือกชื่อบริการเอง เราจะเริ่มจากสถานการณ์จริง แล้วกำหนดขอบเขตที่รับผิดชอบร่วมกัน" : "You do not need to choose a service name. We start with the live situation and set the responsible scope together.")}</p></div></header><div class="depth__list">{coreServicePathway.map((service) => <a href={servicePath(service.slug, lang)}><div class="depth__number"><span>{service.level}</span></div><div class="depth__body"><div class="depth__label"><small>{service.name[lang]}</small><b aria-hidden="true">↗</b></div><p class="depth__felt">“{service.feltSituation[lang]}”</p><h3>{service.commission[lang]}</h3></div><div class="depth__meta"><span>{service.duration[lang]}</span><strong>{service.price[lang]}</strong></div></a>)}</div></div></section>
+	<section class="depth section"><div class="container"><header class="section-head"><p class="eyebrow">{managedDepth?.eyebrow || (th ? __cms("copy_b587bae4") : __cms("copy_d2302090"))}</p><div><h2>{managedDepth?.title || (th ? __cms("copy_358ca155") : __cms("copy_91788a6b"))}</h2><p class="depth-note">{managedDepth?.note || (th ? __cms("copy_c6397f70") : __cms("copy_e962275c"))}</p></div></header><div class="depth__list">{coreServicePathway.map((service) => <a href={servicePath(service.slug, lang)}><div class="depth__number"><span>{service.level}</span></div><div class="depth__body"><div class="depth__label"><small>{service.name[lang]}</small><b aria-hidden="true">↗</b></div><p class="depth__felt">“{service.feltSituation[lang]}”</p><h3>{service.commission[lang]}</h3></div><div class="depth__meta"><span>{service.duration[lang]}</span><strong>{service.price[lang]}</strong></div></a>)}</div></div></section>
 
-	<section class="authority section"><div class="container authority__grid"><div><p class="eyebrow">{managedAuthority?.eyebrow || (th ? "ช่วยตัดสินใจ โดยไม่ดึงอำนาจตัดสินใจไปจากคุณ" : "Responsibility without taking agency")}</p><h2>{managedAuthority?.title || (th ? "เรารับผิดชอบต่อคุณภาพของการวิเคราะห์และแบบ คุณยังถือการตัดสินใจที่ต้องรับผล" : "We are accountable for the analysis and design. You retain the decision whose consequences you carry.")}</h2></div><div><p>{managedAuthority?.body || (th ? "SE Ocean ช่วยทำให้ปัญหา ทางเลือก หลักฐาน และผลที่ตามมามองเห็นได้ พร้อมรักษาความตรงของแบบเมื่อมีการลงมือจริง แต่จะไม่สวมบทผู้บริหาร ไม่ยัดเยียดคำตอบ และไม่ทำให้องค์กรพึ่งเราเกินจำเป็น" : "SE Ocean makes the problem, options, evidence, and consequences visible and protects design integrity during implementation. We do not replace leadership, impose an answer, or create avoidable dependency.")}</p><ul>{(managedAuthority?.items?.length ? managedAuthority.items : [{ title: th ? "ไม่ทำหน้าที่บริหารแทนองค์กร" : "We do not operate the organization on the client's behalf" }, { title: th ? "ไม่ใช้การวิเคราะห์เพื่อรับรองคำตอบที่ตัดสินใจไว้แล้ว" : "We do not use analysis to endorse a pre-decided answer" }, { title: th ? "หยุด ส่งต่อ หรือให้ทีมทำต่อเองได้ เมื่อเป็นทางเลือกที่เหมาะกว่า" : "We stop, refer, or hand work back when that is the better outcome" }]).map((item) => <li>{item.title}</li>)}</ul></div></div></section>
+	<section class="authority section"><div class="container authority__grid"><div><p class="eyebrow">{managedAuthority?.eyebrow || (th ? __cms("copy_8651ba64") : __cms("copy_187ece8a"))}</p><h2>{managedAuthority?.title || (th ? __cms("copy_e0090216") : __cms("copy_b7683b17"))}</h2></div><div><p>{managedAuthority?.body || (th ? __cms("copy_c7853754") : __cms("copy_071bb44a"))}</p><ul>{(managedAuthority?.items?.length ? managedAuthority.items : [{ title: th ? __cms("copy_2849a8c8") : __cms("copy_36ebb885") }, { title: th ? __cms("copy_beb33bf2") : __cms("copy_74a4fcdc") }, { title: th ? __cms("copy_fae8cb3f") : __cms("copy_bb6257e0") }]).map((item) => <li>{item.title}</li>)}</ul></div></div></section>
 
-	<section class="invitation section"><div class="container invitation__grid"><div><p class="eyebrow">{managedInvitation?.eyebrow || (th ? "ก้าวแรก" : "The first step")}</p><h2>{managedInvitation?.title || (th ? "ไม่ต้องรู้ว่าควรซื้อบริการใด" : "You do not need to know which service to buy.")}</h2></div><div><p>{managedInvitation?.body || (th ? "เริ่มจากสิ่งที่กำลังเกิด สิ่งที่เคยลอง และการตัดสินใจที่กำลังใกล้เข้ามา เราจะช่วยประเมินว่าควรหยุด จัดการเอง ส่งต่อ หรือเริ่มงานในขอบเขตใด" : "Begin with what is happening, what has been tried, and the decision approaching. We will assess whether to stop, self-handle, refer, or begin within a bounded scope.")}</p><a class="btn btn-primary btn-lg" href={managedInvitation?.cta_url || `${prefix}/apply`}>{managedInvitation?.cta_label || (th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening")} →</a></div></div></section>
+	<section class="invitation section"><div class="container invitation__grid"><div><p class="eyebrow">{managedInvitation?.eyebrow || (th ? __cms("copy_3e78fa6a") : __cms("copy_fd209372"))}</p><h2>{managedInvitation?.title || (th ? __cms("copy_e17f8c98") : __cms("copy_afa737fe"))}</h2></div><div><p>{managedInvitation?.body || (th ? __cms("copy_71075293") : __cms("copy_4c6afc86"))}</p><a class="btn btn-primary btn-lg" href={managedInvitation?.cta_url || __cms.format("link_66b23009",[prefix])}>{managedInvitation?.cta_label || (th ? __cms("copy_f2219860") : __cms("copy_339b4680"))} →</a></div></div></section>
 </Base>
 
 <style>

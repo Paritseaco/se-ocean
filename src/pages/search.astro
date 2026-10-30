@@ -2,7 +2,7 @@
 import SearchPage from "../components/SearchPage.astro";
 import { getSearchResult } from "../lib/search-index";
 
-const lang = "en";
+const lang = "th";
 const query = Astro.url.searchParams.get("q")?.trim() ?? "";
 const selectedType = Astro.url.searchParams.get("type")?.trim() ?? "";
 const selectedDecisionStage = Astro.url.searchParams.get("decision_stage")?.trim() ?? "";

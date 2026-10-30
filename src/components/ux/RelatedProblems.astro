@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-RelatedProblems");
+
 interface Item {
 	label: string;
 	href: string;
@@ -11,7 +14,7 @@ interface Props {
 	items?: Item[];
 }
 
-const { title = "Related problems", items = [] } = Astro.props;
+const { title = __cms("page_aa53b271"), items = [] } = Astro.props;
 ---
 
 <nav class="related-problems" aria-label={title}>
@@ -29,7 +32,7 @@ const { title = "Related problems", items = [] } = Astro.props;
 			))}
 		</ul>
 	) : (
-		<p>No related problems have been selected yet.</p>
+		<p>{__cms("p_4ed67a0e")}</p>
 	)}
 </nav>
 

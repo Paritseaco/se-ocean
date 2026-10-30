@@ -1,0 +1,17 @@
+---
+import {publicPath} from '../lib/journey-analytics';
+import {cmsData,type WebsiteLibrary} from '../lib/website-content';
+interface Props {lang:'th'|'en'}
+const {lang}=Astro.props;
+const data=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default');
+const c=data[lang].privacy;
+---
+<aside data-privacy-controls data-locale={lang} data-page-path={publicPath(Astro.url.pathname)||"/other"} aria-label={c.title}>
+<div class="privacy-banner" data-privacy-banner hidden><strong>{c.title}</strong><p>{c.summary}</p><div class="privacy-actions"><button type="button" data-privacy-reject>{c.reject}</button><button type="button" data-privacy-open>{c.settings}</button><button type="button" data-privacy-accept>{c.accept}</button></div><a href={lang==='th'?'/privacy':'/en/privacy'}>{c.notice}</a></div>
+<button class="privacy-settings" type="button" data-privacy-open>{c.settings}</button>
+<dialog data-privacy-dialog aria-labelledby="privacy-title"><h2 id="privacy-title">{c.title}</h2><p>{c.summary}</p><label><input type="checkbox" data-privacy-analytics/>{c.analytics}</label><p>{c.marketing}</p><div class="privacy-actions"><button type="button" data-privacy-reject>{c.reject}</button><button type="button" data-privacy-save>{c.save}</button><button type="button" data-privacy-close>{c.close}</button></div></dialog>
+</aside>
+<script>import '../scripts/company-privacy';</script>
+<style>
+[data-privacy-controls]{font-size:.9rem;line-height:1.85;letter-spacing:0}.privacy-banner{position:relative;background:#e7eeeb;color:#1a282d;border-top:1px solid #819995;padding:1.25rem max(1rem,calc((100vw - 1180px)/2));}.privacy-banner[hidden]{display:none}.privacy-banner p{max-width:65rem;margin:.5rem 0}.privacy-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:.8rem 0}button{font:inherit;min-height:44px;border:1px solid #1e4e56;background:#fcfaf5;color:#12313a;padding:.45rem .9rem;cursor:pointer;border-radius:2px}button:focus-visible,a:focus-visible{outline:3px solid #1e4e56;outline-offset:3px}.privacy-settings{display:block;margin:1rem auto}dialog{max-width:min(36rem,calc(100vw - 2rem));max-height:85svh;overflow:auto;border:1px solid #1e4e56;padding:1.4rem;background:#fcfaf5;color:#1a282d}dialog::backdrop{background:#12313a99}dialog label{display:flex;align-items:center;gap:.6rem;margin:1rem 0}dialog input{width:24px;height:24px}dialog h2{font-size:1.5rem}dialog p{margin:.7rem 0}
+</style>

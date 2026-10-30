@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("pages-problem-clarity-sprint");
+
 import Base from "../layouts/Base.astro";
 import StepCard from "../components/StepCard.astro";
 import CtaSection from "../components/CtaSection.astro";
@@ -15,188 +18,188 @@ import { SITE_NAME, absoluteUrl } from "../lib/site";
 // ─────────────────────────────────────────────────────────────────────────
 
 const pageTitle =
-	"Problem Clarity Sprint — งาน 7–14 วัน เพื่อจัดโครงสร้างปัญหาและวางทิศทางการลงมือ";
+	__cms("page_6bf0bd9e");
 // 152 chars — fits Google SERP; lead with timeframe + price + outcome.
 const seoDescription =
-	"Problem Clarity Sprint: งาน 7–14 วัน เริ่มต้น ฿25,000 จัดโครงสร้างปัญหา สรุปลำดับสิ่งที่ควรแก้ก่อน และวางทิศทางการตัดสินใจให้ลงมือต่อได้จริง";
+	__cms("page_6d4d0fb7");
 
 const hero = {
-	eyebrow: "บริการเต็มหลังจากเห็นทิศทางปัญหา",
-	title: "Problem Clarity Sprint",
+	eyebrow: __cms("page_101defba"),
+	title: __cms("page_2ac6a435"),
 	lede:
-		"งาน 7–14 วัน สำหรับจัดโครงสร้างปัญหาให้ชัดขึ้น สรุปลำดับสิ่งที่ควรแก้ และวางทิศทางการลงมือที่ใช้ตัดสินใจต่อได้",
-	primary: { label: "คุยขอบเขต Sprint", url: "/contact" },
-	secondary: { label: "เริ่มจาก Mapping Session", url: "/contact" },
+		__cms("page_525b9796"),
+	primary: { label: __cms("page_5353f79b"), url: "/contact" },
+	secondary: { label: __cms("page_08510a52"), url: "/contact" },
 };
 
 const deliverables = [
 	{
-		label: "Problem Map",
+		label: __cms("page_1ebc95d6"),
 		description:
-			"แผนที่ปัญหาที่จัดกลุ่มอาการ สาเหตุที่ควรตรวจ และความเชื่อมโยงระหว่างมิติต่าง ๆ",
+			__cms("page_ddee45f7"),
 	},
 	{
-		label: "Root Cause Summary",
+		label: __cms("page_05b19376"),
 		description:
-			"สรุปสมมติฐานสาเหตุหลักที่ควรแก้ก่อน โดยแยกจากอาการเฉพาะหน้าที่อาจเบี่ยงความสนใจ",
+			__cms("page_bad98d1d"),
 	},
 	{
-		label: "Priority List",
-		description: "ลำดับสิ่งที่ควรลงมือก่อน สิ่งที่ควรรอ และสิ่งที่ยังไม่ควรลงทุนแก้",
+		label: __cms("page_691d60f7"),
+		description: __cms("page_8821c2cd"),
 	},
 	{
-		label: "30-Day Action Direction",
+		label: __cms("page_058ee2c1"),
 		description:
-			"ทิศทางการลงมือช่วงแรก ไม่ใช่ blueprint การ implement ทั้งระบบ",
+			__cms("page_5b9f3cf8"),
 	},
 ];
 
 // 7–14 day Sprint timeline phases
 const sessionFlow = [
 	{
-		marker: "วันที่ 1–3",
-		title: "รับบริบทและจัดกลุ่มอาการ",
+		marker: __cms("page_bdd376c2"),
+		title: __cms("page_d6c5c0f9"),
 		description:
-			"รับข้อมูลบริบทจริง สัมภาษณ์ผู้ที่เกี่ยวข้อง และจัดกลุ่มอาการที่เกิดซ้ำออกจากเรื่องเฉพาะหน้า",
+			__cms("page_3bebdc5e"),
 	},
 	{
-		marker: "วันที่ 3–7",
-		title: "สร้าง Problem Map และระบุสมมติฐาน",
+		marker: __cms("page_8f7b92c2"),
+		title: __cms("page_9745beb7"),
 		description:
-			"วางแผนที่ปัญหา ดูความเชื่อมโยง และตั้งสมมติฐานว่าสาเหตุหลักอยู่ที่ workflow, อำนาจตัดสินใจ, ความรับผิดชอบ หรือมิติอื่น",
+			__cms("page_d12df002"),
 	},
 	{
-		marker: "วันที่ 7–12",
-		title: "จัดลำดับและตรวจสอบกับสภาพจริง",
+		marker: __cms("page_5c7037b3"),
+		title: __cms("page_e3c8682b"),
 		description:
-			"แยกสิ่งที่ควรเริ่มจากสิ่งที่ควรรอ ทดสอบสมมติฐานกับข้อมูลที่มี และปรับ Priority List ให้สอดคล้องกับสภาพจริง",
+			__cms("page_ebe63f1e"),
 	},
 	{
-		marker: "วันที่ 12–14",
-		title: "สรุปทิศทางและ Action Direction",
+		marker: __cms("page_cd44e899"),
+		title: __cms("page_86b168ce"),
 		description:
-			"สรุป Root Cause Summary, Priority List และ 30-Day Action Direction — พร้อมชี้ว่าถ้าต้องลงลึก ควรไปต่อในมิติใด",
+			__cms("page_1bf98dbe"),
 	},
 ];
 
 const principleSteps = [
 	{
 		stepNumber: 1,
-		title: "อ่านบริบทและจัดกลุ่มปัญหา",
+		title: __cms("page_4e6c9f69"),
 		description:
-			"เริ่มจากสภาพจริง ไม่ใช่ brief สมบูรณ์ จัดกลุ่มอาการที่เกิดซ้ำ และแยกออกจากเรื่องเฉพาะหน้า",
+			__cms("page_de8ae8bc"),
 	},
 	{
 		stepNumber: 2,
-		title: "ระบุสมมติฐานสาเหตุและจัดลำดับ",
+		title: __cms("page_65fe57aa"),
 		description:
-			"ตั้งสมมติฐานสาเหตุหลัก จัดลำดับสิ่งที่ควรแตะก่อน และแยกสิ่งที่ยังไม่ควรรีบลงทุนแก้",
+			__cms("page_250ac328"),
 	},
 	{
 		stepNumber: 3,
-		title: "สรุปทิศทางการลงมือช่วงแรก",
+		title: __cms("page_9353160b"),
 		description:
-			"กำหนด 30-Day Action Direction และชี้ว่าถ้าต้องลงลึก ควรไปต่อในมิติใดของ SE Ocean",
+			__cms("page_53ffcb32"),
 	},
 ];
 
 const pillars = [
 	{
-		label: "วินิจฉัยระบบและโครงสร้าง",
+		label: __cms("page_a3e21c2c"),
 		href: "/diagnosis",
 		description:
-			"เมื่อต้องตรวจ workflow, authority, responsibility และ decision flow ให้ลึกขึ้น",
+			__cms("page_df1a1858"),
 	},
 	{
-		label: "เปลี่ยนแปลงองค์กร",
+		label: __cms("page_b73afb27"),
 		href: "/transformation",
-		description: "เมื่อต้องจัดบทบาท อำนาจตัดสินใจ และ operating model ใหม่",
+		description: __cms("page_7d12cd5b"),
 	},
 	{
-		label: "AI และระบบอัตโนมัติ",
+		label: __cms("page_9a9ca824"),
 		href: "/automation",
 		description:
-			"เมื่อ workflow พร้อมพอจะออกแบบ AI หรือ automation อย่างปลอดภัย",
+			__cms("page_85ec47a1"),
 	},
 	{
-		label: "ระบบวัดผลและการตัดสินใจ",
+		label: __cms("page_cc496891"),
 		href: "/performance",
 		description:
-			"เมื่อต้องเชื่อม KPI, dashboard, governance และการตัดสินใจเข้าด้วยกัน",
+			__cms("page_6098d27b"),
 	},
 	{
-		label: "แทรกแซงโครงสร้าง",
+		label: __cms("page_347d0288"),
 		href: "/intervention",
 		description:
-			"เมื่อระบบติดขัดจนต้องจัด decision flow หรือโครงสร้างชั่วคราวใหม่",
+			__cms("page_6e292adf"),
 	},
 ];
 
 const faqs = [
 	{
-		question: "Problem Clarity Sprint ต่างจาก Business Clarity Session อย่างไร?",
+		question: __cms("page_8d9115af"),
 		answer:
-			"Business Clarity Session เป็น session แรก 90 นาที (฿4,900) สำหรับอ่านปัญหาระดับแรกและระบุทิศทาง ส่วน Problem Clarity Sprint เป็นงาน 7–14 วัน (เริ่มต้น ฿25,000) ที่ลงรายละเอียดมากกว่า เหมาะเมื่อเห็นขอบเขตปัญหาเบื้องต้นแล้วและต้องการจัดโครงสร้างให้ชัดขึ้น",
+			__cms("page_656485ef"),
 	},
 	{
-		question: "ถ้าจบ Sprint แล้วต้องทำ Diagnosis ต่อไหม?",
+		question: __cms("page_fe682678"),
 		answer:
-			"ไม่เสมอไป บางเคสได้ทิศทางพอสำหรับเริ่มจัดลำดับสิ่งที่ควรทำก่อน แต่ถ้าพบว่าปัญหาเกิดจากโครงสร้างที่ลึกกว่า เช่น workflow, อำนาจตัดสินใจ หรือความรับผิดชอบที่ไม่ชัด งานต่อไปอาจเป็น Systems Diagnosis and Architecture",
+			__cms("page_ee08a0fd"),
 	},
 	{
-		question: "ได้แผน implementation เต็มไหม?",
+		question: __cms("page_52068a30"),
 		answer:
-			"ไม่ได้ Sprint ให้ 30-Day Action Direction และลำดับสิ่งที่ควรแตะก่อน ไม่ใช่แผน implementation เต็มหรือ blueprint ของระบบทั้งหมด",
+			__cms("page_21c05fdf"),
 	},
 	{
-		question: "เหมาะกับใคร?",
+		question: __cms("page_6f2f68f8"),
 		answer:
-			"เจ้าของธุรกิจหรือผู้บริหารทีมขนาดเล็กถึงกลาง (10–150 คน) ที่เริ่มเห็นขอบเขตปัญหาเบื้องต้นแล้ว และต้องการจัดโครงสร้างปัญหาให้ชัดพอสำหรับตัดสินใจลงทุนต่อ",
+			__cms("page_50ff3349"),
 	},
 	{
-		question: "ถ้ายังไม่รู้ว่าปัญหาอยู่ตรงไหน ควรเริ่มที่ Sprint ไหม?",
+		question: __cms("page_05938860"),
 		answer:
-			"ถ้ายังไม่แน่ใจ ให้เริ่มจาก Business Clarity Session ก่อน (90 นาที · ฿4,900) เพื่ออ่านปัญหาระดับแรกและระบุทิศทาง Sprint เหมาะเมื่อเห็นขอบเขตปัญหาเบื้องต้นแล้ว",
+			__cms("page_5ad88414"),
 	},
 	{
-		question: "ต้องเตรียมอะไรก่อนเริ่ม Sprint?",
+		question: __cms("page_f411e34b"),
 		answer:
-			"ไม่ต้องเตรียม brief สมบูรณ์ แต่ควรมีบริบทปัญหาเบื้องต้น ถ้ามี workflow หรือ org chart อยู่แล้วสามารถส่งให้ดูล่วงหน้าได้ ช่วยให้เริ่มจัดกลุ่มปัญหาได้เร็วขึ้น",
+			__cms("page_cd2fc4c0"),
 	},
 ];
 
 const finalCta = {
-	headline: "พร้อมจัดโครงสร้างปัญหาให้ชัดขึ้น?",
+	headline: __cms("page_623eff83"),
 	body:
-		"คุยขอบเขตก่อนได้เลย หรือถ้ายังไม่แน่ใจว่าปัญหาอยู่ตรงไหน เริ่มจาก Business Clarity Session ก่อน",
-	cta_label: "คุยขอบเขต Sprint",
+		__cms("page_b8a2c6eb"),
+	cta_label: __cms("page_5353f79b"),
 	cta_url: "/contact",
-	meta: "7–14 วัน · เริ่มต้น ฿25,000 · เหมาะหลังจากเห็นขอบเขตปัญหาแล้ว",
+	meta: __cms("page_cc9d66ab"),
 };
 
 const structuredData = [
 	{
 		"@context": "https://schema.org",
 		"@type": "Service",
-		name: "Problem Clarity Sprint",
+		name: __cms("page_2ac6a435"),
 		provider: { "@type": "Organization", name: SITE_NAME },
 		description: seoDescription,
 		url: absoluteUrl("/problem-clarity-sprint"),
-		areaServed: { "@type": "Country", name: "Thailand" },
+		areaServed: { "@type": "Country", name: __cms("text_6e49e650") },
 		serviceType:
-			"Structured problem mapping and action direction for business owners",
+			__cms("page_cf76c342"),
 		audience: {
 			"@type": "Audience",
-			audienceType: "Business owners, founders, and leadership teams",
+			audienceType: __cms("page_2c346cc1"),
 		},
 		offers: {
 			"@type": "Offer",
-			name: "Problem Clarity Sprint",
+			name: __cms("page_2ac6a435"),
 			url: absoluteUrl("/contact"),
 			price: "25000",
 			priceCurrency: "THB",
 			description:
-				"งาน 7–14 วัน เพื่อจัดโครงสร้างปัญหา สรุปลำดับสิ่งที่ควรแก้ และวางทิศทางการลงมือ",
+				__cms("page_bf206e89"),
 			availability: "https://schema.org/InStock",
 		},
 	},
@@ -216,13 +219,13 @@ const structuredData = [
 			{
 				"@type": "ListItem",
 				position: 1,
-				name: "หน้าแรก",
+				name: __cms("page_4e7df889"),
 				item: absoluteUrl("/"),
 			},
 			{
 				"@type": "ListItem",
 				position: 2,
-				name: "Problem Clarity Sprint",
+				name: __cms("page_2ac6a435"),
 				item: absoluteUrl("/problem-clarity-sprint"),
 			},
 		],
@@ -250,18 +253,18 @@ const structuredData = [
 			{/* Sprint scope bar — 7–14 days / ฿25,000 */}
 			<div class="price-bar">
 				<div class="price-block">
-					<span class="price-label">ระยะเวลา</span>
-					<span class="price-amount">7–14 วัน</span>
+					<span class="price-label">{__cms("span_253ad477")}</span>
+					<span class="price-amount">{__cms("span_47f641ff")}</span>
 				</div>
 				<div class="price-divider" aria-hidden="true"></div>
 				<div class="price-block">
-					<span class="price-label">เริ่มต้น</span>
+					<span class="price-label">{__cms("span_6642c9d7")}</span>
 					<span class="price-amount">฿25,000</span>
 				</div>
 				<div class="price-divider" aria-hidden="true"></div>
 				<div class="price-block">
-					<span class="price-label">เหมาะเมื่อ</span>
-					<span class="price-amount">เห็นขอบเขตปัญหาเบื้องต้นแล้ว</span>
+					<span class="price-label">{__cms("span_2d3bac8c")}</span>
+					<span class="price-amount">{__cms("span_1b3ae461")}</span>
 				</div>
 			</div>
 
@@ -275,18 +278,15 @@ const structuredData = [
 			</div>
 
 			<p class="hero-note">
-				<span class="hero-note-mark" aria-hidden="true">·</span>
-				ถ้ายังไม่แน่ใจว่าปัญหาอยู่ตรงไหน ให้เริ่มจาก
-				<a href="/contact">Business Clarity Session</a> ก่อน (90 นาที · ฿4,900)
-			</p>
+				<span class="hero-note-mark" aria-hidden="true">·</span>{__cms("p_68a2c75b")}<a href={__cms("href_4eb95063")}>{__cms("a_08b305d3")}</a>{__cms("p_b90d39b5")}</p>
 		</div>
 	</section>
 
 	<section id="deliverables" class="deliverables-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow-label">สิ่งที่คุณจะได้</p>
-				<h2>4 สิ่งที่ได้จาก Problem Clarity Sprint</h2>
+				<p class="eyebrow-label">{__cms("p_0a0e6c56")}</p>
+				<h2>{__cms("h2_cb84438c")}</h2>
 			</div>
 			<div class="deliverables-grid">
 				{deliverables.map((d) => (
@@ -314,8 +314,8 @@ const structuredData = [
 	<section id="process" class="timeline-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow-label">โครงของงาน</p>
-				<h2>7–14 วันนี้ทำอะไรบ้าง</h2>
+				<p class="eyebrow-label">{__cms("p_c49af7ae")}</p>
+				<h2>{__cms("h2_28332000")}</h2>
 			</div>
 			<ol class="timeline">
 				{sessionFlow.map((step) => (
@@ -334,8 +334,8 @@ const structuredData = [
 	<section class="steps-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow-label">หลักคิด</p>
-				<h2>3 ขั้น จากอาการที่เห็น<br />สู่ทิศทางการลงมือที่ชัดขึ้น</h2>
+				<p class="eyebrow-label">{__cms("p_b9736b95")}</p>
+				<h2>{__cms("h2_ca9bd36a")}<br />{__cms("h2_cfedea92")}</h2>
 			</div>
 			<div class="steps-grid">
 				{principleSteps.map((step) => (
@@ -353,12 +353,9 @@ const structuredData = [
 	<section class="next-section section">
 		<div class="container next-shell">
 			<div class="next-heading">
-				<p class="eyebrow-label">ต่อจากนี้</p>
-				<h2>จาก Sprint สู่ขอบเขตงานที่ชัดขึ้น</h2>
-				<p>
-					เมื่อปัญหาชัดขึ้นแล้ว งานต่อไปอาจลงลึกในหนึ่งในห้ามิติของ SE Ocean
-					ตามสภาพจริงที่ Sprint ชี้ให้เห็น
-				</p>
+				<p class="eyebrow-label">{__cms("p_46071602")}</p>
+				<h2>{__cms("h2_baafb945")}</h2>
+				<p>{__cms("p_32474d4f")}</p>
 			</div>
 			<ul class="next-list">
 				{pillars.map((pillar) => (
@@ -377,8 +374,8 @@ const structuredData = [
 	<section id="faq" class="faq-section section">
 		<div class="container faq-shell">
 			<div class="faq-heading">
-				<p class="eyebrow-label">คำถามที่พบบ่อย</p>
-				<h3 class="faq-title">คำตอบสั้น ๆ ก่อนเริ่ม Sprint</h3>
+				<p class="eyebrow-label">{__cms("p_28fa4761")}</p>
+				<h3 class="faq-title">{__cms("h3_7e341411")}</h3>
 			</div>
 			<div class="faq-list">
 				{faqs.map((faq) => (

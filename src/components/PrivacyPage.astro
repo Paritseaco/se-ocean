@@ -1,0 +1,11 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-PrivacyPage");
+
+import Base from '../layouts/Base.astro';
+import {cmsData,type WebsiteLibrary} from '../lib/website-content';
+const release=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default');
+interface Props{lang?:'th'|'en'}
+const {lang='en'}=Astro.props;const th=lang==='th';
+---
+<Base hideContext lang={lang} title={th?__cms("title_242183b4"):__cms("title_c507f7c3")}><div class="company-experience"><section class="experience-section"><div class="experience-wrap reading-column"><h1>{th?__cms("copy_b0e3157d"):__cms("copy_fbad924a")}</h1><p>2026-10-30</p>{release[lang].privacySections.map(([title,body])=><section><h2>{title}</h2><p>{body}</p></section>)}<a class="experience-link" href={__cms("href_96e061fe")}>{__cms("a_f8e61e6d")}</a></div></section></div></Base>

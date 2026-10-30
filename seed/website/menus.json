@@ -1,0 +1,236 @@
+[
+  {
+    "id": "menu:primary:en",
+    "name": "primary",
+    "label": "Primary navigation",
+    "locale": "en",
+    "items": [
+      {
+        "type": "custom",
+        "label": "How we help",
+        "url": "/en/services"
+      },
+      {
+        "type": "custom",
+        "label": "Stories & work",
+        "url": "/en/thinking"
+      },
+      {
+        "type": "custom",
+        "label": "Learning & teams",
+        "url": "/en/learning"
+      },
+      {
+        "type": "custom",
+        "label": "About SE Ocean",
+        "url": "/en/about"
+      },
+      {
+        "type": "custom",
+        "label": "Let’s talk",
+        "url": "/en/start",
+        "cssClasses": "nav-cta"
+      }
+    ]
+  },
+  {
+    "id": "menu:primary:th",
+    "name": "primary",
+    "label": "เมนูหลัก",
+    "locale": "th",
+    "translationOf": "menu:primary:en",
+    "items": [
+      {
+        "type": "custom",
+        "label": "เราช่วยธุรกิจอย่างไร",
+        "url": "/services"
+      },
+      {
+        "type": "custom",
+        "label": "เรื่องราวและงาน",
+        "url": "/thinking"
+      },
+      {
+        "type": "custom",
+        "label": "เรียนรู้และพัฒนาทีม",
+        "url": "/learning"
+      },
+      {
+        "type": "custom",
+        "label": "รู้จัก SE Ocean",
+        "url": "/about"
+      },
+      {
+        "type": "custom",
+        "label": "คุยเรื่องธุรกิจของคุณ",
+        "url": "/start",
+        "cssClasses": "nav-cta"
+      }
+    ]
+  },
+  {
+    "id": "menu:footer:th",
+    "name": "footer",
+    "label": "เมนูส่วนท้าย",
+    "locale": "th",
+    "items": [
+      {
+        "type": "custom",
+        "label": "งานที่จ้างได้",
+        "url": "#",
+        "children": [
+          {
+            "type": "custom",
+            "label": "วางกลยุทธ์และแผนธุรกิจ",
+            "url": "/services#strategy"
+          },
+          {
+            "type": "custom",
+            "label": "ร่วมพัฒนาโครงการใหม่",
+            "url": "/services#new-work"
+          },
+          {
+            "type": "custom",
+            "label": "ออกแบบองค์กรและการทำงาน",
+            "url": "/services#operating-design"
+          },
+          {
+            "type": "custom",
+            "label": "สร้างเครื่องมือและระบบ",
+            "url": "/services#systems"
+          }
+        ]
+      },
+      {
+        "type": "custom",
+        "label": "รู้จัก SE Ocean",
+        "url": "#",
+        "children": [
+          {
+            "type": "custom",
+            "label": "คู่มือและบทความ",
+            "url": "/resources"
+          },
+          {
+            "type": "custom",
+            "label": "ความเป็นส่วนตัว",
+            "url": "/privacy"
+          },
+          {
+            "type": "custom",
+            "label": "Company Profile ภาษาไทย",
+            "url": "/downloads/se-ocean-company-profile-th.pdf"
+          },
+          {
+            "type": "custom",
+            "label": "วิธีทำงานร่วมกัน",
+            "url": "/how-we-work"
+          },
+          {
+            "type": "custom",
+            "label": "กรณีจริงและวิธีคิด",
+            "url": "/thinking"
+          },
+          {
+            "type": "custom",
+            "label": "ปาริศ ผู้ก่อตั้ง",
+            "url": "/founder"
+          },
+          {
+            "type": "custom",
+            "label": "เกี่ยวกับบริษัท",
+            "url": "/about"
+          },
+          {
+            "type": "custom",
+            "label": "เงื่อนไขการว่าจ้าง",
+            "url": "/commercial-terms"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu:footer:en",
+    "name": "footer",
+    "label": "Footer navigation",
+    "locale": "en",
+    "translationOf": "menu:footer:th",
+    "items": [
+      {
+        "type": "custom",
+        "label": "Commissionable work",
+        "url": "#",
+        "children": [
+          {
+            "type": "custom",
+            "label": "Business strategy & planning",
+            "url": "/en/services#strategy"
+          },
+          {
+            "type": "custom",
+            "label": "New initiatives",
+            "url": "/en/services#new-work"
+          },
+          {
+            "type": "custom",
+            "label": "Organisation & workflow design",
+            "url": "/en/services#operating-design"
+          },
+          {
+            "type": "custom",
+            "label": "Internal tools & systems",
+            "url": "/en/services#systems"
+          }
+        ]
+      },
+      {
+        "type": "custom",
+        "label": "Get to know SE Ocean",
+        "url": "#",
+        "children": [
+          {
+            "type": "custom",
+            "label": "Guides and articles",
+            "url": "/en/resources"
+          },
+          {
+            "type": "custom",
+            "label": "Privacy",
+            "url": "/en/privacy"
+          },
+          {
+            "type": "custom",
+            "label": "Company Profile",
+            "url": "/downloads/se-ocean-company-profile-en.pdf"
+          },
+          {
+            "type": "custom",
+            "label": "How we work",
+            "url": "/en/how-we-work"
+          },
+          {
+            "type": "custom",
+            "label": "Work and thinking",
+            "url": "/en/thinking"
+          },
+          {
+            "type": "custom",
+            "label": "Meet Parit",
+            "url": "/en/founder"
+          },
+          {
+            "type": "custom",
+            "label": "About the company",
+            "url": "/en/about"
+          },
+          {
+            "type": "custom",
+            "label": "Commercial terms",
+            "url": "/en/commercial-terms"
+          }
+        ]
+      }
+    ]
+  }
+]

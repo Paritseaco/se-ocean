@@ -1,3 +1,4 @@
+import {cmsData} from './website-content';
 import type { SiteLang } from "./site";
 
 export type NavigationContext = {
@@ -15,10 +16,10 @@ type ContextRule = {
 	description: (path: string, lang: SiteLang) => string;
 };
 
-const t = (lang: SiteLang, en: string, th: string) => lang === "th" ? th : en;
-const localizedPath = (path: string, lang: SiteLang) => lang === "th" ? `/th${path === "/" ? "" : path}` : path;
+const t = (lang: SiteLang, en: string, th: string) => cmsData<Record<string,string>>("navigation-copy","phrases")[lang === "th" ? th : en];
+const localizedPath = (path: string, lang: SiteLang) => lang === "en" ? `/en${path === "/" ? "" : path}` : path;
 const cleanPath = (pathname: string) => {
-	const withoutLocale = pathname === "/th" ? "/" : pathname.replace(/^\/th(?=\/)/, "");
+	const withoutLocale = pathname === "/en" ? "/" : pathname.replace(/^\/en(?=\/)/, "");
 	return withoutLocale.length > 1 ? withoutLocale.replace(/\/$/, "") : withoutLocale;
 };
 const detailRole = (path: string, root: string, lang: SiteLang, detailEn: string, detailTh: string) => (
@@ -165,7 +166,7 @@ export function getNavigationContext(pathname: string, lang: SiteLang): Navigati
 		};
 	}
 	return {
-		areaLabel: rule.area[lang],
+		areaLabel: t(lang,rule.area.en,rule.area.th),
 		areaHref: localizedPath(rule.areaPath, lang),
 		roleLabel: rule.role(path, lang),
 		roleDescription: rule.description(path, lang),

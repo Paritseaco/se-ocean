@@ -1,0 +1,292 @@
+{
+  "reviewed": "2026-10-30",
+  "sources": "Live Paritsea pages, linked Credentials TH/EN and CV EN dated 2026-10-29, read-only repository",
+  "languages": {
+    "th": {
+      "evidence": [
+        {
+          "id": "seocean",
+          "kind": "company",
+          "title": "SEOcean / SE Ocean",
+          "url": "https://paritsea.co/experiences/work/se-ocean-founder",
+          "body": "ปาริศก่อตั้งและนำบริษัทตั้งแต่มีนาคม 2024 โดยเริ่มจาก SEO ก่อนขยายขอบเขตงาน",
+          "limit": "หลักฐานของบริษัทเดิมชื่อ SEOcean ไม่ใช่ข้ออ้างว่ารับผิดชอบลูกค้าทุกรายจากประสบการณ์ก่อนหน้า"
+        },
+        {
+          "id": "company-seo",
+          "kind": "company",
+          "title": "SEOcean · SEO for a home-building business",
+          "url": "https://paritsea.co/experiences/projects/real-estate-seo-2024",
+          "body": "ผลงาน SEOcean ภายใต้การนำของปาริศ กรกฎาคม–สิงหาคม 2024 เชื่อมโจทย์บริการ พื้นที่ให้บริการ On-page และเส้นทางติดต่อ",
+          "limit": "ภาพหลักฐานเป็นช่วงเดือนแรก ไม่ใช่ผลปัจจุบัน ไม่เพิ่มข้ออ้างเรื่องรายได้หรือ ROI และไม่ระบุชื่อลูกค้าเกินข้อมูลที่เผยแพร่"
+        },
+        {
+          "id": "oliver",
+          "kind": "previous",
+          "title": "OLIVER APAC / Unilever Thailand",
+          "url": "https://paritsea.co/experiences/work/oliver-unilever-seo",
+          "body": "SEO Specialist ภายใต้ทีม OLIVER APAC ดูแลงาน SEO ตลาดไทยของ Unilever มิถุนายน 2023–พฤษภาคม 2024",
+          "limit": "ประสบการณ์ผู้ก่อตั้งผ่านองค์กรอื่น ไม่ใช่การรับรองบริษัทหรือการระบุ Unilever เป็นลูกค้า SE Ocean"
+        },
+        {
+          "id": "chewathai",
+          "kind": "previous",
+          "title": "Chewathai website optimisation",
+          "url": "https://paritsea.co/experiences/work/chewathai-website-optimization",
+          "body": "งานอิสระปรับความเร็วและประสิทธิภาพเว็บไซต์ โดยมี UX และภาพเป็นส่วนของงาน",
+          "limit": "ประสบการณ์งานอิสระ อ้างเฉพาะบทบาท ไม่เพิ่มตัวเลขผลลัพธ์"
+        },
+        {
+          "id": "independent",
+          "kind": "previous",
+          "title": "Strategic marketing",
+          "url": "https://paritsea.co/experiences/work/independent-strategic-marketing",
+          "body": "ประสบการณ์อิสระด้านเนื้อหา การตลาด เว็บไซต์ และ SEO",
+          "limit": "เป็นประสบการณ์ก่อนและนอกบริษัท ต้องตรวจบริบทของแต่ละงาน"
+        },
+        {
+          "id": "farm",
+          "kind": "personal",
+          "title": "Farm Fun Village Organic",
+          "url": "https://paritsea.co/experiences/projects/farm-fun-village",
+          "body": "ประสบการณ์ริเริ่มและพัฒนาโครงการ เชื่อมข้อจำกัดธุรกิจ สินค้า การตรวจสอบ และแบรนด์",
+          "limit": "บันทึกผู้ก่อตั้ง ผลเชิงพาณิชย์ที่รายงานยังไม่ตรวจสอบโดยบุคคลที่สาม"
+        },
+        {
+          "id": "figsense",
+          "kind": "experiment",
+          "title": "Figsense",
+          "url": "https://paritsea.co/experiences/projects/farm-fun-village",
+          "body": "ศึกษาพืช พัฒนาผลิตภัณฑ์ต้นแบบ และนำเสนอแนวคิดจากโอกาสของเกษตรกรไทย",
+          "limit": "โครงการและต้นแบบ ไม่ใช่หลักฐานว่ามีบริการอาหารพร้อมขายหรือผ่านการรับรองผลิตภัณฑ์"
+        },
+        {
+          "id": "agensea",
+          "kind": "experiment",
+          "title": "Yaru Creator / AgenSea",
+          "url": "https://paritsea.co/experiences/learning/yaru-creator-2025",
+          "body": "โครงการสำรวจและพัฒนาต้นแบบการนำ AI มาใช้กับงาน",
+          "limit": "ไม่ใช้ยืนยันว่าเป็นผลิตภัณฑ์พร้อมขายหรือระบบ production ของลูกค้า"
+        },
+        {
+          "id": "teaching",
+          "kind": "previous",
+          "title": "Teaching / workshops",
+          "url": "https://paritsea.co/experiences/speaking/mfu-mba-wordpress-seo-2024",
+          "body": "ประสบการณ์สอนนักศึกษา MBA และสอนการนำ AI มาใช้กับงานของเจ้าของธุรกิจ",
+          "limit": "ตรวจรายละเอียดงานสอนจากหน้าต้นทางก่อนตกลงหลักสูตร ไม่อ้างผลการเรียนรู้ที่ไม่มีการประเมิน"
+        }
+      ],
+      "services": {
+        "strategy": {
+          "ready": "เจ้าของโจทย์ เป้าหมาย ลูกค้าที่ต้องการเข้าถึง ข้อมูลธุรกิจที่เปิดให้ดูได้ และข้อจำกัดด้านเวลา ทีม และงบประมาณ",
+          "process": "ร่วมตั้งเป้าหมาย → ตรวจข้อมูลและทางเลือก → เลือกทิศทาง → จัดลำดับงานและวิธีติดตามผล",
+          "outputs": [
+            "บันทึกโจทย์และข้อสมมติที่ต้องตรวจ",
+            "แผนธุรกิจหรือแผนการตลาดตามขอบเขต รวม SEO/Search และเนื้อหาเมื่อเกี่ยวข้อง",
+            "ลำดับงาน ผู้รับผิดชอบ และตัวชี้วัดที่ตรวจจากข้อมูลที่มีได้"
+          ],
+          "role": "ปาริศร่วมค้นคว้า วิเคราะห์ วางกลยุทธ์ และทบทวนแผนกับผู้ตัดสินใจ งานวิจัยเฉพาะสาขาหรือการผลิตปริมาณมากต้องตกลงผู้ร่วมงานเพิ่ม",
+          "limits": "ตรวจรับจากความครบของทางเลือก เหตุผล และแผนที่ตกลง ไม่รวมการรับประกันยอดขาย อันดับค้นหา หรือ ROI การซื้อสื่อและค่าบริการเครื่องมือเป็นขอบเขตแยก",
+          "proof": [
+            "company-seo",
+            "seocean",
+            "oliver",
+            "independent"
+          ]
+        },
+        "new-work": {
+          "ready": "แนวคิดหรือโอกาสที่อยากพัฒนา ผู้ใช้เป้าหมาย ผู้ตัดสินใจ และทีมที่พร้อมทดลองในขอบเขตเล็ก",
+          "process": "กำหนดคุณค่าและผู้ใช้ → ออกแบบบริการหรือประสบการณ์ → สร้างต้นแบบ → ทดลองและสรุปสิ่งที่ควรพัฒนาต่อ",
+          "outputs": [
+            "แนวคิดบริการหรือผลิตภัณฑ์พร้อมข้อสมมติที่ต้องทดสอบ",
+            "โครงสร้างเว็บไซต์ ประสบการณ์ผู้ใช้ หรือต้นแบบตามขอบเขต",
+            "แผนทดลอง เกณฑ์เรียนรู้ และข้อเสนอสำหรับขั้นต่อไป"
+          ],
+          "role": "ปาริศร่วมคิด วางรูปแบบ และพัฒนาต้นแบบ งานภาพเฉพาะทาง วิศวกรรมเฉพาะด้าน และการผลิตจริงต้องประเมินทีมร่วมก่อนตกลง",
+          "limits": "ตรวจรับจากต้นแบบและสถานการณ์ทดลองที่ตกลง ต้นแบบยังไม่เท่ากับผลิตภัณฑ์พร้อมขาย การรับรอง กฎหมายเฉพาะอุตสาหกรรม และการผลิตขนาดใหญ่ไม่รวมโดยอัตโนมัติ",
+          "proof": [
+            "farm",
+            "figsense",
+            "agensea"
+          ]
+        },
+        "operating-design": {
+          "ready": "ตัวอย่างงานจริง คนที่เกี่ยวข้อง ผู้ถืออำนาจตัดสินใจ และเวลาของทีมสำหรับทบทวนและทดลอง",
+          "process": "ตามเส้นทางงาน → ตรวจบทบาทและข้อยกเว้น → ร่วมออกแบบ → ทดลองกับทีม → ส่งต่อและทบทวน",
+          "outputs": [
+            "แผนภาพงาน บทบาท การตัดสินใจ และการส่งต่อ",
+            "แนวทางจัดการข้อยกเว้นและจุดที่ต้องให้คนตัดสินใจ",
+            "คู่มือหรือเวิร์กช็อป พร้อมบันทึกผลทดลองและประเด็นค้าง"
+          ],
+          "role": "ปาริศร่วมตั้งโจทย์ สัมภาษณ์ ออกแบบ และอำนวยการเรียนรู้ ผู้บริหารยังถือการตัดสินใจและความรับผิดชอบบุคลากร งาน HR หรือกฎหมายต้องใช้ผู้เชี่ยวชาญที่เหมาะสม",
+          "limits": "ตรวจรับจากตัวอย่างงานและความเข้าใจร่วมที่ตกลง หลักฐานเดิมแสดงประสบการณ์เชื่อมทีมและถ่ายทอดความรู้ ยังไม่ใช้ยืนยันผลการเปลี่ยนองค์กรขนาดใหญ่ ไม่รวมการรับประกันพฤติกรรมหรือประสิทธิภาพทีม",
+          "proof": [
+            "oliver",
+            "teaching"
+          ]
+        },
+        "systems": {
+          "ready": "ผู้ใช้และเจ้าของระบบ ตัวอย่างข้อมูลที่ใช้ได้อย่างเหมาะสม สิทธิ์เข้าถึงที่จำเป็น และขอบเขตดูแลหลังส่งมอบ",
+          "process": "กำหนดงานและข้อมูล → ออกแบบ → พัฒนา → ทดสอบกรณีปกติและข้อยกเว้น → ส่งมอบพร้อมวิธีดูแล",
+          "outputs": [
+            "เว็บไซต์หรือเครื่องมือที่ทำงานได้ตามขอบเขต พร้อม SEO ทางเทคนิคเมื่อเกี่ยวข้อง",
+            "การเชื่อมข้อมูลหรือ AI ที่กำหนดจุดตรวจโดยคนและข้อจำกัดชัดเจน",
+            "ผลทดสอบ คู่มือ รายการบัญชีและค่าใช้จ่าย และขอบเขตบำรุงรักษา"
+          ],
+          "role": "ปาริศร่วมออกแบบ พัฒนา และตรวจงาน ระบบที่ต้องใช้ความปลอดภัย วิศวกรรม หรือ integration เฉพาะทางต้องประเมินผู้ร่วมงานก่อนรับขอบเขต",
+          "limits": "ตรวจรับจากสถานการณ์ใช้งานและสภาพแวดล้อมที่ตกลง ค่า hosting/API/license และการดูแลต่อเนื่องแยกตกลง ไม่รับประกันคำตอบ AI และไม่ใช่งานพัฒนาระบบทุกชนิด",
+          "proof": [
+            "company-seo",
+            "chewathai",
+            "seocean",
+            "agensea"
+          ]
+        }
+      }
+    },
+    "en": {
+      "evidence": [
+        {
+          "id": "seocean",
+          "kind": "company",
+          "title": "SEOcean / SE Ocean",
+          "url": "https://paritsea.co/experiences/work/se-ocean-founder",
+          "body": "Parit founded and has led the company since March 2024, starting with SEO and later broadening its work.",
+          "limit": "The same company previously communicated as SEOcean; this does not transfer earlier employer clients to SE Ocean."
+        },
+        {
+          "id": "company-seo",
+          "kind": "company",
+          "title": "SEOcean · SEO for a home-building business",
+          "url": "https://paritsea.co/experiences/projects/real-estate-seo-2024",
+          "body": "SEOcean work under Parit’s leadership, July–August 2024, connecting service and location needs, on-page work and the contact journey.",
+          "limit": "Evidence covers the first month, not current performance. No revenue or ROI claim is added and the client is not identified beyond the published account."
+        },
+        {
+          "id": "oliver",
+          "kind": "previous",
+          "title": "OLIVER APAC / Unilever Thailand",
+          "url": "https://paritsea.co/experiences/work/oliver-unilever-seo",
+          "body": "SEO Specialist through OLIVER APAC, responsible for Unilever’s Thai-market SEO, June 2023–May 2024.",
+          "limit": "Founder experience through another organisation; neither endorsement nor a SE Ocean client claim."
+        },
+        {
+          "id": "chewathai",
+          "kind": "previous",
+          "title": "Chewathai website optimisation",
+          "url": "https://paritsea.co/experiences/work/chewathai-website-optimization",
+          "body": "Freelance website speed and performance work, including UX and images.",
+          "limit": "Independent experience; role only, with no additional outcome figures."
+        },
+        {
+          "id": "independent",
+          "kind": "previous",
+          "title": "Strategic marketing",
+          "url": "https://paritsea.co/experiences/work/independent-strategic-marketing",
+          "body": "Independent experience across content, marketing, websites and SEO.",
+          "limit": "Experience before and outside the company; individual engagement context matters."
+        },
+        {
+          "id": "farm",
+          "kind": "personal",
+          "title": "Farm Fun Village Organic",
+          "url": "https://paritsea.co/experiences/projects/farm-fun-village",
+          "body": "Founder project experience connecting business constraints, products, verification and brand.",
+          "limit": "Founder account; reported commercial outcomes have not been independently audited."
+        },
+        {
+          "id": "figsense",
+          "kind": "experiment",
+          "title": "Figsense",
+          "url": "https://paritsea.co/experiences/projects/farm-fun-village",
+          "body": "Plant research, product prototyping and concept presentation around opportunities for Thai growers.",
+          "limit": "Project and prototype evidence, not a ready-to-sell food service or product certification claim."
+        },
+        {
+          "id": "agensea",
+          "kind": "experiment",
+          "title": "Yaru Creator / AgenSea",
+          "url": "https://paritsea.co/experiences/learning/yaru-creator-2025",
+          "body": "Exploratory project and prototypes for applying AI to work.",
+          "limit": "Not evidence of a market-ready product or a client production deployment."
+        },
+        {
+          "id": "teaching",
+          "kind": "previous",
+          "title": "Teaching / workshops",
+          "url": "https://paritsea.co/experiences/speaking/mfu-mba-wordpress-seo-2024",
+          "body": "Experience teaching MBA students and helping business owners apply AI to their work.",
+          "limit": "Check individual teaching records before agreeing a course; no unevaluated learning-outcome claims."
+        }
+      ],
+      "services": {
+        "strategy": {
+          "ready": "A decision owner, objectives, intended customers, accessible business evidence and constraints on time, team and budget.",
+          "process": "Frame the objective → examine evidence and options → choose a direction → define priorities and review measures.",
+          "outputs": [
+            "A brief separating evidence, assumptions and open questions",
+            "An agreed business or marketing plan, including SEO/Search and content when relevant",
+            "Priorities, owners and measures supported by available data"
+          ],
+          "role": "Parit researches, analyses, develops the strategy and reviews choices with the decision owner. Specialist research or high-volume production needs separately agreed collaborators.",
+          "limits": "Acceptance concerns the agreed options, rationale and usable plan. Sales, search rankings and ROI are not guaranteed. Media buying and tool fees require separate scope.",
+          "proof": [
+            "company-seo",
+            "seocean",
+            "oliver",
+            "independent"
+          ]
+        },
+        "new-work": {
+          "ready": "An idea or opportunity, intended users, a decision owner and a team able to run a bounded pilot.",
+          "process": "Define value and users → design the service or experience → build a prototype → test and decide what to develop next.",
+          "outputs": [
+            "A service or product concept with explicit assumptions",
+            "An agreed website structure, user experience or working prototype",
+            "A pilot plan, learning criteria and next-stage recommendations"
+          ],
+          "role": "Parit shapes the concept, delivery model and prototype. Specialist visual work, engineering and production need a separately assessed team.",
+          "limits": "Acceptance uses agreed prototype and pilot scenarios. A prototype is not automatically a market-ready product. Certification, sector-specific legal advice and scaled production are separate.",
+          "proof": [
+            "farm",
+            "figsense",
+            "agensea"
+          ]
+        },
+        "operating-design": {
+          "ready": "Real work examples, participating colleagues, the decision owner and time for review and trials.",
+          "process": "Trace the work → examine roles and exceptions → co-design → trial with the team → hand over and review.",
+          "outputs": [
+            "Workflow, role, decision and handover maps",
+            "Exception handling and human decision points",
+            "An agreed playbook or workshop, trial notes and unresolved questions"
+          ],
+          "role": "Parit frames the work, interviews, designs and facilitates learning. Leaders retain executive and people decisions. HR and legal work need appropriate specialists.",
+          "limits": "Acceptance follows agreed work scenarios and shared understanding. Prior evidence supports cross-team work and teaching, not a claim of large-scale organisational transformation outcomes. Team performance is not guaranteed.",
+          "proof": [
+            "oliver",
+            "teaching"
+          ]
+        },
+        "systems": {
+          "ready": "Users and a system owner, suitable sample data, necessary access and an agreed maintenance boundary.",
+          "process": "Define tasks and data → design → build → test normal and exception scenarios → hand over with operating guidance.",
+          "outputs": [
+            "A working website or tool within scope, with technical SEO where relevant",
+            "Data connections or bounded AI support with human review points",
+            "Test results, operating guidance, account/cost inventory and maintenance boundaries"
+          ],
+          "role": "Parit designs, develops and reviews the work. Specialist security, engineering or integrations require collaborators assessed before commitment.",
+          "limits": "Acceptance uses agreed scenarios and environments. Hosting/API/licence costs and ongoing support are separately agreed. AI outputs are not guaranteed and not every system type is offered.",
+          "proof": [
+            "company-seo",
+            "chewathai",
+            "seocean",
+            "agensea"
+          ]
+        }
+      }
+    }
+  }
+}

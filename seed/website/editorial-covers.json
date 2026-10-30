@@ -1,0 +1,213 @@
+[
+  {
+    "file": "recurring-problems-loop",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "recurring-organizational-problems",
+        "language": "en"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: ทางเดินวนรอบที่กลับมาติดขัด ณ จุดเดิม แม้มีทางออกอยู่ข้าง ๆ",
+      "en": "Conceptual illustration of a circular work path returning to the same obstruction beside a disconnected exit"
+    }
+  },
+  {
+    "file": "ai-accountability",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "ai-accountability-undefined",
+        "language": "en"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: เครื่องมือ AI ที่มีโครงสร้างการดูแลและความรับผิดชอบรองรับ",
+      "en": "Conceptual illustration of an AI tool supported by oversight and responsibility"
+    }
+  },
+  {
+    "file": "decision-path-map",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "decision-path-before-workflow",
+        "language": "en"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: เส้นทางงานผ่านหลายจุดตัดสินใจ เทียบกับเส้นทางที่มีจุดตัดสินใจชัดเจน",
+      "en": "Conceptual illustration comparing work routes through multiple decision gates with a clear decision path"
+    }
+  },
+  {
+    "file": "problem-framing",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "wrong-business-problem",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: การเปลี่ยนมุมมองเพื่อเห็นความเชื่อมโยงและตั้งโจทย์ให้ตรงจุด",
+      "en": "Conceptual illustration of reframing a problem to see the connections beneath it"
+    }
+  },
+  {
+    "file": "structural-coherence",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "structural-coherence-business",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: ชั้นโครงสร้างกับเสารองรับและจุดเชื่อมที่ต้องสอดคล้องกัน",
+      "en": "Conceptual illustration of architectural slabs, supporting columns, and joints that must align"
+    }
+  },
+  {
+    "file": "decisions-and-working-structure",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "founder-bottleneck",
+        "language": "th"
+      },
+      {
+        "slug": "decisions-return-to-leader",
+        "language": "en"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: เส้นทางงานหลายสายมารวมที่จุดตัดสินใจเดียวและทางเลือกของระบบงาน",
+      "en": "Conceptual illustration of several work paths converging at a decision junction and an alternative route"
+    }
+  },
+  {
+    "file": "software-reveals-structure",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "tool-not-the-problem",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: แผ่นกระจกโปร่งใสเผยรอยต่อของระบบงานที่เคยถูกบังไว้",
+      "en": "Conceptual illustration of transparent glass revealing previously concealed workflow connections"
+    }
+  },
+  {
+    "file": "automation-readiness",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "automation-readiness-before-tools",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: ชุดเฟืองที่ยังเว้นส่วนเชื่อมไว้เพื่อตรวจความพร้อมก่อนเริ่มระบบอัตโนมัติ",
+      "en": "Conceptual illustration of gears with a connection left open for a readiness check before automation"
+    }
+  },
+  {
+    "file": "ai-work-redesign",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "before-you-adopt-ai",
+        "language": "en"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: การจัดส่วนประกอบของงานใหม่รอบเครื่องมือ AI โดยยังมีจุดตัดสินใจของมนุษย์",
+      "en": "Conceptual illustration of work modules rearranged around an AI tool while retaining a human decision point"
+    }
+  },
+  {
+    "file": "ai-human-review",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "before-ai-into-work",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: จุดตรวจผลลัพธ์ก่อนส่งต่องาน และช่องทางแยกสำหรับกรณีที่ต้องพิจารณาเพิ่มเติม",
+      "en": "Conceptual illustration of a review gate before outputs continue and a separate route for exceptions"
+    }
+  },
+  {
+    "file": "systems-before-tools",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "tools-make-confusion-faster",
+        "language": "en"
+      },
+      {
+        "slug": "tools-make-confusion-faster",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: เครื่องมือเดียวกันในเส้นทางงานที่สับสนและเส้นทางงานที่ออกแบบให้เชื่อมกัน",
+      "en": "Conceptual illustration comparing an unclear workflow with a deliberately connected working system"
+    }
+  },
+  {
+    "file": "before-organizational-change",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "before-costly-change",
+        "language": "en"
+      },
+      {
+        "slug": "before-costly-change",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: ส่วนต่าง ๆ ขององค์กรที่พึ่งพาโครงสร้างรองรับและส่งผลต่อกัน",
+      "en": "Conceptual illustration of organizational parts and the interdependent structures supporting them"
+    }
+  },
+  {
+    "file": "ai-adoption-vs-transformation",
+    "width": 1536,
+    "height": 1024,
+    "articles": [
+      {
+        "slug": "ai-adoption-vs-transformation",
+        "language": "en"
+      },
+      {
+        "slug": "ai-adoption-vs-transformation",
+        "language": "th"
+      }
+    ],
+    "alt": {
+      "th": "ภาพประกอบแนวคิด: งานหนึ่งเรื่องที่ใช้ AI เทียบกับการปรับระบบหลายส่วนขององค์กร",
+      "en": "Conceptual illustration comparing AI in one workflow with connected changes across an organization"
+    }
+  }
+]

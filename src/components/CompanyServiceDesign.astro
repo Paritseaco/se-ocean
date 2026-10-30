@@ -1,0 +1,14 @@
+---
+import {cmsData,type WebsiteLibrary} from '../lib/website-content';
+interface Props {lang:'th'|'en'; pathsOnly?:boolean}
+const {lang,pathsOnly=false}=Astro.props;
+const c=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default')[lang].serviceDesign;
+const p=lang==='th'?'':'/en';
+---
+{pathsOnly ? <nav class="service-paths" aria-label={c.pathsTitle}>{c.paths.map(([situation,label,href])=><a href={`${p}${href}`}><span>{situation}</span><strong>{label}<span aria-hidden="true">↗</span></strong></a>)}</nav> : <>
+<section class="experience-section" id="advisory"><div class="experience-wrap advisory-grid"><header><p class="section-label">SE Ocean / Advisory</p><h2>{c.advisoryTitle}</h2><p>{c.advisoryIntro}</p><p class="advisory-delivery">{c.deliverySummary}</p><a class="experience-button" href={`${p}/start?entry=strategic-advisory`}>{c.formatCta} →</a></header><details class="advisory-details"><summary>{c.detailsLabel}</summary><dl>{c.advisoryFacts.map(([title,body])=><div><dt>{title}</dt><dd>{body}</dd></div>)}</dl></details></div></section>
+<section class="experience-section"><div class="experience-wrap"><h2>{c.methodTitle}</h2><ol class="method-steps">{c.methodSteps.map(step=><li>{step}</li>)}</ol><aside class="illustrations"><h3>{c.examplesTitle}</h3>{c.examples.map(example=><p>{example}</p>)}</aside></div></section>
+</>}
+<style>
+.service-paths{display:grid;grid-template-columns:1fr;gap:0;margin-top:1.6rem}.service-paths a{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:.6rem;border-top:1px solid var(--line);padding:1rem 0;min-height:44px;text-decoration:none}.service-paths>a>span{font-size:.95rem;max-width:58%}.service-paths strong{display:flex;align-items:center;gap:.4rem;max-width:42%}.service-paths strong span{flex-shrink:0}.service-paths a:hover strong{text-decoration:underline}.advisory-delivery{font-weight:600}.advisory-details{border-top:1px solid var(--line);border-bottom:1px solid var(--line);align-self:start}.advisory-details summary{cursor:pointer;min-height:56px;padding:1rem .3rem;font-weight:600}.advisory-details[open] summary{border-bottom:1px solid var(--line)}.service-paths strong{font-weight:600;font-size:.9rem}.advisory-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:3rem}.advisory-grid header p{margin:1rem 0}.advisory-grid dl{margin:0}.advisory-grid dl>div{padding:1rem 0;border-top:1px solid var(--line)}dt{font-weight:600}dd{margin:.5rem 0 0}.method-steps{padding-left:1.5rem;max-width:65rem}.method-steps li{margin:.8rem 0}.illustrations{border-left:3px solid var(--accent-indigo);padding:1rem 1.4rem;margin-top:2rem;background:var(--paper-2)}.illustrations h3{font-size:1rem}.illustrations p{margin-top:1rem}section[id]{scroll-margin-top:6rem}@media(max-width:760px){.service-paths,.advisory-grid{grid-template-columns:1fr}.advisory-grid{gap:1.5rem}.service-paths{gap:0}}
+</style>

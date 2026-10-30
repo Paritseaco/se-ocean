@@ -1,3 +1,4 @@
+import {migrateLegacyUrl} from './locale-paths';
 export type SiteLang = "en" | "th";
 
 export type CanonicalRoute = {
@@ -21,8 +22,10 @@ export type RedirectRule = {
 
 const monthly = "monthly" as const;
 
-export const CANONICAL_ROUTES = [
-	{ id: "company-founder", path: "/founder", thPath: "/th/founder", title: "Parit Ritchai — Founder of SE Ocean", description: "Explore Parit Ritchai’s public thinking, applied work and approach to difficult organisational problems.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
+const PREVIOUS_CANONICAL_ROUTES = [
+ {id:'resources',path:'/resources',thPath:'/th/resources',title:'Guides and learning — SE Ocean',description:'Guides, articles and team learning for business, people and systems.',priority:.9,changefreq:monthly,sitemap:true,robots:'index'},
+ {id:'privacy',path:'/privacy',thPath:'/th/privacy',title:'Privacy — SE Ocean',description:'How SE Ocean uses information from enquiries and resource requests.',priority:.2,changefreq:monthly,sitemap:true,robots:'index'},
+	{ id: "company-founder", path: "/founder", thPath: "/th/founder", title: "Parit Ritchai — Founder of SE Ocean", description: "Meet Parit Ritchai and explore her role in business strategy, design and practical project delivery at SE Ocean.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
 	{ id: "company-thinking", path: "/thinking", thPath: "/th/thinking", title: "Cases and thinking — SE Ocean", description: "Inspect applied cases, public reasoning and source frameworks before starting a conversation.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
 	{ id: "company-services-structural-diagnostic-sprint", path: "/services/structural-diagnostic-sprint", thPath: "/th/services/structural-diagnostic-sprint", title: "Structural Diagnostic Sprint — SE Ocean", description: "Examine recurring organisational problems before choosing what to change.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
 	{ id: "company-services-ai-workflow-opportunity-scan", path: "/services/ai-workflow-opportunity-scan", thPath: "/th/services/ai-workflow-opportunity-scan", title: "AI Workflow Opportunity Scan — SE Ocean", description: "Find where AI can improve work and what needs redesign first.", priority: .95, changefreq: monthly, sitemap: true, robots: "index" },
@@ -31,8 +34,8 @@ export const CANONICAL_ROUTES = [
 		id: "home",
 		path: "/",
 		thPath: "/th",
-		title: "SE Ocean — Understand recurring problems and build workable systems",
-		description: "SE Ocean helps leaders name and test complex organizational problems before changing people, buying tools, or restructuring the wrong part of the system.",
+		title: "SE Ocean — Business strategy, organisation design and practical systems",
+		description: "Work with SE Ocean on business strategy and plans, new initiatives, organisation design and practical tools and systems.",
 		priority: 1,
 		changefreq: monthly,
 		sitemap: true,
@@ -42,8 +45,8 @@ export const CANONICAL_ROUTES = [
 		id: "start",
 		path: "/start",
 		thPath: "/th/start",
-		title: "Start with the problem — SE Ocean",
-		description: "Share what is happening with Parit at SE Ocean. No diagnosis or service selection required.",
+		title: "Discuss your project — SE Ocean",
+		description: "Share an idea, goal or project with Parit at SE Ocean. Explore what we can create or improve together.",
 		priority: .98,
 		changefreq: monthly,
 		sitemap: true,
@@ -487,7 +490,28 @@ export const QUARANTINED_ROUTES = [
 	"/th/booking/confirm",
 ] as const;
 
-export const LEGACY_REDIRECTS: RedirectRule[] = [
+const PREVIOUS_LEGACY_REDIRECTS: RedirectRule[] = [
+ // Retired fixed-price offers now continue into the relevant service conversation.
+ {"from": "/services/decision-bottleneck-review", "to": "/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/services/problem-first-read", "to": "/services", "status": 301, "reason": "legacy"},
+ {"from": "/services/system-diagnostic", "to": "/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/services/system-architecture", "to": "/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/services/implementation-stewardship", "to": "/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/advisory/strategic-decisions", "to": "/services#strategy", "status": 301, "reason": "legacy"},
+ {"from": "/problem-first-review", "to": "/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/problems/decision-bottleneck", "to": "/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/technology-adoption/kit", "to": "/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/technology-adoption/lab", "to": "/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/th/services/decision-bottleneck-review", "to": "/th/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/th/services/problem-first-read", "to": "/th/services", "status": 301, "reason": "legacy"},
+ {"from": "/th/services/system-diagnostic", "to": "/th/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/th/services/system-architecture", "to": "/th/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/th/services/implementation-stewardship", "to": "/th/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/th/advisory/strategic-decisions", "to": "/th/services#strategy", "status": 301, "reason": "legacy"},
+ {"from": "/th/problem-first-review", "to": "/th/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/th/problems/decision-bottleneck", "to": "/th/services#operating-design", "status": 301, "reason": "legacy"},
+ {"from": "/th/technology-adoption/kit", "to": "/th/services#systems", "status": 301, "reason": "legacy"},
+ {"from": "/th/technology-adoption/lab", "to": "/th/services#systems", "status": 301, "reason": "legacy"},
 	{ from: "/problems/same-problems-return", to: "/problems/different-explanations-same-problem", status: 301, reason: "legacy" },
 	{ from: "/problems/ai-adoption-unclear", to: "/problems/tools-accelerate-confusion", status: 301, reason: "legacy" },
 	{ from: "/problems/workflow-creates-activity", to: "/problems/decisions-do-not-move", status: 301, reason: "legacy" },
@@ -557,30 +581,14 @@ export const LEGACY_REDIRECTS: RedirectRule[] = [
 	{ from: "/th/work-with-us/strategic-advisory", to: "/th/advisory/strategic-decisions", status: 301, reason: "legacy" },
 ] as const;
 
-export const ENGLISH_PREFIX_REDIRECTS: RedirectRule[] = [
-	{ from: "/en", to: "/", status: 301, reason: "locale" },
-	...LEGACY_REDIRECTS
-		.filter((rule) => !rule.from.startsWith("/th/"))
-		.map((rule) => ({ ...rule, from: `/en${rule.from}` })),
-] as const;
-
-export const REDIRECTS_BY_PATH = new Map<string, RedirectRule>(
-	[...ENGLISH_PREFIX_REDIRECTS, ...LEGACY_REDIRECTS].map((rule) => [rule.from, rule]),
-);
-
-export function normalizeRoutePath(pathname: string) {
-	return pathname !== "/" && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+export const CANONICAL_ROUTES: CanonicalRoute[] = PREVIOUS_CANONICAL_ROUTES.map(route => ({...route,path:migrateLegacyUrl(route.path),thPath:migrateLegacyUrl(route.thPath)}));
+export const LEGACY_REDIRECTS: RedirectRule[] = PREVIOUS_LEGACY_REDIRECTS.map(rule => ({...rule,from:migrateLegacyUrl(rule.from),to:migrateLegacyUrl(rule.to)}));
+export const ENGLISH_PREFIX_REDIRECTS: RedirectRule[] = [];
+export const REDIRECTS_BY_PATH = new Map<string,RedirectRule>(LEGACY_REDIRECTS.map(rule => [rule.from,rule]));
+export function normalizeRoutePath(pathname:string){return pathname!=='/'?pathname.replace(/\/+$/,''):pathname;}
+export function getRedirectTarget(pathname:string){
+ const original=normalizeRoutePath(pathname);let current=original;const seen=new Set<string>();
+ while(!seen.has(current)){seen.add(current);const direct=REDIRECTS_BY_PATH.get(current);if(!direct)break;current=direct.to;}
+ return current!==original?current:undefined;
 }
-
-export function getRedirectTarget(pathname: string) {
-	const path = normalizeRoutePath(pathname);
-	const direct = REDIRECTS_BY_PATH.get(path);
-	if (direct) return direct.to;
-	if (path.startsWith("/en/")) return path.replace(/^\/en/, "") || "/";
-	return undefined;
-}
-
-export function isQuarantinedRoute(pathname: string) {
-	const path = normalizeRoutePath(pathname);
-	return QUARANTINED_ROUTES.some((route) => path === route || path.startsWith(`${route}/`));
-}
+export function isQuarantinedRoute(pathname:string){const path=normalizeRoutePath(pathname);return QUARANTINED_ROUTES.some(route=>path===migrateLegacyUrl(route)||path.startsWith(migrateLegacyUrl(route)+'/'));}

@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-HomePage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { homepagePrivateTruths, problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { coreServicePathway, servicePath } from "../data/service-pathway";
@@ -14,7 +18,7 @@ interface Props {
 
 const { lang = "en", caseStudies = [], articles = [] } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const evidenceCard = caseStudies.toSorted(byOrder)[0];
 const evidenceHref = `${prefix}/case-studies/${evidenceCard?.id || "trust-under-constraints"}`;
 const evidenceSequence = evidenceCard
@@ -34,29 +38,29 @@ const managedRecognition = blockByKey(managed.entry, "recognition");
 const managedContainment = blockByKey(managed.entry, "containment");
 
 const pageTitle = th
-	? "SE Ocean — อ่านปัญหาซับซ้อน ก่อนองค์กรแก้ผิดจุด"
-	: "SE Ocean — Read the difficult problem before changing the wrong thing";
+	? __cms("page_ddbf2378")
+	: __cms("page_d0d09bb2");
 const pageDescription = th
-	? "SE Ocean ช่วยผู้นำตั้งชื่อและตรวจสอบปัญหาองค์กรที่ซับซ้อน ก่อนเปลี่ยนคน ซื้อเครื่องมือ หรือปรับโครงสร้างผิดจุด"
-	: "SE Ocean helps leaders name and test complex organizational problems before changing people, buying tools, or restructuring the wrong part of the system.";
+	? __cms("page_86941842")
+	: __cms("page_a2aae310");
 ---
 
 <Base lang={lang} title={managed.entry?.data?.title || pageTitle} description={managed.entry?.data?.seo_description || pageDescription}>
 	<section class="felt-hero">
 		<div class="container felt-hero__grid">
 			<div class="felt-hero__copy">
-				<p class="eyebrow">{managedHero?.eyebrow || `SE Ocean · ${th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้นจริง" : "Start with what is actually happening"}`}</p>
-				<h1>{managedHero?.title || (th ? "งานยังเดินอยู่ แต่คุณรู้ว่ามันไม่ควรเดินต่อแบบเดิม" : "The work is still moving. You know it cannot keep moving like this.")}</h1>
-				<p class="felt-hero__lede">{managedHero?.body || (th ? "การตัดสินใจวนกลับ คนเดิมต้องคอยประคอง และทางแก้แต่ละครั้งเพียงย้ายปัญหาไปอยู่ที่ใหม่ SE Ocean ช่วยดูว่าระบบกำลังสร้างปัญหาตรงไหน ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Decisions keep returning, the same people keep holding things together, and each fix moves the problem somewhere else. SE Ocean finds where the system is producing the problem before the organization changes the wrong people, structure, or technology.")}</p>
+				<p class="eyebrow">{managedHero?.eyebrow || __cms.format("format_45ac21ee",[th ? __cms("copy_344ac3c5") : __cms("copy_462e8692")])}</p>
+				<PageHeadline>{managedHero?.title || (th ? __cms("copy_27d9e4e6") : __cms("copy_eee88f40"))}</PageHeadline>
+				<p class="felt-hero__lede">{managedHero?.body || (th ? __cms("copy_fb5dc822") : __cms("copy_a6c16513"))}</p>
 				<div class="hero-actions">
-					<a class="hero-path" href="#recognition">{th ? "ดูว่าปัญหาของคุณใกล้กับรูปแบบไหน" : "Find the pattern closest to what you are seeing"}<span aria-hidden="true">↓</span></a>
-					{evidenceCard && <a class="hero-proof" href={`${prefix}/case-studies`}>{th ? "ดูกรณีจริงและหลักฐานของวิธีทำงาน" : "Explore cases and evidence of the work"}<span aria-hidden="true">↗</span></a>}
+					<a class="hero-path" href={__cms("href_df966de0")}>{th ? __cms("copy_78d31e6e") : __cms("copy_70af073f")}<span aria-hidden="true">↓</span></a>
+					{evidenceCard && <a class="hero-proof" href={__cms.format("link_f803034e",[prefix])}>{th ? __cms("copy_7197237b") : __cms("copy_75173813")}<span aria-hidden="true">↗</span></a>}
 				</div>
 			</div>
 			<aside class="felt-hero__aside">
-				<p>{managedContainment?.eyebrow || (th ? "ปัญหาที่เราเข้าไปช่วย" : "The problem we help with")}</p>
-				<blockquote>{managedContainment?.title || (th ? "องค์กรกำลังแก้สิ่งที่เห็น แต่ต้นเหตุอาจอยู่ข้ามทีม workflow อำนาจ และเทคโนโลยี" : "The organization is fixing what is visible while the cause may cross teams, workflow, authority, and technology.")}</blockquote>
-				<small>{managedContainment?.body || (th ? "เราช่วยตั้งปัญหาให้ถูก ตรวจหลักฐาน และออกแบบการเปลี่ยนแปลงที่รับผิดชอบ" : "We frame the right problem, test the evidence, and design a responsible change.")}</small>
+				<p>{managedContainment?.eyebrow || (th ? __cms("copy_65a99c20") : __cms("copy_6f77c7a8"))}</p>
+				<blockquote>{managedContainment?.title || (th ? __cms("copy_9321d922") : __cms("copy_2bba90fc"))}</blockquote>
+				<small>{managedContainment?.body || (th ? __cms("copy_2036cab3") : __cms("copy_ea1e8bd3"))}</small>
 			</aside>
 		</div>
 	</section>
@@ -64,9 +68,9 @@ const pageDescription = th
 	<section id="recognition" class="recognition-stream section">
 		<div class="container recognition-stream__grid">
 			<header>
-				<p class="eyebrow">{managedRecognition?.eyebrow || (th ? "อาจคุ้นกับประโยคเหล่านี้" : "These may sound familiar")}</p>
-				<h2>{th ? "ปัญหาหลายอย่างซ่อนอยู่ในงานที่ยังพอเดินได้" : "Many serious problems hide inside work that still appears to function."}</h2>
-				<p>{managedRecognition?.body || (th ? "ลองดูว่ามีประโยคไหนที่คุณเคยคิด แต่ยังไม่เคยพูดออกมาตรง ๆ" : "Notice whether one of these is something you have thought but not said plainly.")}</p>
+				<p class="eyebrow">{managedRecognition?.eyebrow || (th ? __cms("copy_b64f83ce") : __cms("copy_29aa1fff"))}</p>
+				<h2>{th ? __cms("copy_420ddbcc") : __cms("copy_1318fc17")}</h2>
+				<p>{managedRecognition?.body || (th ? __cms("copy_850b6331") : __cms("copy_f54cc6dd"))}</p>
 			</header>
 			<div class="truth-lines">
 				{homepagePrivateTruths.map((truth, index) => (
@@ -79,13 +83,13 @@ const pageDescription = th
 	<section class="containment section">
 		<div class="container containment__grid">
 			<div class="containment__statement">
-				<p class="eyebrow">{th ? "มองให้ชัดก่อนตัดสินใจ" : "See clearly before deciding"}</p>
-				<h2>{th ? "เราช่วยวิเคราะห์ปัญหาและหาทางออก โดยไม่ตัดสินแทนคุณ" : "We analyze the problem and help find a way forward without deciding for you."}</h2>
+				<p class="eyebrow">{th ? __cms("copy_ba088e1a") : __cms("copy_c32fa869")}</p>
+				<h2>{th ? __cms("copy_8bbd66b8") : __cms("copy_d2903688")}</h2>
 			</div>
 			<div class="containment__notes">
-				<p>{th ? "เราจะไม่ยัดเยียดคำตอบ ไม่ตัดสินแทน และไม่เอาอำนาจการตัดสินใจไปจากคนที่ต้องรับผลจริง" : "We do not impose an answer, decide on the client's behalf, or take authority away from the people who carry the consequence."}</p>
-				<p>{th ? "เราช่วยแยกสิ่งที่เกิดขึ้นจริงออกจากการตีความ ทำให้เห็นทางเลือกและผลที่ตามมา เพื่อให้คุณตัดสินใจได้ดีขึ้น" : "We separate what happened from interpretation, make options and consequences visible, and help you decide with better evidence."}</p>
-				<p>{th ? "ทางออกที่ดีต้องแก้ปัญหาหรือสร้างคุณค่าใหม่ โดยไม่เพิ่มความเสี่ยง ต้นทุน หรือภาระให้ธุรกิจเกินกว่าที่จำเป็น" : "A responsible solution should solve the problem or create new value without adding avoidable risk, cost, or operating burden."}</p>
+				<p>{th ? __cms("copy_8525c2db") : __cms("copy_a7c35e4c")}</p>
+				<p>{th ? __cms("copy_3a2ea555") : __cms("copy_04d45c96")}</p>
+				<p>{th ? __cms("copy_524925f6") : __cms("copy_c642168f")}</p>
 			</div>
 		</div>
 	</section>
@@ -94,39 +98,39 @@ const pageDescription = th
 		<div class="container">
 			<header class="section-intro">
 				<div>
-					<p class="eyebrow">{th ? "เริ่มจากสิ่งที่คุณกำลังเจอ" : "Start with what you are seeing"}</p>
-					<h2>{th ? "ไม่ต้องรู้ชื่อปัญหา เลือกประโยคที่ใกล้กับความจริงที่สุด" : "You do not need the right diagnosis. Start with the sentence closest to reality."}</h2>
+					<p class="eyebrow">{th ? __cms("copy_80c2ae68") : __cms("copy_2d33f337")}</p>
+					<h2>{th ? __cms("copy_28dea1c3") : __cms("copy_17f67738")}</h2>
 				</div>
-				<p>{th ? "หน้าแรกแสดงเพียง 4 รูปแบบที่พบบ่อย เพื่อช่วยหาทิศทาง ไม่ได้สรุปว่าปัญหาของคุณเหมือนกันทั้งหมด" : "The homepage shows four common patterns to help you orient. It does not assume every organization has the same problem."}</p>
+				<p>{th ? __cms("copy_a47ba421") : __cms("copy_04a560f3")}</p>
 			</header>
 			<div class="problem-grid">
 				{featuredProblems.map((pattern) => (
-					<a href={`${prefix}/problems/${pattern.slug}`}>
+					<a href={__cms.format("link_eff4e530",[prefix,pattern.slug])}>
 						<div class="problem-grid__meta"><span>{String(pattern.order).padStart(2, "0")}</span><small>{pattern.category[lang]}</small><b aria-hidden="true">↗</b></div>
 						<h3>{pattern.title[lang]}</h3>
 						<p>{pattern.privateTruth[lang]}</p>
 					</a>
 				))}
 			</div>
-			<a class="section-link" href={`${prefix}/problems`}>{th ? "ดูภาษาของปัญหาทั้ง 8 รูปแบบ" : "Explore all eight problem patterns"} <span aria-hidden="true">→</span></a>
+			<a class="section-link" href={__cms.format("link_2b4d76c2",[prefix])}>{th ? __cms("copy_7f64d2a6") : __cms("copy_2da68e77")} <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 
 	<section class="judgment section">
 		<div class="container judgment__grid">
 			<header>
-				<p class="eyebrow">{th ? "สิ่งที่ช่วยให้ตัดสินใจดีขึ้น" : "What improves the decision"}</p>
-				<h2>{th ? "แยกให้ได้ว่าอะไรเกิดขึ้น อะไรคือคำอธิบาย และอะไรยังต้องตรวจ" : "Separate what happened, what is an explanation, and what still needs to be tested."}</h2>
-				<p>{th ? "ความลึกไม่ได้อยู่ที่ศัพท์ยาก แต่อยู่ที่การเห็นความต่างซึ่งทำให้ทางเลือกหนึ่งรับผิดชอบกว่าอีกทาง" : "Depth is not difficult language. It is seeing the distinction that makes one option more responsible than another."}</p>
+				<p class="eyebrow">{th ? __cms("copy_0032b5b3") : __cms("copy_e9280d11")}</p>
+				<h2>{th ? __cms("copy_f1c5f7b7") : __cms("copy_f657eb27")}</h2>
+				<p>{th ? __cms("copy_30391e54") : __cms("copy_9cbfe37b")}</p>
 			</header>
 			<div class="judgment__case">
 				<p class="judgment__truth">“{judgmentExample.privateTruth[lang]}”</p>
 				<div class="judgment__columns">
-					<article><span>{th ? "สิ่งที่เห็น" : "Visible"}</span><p>{judgmentExample.visible[lang][0]}</p></article>
-					<article><span>{th ? "สิ่งที่อาจกำลังสร้างมัน" : "May be producing it"}</span><p>{judgmentExample.possibleTensions[lang][0]}</p></article>
-					<article><span>{th ? "สิ่งที่ยังสรุปไม่ได้" : "Does not yet prove"}</span><p>{judgmentExample.notYetProven[lang][0]}</p></article>
+					<article><span>{th ? __cms("copy_b57b7b9d") : __cms("copy_8411f5ab")}</span><p>{judgmentExample.visible[lang][0]}</p></article>
+					<article><span>{th ? __cms("copy_c0a99504") : __cms("copy_59f56864")}</span><p>{judgmentExample.possibleTensions[lang][0]}</p></article>
+					<article><span>{th ? __cms("copy_7b8f1afe") : __cms("copy_bfb5ca4e")}</span><p>{judgmentExample.notYetProven[lang][0]}</p></article>
 				</div>
-				<a href={`${prefix}/problems/${judgmentExample.slug}`}>{th ? "ดูวิธีอ่านปัญหานี้" : "See how this problem is read"} →</a>
+				<a href={__cms.format("link_eff4e530",[prefix,judgmentExample.slug])}>{th ? __cms("copy_a8a8781b") : __cms("copy_6a80885c")} →</a>
 			</div>
 		</div>
 	</section>
@@ -135,21 +139,21 @@ const pageDescription = th
 		<section class="evidence section">
 			<div class="container evidence__frame">
 				<header class="evidence__intro">
-					<p class="eyebrow">{th ? "กรณีที่เลือกมาเล่า" : "Featured case"}</p>
-					<h2>{th ? "แต่ละกรณีมีบริบทของตัวเอง สิ่งที่นำไปใช้ต่อได้คือวิธีอ่านและตัดสินใจ" : "Each case belongs to its own context. What transfers is the way the problem was read and decided."}</h2>
+					<p class="eyebrow">{th ? __cms("copy_99326252") : __cms("copy_8fedf989")}</p>
+					<h2>{th ? __cms("copy_5f10ffc8") : __cms("copy_dbf4a0bb")}</h2>
 					<p>{evidenceCard.data.one_line_summary || evidenceCard.data.context}</p>
 					<div class="evidence__logic">
 						{evidenceSequence.map((step, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{step}</strong></div>)}
 					</div>
 				</header>
 				<a class="evidence-map" href={evidenceHref}>
-					<div class="evidence-map__topline"><span>{th ? "กรณีจริง" : "CASE"} {evidenceCard.data.origin_seed || "01"}</span><b>{th ? "อ่านกรณีเต็ม" : "Read the full case"} ↗</b></div>
+					<div class="evidence-map__topline"><span>{th ? __cms("copy_f3227dbf") : __cms("copy_d3511473")} {evidenceCard.data.origin_seed || "01"}</span><b>{th ? __cms("copy_974c7243") : __cms("copy_4e5726dd")} ↗</b></div>
 					<div class="evidence-map__question">
-						<small>{evidenceCard.data.proof_level || (th ? "หลักฐานจากการทำงานจริง" : "Evidence from real work")}</small>
+						<small>{evidenceCard.data.proof_level || (th ? __cms("copy_8122390c") : __cms("copy_d1ed5b98"))}</small>
 						<strong>{evidenceCard.data.title}</strong>
 					</div>
 					<div class="evidence-map__path">
-						{evidenceSequence.map((step, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{th ? "จังหวะสำคัญ" : "Key move"}</strong><p>{step}</p></div>)}
+						{evidenceSequence.map((step, index) => <div><span>{String(index + 1).padStart(2, "0")}</span><strong>{th ? __cms("copy_12a42e44") : __cms("copy_6e46c292")}</strong><p>{step}</p></div>)}
 					</div>
 				</a>
 			</div>
@@ -160,47 +164,47 @@ const pageDescription = th
 		<div class="container">
 			<header class="section-intro section-intro--commercial">
 				<div>
-					<p class="eyebrow">{th ? "เริ่มง่าย โดยไม่ลดความลึก" : "A simpler start without reducing the depth"}</p>
-					<h2>{th ? "เริ่มจากปัญหาจริงหนึ่งเรื่อง แล้วลงลึกเมื่อหลักฐานบอกว่าจำเป็น" : "Start with one real problem. Go deeper only when the evidence requires it."}</h2>
+					<p class="eyebrow">{th ? __cms("copy_a99e5e98") : __cms("copy_4939db64")}</p>
+					<h2>{th ? __cms("copy_dbecee0d") : __cms("copy_82e64e74")}</h2>
 				</div>
-				<p>{th ? "คุณไม่ต้องเลือกจากบริการ 4 อย่าง งานเริ่มต้นมีขอบเขตและราคาชัด ส่วนงานลึกเป็นเส้นทางที่ใช้เฉพาะเมื่อโจทย์ต้องการ ไม่ใช่การขายต่ออัตโนมัติ" : "You do not need to choose among four services. The entry is bounded and fixed-price; deeper work appears only when the problem requires it, never as an automatic upsell."}</p>
+				<p>{th ? __cms("copy_ae8116b2") : __cms("text_f772c30d")}</p>
 			</header>
 			<div class="commercial__decision">
 				<a class="commercial__start" href={servicePath(entryService.slug, lang)}>
-					<div class="commercial__start-meta"><span>{th ? "จุดเริ่มหลัก" : "Primary starting point"}</span><b aria-hidden="true">↗</b></div>
+					<div class="commercial__start-meta"><span>{th ? __cms("copy_9d8a7afc") : __cms("copy_114385db")}</span><b aria-hidden="true">↗</b></div>
 					<small>{entryService.name[lang]}</small>
-					<h3>{th ? "อ่านปัญหาก่อนตัดสินใจ" : "Read the problem before committing to a solution."}</h3>
+					<h3>{th ? __cms("copy_754716f3") : __cms("copy_01af402e")}</h3>
 					<p>{entryService.short[lang]}</p>
 					<dl>
-						<div><dt>{th ? "เวลา" : "Timing"}</dt><dd>{entryService.duration[lang]}</dd></div>
-						<div><dt>{th ? "ราคา" : "Fee"}</dt><dd>{entryService.price[lang]}</dd></div>
+						<div><dt>{th ? __cms("copy_f6ead25b") : __cms("copy_fc4e8425")}</dt><dd>{entryService.duration[lang]}</dd></div>
+						<div><dt>{th ? __cms("copy_1a425f68") : __cms("copy_f842c3e1")}</dt><dd>{entryService.price[lang]}</dd></div>
 					</dl>
-					<strong>{th ? "ดูสิ่งที่จะได้รับจริง" : "See exactly what you receive"} <span aria-hidden="true">→</span></strong>
+					<strong>{th ? __cms("copy_c43e7015") : __cms("copy_736e13fa")} <span aria-hidden="true">→</span></strong>
 				</a>
 				<div class="commercial__deeper">
-					<header><span>{th ? "เมื่อต้องลงลึกกว่าเดิม" : "When deeper work is warranted"}</span><p>{th ? "เริ่มที่ระดับใดก็ได้เมื่อมีหลักฐานเพียงพอ" : "Start at any depth when credible evidence already exists."}</p></header>
+					<header><span>{th ? __cms("copy_7d6220d8") : __cms("copy_74a84750")}</span><p>{th ? __cms("copy_baedc8b2") : __cms("copy_e67870bf")}</p></header>
 					{deeperServices.map((service) => (
 						<a href={servicePath(service.slug, lang)}><span>{service.level}</span><div><small>{service.name[lang]}</small><h3>{service.short[lang]}</h3></div><b aria-hidden="true">↗</b></a>
 					))}
 				</div>
 			</div>
-			<div class="commercial__footer"><a href={`${prefix}/services`}>{th ? "ดูขอบเขตบริการทั้งหมด" : "See the complete service architecture"} →</a><a href={`${prefix}/how-we-work`}>{th ? "ดูว่าเราทำงานและหยุดตรงไหน" : "See how we work—and where we stop"} →</a></div>
+			<div class="commercial__footer"><a href={__cms.format("link_919d44f9",[prefix])}>{th ? __cms("copy_1677d261") : __cms("copy_bb14a26b")} →</a><a href={__cms.format("link_35aee28a",[prefix])}>{th ? __cms("copy_4494de34") : __cms("copy_41a934d0")} →</a></div>
 		</div>
 	</section>
 
 	{latestThinking.length > 0 && (
 		<section class="thinking section">
 			<div class="container">
-				<header class="editorial-head"><p class="eyebrow">{th ? "บทความล่าสุด" : "Latest thinking"}</p><h2>{th ? "ภาษาที่ช่วยให้ปัญหาถูกมองเห็นก่อนถูกแก้" : "Language for seeing a problem before trying to solve it."}</h2></header>
-				<div class="thinking__grid">{latestThinking.map((article) => <a href={`${prefix}/blog/${article.slug}`}><small>{article.kicker || (th ? "บทความ" : "Insight")}</small><h3>{article.title}</h3><p>{article.excerpt || article.description}</p></a>)}</div>
+				<header class="editorial-head"><p class="eyebrow">{th ? __cms("copy_746a9a5b") : __cms("copy_3e73db27")}</p><h2>{th ? __cms("copy_354a2430") : __cms("copy_903fda69")}</h2></header>
+				<div class="thinking__grid">{latestThinking.map((article) => <a href={__cms.format("link_65092118",[prefix,article.slug])}><small>{article.kicker || (th ? __cms("copy_562a7016") : __cms("copy_1d7ecddb"))}</small><h3>{article.title}</h3><p>{article.excerpt || article.description}</p></a>)}</div>
 			</div>
 		</section>
 	)}
 
 	<section class="invitation section">
 		<div class="container invitation__grid">
-			<div><p class="eyebrow">{th ? "เริ่มโดยไม่ต้องรู้ชื่อบริการ" : "Begin without choosing a service"}</p><h2>{th ? "เล่าสิ่งที่กำลังเกิดขึ้นหนึ่งเรื่อง" : "Tell us what is happening."}</h2></div>
-			<div><p>{th ? "เล่าเท่าที่ปลอดภัยว่าเกิดอะไรขึ้น เคยลองอะไร และกำลังจะตัดสินใจเรื่องใด เราจะบอกตรง ๆ ว่าควรคุยต่อ จัดการเอง ส่งต่อ หรือยังไม่ควรลงมือ" : "Share only what is safe: what is happening, what has been tried, and which decision is approaching. We will say plainly whether to continue, self-handle, refer, or wait."}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div>
+			<div><p class="eyebrow">{th ? __cms("copy_3c9401c0") : __cms("copy_2e06c70c")}</p><h2>{th ? __cms("copy_7cf3c8bc") : __cms("copy_fdf461e1")}</h2></div>
+			<div><p>{th ? __cms("copy_6853920c") : __cms("copy_9522e970")}</p><a class="btn btn-primary btn-lg" href={__cms.format("link_66b23009",[prefix])}>{th ? __cms("copy_f2219860") : __cms("copy_339b4680")} →</a></div>
 		</div>
 	</section>
 </Base>

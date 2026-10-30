@@ -1,19 +1,22 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("pages-hybrid-coaching");
+
 import Base from "../layouts/Base.astro";
 import { absoluteUrl, SITE_NAME } from "../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Life-Business Hybrid Coaching",
+	serviceType: __cms("page_652df3d7"),
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
 	url: absoluteUrl("/hybrid-coaching"),
 	inLanguage: "th",
 	description:
-		"งานที่ปรึกษาแบบผสานชีวิตและธุรกิจ สำหรับเจ้าของธุรกิจ ผู้นำ และคนที่กำลังเผชิญจุดเปลี่ยนที่เรื่องงานและชีวิตแยกจากกันไม่ออก",
+		__cms("page_0c3a3945"),
 	offers: {
 		"@type": "Offer",
-		name: "Intake Session 60 นาที",
+		name: __cms("page_dad6f009"),
 		priceCurrency: "THB",
 		availability: "https://schema.org/InStock",
 	},
@@ -21,28 +24,28 @@ const structuredData = {
 
 const examples = [
 	{
-		context: "เจ้าของธุรกิจกำลังตัดสินใจขายกิจการ",
-		subtext: "ขณะเดียวกันโครงสร้างครอบครัวกำลังเปลี่ยน — ทั้งสองเรื่องมีผลต่อกัน",
+		context: __cms("page_eb1206a2"),
+		subtext: __cms("page_f9d6c9ae"),
 	},
 	{
-		context: "Head of Operations หมดไฟ ทีมกำลังลาออก",
-		subtext: "ไม่รู้ว่าปัญหาอยู่ที่ระบบ ที่คน หรือที่ตัวเองที่หมดแรงไปแล้ว",
+		context: __cms("page_244a51f5"),
+		subtext: __cms("page_a7eaf147"),
 	},
 	{
-		context: "Founder ปรับ partnership สำคัญ ขณะชีวิตส่วนตัวกำลังเปลี่ยน",
-		subtext: "ทั้งสองเรื่องต้องการ clarity แต่ดึงพลังงานในทิศตรงกันข้าม",
+		context: __cms("page_321570f3"),
+		subtext: __cms("page_3db226fc"),
 	},
 	{
-		context: "ผู้บริหารที่ต้องตัดสินใจใหญ่เรื่องธุรกิจ",
-		subtext: "แต่ข้างในกำลังถามว่า 'นี่ใช่สิ่งที่อยากทำจริงๆ ไหม'",
+		context: __cms("page_da44e284"),
+		subtext: __cms("page_6806942a"),
 	},
 ];
 ---
 
 <Base
 	lang="th"
-	title="Life-Business Hybrid Coaching — SE Ocean"
-	description="งานที่ปรึกษาแบบผสานชีวิตและธุรกิจ — สำหรับเจ้าของธุรกิจ ผู้นำ และคนที่กำลังเจอจุดเปลี่ยนที่เรื่องงานกับชีวิตแยกจากกันไม่ขาด เริ่มจาก intake 60 นาที"
+	title={__cms("title_07be7d1b")}
+	description={__cms("description_14ce45f1")}
 	structuredData={structuredData}
 >
 	<!-- ─── HERO ──────────────────────────────────────────── -->
@@ -51,33 +54,22 @@ const examples = [
 			<div class="hero-anatomy">
 				<div class="hero-badge-row">
 					<p class="eyebrow eyebrow-indigo">
-						<span class="eyebrow-sq" aria-hidden="true"></span>
-						Life-Business Hybrid Coaching
-					</p>
-					<div class="phase-badges" aria-label="Reading">
-						<span class="phase-badge phase-reading">Reading</span>
+						<span class="eyebrow-sq" aria-hidden="true"></span>{__cms("p_25db571a")}</p>
+					<div class="phase-badges" aria-label={__cms("aria_label_463816d0")}>
+						<span class="phase-badge phase-reading">{__cms("aria_label_463816d0")}</span>
 					</div>
 				</div>
-				<h1 class="hero-h1">
-					เมื่อชีวิตและงาน<br />
-					<em>แยกจากกันไม่ออก</em>
+				<h1 class="hero-h1">{__cms("h1_e4ac55b9")}<br />
+					<em>{__cms("em_7e9f3116")}</em>
 				</h1>
-				<p class="hero-lede">
-					งานที่ปรึกษารูปแบบนี้สำหรับคนที่กำลังเผชิญจุดเปลี่ยน
-					ที่เรื่องส่วนตัวและเรื่องธุรกิจผสมกันจนเอาออกไม่ได้ —
-					และทั้งสองเรื่องต้องการ clarity ในเวลาเดียวกัน
-				</p>
+				<p class="hero-lede">{__cms("p_23ef96d2")}</p>
 				<div class="hero-cta-cluster">
-					<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-						จอง Intake Session →
-					</a>
-					<p class="hero-cta-meta">90 นาที · ฿4,900 · โอนผ่านบัญชีบริษัท</p>
-					<a href="/reading" class="btn btn-secondary">Soul Pattern Reading ก่อน</a>
+					<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_0359fcab")}</a>
+					<p class="hero-cta-meta">{__cms("p_7c8df432")}</p>
+					<a href={__cms("href_1d4aec9e")} class="btn btn-secondary">{__cms("a_b9ee8858")}</a>
 				</div>
 				<p class="hero-foot">
-					<span class="hero-foot-mark">—</span>
-					โดย Parit Ritchai · ผู้อ่านและรับผิดชอบทุก session
-				</p>
+					<span class="hero-foot-mark">—</span>{__cms("p_48a1f660")}</p>
 			</div>
 		</div>
 	</section>
@@ -86,24 +78,13 @@ const examples = [
 	<section class="hc-why section">
 		<div class="container hc-why-grid">
 			<div class="hc-why-meta">
-				<p class="eyebrow">ทำไมถึงต้องมีงานแบบนี้</p>
-				<h2 class="section-serif">ที่ปรึกษาส่วนใหญ่แยกสองเรื่องนี้ออกจากกัน</h2>
+				<p class="eyebrow">{__cms("p_91407c5f")}</p>
+				<h2 class="section-serif">{__cms("h2_aa30c81c")}</h2>
 			</div>
 			<div class="hc-why-body">
-				<p>
-					ที่ปรึกษาธุรกิจมองที่ตัวเลขและระบบ — นักจิตวิทยามองที่ตัวคนและความรู้สึก
-					แต่ในชีวิตจริง เจ้าของธุรกิจที่ต้องตัดสินใจขายกิจการ พร้อมๆ กับที่ครอบครัวกำลังเปลี่ยน
-					ไม่สามารถแยกสองเรื่องนี้ออกจากกันได้อย่างเด็ดขาด
-				</p>
-				<p>
-					งานของ Parit คือ <strong>มองเห็นทั้งสองมิติพร้อมกัน</strong> — อ่าน pattern ของคน
-					อ่านโครงสร้างของระบบ และเห็นว่าสองส่วนนี้ส่งผลต่อกันยังไง
-					แล้วจัดวางให้ clarity ออกมาในรูปที่ตัดสินใจและลงมือได้จริง
-				</p>
-				<p>
-					นี่ไม่ใช่ therapy ไม่ใช่การโค้ช motivation — เป็นงานวินิจฉัยและจัดวางโครงสร้าง
-					ที่เข้าใจว่าคนคนหนึ่งมีทั้งมิติชีวิตและมิติธุรกิจ และทั้งสองต้องรับผิดชอบพร้อมกัน
-				</p>
+				<p>{__cms("p_b804e854")}</p>
+				<p>{__cms("p_397fcedf")}<strong>{__cms("strong_41d104ea")}</strong>{__cms("p_2a0fc2ee")}</p>
+				<p>{__cms("p_98442195")}</p>
 			</div>
 		</div>
 	</section>
@@ -112,9 +93,9 @@ const examples = [
 	<section class="hc-examples section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">ตัวอย่างสถานการณ์ที่งานนี้เหมาะ</p>
-				<h2 class="section-serif">เคสที่คล้ายกัน (ไม่มีชื่อจริง)</h2>
-				<p>สถานการณ์เหล่านี้ไม่ใช่เรื่องส่วนตัวหรือธุรกิจล้วนๆ — แต่เป็นจุดที่ทั้งสองบรรจบกัน</p>
+				<p class="eyebrow">{__cms("p_f2b0f2b5")}</p>
+				<h2 class="section-serif">{__cms("h2_3156a2fc")}</h2>
+				<p>{__cms("p_e8167496")}</p>
 			</div>
 			<ul class="hc-examples-grid">
 				{examples.map((ex) => (
@@ -131,42 +112,30 @@ const examples = [
 	<section class="hc-flow section">
 		<div class="container hc-flow-grid">
 			<div class="hc-flow-meta">
-				<p class="eyebrow">วิธีทำงาน</p>
-				<h2 class="section-serif">เริ่มจาก Intake ก่อน</h2>
-				<p>
-					ไม่มีรูปแบบ engagement ที่ตายตัว — ขนาดและความลึกของงานออกแบบหลัง intake
-					เมื่อเห็นสภาพจริงแล้ว
-				</p>
+				<p class="eyebrow">{__cms("p_6f0f0bee")}</p>
+				<h2 class="section-serif">{__cms("h2_b855519b")}</h2>
+				<p>{__cms("p_d2b76354")}</p>
 			</div>
 			<ol class="hc-flow-steps">
 				<li class="hc-flow-step">
 					<span class="hc-step-num">01</span>
 					<div>
-						<h3>Intake Session 90 นาที</h3>
-						<p>
-							อ่านสถานการณ์จริง — ทั้งมิติชีวิตและธุรกิจ — เพื่อเข้าใจว่าอะไรกำลังเกิดขึ้นจริงๆ
-							และจุดที่สองส่วนนี้ตัดกันอยู่ตรงไหน
-						</p>
+						<h3>{__cms("h3_3ae19ad4")}</h3>
+						<p>{__cms("p_62711fdd")}</p>
 					</div>
 				</li>
 				<li class="hc-flow-step">
 					<span class="hc-step-num">02</span>
 					<div>
-						<h3>ออกแบบ engagement ร่วมกัน</h3>
-						<p>
-							หลัง intake เราจะเห็นร่วมกันว่า scope ที่เหมาะคืออะไร — session เดียวก็พอ
-							หรือต้องการ engagement ต่อเนื่อง เสนอราคาตาม scope จริง
-						</p>
+						<h3>{__cms("h3_c54be1d4")}</h3>
+						<p>{__cms("p_b7306443")}</p>
 					</div>
 				</li>
 				<li class="hc-flow-step">
 					<span class="hc-step-num">03</span>
 					<div>
-						<h3>ทำงานจนได้ทิศทางที่ตัดสินใจได้</h3>
-						<p>
-							ไม่ได้แค่ฟัง แต่ออกแบบ — ทิศทาง ลำดับ และบางครั้งระบบและโครงสร้างจริง
-							ขึ้นอยู่กับว่า engagement ต้องการอะไร
-						</p>
+						<h3>{__cms("h3_e6ab6486")}</h3>
+						<p>{__cms("p_a00c1b97")}</p>
 					</div>
 				</li>
 			</ol>
@@ -178,36 +147,24 @@ const examples = [
 		<div class="container">
 			<div class="hc-pricing-card">
 				<div class="hc-pricing-info">
-					<p class="eyebrow eyebrow-indigo">เริ่มต้นที่นี่</p>
-					<h2 class="section-serif">Intake Session</h2>
-					<p class="hc-price-tag">฿4,900 · 90 นาที</p>
-					<p>
-						Session แรกที่อ่านสถานการณ์จริงร่วมกัน ชำระผ่านการโอนเข้าบัญชีบริษัทก่อนเซสชัน
-						พร้อมส่ง slip เพื่อยืนยันคิว
-					</p>
+					<p class="eyebrow eyebrow-indigo">{__cms("p_a608b0c9")}</p>
+					<h2 class="section-serif">{__cms("h2_9280d063")}</h2>
+					<p class="hc-price-tag">{__cms("p_ffd832af")}</p>
+					<p>{__cms("p_ba0635db")}</p>
 					<ul class="hc-pricing-includes">
-						<li>อ่านสถานการณ์ทั้งมิติชีวิตและธุรกิจ</li>
-						<li>ระบุว่าสองมิตินี้ตัดกันยังไงและส่งผลอะไรต่อกัน</li>
-						<li>ทิศทางเบื้องต้นและ recommendation ขั้นถัดไป</li>
-						<li>ถ้าต้องการ engagement ต่อ — เสนอ scope + ราคาหลัง session</li>
+						<li>{__cms("li_1e179999")}</li>
+						<li>{__cms("li_86434e9e")}</li>
+						<li>{__cms("li_5265ce1f")}</li>
+						<li>{__cms("li_9bbedf5d")}</li>
 					</ul>
-					<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-						จอง Intake Session →
-					</a>
-					<p class="hero-cta-meta">฿4,900 · โอนบัญชี KBank บจก. เอสอีโอเชี่ยน</p>
+					<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_0359fcab")}</a>
+					<p class="hero-cta-meta">{__cms("p_b9339259")}</p>
 				</div>
 				<aside class="hc-pricing-note">
-					<p class="hc-note-kicker">หมายเหตุ</p>
-					<p>
-						Hybrid Coaching ไม่มีรูปแบบ package ตายตัว เพราะสถานการณ์แต่ละคน
-						ต้องการ scope ต่างกัน intake คือจุดที่เราออกแบบ engagement ร่วมกัน
-					</p>
+					<p class="hc-note-kicker">{__cms("p_2a2c4f19")}</p>
+					<p>{__cms("p_ed7b350c")}</p>
 					<hr class="hc-note-rule" />
-					<p class="hc-note-also">
-						ถ้ายังไม่แน่ใจว่าต้องการงานในระดับนี้ —
-						<a href="/reading" class="link-arrow-inline">Life Decision Session ฿990</a>
-						เป็นจุดเริ่มต้นที่เบากว่า
-					</p>
+					<p class="hc-note-also">{__cms("p_65245ad3")}<a href={__cms("href_1d4aec9e")} class="link-arrow-inline">{__cms("a_b13e379b")}</a>{__cms("p_525eb130")}</p>
 				</aside>
 			</div>
 		</div>
@@ -217,11 +174,9 @@ const examples = [
 	<section class="hc-cta section">
 		<div class="container">
 			<div class="hc-cta-inner">
-				<h2 class="section-serif">พร้อมที่จะเห็นทั้งสองมิติชัดขึ้น?</h2>
-				<p>จอง Intake Session — เราจะอ่านสถานการณ์ร่วมกันก่อน แล้วค่อยตัดสินใจขั้นถัดไป</p>
-				<a href="/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-					จอง Intake Session ฿4,900 →
-				</a>
+				<h2 class="section-serif">{__cms("h2_a505e456")}</h2>
+				<p>{__cms("p_d231a3da")}</p>
+				<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_31295d48")}</a>
 			</div>
 		</div>
 	</section>

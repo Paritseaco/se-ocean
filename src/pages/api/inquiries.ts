@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
-import { saveJourneyEvent } from "../../lib/journey-analytics";
+
 import { getRuntimeEnv } from "../../lib/booking-service";
 import { ensureInquiryStorage, getInquiryDb, inquiryRef } from "../../lib/inquiry-service";
 import { inquiryDecisionStateValues, inquiryInterestValues } from "../../lib/microcopy";
+import { notifyOwner } from '../../lib/owner-email';
 
 const RATE_LIMIT = 4;
 const RATE_WINDOW = 3600;
@@ -89,10 +90,16 @@ async function sendTelegramNotification(env: Record<string, unknown>, message: s
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
+	if(request.headers.get("origin")!==new URL(request.url).origin)return json({error:"invalid_origin"},403);
+	if(Number(request.headers.get("content-length")||0)>20000)return json({error:"payload_too_large"},413);
 	let body: Record<string, unknown>;
 	try { body = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
 
-	const data = {
+	if(!body||typeof body!=='object'||Array.isArray(body))return json({error:'invalid_json'},400);
+ if(body.contact_website)return json({error:"invalid_submission"},400);
+ const source=clean(body.source_path,500);
+ const sourcePath=source.startsWith('/')&&!source.startsWith('//')?source.split(/[?#]/)[0]:null;
+ const data = {
 		name: clean(body.name, 160), email: clean(body.email, 320), organization: clean(body.organization, 200),
 		role: clean(body.role, 160), preferred_contact: clean(body.preferred_contact, 300), website: clean(body.website, 300), country: clean(body.country, 100),
 		timezone: clean(body.timezone, 100), team_size: clean(body.team_size, 50), interest: clean(body.interest, 100),
@@ -133,8 +140,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
 				data.budget || null, data.language, createdAt).run();
 		await db.prepare(`INSERT OR IGNORE INTO ec_engagement_inquiries
 			(id,slug,status,created_at,updated_at,published_at,locale,ref,name,email,organization,role,website,country,timezone,team_size,interest,decision_state,related_work_format,situation,tried,decision_owner,desired_outcome,timeline,budget,language,inquiry_status,notification_status,submitted_at)
-			VALUES (?,?,'published',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
-			.bind(ref, ref, createdAt, createdAt, createdAt, data.language, ref, data.name, data.email,
+			VALUES (?,?,'draft',?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+			.bind(ref, ref, createdAt, createdAt, null, data.language, ref, data.name, data.email,
 				data.organization || null, data.role || null, data.website || null, data.country || null,
 				data.timezone || null, data.team_size || null, data.interest, data.decision_state || null, relatedWorkFormat, data.situation,
 				data.tried || null, data.decision_owner || null,
@@ -144,9 +151,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
 		// the EmDash row before the INSERT OR IGNORE above. Explicitly synchronize
 		// the new intake fields so the operator view never loses decision context.
 		await db.prepare(`UPDATE ec_engagement_inquiries
-			SET decision_state = ?, related_work_format = ?, updated_at = ?, review_notes = COALESCE(?, review_notes)
+			SET status='draft', published_at=NULL, contact_type='project', source_path=?, decision_state = ?, related_work_format = ?, updated_at = ?, review_notes = COALESCE(?, review_notes)
 			WHERE ref = ?`)
-			.bind(data.decision_state || null, relatedWorkFormat, createdAt, contactNote, ref).run();
+			.bind(sourcePath, data.decision_state || null, relatedWorkFormat, createdAt, contactNote, ref).run();
+        await db.prepare("UPDATE engagement_inquiries SET contact_type='project',source_path=? WHERE ref=?").bind(sourcePath,ref).run();
         if(contactNote) await db.prepare("UPDATE engagement_inquiries SET review_notes = ? WHERE ref = ?").bind(contactNote,ref).run();
 	} catch (error) {
 		console.error("Inquiry DB error", error);
@@ -165,9 +173,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
 	} catch (error) {
 		console.error("Inquiry notification status update error", error);
 	}
-	// Conversion is recorded only after successful durable inquiry storage.
- if(request.headers.get('dnt')!=='1' && request.headers.get('sec-gpc')!=='1') {
-  await saveJourneyEvent(locals,{event:'contact_submit',path:data.language==='th'?'/th/start':'/start',journey:body.journey},ref).catch(()=>false);
- }
+	await notifyOwner(db, env, ref, request.url, locals.cfContext).catch(() => {
+		// Scheduled recovery finds the durably saved submission if queuing fails.
+		console.error('Owner email queue error', { ref });
+	});
  return json({ ok: true, ref }, 201);
 };

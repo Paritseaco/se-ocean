@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-BookingForm");
+
 /**
  * BookingForm.astro
  *
@@ -30,8 +33,8 @@ const isThai = lang === "th";
 
 const cfg = SERVICE_CONFIG[service];
 const serviceName     = isThai ? (cfg?.nameTh ?? service) : (cfg?.name ?? service);
-const priceDisplay    = cfg ? (isThai ? `THB ${cfg.price.toLocaleString()}` : `USD ${(cfg.priceUsd ?? 750).toLocaleString()}`) : "";
-const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"}` : "";
+const priceDisplay    = cfg ? (isThai ? __cms.format("format_48279ff5",[cfg.price.toLocaleString()]) : __cms.format("format_e2bd5fb9",[(cfg.priceUsd ?? 750).toLocaleString()])) : "";
+const durationDisplay = cfg ? `${cfg.duration} ${isThai ? __cms("page_92be2d39") : "min"}` : "";
 ---
 
 <div class="bf-root" data-service={service} data-lang={lang}>
@@ -40,7 +43,7 @@ const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"
 	<div class="bf-step" id="bf-step-slot">
 		<div class="bf-step-head">
 			<span class="bf-step-num">01</span>
-			<h2 class="bf-step-title">{isThai ? "เลือกวันและเวลา" : "Choose date & time"}</h2>
+			<h2 class="bf-step-title">{isThai ? __cms("copy_9d9b009f") : __cms("copy_a8c6ab4d")}</h2>
 		</div>
 
 		<p class="bf-service-summary">
@@ -51,16 +54,16 @@ const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"
 
 		<p class="bf-tz-note">
 			{isThai
-				? "เวลาทั้งหมดแสดงเป็นเวลาไทย (UTC+7)"
-				: "All times shown in Bangkok time (UTC+7)"}
+				? __cms("copy_84e2797c")
+				: __cms("copy_c36976dc")}
 		</p>
 
 		<!-- Day selector -->
 		<div class="bf-days-wrap">
 			<div class="bf-days" id="bf-days" role="listbox"
-				aria-label={isThai ? "เลือกวัน" : "Select day"}>
+				aria-label={isThai ? __cms("aria_label_50ec0a74") : __cms("aria_label_d2f71f43")}>
 				<p class="bf-loading" id="bf-days-loading">
-					{isThai ? "กำลังโหลดคิว..." : "Loading availability..."}
+					{isThai ? __cms("copy_b991448e") : __cms("copy_2cdb3621")}
 				</p>
 			</div>
 		</div>
@@ -69,7 +72,7 @@ const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"
 		<div class="bf-times-wrap" id="bf-times-wrap" style="display:none">
 			<p class="bf-times-label" id="bf-times-label"></p>
 			<div class="bf-times" id="bf-times" role="listbox"
-				aria-label={isThai ? "เลือกเวลา" : "Select time"}></div>
+				aria-label={isThai ? __cms("aria_label_7d300936") : __cms("aria_label_e5293385")}></div>
 		</div>
 
 		<p class="bf-err" id="bf-slot-err" role="alert" aria-live="assertive"></p>
@@ -79,14 +82,14 @@ const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"
 	<div class="bf-step" id="bf-step-form" style="display:none">
 		<div class="bf-step-head">
 			<span class="bf-step-num">02</span>
-			<h2 class="bf-step-title">{isThai ? "ข้อมูลติดต่อ" : "Your details"}</h2>
+			<h2 class="bf-step-title">{isThai ? __cms("copy_7060e5b8") : __cms("copy_c0bcd4c0")}</h2>
 		</div>
 
 		<div class="bf-selected-slot-display" id="bf-selected-display">
 			<span class="bf-slot-icon" aria-hidden="true">📅</span>
 			<span id="bf-selected-label">—</span>
 			<button class="bf-change-slot" id="bf-change-slot" type="button">
-				{isThai ? "เปลี่ยน" : "Change"}
+				{isThai ? __cms("copy_655600b6") : __cms("copy_c0bf75bd")}
 			</button>
 		</div>
 
@@ -97,63 +100,67 @@ const durationDisplay = cfg ? `${cfg.duration} ${isThai ? "นาที" : "min"
 
 			<div class="bf-field">
 				<label class="bf-label" for="bf-name">
-					{isThai ? "ชื่อ-นามสกุล" : "Full name"} <span aria-hidden="true">*</span>
+					{isThai ? __cms("copy_9dc0aaae") : __cms("copy_f13a64ba")} <span aria-hidden="true">*</span>
 				</label>
 				<input class="bf-input" id="bf-name" name="name" type="text"
 					autocomplete="name" required
-					placeholder={isThai ? "ชื่อที่ต้องการให้เรียกใน session" : "Name to use in the session"} />
+					placeholder={isThai ? __cms("placeholder_0bc26b0b") : __cms("placeholder_b7fb4edb")} />
 			</div>
 
 			<div class="bf-field">
 				<label class="bf-label" for="bf-email">
-					{isThai ? "อีเมล" : "Email"} <span aria-hidden="true">*</span>
+					{isThai ? __cms("copy_a486f0ed") : __cms("copy_969ccbd3")} <span aria-hidden="true">*</span>
 				</label>
 				<input class="bf-input" id="bf-email" name="email" type="email"
 					autocomplete="email" required
-					placeholder={isThai ? "รับลิงก์ยืนยันทาง email" : "Confirmation will be sent here"} />
+					placeholder={isThai ? __cms("placeholder_d6567d44") : __cms("placeholder_afddb3b3")} />
 			</div>
 
 			<div class="bf-field">
 				<label class="bf-label" for="bf-phone">
-					{isThai ? "เบอร์โทร / LINE / WhatsApp" : "Phone / LINE / WhatsApp"}
-					<span class="bf-optional">{isThai ? "(ถ้ามี)" : "(optional)"}</span>
+					{isThai ? __cms("copy_581df8aa") : __cms("text_2c6875b9")}
+					<span class="bf-optional">{isThai ? __cms("copy_acb7caf1") : "(optional)"}</span>
 				</label>
 				<input class="bf-input" id="bf-phone" name="phone" type="tel"
 					autocomplete="tel"
-					placeholder={isThai ? "เช่น 089-xxx-xxxx หรือ LINE ID" : "e.g. +66 89-xxx-xxxx or LINE ID"} />
+					placeholder={isThai ? __cms("placeholder_2640f758") : __cms("placeholder_612afc79")} />
 			</div>
 
 			<div class="bf-field">
 				<label class="bf-label" for="bf-notes">
-					{isThai ? "หมายเหตุถึงปาริศ" : "Notes for Parit"}
-					<span class="bf-optional">{isThai ? "(ถ้ามี)" : "(optional)"}</span>
+					{isThai ? __cms("copy_d2f24de1") : __cms("copy_e9376a21")}
+					<span class="bf-optional">{isThai ? __cms("copy_acb7caf1") : "(optional)"}</span>
 				</label>
 				<textarea class="bf-input bf-textarea" id="bf-notes" name="notes"
 					rows="3" maxlength="500"
 					placeholder={isThai
-						? "เช่น บริบทสั้น ๆ ของเรื่องที่อยากคุย หรือข้อจำกัดเวลาใดก็ตาม"
-						: "e.g. brief context about what you'd like to discuss"}></textarea>
+						? __cms("placeholder_272a93f1")
+						: __cms("placeholder_5ba8fb47")}></textarea>
 			</div>
 
 			<p class="bf-err" id="bf-form-err" role="alert" aria-live="assertive"></p>
 
 			<button class="bf-submit btn btn-primary btn-lg" type="submit" id="bf-submit">
 				<span id="bf-submit-label">
-					{isThai ? "ยืนยันการจอง →" : "Confirm booking →"}
+					{isThai ? __cms("copy_dc957975") : __cms("copy_1a4f55a6")}
 				</span>
 				<span id="bf-submit-loading" style="display:none">
 					<svg class="bf-spin" width="16" height="16" viewBox="0 0 24 24" fill="none"
 						stroke="currentColor" stroke-width="2" aria-hidden="true">
 						<path d="M21 12a9 9 0 1 1-6.22-8.56"/>
 					</svg>
-					{isThai ? "กำลังบันทึก..." : "Saving..."}
+					{isThai ? __cms("copy_211423f2") : "Saving..."}
 				</span>
 			</button>
 		</form>
 	</div>
 </div>
 
-<script is:inline define:vars={{ lang, service }}>
+<script is:inline type="application/json" id="cms-components-BookingForm" set:html={JSON.stringify(Object.fromEntries(["format_7094c744","message_8a0e5da0","message_e649ab39","format_5f9e118d","message_0b495cfa","message_008dacb6","format_c14bb1a4","message_2fc7cd2d","message_f755190c","format_c37933d2","format_bdd18904","message_eeb98a83","message_f342a253","message_b79c7fd6","message_1565515e","message_19e32038","message_37541050","message_92623fcf","message_e659f5c3","message_53357587","message_3ccd9d65","message_59c4a3da","message_e7a68cd7"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/><script is:inline define:vars={{ lang, service }}>
+const __cmsClient_components_BookingForm = Object.assign((key) => JSON.parse(document.getElementById("cms-components-BookingForm")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-BookingForm")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 // ────────────────────────────────────────────────────────────────────────────
 // Slot picker + booking form client logic.
 // Security: zero innerHTML writes — all mutations via textContent / DOM APIs.
@@ -196,7 +203,7 @@ function formatSlotLabel(isoUtc) {
 		weekday: "long", day: "numeric", month: "long", timeZone: "UTC",
 	});
 	const time = utcToBkkHM(isoUtc);
-	return lang === "th" ? `${date} · ${time} น.` : `${date} · ${time}`;
+	return lang === "th" ? __cmsClient_components_BookingForm.format("format_7094c744",[date,time]) : `${date} · ${time}`;
 }
 
 // ── DOM refs ──────────────────────────────────────────────────────────────
@@ -245,8 +252,8 @@ fetchAvailability()
 	.catch(() => {
 		if (daysLoading) {
 			daysLoading.textContent = lang === "th"
-				? "ไม่สามารถโหลดคิวได้ กรุณาลองใหม่"
-				: "Failed to load availability. Please refresh.";
+				? __cmsClient_components_BookingForm("message_8a0e5da0")
+				: __cmsClient_components_BookingForm("message_e649ab39");
 		}
 	});
 
@@ -270,7 +277,7 @@ function renderDays() {
 
 		const btn = document.createElement("button");
 		btn.type = "button";
-		btn.className = `bf-day-btn bf-day-${state}`;
+		btn.className = __cmsClient_components_BookingForm.format("format_5f9e118d",[state]);
 		btn.dataset.date = dateStr;
 		btn.setAttribute("role", "option");
 		btn.setAttribute("aria-selected", "false");
@@ -290,14 +297,14 @@ function renderDays() {
 		const statusEl = document.createElement("span");
 		statusEl.className = "bf-day-status";
 		if (state === "empty" || state === "full") {
-			statusEl.textContent = lang === "th" ? "เต็ม" : "Full";
+			statusEl.textContent = lang === "th" ? __cmsClient_components_BookingForm("message_0b495cfa") : __cmsClient_components_BookingForm("message_008dacb6");
 		} else if (state === "few") {
-			statusEl.textContent = lang === "th" ? `${avail} ว่าง` : `${avail} left`;
+			statusEl.textContent = lang === "th" ? __cmsClient_components_BookingForm.format("format_c14bb1a4",[avail]) : `${avail} left`;
 		}
 		statusEl.setAttribute("aria-label",
 			state === "empty" || state === "full"
-				? (lang === "th" ? "ไม่มีช่อง" : "No slots")
-				: (lang === "th" ? `${avail} ช่องว่าง` : `${avail} slots available`)
+				? (lang === "th" ? __cmsClient_components_BookingForm("message_2fc7cd2d") : __cmsClient_components_BookingForm("message_f755190c"))
+				: (lang === "th" ? __cmsClient_components_BookingForm.format("format_c37933d2",[avail]) : __cmsClient_components_BookingForm.format("format_bdd18904",[avail]))
 		);
 
 		btn.append(wdEl, dayEl, dotEl, statusEl);
@@ -334,7 +341,7 @@ function renderTimes(dateStr) {
 	if (slots.length === 0) {
 		const p = document.createElement("p");
 		p.className = "bf-no-times";
-		p.textContent = lang === "th" ? "ไม่มีช่องว่างในวันนี้" : "No available slots on this day.";
+		p.textContent = lang === "th" ? __cmsClient_components_BookingForm("message_eeb98a83") : __cmsClient_components_BookingForm("message_f342a253");
 		timesEl.appendChild(p);
 		return;
 	}
@@ -379,7 +386,7 @@ form?.addEventListener("submit", async (e) => {
 	e.preventDefault();
 	if (!slotInput?.value) {
 		if (slotErr) slotErr.textContent = lang === "th"
-			? "กรุณาเลือกช่องเวลาก่อน" : "Please select a time slot first.";
+			? __cmsClient_components_BookingForm("message_b79c7fd6") : __cmsClient_components_BookingForm("message_1565515e");
 		return;
 	}
 
@@ -388,7 +395,7 @@ form?.addEventListener("submit", async (e) => {
 	const email = (fd.get("email") ?? "").toString().trim();
 	if (!name || !email) {
 		if (formErr) formErr.textContent = lang === "th"
-			? "กรุณากรอกชื่อและอีเมล" : "Name and email are required.";
+			? __cmsClient_components_BookingForm("message_19e32038") : __cmsClient_components_BookingForm("message_37541050");
 		return;
 	}
 
@@ -414,8 +421,8 @@ form?.addEventListener("submit", async (e) => {
 
 		if (res.status === 409) {
 			if (formErr) formErr.textContent = lang === "th"
-				? "ช่องเวลานี้เพิ่งถูกจองไป กรุณาเลือกช่องอื่น"
-				: "This slot was just taken. Please choose another.";
+				? __cmsClient_components_BookingForm("message_92623fcf")
+				: __cmsClient_components_BookingForm("message_e659f5c3");
 			if (slotInput) slotInput.value = "";
 			if (stepForm)  stepForm.style.display = "none";
 			fetchAvailability().then(() => {
@@ -427,19 +434,19 @@ form?.addEventListener("submit", async (e) => {
 
 		if (!res.ok || !data.ok) {
 			const msg = typeof data.error === "string" ? data.error
-				: (lang === "th" ? "เกิดข้อผิดพลาด โปรดลองอีกครั้ง" : "Something went wrong. Please try again.");
+				: (lang === "th" ? __cmsClient_components_BookingForm("message_53357587") : __cmsClient_components_BookingForm("message_3ccd9d65"));
 			if (formErr) formErr.textContent = msg;
 			return;
 		}
 
 		window.location.href = lang === "th"
-			? `/th/booking/${data.ref}/confirmation`
-			: `/booking/${data.ref}/confirmation`;
+			? `/booking/${data.ref}/confirmation`
+			: `/en/booking/${data.ref}/confirmation`;
 
 	} catch {
 		if (formErr) formErr.textContent = lang === "th"
-			? "ไม่สามารถเชื่อมต่อได้ โปรดลองอีกครั้ง"
-			: "Connection error. Please try again.";
+			? __cmsClient_components_BookingForm("message_59c4a3da")
+			: __cmsClient_components_BookingForm("message_e7a68cd7");
 	} finally {
 		if (submitLabel)   submitLabel.style.display   = "";
 		if (submitLoading) submitLoading.style.display  = "none";

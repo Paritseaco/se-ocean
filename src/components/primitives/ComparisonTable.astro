@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-primitives-ComparisonTable");
+
 export interface ComparisonRow {
 	label: string;
 	current?: string;
@@ -12,7 +15,7 @@ interface Props {
 	betterLabel?: string;
 }
 
-const { rows, currentLabel = "Common move", betterLabel = "Better question" } = Astro.props;
+const { rows, currentLabel = __cms("page_ccbaf705"), betterLabel = __cms("page_1832198b") } = Astro.props;
 ---
 
 <div class="comparison-table" role="table">

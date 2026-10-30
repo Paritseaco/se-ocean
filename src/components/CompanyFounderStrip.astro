@@ -1,0 +1,25 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyFounderStrip");
+
+import {Image} from "emdash/ui";
+import {cmsImage} from "../lib/website-content";
+const portrait=cmsImage("founder-portrait");
+interface Props {lang?:'th'|'en'}
+const {lang='en'}=Astro.props;const th=lang==='th';
+---
+<section class="experience-section founder-story" aria-labelledby="meet-parit"><div class="experience-wrap founder-story-grid"><Image image={portrait} sizes="(max-width: 760px) 85vw, 320px" alt={th?__cms("alt_0337e60e"):__cms("alt_22cd66a1")} loading="lazy"/><div><h2 id="meet-parit" tabindex="-1">{th?__cms("copy_cb91265a"):__cms("copy_6c16ca6a")}</h2><p>{th?__cms("copy_d7557fbe"):__cms("copy_bc27e476")}</p><p>{th?__cms("copy_8d3e8869"):__cms("copy_8db7a714")}</p><aside class="founder-personal-path" aria-label={th?__cms("aria_label_63cfdded"):__cms("aria_label_cad0906f")}><p class="section-label">{__cms("p_06dda50e")}{th?__cms("copy_5bf5caab"):__cms("copy_99feada1")}</p><h3>{th?__cms("copy_41cd9121"):__cms("copy_8855fa40")}</h3><p>{th?__cms("copy_85fd9937"):__cms("copy_2b000d3e")}</p><a class="experience-link" href={__cms.format("link_20f03089",[th?'/th':''])} data-track-cta="founder-story-paritsea">{th?__cms("copy_d74ecd02"):__cms("copy_77467736")} ↗</a></aside></div></div></section>
+
+<script>
+  // Keep the reader with the founder introduction when switching languages.
+  const preserveFounderPosition = () => {
+    document.querySelectorAll<HTMLAnchorElement>('.lang-switch, .footer-bottom > a').forEach(link => {
+      const destination = new URL(link.href);
+      if (location.hash === '#meet-parit') destination.hash = 'meet-parit';
+      else if (destination.hash === '#meet-parit') destination.hash = '';
+      link.href = destination.href;
+    });
+  };
+  preserveFounderPosition();
+  window.addEventListener('hashchange', preserveFounderPosition);
+</script>

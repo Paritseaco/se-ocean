@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-NextDecision");
+
 import { Button } from "../primitives";
 
 interface Props {
@@ -10,12 +13,13 @@ interface Props {
 	secondaryHref?: string;
 }
 
+const th=!/^\/en(?:\/|$)/.test(Astro.url.pathname);
 const { title, body, primaryLabel, primaryHref, secondaryLabel, secondaryHref } = Astro.props;
 ---
 
 <aside class="next-decision" aria-labelledby="next-decision-title">
 	<div>
-		<p class="next-decision__eyebrow"><span aria-hidden="true"></span>Next decision</p>
+		<p class="next-decision__eyebrow"><span aria-hidden="true"></span>{th?__cms("copy_729c492b"):__cms("copy_298a9207")}</p>
 		<h2 id="next-decision-title">{title}</h2>
 		{body && <p>{body}</p>}
 	</div>

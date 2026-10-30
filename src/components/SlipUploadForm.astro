@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-SlipUploadForm");
+
 export interface Props {
 	tier: string;
 	amount: number;
@@ -25,35 +28,35 @@ const isBookingFlow = Boolean(bookingRef);
 
 	<div class="suf-field">
 		<label class="suf-label" for="suf-name">
-			{isThai ? "ชื่อ-นามสกุล" : "Full name"} <span aria-hidden="true">*</span>
+			{isThai ? __cms("copy_9dc0aaae") : __cms("copy_f13a64ba")} <span aria-hidden="true">*</span>
 		</label>
 		<input class="suf-input" id="suf-name" name="name" type="text" autocomplete="name" required
 			value={prefillName}
-			placeholder={isThai ? "ชื่อ-นามสกุล" : "Full name"} />
+			placeholder={isThai ? __cms("copy_9dc0aaae") : __cms("copy_f13a64ba")} />
 	</div>
 
 	<div class="suf-field">
 		<label class="suf-label" for="suf-email">
-			{isThai ? "อีเมล" : "Email"} <span aria-hidden="true">*</span>
+			{isThai ? __cms("copy_a486f0ed") : __cms("copy_969ccbd3")} <span aria-hidden="true">*</span>
 		</label>
 		<input class="suf-input" id="suf-email" name="email" type="email" autocomplete="email" required
 			value={prefillEmail}
-			placeholder={isThai ? "อีเมลยืนยัน" : "Confirmation email"} />
+			placeholder={isThai ? __cms("placeholder_cccaedb8") : __cms("placeholder_4bdc2e7e")} />
 	</div>
 
 	{!isBookingFlow && (
 	<div class="suf-field">
 		<label class="suf-label" for="suf-contact">
-			{isThai ? "เบอร์โทร / LINE / WhatsApp" : "Phone / LINE / WhatsApp"} <span aria-hidden="true">*</span>
+			{isThai ? __cms("copy_581df8aa") : __cms("text_2c6875b9")} <span aria-hidden="true">*</span>
 		</label>
 		<input class="suf-input" id="suf-contact" name="contact" type="text" autocomplete="tel" required
-			placeholder={isThai ? "เช่น 089-xxx-xxxx หรือ LINE ID" : "e.g. +66 89-xxx-xxxx or LINE ID"} />
+			placeholder={isThai ? __cms("placeholder_2640f758") : __cms("placeholder_612afc79")} />
 	</div>
 	)}
 
 	<div class="suf-field">
 		<label class="suf-label" for="suf-slip">
-			{isThai ? "อัปโหลด slip โอนเงิน" : "Upload transfer slip"} <span aria-hidden="true">*</span>
+			{isThai ? __cms("copy_ee381596") : __cms("copy_5d556683")} <span aria-hidden="true">*</span>
 		</label>
 		<div class="suf-drop" id="suf-drop">
 			<input class="suf-file-input" id="suf-slip" name="slip" type="file"
@@ -63,31 +66,31 @@ const isBookingFlow = Boolean(bookingRef);
 					<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
 					<polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
 				</svg>
-				<span>{isThai ? "คลิกหรือลาก slip มาวางที่นี่" : "Click or drag slip here"}</span>
-				<small>{isThai ? "JPG, PNG, WEBP · ไม่เกิน 5 MB" : "JPG, PNG, WEBP · max 5 MB"}</small>
+				<span>{isThai ? __cms("copy_583a4f0e") : __cms("copy_42f8c01f")}</span>
+				<small>{isThai ? __cms("copy_30bd2f77") : __cms("text_57c54d7d")}</small>
 			</div>
-			<img id="suf-preview" class="suf-preview" alt={isThai ? "ตัวอย่าง slip" : "Slip preview"} style="display:none" />
+			<img id="suf-preview" class="suf-preview" alt={isThai ? __cms("alt_30c9d443") : __cms("alt_3400f563")} style="display:none" />
 		</div>
 		<p class="suf-file-name" id="suf-file-name" aria-live="polite"></p>
 	</div>
 
 	<div class="suf-field">
 		<label class="suf-label" for="suf-note">
-			{isThai ? "หมายเหตุ (ถ้ามี)" : "Note (optional)"}
+			{isThai ? __cms("copy_71190137") : __cms("text_f9b73e1a")}
 		</label>
 		<textarea class="suf-input suf-textarea" id="suf-note" name="note" rows="2"
-			placeholder={isThai ? "เช่น โอนจากบัญชีชื่ออื่น" : "e.g. transferred from different account name"}></textarea>
+			placeholder={isThai ? __cms("placeholder_0d753d7e") : __cms("placeholder_9b5f533e")}></textarea>
 	</div>
 
 	<p class="suf-error" id="suf-error" role="alert" aria-live="assertive"></p>
 
 	<button class="suf-submit btn btn-primary btn-lg" type="submit" id="suf-submit">
-		<span id="suf-submit-label">{isThai ? "ยืนยันการชำระเงิน →" : "Confirm payment →"}</span>
+		<span id="suf-submit-label">{isThai ? __cms("copy_6a40bf26") : __cms("copy_431db083")}</span>
 		<span id="suf-submit-loading" style="display:none">
 			<svg class="suf-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
 				<path d="M21 12a9 9 0 1 1-6.22-8.56"/>
 			</svg>
-			{isThai ? "กำลังส่ง..." : "Sending..."}
+			{isThai ? __cms("copy_df8a7f04") : "Sending..."}
 		</span>
 	</button>
 
@@ -96,19 +99,23 @@ const isBookingFlow = Boolean(bookingRef);
 			<circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/>
 		</svg>
 		<div>
-			<p class="suf-success-title">{isThai ? "ได้รับ slip แล้ว" : "Slip received"}</p>
+			<p class="suf-success-title">{isThai ? __cms("copy_ebc3fcff") : __cms("copy_6e984244")}</p>
 			<p class="suf-success-body">
 				{isThai
-					? "เราจะตรวจสอบและยืนยันคิวให้ภายใน 24 ชม. ทาง email ที่ใช้จอง"
-					: "We'll verify and confirm your booking within 24 hours via the email you used to book."}
+					? __cms("copy_ca2b24fe")
+					: __cms("copy_0158cb19")}
 			</p>
 		</div>
 	</div>
 </form>
 
-<script>
+<script is:inline type="application/json" id="cms-components-SlipUploadForm" set:html={JSON.stringify(Object.fromEntries(["message_27074d7e","message_20bf0bd8","message_7c3790ee","message_53357587","message_59c4a3da"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/><script>
+const __cmsClient_components_SlipUploadForm = Object.assign((key:string) => JSON.parse(document.getElementById("cms-components-SlipUploadForm")?.textContent||'{}')[key],{format:(key:string,values:unknown[])=>JSON.parse(document.getElementById("cms-components-SlipUploadForm")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match:string,index:string)=>String(values[Number(index)]??''))});
+
+
+
 	const form = document.getElementById("slip-upload-form") as HTMLFormElement | null;
-	if (!form) throw new Error("slip form not found");
+	if (!form) throw new Error(__cmsClient_components_SlipUploadForm("message_27074d7e"));
 	const successRedirect = form.dataset.successRedirect || null;
 
 	const fileInput  = form.querySelector<HTMLInputElement>("#suf-slip");
@@ -144,8 +151,8 @@ const isBookingFlow = Boolean(bookingRef);
 		errorEl.textContent = "";
 
 		const file = fileInput?.files?.[0];
-		if (!file) { errorEl.textContent = "กรุณาเลือกไฟล์ slip"; return; }
-		if (file.size > 5 * 1024 * 1024) { errorEl.textContent = "ไฟล์ต้องไม่เกิน 5 MB"; return; }
+		if (!file) { errorEl.textContent = __cmsClient_components_SlipUploadForm("message_20bf0bd8"); return; }
+		if (file.size > 5 * 1024 * 1024) { errorEl.textContent = __cmsClient_components_SlipUploadForm("message_7c3790ee"); return; }
 
 		lblEl.style.display = "none";
 		loadEl.style.display = "inline-flex";
@@ -163,11 +170,11 @@ const isBookingFlow = Boolean(bookingRef);
 				}
 			} else {
 				const body = await res.json().catch(() => ({})) as Record<string, unknown>;
-				const msg = typeof body.error === "string" ? body.error : "เกิดข้อผิดพลาด โปรดลองอีกครั้ง";
+				const msg = typeof body.error === "string" ? body.error : __cmsClient_components_SlipUploadForm("message_53357587");
 				errorEl.textContent = msg;
 			}
 		} catch {
-			errorEl.textContent = "ไม่สามารถเชื่อมต่อได้ โปรดลองอีกครั้ง";
+			errorEl.textContent = __cmsClient_components_SlipUploadForm("message_59c4a3da");
 		} finally {
 			lblEl.style.display = "";
 			loadEl.style.display = "none";

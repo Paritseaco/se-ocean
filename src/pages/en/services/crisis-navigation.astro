@@ -1,98 +1,91 @@
 ---
+import { cmsCopy } from "../../../lib/website-content";
+const __cms = cmsCopy("pages-services-crisis-navigation");
+
 import Base from "../../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl, bookingUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Crisis Navigation",
-	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
-	url: absoluteUrl("/en/services/crisis-navigation"),
-	inLanguage: "en",
+	serviceType: __cms("page_851441c0"),
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/crisis-navigation"),
+	inLanguage: "th",
 	description:
-		"Crisis Navigation — stabilise first, then move forward. Starts with a 90-min Crisis Intake Session at USD 210.",
+		__cms("page_27678a5d"),
 	offers: {
 		"@type": "Offer",
 		price: "6900",
-		priceCurrency: "USD",
-		description: "Crisis Intake Session — 90 minutes",
+		priceCurrency: "THB",
+		description: __cms("page_cf75835b"),
 	},
 };
 
 const symptoms = [
-	"Decisions are blocked by competing stakeholders — everyone is waiting for someone else to move first.",
-	"Something has already happened and can't be deferred — legal, debt, sudden resignations, cash flow crisis.",
-	"Leadership is fractured, and the organisation still needs to function.",
-	"You're making decisions for several other people, while you yourself don't yet have a clear read on the situation.",
-	"Personal and business crises are tangled together, and both are escalating.",
-	"The existing structure has already collapsed. A new operating reality needs to be built mid-flight.",
+	__cms("page_24f2cba0"),
+	__cms("page_798ff1d6"),
+	__cms("page_134c9596"),
+	__cms("page_3ba907fd"),
+	__cms("page_a7ac53c9"),
+	__cms("page_114c7fb6"),
 ];
 
 const stabilises = [
-	"Triage — identify what must be decided today, and what can wait",
-	"Authority clarification — name clearly who has decision power in this specific situation",
-	"Unblocking — unlock stalled decisions before they compound",
-	"Operating pattern — set a temporary rhythm all parties can function within, even before long-term answers exist",
-	"Structural read — understand where the real root cause lives, to prepare the path after the crisis passes",
+	__cms("page_f571b41e"),
+	__cms("page_36675aa0"),
+	__cms("page_9b5550f6"),
+	__cms("page_7be86fc5"),
+	__cms("page_f5d3c7bf"),
 ];
 
 const whatYouGet = [
-	"A picture of the crisis — who's involved, what's blocking, what must be decided today",
-	"A recommended order of stabilisation (or a direct answer about where to start)",
-	"A working plan — pricing, number of sessions, fit for your situation",
+	__cms("page_8ebc98db"),
+	__cms("page_71e98946"),
+	__cms("page_21cd8023"),
 ];
 
 const notFor = [
 	{
-		title: "People who need someone else to make all the decisions",
-		detail: "Crisis Navigation helps you decide clearly — it doesn't carry the responsibility for you.",
+		title: __cms("page_652ef4fb"),
+		detail: __cms("page_8a4a9f3d"),
 	},
 	{
-		title: "Situations that aren't yet urgent",
-		detail: "If time allows, Systems Diagnosis is the right first step — to understand before acting.",
+		title: __cms("page_dba21f3c"),
+		detail: __cms("page_3e3b73a5"),
 	},
 	{
-		title: "People who need psychiatric support or legal counsel",
-		detail: "SE Ocean is clear about what it is and isn't. Those boundaries are respected.",
+		title: __cms("page_948d38fd"),
+		detail: __cms("page_2cf0d906"),
 	},
 ];
 
-const bookHref = bookingUrl("crisis-navigation", "en");
+const bookHref = bookingUrl("crisis-navigation", "th");
 ---
 
 <Base
-	lang="en"
-	title="Crisis Navigation — stabilise first, then move forward | SE Ocean"
-	description="When the system won't move, decisions are blocked, or multiple crises stack — SE Ocean stabilises first. Start with a Crisis Intake at USD 210."
+	lang="th"
+	title={__cms("title_16ebf0d7")}
+	description={__cms("description_07df0942")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Crisis Navigation · Complex Navigation</p>
-				<div class="phase-badges" aria-label="3 phases — Reading + Action">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("p_db3f5962")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_716e226b")}>
+					<span class="phase-badge phase-reading">{__cms("span_463816d0")}</span>
 					<span class="phase-arrow" aria-hidden="true">+</span>
-					<span class="phase-badge phase-action">Action</span>
+					<span class="phase-badge phase-action">{__cms("span_64cff131")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">
-				When the system won't move.<br />
-				<em>And you need to decide today.</em>
+			<h1 class="hero-h1">{__cms("h1_9755bb6b")}<br />
+				<em>{__cms("em_fd6bd678")}</em>
 			</h1>
-			<p class="hero-lede">
-				Not emergency consulting — Crisis Navigation stabilises the system
-				first, then finds real paths forward. For moments when stakeholders
-				are in conflict, decisions are blocked, or the structure can no
-				longer hold the situation.
-			</p>
+			<p class="hero-lede">{__cms("p_c07df795")}</p>
 			<div class="hero-cta-cluster">
-				<a href={bookHref} class="btn btn-primary btn-lg">
-					Book a Crisis Intake — USD 210 →
-				</a>
-				<a href="/en/services/complex-navigation" class="btn btn-secondary">
-					See Complex Navigation
-				</a>
+				<a href={bookHref} class="btn btn-primary btn-lg">{__cms("a_da037506")}</a>
+				<a href={__cms("href_f6bacc52")} class="btn btn-secondary">{__cms("a_b8dc2246")}</a>
 			</div>
 		</div>
 	</section>
@@ -100,8 +93,8 @@ const bookHref = bookingUrl("crisis-navigation", "en");
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Signals that fit</p>
-				<h2>When Crisis Navigation applies</h2>
+				<p class="eyebrow">{__cms("p_46f811d7")}</p>
+				<h2>{__cms("h2_311d1a42")}</h2>
 			</div>
 			<ul class="situation-list">
 				{symptoms.map((s) => <li>{s}</li>)}
@@ -112,8 +105,8 @@ const bookHref = bookingUrl("crisis-navigation", "en");
 	<section class="hub-answers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">The order we restore stability</p>
-				<h2>What we stabilise, in order</h2>
+				<p class="eyebrow">{__cms("p_23b81019")}</p>
+				<h2>{__cms("h2_82f18cc8")}</h2>
 			</div>
 			<div class="answers-grid">
 				{stabilises.map((s, i) => (
@@ -129,43 +122,26 @@ const bookHref = bookingUrl("crisis-navigation", "en");
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">How we work</p>
-				<h2>Start with a Crisis Intake Session</h2>
+				<p class="eyebrow">{__cms("p_6778b1f1")}</p>
+				<h2>{__cms("h2_c449c990")}</h2>
 			</div>
 			<div class="scope-block">
 				<p class="scope-lead">
-					<strong>Crisis Intake Session</strong> · 90 minutes · <strong>USD 210</strong>
+					<strong>{__cms("strong_83eccdd4")}</strong>{__cms("p_0471c8a2")}<strong>฿6,900</strong>
 				</p>
-				<p>
-					A working conversation to understand the real situation, the real
-					context, and read the structure of the crisis — before deciding
-					how, or whether, to go deeper.
-				</p>
-				<p>
-					In a crisis, reading the situation correctly from the start is
-					worth more than rushing into the wrong move. The Crisis Intake
-					is a 90-minute investment so the next step doesn't go in the
-					wrong direction.
-				</p>
+				<p>{__cms("p_98138670")}</p>
+				<p>{__cms("p_24c3b044")}</p>
 			</div>
 
 			<div class="scope-next">
-				<p class="eyebrow">After the Crisis Intake</p>
-				<h3>Possible next forms <span class="muted">(priced by scope)</span></h3>
-				<p class="scope-prose">
-					Crisis Navigation engagements are scope-based, designed around the
-					actual situation. No fixed packages — each crisis has a different
-					structure. Number of sessions, frequency, and duration are set
-					together after the Intake, based on urgency, parties involved,
-					and what needs to stabilise first.
-				</p>
+				<p class="eyebrow">{__cms("p_e6899771")}</p>
+				<h3>{__cms("h3_efe9202f")}<span class="muted">{__cms("span_d4e410c4")}</span></h3>
+				<p class="scope-prose">{__cms("p_10d0aae6")}</p>
 			</div>
 
 			<div class="hub-foot-cta">
-				<a href={bookHref} class="btn btn-primary btn-lg">
-					Book a Crisis Intake — USD 210 →
-				</a>
-				<a href="/en/services/complex-navigation" class="link-arrow">See full Complex Navigation →</a>
+				<a href={bookHref} class="btn btn-primary btn-lg">{__cms("a_da037506")}</a>
+				<a href={__cms("href_f6bacc52")} class="link-arrow">{__cms("a_7d619f41")}</a>
 			</div>
 		</div>
 	</section>
@@ -173,24 +149,21 @@ const bookHref = bookingUrl("crisis-navigation", "en");
 	<section class="hub-what-you-get section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Clarity before you pay</p>
-				<h2>What you take from a Crisis Intake</h2>
+				<p class="eyebrow">{__cms("p_482a0214")}</p>
+				<h2>{__cms("h2_cdaca6bd")}</h2>
 			</div>
 			<ul class="wyg-list">
 				{whatYouGet.map((w) => <li>{w}</li>)}
 			</ul>
-			<p class="wyg-foot">
-				You're still in charge of whether to go further —
-				the Crisis Intake has standalone value even if you don't.
-			</p>
+			<p class="wyg-foot">{__cms("p_e63dc776")}</p>
 		</div>
 	</section>
 
 	<section class="hub-not-for section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Honest about fit</p>
-				<h2>Who this isn't for</h2>
+				<p class="eyebrow">{__cms("p_932eaa02")}</p>
+				<h2>{__cms("h2_91718d2b")}</h2>
 			</div>
 			<div class="not-for-grid">
 				{notFor.map((item) => (
@@ -206,14 +179,14 @@ const bookHref = bookingUrl("crisis-navigation", "en");
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">If the situation isn't urgent yet</p>
-				<h3><a href="/en/services/systems-diagnosis">Systems Diagnosis →</a></h3>
-				<p>When there's time to read root cause before acting.</p>
+				<p class="eyebrow">{__cms("p_5a543617")}</p>
+				<h3><a href={__cms("href_069d0ed2")}>{__cms("a_c209d7d1")}</a></h3>
+				<p>{__cms("p_f8fcd0da")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">See the full picture</p>
-				<h3><a href="/en/services/complex-navigation">Complex Navigation →</a></h3>
-				<p>All services for complex, multi-layered situations.</p>
+				<p class="eyebrow">{__cms("p_b1806e58")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_0184ca8d")}</p>
 			</div>
 		</div>
 	</section>

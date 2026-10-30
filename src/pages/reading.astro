@@ -1,19 +1,22 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("pages-reading");
+
 import Base from "../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../lib/site";
 
 const tiers = [
 	{
 		id: "quick",
-		name: "Quick Read",
-		price: "฿200",
-		duration: "1–3 คำถาม",
-		format: "เปิดไพ่ + อัดเสียงส่งให้",
-		fit: "เหมาะกับคนที่มีคำถามชัด อยากได้คำตอบเฉพาะจุด",
+		name: __cms("page_c0b8754e"),
+		price: __cms("page_1f7bb584"),
+		duration: __cms("page_febf3727"),
+		format: __cms("page_d1538ec6"),
+		fit: __cms("page_306eacbf"),
 		details: [
-			"ส่งคำถาม 1–3 ข้อมาก่อน",
-			"ฉันเปิดไพ่และอัดเสียงตอบส่งกลับ",
-			"ตอบกลับภายใน 24–48 ชั่วโมง",
+			__cms("page_94324b3a"),
+			__cms("page_743a413c"),
+			__cms("page_8dff13b5"),
 		],
 		bookingHref: "/booking?service=quick-read",
 		calLink: "parit/soul-pattern-quick",
@@ -22,15 +25,15 @@ const tiers = [
 	},
 	{
 		id: "session",
-		name: "Life Decision Session",
-		price: "฿990",
-		duration: "60 นาที",
-		format: "โทรหรือวิดีโอคอล",
-		fit: "เหมาะกับการปรึกษาชีวิตทั่วไป เรื่องที่ติดอยู่ หรือสิ่งที่อยากค่อย ๆ คลี่ให้ชัด",
+		name: __cms("page_22f951e0"),
+		price: __cms("page_c4336aae"),
+		duration: __cms("page_ef855d1d"),
+		format: __cms("page_d066e5b8"),
+		fit: __cms("page_5d2b15a7"),
 		details: [
-			"คุยกันสด ๆ 60 นาทีเต็ม",
-			"ผสาน intuition การอ่านบริบท และการวิเคราะห์ตามที่เคสต้องการ",
-			"รับ 3–4 เคสต่อวันเท่านั้น",
+			__cms("page_4e4fe285"),
+			__cms("page_fef8e7b4"),
+			__cms("page_57aa0771"),
 		],
 		bookingHref: "/booking?service=life-decision-session",
 		calLink: "parit/soul-pattern-session",
@@ -39,16 +42,16 @@ const tiers = [
 	},
 	{
 		id: "deep",
-		name: "Deep Session",
-		price: "฿1,500",
-		duration: "Video call + เอกสารสรุป",
-		format: "วิดีโอคอลเชิงลึก",
-		fit: "เหมาะกับเรื่องเจาะลึก สถานการณ์ซับซ้อน การตัดสินใจสำคัญ หรือ pattern ชีวิตที่อยากเข้าใจให้ลึกขึ้น",
+		name: __cms("page_4d925ab5"),
+		price: __cms("page_0fc4f895"),
+		duration: __cms("page_4a608359"),
+		format: __cms("page_797bbe1b"),
+		fit: __cms("page_2eb36304"),
 		details: [
-			"คุยแบบวิดีโอคอลเชิงลึก",
-			"อ่านสถานการณ์ซับซ้อน · การตัดสินใจสำคัญ · pattern ชีวิตที่วน",
-			"พร้อมไฟล์ doc สรุปสำหรับนำไปทบทวนหรือใช้ต่อ",
-			"จำกัดวันละ 1 เคสเท่านั้น",
+			__cms("page_c75c8fd8"),
+			__cms("page_23f49cf4"),
+			__cms("page_f9ad7753"),
+			__cms("page_c78f90e2"),
 		],
 		bookingHref: "/booking?service=deep-session",
 		calLink: "parit/soul-pattern-deep",
@@ -60,7 +63,7 @@ const tiers = [
 const readingStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Strategic Life Navigation",
+	serviceType: __cms("page_3bd03c4d"),
 	provider: {
 		"@type": "Organization",
 		name: SITE_NAME,
@@ -69,7 +72,7 @@ const readingStructuredData = {
 	url: absoluteUrl("/reading"),
 	inLanguage: "th",
 	description:
-		"Strategic Life Navigation โดย Parit Ritchai — อ่านสถานการณ์เชิงลึก ผสาน intuition + pattern + กลยุทธ์ · 3 รูปแบบ: Quick Read ฿200, Life Decision Session 60-min ฿990, Deep Session ฿1,500",
+		__cms("page_15e75530"),
 	offers: tiers.map((t) => ({
 		"@type": "Offer",
 		name: t.name,
@@ -82,29 +85,19 @@ const readingStructuredData = {
 
 <Base
 	lang="th"
-	title="Strategic Life Navigation — อ่านสถานการณ์เชิงลึก ผสาน pattern · intuition · กลยุทธ์"
-	description="Strategic Life Navigation โดย Parit Ritchai — อ่านชีวิตเชิงลึก ผสาน intuition การวิเคราะห์ pattern และกลยุทธ์ · 3 รูปแบบเริ่ม ฿200 · จองคิวออนไลน์"
+	title={__cms("title_e3657e07")}
+	description={__cms("description_aed301a0")}
 	structuredData={readingStructuredData}
 >
 	<!-- ─── HERO ─────────────────────────────────────────── -->
 	<section class="reading-hero section">
 		<div class="container">
 			<p class="eyebrow">
-				<span class="eyebrow-dot" aria-hidden="true"></span>
-				Strategic Life Navigation
-			</p>
-			<h1 class="reading-hero-h1">
-				ไม่ใช่แค่การดูดวง<br />
-				แต่เป็นการ <span class="hl">อ่านสถานการณ์ชีวิตเชิงลึก ผสาน pattern · intuition · กลยุทธ์</span>
+				<span class="eyebrow-dot" aria-hidden="true"></span>{__cms("p_108fff56")}</p>
+			<h1 class="reading-hero-h1">{__cms("h1_3a3a33e4")}<br />{__cms("h1_05befffc")}<span class="hl">{__cms("span_0cf6ec4f")}</span>
 			</h1>
-			<p class="reading-hero-lede">
-				การอ่านเชิงลึกที่ไม่ได้แค่ทำนายอนาคตลอย ๆ แต่จะช่วยอ่านสิ่งที่กำลังเกิดขึ้นในชีวิต
-				ตัวตน พลังงาน สถานการณ์ที่ซับซ้อน แพทเทิร์นที่อาจมองไม่เห็น
-				และสิ่งที่ควรรู้เพื่อคลี่ทางออกจากม่านหมอกของชีวิต
-			</p>
-			<p class="reading-hero-note">
-				ใช้ไพ่ เซนส์ และการเชื่อมโยงพลังงาน/จิตวิญญาณ — เพื่อช่วยให้ผู้ดูดวงเห็นภาพชีวิตชัดขึ้น
-				เหมือนเป็นกระจกและไฟฉายส่องทางให้ <strong>ไม่ใช่การฟันธงอนาคตแบบตัดสินใจแทนผู้ดูดวง</strong>
+			<p class="reading-hero-lede">{__cms("p_3e1acece")}</p>
+			<p class="reading-hero-note">{__cms("p_9e614fb4")}<strong>{__cms("strong_bdbce981")}</strong>
 			</p>
 		</div>
 	</section>
@@ -113,12 +106,9 @@ const readingStructuredData = {
 	<section class="tiers-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">แพ็กเกจที่เปิดในรอบนี้</p>
-				<h2>เลือกรูปแบบที่เหมาะกับสถานการณ์ของคุณ</h2>
-				<p>
-					ทั้ง 3 แพ็กเกจใช้หลักการเดียวกัน คือ Intuition × Analysis × Strategy
-					ต่างกันที่ระดับความลึก เวลาที่ใช้ และของที่ส่งมอบ
-				</p>
+				<p class="eyebrow">{__cms("p_5f797656")}</p>
+				<h2>{__cms("h2_1af1731e")}</h2>
+				<p>{__cms("p_6cfa1afd")}</p>
 			</div>
 
 			<div class="tiers-grid">
@@ -132,15 +122,15 @@ const readingStructuredData = {
 
 						<dl class="tier-meta">
 							<div>
-								<dt>ราคา</dt>
+								<dt>{__cms("dt_1a425f68")}</dt>
 								<dd class="tier-price">{tier.price}</dd>
 							</div>
 							<div>
-								<dt>ความยาว</dt>
+								<dt>{__cms("dt_abde0f7d")}</dt>
 								<dd>{tier.duration}</dd>
 							</div>
 							<div>
-								<dt>รูปแบบ</dt>
+								<dt>{__cms("dt_03a0d555")}</dt>
 								<dd>{tier.format}</dd>
 							</div>
 						</dl>
@@ -157,10 +147,9 @@ const readingStructuredData = {
 								class:list={["btn", i === 1 ? "btn-primary" : "btn-secondary", "btn-lg"]}
 								target="_blank"
 								rel="noopener"
-							>
-								จอง {tier.name} →
+							>{__cms("a_7a30bfb7")}{tier.name} →
 							</a>
-							<p class="tier-cta-meta">{tier.price} · โอนเงินผ่านธนาคาร</p>
+							<p class="tier-cta-meta">{tier.price}{__cms("p_ae49549b")}</p>
 						</div>
 					</article>
 				))}
@@ -172,29 +161,29 @@ const readingStructuredData = {
 	<section class="how-section section">
 		<div class="container how-grid">
 			<div class="how-meta">
-				<p class="eyebrow">วิธีการทำงาน</p>
-				<h2>กระจกและไฟฉาย<br />ไม่ใช่การฟันธงแทนคุณ</h2>
+				<p class="eyebrow">{__cms("p_769b51ad")}</p>
+				<h2>{__cms("h2_b1b7328a")}<br />{__cms("h2_8c6672e8")}</h2>
 			</div>
 			<div class="how-steps">
 				<article class="how-step">
 					<span class="how-num">01</span>
 					<div>
-						<h3>ฟังก่อน — ไม่รีบเปิดไพ่</h3>
-						<p>เราเริ่มจากฟังบริบทคุณก่อน เพื่อให้สัญญาณที่อ่านได้ตรงกับชีวิตจริง ไม่ใช่ pattern ทั่วไป</p>
+						<h3>{__cms("h3_91e3bf46")}</h3>
+						<p>{__cms("p_f61f38b3")}</p>
 					</div>
 				</article>
 				<article class="how-step">
 					<span class="how-num">02</span>
 					<div>
-						<h3>อ่านสัญญาณ + เปิดไพ่เป็นเครื่องมือ</h3>
-						<p>ใช้ไพ่เป็นจุดอ้างอิงร่วมกับเซนส์ที่ Parit รับรู้ได้ — เพื่อจับสัญญาณที่ยังไม่มีภาษา</p>
+						<h3>{__cms("h3_84fe89d6")}</h3>
+						<p>{__cms("p_faae6dce")}</p>
 					</div>
 				</article>
 				<article class="how-step">
 					<span class="how-num">03</span>
 					<div>
-						<h3>แปลงเป็นคำแนะนำที่ตัดสินใจได้</h3>
-						<p>ไม่จบที่ "เห็นแล้ว" — เรา reframe ให้กลายเป็นทิศทางที่คุณตัดสินใจต่อได้จริง</p>
+						<h3>{__cms("h3_92698357")}</h3>
+						<p>{__cms("p_32677166")}</p>
 					</div>
 				</article>
 			</div>
@@ -205,25 +194,17 @@ const readingStructuredData = {
 	<section class="boundaries-section section">
 		<div class="container">
 			<div class="boundaries-card">
-				<p class="eyebrow">ขอบเขตที่ตรงไปตรงมา</p>
-				<h2>สิ่งที่บริการนี้ไม่ใช่</h2>
+				<p class="eyebrow">{__cms("p_82329396")}</p>
+				<h2>{__cms("h2_b1de77cf")}</h2>
 				<ul class="boundaries-list">
 					<li>
-						<strong>ไม่ใช่การฟันธงอนาคต</strong> — เราไม่ตัดสินใจแทนคุณว่าจะเกิดอะไร
-						แต่จะช่วยให้คุณเห็นทางเลือกชัดขึ้น
-					</li>
+						<strong>{__cms("strong_fd82edfd")}</strong>{__cms("li_bfd503aa")}</li>
 					<li>
-						<strong>ไม่ใช่การรักษาทางการแพทย์</strong> — ถ้ามีอาการทางจิตเวชหรือสุขภาพจิต
-						โปรดปรึกษาจิตแพทย์ควบคู่กัน
-					</li>
+						<strong>{__cms("strong_9d0e6294")}</strong>{__cms("li_f288193c")}</li>
 					<li>
-						<strong>ไม่รับเคสที่ขอ "เลขเด็ด" หรือคำตอบเรื่องการพนัน</strong> —
-						เราอ่าน pattern ชีวิต ไม่ใช่ตัวเลข
-					</li>
+						<strong>{__cms("strong_08b8e257")}</strong>{__cms("li_ce2d4ec4")}</li>
 					<li>
-						<strong>ไม่รับเคสที่บังคับคนอื่น</strong> — ถ้าคำถามคือ "ทำยังไงให้เขากลับมา"
-						เราจะ reframe เป็น "ทำยังไงให้คุณเข้าใจตัวเองและสถานการณ์ก่อน"
-					</li>
+						<strong>{__cms("strong_d57b3a9e")}</strong>{__cms("li_0fe1767a")}</li>
 				</ul>
 			</div>
 		</div>
@@ -233,13 +214,11 @@ const readingStructuredData = {
 	<section class="reading-cta section">
 		<div class="container">
 			<div class="reading-cta-inner">
-				<h2>พร้อมเริ่มอ่านสิ่งที่ยังไม่มีภาษาแล้วใช่ไหม</h2>
-				<p>เลือกแพ็กเกจที่เหมาะกับคุณ — เลือกแพ็กเกจ จอง และชำระเงินผ่านการโอนเงิน</p>
+				<h2>{__cms("h2_a5f88a8f")}</h2>
+				<p>{__cms("p_fb4daa96")}</p>
 				<div class="reading-cta-actions">
-					<a href="/booking?service=life-decision-session" class="btn btn-primary btn-lg">
-						จอง Session →
-					</a>
-					<a href="#tiers" class="link-arrow">ดูแพ็กเกจทั้งหมดอีกครั้ง</a>
+					<a href={__cms("href_fdb3293e")} class="btn btn-primary btn-lg">{__cms("a_a64da9bc")}</a>
+					<a href={__cms("href_e4e1fa67")} class="link-arrow">{__cms("a_174a084c")}</a>
 				</div>
 			</div>
 		</div>

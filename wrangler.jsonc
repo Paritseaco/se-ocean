@@ -4,6 +4,13 @@
 	"main": "./src/worker.ts",
 	"compatibility_date": "2026-02-24",
 	"compatibility_flags": ["nodejs_compat"],
+	"send_email": [{ "name": "OWNER_EMAIL", "destination_address": "hello@seocean.co.th" }],
+	"vars": {
+		"OWNER_NOTIFICATION_EMAIL": "hello@seocean.co.th",
+		"OWNER_NOTIFICATION_FROM": "notifications@seocean.co.th",
+		"OWNER_NOTIFICATION_SINCE": "2026-10-23T15:37:00.000Z"
+	},
+	"triggers": { "crons": ["*/5 * * * *"] },
 	"d1_databases": [
 		{
 			"binding": "DB",
@@ -18,10 +25,6 @@
 			"bucket_name": "se-ocean-media","preview_bucket_name": "se-ocean-media",
 		},
 	],
-	// Worker Loader for plugin sandboxing
-	"worker_loaders": [
-		{
-			"binding": "LOADER",
-		},
-	],
+	// No sandboxed plugins are configured. Add a Worker Loader only when
+	// sandboxRunner is enabled and the account supports Dynamic Workers.
 }

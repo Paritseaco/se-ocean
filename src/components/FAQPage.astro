@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-FAQPage");
+
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Card, PageHero } from "./primitives";
 import { FAQBlock, NextDecision } from "./ux";
@@ -11,19 +14,40 @@ interface Props {
 
 const { lang = "en", faqs = [] } = Astro.props;
 const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
-const sortedFaqs = faqs.toSorted(byOrder);
+const prefix = isThai ? '' : '/en';
+const revisedAnswers: Record<string, { question: string; answer: string }> = isThai ? {
+ 'do-we-need-to-know-the-exact-problem-first': { question: __cms("page_390ad9ab"), answer: __cms("page_feea5e72") },
+ 'does-se-ocean-implement-everything': { question: __cms("page_1adf665a"), answer: __cms("page_250db9db") },
+ 'what-happens-after-i-submit-context': { question: __cms("page_bcd31565"), answer: __cms("page_3a4843fb") },
+} : {
+ 'do-we-need-to-know-the-exact-problem-first': { question: __cms("page_c978e20d"), answer: __cms("page_1752ade4") },
+ 'does-se-ocean-implement-everything': { question: __cms("page_5f49e21a"), answer: __cms("page_dfcae03c") },
+ 'what-happens-after-i-submit-context': { question: __cms("page_7fda817c"), answer: __cms("page_2b49aa71") },
+};
+const sortedFaqs = faqs.toSorted(byOrder).map(faq => {
+ const revision = revisedAnswers[faq.id];
+ return revision ? { ...faq, data: { ...faq.data, ...revision }, edit: undefined } : faq;
+});
 const groups = [...new Set(sortedFaqs.map((faq) => faq.data.group || "general"))];
 const groupLabels: Record<string, { en: string; th: string }> = {
-	fit: { en: "Fit", th: "ความเหมาะสม" },
-	boundary: { en: "Boundaries", th: "ขอบเขต" },
-	"next-step": { en: "Next step", th: "ขั้นตอนถัดไป" },
-	general: { en: "General", th: "ทั่วไป" },
+	fit: { en: __cms("text_9f872ed4"), th: __cms("page_88b9f83f") },
+	boundary: { en: __cms("text_b0079f0f"), th: __cms("page_b9462a1a") },
+	"next-step": { en: __cms("page_298a9207"), th: __cms("page_58cf297e") },
+	general: { en: __cms("text_c910d474"), th: __cms("page_c09dbc24") },
 };
+const companyQuestions=isThai ? [
+ {question:__cms("page_e5271c31"),answer:__cms("page_c93249eb")},
+ {question:__cms("page_6bcf231e"),answer:__cms("page_4844df57")},
+ {question:__cms("page_07712785"),answer:__cms("page_3325501e")}
+] : [
+ {question:__cms("page_6490dbd9"),answer:__cms("page_7130edcc")},
+ {question:__cms("page_276943eb"),answer:__cms("page_0e74a86e")},
+ {question:__cms("page_59d68bec"),answer:__cms("text_bb1d93d8")}
+];
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "FAQPage",
-	mainEntity: sortedFaqs
+	mainEntity: [...companyQuestions.map(item=>({data:item})),...sortedFaqs]
 		.filter((faq) => faq.data.question && faq.data.answer)
 		.map((faq) => ({
 			"@type": "Question",
@@ -38,22 +62,22 @@ const structuredData = {
 
 <Base
 	lang={lang}
-	title={isThai ? "คำถามที่พบบ่อย" : "FAQ"}
-	description={isThai ? "คำถามเรื่อง fit, process, boundaries, pricing และขั้นตอนถัดไปของ SE Ocean" : "Questions about fit, process, boundaries, pricing, and next steps with SE Ocean."}
+	title={isThai ? __cms("title_28fa4761") : __cms("title_dbc468a1")}
+	description={isThai ? __cms("description_11116d5f") : __cms("description_55d2ba29")}
 	structuredData={structuredData}
 >
 	<PageHero
-		eyebrow={isThai ? "FAQ" : "FAQ"}
-		title={isThai ? "คำตอบควรช่วยให้ตัดสินใจดีขึ้น ไม่ใช่เร่งให้ติดต่อ" : "Answers should improve the decision, not rush contact."}
-		lede={isThai ? "หน้านี้มีไว้เพื่อลดความไม่ชัดเจนเรื่อง fit ขอบเขต และความคาดหวัง ก่อนคุณเล่าบริบทให้ SE Ocean" : "This page exists to reduce uncertainty about fit, boundaries, and expectations before you share context with SE Ocean."}
-		kicker={isThai ? "อ่านเพื่อรู้ว่าเมื่อไรควรคุย เมื่อไรควรหยุด และอะไรยังเป็นความรับผิดชอบขององค์กร" : "Read to know when to talk, when to pause, and what remains the organization's responsibility."}
+		eyebrow={isThai ? __cms("title_dbc468a1") : __cms("title_dbc468a1")}
+		title={isThai ? __cms("title_12e02102") : __cms("title_5eecb4ce")}
+		lede={isThai ? __cms("lede_c11a5d70") : __cms("lede_e25986ea")}
+		kicker={isThai ? __cms("kicker_5893ac2f") : __cms("kicker_b94add9d")}
 		tone="dark"
 		showField
 	/>
 
 	<section class="faq-body section">
 		<div class="container faq-grid">
-			<div class="faq-main">
+			<div class="faq-main"><FAQBlock title={isThai?__cms("title_9a7d34a3"):__cms("title_1cc9eae5")} items={companyQuestions}/>
 				{groups.map((group) => (
 					<FAQBlock
 						title={groupLabels[group]?.[lang] ?? group}
@@ -68,18 +92,18 @@ const structuredData = {
 			</div>
 			<aside class="faq-side">
 				<BoundaryNote
-					title={isThai ? "ก่อนส่งบริบท" : "Before sharing context"}
+					title={isThai ? __cms("title_282d2b0c") : __cms("title_91f52c67")}
 					items={[
-						isThai ? "การส่งฟอร์มไม่ใช่การซื้อ service หรือขอ proposal" : "Submitting the form is not buying a service or requesting a proposal.",
-						isThai ? "SE Ocean อาจแนะนำต่อหรือปฏิเสธงานเมื่อไม่ใช่ fit ที่รับผิดชอบ" : "SE Ocean may refer or decline work when it is not a responsible fit.",
-						isThai ? "งานถัดไปเป็น scope แยก ไม่ใช่ upsell อัตโนมัติ" : "Later work is separate scope, not an automatic upsell.",
+						isThai ? __cms("items_057f71b3") : __cms("items_fafe9ab0"),
+						isThai ? __cms("items_f190c726") : __cms("items_b7096972"),
+						isThai ? __cms("items_d8c57c6d") : __cms("items_34e1dd58"),
 					]}
 				/>
 				<Card
-					eyebrow={isThai ? "Conversation" : "Conversation"}
-					title={isThai ? "เริ่มจากบริบท ไม่ใช่การขาย" : "Start with context, not sales."}
-					body={isThai ? "บทสนทนาแรกมีไว้เพื่อเข้าใจ decision state และ fit ไม่ใช่ปิดการขาย" : "The first conversation exists to understand decision state and fit, not to close a sale."}
-					href={`${prefix}/apply`}
+					eyebrow={isThai ? __cms("eyebrow_ccca1817") : __cms("eyebrow_ccca1817")}
+					title={isThai ? __cms("title_4c3890de") : __cms("title_b1ec11be")}
+					body={isThai ? __cms("body_c42d1c61") : __cms("body_1e8ac827")}
+					href={__cms.format("link_66b23009",[prefix])}
 				/>
 			</aside>
 		</div>
@@ -88,11 +112,11 @@ const structuredData = {
 	<section class="next-band section">
 		<div class="container">
 			<NextDecision
-				title={isThai ? "ถ้าขอบเขตชัดพอแล้ว" : "If the boundaries are clear enough"}
-				body={isThai ? "เล่าบริบทเท่าที่จำเป็นเพื่อให้ SE Ocean ประเมิน fit และจุดเริ่มต้นที่รับผิดชอบ" : "Share only the context needed for SE Ocean to assess fit and the responsible starting point."}
-				primaryLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
+				title={isThai ? __cms("title_a89c2627") : __cms("title_1762e984")}
+				body={isThai ? __cms("body_d6122da1") : __cms("body_89f25573")}
+				primaryLabel={isThai ? __cms("primaryLabel_49fc8945") : __cms("text_258150cb")}
 				primaryHref={`${prefix}/apply`}
-				secondaryLabel={isThai ? "ดูวิธีทำงาน" : "Review How We Work"}
+				secondaryLabel={isThai ? __cms("secondaryLabel_fc952a28") : __cms("secondaryLabel_dd6835e7")}
 				secondaryHref={`${prefix}/how-we-work`}
 			/>
 		</div>

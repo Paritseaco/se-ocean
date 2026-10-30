@@ -1,0 +1,19 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CapabilityDiagram");
+
+interface Props {id:string;lang?:'th'|'en'}
+const {id,lang='en'}=Astro.props;const th=lang==='th';
+const paths:Record<string,string[]>=th?{
+ strategy:[__cms("page_1b3abd9c"),__cms("page_de382763"),__cms("page_9535e8a1")],
+ 'new-work':[__cms("page_e4406c29"),__cms("page_48fea4ce"),__cms("page_6bacff2d"),__cms("page_c61b3c6d")],
+ 'operating-design':[__cms("page_90cd97cc"),__cms("page_99b1bbd0"),__cms("page_835118fa")],
+ systems:[__cms("page_a4c4737d"),__cms("page_1581508d"),__cms("page_de1ae4aa")]
+}:{
+ strategy:[__cms("page_2a591850"),__cms("page_02c6ee30"),__cms("page_853ce25d")],
+ 'new-work':[__cms("page_76f2ea57"),__cms("page_01417705"),__cms("page_37812ae0"),__cms("page_61e0b8e0")],
+ 'operating-design':[__cms("text_bac9d15a"),__cms("text_30fddb9f"),__cms("page_9ebc89db")],
+ systems:[__cms("page_25155f3d"),__cms("page_11edd9e3"),__cms("page_bf94c31c")]
+};
+---
+<figure class:list={['capability-diagram',`diagram-${id}`]}><figcaption>{th?__cms("copy_5cf4d94b"):__cms("copy_4fb90350")}</figcaption><ol>{(paths[id]||[]).map((label,i)=><li><span aria-hidden="true">0{i+1}</span><strong>{label}</strong></li>)}</ol>{id==='operating-design'&&<p class="diagram-footnote">↳ {th?__cms("copy_2b408b08"):__cms("copy_a4f18933")}</p>}{id==='new-work'&&<p class="diagram-footnote">{th?__cms("copy_463dda34"):__cms("copy_6a056a7b")}</p>}{id==='systems'&&<p class="diagram-footnote">↳ {th?__cms("copy_39ca8532"):__cms("copy_dd2d65d0")}</p>}</figure>

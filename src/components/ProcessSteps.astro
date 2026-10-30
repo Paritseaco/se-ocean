@@ -1,22 +1,25 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ProcessSteps");
+
 const steps = [
 	{
 		index: "01",
-		title: "ฟังและสำรวจ",
-		description: "คุยปัญหาเบื้องต้น เพื่อดูว่าโจทย์จริงคืออะไร",
-		deliverable: "Initial issue frame",
+		title: __cms("page_4dfa0853"),
+		description: __cms("page_f6aa9476"),
+		deliverable: __cms("page_71f05f7f"),
 	},
 	{
 		index: "02",
-		title: "วินิจฉัยโครงสร้าง",
-		description: "ตรวจคน งาน ระบบ และอำนาจตัดสินใจ",
-		deliverable: "Problem Map + Root Cause",
+		title: __cms("page_e181d9fc"),
+		description: __cms("page_c5bd482e"),
+		deliverable: __cms("page_61c4e9b1"),
 	},
 	{
 		index: "03",
-		title: "ส่งมอบทิศทางที่ชัด",
-		description: "Problem Map + Priority + ทิศทาง 30 วันแรก",
-		deliverable: "Priority list + 30-Day First Move",
+		title: __cms("page_d7422551"),
+		description: __cms("page_40b2130d"),
+		deliverable: __cms("page_e2cfcf72"),
 	},
 ];
 ---

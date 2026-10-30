@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-WorkFormatPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { BoundaryNote, Card, PricingVisibility, RelatedLinks, SectionHeader } from "./primitives";
 import { localizeDisplayPrice } from "../lib/display-pricing";
@@ -16,7 +20,7 @@ interface Props {
 
 const { lang = "en", format, formats = [], problems = [], caseStudies = [] } = Astro.props;
 const isThai = lang === "th";
-const prefix = isThai ? "/th" : "";
+const prefix = isThai ? '' : '/en';
 const data = format.data;
 type WorkFormatKey = "reality-mapping" | "systems-architecture" | "implementation-stewardship" | "strategic-advisory";
 type DecisionCostRow = [string, string, string];
@@ -59,36 +63,36 @@ const formatKey = (
 const processStepsByLang: Record<"en" | "th", ProcessStep[]> = {
 	en: [
 		{
-			title: "Listen and locate the decision",
-			description: "Clarify what is happening, what decision is at risk, and how deep the work needs to go.",
-			output: "Initial issue frame",
+			title: __cms("page_1c76c9d9"),
+			description: __cms("page_a87569d6"),
+			output: __cms("page_71f05f7f"),
 		},
 		{
-			title: "Diagnose the working structure",
-			description: "Read people, workflow, authority, information, and decision logic together.",
-			output: "Problem map and risk pattern",
+			title: __cms("page_c4814ed2"),
+			description: __cms("page_13b3e61a"),
+			output: __cms("page_88b17564"),
 		},
 		{
-			title: "Make the next move concrete",
-			description: "Turn the diagnosis into priorities, boundaries, and a first responsible decision path.",
-			output: "Priority and first move",
+			title: __cms("page_35ff036e"),
+			description: __cms("page_06316d7e"),
+			output: __cms("page_a7329fe4"),
 		},
 	],
 	th: [
 		{
-			title: "ฟังและสำรวจ",
-			description: "คุยปัญหาเบื้องต้นเพื่อดูว่าโจทย์จริงคืออะไร การตัดสินใจใดกำลังเสี่ยง และต้องดูลึกแค่ไหน",
-			output: "Initial issue frame",
+			title: __cms("page_4dfa0853"),
+			description: __cms("page_e7532dcb"),
+			output: __cms("page_71f05f7f"),
 		},
 		{
-			title: "วินิจฉัยโครงสร้าง",
-			description: "ตรวจคน งาน ระบบ ข้อมูล และอำนาจตัดสินใจพร้อมกัน เพื่อระบุว่าปัญหาจริงอยู่ที่ชั้นไหน",
-			output: "Problem map and risk pattern",
+			title: __cms("page_e181d9fc"),
+			description: __cms("page_53d3e10f"),
+			output: __cms("page_88b17564"),
 		},
 		{
-			title: "ส่งมอบแผนชัดเจน",
-			description: "แปลง diagnosis เป็น priority, boundary และจังหวะแรกที่องค์กรควรตัดสินใจต่ออย่างรับผิดชอบ",
-			output: "Priority and first move",
+			title: __cms("page_e13e921c"),
+			description: __cms("page_a913c35d"),
+			output: __cms("page_a7329fe4"),
 		},
 	],
 };
@@ -96,122 +100,122 @@ const processSteps = processStepsByLang[lang];
 const recognitionSignalsByFormat: FormatCopyMap<RecognitionSignal[]> = {
 	en: {
 		"reality-mapping": [
-			{ title: "The same problem returns", description: "People, tools, meetings, or structure changed, but the old pattern came back." },
-			{ title: "Good people leave or underperform", description: "The visible issue looks like talent, but the working system may be shaping the behavior." },
-			{ title: "Teams blame different causes", description: "Sales, marketing, product, operations, or leadership each describe a different problem." },
-			{ title: "The next move is expensive", description: "Hiring, AI, software, or restructuring is on the table before the root assumption is tested." },
+			{ title: __cms("page_8c35f222"), description: __cms("page_03bc15e5") },
+			{ title: __cms("page_60b7b61e"), description: __cms("page_2c972610") },
+			{ title: __cms("page_129f4c91"), description: __cms("page_6ddb1762") },
+			{ title: __cms("page_d3e89d03"), description: __cms("page_3dac4a9a") },
 		],
 		"systems-architecture": [
-			{ title: "Many tools, stuck workflow", description: "The organization has dashboards, software, or AI pilots, but the work still stops at unclear ownership." },
-			{ title: "Everyone is busy, progress is thin", description: "Activity increased, but decisions, handoffs, and accountability still do not move cleanly." },
-			{ title: "AI is moving faster than responsibility", description: "Automation is being considered before review authority, data ownership, and exceptions are clear." },
-			{ title: "Structure changed, behavior returned", description: "New roles or reporting lines exist, but the same decisions still escalate to the same few people." },
+			{ title: __cms("page_6b802c90"), description: __cms("page_0eb7664f") },
+			{ title: __cms("page_e9154dbd"), description: __cms("page_a9c25fb8") },
+			{ title: __cms("page_bebd2389"), description: __cms("page_e6f54923") },
+			{ title: __cms("page_da5687cd"), description: __cms("page_9ab334ea") },
 		],
 		"implementation-stewardship": [
-			{ title: "The design starts drifting during build", description: "Small delivery choices begin to change the original decision logic." },
-			{ title: "Vendors fill in organizational gaps", description: "Builders must guess ownership, approval rules, or operating constraints that the organization has not made explicit." },
-			{ title: "Tasks ship, intent gets lost", description: "The project produces outputs, but teams forget what the change was meant to protect." },
-			{ title: "Acceptance criteria are too shallow", description: "The team can say what should be delivered, but not what must remain true after delivery." },
+			{ title: __cms("page_3658d4da"), description: __cms("page_3555f053") },
+			{ title: __cms("page_a39b7901"), description: __cms("page_fe9c9e0a") },
+			{ title: __cms("page_bb3adcb7"), description: __cms("page_25656a74") },
+			{ title: __cms("page_06e989cb"), description: __cms("page_06e0d1e1") },
 		],
 		"strategic-advisory": [
-			{ title: "Every hard decision returns to one leader", description: "The issue looks like decisiveness, but the organization may lack a decision system." },
-			{ title: "The team needs judgment, not reassurance", description: "Leaders need an outside view without moving responsibility outside the organization." },
-			{ title: "Complexity keeps returning", description: "Strategy, people, technology, and authority keep colliding in different forms." },
-			{ title: "Advice is not translating into action", description: "Reports and frameworks exist, but people do not share enough reality to act." },
+			{ title: __cms("page_4a381ee9"), description: __cms("page_43944cbc") },
+			{ title: __cms("page_23e47dbf"), description: __cms("page_c6ec94f0") },
+			{ title: __cms("page_be68cbf8"), description: __cms("page_4daa8c6d") },
+			{ title: __cms("page_b96ce9f9"), description: __cms("page_19a1f5cd") },
 		],
 	},
 	th: {
 		"reality-mapping": [
-			{ title: "แก้ไปแล้วปัญหาเดิมกลับมา", description: "เปลี่ยนคน เปลี่ยนเครื่องมือ เพิ่มประชุม หรือปรับโครงสร้างแล้ว แต่ pattern เดิมยังวนกลับมา" },
-			{ title: "คนเก่งลาออกหรือทำงานได้ไม่เต็มที่", description: "ปัญหาดูเหมือนอยู่ที่คน แต่ระบบงาน อำนาจ หรือข้อมูลอาจกำลังกำหนดพฤติกรรมอยู่" },
-			{ title: "แต่ละทีมโทษสาเหตุไม่เหมือนกัน", description: "ฝ่ายขาย marketing product operations หรือผู้นำ อธิบายปัญหาคนละภาพ" },
-			{ title: "กำลังจะตัดสินใจใช้เงินก้อนใหญ่", description: "รับคนใหม่ ซื้อระบบ เริ่ม AI หรือ restructure ก่อนที่สมมติฐานหลักจะถูกทดสอบจริง" },
+			{ title: __cms("page_06111e58"), description: __cms("page_e0464f51") },
+			{ title: __cms("page_29743460"), description: __cms("page_b0214638") },
+			{ title: __cms("page_76cabaee"), description: __cms("page_b662a080") },
+			{ title: __cms("page_706eb1fa"), description: __cms("page_3ec962e7") },
 		],
 		"systems-architecture": [
-			{ title: "มี tool เยอะ แต่ workflow ยังติด", description: "มี dashboard, software หรือ AI pilot แล้ว แต่งานยังหยุดที่ owner, handoff หรือ exception ที่ไม่ชัด" },
-			{ title: "ทุกคนทำงานหนัก แต่ผลลัพธ์ไม่ขยับ", description: "activity เพิ่มขึ้น แต่การตัดสินใจ การส่งต่องาน และความรับผิดชอบยังไม่เดินสะอาด" },
-			{ title: "AI เร็วกว่าความรับผิดชอบ", description: "กำลัง automate ก่อนที่อำนาจตรวจทาน เจ้าของข้อมูล และกติกา exception จะชัด" },
-			{ title: "เปลี่ยนโครงสร้างแล้วพฤติกรรมเดิมกลับมา", description: "มีบทบาทหรือเส้นรายงานใหม่ แต่ decision เดิมยังไหลกลับไปหาคนกลุ่มเดิม" },
+			{ title: __cms("page_ab9b958d"), description: __cms("page_b7f98991") },
+			{ title: __cms("page_ed9b391c"), description: __cms("page_a05396a3") },
+			{ title: __cms("page_481bffc1"), description: __cms("page_521917de") },
+			{ title: __cms("page_e7161941"), description: __cms("page_dd05a6a6") },
 		],
 		"implementation-stewardship": [
-			{ title: "แบบที่ตกลงไว้เริ่มเพี้ยนระหว่างสร้าง", description: "การตัดสินใจเล็ก ๆ ระหว่างส่งมอบเริ่มเปลี่ยนตรรกะเดิมของระบบ" },
-			{ title: "vendor ต้องเดา logic ขององค์กรเอง", description: "ผู้สร้างต้องเดา owner, approval rule หรือข้อจำกัดการทำงานที่องค์กรยังไม่ได้ทำให้ชัด" },
-			{ title: "งานส่งมอบเดิน แต่ intent หาย", description: "project มี output แต่ทีมเริ่มลืมว่าการเปลี่ยนแปลงนี้ต้องปกป้องอะไร" },
-			{ title: "เกณฑ์ตรวจรับยังตื้นเกินไป", description: "ทีมบอกได้ว่าจะส่งมอบอะไร แต่ยังบอกไม่ได้ว่าหลังส่งมอบแล้วอะไรต้องยังจริงอยู่" },
+			{ title: __cms("page_db206b2f"), description: __cms("page_34b1b54b") },
+			{ title: __cms("page_ef0f65d3"), description: __cms("page_82be93ce") },
+			{ title: __cms("page_66499fb7"), description: __cms("page_240ac76c") },
+			{ title: __cms("page_cebedd35"), description: __cms("page_1583ea60") },
 		],
 		"strategic-advisory": [
-			{ title: "ทุกเรื่องยากกลับมาที่ผู้นำคนเดียว", description: "ดูเหมือนเป็นเรื่องความเด็ดขาด แต่ช่องว่างจริงอาจอยู่ที่ระบบการตัดสินใจ" },
-			{ title: "ทีมต้องการ judgment มากกว่าคำปลอบใจ", description: "ผู้นำต้องการมุมมองภายนอก โดยไม่ย้ายความรับผิดชอบออกจากองค์กร" },
-			{ title: "ความซับซ้อนกลับมาซ้ำหลายรูปแบบ", description: "strategy, คน, เทคโนโลยี และอำนาจชนกันซ้ำ แม้รายละเอียดจะเปลี่ยนไป" },
-			{ title: "คำแนะนำไม่กลายเป็นการลงมือ", description: "มีรายงานหรือ framework แล้ว แต่คนในองค์กรยังไม่เห็นความจริงร่วมกันพอจะขยับ" },
+			{ title: __cms("page_d9bfd319"), description: __cms("page_80354c80") },
+			{ title: __cms("page_e97b628f"), description: __cms("page_ec6cce6d") },
+			{ title: __cms("page_2aec94c8"), description: __cms("page_0c780e60") },
+			{ title: __cms("page_ef5dc826"), description: __cms("page_6cc5ed56") },
 		],
 	},
 };
 const recognitionSignals = recognitionSignalsByFormat[lang]?.[formatKey] ?? [];
 const decisionStateLabel = (state?: string) => {
 	const labels: Record<string, { en: string; th: string }> = {
-		"unsure-what-is-happening": { en: "You see the pattern, but the real cause is still uncertain.", th: "เห็น pattern แล้ว แต่ยังไม่มั่นใจว่าสาเหตุจริงอยู่ตรงไหน" },
-		"understand-reality": { en: "The problem is clearer, and the organization needs a responsible design.", th: "ปัญหาชัดขึ้นแล้ว และองค์กรต้องออกแบบการเปลี่ยนแปลงอย่างรับผิดชอบ" },
-		"implement-change": { en: "The change is being built, and decision logic must not drift.", th: "กำลังลงมือเปลี่ยนจริง และต้องไม่ให้ตรรกะการตัดสินใจเพี้ยนระหว่างทาง" },
-		"sustain-capability": { en: "Complexity keeps returning, and leaders need sharper judgment over time.", th: "ความซับซ้อนกลับมาซ้ำ และผู้นำต้องมี judgment ที่คมขึ้นต่อเนื่อง" },
+		"unsure-what-is-happening": { en: __cms("page_1efe4ae8"), th: __cms("page_076db592") },
+		"understand-reality": { en: __cms("page_caedf49f"), th: __cms("page_84d20c6a") },
+		"implement-change": { en: __cms("page_81c84d07"), th: __cms("page_750cfced") },
+		"sustain-capability": { en: __cms("page_727530a7"), th: __cms("page_088f0766") },
 	};
 	return state ? labels[state]?.[lang] ?? state : "";
 };
 const pricingVisibilityLabel = (visibility?: string) => {
 	if (isThai) {
-		if (visibility?.includes("public-starting")) return "มีราคาเริ่มต้นหรือช่วงราคาเบื้องต้น";
-		if (visibility?.includes("proposal-only")) return "เสนอราคาหลังเห็น scope จริง";
-		if (visibility?.includes("private-range")) return "แจ้งช่วงราคาหลังประเมินบริบท";
-		return "ประเมินราคาเมื่อเข้าใจบริบท";
+		if (visibility?.includes("public-starting")) return __cms("page_72992c36");
+		if (visibility?.includes("proposal-only")) return __cms("page_e3b66baf");
+		if (visibility?.includes("private-range")) return __cms("page_c462d897");
+		return __cms("page_3118fef6");
 	}
-	if (visibility?.includes("public-starting")) return "Starting price or initial range";
-	if (visibility?.includes("proposal-only")) return "Proposal after scope is clear";
-	if (visibility?.includes("private-range")) return "Private range after context review";
-	return "Pricing depends on context";
+	if (visibility?.includes("public-starting")) return __cms("page_4f0fc824");
+	if (visibility?.includes("proposal-only")) return __cms("page_fb8b55b1");
+	if (visibility?.includes("private-range")) return __cms("page_94c05c98");
+	return __cms("page_63fe8ed4");
 };
 const costByFormat: FormatCopyMap<DecisionCostRow[]> = {
 	en: {
 		"reality-mapping": [
-			["Replacing a capable person", "The problem is assumed to be people", "Trial salary, HR time, onboarding, and team disruption can be spent before discovering the work system was the constraint."],
-			["Buying a system or starting AI", "The problem is assumed to be tooling", "Licenses, integration, training, and pilot time can hard-code confusion if work ownership is still unclear."],
-			["Restructuring again", "The problem is assumed to be reporting lines", "The organization may lose trust, productivity, and senior attention while the old decision logic survives."],
+			[__cms("page_56c3eac0"), __cms("page_fca7374e"), __cms("page_5ede8e17")],
+			[__cms("page_759143cc"), __cms("page_a4bcf46c"), __cms("page_79d23d1e")],
+			[__cms("page_4ee98d35"), __cms("page_98ab09b1"), __cms("page_7aef47bc")],
 		],
 		"systems-architecture": [
-			["Designing around the wrong constraint", "A single visible pain point defines the whole solution", "One part improves while authority, workflow, metrics, or human load break somewhere else."],
-			["Automating unclear work", "AI or software will create discipline", "The system may accelerate ambiguity, hide accountability, or make later correction more expensive."],
-			["Changing structure without decision logic", "New roles will create new behavior", "People receive new titles but keep escalating the same decisions to the same few leaders."],
+			[__cms("page_8e150e29"), __cms("page_55563655"), __cms("page_0596ae0f")],
+			[__cms("page_0078edc4"), __cms("page_c8a96b5a"), __cms("page_4dfd44bd")],
+			[__cms("page_fa9b9e23"), __cms("page_e1e43afa"), __cms("page_a4737577")],
 		],
 		"implementation-stewardship": [
-			["Letting delivery choices rewrite the design", "Implementation is only execution", "Small configuration, data, and workflow choices can quietly move responsibility and control."],
-			["Losing the reason behind the change", "Specialists can infer the organizational logic", "Builders may deliver the requested artifact while the original decision risk returns in another form."],
-			["Creating change fatigue", "Progress means shipping more", "Teams experience repeated changes without understanding what each change is meant to protect."],
+			[__cms("page_940851a8"), __cms("page_5b5dfd6b"), __cms("page_832bdee2")],
+			[__cms("page_84700c7b"), __cms("page_19b3b7e9"), __cms("page_08ba1504")],
+			[__cms("page_ec869c51"), __cms("page_a170c78b"), __cms("page_4a71b221")],
 		],
 		"strategic-advisory": [
-			["Returning every hard decision to the leader", "The issue is personal decisiveness", "The organization keeps depending on one person when the real gap may be decision architecture."],
-			["Seeking reassurance instead of judgment", "The advisor should tell us the answer", "Responsibility can drift outside the organization, weakening internal confidence over time."],
-			["Treating each complex decision as isolated", "This is a one-off situation", "Recurring complexity may keep returning because the organization has not built a better decision frame."],
+			[__cms("page_f9d513a4"), __cms("page_d6c45069"), __cms("page_995a67a8")],
+			[__cms("page_6468f89d"), __cms("page_b789075e"), __cms("page_53a9dd6b")],
+			[__cms("page_ded48db5"), __cms("page_033df42f"), __cms("page_1480e1d1")],
 		],
 	},
 	th: {
 		"reality-mapping": [
-			["รับคนใหม่", "เชื่อว่าปัญหาอยู่ที่คน", "เงินเดือนช่วงทดลองงาน เวลา HR เวลา onboarding และทีมที่ต้องปรับตัวอาจเสียไป ก่อนพบว่าข้อจำกัดจริงอยู่ที่ระบบงาน"],
-			["ซื้อระบบหรือเริ่ม AI", "เชื่อว่าเครื่องมือจะแก้ปัญหา", "ค่า license, integration, training และเวลาทดลอง อาจฝังความสับสนเดิมถ้าเจ้าของงานยังไม่ชัด"],
-			["ปรับโครงสร้างอีกครั้ง", "เชื่อว่าเส้นรายงานคือปัญหา", "องค์กรอาจเสียความเชื่อมั่น ผลผลิต และเวลาผู้บริหาร ขณะที่ตรรกะการตัดสินใจเดิมยังอยู่"],
+			[__cms("page_312fb9ad"), __cms("page_8b94e635"), __cms("page_1e66bb4a")],
+			[__cms("page_26769a89"), __cms("page_239866b5"), __cms("page_c444f3b5")],
+			[__cms("page_26145586"), __cms("page_e5fa58d0"), __cms("page_08e27bb0")],
 		],
 		"systems-architecture": [
-			["ออกแบบจากข้อจำกัดที่ผิด", "อาการที่เห็นชัดที่สุดกำหนดคำตอบทั้งหมด", "ส่วนหนึ่งอาจดีขึ้น แต่อำนาจ workflow ตัวชี้วัด หรือภาระของคนอาจเสียอีกด้าน"],
-			["ทำงานไม่ชัดให้เป็นอัตโนมัติ", "AI หรือซอฟต์แวร์จะสร้างวินัยให้ระบบ", "ระบบอาจเร่งความคลุมเครือ ซ่อนความรับผิดชอบ และทำให้การแก้ภายหลังแพงขึ้น"],
-			["เปลี่ยนโครงสร้างโดยไม่เปลี่ยนตรรกะการตัดสินใจ", "บทบาทใหม่จะสร้างพฤติกรรมใหม่", "คนได้ตำแหน่งใหม่ แต่การตัดสินใจเดิมยังไหลกลับไปหาผู้นำกลุ่มเดิม"],
+			[__cms("page_bb7bc653"), __cms("page_95594801"), __cms("page_9c8ab65c")],
+			[__cms("page_e101dd28"), __cms("page_49fca188"), __cms("page_43c7053c")],
+			[__cms("page_ad57aadf"), __cms("page_c1b9d462"), __cms("page_d01c1511")],
 		],
 		"implementation-stewardship": [
-			["ปล่อยให้งานส่งมอบเขียนแบบใหม่แทนเรา", "implementation เป็นแค่การลงมือ", "การตั้งค่า data และ workflow เล็ก ๆ อาจย้ายความรับผิดชอบและอำนาจควบคุมโดยไม่มีใครตั้งใจ"],
-			["ทำหายว่าเปลี่ยนไปเพื่ออะไร", "ผู้เชี่ยวชาญจะอ่านตรรกะองค์กรออกเอง", "ผู้สร้างอาจส่งมอบของที่ขอได้ แต่ความเสี่ยงเดิมกลับมาในรูปแบบใหม่"],
-			["สร้างความล้าจากการเปลี่ยนแปลง", "ความคืบหน้าคือการส่งมอบให้มากขึ้น", "ทีมเจอการเปลี่ยนซ้ำโดยไม่เข้าใจว่าแต่ละการเปลี่ยนต้องปกป้องอะไร"],
+			[__cms("page_be8b1bb3"), __cms("page_3439119a"), __cms("page_315d3d62")],
+			[__cms("page_3d4997f7"), __cms("page_2f162bd4"), __cms("page_1711f5a5")],
+			[__cms("page_08bfaaae"), __cms("page_05b508c7"), __cms("page_6506bc49")],
 		],
 		"strategic-advisory": [
-			["ทุกเรื่องยากกลับมาที่ผู้นำ", "ปัญหาคือความเด็ดขาดของคนเดียว", "องค์กรยังพึ่งคนคนเดียว ทั้งที่ช่องว่างจริงอาจอยู่ที่ระบบการตัดสินใจ"],
-			["มองหาความมั่นใจแทน judgment", "ที่ปรึกษาควรบอกคำตอบให้", "ความรับผิดชอบอาจไหลออกจากองค์กร และทำให้ความมั่นใจภายในอ่อนลงในระยะยาว"],
-			["มองการตัดสินใจซับซ้อนเป็นเรื่องเฉพาะหน้า", "นี่เป็นสถานการณ์ครั้งเดียว", "ความซับซ้อนอาจกลับมาซ้ำ เพราะองค์กรยังไม่มีกรอบตัดสินใจที่ดีขึ้น"],
+			[__cms("page_18ba8cd1"), __cms("page_e9bbe231"), __cms("page_7c79146d")],
+			[__cms("page_571f8a5d"), __cms("page_f609bb7f"), __cms("page_98e76d26")],
+			[__cms("page_4014031f"), __cms("page_ab678b04"), __cms("page_60cd6bcb")],
 		],
 	},
 };
@@ -219,46 +223,46 @@ const decisionCostRows = costByFormat[lang]?.[formatKey] ?? [];
 const engagementShapeByFormat: FormatCopyMap<string[]> = {
 	en: {
 		"reality-mapping": [
-			"Begins with a Decision Readiness Review when the organization needs a smaller paid decision gate before a larger engagement.",
-			"Becomes a 2-4 week Reality Mapping engagement when the issue crosses people, workflow, authority, data, or tools.",
-			"May include interviews, document review, working-session synthesis, and onsite observation when reality cannot be understood remotely.",
+			__cms("page_6d43be1a"),
+			__cms("page_43548a7e"),
+			__cms("page_335079d4"),
 		],
 		"systems-architecture": [
-			"Begins after enough reality is visible to design what should change.",
-			"Usually runs as a 4-8 week architecture engagement around one function, workflow, operating layer, or AI/change initiative.",
-			"Produces implementation-ready decisions, not generic recommendations.",
+			__cms("page_ed501082"),
+			__cms("page_4d1174c8"),
+			__cms("page_12e10823"),
 		],
 		"implementation-stewardship": [
-			"Runs alongside a build, vendor project, AI rollout, workflow redesign, or specialist implementation.",
-			"SE Ocean joins review points, decision checkpoints, and acceptance discussions without owning technical delivery.",
-			"The work protects architecture integrity while builders remain responsible for building.",
+			__cms("page_89f5152e"),
+			__cms("page_bda5369a"),
+			__cms("page_a04f14ad"),
 		],
 		"strategic-advisory": [
-			"Can be a single decision session when the question is bounded.",
-			"Can become project advisory or a 3-month retainer when complexity returns over time.",
-			"Includes bounded async support only when the decision rhythm and responsibilities are clear.",
+			__cms("page_eda1e4bd"),
+			__cms("page_d6a6df17"),
+			__cms("page_30cf4fde"),
 		],
 	},
 	th: {
 		"reality-mapping": [
-			"เริ่มจาก Decision Readiness Review ได้ เมื่อองค์กรต้องการจุดหยุดคิดแบบมีค่าใช้จ่ายก่อน engagement ที่ใหญ่กว่า",
-			"ขยายเป็น Reality Mapping 2-4 สัปดาห์เมื่อปัญหาข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ",
-			"อาจรวม interview, document review, working session และ onsite observation เมื่อความจริงของงานอ่านจากระยะไกลไม่พอ",
+			__cms("page_92a82d73"),
+			__cms("page_583555ae"),
+			__cms("page_1bfd66ea"),
 		],
 		"systems-architecture": [
-			"เริ่มหลังเห็น reality มากพอจะออกแบบว่าสิ่งใดควรเปลี่ยน",
-			"โดยทั่วไปเป็น architecture engagement 4-8 สัปดาห์ สำหรับ function, workflow, operating layer หรือ initiative ด้าน AI/change ที่กำหนดขอบเขตแล้ว",
-			"ผลลัพธ์ต้องพร้อมใช้เป็นฐาน implementation ไม่ใช่คำแนะนำทั่วไป",
+			__cms("page_1c610921"),
+			__cms("page_e38201cf"),
+			__cms("page_5a081ef6"),
 		],
 		"implementation-stewardship": [
-			"ดำเนินไปพร้อม build, vendor project, AI rollout, workflow redesign หรือ specialist implementation",
-			"SE Ocean เข้าร่วมจุด review, decision checkpoint และการตรวจรับ โดยไม่ถือ technical delivery",
-			"งานนี้ปกป้องความตรงของ architecture ขณะที่ผู้สร้างยังรับผิดชอบการสร้างจริง",
+			__cms("page_60200354"),
+			__cms("page_e40c00ad"),
+			__cms("page_8799ee32"),
 		],
 		"strategic-advisory": [
-			"เป็น single decision session ได้เมื่อคำถามมีขอบเขตชัด",
-			"เป็น project advisory หรือ retainer 3 เดือนได้เมื่อความซับซ้อนกลับมาต่อเนื่อง",
-			"มี async support ได้เฉพาะเมื่อจังหวะการตัดสินใจและความรับผิดชอบชัดเจน",
+			__cms("page_80012416"),
+			__cms("page_55bf59ee"),
+			__cms("page_39454de8"),
 		],
 	},
 };
@@ -267,188 +271,188 @@ const offerOptionsByFormat: FormatCopyMap<OfferOption[]> = {
 	en: {
 		"reality-mapping": [
 			{
-				name: "Decision Readiness Review",
-				price: "From THB 25,000",
-				bestFor: "One live decision such as hiring, buying software, starting AI, or restructuring.",
-				receive: "90-minute diagnostic conversation plus a Decision Risk Memo with the current assumption, risk if wrong, and next step.",
-				boundary: "Not a full organizational diagnosis and not a proposal for implementation.",
+				name: __cms("page_0774ab04"),
+				price: __cms("page_94e24ea2"),
+				bestFor: __cms("page_8e4aeb4f"),
+				receive: __cms("page_fce4cf43"),
+				boundary: __cms("page_9217f946"),
 			},
 			{
-				name: "Scoped Reality Mapping",
-				price: "THB 175,000-250,000",
-				bestFor: "A recurring problem crossing people, workflow, authority, data, or tools, when remote interviews and document review are enough.",
-				receive: "System Reality Map, assumption map, evidence gaps, decision memo, and recommendation to proceed, pause, or redirect.",
-				boundary: "Does not include onsite observation or implementation ownership.",
+				name: __cms("page_770c0180"),
+				price: __cms("text_eeabdc54"),
+				bestFor: __cms("page_0fae6dd5"),
+				receive: __cms("page_46e18312"),
+				boundary: __cms("page_ade15ac1"),
 			},
 			{
-				name: "Onsite Reality Mapping",
-				price: "THB 250,000-350,000 + travel if needed",
-				bestFor: "When the real work cannot be understood from calls, documents, or leadership interviews alone.",
-				receive: "Remote mapping plus onsite observation, working-session synthesis, and a stronger read of operational reality.",
-				boundary: "Onsite work is accepted only when access and confidentiality boundaries are clear.",
+				name: __cms("page_8ea98f39"),
+				price: __cms("page_953acfe4"),
+				bestFor: __cms("page_8c35f42a"),
+				receive: __cms("page_41ace4c5"),
+				boundary: __cms("page_0981d038"),
 			},
 		],
 		"systems-architecture": [
 			{
-				name: "Architecture Review",
-				price: "THB 175,000-250,000",
-				bestFor: "A defined workflow, AI initiative, search/discovery system, or operating-model question that needs a design review before build.",
-				receive: "Architecture critique, decision risks, missing assumptions, and a recommended design direction.",
-				boundary: "Best when the reality is already mostly visible. If not, start with Reality Mapping.",
+				name: __cms("page_37e55628"),
+				price: __cms("text_eeabdc54"),
+				bestFor: __cms("page_47102440"),
+				receive: __cms("page_bf336674"),
+				boundary: __cms("page_0e8036a8"),
 			},
 			{
-				name: "Focused Systems Architecture",
-				price: "THB 350,000-875,000",
-				bestFor: "A function, workflow, operating layer, AI adoption path, or discovery system that needs implementation-ready design.",
-				receive: "Target operating model, decision rights, workflow, information flow, governance boundaries, and specialist brief.",
-				boundary: "SE Ocean designs the system logic. Technical delivery remains with builders or specialists.",
+				name: __cms("page_d2cec24d"),
+				price: __cms("text_d68d51bb"),
+				bestFor: __cms("page_80bb703e"),
+				receive: __cms("page_b969cc7d"),
+				boundary: __cms("page_bee6cb7d"),
 			},
 			{
-				name: "Cross-functional redesign",
-				price: "Proposal after context review",
-				bestFor: "Multiple teams, unclear ownership, high implementation risk, or leadership alignment that cannot be scoped from a single page.",
-				receive: "Custom architecture scope, milestones, evidence plan, review rhythm, and commercial proposal.",
-				boundary: "Proposal after a context review only, so scope, risk, and price are not guessed from an incomplete picture.",
+				name: __cms("page_953bb6fd"),
+				price: __cms("page_e8714caf"),
+				bestFor: __cms("page_6a375b5c"),
+				receive: __cms("page_288029bb"),
+				boundary: __cms("page_90fecd97"),
 			},
 		],
 		"implementation-stewardship": [
 			{
-				name: "Stewardship Checkpoints",
-				price: "From THB 175,000",
-				bestFor: "A vendor, build, AI rollout, or workflow implementation where a few decision checkpoints need protection.",
-				receive: "Decision log, acceptance criteria review, design-risk notes, and checkpoint participation.",
-				boundary: "SE Ocean is not the implementation owner, does not manage the vendor, and does not own delivery.",
+				name: __cms("page_c9b3fb2c"),
+				price: __cms("page_922c678a"),
+				bestFor: __cms("page_966d1982"),
+				receive: __cms("page_5973a25a"),
+				boundary: __cms("page_d759ce4d"),
 			},
 			{
-				name: "Implementation Stewardship",
-				price: "15-20% of build budget",
-				bestFor: "A material implementation where architecture decisions may drift during configuration, build, or rollout.",
-				receive: "Architecture review rhythm, change-control notes, specialist acceptance logic, handover risks, and decision traceability.",
-				boundary: "Minimum THB 175,000. Final price depends on risk, cadence, number of specialists, and acceptance responsibility.",
+				name: __cms("page_898775c8"),
+				price: __cms("page_42befd04"),
+				bestFor: __cms("page_3ec3706a"),
+				receive: __cms("page_ce70a12b"),
+				boundary: __cms("page_dfd5b571"),
 			},
 			{
-				name: "High-risk change governance",
-				price: "Proposal after scope",
-				bestFor: "When implementation touches governance, sensitive data, AI permissions, critical workflow, or multiple accountable leaders.",
-				receive: "Custom stewardship model, escalation rules, risk register, and executive decision checkpoints.",
-				boundary: "Accepted only when internal ownership is named.",
+				name: __cms("page_c892d981"),
+				price: __cms("page_e16b99c7"),
+				bestFor: __cms("page_ff8621dc"),
+				receive: __cms("page_820e6d22"),
+				boundary: __cms("page_1d44da38"),
 			},
 		],
 		"strategic-advisory": [
 			{
-				name: "Single Decision Advisory",
-				price: "From THB 40,000",
-				bestFor: "One bounded decision where a leader needs sharper judgment, trade-offs, and risk framing.",
-				receive: "Decision review session and a concise memo covering options, risks, boundaries, and next action.",
-				boundary: "Not open-ended coaching and not hourly advice on demand.",
+				name: __cms("page_5e2df388"),
+				price: __cms("page_2078b48a"),
+				bestFor: __cms("page_2cb94b7a"),
+				receive: __cms("page_59a49dda"),
+				boundary: __cms("page_d6056cb7"),
 			},
 			{
-				name: "Advisory Day",
-				price: "From THB 120,000",
-				bestFor: "A concentrated working day for leadership alignment, decision review, or strategic reset.",
-				receive: "Preparation review, facilitated advisory day, decision notes, and follow-up memo.",
-				boundary: "Best when the agenda and decision owner are clear before the day begins.",
+				name: __cms("page_f1a846cb"),
+				price: __cms("page_6f0f49da"),
+				bestFor: __cms("page_21e5b4e7"),
+				receive: __cms("page_45ad9b44"),
+				boundary: __cms("page_83b055c8"),
 			},
 			{
-				name: "Strategic Advisory Retainer",
-				price: "THB 100,000-200,000 / month, 3-month minimum",
-				bestFor: "Recurring complexity where decisions keep returning across strategy, operating model, AI, workflow, or growth.",
-				receive: "Advisory cadence, decision memos, async review within agreed boundaries, risk tracking, and priority framing.",
-				boundary: "Responsibility and authority stay with the organization.",
+				name: __cms("page_58a27c61"),
+				price: __cms("page_f3aaaaa0"),
+				bestFor: __cms("page_783c8925"),
+				receive: __cms("page_99cca825"),
+				boundary: __cms("page_02ca3cf1"),
 			},
 		],
 	},
 	th: {
 		"reality-mapping": [
 			{
-				name: "Decision Readiness Review",
-				price: "เริ่มที่ THB 25,000",
-				bestFor: "การตัดสินใจจริงหนึ่งเรื่อง เช่น รับคน ซื้อระบบ เริ่ม AI หรือปรับโครงสร้าง",
-				receive: "สนทนาเชิงวินิจฉัย 90 นาที พร้อม Decision Risk Memo ที่สรุปสมมติฐานปัจจุบัน ความเสี่ยงถ้าผิด และก้าวถัดไป",
-				boundary: "ไม่ใช่การวินิจฉัยทั้งองค์กร และไม่ใช่ proposal สำหรับ implementation",
+				name: __cms("page_0774ab04"),
+				price: __cms("page_7f89dff4"),
+				bestFor: __cms("page_04c00d36"),
+				receive: __cms("page_5bd106c0"),
+				boundary: __cms("page_f103f4ea"),
 			},
 			{
-				name: "Scoped Reality Mapping",
-				price: "THB 175,000-250,000",
-				bestFor: "ปัญหาที่กลับมาซ้ำและข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ โดย remote interview และ document review เพียงพอ",
-				receive: "System Reality Map, assumption map, evidence gaps, decision memo และคำแนะนำว่าจะเดินต่อ หยุดก่อน หรือเปลี่ยนทาง",
-				boundary: "ไม่รวม onsite observation และไม่รวมการถือ implementation ownership",
+				name: __cms("page_770c0180"),
+				price: __cms("text_eeabdc54"),
+				bestFor: __cms("page_a6b7696a"),
+				receive: __cms("page_d10d738c"),
+				boundary: __cms("page_5518308c"),
 			},
 			{
-				name: "Onsite Reality Mapping",
-				price: "THB 250,000-350,000 + ค่าเดินทางถ้าจำเป็น",
-				bestFor: "เมื่อความจริงของงานอ่านจาก call, เอกสาร หรือ interview ผู้นำอย่างเดียวไม่พอ",
-				receive: "ทุกอย่างใน remote mapping พร้อม onsite observation, working-session synthesis และการอ่าน operational reality ที่ลึกขึ้น",
-				boundary: "รับ onsite เฉพาะเมื่อ access และขอบเขต confidentiality ชัดเจน",
+				name: __cms("page_8ea98f39"),
+				price: __cms("page_edd4b8ac"),
+				bestFor: __cms("page_0156071c"),
+				receive: __cms("page_2b77176e"),
+				boundary: __cms("page_d987ce5d"),
 			},
 		],
 		"systems-architecture": [
 			{
-				name: "Architecture Review",
-				price: "THB 175,000-250,000",
-				bestFor: "workflow, AI initiative, search/discovery system หรือ operating-model question ที่ชัดพอให้ review แบบก่อน build",
-				receive: "architecture critique, decision risks, missing assumptions และทิศทางการออกแบบที่ควรไปต่อ",
-				boundary: "เหมาะเมื่อ reality ส่วนใหญ่เห็นแล้ว ถ้ายังไม่เห็นควรเริ่มจาก Reality Mapping",
+				name: __cms("page_37e55628"),
+				price: __cms("text_eeabdc54"),
+				bestFor: __cms("page_ac519e7d"),
+				receive: __cms("page_7ced6ad6"),
+				boundary: __cms("page_dab5a0ff"),
 			},
 			{
-				name: "Focused Systems Architecture",
-				price: "THB 350,000-875,000",
-				bestFor: "function, workflow, operating layer, AI adoption path หรือ discovery system ที่ต้องการ design พร้อมใช้เป็นฐาน implementation",
-				receive: "target operating model, decision rights, workflow, information flow, governance boundaries และ specialist brief",
-				boundary: "SE Ocean ออกแบบตรรกะของระบบ ส่วน technical delivery ยังเป็นของ builder หรือ specialist",
+				name: __cms("page_d2cec24d"),
+				price: __cms("text_d68d51bb"),
+				bestFor: __cms("page_f5043ff2"),
+				receive: __cms("page_e41c4c84"),
+				boundary: __cms("page_31d6a1a0"),
 			},
 			{
-				name: "Cross-functional redesign",
-				price: "เสนอราคาหลังเห็นบริบท",
-				bestFor: "หลายทีม หลายเจ้าของงาน ความเสี่ยง implementation สูง หรือ leadership alignment ที่กำหนด scope จากหน้าเว็บไม่ได้",
-				receive: "custom architecture scope, milestones, evidence plan, review rhythm และ commercial proposal",
-				boundary: "เสนอราคาหลัง review บริบทจริงเท่านั้น เพื่อไม่เดา scope ความเสี่ยง และราคาจากภาพที่ยังไม่ครบ",
+				name: __cms("page_953bb6fd"),
+				price: __cms("page_0ef6a8ee"),
+				bestFor: __cms("page_23ecf24a"),
+				receive: __cms("page_d3a24b6a"),
+				boundary: __cms("page_8a4a50e4"),
 			},
 		],
 		"implementation-stewardship": [
 			{
-				name: "Stewardship Checkpoints",
-				price: "เริ่มที่ THB 175,000",
-				bestFor: "vendor, build, AI rollout หรือ workflow implementation ที่ต้องมีจุดตรวจ decision ไม่กี่จุด",
-				receive: "decision log, review เกณฑ์ตรวจรับงาน, design-risk notes และการเข้าร่วม checkpoint",
-				boundary: "SE Ocean ไม่ใช่เจ้าของ implementation ไม่ manage vendor และไม่ถือ delivery ownership",
+				name: __cms("page_c9b3fb2c"),
+				price: __cms("page_cd5b9461"),
+				bestFor: __cms("page_7d2fd9f6"),
+				receive: __cms("page_ee3952ec"),
+				boundary: __cms("page_34a9a112"),
 			},
 			{
-				name: "Implementation Stewardship",
-				price: "15-20% ของ build budget",
-				bestFor: "implementation สำคัญที่ architecture decision อาจเพี้ยนระหว่าง configuration, build หรือ rollout",
-				receive: "architecture review rhythm, change-control notes, specialist acceptance logic, handover risks และ decision traceability",
-				boundary: "ขั้นต่ำ THB 175,000 ราคาสุดท้ายขึ้นกับความเสี่ยง cadence จำนวน specialist และความรับผิดชอบในการตรวจรับ",
+				name: __cms("page_898775c8"),
+				price: __cms("page_36c71383"),
+				bestFor: __cms("page_d876e3c4"),
+				receive: __cms("page_26d52653"),
+				boundary: __cms("page_717709d9"),
 			},
 			{
-				name: "High-risk change governance",
-				price: "เสนอราคาหลังเห็น scope",
-				bestFor: "implementation ที่แตะ governance, sensitive data, AI permissions, workflow สำคัญ หรือผู้นำหลายคนที่ต้องรับผิดชอบร่วมกัน",
-				receive: "custom stewardship model, escalation rules, risk register และ executive decision checkpoints",
-				boundary: "รับเฉพาะเมื่อมี internal owner ชัดเจน",
+				name: __cms("page_c892d981"),
+				price: __cms("page_26d21d44"),
+				bestFor: __cms("page_ce73a0b9"),
+				receive: __cms("page_1112512e"),
+				boundary: __cms("page_3777e649"),
 			},
 		],
 		"strategic-advisory": [
 			{
-				name: "Single Decision Advisory",
-				price: "เริ่มที่ THB 40,000",
-				bestFor: "การตัดสินใจหนึ่งเรื่องที่มีขอบเขตชัด และผู้นำต้องการ judgment, trade-off และ risk framing ที่คมขึ้น",
-				receive: "session ทบทวนการตัดสินใจ และ memo สั้นที่สรุปทางเลือก ความเสี่ยง ขอบเขต และก้าวถัดไป",
-				boundary: "ไม่ใช่ coaching ปลายเปิด และไม่ใช่ hourly advice แบบเรียกใช้ตามชั่วโมง",
+				name: __cms("page_5e2df388"),
+				price: __cms("page_b7d66c2d"),
+				bestFor: __cms("page_dbf9c5ec"),
+				receive: __cms("page_8ea7df2f"),
+				boundary: __cms("page_ac79722f"),
 			},
 			{
-				name: "Advisory Day",
-				price: "เริ่มที่ THB 120,000",
-				bestFor: "หนึ่งวันทำงานเข้มข้นเพื่อ alignment ผู้นำ ทบทวนการตัดสินใจ หรือ strategic reset",
-				receive: "preparation review, facilitated advisory day, decision notes และ follow-up memo",
-				boundary: "เหมาะเมื่อ agenda และ decision owner ชัดก่อนเริ่มวันทำงาน",
+				name: __cms("page_f1a846cb"),
+				price: __cms("page_242c2ca8"),
+				bestFor: __cms("page_b869afdb"),
+				receive: __cms("page_799db169"),
+				boundary: __cms("page_5fca8778"),
 			},
 			{
-				name: "Strategic Advisory Retainer",
-				price: "THB 100,000-200,000 / เดือน ขั้นต่ำ 3 เดือน",
-				bestFor: "ความซับซ้อนที่กลับมาซ้ำระหว่าง strategy, operating model, AI, workflow หรือ growth",
-				receive: "advisory cadence, decision memos, async review ภายใต้ขอบเขตที่ตกลงกัน, risk tracking และ priority framing",
-				boundary: "ความรับผิดชอบและอำนาจตัดสินใจยังอยู่กับองค์กร",
+				name: __cms("page_58a27c61"),
+				price: __cms("page_7bd6554b"),
+				bestFor: __cms("page_3a0169e9"),
+				receive: __cms("page_92d3add4"),
+				boundary: __cms("page_e892a75d"),
 			},
 		],
 	},
@@ -460,36 +464,36 @@ const offerOptions = (offerOptionsByFormat[lang]?.[formatKey] ?? []).map((option
 const entryLadderByLang: Record<"en" | "th", EntryLadderStep[]> = {
 	en: [
 		{
-			name: "Decision Risk Self-Assessment",
-			role: "Free context submission",
-			outcome: "A low-commitment way to name the decision at risk and decide whether SE Ocean should respond.",
+			name: __cms("page_513b2278"),
+			role: __cms("page_347fb487"),
+			outcome: __cms("page_29366622"),
 		},
 		{
-			name: "Decision Readiness Review",
-			role: "Paid 90-minute entry review",
-			outcome: "A focused review of one live decision, the current assumption, the cost if wrong, and the next responsible step.",
+			name: __cms("page_0774ab04"),
+			role: __cms("page_e6447124"),
+			outcome: __cms("page_86255c87"),
 		},
 		{
-			name: "Reality Mapping",
-			role: "2-4 week core engagement",
-			outcome: "A deeper map of system reality when the decision crosses people, workflow, authority, data, or tools.",
+			name: __cms("page_ab9c5700"),
+			role: __cms("page_988a3e6b"),
+			outcome: __cms("page_722c25df"),
 		},
 	],
 	th: [
 		{
-			name: "Decision Risk Self-Assessment",
-			role: "ส่งบริบทฟรี",
-			outcome: "จุดเริ่มต้นแบบไม่ผูกมัด เพื่อระบุว่าการตัดสินใจใดกำลังเสี่ยง และ SE Ocean ควรตอบรับหรือไม่",
+			name: __cms("page_513b2278"),
+			role: __cms("page_6f0c0e33"),
+			outcome: __cms("page_962fc0de"),
 		},
 		{
-			name: "Decision Readiness Review",
-			role: "entry review 90 นาทีแบบมีค่าใช้จ่าย",
-			outcome: "ทบทวนการตัดสินใจจริงหนึ่งเรื่อง สมมติฐานปัจจุบัน ต้นทุนถ้าผิด และก้าวถัดไปที่รับผิดชอบ",
+			name: __cms("page_0774ab04"),
+			role: __cms("page_337849b4"),
+			outcome: __cms("page_dd7115f9"),
 		},
 		{
-			name: "Reality Mapping",
-			role: "core engagement 2-4 สัปดาห์",
-			outcome: "ทำแผนที่ความจริงของระบบให้ลึกขึ้น เมื่อการตัดสินใจข้ามคน workflow อำนาจ ข้อมูล หรือเครื่องมือ",
+			name: __cms("page_ab9c5700"),
+			role: __cms("page_c78f4961"),
+			outcome: __cms("page_2105eb4a"),
 		},
 	],
 };
@@ -497,85 +501,85 @@ const entryLadder = formatKey === "reality-mapping" ? entryLadderByLang[lang] : 
 const commercialCopyByFormat: FormatCopyMap<CommercialCopy> = {
 	en: {
 		"reality-mapping": {
-			duration: "Decision Readiness Review for one live decision, or 2-4 week scoped Reality Mapping",
-			pricingNote: "Decision Readiness Review starts at USD 750. Scoped Reality Mapping usually ranges from USD 5,000-10,000 depending on access, stakeholder depth, and whether onsite observation is needed.",
+			duration: __cms("page_7ba662a6"),
+			pricingNote: __cms("page_2040d611"),
 			deliverables: [
-				"System Reality Map",
-				"Problem and decision framing memo",
-				"Cost-of-wrong-decision risk notes",
-				"Recommended next decision, pause, or referral",
+				__cms("page_a62e5278"),
+				__cms("page_f49053d8"),
+				__cms("page_29f70f22"),
+				__cms("page_934d90ff"),
 			],
 		},
 		"systems-architecture": {
-			duration: "4-8 weeks for a defined function, workflow, or operating layer",
-			pricingNote: "Most architecture engagements range from USD 10,000-25,000. Smaller architecture reviews may be scoped below this; cross-functional redesigns require a proposal after context review.",
+			duration: __cms("page_ba9af6da"),
+			pricingNote: __cms("text_01165a85"),
 			deliverables: [
-				"Target operating model or decision architecture",
-				"Role, responsibility, and decision-rights design",
-				"Workflow, escalation, and information architecture",
-				"Implementation sequence and specialist brief",
+				__cms("page_14db1b5e"),
+				__cms("page_168d3249"),
+				__cms("page_4ddd5778"),
+				__cms("page_3e910e24"),
 			],
 		},
 		"implementation-stewardship": {
-			duration: "Runs alongside the implementation programme",
-			pricingNote: "Usually priced as 15-20% of the build budget, with a USD 5,000 minimum. Final scope depends on implementation risk, number of specialists, review cadence, and acceptance responsibility.",
+			duration: __cms("page_39e9e4c0"),
+			pricingNote: __cms("page_3efd328e"),
 			deliverables: [
-				"Design authority and decision log",
-				"Architecture review rhythm",
-				"Acceptance criteria for specialist delivery",
-				"Change-control, risk, and handover notes",
+				__cms("page_31632fd2"),
+				__cms("page_3d9ab3da"),
+				__cms("page_2a2544b5"),
+				__cms("page_15291a5a"),
 			],
 		},
 		"strategic-advisory": {
-			duration: "Single decision session, project advisory, or 3-month retainer",
-			pricingNote: "Single decision advisory starts from USD 1,200. Ongoing strategic advisory is usually USD 3,000-6,000 per month with a 3-month minimum when continuity is required.",
+			duration: __cms("page_99fa7704"),
+			pricingNote: __cms("page_b7a28dec"),
 			deliverables: [
-				"Decision review session or advisory cadence",
-				"Decision memo with trade-offs and risks",
-				"Priority, risk, and boundary tracking",
-				"Bounded asynchronous advisory when agreed",
+				__cms("page_f18b1de0"),
+				__cms("page_f1bb0fca"),
+				__cms("page_b95425aa"),
+				__cms("page_9ca4c475"),
 			],
 		},
 	},
 	th: {
 		"reality-mapping": {
-			duration: "Decision Readiness Review สำหรับการตัดสินใจจริงหนึ่งเรื่อง หรือ Reality Mapping แบบ scoped 2-4 สัปดาห์",
-			pricingNote: "Decision Readiness Review เริ่มที่ THB 25,000 ส่วน Reality Mapping แบบ scoped มักอยู่ที่ THB 175,000-350,000 ตามการเข้าถึงข้อมูล ความลึกของ stakeholder และความจำเป็นต้อง observe onsite",
+			duration: __cms("page_baf9bf77"),
+			pricingNote: __cms("page_9273dfd8"),
 			deliverables: [
-				"System Reality Map",
-				"บันทึกกรอบปัญหาและการตัดสินใจ",
-				"ประเด็นความเสี่ยงจากภาพปัญหาที่ยังไม่ครบ",
-				"คำแนะนำว่าจะตัดสินใจต่อ หยุดก่อน หรือส่งต่อทางไหน",
+				__cms("page_a62e5278"),
+				__cms("page_190042dd"),
+				__cms("page_6db62b90"),
+				__cms("page_0efec32d"),
 			],
 		},
 		"systems-architecture": {
-			duration: "4-8 สัปดาห์ สำหรับ function, workflow หรือ operating layer ที่กำหนดขอบเขตแล้ว",
-			pricingNote: "งาน architecture ส่วนใหญ่อยู่ที่ THB 350,000-875,000 งาน review ขนาดเล็กอาจต่ำกว่านี้ ส่วน redesign ข้ามหลายฝ่ายต้องเสนอราคาหลังเห็นบริบทจริง",
+			duration: __cms("page_bcd2ea7c"),
+			pricingNote: __cms("page_f6759f6d"),
 			deliverables: [
-				"Target operating model หรือ decision architecture",
-				"แบบบทบาท ความรับผิดชอบ และสิทธิ์ตัดสินใจ",
-				"Workflow, escalation และ information architecture",
-				"ลำดับการนำไปใช้และ brief สำหรับ specialist",
+				__cms("page_c34bc7d1"),
+				__cms("page_5b1b7d6d"),
+				__cms("page_6e3570e7"),
+				__cms("page_f4767c23"),
 			],
 		},
 		"implementation-stewardship": {
-			duration: "ดำเนินไปพร้อม implementation programme",
-			pricingNote: "โดยทั่วไปคิดเป็น 15-20% ของงบ build และมีขั้นต่ำ THB 175,000 scope สุดท้ายขึ้นกับความเสี่ยงของ implementation จำนวน specialist จังหวะ review และความรับผิดชอบในการตรวจรับ",
+			duration: __cms("page_275e50c7"),
+			pricingNote: __cms("page_51534c3d"),
 			deliverables: [
-				"Design authority และ decision log",
-				"จังหวะ architecture review",
-				"Acceptance criteria สำหรับงานส่งมอบของ specialist",
-				"บันทึก change-control, risk และ handover",
+				__cms("page_538aeef1"),
+				__cms("page_b50355c7"),
+				__cms("page_ba24b599"),
+				__cms("page_bd5c772e"),
 			],
 		},
 		"strategic-advisory": {
-			duration: "single decision session, project advisory หรือ retainer ขั้นต่ำ 3 เดือน",
-			pricingNote: "single decision advisory เริ่มที่ THB 40,000 ส่วน ongoing strategic advisory โดยทั่วไปอยู่ที่ THB 100,000-200,000 ต่อเดือน และใช้ขั้นต่ำ 3 เดือนเมื่อจำเป็นต้องมี continuity",
+			duration: __cms("page_58ede481"),
+			pricingNote: __cms("page_ce7bb57b"),
 			deliverables: [
-				"Session ทบทวนการตัดสินใจ หรือ advisory cadence",
-				"Decision memo พร้อม trade-off และความเสี่ยง",
-				"การติดตาม priority, risk และ boundary",
-				"คำปรึกษา async ภายใต้ขอบเขตที่ตกลงกัน",
+				__cms("page_423623ec"),
+				__cms("page_348b664f"),
+				__cms("page_ecb34524"),
+				__cms("page_303e73da"),
 			],
 		},
 	},
@@ -585,38 +589,38 @@ const focusedTracksByFormat: FormatCopyMap<FocusedTrack[]> = {
 	en: {
 		"systems-architecture": [
 			{
-				name: "Operating Model & Workflow Architecture",
-				scope: "Roles, decisions, handoffs, escalation, information flow, metrics, and implementation sequence.",
-				budget: "THB 350,000-875,000",
+				name: __cms("page_059558a3"),
+				scope: __cms("page_61fb7734"),
+				budget: __cms("text_d68d51bb"),
 			},
 			{
-				name: "AI Adoption & Human-AI Workflow Architecture",
-				scope: "AI readiness, human oversight, agent permissions, exception handling, governance, and specialist brief.",
-				budget: "THB 250,000-875,000",
+				name: __cms("page_9ec50c1f"),
+				scope: __cms("page_c19b9131"),
+				budget: __cms("text_fa1aa0aa"),
 			},
 			{
-				name: "Search & Discovery Systems",
-				scope: "Search, information architecture, entity/content architecture, global-local market structure, and discovery governance.",
-				budget: "THB 175,000-700,000",
+				name: __cms("page_3df63dc3"),
+				scope: __cms("page_8f7b33de"),
+				budget: __cms("text_d6a90dbe"),
 			},
 		],
 	},
 	th: {
 		"systems-architecture": [
 			{
-				name: "Operating Model & Workflow Architecture",
-				scope: "บทบาท การตัดสินใจ การส่งต่องาน escalation การไหลของข้อมูล ตัวชี้วัด และลำดับ implementation",
-				budget: "THB 350,000-875,000",
+				name: __cms("page_059558a3"),
+				scope: __cms("page_cfc39459"),
+				budget: __cms("text_d68d51bb"),
 			},
 			{
-				name: "AI Adoption & Human-AI Workflow Architecture",
-				scope: "AI readiness, human oversight, agent permissions, exception handling, governance และ brief สำหรับ specialist",
-				budget: "THB 250,000-875,000",
+				name: __cms("page_9ec50c1f"),
+				scope: __cms("page_0f431858"),
+				budget: __cms("text_fa1aa0aa"),
 			},
 			{
-				name: "Search & Discovery Systems",
-				scope: "search, information architecture, entity/content architecture, global-local market structure และ discovery governance",
-				budget: "THB 175,000-700,000",
+				name: __cms("page_3df63dc3"),
+				scope: __cms("page_c32ac54c"),
+				budget: __cms("text_d6a90dbe"),
 			},
 		],
 	},
@@ -627,16 +631,16 @@ const focusedTracks = (focusedTracksByFormat[lang]?.[formatKey] ?? []).map((trac
 }));
 const heroLeadByFormat: FormatCopyMap<string> = {
 	en: {
-		"reality-mapping": "For organizations about to spend money, time, authority, or trust on a major change, but not yet confident the visible problem is the real problem.",
-		"systems-architecture": "For organizations that know change is needed, but need the design to protect authority, workflow, information, people, and governance as one system.",
-		"implementation-stewardship": "For organizations already building the change, where small delivery choices could quietly distort the original decision logic.",
-		"strategic-advisory": "For leaders facing recurring complexity who need sharper judgment without moving responsibility outside the organization.",
+		"reality-mapping": __cms("page_34621ded"),
+		"systems-architecture": __cms("page_2739cb5c"),
+		"implementation-stewardship": __cms("page_f9c896de"),
+		"strategic-advisory": __cms("page_84eacd55"),
 	},
 	th: {
-		"reality-mapping": "สำหรับองค์กรที่กำลังจะลงเงิน เวลา อำนาจ หรือความเชื่อมั่นกับการเปลี่ยนแปลงครั้งใหญ่ แต่ยังไม่มั่นใจว่าสิ่งที่เห็นคือปัญหาจริง",
-		"systems-architecture": "สำหรับองค์กรที่รู้แล้วว่าต้องเปลี่ยน แต่ต้องออกแบบให้ authority, workflow, ข้อมูล, คน และ governance ไม่เสียไปคนละทาง",
-		"implementation-stewardship": "สำหรับองค์กรที่เริ่มสร้างการเปลี่ยนแปลงแล้ว และไม่ต้องการให้การตัดสินใจเล็ก ๆ ระหว่างส่งมอบทำให้ตรรกะเดิมเพี้ยน",
-		"strategic-advisory": "สำหรับผู้นำที่เจอความซับซ้อนซ้ำ และต้องการ judgment ที่คมขึ้นโดยไม่ย้ายความรับผิดชอบออกจากองค์กร",
+		"reality-mapping": __cms("page_4284a370"),
+		"systems-architecture": __cms("page_04dba652"),
+		"implementation-stewardship": __cms("page_cfbe79f0"),
+		"strategic-advisory": __cms("page_44f1f0f9"),
 	},
 };
 const heroLead = heroLeadByFormat[lang]?.[formatKey] ?? data.purpose;
@@ -686,7 +690,7 @@ const relatedCaseStudies = caseStudies
 		label: item.data.title,
 		href: caseStudyHref(item, lang),
 		description: item.data.one_line_summary || item.data.decision_improved || item.data.context,
-		meta: isThai ? "กรณีศึกษา" : "Case study",
+		meta: isThai ? __cms("page_4377346d") : __cms("page_2dcee86d"),
 	}));
 const structuredData = {
 	"@context": "https://schema.org",
@@ -703,12 +707,12 @@ const structuredData = {
 		<div class="container work-format-hero__grid">
 			<div>
 				<p class="eyebrow">{data.layer}</p>
-				<h1 {...format.edit?.name}>{data.name}</h1>
+				<PageHeadline {...format.edit?.name}>{data.name}</PageHeadline>
 				<p {...heroLeadAttrs}>{heroLead}</p>
 			</div>
 			<aside class="commercial-panel">
 				<PricingVisibility
-					label={isThai ? "สัญญาณงบประมาณ" : "Budget signal"}
+					label={isThai ? __cms("label_0d7351e2") : __cms("label_34aef04e")}
 					description={pricingNote}
 					descriptionAttrs={pricingNoteAttrs}
 					visibility={pricingVisibilityLabel(data.pricing_visibility)}
@@ -717,12 +721,12 @@ const structuredData = {
 				<dl class="commercial-facts">
 					{typicalDuration && (
 						<div>
-							<dt>{isThai ? "รูปแบบเวลา" : "Typical duration"}</dt>
+							<dt>{isThai ? __cms("copy_f54b793a") : __cms("copy_9651f925")}</dt>
 							<dd {...typicalDurationAttrs}>{typicalDuration}</dd>
 						</div>
 					)}
 					<div>
-						<dt>{isThai ? "ภาวะการตัดสินใจ" : "Decision state"}</dt>
+						<dt>{isThai ? __cms("copy_a69ba889") : __cms("copy_2c8a29c6")}</dt>
 						<dd>{decisionStateLabel(data.decision_state)}</dd>
 					</div>
 				</dl>
@@ -736,9 +740,9 @@ const structuredData = {
 				{recognitionSignals.length > 0 && (
 					<section class="recognition-signals">
 						<SectionHeader
-							eyebrow={isThai ? "Signals" : "Signals"}
-							title={isThai ? "สัญญาณที่บอกว่างานนี้อาจใกล้กับคุณ" : "Signals this work may fit your situation."}
-							lede={isThai ? "ไม่ใช่ทุกอาการต้องจบที่บริการนี้ แต่ถ้าหลายข้อเกิดพร้อมกัน ควรหยุดตรวจสมมติฐานก่อนลงคน เงิน ระบบ หรืออำนาจเพิ่ม" : "Not every symptom needs this work. But when several signals appear together, it is worth testing the assumption before committing more people, money, systems, or authority."}
+							eyebrow={isThai ? __cms("eyebrow_88b01c8a") : __cms("eyebrow_88b01c8a")}
+							title={isThai ? __cms("title_85716d37") : __cms("title_62fad7d9")}
+							lede={isThai ? __cms("lede_8ce32346") : __cms("lede_3cfaaa4c")}
 						/>
 						<div class="recognition-signals__grid">
 							{recognitionSignals.map((signal, index) => (
@@ -752,29 +756,29 @@ const structuredData = {
 					</section>
 				)}
 
-				<section class="decision-brief" aria-label={isThai ? "สรุปก่อนอ่านรายละเอียด" : "Quick decision brief"}>
+				<section class="decision-brief" aria-label={isThai ? __cms("aria_label_af59ba50") : __cms("aria_label_ff903c10")}>
 					<article>
-						<span>{isThai ? "เริ่มเมื่อ" : "Start when"}</span>
-						<strong>{isThai ? "ก่อนเริ่ม ต้องจริงแค่ไหน" : "What must be true before starting"}</strong>
+						<span>{isThai ? __cms("copy_240c8016") : __cms("copy_a9de396b")}</span>
+						<strong>{isThai ? __cms("copy_351215c5") : __cms("copy_5f700938")}</strong>
 						<p {...format.edit?.entry_conditions}>{data.entry_conditions}</p>
 					</article>
 					<article>
-						<span>{isThai ? "ซื้อแยกได้ไหม" : "Standalone"}</span>
-						<strong>{data.standalone_purchase ? (isThai ? "ซื้อแยกได้ ถ้า context พอ" : "Can stand alone when context is sufficient") : (isThai ? "ต้องมีบริบทก่อน" : "Requires prior context")}</strong>
+						<span>{isThai ? __cms("copy_08d3c90e") : __cms("copy_c697bed3")}</span>
+						<strong>{data.standalone_purchase ? (isThai ? __cms("copy_86e1b307") : __cms("copy_025d8793")) : (isThai ? __cms("copy_ef756911") : __cms("copy_f06faefc"))}</strong>
 						<p {...format.edit?.standalone_risk}>{data.standalone_risk}</p>
 					</article>
 					<article>
-						<span>{isThai ? "หยุดเมื่อ" : "Stopping point"}</span>
-						<strong>{isThai ? "หยุดเมื่อการตัดสินใจชัดพอ" : "Stop when the decision is clear enough"}</strong>
+						<span>{isThai ? __cms("copy_a9e71c4b") : __cms("copy_ccc779b8")}</span>
+						<strong>{isThai ? __cms("copy_18ed5884") : __cms("copy_da542690")}</strong>
 						<p {...format.edit?.stopping_point}>{data.stopping_point}</p>
 					</article>
 				</section>
 
-				<section class="service-process" aria-label={isThai ? "ขั้นตอนการร่วมงาน" : "Collaboration process"}>
+				<section class="service-process" aria-label={isThai ? __cms("aria_label_8b9d85f7") : __cms("aria_label_21d88cc9")}>
 					<SectionHeader
-						eyebrow={isThai ? "Process" : "Process"}
-						title={isThai ? "ถ้าเริ่มงานร่วมกัน จะเดินอย่างไร" : "What working together looks like."}
-						lede={isThai ? "ขั้นตอนนี้ช่วยให้เห็นภาพก่อนคุยจริง โดยไม่ทำให้คุณต้อง commit กับโครงการใหญ่ตั้งแต่แรก" : "A simple path for seeing how the engagement moves before committing to a larger change."}
+						eyebrow={isThai ? __cms("eyebrow_e083bd83") : __cms("eyebrow_e083bd83")}
+						title={isThai ? __cms("title_3d756240") : __cms("title_0e44c342")}
+						lede={isThai ? __cms("lede_8f090152") : __cms("lede_1df4f10f")}
 					/>
 					<ol class="service-process__grid">
 						{processSteps.map((step, index) => (
@@ -791,9 +795,9 @@ const structuredData = {
 				{entryLadder.length > 0 && (
 					<section class="entry-ladder">
 						<SectionHeader
-							eyebrow={isThai ? "Entry path" : "Entry path"}
-							title={isThai ? "ไม่ต้องเริ่มจากงานใหญ่ทันที" : "You do not need to begin with the largest engagement."}
-							lede={isThai ? "ถ้าคุณยังไม่แน่ใจว่าปัญหาอยู่ที่คน ระบบ workflow AI หรือโครงสร้าง ให้เริ่มจากการตั้งชื่อการตัดสินใจที่กำลังเสี่ยงก่อน" : "If you are not yet sure whether the issue sits in people, systems, workflow, AI, or structure, begin by naming the decision currently at risk."}
+							eyebrow={isThai ? __cms("eyebrow_02e5a0fe") : __cms("eyebrow_02e5a0fe")}
+							title={isThai ? __cms("title_372494a2") : __cms("title_8681f90c")}
+							lede={isThai ? __cms("lede_194a8424") : __cms("lede_d2d6293e")}
 						/>
 						<div class="entry-ladder__grid">
 							{entryLadder.map((step, index) => (
@@ -805,8 +809,8 @@ const structuredData = {
 								</article>
 							))}
 						</div>
-						<a class="entry-ladder__link" href={`${prefix}/decision-risk-self-assessment`}>
-							{isThai ? "เริ่มจาก Decision Risk Self-Assessment" : "Start with the Decision Risk Self-Assessment"} →
+						<a class="entry-ladder__link" href={__cms.format("link_20c478a0",[prefix])}>
+							{isThai ? __cms("copy_879bf418") : __cms("copy_9e47ff48")} →
 						</a>
 					</section>
 				)}
@@ -814,9 +818,9 @@ const structuredData = {
 				{offerOptions.length > 0 && (
 					<section class="offer-options">
 						<SectionHeader
-							eyebrow={isThai ? "Commercial options" : "Commercial options"}
-							title={isThai ? "ตัวเลือกการเริ่มงานและงบประมาณที่ควรคาดไว้" : "Ways to begin and the budget signal to expect."}
-							lede={isThai ? "ราคาเหล่านี้ช่วยให้ประเมินงบได้ก่อนคุย ไม่ใช่คำสัญญาว่าทุกบริบทจะราคาเท่ากัน งานที่ความเสี่ยงสูงหรือ scope กว้างจะเสนอราคาหลังเห็นบริบทจริง" : "These ranges help the buyer estimate budget before a conversation. They are not a promise that every context prices the same. Higher-risk or broader scopes require a proposal after context review."}
+							eyebrow={isThai ? __cms("eyebrow_60bc18be") : __cms("eyebrow_60bc18be")}
+							title={isThai ? __cms("title_c277a6fc") : __cms("title_0073f3de")}
+							lede={isThai ? __cms("lede_b4e674a8") : __cms("lede_9e004c4e")}
 						/>
 						<div class="offer-options__table">
 							{offerOptions.map((option) => (
@@ -826,15 +830,15 @@ const structuredData = {
 										<b>{option.price}</b>
 									</header>
 									<div>
-										<span>{isThai ? "เหมาะเมื่อ" : "Best for"}</span>
+										<span>{isThai ? __cms("copy_2d3bac8c") : __cms("copy_15582071")}</span>
 										<p>{option.bestFor}</p>
 									</div>
 									<div>
-										<span>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</span>
+										<span>{isThai ? __cms("copy_651e1ddc") : __cms("copy_9cd024f9")}</span>
 										<p>{option.receive}</p>
 									</div>
 									<div>
-										<span>{isThai ? "ขอบเขต" : "Boundary"}</span>
+										<span>{isThai ? __cms("copy_b9462a1a") : __cms("copy_fcf4b1a7")}</span>
 										<p>{option.boundary}</p>
 									</div>
 								</article>
@@ -846,9 +850,9 @@ const structuredData = {
 				{engagementShape.length > 0 && (
 					<section class="engagement-shape">
 						<SectionHeader
-							eyebrow={isThai ? "Engagement shape" : "Engagement shape"}
-							title={isThai ? "งานนี้เกิดขึ้นในรูปแบบไหน" : "What this work can look like."}
-							lede={isThai ? "ลูกค้าไม่จำเป็นต้องรู้ชื่อบริการตั้งแต่แรก แต่ควรเห็นว่าการร่วมงานจะลึกแค่ไหน และ SE Ocean จะเข้าไปเกี่ยวข้องกับองค์กรอย่างไร" : "The buyer does not need to know the service name first. They should know how deep the work may go and how SE Ocean will engage with the organization."}
+							eyebrow={isThai ? __cms("eyebrow_bb82cac5") : __cms("eyebrow_bb82cac5")}
+							title={isThai ? __cms("title_19bedbe2") : __cms("title_961e90d0")}
+							lede={isThai ? __cms("lede_b9eeb064") : __cms("lede_d858bc14")}
 						/>
 						<ol>
 							{engagementShape.map((item, index) => (
@@ -862,12 +866,12 @@ const structuredData = {
 				)}
 
 				<RealityCheck
-					eyebrow={isThai ? "When this is appropriate" : "When this is appropriate"}
-					title={isThai ? "ใช้รูปแบบงานนี้เมื่อ decision state ตรง ไม่ใช่เพราะชื่อบริการฟังดูใช่" : "Use this format when the decision state fits, not because the service name sounds right."}
-					appearanceLabel={isThai ? "เหมาะกับ" : "For"}
+					eyebrow={isThai ? __cms("eyebrow_2abaf2e7") : __cms("eyebrow_2abaf2e7")}
+					title={isThai ? __cms("title_2ca9da6f") : __cms("title_7cce9735")}
+					appearanceLabel={isThai ? __cms("appearanceLabel_eaf3ef57") : __cms("text_ca15ebc0")}
 					appearance={data.who_it_is_for}
 					appearanceAttrs={format.edit?.who_it_is_for}
-					realityLabel={isThai ? "ไม่เหมาะกับ" : "Not for"}
+					realityLabel={isThai ? __cms("realityLabel_fa86cb32") : __cms("realityLabel_9eed17bb")}
 					reality={data.who_it_is_not_for}
 					realityAttrs={format.edit?.who_it_is_not_for}
 				/>
@@ -875,15 +879,15 @@ const structuredData = {
 				{focusedTracks.length > 0 && (
 					<section class="focused-tracks">
 						<SectionHeader
-							eyebrow={isThai ? "Focused tracks" : "Focused tracks"}
-							title={isThai ? "ถ้าคุณมาจากหน้า service เก่า งานจะอยู่ใต้ architecture track ใด" : "If you arrive from an older service route, the work sits under these architecture tracks."}
-							lede={isThai ? "ระบบ redirect พาคุณมาที่ Systems Architecture เพราะงานเหล่านี้ไม่ควรเริ่มจากชื่อบริการแยก แต่ควรเริ่มจากสิ่งที่ต้องออกแบบและความเสี่ยงที่ต้องควบคุม" : "Legacy service routes land here because these are not separate catalog products. They are focused architecture tracks shaped by what must be designed and protected."}
+							eyebrow={isThai ? __cms("eyebrow_ffc4560f") : __cms("eyebrow_ffc4560f")}
+							title={isThai ? __cms("title_eb344ad4") : __cms("title_5a025312")}
+							lede={isThai ? __cms("lede_3dd8ad85") : __cms("lede_d5ebab6b")}
 						/>
 						<div class="focused-tracks__table">
 							<div class="focused-tracks__head">
-								<span>{isThai ? "Track" : "Track"}</span>
-								<span>{isThai ? "Scope" : "Scope"}</span>
-								<span>{isThai ? "Budget signal" : "Budget signal"}</span>
+								<span>{isThai ? __cms("copy_051f01f0") : __cms("copy_051f01f0")}</span>
+								<span>{isThai ? __cms("copy_b073f6c6") : __cms("copy_b073f6c6")}</span>
+								<span>{isThai ? __cms("label_34aef04e") : __cms("label_34aef04e")}</span>
 							</div>
 							{focusedTracks.map((track) => (
 								<div class="focused-tracks__row">
@@ -899,9 +903,9 @@ const structuredData = {
 				{decisionCostRows.length > 0 && (
 					<section class="decision-cost">
 			<SectionHeader
-				eyebrow={isThai ? "Cost of wrong decisions" : "Cost of wrong decisions"}
-				title={isThai ? "สิ่งที่องค์กรกำลังจะทำ อาจไม่ใช่สิ่งที่ปัญหาต้องการ" : "What the organization is about to do may not be what the problem requires."}
-				lede={isThai ? "SE Ocean ไม่ได้เพิ่มความเสี่ยงด้วยการเร่งให้เปลี่ยน เราช่วยตรวจว่าความเสี่ยงที่ใหญ่กว่าคือการเปลี่ยนจากภาพที่ยังไม่ครบหรือไม่" : "SE Ocean does not add risk by rushing change. It helps test whether the larger risk is changing the wrong thing."}
+				eyebrow={isThai ? __cms("eyebrow_ae03f0fd") : __cms("eyebrow_ae03f0fd")}
+				title={isThai ? __cms("title_67ea9626") : __cms("title_dd0cf27f")}
+				lede={isThai ? __cms("lede_a78314f8") : __cms("lede_551d2467")}
 						/>
 						<div class="decision-cost__table">
 							{decisionCostRows.map(([action, assumption, cost]) => (
@@ -917,8 +921,8 @@ const structuredData = {
 
 				<section>
 					<SectionHeader
-						eyebrow={isThai ? "Outcome logic" : "Outcome logic"}
-						title={isThai ? "สิ่งที่ควรชัดขึ้น ไม่ใช่รายงานที่เพิ่มขึ้น" : "What should become clearer, not what should merely be delivered."}
+						eyebrow={isThai ? __cms("eyebrow_0a6dc19d") : __cms("eyebrow_0a6dc19d")}
+						title={isThai ? __cms("title_c353bf80") : __cms("title_5e88124b")}
 						lede={data.success_criteria}
 						ledeAttrs={format.edit?.success_criteria}
 					/>
@@ -930,7 +934,7 @@ const structuredData = {
 				</section>
 
 				<BoundaryNote
-					title={isThai ? "Boundaries" : "Boundaries"}
+					title={isThai ? __cms("title_b0079f0f") : __cms("title_b0079f0f")}
 					body={data.prerequisites}
 					bodyAttrs={format.edit?.prerequisites}
 					items={boundaries.length > 0 ? boundaries : [data.decline_conditions].filter(Boolean)}
@@ -939,8 +943,8 @@ const structuredData = {
 				{effectiveDeliverables.length > 0 && (
 					<section class="deliverable-panel">
 						<SectionHeader
-							eyebrow={isThai ? "What you receive" : "What you receive"}
-							title={isThai ? "สิ่งที่ลูกค้าควรได้กลับไป" : "Concrete outputs, not just advisory conversation."}
+							eyebrow={isThai ? __cms("copy_9cd024f9") : __cms("copy_9cd024f9")}
+							title={isThai ? __cms("title_f3d0ac9c") : __cms("title_1a92dab3")}
 						/>
 						<ul>
 							{effectiveDeliverables.map((item) => <li>{item}</li>)}
@@ -951,10 +955,10 @@ const structuredData = {
 
 			<aside class="work-format-side">
 				{relatedProblems.length > 0 && (
-					<RelatedLinks title={isThai ? "Problem patterns ที่เกี่ยวข้อง" : "Related problem patterns"} items={relatedProblems} />
+					<RelatedLinks title={isThai ? __cms("title_1953f298") : __cms("title_06495ad3")} items={relatedProblems} />
 				)}
 				{relatedCaseStudies.length > 0 && (
-					<RelatedLinks title={isThai ? "กรณีศึกษาที่เกี่ยวข้อง" : "Related case studies"} items={relatedCaseStudies} />
+					<RelatedLinks title={isThai ? __cms("title_3a247300") : __cms("title_ca0e4f5f")} items={relatedCaseStudies} />
 				)}
 			</aside>
 		</div>
@@ -963,22 +967,22 @@ const structuredData = {
 	<section class="work-related section">
 		<div class="container split-head">
 			<SectionHeader
-				eyebrow={isThai ? "Portfolio context" : "Portfolio context"}
-				title={isThai ? "งานถัดไปไม่ใช่ upsell อัตโนมัติ" : "Later work is separate work, not an automatic upsell."}
-				lede={isThai ? "หยุดหลัง engagement เดียวควรถูกมองว่าเป็นผลลัพธ์ที่ดีได้ หากการตัดสินใจชัดพอแล้ว" : "Stopping after one engagement should feel successful when the decision is clear enough."}
+				eyebrow={isThai ? __cms("eyebrow_04ce6541") : __cms("eyebrow_04ce6541")}
+				title={isThai ? __cms("title_469adfa5") : __cms("title_1f5ed460")}
+				lede={isThai ? __cms("lede_e0b536ff") : __cms("lede_89a24df5")}
 			/>
-			{nextFormats.length > 0 && <RelatedLinks title={isThai ? "รูปแบบงานที่สัมพันธ์กัน" : "Related work formats"} items={nextFormats} />}
+			{nextFormats.length > 0 && <RelatedLinks title={isThai ? __cms("title_a631a00b") : __cms("title_d2eda12a")} items={nextFormats} />}
 		</div>
 	</section>
 
 	<section class="next-band section">
 		<div class="container">
 			<NextDecision
-				title={isThai ? "ถ้า decision state นี้ตรงกับคุณ" : "If this decision state fits"}
-				body={isThai ? "เล่าบริบทจริงเพื่อประเมินว่า work format นี้เหมาะสม หรือควรหยุด/เปลี่ยนเส้นทางก่อน" : "Share context so SE Ocean can assess whether this format is responsible, or whether the work should stop or redirect first."}
-				primaryLabel={isThai ? "เล่าบริบท" : "Start a conversation"}
+				title={isThai ? __cms("title_e3790c96") : __cms("title_1780b4be")}
+				body={isThai ? __cms("body_81ab6d39") : __cms("body_f5d792b8")}
+				primaryLabel={isThai ? __cms("primaryLabel_49fc8945") : __cms("text_258150cb")}
 				primaryHref={`${prefix}/apply`}
-				secondaryLabel={isThai ? "ดูวิธีทำงาน" : "Back to How We Work"}
+				secondaryLabel={isThai ? __cms("secondaryLabel_fc952a28") : __cms("secondaryLabel_f59eeb11")}
 				secondaryHref={`${prefix}/how-we-work`}
 			/>
 		</div>

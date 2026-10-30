@@ -1,0 +1,9 @@
+---
+import {PortableText} from 'emdash/ui';
+import type {ComponentProps} from 'astro/types';
+import ResponsiveContentTable from './ResponsiveContentTable.astro';
+type Props=ComponentProps<typeof PortableText>;
+const {components,...props}=Astro.props;
+const configured={...components,type:{table:ResponsiveContentTable,...components?.type}};
+---
+<PortableText {...props} components={configured}/>

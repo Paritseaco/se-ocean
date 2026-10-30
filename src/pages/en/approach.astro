@@ -1,51 +1,54 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-en-approach");
+
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const models = [
 	{
-		name: "Diagnosis",
-		tag: "Initial",
+		name: __cms("h3_2e3074a1"),
+		tag: __cms("text_1f397413"),
 		description:
-			"For organisations that need to determine whether the friction is structural, where authority sits, and what must be stabilised first.",
+			__cms("page_f49dbbc1"),
 		items: [
-			"Authority and responsibility review",
-			"Workflow and decision-path analysis",
-			"Structural bottleneck and risk mapping",
-			"Recommended entry path into redesign or intervention",
+			__cms("page_bfe8d543"),
+			__cms("page_69eeff47"),
+			__cms("page_b4722d8e"),
+			__cms("page_8bbe181e"),
 		],
 	},
 	{
-		name: "Transformation",
-		tag: "Scoped",
+		name: __cms("h3_cf2a6337"),
+		tag: __cms("text_6ecd3574"),
 		description:
-			"For redesign work once the operating condition is clear enough to restructure roles, authority, execution, or governance coherently.",
+			__cms("page_78d23896"),
 		items: [
-			"Responsibility boundary redesign",
-			"Decision layer realignment",
-			"Operating model refinement",
-			"Implementation framing for the next stage",
+			__cms("page_d3c6e1b7"),
+			__cms("page_d71cdc6e"),
+			__cms("page_736882ab"),
+			__cms("page_1d0df4c1"),
 		],
 	},
 	{
-		name: "Intervention",
-		tag: "Urgent",
+		name: __cms("text_0fae0571"),
+		tag: __cms("text_1b015904"),
 		description:
-			"For instability, exception states, or active breakdown where structural triage and short-term containment are needed immediately.",
+			__cms("page_111e3b3a"),
 		items: [
-			"Rapid situation review",
-			"Critical authority clarification",
-			"Stabilisation priorities",
-			"Recovery pathway back into controlled diagnosis",
+			__cms("page_d7caf909"),
+			__cms("page_cbfe73c3"),
+			__cms("page_1476f419"),
+			__cms("page_3a7f04c8"),
 		],
 	},
 ];
 
 const principles = [
-	"SE Ocean does not begin with generic strategy workshops or vendor-led solution framing.",
-	"Core services and narrower sub-services can be commissioned separately where a contained review is enough.",
-	"Automation follows structural clarity. It does not replace it.",
-	"Engagement scope is set by the organisational condition, not by a fixed package menu.",
+	__cms("page_6700d8ab"),
+	__cms("page_52158910"),
+	__cms("page_a51b16c1"),
+	__cms("page_66852c84"),
 ];
 
 const approachStructuredData = {
@@ -54,31 +57,25 @@ const approachStructuredData = {
 	name: `${SITE_NAME} approach`,
 	url: absoluteUrl("/en/approach"),
 	description:
-		"How SE Ocean structures engagements across diagnosis, redesign, automation architecture, governance, and intervention.",
+		__cms("page_8e70f8d5"),
 };
 ---
 
 <Base
-	title="Approach to Structural Diagnosis and Organisational Design"
-	description="How SE Ocean structures engagements across structural diagnosis, redesign, automation readiness, governance, and intervention."
+	title={__cms("title_d2e52107")}
+	description={__cms("description_6350b252")}
 	structuredData={approachStructuredData}
 >
 	<section class="approach-hero section">
 		<div class="container hero-grid">
 			<div class="hero-copy">
-				<p class="eyebrow">Approach</p>
-				<h1>Each engagement begins with the condition of the structure itself.</h1>
-				<p class="hero-lead">
-					SE Ocean determines the right mode of work from the operating condition, the
-					level of instability, and the concentration of authority friction.
-				</p>
+				<p class="eyebrow">{__cms("p_b6b243ca")}</p>
+				<h1>{__cms("h1_437cee41")}</h1>
+				<p class="hero-lead">{__cms("p_8707bd70")}</p>
 			</div>
 			<div class="hero-note panel">
-				<p class="hero-note-label">Working principle</p>
-				<p>
-					Services are not sold as decorative packages. They are commissioned according
-					to what the organisation can structurally support at the time.
-				</p>
+				<p class="hero-note-label">{__cms("p_eb832e65")}</p>
+				<p>{__cms("p_e16bbbb0")}</p>
 			</div>
 		</div>
 	</section>
@@ -86,13 +83,9 @@ const approachStructuredData = {
 	<section class="section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Engagement Models</p>
-				<h2>Three common modes of engagement.</h2>
-				<p>
-					Most work starts with diagnosis, moves into transformation when the path is
-					clear, or enters through intervention when the organisation is already under
-					structural stress.
-				</p>
+				<p class="eyebrow">{__cms("p_c3b73a5c")}</p>
+				<h2>{__cms("h2_54954710")}</h2>
+				<p>{__cms("p_a60ff657")}</p>
 			</div>
 
 			<div class="model-grid">
@@ -115,8 +108,8 @@ const approachStructuredData = {
 	<section class="section framework-section">
 		<div class="container framework-grid">
 			<div class="section-heading framework-heading">
-				<p class="eyebrow">Commission Logic</p>
-				<h2>What shapes scope.</h2>
+				<p class="eyebrow">{__cms("p_aca0ee7e")}</p>
+				<h2>{__cms("h2_be3b7e2e")}</h2>
 			</div>
 			<div class="principles-panel panel">
 				{principles.map((item, index) => (
@@ -132,29 +125,25 @@ const approachStructuredData = {
 	<section class="section">
 		<div class="container delivery-shell panel">
 			<div class="delivery-copy">
-				<p class="eyebrow">How Engagements Progress</p>
-				<h2>From examination to the right structural move.</h2>
-				<p>
-					SE Ocean first determines the state of the system, then identifies whether
-					the next move is redesign, automation architecture, performance governance, or
-					urgent intervention.
-				</p>
+				<p class="eyebrow">{__cms("p_a56c8435")}</p>
+				<h2>{__cms("h2_570db600")}</h2>
+				<p>{__cms("p_b0d769d1")}</p>
 			</div>
 			<div class="delivery-steps">
 				<div class="delivery-step">
 					<p class="delivery-step-index">01</p>
-					<h3>Diagnostic entry</h3>
-					<p>Used when the organisation needs clarity before acting.</p>
+					<h3>{__cms("h3_87409456")}</h3>
+					<p>{__cms("p_069a04e7")}</p>
 				</div>
 				<div class="delivery-step">
 					<p class="delivery-step-index">02</p>
-					<h3>Scoped structural work</h3>
-					<p>Used when one layer of redesign or analysis is enough on its own.</p>
+					<h3>{__cms("h3_12c7e955")}</h3>
+					<p>{__cms("p_9e38b90f")}</p>
 				</div>
 				<div class="delivery-step">
 					<p class="delivery-step-index">03</p>
-					<h3>Longer transformation path</h3>
-					<p>Used when the structure requires redesign across multiple layers.</p>
+					<h3>{__cms("h3_2c234f69")}</h3>
+					<p>{__cms("p_cc7aabee")}</p>
 				</div>
 			</div>
 		</div>
@@ -163,34 +152,31 @@ const approachStructuredData = {
 	<section class="section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Navigate by Need</p>
-				<h2>Follow the service path that fits the immediate condition.</h2>
-				<p>
-					These links are useful when the commissioning route is clear and a general
-					overview is no longer enough.
-				</p>
+				<p class="eyebrow">{__cms("p_dd2d321e")}</p>
+				<h2>{__cms("h2_111fc2d1")}</h2>
+				<p>{__cms("p_6c28f4e3")}</p>
 			</div>
 			<div class="model-grid">
-				<a href="/en/diagnosis" class="model-card card linked-card">
+				<a href={__cms("href_4444cb72")} class="model-card card linked-card">
 					<div class="model-top">
-						<h3>Diagnosis</h3>
-						<p class="model-tag">Clarity first</p>
+						<h3>{__cms("h3_2e3074a1")}</h3>
+						<p class="model-tag">{__cms("p_2eadbdec")}</p>
 					</div>
-					<p class="model-description">Use when the structure needs examining before any larger move is made.</p>
+					<p class="model-description">{__cms("p_27ae5588")}</p>
 				</a>
-				<a href="/en/transformation" class="model-card card linked-card">
+				<a href={__cms("href_7fa0e0c4")} class="model-card card linked-card">
 					<div class="model-top">
-						<h3>Transformation</h3>
-						<p class="model-tag">Redesign</p>
+						<h3>{__cms("h3_cf2a6337")}</h3>
+						<p class="model-tag">{__cms("p_e38a7924")}</p>
 					</div>
-					<p class="model-description">Use when the structural fault is known and redesign can begin in a controlled way.</p>
+					<p class="model-description">{__cms("p_91ddf8ea")}</p>
 				</a>
-				<a href="/en/contact" class="model-card card linked-card">
+				<a href={__cms("href_f49ff1e4")} class="model-card card linked-card">
 					<div class="model-top">
-						<h3>Book a diagnostic</h3>
-						<p class="model-tag">Booking</p>
+						<h3>{__cms("h3_a9bca836")}</h3>
+						<p class="model-tag">{__cms("p_948e03e7")}</p>
 					</div>
-					<p class="model-description">Use when the fastest next step is a live conversation about the current condition.</p>
+					<p class="model-description">{__cms("p_c9c04510")}</p>
 				</a>
 			</div>
 		</div>
@@ -200,10 +186,10 @@ const approachStructuredData = {
 		<div class="container">
 			<div class="final-cta-shell panel">
 				<div>
-					<p class="eyebrow">Next Step</p>
-					<h2>If the correct entry point is unclear, start with diagnosis.</h2>
+					<p class="eyebrow">{__cms("p_226366c3")}</p>
+					<h2>{__cms("h2_8ee71c14")}</h2>
 				</div>
-				<a href="/en/contact" class="btn btn-primary btn-lg">Book a Diagnostic Conversation</a>
+				<a href={__cms("href_f49ff1e4")} class="btn btn-primary btn-lg">{__cms("a_21f6622f")}</a>
 			</div>
 		</div>
 	</section>

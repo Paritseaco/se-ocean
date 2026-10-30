@@ -3,7 +3,24 @@
 
 /// <reference types="emdash/locals" />
 
-import type { ContentBylineCredit } from "emdash";
+import type { BylineSummary, ContentBylineCredit, TaxonomyTerm, PortableTextBlock } from "emdash";
+
+export interface WebsiteContent {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  section_group?: string;
+  editor_notes?: string;
+  content?: unknown;
+  migration_source?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
 
 export interface Article {
   id: string;
@@ -35,175 +52,19 @@ export interface Article {
   visibility?: string;
   review_owner?: string;
   update_rhythm?: string;
+  rich_body?: PortableTextBlock[];
+  cover_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  secondary_keywords?: string;
+  faqs?: { "question"?: string | null; "answer"?: string | null }[];
+  related_links?: { "label"?: string | null; "href"?: string | null }[];
+  sources?: { "label"?: string | null; "href"?: string | null }[];
+  authored_updated_at?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
-}
-
-export interface Capability {
-  id: string;
-  slug: string | null;
-  status: string;
-  name: string;
-  description?: string;
-  evidence_inputs?: unknown;
-  capability_outcome?: string;
-  boundary?: string;
-  related_work_formats?: unknown;
-  order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
-}
-
-export interface CaseStudy {
-  id: string;
-  slug: string | null;
-  status: string;
-  language: string;
-  title: string;
-  context: string;
-  decision_risk?: string;
-  misread_pattern?: string;
-  shared_reality_created?: string;
-  decision_improved?: string;
-  boundaries?: string;
-  related_problem_patterns?: unknown;
-  related_capabilities?: unknown;
-  related_work_formats?: unknown;
-  related_insights?: unknown;
-  canonical_path?: string;
-  lifecycle_status?: string;
-  visibility?: string;
-  review_owner?: string;
-  update_rhythm?: string;
-  archive_redirect_to?: string;
-  order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
-}
-
-export interface DecisionGate {
-  id: string;
-  slug: string | null;
-  status: string;
-  language: string;
-  title: string;
-  trigger: string;
-  question: string;
-  risk?: string;
-  before_action_context?: string;
-  consequence_note?: string;
-  trigger_synonyms?: unknown;
-  related_patterns?: unknown;
-  related_work_formats?: unknown;
-  related_insights?: unknown;
-  lifecycle_status?: string;
-  visibility?: string;
-  review_owner?: string;
-  update_rhythm?: string;
-  archive_redirect_to?: string;
-  order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
-}
-
-export interface DecisionState {
-  id: string;
-  slug: string | null;
-  status: string;
-  name: string;
-  sequence?: number;
-  description?: string;
-  visitor_mindset?: string;
-  uncertainty?: string;
-  needed_information?: string;
-  next_decision?: string;
-  related_pages?: unknown;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
-}
-
-export interface Deliverable {
-  id: string;
-  slug: string | null;
-  status: string;
-  label: string;
-  description?: string;
-  order?: number;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
-}
-
-export interface ContextSubmission {
-  id: string;
-  slug: string | null;
-  status: string;
-  ref: string;
-  name: string;
-  email: string;
-  organization?: string;
-  role?: string;
-  website?: string;
-  country?: string;
-  timezone?: string;
-  team_size?: string;
-  interest: string;
-  decision_state?: string;
-  related_work_format?: string;
-  situation: string;
-  tried?: string;
-  decision_owner?: string;
-  desired_outcome: string;
-  timeline?: string;
-  budget?: string;
-  language: string;
-  inquiry_status: string;
-  fit_assessment?: string;
-  next_step?: string;
-  boundary_notes?: string;
-  referral_notes?: string;
-  notification_status: string;
-  notified_at?: string;
-  notification_error?: string;
-  review_notes?: string;
-  submitted_at: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
-}
-
-export interface Faq {
-  id: string;
-  slug: string | null;
-  status: string;
-  question: string;
-  answer?: string;
-  order?: number;
-  language?: string;
-  group?: string;
-  decision_question?: string;
-  boundary_note?: string;
-  related_page?: string;
-  related_problem?: string;
-  related_work_format?: string;
-  lifecycle_status?: string;
-  visibility?: string;
-  createdAt: Date;
-  updatedAt: Date;
-  publishedAt: Date | null;
-  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 export interface Page {
@@ -234,10 +95,260 @@ export interface Page {
   update_rhythm?: string;
   archive_redirect_to?: string;
   content_blocks?: unknown;
+  rich_body?: PortableTextBlock[];
+  cover_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface SitePage {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  language: string;
+  route_path?: string;
+  seo_description?: string;
+  cover_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  rich_body?: PortableTextBlock[];
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface SiteMedia {
+  id: string;
+  slug: string | null;
+  status: string;
+  title: string;
+  source_path?: string;
+  image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  file?: { id: string; url?: string; src?: string; filename?: string; mimeType?: string; size?: number; provider?: string; meta?: Record<string, unknown> };
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Capability {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  description?: string;
+  evidence_inputs?: unknown;
+  capability_outcome?: string;
+  boundary?: string;
+  related_work_formats?: unknown;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface CaseStudy {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  title: string;
+  context: string;
+  client_display_name?: string;
+  decision_risk?: string;
+  confidentiality_level?: string;
+  misread_pattern?: string;
+  seo_title?: string;
+  shared_reality_created?: string;
+  description?: string;
+  decision_improved?: string;
+  boundaries?: string;
+  related_problem_patterns?: unknown;
+  related_capabilities?: unknown;
+  related_work_formats?: unknown;
+  one_line_summary?: string;
+  related_insights?: unknown;
+  situation?: string;
+  canonical_path?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  first_assumption?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  what_se_ocean_checked?: string;
+  archive_redirect_to?: string;
+  evidence_inputs?: string;
+  order?: number;
+  social_title?: string;
+  customer_reframe?: string;
+  social_description?: string;
+  trust_evidence?: string;
+  social_image?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown>; darkVariant?: { id: string; src?: string; alt?: string; caption?: string; width?: number; height?: number; filename?: string; mimeType?: string; blurhash?: string; dominantColor?: string; focalX?: number; focalY?: number; provider?: string; previewUrl?: string; meta?: Record<string, unknown> } };
+  artifacts_delivered?: string;
+  social_image_alt?: string;
+  what_changed_next?: string;
+  outcome_evidence?: string;
+  origin_seed?: string;
+  signature_sequence?: string;
+  judgment_capability?: string;
+  reading_signals?: string;
+  method_steps?: string;
+  what_this_proves?: string;
+  proof_level?: string;
+  what_not_to_claim?: string;
+  topic_cluster?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface DecisionGate {
+  id: string;
+  slug: string | null;
+  status: string;
+  language: string;
+  title: string;
+  trigger: string;
+  question: string;
+  risk?: string;
+  before_action_context?: string;
+  consequence_note?: string;
+  trigger_synonyms?: unknown;
+  related_patterns?: unknown;
+  related_work_formats?: unknown;
+  related_insights?: unknown;
+  lifecycle_status?: string;
+  visibility?: string;
+  review_owner?: string;
+  update_rhythm?: string;
+  archive_redirect_to?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface DecisionState {
+  id: string;
+  slug: string | null;
+  status: string;
+  name: string;
+  sequence?: number;
+  description?: string;
+  visitor_mindset?: string;
+  uncertainty?: string;
+  needed_information?: string;
+  next_decision?: string;
+  related_pages?: unknown;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Deliverable {
+  id: string;
+  slug: string | null;
+  status: string;
+  label: string;
+  description?: string;
+  order?: number;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface EngagementInquiry {
+  id: string;
+  slug: string | null;
+  status: string;
+  contact_type?: string;
+  resource_slug?: string;
+  source_path?: string;
+  marketing_opt_in?: string;
+  marketing_consent_at?: string;
+  consent_version?: string;
+  ref: string;
+  name?: string;
+  email: string;
+  organization?: string;
+  role?: string;
+  website?: string;
+  country?: string;
+  timezone?: string;
+  team_size?: string;
+  interest: string;
+  decision_state?: string;
+  related_work_format?: string;
+  situation: string;
+  tried?: string;
+  decision_owner?: string;
+  desired_outcome: string;
+  timeline?: string;
+  budget?: string;
+  language: string;
+  inquiry_status: string;
+  fit_assessment?: string;
+  next_step?: string;
+  boundary_notes?: string;
+  referral_notes?: string;
+  notification_status: string;
+  notified_at?: string;
+  notification_error?: string;
+  review_notes?: string;
+  submitted_at: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
+}
+
+export interface Faq {
+  id: string;
+  slug: string | null;
+  status: string;
+  question: string;
+  answer?: string;
+  order?: number;
+  language?: string;
+  group?: string;
+  decision_question?: string;
+  boundary_note?: string;
+  related_page?: string;
+  related_problem?: string;
+  related_work_format?: string;
+  lifecycle_status?: string;
+  visibility?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt: Date | null;
+  byline?: BylineSummary | null;
+  bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 export interface Persona {
@@ -250,7 +361,9 @@ export interface Persona {
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 export interface ProblemPattern {
@@ -280,10 +393,21 @@ export interface ProblemPattern {
   update_rhythm?: string;
   archive_redirect_to?: string;
   order?: number;
+  problem_language_version?: string;
+  private_truth?: string;
+  things_people_say?: unknown;
+  visible_signals?: unknown;
+  possible_tensions?: unknown;
+  not_yet_proven?: unknown;
+  evidence_questions?: unknown;
+  wrong_action_cost?: string;
+  recommended_start?: string;
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 export interface ProcessStep {
@@ -296,7 +420,9 @@ export interface ProcessStep {
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 export interface Signal {
@@ -311,7 +437,9 @@ export interface Signal {
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 export interface WorkFormat {
@@ -354,20 +482,25 @@ export interface WorkFormat {
   createdAt: Date;
   updatedAt: Date;
   publishedAt: Date | null;
+  byline?: BylineSummary | null;
   bylines?: ContentBylineCredit[];
+  terms?: Record<string, TaxonomyTerm[]>;
 }
 
 declare module "emdash" {
   interface EmDashCollections {
+    website_content: WebsiteContent;
     articles: Article;
+    pages: Page;
+    site_pages: SitePage;
+    site_media: SiteMedia;
     capabilities: Capability;
     case_studies: CaseStudy;
     decision_gates: DecisionGate;
     decision_states: DecisionState;
     deliverables: Deliverable;
-    engagement_inquiries: ContextSubmission;
+    engagement_inquiries: EngagementInquiry;
     faqs: Faq;
-    pages: Page;
     personas: Persona;
     problem_patterns: ProblemPattern;
     process_steps: ProcessStep;

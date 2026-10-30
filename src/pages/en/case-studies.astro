@@ -1,0 +1,15 @@
+---
+import { getEmDashCollection } from "emdash";
+import CaseStudiesPage from "../../components/CaseStudiesPage.astro";
+import { byOrder, isPublicContent } from "../../lib/cms-content";
+
+const lang = "en";
+const { entries: rawCases, cacheHint } = await getEmDashCollection("case_studies", {
+	status: "published",
+	limit: 100,
+	orderBy: { order: "asc" },
+});
+Astro.cache.set(cacheHint);
+const caseStudies = rawCases.filter((entry) => isPublicContent(entry, lang)).toSorted(byOrder);
+---
+<CaseStudiesPage lang={lang} caseStudies={caseStudies} />

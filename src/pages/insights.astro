@@ -2,8 +2,8 @@
 import InsightsPage from "../components/InsightsPage.astro";
 import { getAllArticles } from "../lib/articles";
 
-const { articles, cacheHint } = await getAllArticles("en");
+const { articles, cacheHint } = await getAllArticles('th');
 Astro.cache.set({ maxAge: 300, swr: 3600 });
 Astro.cache.set(cacheHint);
 ---
-<InsightsPage lang="en" articles={articles} />
+<InsightsPage lang="th" articles={articles} />

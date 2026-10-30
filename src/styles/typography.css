@@ -1,0 +1,180 @@
+/* Public-site typography. These role-based rules take precedence over legacy
+   page-local sizes without changing copy, content order or the brand palette. */
+body.body-shell {
+  --type-body: 1.0625rem;
+  --type-support: .9375rem;
+  --type-label: .875rem;
+  --type-control: 1rem;
+  --type-h1: clamp(2rem, 3.4vw, 3rem);
+  --type-h2: clamp(1.5rem, 2.3vw, 2rem);
+  --type-h3: clamp(1.25rem, 1.6vw, 1.375rem);
+  --type-heading-leading: 1.3;
+  --type-reading-leading: 1.8;
+}
+body.body-shell.lang-th {
+  --type-heading-leading: 1.45;
+  --type-reading-leading: 1.85;
+}
+
+/* The main id scopes this contract above older per-page styles. */
+body.body-shell #main-content :is(p, li, dd, td, th) {
+  font-size: var(--type-body);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(h1, h2, h3, h4) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: var(--type-heading-leading);
+}
+body.body-shell #main-content h1 { font-size: var(--type-h1); }
+body.body-shell #main-content h2 { font-size: var(--type-h2); }
+body.body-shell #main-content h3 { font-size: var(--type-h3); }
+body.body-shell #main-content h4 { font-size: 1.125rem; }
+body.body-shell.lang-th #main-content :is(h1, h2, h3, h4, p, li, a, span, label, summary, button, input, textarea, small, figcaption, dt, dd, td, th) {
+  letter-spacing: 0;
+  font-style: normal;
+}
+
+/* The opening company promise keeps its display role. Interior titles stay calmer. */
+body.body-shell #main-content .brand-hero-copy h1 {
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+}
+body.body-shell #main-content :is(.hero-lede, .lede, .page-hero__lede, .article-excerpt, .case-overview-lede, .service-overview-lede) {
+  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(.service-lead, .section-intro > p:not(.section-label)) {
+  font-size: 1.125rem;
+}
+body.body-shell #main-content :is(.article-content, .case-full-story, .case-narrative) :is(p, li) {
+  font-size: 1.0625rem;
+}
+body.body-shell.lang-th #main-content :is(.article-content, .case-full-story, .case-narrative) :is(p, li) {
+  font-size: 1.125rem;
+}
+
+/* Short titles in contained panels are not full section headings. */
+body.body-shell #main-content :is(.article-card, .primitive-card, .related-card, .contact-next, .case-project-card, .service-output-preview, .sidebar-box) :is(h2, h3),
+body.body-shell #main-content :is(.guide-outline, .responsibility-items) h3 {
+  font-size: 1.25rem;
+  line-height: var(--type-heading-leading);
+}
+body.body-shell #main-content .resource-capture h2 { font-size: 1.625rem; }
+body.body-shell #main-content .service-chapter h2 { font-size: clamp(1.625rem, 2.3vw, 2rem); }
+body.body-shell #main-content .company-questions h2 { font-size: 1.5rem; }
+body.body-shell #main-content .experience-invitation h2 { font-size: clamp(1.625rem, 2.3vw, 2rem); }
+
+/* Supporting information stays readable, including consent and evidence limits. */
+body.body-shell #main-content :is(.caption, .quiet, .field-note, .role-note, .level-note, .suite-evidence-note, .archive-note p, .archive-note a, .archive-note span, .case-reading-note p, .case-reading-note strong, .case-reading-note > span, .capability-example, .case-decision-map p, .hero-founder span span, .diagram-return, .diagram-footnote, .process-outcome, .resource-consent, .resource-consent span, .resource-consent a, .resource-capture .caption, .resource-capture .caption a, .article-meta, .article-meta span, .catalog-outcome small, .article-sources, .article-sources p, .contact-next > p) {
+  font-size: var(--type-support);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(small, figcaption, dt) {
+  font-size: var(--type-label);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(.eyebrow, .kicker, .section-label, .sidebar-label, .card-eyebrow, .section-eyebrow, .next-decision__eyebrow, .article-kicker, .chapter, .chapter-number, .section-number, .capability-number, .case-map-index, .process-number, .output-label, .case-premise > span, .service-example > span, .case-project-card > span, .story-method > span, .visible > span, .possible > span, .not-proof > span, .service-contract__head > span, .thinking-contract > p, .guide-outline article > span) {
+  font-size: var(--type-label);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(.learning-topics .audience, .learning-links span, .guide-outline p) {
+  font-size: var(--type-support);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content .work-diagram-row p {
+  font-size: var(--type-support);
+  line-height: var(--type-reading-leading) !important;
+}
+body.body-shell #main-content :is(.work-diagram-row strong, .capability-diagram li, .artifact-flow span, .hero-founder strong) {
+  font-size: 1rem;
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content .capability-diagram figcaption { font-size: var(--type-label); }
+body.body-shell #main-content .capability-diagram .diagram-footnote { font-size: var(--type-support); }
+body.body-shell #main-content .capability-diagram li > span { font-size: .75rem; }
+body.body-shell #main-content .hero-panel-wordmark span { font-size: .875rem; }
+
+/* Navigation, choices and form controls carry meaningful information. */
+body.body-shell #main-content :is(.experience-button, .experience-link, .btn, .link, .text-button, .print-button, .back-link, .suite-back, .case-jump-links a, .article-topic-links a, .article-next-paths > a, .advanced-filters summary) {
+  font-size: var(--type-control);
+  line-height: 1.6;
+}
+body.body-shell #main-content :is(.capability-jumps a) {
+  font-size: var(--type-support);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(label, .company-form label, .company-form label > span, .company-form .uncertain, input, textarea, select) {
+  font-size: var(--type-control);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(.company-faq summary, .company-faq .faq-answer p, .company-form summary) {
+  font-size: 1rem;
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content .company-faq summary { min-height: 60px; }
+body.body-shell #main-content :is(.contact-next li, .company-form .quiet, #form-error, [data-resource-status]) {
+  font-size: var(--type-support);
+  line-height: var(--type-reading-leading);
+}
+
+body.body-shell .site-header :is(.nav-link, .lang-switch) { font-size: .9375rem !important; }
+body.body-shell .site-header .nav-cta { font-size: .9375rem; }
+body.body-shell :is(.landing-language, .landing-header__cta, .suite-section-guide a, .page-context ol, .page-context p) { font-size: .875rem; }
+body.body-shell .site-footer :is(.footer-group h2, .footer-group p, .footer-bottom, .footer-bottom a) {
+  font-size: .875rem;
+  line-height: var(--type-reading-leading);
+}
+body.body-shell .site-footer :is(.footer-group a, .footer-brand p, .footer-apply) {
+  font-size: 1rem;
+  line-height: var(--type-reading-leading);
+}
+
+@media (max-width: 1050px) {
+  body.body-shell .site-header :is(.nav-link, .lang-switch, .nav-cta) { font-size: 1rem !important; }
+}
+@media (max-width: 760px) {
+  body.body-shell #main-content .brand-hero-copy h1 { font-size: clamp(2.125rem, 8.3vw, 2.625rem); }
+  body.body-shell #main-content :is(.capability-jumps a) { font-size: .875rem; }
+  body.body-shell #main-content .case-decision-map { grid-template-columns: 1fr; }
+  body.body-shell #main-content .case-decision-map strong { font-size: 1.0625rem; }
+}
+
+/* Additional reading and discovery surfaces share the same label floor. */
+body.body-shell #main-content a { font-size: var(--type-control); }
+body.body-shell #main-content :is(p, li, dd, td, figcaption) a { font-size: inherit; }
+body.body-shell #main-content :is(.pattern-list__main > small, .pattern-list__risk > small, .said-lines small, .evidence-card > small, .service-contract__head > span, .result-location > span, .search-query > span, .filter-label > span, .thinking-section__marker p, .story-method > span, .domain-bridge__question > span) {
+  font-size: var(--type-label);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(.next-decision__eyebrow, .section-eyebrow, .card-eyebrow, .chapter, .visible > span, .possible > span, .not-proof > span) {
+  font-size: var(--type-label);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(.num, .step-number, .diagram-node) { font-size: .75rem; }
+body.body-shell #main-content :is(.article-sources small, .case-reading-note small) { font-size: var(--type-support); }
+body.body-shell #main-content :is(.featured-problem aside > span, .pattern-hero aside > span, .gate-hero aside > span, .map-hero aside > span, .level-grid article > span, .catalog-outcome > span, .customer-truth aside > span, .customer-truth__research span, .case-proof-table__rows > div > span) {
+  font-size: var(--type-label);
+  line-height: var(--type-reading-leading);
+}
+body.body-shell #main-content :is(h1, h2, h3) { text-wrap: balance; }
+body.body-shell #main-content :is(h1,h2,h3)[id] { scroll-margin-top:calc(var(--header-height,4.5rem) + 1.5rem); }
+body.body-shell.lang-th #main-content :is(h1, h2, h3, h4) { word-break: keep-all; }
+body.body-shell #main-content .capability-jumps a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .5rem;
+  align-items: start;
+}
+body.body-shell #main-content .capability-jumps .jump-label { font: inherit; }
+body.body-shell #main-content .capability-jumps :is(.jump-index, .jump-arrow) { font-size: .875rem; line-height: var(--type-reading-leading); }
+body.body-shell #main-content .article-hero-visual { margin: 0; min-width: 0; }
+body.body-shell #main-content .article-image-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem 1rem;
+  margin-top: 1.5rem;
+  font-size: var(--type-label);
+}
+body.body-shell #main-content .article-image-caption a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1rem; text-underline-offset: 4px; }

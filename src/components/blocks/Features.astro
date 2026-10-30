@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-blocks-Features");
+
 interface Props {
 	node: {
 		_key?: string;
@@ -36,7 +39,7 @@ const iconMap: Record<string, string> = {
 	<div class="container">
 		{(headline || subheadline) && (
 			<header class="features-header">
-				<p class="features-kicker">Core Services</p>
+				<p class="features-kicker">{__cms("p_ea7e80df")}</p>
 				{headline && <h2 class="features-headline">{headline}</h2>}
 				{subheadline && <p class="features-subheadline">{subheadline}</p>}
 			</header>

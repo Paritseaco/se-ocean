@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-PracticePage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import type { Practice, PracticeLang } from "../data/practices";
 import { practicePath } from "../data/practices";
@@ -8,121 +12,121 @@ interface Props { practice: Practice; lang?: PracticeLang }
 const { practice, lang = "en" } = Astro.props;
 const isThai = lang === "th";
 const path = practicePath(practice.slug, lang);
-const applyPath = isThai ? `/th/apply?interest=${practice.slug}` : `/apply?interest=${practice.slug}`;
+const applyPath = isThai ? `/apply?interest=${practice.slug}` : `/en/apply?interest=${practice.slug}`;
 const groupLabel = practice.group === "advisory"
-	? (isThai ? "Advisory & Diagnosis" : "Advisory & Diagnosis")
+	? (isThai ? __cms("text_0f197943") : __cms("text_0f197943"))
 	: practice.group === "architecture"
-		? (isThai ? "Systems Architecture" : "Systems Architecture")
-		: (isThai ? "Implementation Stewardship" : "Implementation Stewardship");
+		? (isThai ? __cms("page_1cd8a718") : __cms("page_1cd8a718"))
+		: (isThai ? __cms("page_898775c8") : __cms("page_898775c8"));
 const schema = {
 	"@context": "https://schema.org",
 	"@type": "Service",
 	name: practice.name[lang],
 	url: absoluteUrl(path),
 	description: practice.summary[lang],
-	provider: { "@type": "Organization", name: "SE Ocean", url: absoluteUrl("/") },
-	areaServed: "Worldwide",
+	provider: { "@type": "Organization", name: __cms("page_8ac5f06b"), url: absoluteUrl("/") },
+	areaServed: __cms("text_42605c01"),
 };
 const engagementShapeBySlug: Record<string, Record<PracticeLang, string[]>> = {
 	"system-clarity-review": {
 		en: [
-			"One focused 90-minute session with preparation from the context you submit.",
-			"A short written note follows, so the next decision is not left as a vague conversation.",
-			"Best used as a paid first read before committing to a larger diagnostic or architecture engagement.",
+			__cms("page_e96906a0"),
+			__cms("page_c602a8f4"),
+			__cms("page_218be475"),
 		],
 		th: [
-			"เป็น session เจาะจง 90 นาที โดยเตรียมจากบริบทที่คุณส่งมาก่อน",
-			"มีเอกสารสรุปสั้นหลัง session เพื่อไม่ให้จบแค่การคุยแล้วแยกย้าย",
-			"เหมาะเป็น paid first read ก่อนตัดสินใจว่าจะต้องวินิจฉัยหรือออกแบบระบบต่อหรือไม่",
+			__cms("page_105c77ad"),
+			__cms("page_2368ac39"),
+			__cms("page_715c34e7"),
 		],
 	},
 	"strategic-systems": {
 		en: [
-			"Can run as project advisory for a defined decision, or as a 3-month retainer when the decision rhythm is ongoing.",
-			"Usually combines decision reviews, async advisory within boundaries, and priority/risk tracking.",
-			"SE Ocean clarifies the evidence, options, and consequences. Executive authority stays with the client.",
+			__cms("page_27042409"),
+			__cms("page_0d52ca16"),
+			__cms("page_d85247e8"),
 		],
 		th: [
-			"ทำได้ทั้ง project advisory สำหรับการตัดสินใจที่กำหนดขอบเขตแล้ว หรือ retainer 3 เดือนเมื่อมี decision rhythm ต่อเนื่อง",
-			"โดยทั่วไปประกอบด้วย decision review, async advisory ภายใต้ขอบเขต และการติดตาม priority/risk",
-			"SE Ocean ช่วยทำให้หลักฐาน ทางเลือก และผลที่ตามมาชัดขึ้น แต่อำนาจตัดสินใจยังอยู่กับลูกค้า",
+			__cms("page_d8e3a9b9"),
+			__cms("page_ddb504bd"),
+			__cms("page_0d664079"),
 		],
 	},
 	"founder-pattern": {
 		en: [
-			"Application-based advisory for one high-stakes personal-business decision.",
-			"Usually one deep session plus a Pattern & Decision Memo.",
-			"Symbolic lenses are optional interpretation, not evidence or instruction.",
+			__cms("page_f5a43c14"),
+			__cms("page_581556b2"),
+			__cms("page_482021e2"),
 		],
 		th: [
-			"เป็น advisory ผ่านการส่งบริบท สำหรับการตัดสินใจสำคัญที่ชีวิตกับธุรกิจแยกกันไม่ขาด",
-			"โดยทั่วไปเป็น deep session หนึ่งครั้ง พร้อม Pattern & Decision Memo",
-			"เลนส์เชิงสัญลักษณ์เป็นตัวเลือกในการตีความ ไม่ใช่หลักฐานหรือคำสั่งให้ตัดสินใจ",
+			__cms("page_c1c3537c"),
+			__cms("page_6c530c98"),
+			__cms("page_1db8f034"),
 		],
 	},
 	"decision-operating-system-diagnostic": {
 		en: [
-			"Runs 2-4 weeks across interviews, artefact review, workflow tracing, and decision-path analysis.",
-			"May include onsite observation when the real workflow cannot be understood from documents or calls.",
-			"Ends with a current-state model and implementation brief, not a generic recommendation deck.",
+			__cms("page_32521877"),
+			__cms("page_918bcb08"),
+			__cms("page_3118b890"),
 		],
 		th: [
-			"ใช้เวลา 2-4 สัปดาห์ ครอบคลุม interview, artefact review, workflow tracing และ decision-path analysis",
-			"อาจมี onsite observation เมื่อ workflow จริงอ่านจากเอกสารหรือ call ไม่พอ",
-			"จบด้วย current-state model และ implementation brief ไม่ใช่ deck คำแนะนำทั่วไป",
+			__cms("page_fb360f88"),
+			__cms("page_9520b280"),
+			__cms("page_43f1f261"),
 		],
 	},
 	"operating-model-workflow-architecture": {
 		en: [
-			"Begins after the structural problem is clear enough to design around.",
-			"Usually runs 4-8 weeks with leadership working sessions and architecture reviews.",
-			"Produces an implementation-ready operating model, not isolated workflow diagrams.",
+			__cms("page_6dacb722"),
+			__cms("page_b934d88b"),
+			__cms("page_89a598e3"),
 		],
 		th: [
-			"เริ่มหลังปัญหาเชิงโครงสร้างชัดพอจะออกแบบรอบมันได้",
-			"โดยทั่วไปใช้เวลา 4-8 สัปดาห์ ผ่าน leadership working session และ architecture review",
-			"ผลลัพธ์คือ operating model ที่พร้อมใช้เป็นฐาน implementation ไม่ใช่ workflow diagram แยกชิ้น",
+			__cms("page_ef8939c7"),
+			__cms("page_5dffd9e1"),
+			__cms("page_574af152"),
 		],
 	},
 	"ai-workflow-architecture": {
 		en: [
-			"Starts by deciding what should stay human, what AI may do, and where accountability sits.",
-			"Can be a focused architecture review or a deeper workflow redesign before specialist build.",
-			"SE Ocean does not sell licenses or AI tooling. The work defines operating conditions before tools are chosen.",
+			__cms("page_672a2756"),
+			__cms("page_068aa313"),
+			__cms("page_5436ffc3"),
 		],
 		th: [
-			"เริ่มจากการตัดสินใจว่างานใดต้องอยู่กับมนุษย์ AI ทำอะไรได้ และความรับผิดชอบอยู่ตรงไหน",
-			"ทำได้ทั้ง architecture review เฉพาะจุด หรือ workflow redesign ที่ลึกขึ้นก่อนส่งต่อให้ specialist สร้าง",
-			"SE Ocean ไม่ขาย license หรือเครื่องมือ AI งานนี้กำหนดเงื่อนไขการทำงานก่อนเลือกเครื่องมือ",
+			__cms("page_61a8cdfe"),
+			__cms("page_0a73639a"),
+			__cms("page_471f8fa2"),
 		],
 	},
 	"search-discovery-systems": {
 		en: [
-			"Can start as a diagnostic when search, content, product, and growth are disconnected.",
-			"Can become architecture work when entity, information, and market structure need redesign.",
-			"This is not monthly SEO execution. It creates the system that execution should follow.",
+			__cms("page_e7144261"),
+			__cms("page_d1217629"),
+			__cms("page_e00445b6"),
 		],
 		th: [
-			"เริ่มเป็น diagnostic ได้เมื่อ search, content, product และ growth แยกขาดจากกัน",
-			"ขยายเป็น architecture work ได้เมื่อ entity, information และ market structure ต้องถูกออกแบบใหม่",
-			"นี่ไม่ใช่งาน SEO รายเดือน แต่เป็นการสร้างระบบที่ execution ควรเดินตาม",
+			__cms("page_45ab0410"),
+			__cms("page_b2e4224f"),
+			__cms("page_fcc992dc"),
 		],
 	},
 	"implementation-stewardship": {
 		en: [
-			"Runs alongside the implementation programme, vendor work, or specialist build.",
-			"SE Ocean joins review points, decision logs, acceptance criteria, and change-control discussions.",
-			"Specialists own delivery. SE Ocean protects the design logic and governance boundaries.",
+			__cms("page_82b0dbee"),
+			__cms("page_386bc980"),
+			__cms("page_562a4729"),
 		],
 		th: [
-			"ดำเนินไปพร้อม implementation programme, vendor work หรือ specialist build",
-			"SE Ocean เข้าร่วม review point, decision log, acceptance criteria และ change-control discussion",
-			"specialist รับผิดชอบ delivery ส่วน SE Ocean ปกป้องตรรกะของแบบและขอบเขต governance",
+			__cms("page_572b163d"),
+			__cms("page_e1c46cd9"),
+			__cms("page_c77c03b9"),
 		],
 	},
 };
 const engagementShape = engagementShapeBySlug[practice.slug]?.[lang] ?? [
-	isThai ? "กำหนดรูปแบบงานหลังเห็นบริบทจริง" : "Engagement shape is set after the real context is reviewed.",
+	isThai ? __cms("page_6da352f7") : __cms("page_45301fd2"),
 ];
 ---
 <Base lang={lang} title={practice.name[lang]} description={practice.summary[lang]} structuredData={schema}>
@@ -130,23 +134,23 @@ const engagementShape = engagementShapeBySlug[practice.slug]?.[lang] ?? [
 		<div class="container practice-hero-grid">
 			<div>
 				<p class="eyebrow">{groupLabel}</p>
-				<h1>{practice.name[lang]}</h1>
+				<PageHeadline>{practice.name[lang]}</PageHeadline>
 				<p class="practice-lede">{practice.short[lang]}</p>
 				<div class="practice-actions">
-					<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? "เล่าบริบท" : "Share your context"}</a>
-					<a class="btn btn-secondary btn-lg" href={isThai ? "/th/method" : "/method"}>{isThai ? "ดูวิธีทำงาน" : "See the method"}</a>
+					<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? __cms("copy_49fc8945") : __cms("copy_47c8b1a2")}</a>
+					<a class="btn btn-secondary btn-lg" href={isThai ? "/method" : "/en/method"}>{isThai ? __cms("copy_fc952a28") : __cms("copy_48fcd42a")}</a>
 				</div>
 			</div>
 			<aside class="practice-meta">
-				<div><span>{isThai ? "ระยะเวลา" : "Duration"}</span><strong>{practice.duration[lang]}</strong></div>
-				{practice.price && <div><span>{isThai ? "สัญญาณงบประมาณ" : "Budget signal"}</span><strong>{practice.price[lang]}</strong></div>}
-				{practice.foundingPrice && <div><span>{isThai ? "Founding programme" : "Founding programme"}</span><strong>{practice.foundingPrice[lang]}</strong></div>}
+				<div><span>{isThai ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</span><strong>{practice.duration[lang]}</strong></div>
+				{practice.price && <div><span>{isThai ? __cms("copy_0d7351e2") : __cms("copy_34aef04e")}</span><strong>{practice.price[lang]}</strong></div>}
+				{practice.foundingPrice && <div><span>{isThai ? __cms("copy_65b37fad") : __cms("copy_65b37fad")}</span><strong>{practice.foundingPrice[lang]}</strong></div>}
 			</aside>
 		</div>
 		{practice.foundingTerms && (
 			<div class="container founding-note">
-				<p class="eyebrow">{isThai ? "เงื่อนไข Founding Programme" : "Founding Programme terms"}</p>
-				<p>{isThai ? "Founding rate มีจำนวนจำกัดและไม่ใช่ส่วนลดถาวร" : "The founding rate is limited and is not an ongoing discount."}</p>
+				<p class="eyebrow">{isThai ? __cms("copy_b1fe6d18") : __cms("copy_8e312630")}</p>
+				<p>{isThai ? __cms("copy_ec03f4ee") : __cms("copy_4836721a")}</p>
 				<ul>{practice.foundingTerms[lang].map((term) => <li>{term}</li>)}</ul>
 			</div>
 		)}
@@ -155,7 +159,7 @@ const engagementShape = engagementShapeBySlug[practice.slug]?.[lang] ?? [
 	<section class="practice-statement section">
 		<div class="container statement-grid">
 			<p class="section-number">01</p>
-			<div><h2>{isThai ? "งานนี้มีไว้เพื่ออะไร" : "What this engagement is for"}</h2><p>{practice.summary[lang]}</p></div>
+			<div><h2>{isThai ? __cms("copy_57e22384") : __cms("copy_76f81f0a")}</h2><p>{practice.summary[lang]}</p></div>
 		</div>
 	</section>
 
@@ -163,7 +167,7 @@ const engagementShape = engagementShapeBySlug[practice.slug]?.[lang] ?? [
 		<div class="container statement-grid">
 			<p class="section-number">02</p>
 			<div>
-				<h2>{isThai ? "รูปแบบงานเกิดขึ้นอย่างไร" : "What the work can look like"}</h2>
+				<h2>{isThai ? __cms("copy_eb97a1d0") : __cms("copy_8143c1f6")}</h2>
 				<ol class="shape-list">
 					{engagementShape.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}
 				</ol>
@@ -175,25 +179,25 @@ const engagementShape = engagementShapeBySlug[practice.slug]?.[lang] ?? [
 		<div class="container details-grid">
 			<div class="detail-block">
 				<p class="section-number">03</p>
-				<h2>{isThai ? "เหมาะเมื่อ" : "Use this when"}</h2>
+				<h2>{isThai ? __cms("copy_2d3bac8c") : __cms("copy_da5f5937")}</h2>
 				<ul>{practice.fit[lang].map((item) => <li>{item}</li>)}</ul>
 			</div>
 			<div class="detail-block">
 				<p class="section-number">04</p>
-				<h2>{isThai ? "สิ่งที่จะได้รับ" : "What you receive"}</h2>
+				<h2>{isThai ? __cms("copy_651e1ddc") : __cms("copy_9cd024f9")}</h2>
 				<ul>{practice.deliverables[lang].map((item) => <li>{item}</li>)}</ul>
 			</div>
 		</div>
 	</section>
 
 	{practice.principles && (
-		<section class="boundaries section"><div class="container statement-grid"><p class="section-number">05</p><div><h2>{isThai ? "สิ่งที่เราไม่รับทำ" : "What this practice does not sell"}</h2><ul>{practice.principles[lang].map((item) => <li>{item}</li>)}</ul></div></div></section>
+		<section class="boundaries section"><div class="container statement-grid"><p class="section-number">05</p><div><h2>{isThai ? __cms("copy_2813b963") : __cms("copy_daa88097")}</h2><ul>{practice.principles[lang].map((item) => <li>{item}</li>)}</ul></div></div></section>
 	)}
 
 	<section class="practice-cta section">
 		<div class="container cta-grid">
-			<div><h2>{isThai ? "เริ่มจากบริบทจริง ไม่ใช่ brief ที่สมบูรณ์แบบ" : "Start with the real context, not a perfect brief."}</h2><p>{isThai ? "ทุกคนส่งข้อมูลได้ เราประเมิน fit, scope และจุดเริ่มต้นที่เหมาะสมภายใน 3 วันทำการ" : "Anyone may apply. We review fit, scope, and the right starting point within three business days."}</p></div>
-			<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? "ส่งบริบท" : "Apply"} <span aria-hidden="true">→</span></a>
+			<div><h2>{isThai ? __cms("copy_e5074686") : __cms("copy_3f9b594a")}</h2><p>{isThai ? __cms("copy_bcdc9184") : __cms("copy_c01f0fd4")}</p></div>
+			<a class="btn btn-primary btn-lg" href={applyPath}>{isThai ? __cms("copy_5b542c09") : __cms("copy_31e392d1")} <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 </Base>

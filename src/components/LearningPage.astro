@@ -1,106 +1,15 @@
 ---
-import Base from "../layouts/Base.astro";
-import type { PracticeLang } from "../data/practices";
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-LearningPage");
 
-interface Props { lang?: PracticeLang }
-const { lang = "en" } = Astro.props;
-const th = lang === "th";
-const prefix = th ? "/th" : "";
-
-const offers = [
-	{
-		number: "01",
-		name: th ? "Executive Briefing" : "Executive Briefing",
-		duration: th ? "60-90 นาที" : "60-90 minutes",
-		price: th ? "THB 50,000-100,000" : "USD 1,500-3,000",
-		body: th
-			? "Briefing สำหรับผู้บริหารหรือทีมผู้นำ เพื่อสร้างภาษากลางและกรอบตัดสินใจต่อประเด็นเฉพาะ เช่น AI governance, decision rights หรือ structural coherence"
-			: "A focused briefing for executives or leadership teams that establishes shared language and decision frames around AI governance, decision rights, or structural coherence.",
-		outputs: th
-			? ["Briefing ที่ปรับตามบริบท", "Executive discussion", "Key questions และ decision prompts"]
-			: ["Context-specific briefing", "Executive discussion", "Key questions and decision prompts"],
-	},
-	{
-		number: "02",
-		name: th ? "Applied Team Workshop" : "Applied Team Workshop",
-		duration: th ? "ครึ่งวันหรือเต็มวัน" : "Half or full day",
-		price: th ? "THB 100,000-250,000" : "USD 3,000-7,500",
-		body: th
-			? "Workshop ที่ใช้ระบบหรือการตัดสินใจจริงขององค์กรเป็น material ไม่ใช่กิจกรรมสำเร็จรูป ทีมออกจากห้องพร้อมแบบจำลองหรือข้อตกลงที่นำไปทำงานต่อได้"
-			: "A working session built around a real organizational system or decision rather than generic exercises. The team leaves with a model or agreement it can continue using.",
-		outputs: th
-			? ["Decision หรือ workflow map", "Risk และ exception register", "เจ้าของการตัดสินใจและ next actions"]
-			: ["Decision or workflow map", "Risk and exception register", "Decision owners and next actions"],
-	},
-	{
-		number: "03",
-		name: th ? "Capability Programme" : "Capability Programme",
-		duration: th ? "4-8 สัปดาห์" : "4-8 weeks",
-		price: th ? "THB 350,000-875,000" : "USD 10,000-25,000",
-		body: th
-			? "Programme สำหรับ Transformation, Operations, Product หรือ Leadership ที่ต้องสร้างความสามารถภายในผ่านการเรียนรู้ การวินิจฉัย และ applied work ต่อเนื่อง"
-			: "A programme for Transformation, Operations, Product, or Leadership teams that builds internal capability through teaching, diagnosis, and repeated applied work.",
-		outputs: th
-			? ["Contextual learning modules", "Applied system assignments", "Review และ capability handover"]
-			: ["Contextual learning modules", "Applied system assignments", "Review and capability handover"],
-	},
-];
+import Base from '../layouts/Base.astro';
+import CompanyEvidence from './CompanyEvidence.astro';
+import {cmsData, type WebsiteLibrary} from '../lib/website-content';
+const depth=cmsData<WebsiteLibrary['company-depth']['default']>('company-depth','default');
+import ResourceCapture from './ResourceCapture.astro';
+import CompanyCTA from './CompanyCTA.astro';
+import CompanyFAQ from './CompanyFAQ.astro';
+interface Props {lang?:'th'|'en'}
+const {lang='en'}=Astro.props;const th=lang==='th',p=th?'':'/en',c=depth[lang];
 ---
-
-<Base
-	lang={lang}
-	title={th ? "Learning & Capability Building" : "Learning & Capability Building"}
-	description={th ? "Executive briefing, applied workshop และ capability programme ที่เปลี่ยนความเข้าใจเชิงระบบให้เป็นความสามารถภายในองค์กร" : "Executive briefings, applied workshops, and capability programmes that turn systems insight into internal organizational capability."}
->
-	<section class="learning-hero section">
-		<div class="container">
-			<p class="eyebrow">Learning & Capability Building</p>
-			<h1>{th ? <>ไม่ได้สอนให้จำ framework<br />แต่สร้างทีมที่ใช้มันตัดสินใจได้</> : <>Do not memorise the framework.<br />Build the capability to use it.</>}</h1>
-			<p>{th ? "SE Ocean ถ่ายทอดวิธีคิดจากงาน advisory และ architecture ให้ทีมสามารถอ่านระบบ ตัดสินใจ และรักษาความสอดคล้องได้เอง งานทุกชิ้นเริ่มจากบริบทจริง ไม่ใช่หลักสูตรสำเร็จรูป" : "SE Ocean transfers the thinking behind its advisory and architecture work so teams can read systems, make decisions, and preserve coherence themselves. Every engagement begins with real context, not an off-the-shelf curriculum."}</p>
-			<a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=learning-capability-building`}>{th ? "ส่งบริบทสำหรับงานเรียนรู้" : "Discuss a learning engagement"}</a>
-		</div>
-	</section>
-
-	<section class="principle-band"><div class="container principle-grid">
-		<div><span>01</span><h2>{th ? "เรียนจากระบบจริง" : "Learn from the real system"}</h2><p>{th ? "ใช้ workflow, decision และข้อจำกัดขององค์กรเป็นกรณีทำงาน" : "Use the organization's workflows, decisions, and constraints as working material."}</p></div>
-		<div><span>02</span><h2>{th ? "มี output หลังจบ" : "Leave with an output"}</h2><p>{th ? "ทุก format ต้องจบด้วย map, decision logic หรือ capability ที่ตรวจสอบได้" : "Every format ends with a map, decision logic, or observable capability."}</p></div>
-		<div><span>03</span><h2>{th ? "ไม่สร้าง dependency" : "Reduce dependency"}</h2><p>{th ? "เป้าหมายคือให้ทีมถือระบบต่อได้ ไม่ใช่ต้องเรียกที่ปรึกษาทุกครั้ง" : "The goal is for the team to hold the system without calling an advisor for every decision."}</p></div>
-	</div></section>
-
-	<section class="offers section"><div class="container">
-		<header><p class="eyebrow">Engagement formats</p><h2>{th ? "เลือกความลึกตามสิ่งที่ทีมต้องทำให้ได้" : "Choose the depth by what the team must become able to do."}</h2></header>
-		<div class="offer-list">{offers.map((offer) => <article>
-			<div class="offer-number">{offer.number}</div>
-			<div><h3>{offer.name}</h3><p>{offer.body}</p><ul>{offer.outputs.map((output) => <li>{output}</li>)}</ul></div>
-			<aside><span>{offer.duration}</span><strong>{offer.price}</strong></aside>
-		</article>)}</div>
-		<p class="commercial-note">{th ? "ราคาเป็นค่าบริการก่อน VAT และไม่รวมการเดินทาง สถานที่ ซอฟต์แวร์ หรือการผลิตสื่อเฉพาะทาง หน้าภาษาไทยแสดงราคาเป็น THB ส่วนงานข้ามประเทศจะเสนอราคาแยกตามขอบเขตงาน" : "Prices are professional fees in USD before applicable tax and exclude travel, venue, software, and specialist material production. Thai-language engagements are quoted separately in local currency according to scope."}</p>
-	</div></section>
-
-	<section class="boundary section"><div class="container boundary-grid"><div><p class="eyebrow">Boundary</p><h2>{th ? "ไม่ใช่ training catalogue" : "Not a training catalogue"}</h2></div><div><p>{th ? "SE Ocean ไม่ขาย motivational workshop, generic team building หรือ recorded course ราคาต่ำ งานเรียนรู้ต้องเชื่อมกับการตัดสินใจ ระบบการทำงาน หรือ capability ที่องค์กรต้องสร้างจริง" : "SE Ocean does not sell motivational workshops, generic team building, or low-cost recorded courses. Learning work must connect to a real decision, operating system, or capability the organization needs to build."}</p><p>{th ? "Public cohort หรือ masterclass อาจเปิดภายหลังเมื่อ framework และ case evidence พร้อม แต่ไม่ใช่ offer หลักในระยะนี้" : "A public cohort or masterclass may follow when the framework and case evidence are ready, but it is not a primary offer at this stage."}</p></div></div></section>
-
-	<section class="learning-cta section"><div class="container"><h2>{th ? "ทีมของคุณต้องเข้าใจเรื่องใด และต้องทำอะไรได้หลังจบ" : "What must your team understand, and what must it be able to do afterwards?"}</h2><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=learning-capability-building`}>{th ? "เล่าบริบท" : "Share your context"} →</a></div></section>
-</Base>
-
-<style>
-	.learning-hero{padding-block:5rem;border-bottom:1px solid var(--line)}
-	.learning-hero h1{max-width:54rem;font-size:3.25rem;line-height:1.08}
-	.learning-hero>div>p:not(.eyebrow){max-width:44rem;margin:1.5rem 0 2rem;color:var(--ink-2);font-size:1.05rem}
-.principle-band{border-bottom:1px solid var(--line)}
-.principle-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.principle-grid>div{min-height:13rem;padding:2rem;border-left:1px solid var(--line)}
-.principle-grid>div:last-child{border-right:1px solid var(--line)}
-.principle-grid span,.offer-number{color:var(--accent-amber);font-family:var(--font-mono);font-size:.7rem}
-.principle-grid h2{margin-top:1rem;font-size:1.3rem}.principle-grid p{margin-top:.65rem;color:var(--ink-2);font-size:.88rem}
-	.offers header{display:grid;grid-template-columns:.55fr 1.45fr;gap:3rem;margin-bottom:3rem}.offers header h2{max-width:48rem;font-size:2.4rem;line-height:1.15}
-.offer-list{border-top:1px solid var(--ink-2)}
-.offer-list article{display:grid;grid-template-columns:3rem 1fr 13rem;gap:2rem;padding:1.7rem 0;border-bottom:1px solid var(--line)}
-.offer-list h3{font-size:1.55rem}.offer-list p{max-width:47rem;margin-top:.6rem;color:var(--ink-2)}
-.offer-list ul{display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:1rem 0 0;padding:0;list-style:none;color:var(--ink-3);font-size:.78rem}
-.offer-list li::before{content:"/";margin-right:.4rem;color:var(--accent-amber)}
-.offer-list aside{display:grid;align-content:start;gap:.5rem}.offer-list aside span{color:var(--ink-3);font-size:.75rem}.offer-list aside strong{color:var(--accent-indigo);font-size:.85rem;font-weight:500}
-.commercial-note{max-width:56rem;margin-top:1.5rem;color:var(--ink-3);font-size:.76rem}
-	.boundary{background:var(--paper-2)}.boundary-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem}.boundary h2{font-size:2.5rem}.boundary-grid>div:last-child{display:grid;gap:1rem;color:var(--ink-2);font-size:1.03rem}
-	.learning-cta{border-top:1px solid var(--line)}.learning-cta h2{max-width:50rem;margin-bottom:2rem;font-size:2.65rem;line-height:1.12}
-	@media(max-width:900px){.principle-grid,.offers header,.boundary-grid{grid-template-columns:1fr}.principle-grid>div{min-height:auto;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}.offer-list article{grid-template-columns:2rem 1fr}.offer-list aside{grid-column:2}.learning-hero h1{font-size:2.75rem}}
-</style>
+<Base hideContext lang={lang} title={th?__cms("title_062fae77"):__cms("title_a764c875")} description={th?__cms("description_6bd558c8"):__cms("description_711bfc47")}><div class="company-experience brand-v2"><header class="experience-page-head"><div class="experience-wrap page-head-grid"><div><p class="section-label">{__cms("p_9c952a4e")}</p><h1>{th?__cms("copy_d4318364"):__cms("copy_6c804463")}</h1></div><div><p class="hero-lede">{th?__cms("copy_8d12da5d"):__cms("copy_fa27f0ff")}</p><a class="experience-button" href={__cms.format("link_d4f6bee4",[p])}>{th?__cms("copy_f617ddb2"):__cms("copy_ecfd1376")} ↗</a></div></div></header><section class="experience-section"><div class="experience-wrap"><div class="section-intro"><h2>{th?__cms("copy_200f4cb3"):__cms("copy_620903af")}</h2><p>{th?__cms("copy_33e79f83"):__cms("copy_15f7039e")}</p></div><div class="learning-topics">{c.trainingTopics.map(([title,audience,body])=><article><h3>{title}</h3><p class="audience">{audience}</p><p>{body}</p></article>)}</div></div></section><section class="experience-section quiet-section"><div class="experience-wrap"><h2>{th?__cms("copy_48e28eb5"):__cms("copy_5ba96e9e")}</h2><div class="learning-process">{c.trainingSteps.map(([title,body])=><article><h3>{title}</h3><p>{body}</p></article>)}</div><p>{th?__cms("copy_0ef47b78"):__cms("copy_816d6638")}</p></div></section><section class="experience-section"><div class="experience-wrap"><div class="section-intro"><h2>{th?__cms("copy_0f6761a4"):__cms("copy_1fc91de4")}</h2><p>{th?__cms("copy_19938d14"):__cms("copy_b97fe2e6")}</p></div><ResourceCapture lang={lang}/><a class="experience-link" href={__cms.format("link_b98e0825",[p])}>{th?__cms("copy_14d6ec2c"):__cms("copy_dab99c90")} ↗</a></div></section><CompanyFAQ lang={lang} context="learning"/><CompanyCTA lang={lang}/></div><CompanyEvidence lang={lang} compact/></Base>

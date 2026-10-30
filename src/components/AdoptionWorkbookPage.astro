@@ -1,47 +1,51 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-AdoptionWorkbookPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const t = th ? {
-	title: "ตัวอย่างแบบทำงานสำหรับการนำเทคโนโลยีไปใช้",
-	lede: "ใช้กับเครื่องมือหนึ่งอย่างและงานจริงหนึ่งเรื่อง เพื่อทำให้สิ่งที่จะเปลี่ยน บทบาทของมนุษย์ และการทดลอง 30 วันชัดขึ้น",
-	privacy: "ข้อมูลทั้งหมดอยู่ในเบราว์เซอร์ หน้านี้ไม่ส่งหรือบันทึกคำตอบไปยัง SE Ocean",
-	print: "พิมพ์ / บันทึก PDF",
-	reset: "ล้างแบบฟอร์ม",
+	title: __cms("page_ab83c994"),
+	lede: __cms("page_d2e1c062"),
+	privacy: __cms("page_4d38a612"),
+	print: __cms("page_d51055a3"),
+	reset: __cms("page_17ade96c"),
 	sections: [
-		["01", "สรุปการเปลี่ยนแปลง", "เครื่องมือกำลังเข้ามาช่วยงานอะไร และเหตุใดจึงสำคัญตอนนี้", ["เครื่องมือหรือเทคโนโลยี", "งานหรือขั้นตอนที่จะเปลี่ยน", "ผลที่ต้องการให้ดีขึ้น", "สิ่งที่ไม่ควรเสียไประหว่างเปลี่ยน"]],
-		["02", "แผนที่ผลกระทบต่อบทบาท", "แยกสิ่งที่บทบาทเดิมจะหยุด เริ่ม และยังต้องรับผิดชอบ", ["บทบาทที่ได้รับผล", "งานที่อาจหยุดทำ", "งานหรือดุลยพินิจที่ต้องเพิ่ม", "ความรับผิดชอบที่ยังเป็นของมนุษย์"]],
-		["03", "ขอบเขตการใช้และไม่ใช้", "ทำให้การใช้และไม่ใช้มีเหตุผลที่ตรวจสอบได้", ["ใช้เมื่อ", "ไม่ใช้เมื่อ", "ต้องมีคนตรวจเมื่อ", "เงื่อนไขที่ต้องหยุดและยกระดับปัญหา"]],
-		["04", "การทดลอง 30 วัน", "ทดลองให้เล็กพอที่จะเห็นพฤติกรรมจริงก่อนบังคับใช้หรือขยายผล", ["สมมติฐานที่กำลังทดสอบ", "ผู้รับผิดชอบการทดลอง", "สัญญาณคุณภาพและความไว้วางใจ", "วันที่และเงื่อนไขทบทวน"]],
+		["01", __cms("page_78ceee0c"), __cms("page_a577b8ab"), [__cms("page_d7d13148"), __cms("page_60ca4d3d"), __cms("page_c9d7815d"), __cms("page_25e284d7")]],
+		["02", __cms("page_be6a2353"), __cms("page_2455498e"), [__cms("page_cde57c80"), __cms("page_cf6970d2"), __cms("page_41988e42"), __cms("page_5645ce0f")]],
+		["03", __cms("page_8dccd601"), __cms("page_7cfc0a96"), [__cms("page_1f66fc43"), __cms("page_6f5f41be"), __cms("page_a1bfd55a"), __cms("page_48abe9ed")]],
+		["04", __cms("page_e3cf591a"), __cms("page_42808de4"), [__cms("page_407ab987"), __cms("page_04f93b79"), __cms("page_63c814c2"), __cms("page_eb885e7b")]],
 	],
-	boundary: "นี่เป็นตัวอย่างแบบทำงาน ไม่ใช่การวินิจฉัยและไม่ยืนยันว่าเครื่องมือนี้เหมาะกับองค์กรของคุณ ชุดเครื่องมือฉบับเต็มเพิ่มตารางความรับผิดชอบ บันทึกการตัดสินใจ รายการตรวจทบทวน ตัวอย่างสมมติ และคู่มือการจัดการเวอร์ชัน",
-	cta: "ดูขอบเขตของชุดเครื่องมือฉบับเต็ม",
+	boundary: __cms("page_1f13c477"),
+	cta: __cms("page_09e825ce"),
 } : {
-	title: "Technology Adoption Working Preview",
-	lede: "Use one tool and one real workflow to clarify what should change, what remains human, and what a responsible 30-day experiment needs to test.",
-	privacy: "Everything stays in your browser. This page does not send or save your answers to SE Ocean.",
-	print: "Print / save PDF",
-	reset: "Reset workbook",
+	title: __cms("page_654f741b"),
+	lede: __cms("page_a10e188c"),
+	privacy: __cms("page_7aab6765"),
+	print: __cms("page_aae8d3dc"),
+	reset: __cms("page_361e859b"),
 	sections: [
-		["01", "Change brief", "Name the work the tool is entering and why the change matters now.", ["Tool or technology", "Workflow being changed", "Outcome that should improve", "What must not be lost in the change"]],
-		["02", "Role impact map", "Separate what a role may stop, begin, and remain accountable for.", ["Role affected", "Work that may stop", "Work or judgment that must grow", "Responsibility that remains human"]],
-		["03", "Use / non-use boundary", "Make use and non-use conditions explicit and reviewable.", ["Use when", "Do not use when", "Human review is required when", "Stop and escalate when"]],
-		["04", "30-day experiment", "Keep the experiment small enough to observe real behavior before mandate or scale.", ["Hypothesis being tested", "Experiment owner", "Quality and trust signals", "Review date and decision condition"]],
+		["01", __cms("page_ae95c470"), __cms("page_ece8bfa0"), [__cms("page_1e822c2c"), __cms("page_de7322d5"), __cms("page_89495e01"), __cms("page_531323cf")]],
+		["02", __cms("page_1f100d58"), __cms("page_47cf2c79"), [__cms("page_8a8c5d5c"), __cms("page_65ec4e73"), __cms("page_36a54130"), __cms("page_07d1a41b")]],
+		["03", __cms("page_87718b1e"), __cms("page_5bd8d3f4"), [__cms("page_1dae4551"), __cms("page_11cbc2de"), __cms("page_3c8c0fa7"), __cms("page_ac6a03c5")]],
+		["04", __cms("page_c6eb4895"), __cms("page_4d7c23eb"), [__cms("page_5d44c213"), __cms("page_ca456193"), __cms("page_7379659e"), __cms("page_1330983d")]],
 	],
-	boundary: "This is a working preview, not a diagnosis or a claim that the tool fits your organization. The Full Kit adds the responsibility matrix, decision log, review checklist, worked example, and versioning guide.",
-	cta: "See the Full Kit boundary",
+	boundary: __cms("page_c23204a2"),
+	cta: __cms("page_34ba39d3"),
 };
 ---
 <Base lang={lang} title={t.title} description={t.lede} robots="noindex,follow">
-	<section class="workbook-hero section"><div class="container workbook-hero__grid"><div><p class="eyebrow">{th ? "การนำเทคโนโลยีไปใช้โดยไม่มองข้ามมนุษย์" : "Human-centered technology adoption"}</p><h1>{t.title}</h1><p>{t.lede}</p></div><aside><span>{th ? "คำตอบเป็นส่วนตัว" : "Private by default"}</span><p>{t.privacy}</p></aside></div></section>
+	<section class="workbook-hero section"><div class="container workbook-hero__grid"><div><p class="eyebrow">{th ? __cms("copy_862dd74e") : __cms("copy_1f47c3b4")}</p><PageHeadline>{t.title}</PageHeadline><p>{t.lede}</p></div><aside><span>{th ? __cms("copy_8f27afe0") : __cms("copy_f52e0676")}</span><p>{t.privacy}</p></aside></div></section>
 	<form class="workbook" data-workbook>
-		<div class="container workbook-actions"><p>{th ? "ตัวอย่างแบบทำงาน · 4 ส่วน" : "Working preview · 4 worksheets"}</p><div><button type="button" class="btn btn-secondary" data-print>{t.print}</button><button type="reset" class="text-button">{t.reset}</button></div></div>
+		<div class="container workbook-actions"><p>{th ? __cms("copy_e285fbde") : __cms("copy_33bb4c24")}</p><div><button type="button" class="btn btn-secondary" data-print>{t.print}</button><button type="reset" class="text-button">{t.reset}</button></div></div>
 		{t.sections.map(([number, title, description, prompts]) => (
 			<section class="worksheet section"><div class="container worksheet__grid"><header><span>{number}</span><h2>{title}</h2><p>{description}</p></header><div class="worksheet__fields">{(prompts as string[]).map((prompt, index) => <label><span>{String(index + 1).padStart(2, "0")}</span><strong>{prompt}</strong><textarea rows="4" autocomplete="off"></textarea></label>)}</div></div></section>
 		))}
-		<section class="workbook-boundary section"><div class="container workbook-boundary__grid"><p>{t.boundary}</p><a href={`${prefix}/technology-adoption/kit`}>{t.cta} →</a></div></section>
+		<section class="workbook-boundary section"><div class="container workbook-boundary__grid"><p>{t.boundary}</p><a href={__cms.format("link_8d4e457a",[prefix])}>{t.cta} →</a></div></section>
 	</form>
 	<script is:inline>
 		(() => {

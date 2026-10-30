@@ -1,13 +1,42 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyServices");
+
 import Base from '../layouts/Base.astro';
-import {entryOffers,capabilities,type Language} from '../data/company-positioning';
+import ServiceCommissionDetails from './ServiceCommissionDetails.astro';
+import CompanyServiceDesign from './CompanyServiceDesign.astro';
+import CompanyWorkFormats from './CompanyWorkFormats.astro';
+import CompanyEvidence from './CompanyEvidence.astro';
+import CapabilityDiagram from './CapabilityDiagram.astro';
+import {companyDescription,type Language} from '../data/company-positioning';
+import {cmsData, type WebsiteLibrary} from '../lib/website-content';
+const depth=cmsData<WebsiteLibrary['company-depth']['default']>('company-depth','default');
+import CompanyReasons from './CompanyReasons.astro';
+import CompanyFAQ from './CompanyFAQ.astro';
 import CompanyCTA from './CompanyCTA.astro';
-import '../styles/company.css';
 interface Props {lang?:Language}
-const {lang='en'}=Astro.props;const th=lang==='th',p=th?'/th':'';
+const {lang='en'}=Astro.props;const th=lang==='th',p=th?'':'/en',c=depth[lang];
 ---
-<Base hideContext lang={lang} title={th?'ตรวจปัญหา ออกแบบ และสร้างระบบองค์กร — SE Ocean':'Diagnose, redesign and build organisational systems — SE Ocean'} description={th?'สำรวจความสามารถของ SE Ocean ตั้งแต่ตรวจสาเหตุ ออกแบบองค์กร สร้างระบบและ AI ไปจนถึงติดตามผลและแก้สถานการณ์เร่งด่วน':'From examining recurring problems to organisational redesign, internal tools, AI workflows, performance systems and urgent intervention.'}><div class="company">
-<section class="hero"><div class="wrap detail-hero"><span class="kicker">{th?'ความสามารถและบริการ':'Capabilities & services'}</span><h1>{th?'จากปัญหาที่ไม่ชัด สู่ระบบที่ทำงานได้จริง':'From an unclear problem to a system that works in practice.'}</h1><p class="lede">{th?'เริ่มเท่าที่โจทย์ต้องการ ลงลึกเมื่อหลักฐานรองรับ คุณไม่ต้องซื้อทุกขั้น และไม่ต้องรู้ชื่อบริการก่อนคุย':'Begin at the depth the situation needs. Go further when the evidence supports it. You do not need every stage—or a service name before contacting us.'}</p><div class="actions"><a class="btn btn-primary" href={`${p}/start`} data-track-cta="services">{th?'เล่าปัญหาให้ฟัง':'Start with the problem'} →</a></div></div></section>
-<section class="band"><div class="wrap"><div class="intro"><span class="kicker">{th?'เลือกจุดเริ่มต้น':'Choose a starting point'}</span><h2>{th?'ตรวจปัญหาเป็นหลัก แต่ไม่บังคับให้ทุกงานเริ่มเหมือนกัน':'Diagnosis is the default, not a compulsory purchase.'}</h2></div><div class="proof-list">{entryOffers.map(o=><article><span class="kicker">{o[lang].label}</span><h3>{o.name}</h3><p>{o[lang].summary}</p><a class="link" href={`${p}/services/${o.slug}`}>{th?'ขอบเขตและสิ่งที่ได้รับ':'Scope and deliverables'} →</a></article>)}</div></div></section>
-<section class="band"><div class="wrap split"><div><span class="kicker">{th?'ความสามารถทั้งระบบ':'The full capability system'}</span><h2>{th?'เลือกสิ่งที่ต้องเปลี่ยน แล้วทำให้เกิดขึ้นจริง':'Choose what needs changing. Make the change usable.'}</h2><p class="lede">{th?'ความสามารถเหล่านี้ทำงานเชื่อมกันได้ แต่ขอบเขต ความรับผิดชอบ และจุดหยุดต้องตกลงแยกตามงาน':'These capabilities can work together. Each engagement still needs an explicit scope, responsibility and stopping point.'}</p></div><div>{capabilities[lang].map(([title,desc,pillar,body],i)=><details open={i===0}><summary>{title} — {desc}</summary><p>{body}</p><p class="quiet">{pillar}</p></details>)}</div></div></section>
-<section class="band"><div class="wrap split"><div><span class="kicker">{th?'รูปแบบงานเฉพาะที่มีอยู่':'Existing focused formats'}</span><h2>{th?'มีโจทย์เฉพาะอยู่แล้ว ก็เริ่มให้ตรงได้':'Already have a narrower question?'}</h2></div><div><p>{th?'รูปแบบเดิมยังมีขอบเขตและเงื่อนไขของตัวเอง ไม่ใช่ชื่ออื่นของบริการใหม่ หากไม่แน่ใจว่าแบบไหนตรงกับโจทย์ เล่าสถานการณ์ให้ปาริศอ่านได้':'These established formats retain their own scope and terms; they are not alternate names for the new offers. If the distinction is unclear, share the situation with Parit.'}</p><div class="actions"><a class="link" href={`${p}/services/decision-bottleneck-review`}>{th?'ทบทวนคอขวดการตัดสินใจ':'Decision Bottleneck Review'} →</a><a class="link" href={`${p}/problem-first-review`}>{th?'ทบทวนปัญหาหนึ่งเรื่อง':'Problem First Review'} →</a><a class="link" href={`${p}/technology-adoption`}>{th?'นำเทคโนโลยีมาใช้กับงานจริง':'Technology adoption'} →</a></div></div></div></section><CompanyCTA lang={lang}/></div></Base>
+<Base hideContext lang={lang} title={th?__cms("title_52b7d560"):__cms("title_8f4b05e6")} description={companyDescription[lang].summary}><div class="company-experience brand-v2"><header class="experience-page-head"><div class="experience-wrap page-head-grid"><div><p class="section-label">{__cms("p_1bbc41ed")}</p><h1>{th?__cms("copy_bcb4c72b"):__cms("copy_9a392fc0")}</h1></div><div><p class="hero-lede">{th?__cms("copy_da76bc24"):__cms("copy_0ad317ac")}</p><a class="experience-button" href={__cms.format("link_b583d604",[p])}>{th?__cms("copy_f467fc82"):__cms("copy_487155ed")} ↗</a></div></div></header><CompanyWorkFormats lang={lang}/><CompanyServiceDesign lang={lang}/><nav class="capability-jumps experience-wrap" aria-label={th?__cms("aria_label_e0c0de47"):__cms("aria_label_d07fcd49")}>{c.services.map(({id,title},i)=><a href={__cms.format("link_5be320aa",[id])}><span class="jump-index">0{i+1}</span><span class="jump-label">{title}</span><span class="jump-arrow" aria-hidden="true">↓</span></a>)}</nav><section class="capability-stories" id="project-scopes"><div class="experience-wrap">{c.services.map((s,i)=><article class="service-chapter" id={s.id}><header><span class="chapter-number">0{i+1}</span><h2>{s.title}</h2><p class="service-lead">{s.lead}</p><CapabilityDiagram id={s.id} lang={lang}/></header><div class="service-detail"><p>{s.situation}</p><h3>{th?__cms("copy_6b567053"):__cms("copy_1b6ee16e")}</h3><ul>{s.work.map(item=><li>{item}</li>)}</ul><div class="service-example"><span>{th?__cms("copy_6e46fff4"):__cms("copy_1d06a7b2")}</span><p>{s.example}</p><div class="artifact-flow">{s.artifact.map((item,j)=><span>{item}{j<2&&<b aria-hidden="true">→</b>}</span>)}</div></div><h3>{th?__cms("copy_f2e7a926"):__cms("copy_f16a3142")}</h3><ul class="service-change">{s.change.map(item=><li>{item}</li>)}</ul><ServiceCommissionDetails lang={lang} id={s.id}/><a class="experience-button" href={__cms.format("link_d51d9889",[p,s.id])} data-track-cta={`service-${s.id}`}>{th?__cms("copy_514e5fc0"):__cms("copy_575438d8")} ↗</a></div></article>)}</div></section><CompanyEvidence lang={lang} compact/><CompanyReasons lang={lang}/><CompanyFAQ lang={lang} context="services"/><CompanyCTA lang={lang}/></div>
+<script is:inline>
+(() => {
+  // Preserve the selected service/advisory section across language changes.
+  const preserveSection = () => {
+    const hash = location.hash;
+    if (hash && !document.getElementById(hash.slice(1))) return;
+    document.querySelectorAll('.lang-switch, .footer-bottom > a').forEach(link => {
+      const destination = new URL(link.href, location.href);
+      if (destination.origin !== location.origin || !/^\/(?:en\/)?services$/.test(destination.pathname)) return;
+      destination.hash = hash;
+      link.href = destination.href;
+    });
+  };
+  preserveSection();
+  document.addEventListener('DOMContentLoaded', preserveSection, { once: true });
+  window.addEventListener('hashchange', preserveSection);
+})();
+</script>
+
+</Base>
+
+<style is:global>body.body-shell .company-experience .artifact-flow>span{display:grid;grid-template-columns:minmax(0,1fr) 1.5em;min-width:0} .company-experience .artifact-flow b{display:inline-flex;align-self:center;align-items:center;justify-content:center;width:1em;height:1em;line-height:1;flex:none}.company-experience .capability-diagram ol{padding-inline:0;list-style:none}</style>

@@ -1,112 +1,101 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-hybrid-coaching");
+
 import Base from "../../layouts/Base.astro";
 import { absoluteUrl, SITE_NAME } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Life-Business Hybrid Coaching",
+	serviceType: __cms("page_652df3d7"),
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
-	url: absoluteUrl("/en/hybrid-coaching"),
-	inLanguage: "en",
+	url: absoluteUrl("/hybrid-coaching"),
+	inLanguage: "th",
 	description:
-		"Advisory engagements that hold life and business together — for founders, leaders, and operators at junctions where the two refuse to separate.",
+		__cms("page_0c3a3945"),
+	offers: {
+		"@type": "Offer",
+		name: __cms("page_dad6f009"),
+		priceCurrency: "THB",
+		availability: "https://schema.org/InStock",
+	},
 };
 
 const examples = [
 	{
-		context: "A founder deciding whether to sell the business",
-		subtext: "while the family structure is also shifting — the two are inseparable in practice.",
+		context: __cms("page_eb1206a2"),
+		subtext: __cms("page_f9d6c9ae"),
 	},
 	{
-		context: "A Head of Operations running on empty, team leaving",
-		subtext: "unclear whether the problem is the system, the people, or that they've already run dry.",
+		context: __cms("page_244a51f5"),
+		subtext: __cms("page_a7eaf147"),
 	},
 	{
-		context: "A founder renegotiating a major partnership",
-		subtext: "while a personal transition is happening simultaneously — both require clarity at the same time.",
+		context: __cms("page_321570f3"),
+		subtext: __cms("page_3db226fc"),
 	},
 	{
-		context: "A senior leader facing a big business decision",
-		subtext: "while a quiet inner question asks: 'is this actually what I want to be doing?'",
+		context: __cms("page_da44e284"),
+		subtext: __cms("page_6806942a"),
 	},
 ];
 ---
 
 <Base
-	lang="en"
-	title="Life-Business Hybrid Coaching — SE Ocean"
-	description="Advisory engagements that hold life and business together — for founders, leaders, and operators at junctions where the two refuse to separate. Begins with a 60-min intake."
+	lang="th"
+	title={__cms("title_07be7d1b")}
+	description={__cms("description_14ce45f1")}
 	structuredData={structuredData}
 >
+	<!-- ─── HERO ──────────────────────────────────────────── -->
 	<section class="hc-hero section">
 		<div class="container">
 			<div class="hero-anatomy">
 				<div class="hero-badge-row">
 					<p class="eyebrow eyebrow-indigo">
-						<span class="eyebrow-sq" aria-hidden="true"></span>
-						Life-Business Hybrid Coaching
-					</p>
-					<div class="phase-badges" aria-label="Reading">
-						<span class="phase-badge phase-reading">Reading</span>
+						<span class="eyebrow-sq" aria-hidden="true"></span>{__cms("p_25db571a")}</p>
+					<div class="phase-badges" aria-label={__cms("aria_label_463816d0")}>
+						<span class="phase-badge phase-reading">{__cms("aria_label_463816d0")}</span>
 					</div>
 				</div>
-				<h1 class="hero-h1">
-					When life and work<br />
-					<em>refuse to separate</em>
+				<h1 class="hero-h1">{__cms("h1_e4ac55b9")}<br />
+					<em>{__cms("em_7e9f3116")}</em>
 				</h1>
-				<p class="hero-lede">
-					This form of advisory is for people at a junction where the personal
-					and the professional are genuinely intertwined — and both sides need
-					clarity at the same time.
-				</p>
+				<p class="hero-lede">{__cms("p_23ef96d2")}</p>
 				<div class="hero-cta-cluster">
-					<a href="/en/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-						Book Intake Session →
-					</a>
-					<a href="/en/reading" class="btn btn-secondary">Soul Pattern Reading first</a>
+					<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_0359fcab")}</a>
+					<p class="hero-cta-meta">{__cms("p_7c8df432")}</p>
+					<a href={__cms("href_1d4aec9e")} class="btn btn-secondary">{__cms("a_b9ee8858")}</a>
 				</div>
 				<p class="hero-foot">
-					<span class="hero-foot-mark">—</span>
-					Parit Ritchai holds every session personally
-				</p>
+					<span class="hero-foot-mark">—</span>{__cms("p_48a1f660")}</p>
 			</div>
 		</div>
 	</section>
 
+	<!-- ─── WHY IT EXISTS ────────────────────────────────── -->
 	<section class="hc-why section">
 		<div class="container hc-why-grid">
 			<div class="hc-why-meta">
-				<p class="eyebrow">Why this exists</p>
-				<h2 class="section-serif">Most advisors separate these two things</h2>
+				<p class="eyebrow">{__cms("p_91407c5f")}</p>
+				<h2 class="section-serif">{__cms("h2_aa30c81c")}</h2>
 			</div>
 			<div class="hc-why-body">
-				<p>
-					Business consultants look at numbers and systems. Therapists look at the person
-					and their feelings. But a founder deciding whether to sell their company —
-					while the family is restructuring — cannot neatly split those two realities apart.
-				</p>
-				<p>
-					Parit's work is to <strong>see both dimensions at once</strong> — read
-					the person's pattern, read the system's structure, and see how the two
-					affect each other. Then organise the clarity into something you can
-					actually decide on and act from.
-				</p>
-				<p>
-					This is not therapy. This is not motivational coaching. It is diagnostic
-					and structural advisory work that takes seriously the fact that a person
-					carries both a life and a business — and both are accountable at the same time.
-				</p>
+				<p>{__cms("p_b804e854")}</p>
+				<p>{__cms("p_397fcedf")}<strong>{__cms("strong_41d104ea")}</strong>{__cms("p_2a0fc2ee")}</p>
+				<p>{__cms("p_98442195")}</p>
 			</div>
 		</div>
 	</section>
 
+	<!-- ─── EXAMPLES ─────────────────────────────────────── -->
 	<section class="hc-examples section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Example situations</p>
-				<h2 class="section-serif">Cases that look like this (no real names)</h2>
-				<p>These are not purely personal or purely business — they are junctions where both converge.</p>
+				<p class="eyebrow">{__cms("p_f2b0f2b5")}</p>
+				<h2 class="section-serif">{__cms("h2_3156a2fc")}</h2>
+				<p>{__cms("p_e8167496")}</p>
 			</div>
 			<ul class="hc-examples-grid">
 				{examples.map((ex) => (
@@ -119,100 +108,75 @@ const examples = [
 		</div>
 	</section>
 
+	<!-- ─── HOW IT WORKS ─────────────────────────────────── -->
 	<section class="hc-flow section">
 		<div class="container hc-flow-grid">
 			<div class="hc-flow-meta">
-				<p class="eyebrow">How it works</p>
-				<h2 class="section-serif">Start with an Intake</h2>
-				<p>
-					There is no fixed engagement format — scope and depth are designed together
-					after the intake, once the actual situation is visible.
-				</p>
+				<p class="eyebrow">{__cms("p_6f0f0bee")}</p>
+				<h2 class="section-serif">{__cms("h2_b855519b")}</h2>
+				<p>{__cms("p_d2b76354")}</p>
 			</div>
 			<ol class="hc-flow-steps">
 				<li class="hc-flow-step">
 					<span class="hc-step-num">01</span>
 					<div>
-						<h3>90-minute Intake Session</h3>
-						<p>
-							Read the actual situation — both the life and the business dimensions —
-							to understand what is actually happening and where the two intersect.
-						</p>
+						<h3>{__cms("h3_3ae19ad4")}</h3>
+						<p>{__cms("p_62711fdd")}</p>
 					</div>
 				</li>
 				<li class="hc-flow-step">
 					<span class="hc-step-num">02</span>
 					<div>
-						<h3>Design the engagement together</h3>
-						<p>
-							After the intake, we see together what scope fits — a single session
-							may be sufficient, or a continuing engagement may be needed.
-							Pricing is proposed after the intake based on the actual scope.
-						</p>
+						<h3>{__cms("h3_c54be1d4")}</h3>
+						<p>{__cms("p_b7306443")}</p>
 					</div>
 				</li>
 				<li class="hc-flow-step">
 					<span class="hc-step-num">03</span>
 					<div>
-						<h3>Work until there is direction to act on</h3>
-						<p>
-							Not just listening — designing. Direction, sequencing, and sometimes
-							real structure, depending on what the engagement calls for.
-						</p>
+						<h3>{__cms("h3_e6ab6486")}</h3>
+						<p>{__cms("p_a00c1b97")}</p>
 					</div>
 				</li>
 			</ol>
 		</div>
 	</section>
 
+	<!-- ─── PRICING + BOOKING ────────────────────────────── -->
 	<section class="hc-pricing section">
 		<div class="container">
 			<div class="hc-pricing-card">
 				<div class="hc-pricing-info">
-					<p class="eyebrow eyebrow-indigo">Start here</p>
-					<h2 class="section-serif">Intake Session</h2>
-					<p class="hc-price-tag">USD 150 · 90 minutes</p>
-					<p>
-						The first session reads the actual situation. Payment is by Thai bank
-						transfer to the company account before the session; slip upload confirms
-						the booking.
-					</p>
+					<p class="eyebrow eyebrow-indigo">{__cms("p_a608b0c9")}</p>
+					<h2 class="section-serif">{__cms("h2_9280d063")}</h2>
+					<p class="hc-price-tag">{__cms("p_ffd832af")}</p>
+					<p>{__cms("p_ba0635db")}</p>
 					<ul class="hc-pricing-includes">
-						<li>Read the situation across both life and business dimensions</li>
-						<li>Identify how the two are affecting each other</li>
-						<li>Initial direction and recommendation for next steps</li>
-						<li>If a continuing engagement is needed — scope + pricing proposed after</li>
+						<li>{__cms("li_1e179999")}</li>
+						<li>{__cms("li_86434e9e")}</li>
+						<li>{__cms("li_5265ce1f")}</li>
+						<li>{__cms("li_9bbedf5d")}</li>
 					</ul>
-					<a href="/en/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-						Book Intake Session USD 150 →
-					</a>
+					<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_0359fcab")}</a>
+					<p class="hero-cta-meta">{__cms("p_b9339259")}</p>
 				</div>
 				<aside class="hc-pricing-note">
-					<p class="hc-note-kicker">Note</p>
-					<p>
-						Hybrid Coaching has no fixed package format — because each person's
-						situation requires different scope. The intake is where we design
-						the engagement together.
-					</p>
+					<p class="hc-note-kicker">{__cms("p_2a2c4f19")}</p>
+					<p>{__cms("p_ed7b350c")}</p>
 					<hr class="hc-note-rule" />
-					<p class="hc-note-also">
-						Not sure if you need this level of engagement?
-						<a href="/en/reading" class="link-arrow-inline">Soul Pattern Reading USD 30</a>
-						is a lighter starting point.
-					</p>
+					<p class="hc-note-also">{__cms("p_65245ad3")}<a href={__cms("href_1d4aec9e")} class="link-arrow-inline">{__cms("a_b13e379b")}</a>{__cms("p_525eb130")}</p>
 				</aside>
 			</div>
 		</div>
 	</section>
 
+	<!-- ─── CTA ──────────────────────────────────────────── -->
 	<section class="hc-cta section">
 		<div class="container">
 			<div class="hc-cta-inner">
-				<h2 class="section-serif">Ready to see both dimensions more clearly?</h2>
-				<p>Book an Intake Session — we read the situation together first, then decide what's next.</p>
-				<a href="/en/booking?service=hybrid-intake" class="btn btn-primary btn-lg">
-					Book Intake Session USD 150 →
-				</a>
+				<h2 class="section-serif">{__cms("h2_a505e456")}</h2>
+				<p>{__cms("p_d231a3da")}</p>
+				<a href={__cms("href_54acc972")} class="btn btn-primary btn-lg">{__cms("a_31295d48")}</a>
 			</div>
 		</div>
 	</section>
@@ -229,104 +193,246 @@ const examples = [
 		padding-top: clamp(3.5rem, 7vw, 6rem);
 		padding-bottom: clamp(3rem, 6vw, 5rem);
 	}
+
 	.eyebrow-indigo {
-		display: inline-flex; align-items: center; gap: 0.6rem;
-		color: var(--accent-indigo); font-family: var(--font-mono);
-		font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		color: var(--accent-indigo);
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
 	}
+
 	.eyebrow-sq {
-		display: inline-block; width: 0.45rem; height: 0.45rem;
-		background: var(--accent-indigo); opacity: 0.8; flex-shrink: 0;
+		display: inline-block;
+		width: 0.45rem;
+		height: 0.45rem;
+		background: var(--accent-indigo);
+		opacity: 0.8;
+		flex-shrink: 0;
 	}
+
+	/* ── Why ──────────────────────────────────────────── */
 	.hc-why { background: var(--paper-2); }
+
 	.hc-why-grid {
-		display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-		gap: clamp(2rem, 5vw, 4rem); align-items: start;
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
 	}
-	.hc-why-meta h2 { margin: 0.75rem 0 0; font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
-	.hc-why-body p { color: var(--ink-2); line-height: 1.75; margin: 0 0 1rem; }
+
+	.hc-why-meta h2 {
+		margin: 0.75rem 0 0;
+		font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+	}
+
+	.hc-why-body p {
+		color: var(--ink-2);
+		line-height: 1.85;
+		margin: 0 0 1rem;
+	}
+
 	.hc-why-body strong { color: var(--ink-1); font-weight: 500; }
+
+	/* ── Examples ─────────────────────────────────────── */
 	.hc-examples { background: var(--paper); }
+
 	.hc-examples-grid {
-		list-style: none; padding: 0; margin: 2rem 0 0;
-		display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem;
+		list-style: none;
+		padding: 0;
+		margin: 2rem 0 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
 	}
+
 	.hc-example-card {
-		background: var(--paper-2); border: 1px solid var(--line);
+		background: var(--paper-2);
+		border: 1px solid var(--line);
 		border-left: 3px solid var(--accent-indigo);
-		border-radius: var(--radius-lg); padding: 1.5rem;
-		display: grid; gap: 0.5rem;
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.5rem;
 		transition: border-color var(--transition-fast), transform var(--transition-fast);
 	}
-	.hc-example-card:hover { border-color: var(--accent-indigo); transform: translateY(-2px); }
-	.hc-example-context { font-weight: 500; font-size: 1rem; color: var(--ink-1); margin: 0; }
-	.hc-example-subtext { font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; margin: 0; }
+
+	.hc-example-card:hover {
+		border-color: var(--accent-indigo);
+		transform: translateY(-2px);
+	}
+
+	.hc-example-context {
+		font-weight: 500;
+		font-size: 1rem;
+		color: var(--ink-1);
+		margin: 0;
+	}
+
+	.hc-example-subtext {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	/* ── Flow ─────────────────────────────────────────── */
 	.hc-flow { background: var(--paper-2); }
+
 	.hc-flow-grid {
-		display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-		gap: clamp(2rem, 5vw, 4rem); align-items: start;
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
 	}
+
 	.hc-flow-meta h2 { margin: 0.75rem 0 0; font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
-	.hc-flow-meta p { color: var(--ink-2); line-height: 1.7; margin: 0.75rem 0 0; }
-	.hc-flow-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+	.hc-flow-meta p { color: var(--ink-2); line-height: 1.8; margin: 0.75rem 0 0; }
+
+	.hc-flow-steps {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0;
+	}
+
 	.hc-flow-step {
-		display: grid; grid-template-columns: auto 1fr;
-		column-gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line);
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 1.5rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--line);
 	}
+
 	.hc-flow-step:first-child { border-top: none; padding-top: 0; }
+
 	.hc-step-num {
-		font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
-		letter-spacing: 0.08em; color: var(--accent-indigo); padding-top: 0.25rem;
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--accent-indigo);
+		padding-top: 0.25rem;
 	}
+
 	.hc-flow-step h3 { font-size: 1.1rem; margin: 0 0 0.5rem; }
-	.hc-flow-step p { color: var(--ink-2); line-height: 1.75; margin: 0; font-size: 0.95rem; }
+	.hc-flow-step p { color: var(--ink-2); line-height: 1.8; margin: 0; font-size: 0.95rem; }
+
+	/* ── Pricing ──────────────────────────────────────── */
 	.hc-pricing { background: var(--paper); }
+
 	.hc-pricing-card {
-		display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-		gap: clamp(2rem, 4vw, 3.5rem); background: var(--paper-2);
-		border: 1px solid var(--line); border-radius: var(--radius-xl);
-		padding: clamp(1.75rem, 4vw, 3rem); max-width: 56rem; margin: 0 auto;
+		display: grid;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+		gap: clamp(2rem, 4vw, 3.5rem);
+		background: var(--paper-2);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-xl);
+		padding: clamp(1.75rem, 4vw, 3rem);
+		max-width: 56rem;
+		margin: 0 auto;
 	}
+
 	.hc-pricing-info { display: grid; gap: 1rem; align-content: start; }
 	.hc-pricing-info h2 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem); }
 	.hc-price-tag {
-		font-family: var(--font-mono); font-size: 1rem;
-		color: var(--accent-indigo); font-weight: 500; margin: 0;
+		font-family: var(--font-mono);
+		font-size: 1rem;
+		color: var(--accent-indigo);
+		font-weight: 500;
+		margin: 0;
 	}
-	.hc-pricing-info > p { color: var(--ink-2); line-height: 1.75; margin: 0; }
-	.hc-pricing-includes { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+	.hc-pricing-info > p { color: var(--ink-2); line-height: 1.8; margin: 0; }
+
+	.hc-pricing-includes {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.5rem;
+	}
+
 	.hc-pricing-includes li {
-		font-size: 0.9rem; color: var(--ink-2); padding-left: 1rem;
-		position: relative; line-height: 1.6;
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		padding-left: 1rem;
+		position: relative;
+		line-height: 1.65;
 	}
+
 	.hc-pricing-includes li::before {
-		content: "→"; position: absolute; left: 0;
-		color: var(--accent-indigo); font-family: var(--font-mono); font-size: 0.8rem;
+		content: "→";
+		position: absolute;
+		left: 0;
+		color: var(--accent-indigo);
+		font-family: var(--font-mono);
+		font-size: 0.8rem;
 	}
+
 	.hc-pricing-note {
-		background: var(--paper); border: 1px solid var(--line);
-		border-radius: var(--radius-lg); padding: 1.5rem;
-		display: grid; gap: 0.85rem; align-content: start;
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.5rem;
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
 	}
+
 	.hc-note-kicker {
-		font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.12em;
-		text-transform: uppercase; color: var(--accent-indigo); margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-indigo);
+		margin: 0;
 	}
-	.hc-pricing-note p { font-size: 0.9rem; color: var(--ink-2); line-height: 1.7; margin: 0; }
-	.hc-note-rule { border: none; height: 1px; background: var(--line); margin: 0; }
+
+	.hc-pricing-note p {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.75;
+		margin: 0;
+	}
+
+	.hc-note-rule {
+		border: none;
+		height: 1px;
+		background: var(--line);
+		margin: 0;
+	}
+
 	.hc-note-also { color: var(--ink-3) !important; font-size: 0.85rem !important; }
+
 	.link-arrow-inline {
 		color: var(--accent-indigo);
 		border-bottom: 1px solid var(--accent-indigo-soft);
 		transition: border-color var(--transition-fast);
 	}
+
 	.link-arrow-inline:hover { border-color: var(--accent-indigo); }
-	.hc-cta { background: var(--paper-2); border-top: 1px solid var(--line); }
-	.hc-cta-inner {
-		max-width: 36rem; margin: 0 auto; text-align: center; display: grid; gap: 1.25rem;
+
+	/* ── CTA ──────────────────────────────────────────── */
+	.hc-cta {
+		background: var(--paper-2);
+		border-top: 1px solid var(--line);
 	}
+
+	.hc-cta-inner {
+		max-width: 36rem;
+		margin: 0 auto;
+		text-align: center;
+		display: grid;
+		gap: 1.25rem;
+	}
+
 	.hc-cta-inner h2 { margin: 0; font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
-	.hc-cta-inner > p { color: var(--ink-2); margin: 0; line-height: 1.7; }
+	.hc-cta-inner > p { color: var(--ink-2); margin: 0; line-height: 1.8; }
+
 	@media (max-width: 880px) {
 		.hc-why-grid, .hc-flow-grid { grid-template-columns: 1fr; }
 		.hc-examples-grid { grid-template-columns: 1fr; }

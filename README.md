@@ -1,205 +1,33 @@
-# SE Ocean
+# SE Ocean public company website
 
-## Site Notes
+Founder-led work with business owners and teams: strategy and business plans, new initiatives, operating design, and websites/tools/systems. Parit Ritchai personally frames and reviews the work. SEO/Search, MarTech, AI and workshops support defined projects rather than forcing every enquiry through diagnosis.
 
-Thai-first rebrand iteration 1 focuses on `/`, `/problem-clarity-sprint`, and
-minimal `/contact` alignment for the first paid entry point.
+Paritsea is the founder’s public identity, thinking and experience source. SE Ocean explains commissioned company work. Prior employer work, freelance experience and exploratory projects must remain separately labelled. See [the 30 October refresh](docs/company-refresh-2026-10-30/README.md) and its evidence matrix.
 
-### Build and deploy
+## Runtime and content
 
-```bash
+- Node.js 24 (`.nvmrc`), Astro server rendering, EmDash 1.3.1, Cloudflare Worker `se-ocean`.
+- Thai URLs are unprefixed; English uses `/en`. Preserve historical redirects and language-switch context.
+- Published EmDash records are the runtime source, including `website_content`, `site_pages`, `site_media`, articles and cases. `seed/website/` holds reviewed import sources, not a code fallback.
+- `/start` uses `CompanyContact.astro`; `StartPage.astro` is an older offer flow, not the main company intake.
+- `traction-os/` is a separate internal application and deployment.
+
+## Development and release
+
+```sh
+npm run dev
+npx emdash seed seed/seed.json --validate
+npm run cms:validate
+npm run typecheck
 npm run build
-npm run deploy
+npm run test:smoke
+node scripts/test-company-measurement.mjs
 ```
 
-The site is configured for Cloudflare via the existing Astro adapter and Wrangler
-config. Do not change deployment plumbing for content/theme iterations.
+Inspect `dist/server/wrangler.json` and Cloudflare authentication before release. Back up remote D1 and affected media metadata before CMS writes. Use a scoped native revision migration; never bulk-reseed production or overwrite pending drafts. Deploy the checked generated config and record the Worker version. Restore matching Worker/content references for rollback.
 
-### EmDash dashboard checks
+## Measurement and privacy
 
-The current EmDash `pages` collection only has `title` and `content`. This
-iteration updates Astro templates directly, so the dashboard may still contain
-older seed content. If the dashboard is used later, update the site tagline and
-any menu labels to match the Thai offer:
+The single consent-gated event path is `src/scripts/company-privacy.ts`. GA4 uses the owner-confirmed company property `431226490`, stream `7618657504`, measurement ID `G-8QT728RB52`. GTM `GTM-MCGF8JP9` exists but is not loaded alongside the direct Google tag. Meta remains disabled. See the refresh measurement/operations document for triggers, safe parameters and verification status.
 
-- Main offer: `Problem Clarity Sprint`
-- Entry point: `Problem Mapping Session · 90 นาที · ฿3,500`
-- Avoid the previous free 30-minute CTA language.
-
----
-
-**SE Ocean** stands for **Structural Examination Ocean**.
-
-SE Ocean is an organisation dedicated to the **structural examination of organisational systems**. Its work focuses on determining whether an organisation’s internal structure is capable of operating **coherently, sustainably, and with clear authority**—without depending on constant managerial intervention, repeated coordination meetings, or leaders absorbing day-to-day operational decisions.
-
-Rather than focusing on individual performance or behavioural improvement, SE Ocean examines whether the **structure itself** enables work to function properly.
-
----
-
-## What SE Ocean Examines
-
-SE Ocean examines the structural conditions that determine whether an organisation can operate with clarity and stability, including:
-
-- Distribution of decision authority
-- Allocation of responsibility
-- Flow of decisions across the organisation
-- Interaction between teams and workflows
-- Relationship between systems, technology, and human roles
-
-When these elements are structurally inconsistent, organisations often become dependent on continuous correction, supervision, and workaround-based management.
-
-SE Ocean exists to identify and correct those structural inconsistencies.
-
----
-
-## Why Structural Examination Matters
-
-Many organisational problems are commonly described as failures of:
-
-- leadership
-- management
-- team performance
-
-In practice, much of the friction inside organisations comes from **structural defects**, not from individuals failing in their roles.
-
-Typical examples include:
-
-- Leaders carrying operational decisions that should be structurally distributed
-- Teams being unclear about who holds authority
-- Cross-team coordination depending on repeated meetings
-- Automation increasing complexity instead of reducing workload
-- Organisational growth exceeding the capacity of the existing structure
-
-In these situations, the problem is often not behaviour. The problem is that the underlying structure has not been clearly designed.
-
-For this reason, **structural examination should come before transformation, automation, or scale**.
-
----
-
-## How SE Ocean Operates
-
-SE Ocean operates under a **Single-Authority Institutional Structure**.
-
-Structural analysis is not distributed across multiple advisory teams, and conclusions are not produced through internal consensus. Structural determinations are issued through a **single accountable source**, preserving clarity of judgement and responsibility.
-
-This model reduces the dilution of accountability that often occurs in distributed consulting structures.
-
----
-
-## How SE Ocean Differs from Traditional Consulting
-
-Traditional consulting typically supports organisations by:
-
-- providing strategic recommendations
-- improving operational processes
-- advising on technology adoption
-
-SE Ocean operates at a different level.
-
-Before restructuring, automation, or expansion can succeed, it must first be determined whether the organisation’s structure can support those changes.
-
-Where structural integrity is absent:
-
-- adding tools
-- introducing automation
-- expanding teams
-
-often increases organisational complexity instead of resolving it.
-
-SE Ocean therefore addresses the **precondition** of sustainable organisational change: a structure that can actually hold.
-
----
-
-## Who Engages SE Ocean
-
-Organisations typically engage SE Ocean when structural weaknesses become visible through growth, complexity, or technological change.
-
-Common situations include:
-
-- Leaders carrying excessive operational decision burdens
-- Unclear boundaries of authority across teams
-- Processes that depend on repeated coordination meetings
-- Automation initiatives that fail to reduce workload
-- Growth that exceeds structural capacity
-
-Structural examination helps determine whether an organisation possesses the internal consistency required for stable and sustainable operation.
-
----
-
-## Core Service Areas
-
-SE Ocean’s work includes the following core areas:
-
-### 1. Systems Diagnosis and Architecture
-- Organisational systems diagnosis
-- Workflow and process architecture
-- Responsibility and authority mapping
-- Decision flow and command structure analysis
-- AI workflow readiness assessment
-- Structural risk and bottleneck analysis
-- Cross-functional interface design
-
-### 2. Organisational Transformation
-- Organisational restructuring design
-- Operating model redesign
-- Role and decision authority realignment
-- Policy and governance redesign
-- Location transition and structural impact planning
-- Team-level workflow architecture
-
-### 3. AI Automation and System Implementation
-- Custom AI automation for validated workflows
-- Internal AI systems development
-- AI-enabled monitoring and tracking systems
-- Productised internal tools under use-rent-buy models
-
-### 4. Performance, Governance, and Decision Systems
-- Executive and operational dashboards
-- KPI and performance system design
-- Responsibility-aware metrics
-- Decision tracking system design
-- AI-linked performance monitoring
-
-### 5. Structural Intervention and Chaos Resolution
-- Structural crisis assessment and recovery planning
-- Decision flow conflict resolution
-- Temporary structural realignment
-- Bottleneck exposure and resolution framing
-
----
-
-## Intellectual Origin
-
-Some of the conceptual foundations informing SE Ocean originate from **Paritsea**.
-
-Paritsea is an independent doctrine concerned with structural coherence and legitimacy. It does not operate as a consultancy or commercial service.
-
-For reference, visit: [paritsea.co](https://paritsea.co)
-
-SE Ocean operates under a separate commercial structure for practical application in organisational and institutional contexts.
-
----
-
-## Positioning Statement
-
-SE Ocean does not begin with advice, motivation, or process optimisation.
-
-It begins with a prior question:
-
-**Can the structure of the organisation support coherent operation at all?**
-
-Only after that question is answered can transformation, automation, governance, and growth be approached with real stability.
-
----
-
-## Website
-
-This repository contains the website source for **seocean.co.th**.
-
----
-
-## License
-
-All rights reserved unless otherwise stated.
-
-For licensing questions related to SE Ocean materials, frameworks, or commercial implementation, please contact the organisation directly.
+Old README positioning and pricing references are retained in `docs/archive/README-before-company-refresh-2026-10-30.md` as historical context, not current commercial authority.

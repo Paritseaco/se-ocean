@@ -1,7 +1,14 @@
+import {articleCatalog} from './article-catalog';
+import {articlePath} from './locale-paths';
+import {getWebsitePageIndex} from './website-page-index';
+import {cmsData,cmsCopy,type WebsiteLibrary} from './website-content';
+const __cms=cmsCopy("lib-search-index");
+import { getRedirectTarget } from './route-registry';
 import { getEmDashCollection } from "emdash";
 import type { CacheHint } from "emdash";
 import { getAllArticles } from "./articles";
 import { byOrder, caseStudyHref, isPublicContent } from "./cms-content";
+import {companyFAQs} from '../data/company-faq';
 import { entryOffers } from "../data/company-positioning";
 import { servicePath, servicePathway } from "../data/service-pathway";
 import { problemLanguagePatterns } from "../data/problem-language";
@@ -88,31 +95,13 @@ type CmsEntry = {
 	};
 };
 
-const typeLabels: Record<SiteLang, Record<SearchContentType, string>> = {
-	en: {
-		page: "Reference page",
-		"problem-pattern": "Full problem detail",
-		"decision-gate": "Decision check",
-		"work-format": "Full service detail",
-		insight: "Full article",
-		"case-study": "Full real case",
-		faq: "Short answer",
-	},
-	th: {
-		page: "หน้าอ้างอิง",
-		"problem-pattern": "หน้าปัญหาฉบับเต็ม",
-		"decision-gate": "สิ่งที่ควรตรวจก่อนตัดสินใจ",
-		"work-format": "รายละเอียดบริการฉบับเต็ม",
-		insight: "บทความฉบับเต็ม",
-		"case-study": "กรณีจริงฉบับเต็ม",
-		faq: "คำตอบสั้น",
-	},
-};
+const typeLabels: Record<SiteLang, Record<SearchContentType, string>> = cmsData<Record<SiteLang, Record<SearchContentType, string>>>("search-index","typeLabels",false);
 
 const normalize = (value: unknown) => String(value ?? "").trim();
 const normalizeKey = (value: unknown) => normalize(value).toLowerCase();
+const richText=(value:unknown):string=>Array.isArray(value)?value.map(richText).join(' '):value&&typeof value==='object'?(typeof (value as {text?:unknown}).text==='string'?String((value as {text:string}).text):Object.values(value).map(richText).join(' ')):'';
 const words = (item: SearchItem) => item.searchText.toLowerCase();
-const prefixFor = (lang: SiteLang) => (lang === "th" ? "/th" : "");
+const prefixFor = (lang: SiteLang) => (lang === "th" ? '' : '/en');
 
 function createItem(
 	lang: SiteLang,
@@ -192,15 +181,17 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 		casesResult,
 		faqsResult,
 		articleResult,
+ standaloneResult,
 	] = await Promise.all([
 		collection("pages"),
 		collection("decision_gates"),
 		collection("case_studies"),
 		collection("faqs"),
 		getAllArticles(lang),
+ getEmDashCollection('site_pages',{status:'published',limit:200}),
 	]);
 
-	const pages = (pagesResult.entries as CmsEntry[])
+	const pages = ([...pagesResult.entries,...standaloneResult.entries] as unknown as CmsEntry[])
 		.filter((entry) => isPublicContent(entry, lang))
 		.toSorted(byOrder)
 		.map((entry) => createItem(
@@ -209,12 +200,12 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			entry.id,
 			entry.data.title,
 			entry.data.seo_description,
-			normalize(entry.data.canonical_path) || normalize(entry.data.route_path),
+			normalize(entry.data.canonical_path) || `${prefix}${normalize(entry.data.route_path)||'/'+entry.id}`,
 			{
 				decisionStage: normalize(entry.data.decision_stage) || undefined,
 				topicCluster: normalize(entry.data.seo_cluster) || undefined,
 			},
-			[entry.data.route_path],
+			[entry.data.route_path,richText(entry.data.rich_body)],
 		));
 
 	const problems = problemLanguagePatterns.map((pattern) => createItem(
@@ -225,7 +216,7 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			pattern.privateTruth[lang],
 			`${prefix}/problems/${pattern.slug}`,
 			{
-				decisionStage: lang === "th" ? "การมองเห็นปัญหา" : "Recognition",
+				decisionStage: lang === "th" ? __cms("text_9d34848c") : "Recognition",
 				problemCategory: pattern.category[lang],
 				topicCluster: pattern.category[lang],
 			},
@@ -266,7 +257,7 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			servicePath(service.slug, lang),
 			{
 				decisionStage: service.decisionState[lang],
-				topicCluster: service.kind === "advisory" ? "Strategic Decision Advisory" : "Decision and Operating Systems",
+				topicCluster: service.kind === "advisory" ? __cms("text_eb2db92a") : __cms("text_a25ee3fa"),
 			},
 			[
 				...service.deliverables[lang],
@@ -309,32 +300,33 @@ export async function getSearchResult(lang: SiteLang, filters: SearchFilters = {
 			{ topicCluster: normalize(entry.data.category) || undefined },
 		));
 
-	const insights = articleResult.articles.map((article) => createItem(
+	const insights = articleCatalog(articleResult.articles,lang).map((article) => createItem(
 		lang,
 		"insight",
 		article.slug,
 		article.title,
 		article.excerpt || article.description,
-		`${prefix}/blog/${article.slug}`,
+		articlePath(article),
 		{ topicCluster: article.targetKeyword || undefined },
-		[article.kicker, ...article.summary, article.targetKeyword, ...article.secondaryKeywords],
+		[article.kicker, ...article.summary, article.targetKeyword, ...article.secondaryKeywords,richText(article.richBody)],
 	));
 
+const currentFaqs=Object.entries(companyFAQs[lang]).flatMap(([context,section])=>section.items.map((item,index)=>createItem(lang,'faq',`company-${context}-${index}`,item.question,item.answer,`${prefix}${context==='home'?'':`/${context}`}#questions-${context}`)));
 const companyItems = [
-        ...entryOffers.map(offer => createItem(lang, 'work-format', offer.slug, offer.name, offer[lang].summary, `${prefix}/services/${offer.slug}`, {}, [offer[lang].question, ...offer[lang].inputs])),
-        createItem(lang, 'page', 'founder', lang==='th'?'ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean':'Parit Ritchai, Founder of SE Ocean', lang==='th'?'วิธีคิด งานจริง และการทำงานกับความไม่แน่นอน':'Public thinking, applied work and how Parit works with uncertainty.', `${prefix}/founder`),
-        createItem(lang, 'page', 'thinking', lang==='th'?'กรณีจริงและวิธีคิด':'Cases and thinking', lang==='th'?'ตรวจเหตุผลและหลักฐานจากงานที่เผยแพร่':'Inspect the reasoning and evidence behind published work.', `${prefix}/thinking`),
-    ];
+ ...getWebsitePageIndex(lang).map(page=>createItem(lang,'page',page.id,page.title,page.description,page.href)),
+ ...entryOffers.map(offer=>createItem(lang,'work-format',offer.slug,offer.name,offer[lang].summary,`${prefix}/services/${offer.slug}`,{},[offer[lang].question,...offer[lang].inputs])),
+ ];
     const items = [
         ...companyItems,
-		...pages.filter(item => !companyItems.some(company => company?.href === item?.href)),
+		...pages.filter(item => !companyItems.some(company => company?.href === item?.href)&&![`${prefix}/apply`].includes(item?.href||'')),
 		...problems,
 		...gates,
 		...workFormats,
 		...caseStudies,
 		...faqs,
+        ...currentFaqs,
 		...insights,
-	].filter((item): item is SearchItem => item !== null);
+	].filter((item): item is SearchItem => item !== null && !getRedirectTarget(item.href));
 
 	const filteredItems = filterItems(items, filters);
 	return {
@@ -344,6 +336,6 @@ const companyItems = [
 		decisionStageOptions: optionsFrom(items, "decisionStage"),
 		problemCategoryOptions: optionsFrom(items, "problemCategory"),
 		topicClusterOptions: optionsFrom(items, "topicCluster"),
-		cacheHint: pagesResult.cacheHint,
+		cacheHint: {tags:[...new Set([pagesResult,gatesResult,casesResult,faqsResult,articleResult,standaloneResult].flatMap(r=>r.cacheHint?.tags||[]))]},
 	};
 }

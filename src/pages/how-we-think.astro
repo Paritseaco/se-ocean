@@ -4,7 +4,7 @@ import HowWeThinkPage from "../components/HowWeThinkPage.astro";
 import { standalonePages } from "../data/decision-architecture";
 import { findManagedPage, managedPageToDecisionPage } from "../lib/managed-pages";
 
-const lang = "en";
+const lang = "th";
 const routePath = "/how-we-think";
 const { entries, cacheHint } = await getEmDashCollection("pages", { status: "published", limit: 100 });
 Astro.cache.set(cacheHint);

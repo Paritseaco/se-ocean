@@ -3,7 +3,7 @@ import { getEmDashCollection } from "emdash";
 import ProblemsHub from "../components/ProblemsHub.astro";
 import { byOrder, isPublicContent } from "../lib/cms-content";
 
-const lang = "en";
+const lang = "th";
 const [{ entries: rawProblems, cacheHint }, { entries: rawGates }] = await Promise.all([
 	getEmDashCollection("problem_patterns", { status: "published", limit: 100, orderBy: { order: "asc" } }),
 	getEmDashCollection("decision_gates", { status: "published", limit: 100, orderBy: { order: "asc" } }),

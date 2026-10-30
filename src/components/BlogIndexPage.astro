@@ -1,20 +1,36 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-BlogIndexPage");
+
+import {articleCatalog} from '../lib/article-catalog';
+import {articlePath} from '../lib/locale-paths';
 import Base from "../layouts/Base.astro";
+import { Image as EmDashImage } from "emdash/ui";
+import PageHeadline from './PageHeadline.astro';
+import {getTaxonomyTermsWithCacheHint} from 'emdash';
+import '../styles/reading.css';
 import type { UnifiedArticle } from "../lib/articles";
 import { SITE_NAME, absoluteUrl, type SiteLang } from "../lib/site";
-import { PageHero } from "./primitives";
 
 interface Props { lang: SiteLang; articles: UnifiedArticle[] }
-const { lang, articles } = Astro.props;
+const { lang, articles: editions } = Astro.props;
+const articles = articleCatalog(editions,lang);
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
+const tag=Astro.url.searchParams.get('tag')?.trim().slice(0,160);
+const category=Astro.url.searchParams.get('category')?.trim().slice(0,100);
+const taxonomy=await getTaxonomyTermsWithCacheHint('category',{includeCounts:false});Astro.cache.set(taxonomy.cacheHint);
+const tagTaxonomy=await getTaxonomyTermsWithCacheHint('tag',{includeCounts:false});Astro.cache.set(tagTaxonomy.cacheHint);
+const categories=taxonomy.data.map(term=>({...term,articleCount:articles.filter(article=>article.categories.some(t=>t.id===term.id)).length})).filter(term=>term.articleCount>0);
+const selectedCategory=categories.find(term=>term.slug===category);
+const selectedTag=tagTaxonomy.data.find(term=>term.slug===tag);
+const visibleArticles=articles.filter(item=>(!category||item.categories.some(term=>term.slug===category))&&(!tag||item.tags.some(term=>term.slug===tag)||[item.targetKeyword,...item.secondaryKeywords].some(word=>word.toLocaleLowerCase()===tag.toLocaleLowerCase())));
 
-// CMS + static merged. New posts added via /admin appear here without
-// a deploy. See src/lib/articles.ts for the merge rules.
-const title = th ? "แนวคิดและมุมมอง จาก SE Ocean" : "SE Ocean Insights";
+// Published content and its native taxonomy assignments come directly from EmDash.
+const title = th ? __cms("page_cd0a7c6f") : __cms("page_1e982fe1");
 const description = th
-	? "บทความจาก SE Ocean สำหรับผู้นำที่กำลังตัดสินใจในเรื่องระบบ งาน เทคโนโลยี และสถานการณ์ซับซ้อน"
-	: "Analysis on decision systems, operating models, AI workflows, search, and structural coherence.";
+	? __cms("page_ed8343a5")
+	: __cms("page_62394576");
 
 const structuredData = [
 	{
@@ -28,11 +44,11 @@ const structuredData = [
 	{
 		"@context": "https://schema.org",
 		"@type": "ItemList",
-		name: "SE Ocean blog articles",
-		itemListElement: articles.map((article, index) => ({
+		name: __cms("page_5aee70c7"),
+		itemListElement: visibleArticles.map((article, index) => ({
 			"@type": "ListItem",
 			position: index + 1,
-			url: absoluteUrl(`${prefix}/blog/${article.slug}`),
+			url: absoluteUrl(articlePath(article)),
 			name: article.title,
 			description: article.description,
 		})),
@@ -44,13 +60,13 @@ const structuredData = [
 			{
 				"@type": "ListItem",
 				position: 1,
-				name: th ? "หน้าแรก" : "Home",
+				name: th ? __cms("page_4e7df889") : __cms("text_3a786953"),
 				item: absoluteUrl(prefix || "/"),
 			},
 			{
 				"@type": "ListItem",
 				position: 2,
-				name: th ? "บทความ" : "Insights",
+				name: th ? __cms("page_562a7016") : __cms("text_2a932f90"),
 				item: absoluteUrl(`${prefix}/blog`),
 			},
 		],
@@ -58,32 +74,28 @@ const structuredData = [
 ];
 ---
 
-<Base lang={lang} title={title} description={description} structuredData={structuredData} languageAlternatePath={th ? "/blog" : "/th/blog"}>
-	<PageHero
-		eyebrow="SE Ocean Insights"
-		title={th ? "แนวคิดที่ช่วยให้เห็นระบบ ก่อนรีบเลือกคำตอบ" : "See the system clearly before prescribing an answer."}
-		lede={th ? "งานเขียนที่ตั้งชื่อแรงตึงเชิงโครงสร้าง แยกอาการออกจากระบบ และทดสอบวิธีคิดกับสถานการณ์จริง" : "Writing that names structural tensions, separates symptoms from systems, and tests the method against real operating situations."}
-		kicker={th ? "คลังบทความที่อ่านตามโจทย์และการตัดสินใจ ไม่ใช่ตามความใหม่เพียงอย่างเดียว" : "An archive to read by question and decision context, not only by recency."}
-		tone="dark"
-		showField
-	/>
+<Base robots={tag||category?"noindex,follow":undefined} lang={lang} title={title} description={description} structuredData={structuredData} navigationLanguagePath={`${th?'/en':''}/blog${Astro.url.search}`} languageAlternatePath={th ? "/en/blog" : "/blog"}>
+	<header class="reading-index-hero"><div class="container"><PageHeadline>{th?__cms("title_3a93a658"):__cms("title_c268e1a4")}</PageHeadline><p>{th?__cms("lede_b888cb10"):__cms("lede_df15f915")}</p></div></header>
 
-	<section class="section blog-list-section">
+	<section class="section blog-list-section" aria-labelledby="article-library-heading">
 		<div class="container">
-			{articles.length === 0 ? <div class="empty-state"><h2>{th ? "ยังไม่มีบทความภาษาไทย" : "English insights are in preparation."}</h2><p>{th ? "บทความที่เผยแพร่จะปรากฏที่นี่" : "Published English analysis will appear here."}</p></div> : <div class="article-grid">
-				{articles.map((article) => (
-					<a href={`${prefix}/blog/${article.slug}`} class="article-card">
+ <h2 id="article-library-heading" class="sr-only">{title}</h2>
+ <nav class="article-filters" aria-label={title}><a href={`${prefix}/blog`} aria-current={!category&&!tag?'page':undefined}>{th?__cms("copy_c72f5ba3"):__cms("copy_eacd2187")} <span>{articles.length}</span></a>{categories.map(term=><a href={`${prefix}/blog?category=${term.slug}`} aria-current={category===term.slug?'page':undefined}>{term.label}<span>{term.articleCount}</span></a>)}</nav>
+ {(tag||category)&&<p class="filter-result">{th?__cms("copy_d6e5b899"):__cms("text_c7296ced")}<strong>{selectedCategory?.label||selectedTag?.label||tag||category}</strong> <a href={`${prefix}/blog`}>{th?__cms("copy_c72f5ba3"):__cms("copy_eacd2187")}</a></p>}
+			{visibleArticles.length === 0 ? <div class="empty-state"><h2>{tag ? (th?__cms("copy_98ae67cf"):__cms("copy_d956347d")) : (th ? __cms("copy_345b6593") : __cms("copy_c2eaaad3"))}</h2><p>{th ? __cms("copy_5e98f747") : __cms("copy_8d894c19")}</p></div> : <div class="article-grid">
+				{visibleArticles.map((article) => (
+					<a href={articlePath(article)} lang={article.language} data-article-language={article.language} class="article-card">
 						<div class="article-image-wrap">
-							<img src={article.image} alt={article.imageAlt} loading="lazy" />
+							{article.coverImage ? <EmDashImage image={article.coverImage} alt={article.imageAlt} width={800} height={420} /> : <img src={article.image} alt={article.imageAlt} width="800" height="420" loading="lazy" />}
 						</div>
 						<div class="article-card-body">
-							<p class="article-kicker">{article.kicker}</p>
+								<p class="article-kicker">{article.kicker||article.categories[0]?.label}</p>
 							<h2>{article.title}</h2>
 							<p>{article.excerpt}</p>
 							<div class="article-meta">
 								<span>{article.readingTime}</span>
 								<span aria-hidden="true">·</span>
-								<span>{article.targetKeyword}</span>
+										<time datetime={article.publishedAt}>{new Intl.DateTimeFormat(th?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date(article.publishedAt))}</time>
 							</div>
 						</div>
 					</a>
@@ -136,7 +148,7 @@ const structuredData = [
 		overflow: hidden;
 	}
 
-	.article-image-wrap img {
+	.article-image-wrap :global(img) {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -149,7 +161,9 @@ const structuredData = [
 	}
 
 	.article-kicker,
-	.article-meta {
+	.article-language {display:inline-flex;padding:0 .5rem;border:1px solid var(--line);border-radius:3px;font-size:.875rem;font-weight:600;line-height:1.85;color:var(--ink-1)}
+ .article-editions {font-size:.875rem}
+ .article-meta {
 		color: var(--accent-amber-readable);
 		font-size: 0.78rem;
 		font-weight: 500;
@@ -169,7 +183,9 @@ const structuredData = [
 		margin: 0;
 	}
 
-	.article-meta {
+	.article-language {display:inline-flex;padding:0 .5rem;border:1px solid var(--line);border-radius:3px;font-size:.875rem;font-weight:600;line-height:1.85;color:var(--ink-1)}
+ .article-editions {font-size:.875rem}
+ .article-meta {
 		color: var(--ink-3);
 		display: flex;
 		flex-wrap: wrap;

@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-primitives-PageHero");
+
+import PageHeadline from '../PageHeadline.astro';
 import DecisionTopography from "../visual/DecisionTopography.astro";
 
 interface LinkItem {
@@ -24,10 +28,10 @@ const { eyebrow, title, lede, tone = "light", kicker, links = [], showField = fa
 	<div class="container page-hero__grid">
 		<div>
 			{eyebrow && <p class="eyebrow">{eyebrow}</p>}
-			<h1>{title}</h1>
+			<PageHeadline>{title}</PageHeadline>
 			{lede && <p class="page-hero__lede">{lede}</p>}
 			{links.length > 0 && (
-				<div class="page-hero__links" aria-label="Page paths">
+				<div class="page-hero__links" aria-label={__cms("aria_label_aaba2ecc")}>
 					{links.map((link) => <a href={link.href}>{link.label}</a>)}
 				</div>
 			)}

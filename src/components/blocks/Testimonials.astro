@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-blocks-Testimonials");
+
 interface Props {
 	node: {
 		headline?: string;
@@ -20,7 +23,7 @@ const { headline, testimonials } = node;
 	<div class="container">
 		{headline && (
 			<header class="testimonials-header">
-				<p class="testimonials-kicker">Field Signals</p>
+				<p class="testimonials-kicker">{__cms("p_af9d05ce")}</p>
 				<h2 class="testimonials-headline">{headline}</h2>
 			</header>
 		)}
@@ -44,7 +47,7 @@ const { headline, testimonials } = node;
 							{(testimonial.role || testimonial.company) && (
 								<span class="testimonial-role">
 									{testimonial.role}
-									{testimonial.role && testimonial.company && " at "}
+									{testimonial.role && testimonial.company && __cms("text_086a519f")}
 									{testimonial.company}
 								</span>
 							)}

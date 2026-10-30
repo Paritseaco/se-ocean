@@ -1,11 +1,16 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-PartnerReferralBriefPage");
+
+import SectionHeadline from './SectionHeadline.astro';
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: "en" | "th" }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const managed = await getManagedPageCopy("/partners/referral-brief", lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
@@ -13,64 +18,64 @@ const managedRecognition = blockByKey(managed.entry, "recognition");
 const managedBoundary = blockByKey(managed.entry, "boundary");
 
 const fallbackCopy = th ? {
-	title: "เมื่อคุณเห็นว่าลูกค้ากำลังจะลงมือกับปัญหาที่ยังอธิบายไม่ตรงกัน",
-	lede: "SE Ocean ควรถูกแนะนำเข้ามาก่อนการเปลี่ยนคน โครงสร้าง workflow หรือเทคโนโลยี เมื่อความเสี่ยงไม่ได้อยู่ที่การลงมืออย่างเดียว แต่อยู่ที่การยังอ่านปัญหาไม่แม่นพอ",
-	aside: "สำหรับที่ปรึกษา ผู้เชี่ยวชาญ และทีม implementation ที่เห็นว่าลูกค้าต้องการการอ่านปัญหาและขอบเขตการตัดสินใจที่เป็นอิสระ ก่อนเริ่มสร้างหรือเปลี่ยนระบบ",
+	title: __cms("page_dafb33bd"),
+	lede: __cms("page_3f50e590"),
+	aside: __cms("page_b269fef5"),
 	sentences: [
-		"ทุกฝ่ายพูดมีเหตุผล แต่เรายังไม่รู้ว่าปัญหาจริงอยู่ตรงไหน",
-		"เรากำลังจะเปลี่ยนคนหรือ restructure แต่ยังมีบางอย่างที่อธิบายไม่ลงตัว",
-		"เครื่องมือพร้อมแล้ว แต่ไม่มีใครกำหนดว่าใครใช้ ตอนไหน และใครยังต้องรับผิดชอบ",
-		"แบบที่อนุมัติดี แต่ฉันกลัวว่า implementation จะค่อย ๆ เปลี่ยนเจตนาเดิม",
-		"เรามอบหมายงานแล้ว แต่เรื่องที่คลุมเครือทุกเรื่องยังกลับมาที่ผู้นำ",
-		"ทีม specialist พร้อมสร้าง แต่ brief ยังรวมคำอธิบายหลายแบบที่ขัดกันอยู่",
+		__cms("page_15641080"),
+		__cms("page_d1b95ffc"),
+		__cms("page_91232902"),
+		__cms("page_01e1235b"),
+		__cms("page_1aa1c9f2"),
+		__cms("page_668d8cb2"),
 	],
 	referWhen: [
-		"ปัญหาข้ามคน งาน อำนาจ ข้อมูล หรือเทคโนโลยีมากกว่าหนึ่งด้าน",
-		"การตัดสินใจมี consequence สูง และการแก้ผิดจุดจะสร้างต้นทุนหรือความเสียหายต่อเนื่อง",
-		"งานของคุณต้องอาศัย problem definition, decision rights หรือ implementation boundary ที่ชัดขึ้น",
-		"ลูกค้าต้องการสายตาอิสระ แต่ยังคงถืออำนาจตัดสินใจและทีมลงมือของตนเอง",
+		__cms("page_c6f64b9a"),
+		__cms("page_944984bc"),
+		__cms("page_a09628f3"),
+		__cms("page_66b23dda"),
 	],
 	notWhen: [
-		"ต้องการให้ยืนยันทางแก้ที่ตัดสินใจไว้แล้ว",
-		"ต้องการหาคนหรือทีมที่ควรถูกกล่าวโทษ",
-		"ต้องการคอร์สทั่วไป ผู้รับเหมาลงมือ หรือ outsourced operator",
-		"ไม่สามารถเปิดหลักฐานหรือการเข้าถึงที่จำเป็นต่อขอบเขตงานได้",
+		__cms("page_d9990ecd"),
+		__cms("page_58c8a57d"),
+		__cms("page_e78637ab"),
+		__cms("page_722db6d8"),
 	],
-	intro: "ฉันคิดว่า SE Ocean อาจช่วยอ่านปัญหานี้ก่อนที่ทีมจะตัดสินใจลงมือเพิ่มเติม ทั้งสองฝ่ายอนุญาตให้ฉันเชื่อมต่อกันแล้ว บริบทที่เปิดเผยได้ตอนนี้คือ: [หนึ่งถึงสองประโยคที่ตกลงกัน] การคุยครั้งแรกมีไว้เพื่อดูว่า SE Ocean เหมาะหรือไม่ และก้าวถัดไปที่รับผิดชอบคืออะไร ไม่ใช่ข้อผูกมัดว่าจะต้องว่าจ้างหรือได้รับ proposal",
+	intro: __cms("page_bfc7928c"),
 	steps: [
-		["ส่งต่อเท่าที่ได้รับอนุญาต", "ไม่ต้องสรุปแทนลูกค้าหรือส่งข้อมูลลับ เริ่มจากสิ่งที่กำลังเกิดขึ้นและการตัดสินใจที่ใกล้เข้ามา"],
-		["SE Ocean ตรวจ fit และขอบเขต", "เราจะบอกว่าสิ่งใดช่วยได้ สิ่งใดยังไม่ควรสรุป และต้องมีหลักฐานหรือผู้เกี่ยวข้องใดก่อนเริ่ม"],
-		["เลือกก้าวที่รับผิดชอบ", "ผลอาจเป็นหยุด จัดการเอง ส่งต่อ เริ่ม Problem First Read หรือเริ่มงานลึกกว่าเมื่อมีหลักฐานพร้อมอยู่แล้ว"],
+		[__cms("page_c8994441"), __cms("page_4536d5be")],
+		[__cms("page_41c709af"), __cms("page_e0967d75")],
+		[__cms("page_8cf9c21e"), __cms("page_0269e6d1")],
 	],
 } : {
-	title: "When a client is about to act on a problem no one can yet explain together",
-	lede: "Introduce SE Ocean before changing people, structure, workflow, or technology when the risk is not delivery alone, but acting on an insufficient reading of the problem.",
-	aside: "For advisors, specialists, and implementation teams who can see that a client needs an independent problem read and clearer decision boundaries before building or changing the system.",
+	title: __cms("page_4f75a577"),
+	lede: __cms("page_b9980b57"),
+	aside: __cms("page_0fd7af93"),
 	sentences: [
-		"Every function has a reasonable explanation, but we still do not know where the problem sits.",
-		"We are about to replace people or restructure, but something in the explanation does not hold together.",
-		"The tool is ready, but no one has defined who uses it, when, or who remains accountable.",
-		"The approved design is sound, but implementation may slowly rewrite its intent.",
-		"Work has been delegated, but every ambiguous exception still returns to leadership.",
-		"The specialist team is ready to build, but the brief still contains competing explanations.",
+		__cms("page_f499e951"),
+		__cms("page_cf204a77"),
+		__cms("page_dffd4955"),
+		__cms("page_2d046d90"),
+		__cms("page_eb7a3d8a"),
+		__cms("page_1db1d2ed"),
 	],
 	referWhen: [
-		"The problem crosses people, work, authority, information, or technology boundaries.",
-		"The decision has material consequences and solving the wrong part would create continuing cost or damage.",
-		"Your work depends on a clearer problem definition, decision rights, or implementation boundary.",
-		"The client wants an independent reading while retaining executive authority and its own delivery team.",
+		__cms("page_32f47555"),
+		__cms("page_ce4d8263"),
+		__cms("page_24b8b9c2"),
+		__cms("page_e7c06aa6"),
 	],
 	notWhen: [
-		"The client wants validation for a solution already chosen.",
-		"The request is to identify a person or team to blame.",
-		"The need is generic training, technical delivery, or an outsourced operator.",
-		"Necessary evidence or access cannot be made available within the agreed scope.",
+		__cms("page_d2da8839"),
+		__cms("page_bf8946af"),
+		__cms("page_298153a4"),
+		__cms("page_b51095ad"),
 	],
-	intro: "I think SE Ocean may help read this problem before the team commits to further action. Both sides have agreed to this introduction. The context we have permission to share is: [one or two agreed sentences]. The first conversation is to determine fit and the responsible next step; it is not a commitment to engage or a request for an automatic proposal.",
+	intro: __cms("text_1d3c6b08"),
 	steps: [
-		["Share only what is permitted", "Do not diagnose for the client or forward confidential material. Begin with what is happening and the decision approaching."],
-		["SE Ocean checks fit and boundaries", "We state what we can help with, what cannot yet be concluded, and which evidence or participation would be necessary."],
-		["Choose the responsible next step", "The result may be to stop, self-handle, refer elsewhere, begin a Problem First Read, or start deeper when credible evidence already exists."],
+		[__cms("page_0791ae7c"), __cms("page_40701050")],
+		[__cms("page_919bd49e"), __cms("page_f176ab2e")],
+		[__cms("page_f24cb405"), __cms("page_c0e4ea13")],
 	],
 };
 const copy = {
@@ -83,37 +88,37 @@ const copy = {
 };
 ---
 
-<Base lang={lang} title={th ? "คู่มือแนะนำงานให้ SE Ocean" : "Partner Referral Brief"} description={copy.lede}>
+<Base lang={lang} title={th ? __cms("title_875e7590") : __cms("title_0efd965c")} description={copy.lede}>
 	<section class="referral-hero section">
 		<div class="container referral-hero__grid">
-			<div><p class="eyebrow">Partner Referral Brief</p><h1>{copy.title}</h1><p class="lede">{copy.lede}</p></div>
-			<aside><span>01</span><p>{copy.aside}</p><button class="print-button" type="button" data-print>{th ? "พิมพ์ / บันทึก PDF" : "Print / save PDF"}</button></aside>
+			<div><p class="eyebrow">{__cms("title_0efd965c")}</p><PageHeadline>{copy.title}</PageHeadline><p class="lede">{copy.lede}</p></div>
+			<aside><span>01</span><p>{copy.aside}</p><button class="print-button" type="button" data-print>{th ? __cms("copy_d51055a3") : __cms("copy_aae8d3dc")}</button></aside>
 		</div>
 	</section>
 
 	<section class="recognition section">
 		<div class="container recognition__grid">
-			<header><p class="eyebrow">{th ? "ประโยคที่ควรหยุดฟัง" : "Sentences worth pausing on"}</p><h2>{th ? "ลูกค้าไม่จำเป็นต้องพูดชื่อ service ถูก แต่สถานการณ์เหล่านี้อาจบอกว่าควรชะลอการลงมือ" : "The client does not need the right service language. These situations may signal that action should pause."}</h2></header>
+			<header><p class="eyebrow">{th ? __cms("copy_8e5d84e7") : __cms("copy_2630bb79")}</p><SectionHeadline>{th ? __cms("copy_2242f73e") : __cms("copy_0652a80c")}</SectionHeadline></header>
 			<div class="sentence-list">{copy.sentences.map((sentence, index) => <blockquote><span>{String(index + 1).padStart(2, "0")}</span><p>“{sentence}”</p></blockquote>)}</div>
 		</div>
 	</section>
 
 	<section class="fit section">
 		<div class="container fit__grid">
-			<article><p class="eyebrow">{th ? "ควรแนะนำเมื่อ" : "Refer when"}</p><h2>{th ? "การอ่านปัญหาให้แม่น จะช่วยให้งานของทุกฝ่ายรับผิดชอบขึ้น" : "A more accurate problem read would make everyone’s work more responsible."}</h2><ul>{copy.referWhen.map((item) => <li>{item}</li>)}</ul></article>
-			<article class="fit__not"><p class="eyebrow">{th ? "ยังไม่ควรแนะนำเมื่อ" : "Do not refer when"}</p><h2>{th ? "สิ่งที่ต้องการไม่ตรงกับ authority และขอบเขตของ SE Ocean" : "The request conflicts with SE Ocean’s authority and boundaries."}</h2><ul>{copy.notWhen.map((item) => <li>{item}</li>)}</ul></article>
+			<article><p class="eyebrow">{th ? __cms("copy_2608eb5a") : __cms("copy_da6f870e")}</p><SectionHeadline>{th ? __cms("copy_c39f205c") : __cms("copy_e839548d")}</SectionHeadline><ul>{copy.referWhen.map((item) => <li>{item}</li>)}</ul></article>
+			<article class="fit__not"><p class="eyebrow">{th ? __cms("copy_3f07e5c6") : __cms("copy_ea109eee")}</p><SectionHeadline>{th ? __cms("copy_151891c9") : __cms("copy_8595d20c")}</SectionHeadline><ul>{copy.notWhen.map((item) => <li>{item}</li>)}</ul></article>
 		</div>
 	</section>
 
 	<section class="intro-template section">
 		<div class="container intro-template__grid">
-			<header><p class="eyebrow">{th ? "ข้อความแนะนำตัวอย่าง" : "A permission-safe introduction"}</p><h2>{th ? "เชื่อมต่อกันโดยไม่เล่าปัญหาแทนลูกค้า" : "Make the connection without narrating the client’s problem for them."}</h2></header>
-			<div><blockquote>{copy.intro}</blockquote><p>{th ? "ส่งต่อเฉพาะข้อความที่ทุกฝ่ายอนุญาตแล้ว ลูกค้าสามารถแก้ เพิ่ม หรือลบบริบทก่อนส่งได้เสมอ" : "Share only wording every party has permitted. The client may revise, add, or remove context before the introduction is sent."}</p></div>
+			<header><p class="eyebrow">{th ? __cms("copy_74c564fa") : __cms("copy_7a793863")}</p><SectionHeadline>{th ? __cms("copy_d8f0b1ad") : __cms("copy_9ec4d309")}</SectionHeadline></header>
+			<div><blockquote>{copy.intro}</blockquote><p>{th ? __cms("copy_618933ce") : __cms("copy_9ba0492a")}</p></div>
 		</div>
 	</section>
 
 	<section class="next-step section">
-		<div class="container"><header><p class="eyebrow">{th ? "หลังการแนะนำ" : "After the introduction"}</p><h2>{th ? "ไม่มี automatic proposal และไม่มีการบังคับให้เดินต่อ" : "No automatic proposal and no forced progression."}</h2></header><ol>{copy.steps.map(([title, body], index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><div class="next-step__actions"><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "ส่งบริบทหนึ่งเรื่อง" : "Share one problem context"} →</a><a href={`${prefix}/services/problem-first-read`}>{th ? "ดู Problem First Read" : "Review Problem First Read"} →</a></div></div>
+		<div class="container"><header><p class="eyebrow">{th ? __cms("copy_5cad78ee") : __cms("copy_158f12f7")}</p><SectionHeadline>{th ? __cms("copy_fee9b24f") : __cms("copy_01218506")}</SectionHeadline></header><ol>{copy.steps.map(([title, body], index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol><div class="next-step__actions"><a class="btn btn-primary btn-lg" href={__cms.format("link_66b23009",[prefix])}>{th ? __cms("copy_a589168a") : __cms("copy_c1807629")} →</a><a href={__cms.format("link_af5d10ad",[prefix])}>{th ? __cms("copy_165fe42b") : __cms("copy_1fa93029")} →</a></div></div>
 	</section>
 </Base>
 

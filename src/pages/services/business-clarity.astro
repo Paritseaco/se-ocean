@@ -1,71 +1,68 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-services-business-clarity");
+
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Business Clarity",
+	serviceType: __cms("page_02aa8f8d"),
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
 	url: absoluteUrl("/services/business-clarity"),
 	inLanguage: "th",
 	description:
-		"แยกอาการออกจากต้นเหตุ — สำหรับเจ้าของธุรกิจที่ติดแต่ไม่รู้ root cause",
+		__cms("page_2a5325a1"),
 };
 
 const situations = [
-	"ยอดตก ทีมไม่ขับเคลื่อน แต่ไม่รู้ว่าปัญหาอยู่ที่อะไร",
-	"กำลังจะ pivot แต่ไม่แน่ใจว่าควรเลิกอะไร เก็บอะไร",
-	"Scale ไม่ขึ้น ทำอะไรก็เหมือนเดิม — รู้สึกว่ามีอะไรบางอย่างขาด",
-	"ทีมขัดแย้ง ระบบไม่ทำงาน แต่จับต้นชนปลายไม่ถูก",
+	__cms("page_745531a6"),
+	__cms("page_e4fde55e"),
+	__cms("page_5b1ba3c0"),
+	__cms("page_0a14396d"),
 ];
 
 const tiers = [
 	{
-		name: "Business Clarity Session",
-		price: "฿4,900",
-		duration: "90 นาที",
-		detail: "วิดีโอคอลสด แยกอาการออกจากต้นเหตุของปัญหาธุรกิจ ก่อนคุณเสียเงินแก้ผิดจุด",
+		name: __cms("page_08b305d3"),
+		price: __cms("page_7368f461"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_f9d17d6e"),
 		featured: true,
 		link: "/contact",
-		linkLabel: "ดูรายละเอียด session →",
+		linkLabel: __cms("page_f4ae578c"),
 	},
 	{
-		name: "Problem Clarity Sprint",
-		price: "฿25,000+",
-		duration: "7-14 วัน",
-		detail: "งานเชิงลึก ได้ Problem Map · Root Cause · Priority List · 30-Day Action Plan",
+		name: __cms("page_2ac6a435"),
+		price: __cms("page_3809906f"),
+		duration: __cms("page_0abbd561"),
+		detail: __cms("page_44a0e103"),
 		link: "/problem-clarity-sprint",
-		linkLabel: "ดู Sprint scope →",
+		linkLabel: __cms("page_653b442c"),
 	},
 ];
 ---
 
 <Base
 	lang="th"
-	title="Business Clarity — แยกอาการออกจากต้นเหตุก่อนเสียเงินแก้ผิดจุด"
-	description="สำหรับเจ้าของธุรกิจและฟรีแลนซ์ที่ติด แต่ไม่รู้ root cause — Session 90 นาที ฿4,900 หรือ Sprint 7-14 วัน เริ่ม ฿25,000"
+	title={__cms("title_8b450e72")}
+	description={__cms("description_0433621c")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Business Clarity</p>
-				<div class="phase-badges" aria-label="Reading">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("page_02aa8f8d")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_463816d0")}>
+					<span class="phase-badge phase-reading">{__cms("aria_label_463816d0")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">ติด<em>แต่ไม่รู้</em><br />ว่าปัญหาจริงอยู่ที่ไหน</h1>
-			<p class="hero-lede">
-				ก่อนคุณจ้างที่ปรึกษา จ้างคนเพิ่ม หรือลงทุนกับ system ใหม่ —
-				ใช้เวลา 90 นาทีถึง 2 สัปดาห์ เพื่อแยกอาการออกจากต้นเหตุก่อน
-				เราไม่รับเคสจำนวนมาก เพราะปัญหาแบบนี้ต้องดูลึก ไม่ใช่ template
-			</p>
+			<h1 class="hero-h1">{__cms("h1_233e90e1")}<em>{__cms("em_f9b1264e")}</em><br />{__cms("h1_a0182286")}</h1>
+			<p class="hero-lede">{__cms("p_cb25da55")}</p>
 			<div class="hero-cta-cluster">
-				<a href="/booking?service=business-clarity" class="btn btn-primary btn-lg">
-					จอง Session →
-				</a>
-				<a href="/contact" class="btn btn-secondary">ส่งบริบทมาก่อน</a>
+				<a href={__cms("href_5a989371")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_4eb95063")} class="btn btn-secondary">{__cms("a_b0519538")}</a>
 			</div>
 		</div>
 	</section>
@@ -73,8 +70,8 @@ const tiers = [
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">เหมาะกับสถานการณ์แบบนี้</p>
-				<h2>ถ้าคุณกำลังเจอเรื่องเหล่านี้</h2>
+				<p class="eyebrow">{__cms("p_14c8b784")}</p>
+				<h2>{__cms("h2_3d0a2368")}</h2>
 			</div>
 			<ul class="situation-list">
 				{situations.map((s) => <li>{s}</li>)}
@@ -85,8 +82,8 @@ const tiers = [
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">2 ระดับความลึก</p>
-				<h2>เริ่มเล็ก หรือไปลึก</h2>
+				<p class="eyebrow">{__cms("p_7432d390")}</p>
+				<h2>{__cms("h2_84e9f5c9")}</h2>
 			</div>
 			<div class="tier-grid">
 				{tiers.map((t) => (
@@ -99,9 +96,7 @@ const tiers = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href="/booking?service=business-clarity" class="btn btn-primary btn-lg">
-					จอง Session →
-				</a>
+				<a href={__cms("href_5a989371")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
 			</div>
 		</div>
 	</section>
@@ -109,14 +104,14 @@ const tiers = [
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">ถ้าเรื่องเป็นส่วนตัวด้วย</p>
-				<h3><a href="/services/life-decision">Life Decisions →</a></h3>
-				<p>เมื่อสิ่งที่ติดในธุรกิจสะท้อนเรื่องส่วนตัวบางอย่าง</p>
+				<p class="eyebrow">{__cms("p_e4e1a1de")}</p>
+				<h3><a href={__cms("href_8f4cf98e")}>{__cms("a_2bb37800")}</a></h3>
+				<p>{__cms("p_7ef0edd8")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">ถ้าทั้งสองเรื่องพันกัน</p>
-				<h3><a href="/services/complex-navigation">Complex Navigation →</a></h3>
-				<p>เมื่อชีวิตและธุรกิจแยกจากกันไม่ออก หรือเจอวิกฤตหลายชั้น</p>
+				<p class="eyebrow">{__cms("p_d07fc150")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_5f0b1525")}</p>
 			</div>
 		</div>
 	</section>

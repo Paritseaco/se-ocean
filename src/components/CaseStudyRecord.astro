@@ -1,8 +1,11 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CaseStudyRecord");
+
 /** Reusable evidence-first record. Missing evidence is explicit, never inferred. */
 interface Props { lang?:'en'|'th'; sections: Partial<Record<'situation'|'initial'|'constraint'|'examination'|'reframing'|'intervention'|'outcome'|'limits',string>> }
 const {lang='en',sections}=Astro.props;const th=lang==='th';
-const labels=[['situation',th?'สถานการณ์':'Situation'],['initial',th?'คำอธิบายตั้งต้น':'Initial explanation'],['constraint',th?'ข้อจำกัด':'Constraint'],['examination',th?'สิ่งที่ตรวจ':'Examination'],['reframing',th?'การตั้งโจทย์ใหม่':'Reframing'],['intervention',th?'สิ่งที่เปลี่ยนหรือสร้าง':'Intervention'],['outcome',th?'ผลลัพธ์':'Outcome'],['limits',th?'สิ่งที่กรณีนี้ไม่ได้พิสูจน์':'What this case does NOT prove']] as const;
+const labels=[['situation',th?__cms("page_608ae0b2"):__cms("text_b3aeeb32")],['initial',th?__cms("page_1312f77e"):__cms("page_aff2f614")],['constraint',th?__cms("page_5f67dee0"):__cms("text_aa78ff00")],['examination',th?__cms("page_12fc2b7c"):__cms("text_2bf2ad58")],['reframing',th?__cms("page_4f933b08"):__cms("text_3b8012e2")],['intervention',th?__cms("page_eba575ff"):__cms("text_0fae0571")],['outcome',th?__cms("page_5dfafe4a"):__cms("text_4e80abb5")],['limits',th?__cms("page_93aa81e6"):__cms("page_1ebd4097")]] as const;
 ---
-<div class="case-record">{labels.map(([key,label])=><section><h3>{label}</h3><p>{sections[key]||(th?'ยังไม่มีข้อมูลที่ยืนยันได้ในบันทึกนี้':'Not established in this record.')}</p></section>)}</div>
+<div class="case-record">{labels.map(([key,label])=><section><h3>{label}</h3><p>{sections[key]||(th?__cms("copy_dea050a8"):__cms("copy_3ab92fb2"))}</p></section>)}</div>
 <style>.case-record{display:grid;gap:1.5rem}.case-record section{border-top:1px solid var(--line);padding-top:1rem}.case-record h3{font-family:var(--font-body);font-size:1rem;margin-bottom:.5rem}.case-record p{white-space:pre-line;color:var(--ink-2)}</style>

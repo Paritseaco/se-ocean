@@ -1,70 +1,68 @@
 ---
+import { cmsCopy } from "../../../lib/website-content";
+const __cms = cmsCopy("pages-services-business-clarity");
+
 import Base from "../../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Business Clarity",
-	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
-	url: absoluteUrl("/en/services/business-clarity"),
-	inLanguage: "en",
-	description: "Separate symptoms from root cause — for founders stuck without clarity.",
+	serviceType: __cms("page_02aa8f8d"),
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/business-clarity"),
+	inLanguage: "th",
+	description:
+		__cms("page_2a5325a1"),
 };
 
 const situations = [
-	"Revenue is dropping, the team has stalled — and you can't name the real problem",
-	"You're about to pivot but not sure what to drop and what to keep",
-	"You can't scale; everything you try produces the same result",
-	"Team friction, broken systems — and no clear thread to pull",
+	__cms("page_745531a6"),
+	__cms("page_e4fde55e"),
+	__cms("page_5b1ba3c0"),
+	__cms("page_0a14396d"),
 ];
 
 const tiers = [
 	{
-		name: "Business Clarity Session",
-		price: "USD 150",
-		duration: "90 minutes",
-		detail: "Live video call. Separate symptoms from root cause before you spend money fixing the wrong thing.",
+		name: __cms("page_08b305d3"),
+		price: __cms("page_7368f461"),
+		duration: __cms("page_82921861"),
+		detail: __cms("page_f9d17d6e"),
 		featured: true,
-		link: "/en/contact",
-		linkLabel: "Session details →",
+		link: "/contact",
+		linkLabel: __cms("page_f4ae578c"),
 	},
 	{
-		name: "Problem Clarity Sprint",
-		price: "USD 750+",
-		duration: "7–14 days",
-		detail: "Deeper engagement: Problem Map · Root Cause · Priority List · 30-Day Action Plan.",
-		link: "/en/problem-clarity-sprint",
-		linkLabel: "Sprint scope →",
+		name: __cms("page_2ac6a435"),
+		price: __cms("page_3809906f"),
+		duration: __cms("page_0abbd561"),
+		detail: __cms("page_44a0e103"),
+		link: "/problem-clarity-sprint",
+		linkLabel: __cms("page_653b442c"),
 	},
 ];
 ---
 
 <Base
-	lang="en"
-	title="Business Clarity — Separate symptoms from root cause"
-	description="For founders and freelancers stuck without root cause — 90-min Session USD 150 or 7–14 day Sprint from USD 750"
+	lang="th"
+	title={__cms("title_8b450e72")}
+	description={__cms("description_0433621c")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Business Clarity</p>
-				<div class="phase-badges" aria-label="Reading">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("page_02aa8f8d")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_463816d0")}>
+					<span class="phase-badge phase-reading">{__cms("aria_label_463816d0")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">Stuck — <em>and you don't know</em><br />where the real problem lives</h1>
-			<p class="hero-lede">
-				Before hiring a consultant, hiring more people, or investing in a new system —
-				spend 90 minutes to two weeks separating symptoms from root cause.
-				We don't take many cases, because this kind of problem needs depth, not a template.
-			</p>
+			<h1 class="hero-h1">{__cms("h1_233e90e1")}<em>{__cms("em_f9b1264e")}</em><br />{__cms("h1_a0182286")}</h1>
+			<p class="hero-lede">{__cms("p_cb25da55")}</p>
 			<div class="hero-cta-cluster">
-				<a href="/en/booking?service=business-clarity" class="btn btn-primary btn-lg">
-					Book a session →
-				</a>
-				<a href="/en/contact" class="btn btn-secondary">Send context first</a>
+				<a href={__cms("href_5a989371")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_4eb95063")} class="btn btn-secondary">{__cms("a_b0519538")}</a>
 			</div>
 		</div>
 	</section>
@@ -72,8 +70,8 @@ const tiers = [
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Fits situations like</p>
-				<h2>If any of these sound familiar</h2>
+				<p class="eyebrow">{__cms("p_14c8b784")}</p>
+				<h2>{__cms("h2_3d0a2368")}</h2>
 			</div>
 			<ul class="situation-list">
 				{situations.map((s) => <li>{s}</li>)}
@@ -84,8 +82,8 @@ const tiers = [
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Two depths</p>
-				<h2>Start small or go deep</h2>
+				<p class="eyebrow">{__cms("p_7432d390")}</p>
+				<h2>{__cms("h2_84e9f5c9")}</h2>
 			</div>
 			<div class="tier-grid">
 				{tiers.map((t) => (
@@ -98,9 +96,7 @@ const tiers = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href="/en/booking?service=business-clarity" class="btn btn-primary btn-lg">
-					Book a session →
-				</a>
+				<a href={__cms("href_5a989371")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
 			</div>
 		</div>
 	</section>
@@ -108,12 +104,14 @@ const tiers = [
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">If it's personal too</p>
-				<h3><a href="/en/services/life-decision">Life Decisions →</a></h3>
+				<p class="eyebrow">{__cms("p_e4e1a1de")}</p>
+				<h3><a href={__cms("href_8f4cf98e")}>{__cms("a_2bb37800")}</a></h3>
+				<p>{__cms("p_7ef0edd8")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">If both are tangled</p>
-				<h3><a href="/en/services/complex-navigation">Complex Navigation →</a></h3>
+				<p class="eyebrow">{__cms("p_d07fc150")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_5f0b1525")}</p>
 			</div>
 		</div>
 	</section>

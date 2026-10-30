@@ -1,116 +1,114 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-reading");
+
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const tiers = [
 	{
 		id: "quick",
-		name: "Quick Read",
-		price: "USD 6",
-		duration: "1–3 questions",
-		format: "Pattern analysis + audio reply",
-		fit: "For people with a focused question who want a specific answer",
+		name: __cms("page_c0b8754e"),
+		price: __cms("page_1f7bb584"),
+		duration: __cms("page_febf3727"),
+		format: __cms("page_d1538ec6"),
+		fit: __cms("page_306eacbf"),
 		details: [
-			"Send 1–3 questions in advance",
-			"Parit reads your situation and sends an audio reply",
-			"Reply within 24–48 hours",
+			__cms("page_94324b3a"),
+			__cms("page_743a413c"),
+			__cms("page_8dff13b5"),
 		],
-		bookingHref: "/en/booking?service=quick-read",
+		bookingHref: "/booking?service=quick-read",
 		calLink: "parit/soul-pattern-quick",
 		calNamespace: "soul-quick",
+		accent: "var(--cyan)",
 	},
 	{
 		id: "session",
-		name: "Life Decision Session",
-		price: "USD 30",
-		duration: "60 minutes",
-		format: "Phone or video call",
-		fit: "For general life consultation — things you're stuck on, or anything you want to slowly clarify",
+		name: __cms("page_22f951e0"),
+		price: __cms("page_c4336aae"),
+		duration: __cms("page_ef855d1d"),
+		format: __cms("page_d066e5b8"),
+		fit: __cms("page_5d2b15a7"),
 		details: [
-			"Full 60 minutes of live conversation",
-			"Intuition, pattern analysis, and structure — blended to fit the case",
-			"Only 3–4 cases accepted per day",
+			__cms("page_4e4fe285"),
+			__cms("page_fef8e7b4"),
+			__cms("page_57aa0771"),
 		],
-		bookingHref: "/en/booking?service=life-decision-session",
+		bookingHref: "/booking?service=life-decision-session",
 		calLink: "parit/soul-pattern-session",
 		calNamespace: "soul-session",
+		accent: "var(--accent-warm)",
 	},
 	{
 		id: "deep",
-		name: "Deep Session",
-		price: "USD 45",
-		duration: "Video call + written summary",
-		format: "Deep video session",
-		fit: "For complex situations, major decisions, or recurring life patterns you want to understand at depth",
+		name: __cms("page_4d925ab5"),
+		price: __cms("page_0fc4f895"),
+		duration: __cms("page_4a608359"),
+		format: __cms("page_797bbe1b"),
+		fit: __cms("page_2eb36304"),
 		details: [
-			"In-depth video conversation",
-			"Reading complex situations · major decisions · looping life patterns",
-			"Comes with a written summary doc for review or action",
-			"Limited to 1 case per day",
+			__cms("page_c75c8fd8"),
+			__cms("page_23f49cf4"),
+			__cms("page_f9ad7753"),
+			__cms("page_c78f90e2"),
 		],
-		bookingHref: "/en/booking?service=deep-session",
+		bookingHref: "/booking?service=deep-session",
 		calLink: "parit/soul-pattern-deep",
 		calNamespace: "soul-deep",
+		accent: "var(--indigo)",
 	},
 ];
 
 const readingStructuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Strategic Life Navigation",
-	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
-	url: absoluteUrl("/en/reading"),
-	inLanguage: "en",
+	serviceType: __cms("page_3bd03c4d"),
+	provider: {
+		"@type": "Organization",
+		name: SITE_NAME,
+		url: absoluteUrl("/"),
+	},
+	url: absoluteUrl("/reading"),
+	inLanguage: "th",
 	description:
-		"Strategic Life Navigation by Parit Ritchai — deep situation reading through intuition, pattern analysis, and strategy. Three tiers: Quick Read USD 6, Life Decision Session 60-min USD 30, Deep Session USD 45.",
+		__cms("page_15e75530"),
 	offers: tiers.map((t) => ({
 		"@type": "Offer",
 		name: t.name,
 		price: t.price.replace(/[^\d]/g, ""),
-		priceCurrency: "USD",
+		priceCurrency: "THB",
 		availability: "https://schema.org/InStock",
 	})),
 };
 ---
 
 <Base
-	lang="en"
-	title="Strategic Life Navigation — deep situation reading by Parit Ritchai"
-	description="Strategic Life Navigation by Parit Ritchai — reads your actual situation through intuition, pattern analysis, and strategy. Three tiers from USD 6."
+	lang="th"
+	title={__cms("title_e3657e07")}
+	description={__cms("description_aed301a0")}
 	structuredData={readingStructuredData}
 >
+	<!-- ─── HERO ─────────────────────────────────────────── -->
 	<section class="reading-hero section">
 		<div class="container">
 			<p class="eyebrow">
-				<span class="eyebrow-dot" aria-hidden="true"></span>
-				Strategic Life Navigation
-			</p>
-			<h1 class="reading-hero-h1">
-				Not what will happen —<br />
-				<span class="hl">reading your situation · pattern · timing · strategy</span>
+				<span class="eyebrow-dot" aria-hidden="true"></span>{__cms("p_108fff56")}</p>
+			<h1 class="reading-hero-h1">{__cms("h1_3a3a33e4")}<br />{__cms("h1_05befffc")}<span class="hl">{__cms("span_0cf6ec4f")}</span>
 			</h1>
-			<p class="reading-hero-lede">
-				A deep reading that helps you see what's actually going on — what phase you're in,
-				where the real risk points are, what patterns keep repeating,
-				and what timing signals suggest about when to move, wait, or fix.
-			</p>
-			<p class="reading-hero-note">
-				This blends intuition, contextual reading, and structural analysis
-				— cards used as a tool where helpful.
-				<strong>Not prediction made for you — you stay the decision-maker.</strong>
+			<p class="reading-hero-lede">{__cms("p_3e1acece")}</p>
+			<p class="reading-hero-note">{__cms("p_9e614fb4")}<strong>{__cms("strong_bdbce981")}</strong>
 			</p>
 		</div>
 	</section>
 
-	<section class="tiers-section section" id="tiers">
+	<!-- ─── TIERS ───────────────────────────────────────── -->
+	<section class="tiers-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Available packages</p>
-				<h2>Choose the format that fits your situation</h2>
-				<p>
-					All three use the same approach — Intuition × Analysis × Strategy.
-					They differ in depth, time, and what's delivered.
-				</p>
+				<p class="eyebrow">{__cms("p_5f797656")}</p>
+				<h2>{__cms("h2_1af1731e")}</h2>
+				<p>{__cms("p_6cfa1afd")}</p>
 			</div>
 
 			<div class="tiers-grid">
@@ -124,21 +122,23 @@ const readingStructuredData = {
 
 						<dl class="tier-meta">
 							<div>
-								<dt>Price</dt>
+								<dt>{__cms("dt_1a425f68")}</dt>
 								<dd class="tier-price">{tier.price}</dd>
 							</div>
 							<div>
-								<dt>Length</dt>
+								<dt>{__cms("dt_abde0f7d")}</dt>
 								<dd>{tier.duration}</dd>
 							</div>
 							<div>
-								<dt>Format</dt>
+								<dt>{__cms("dt_03a0d555")}</dt>
 								<dd>{tier.format}</dd>
 							</div>
 						</dl>
 
 						<ul class="tier-details">
-							{tier.details.map((d) => <li>{d}</li>)}
+							{tier.details.map((d) => (
+								<li>{d}</li>
+							))}
 						</ul>
 
 						<div class="tier-cta">
@@ -147,10 +147,9 @@ const readingStructuredData = {
 								class:list={["btn", i === 1 ? "btn-primary" : "btn-secondary", "btn-lg"]}
 								target="_blank"
 								rel="noopener"
-							>
-								Book {tier.name} →
+							>{__cms("a_7a30bfb7")}{tier.name} →
 							</a>
-							<p class="tier-cta-meta">{tier.price} · card payment</p>
+							<p class="tier-cta-meta">{tier.price}{__cms("p_ae49549b")}</p>
 						</div>
 					</article>
 				))}
@@ -158,75 +157,68 @@ const readingStructuredData = {
 		</div>
 	</section>
 
+	<!-- ─── HOW IT WORKS ─────────────────────────────────── -->
 	<section class="how-section section">
 		<div class="container how-grid">
 			<div class="how-meta">
-				<p class="eyebrow">How it works</p>
-				<h2>A mirror and a flashlight,<br />not a verdict for you</h2>
+				<p class="eyebrow">{__cms("p_769b51ad")}</p>
+				<h2>{__cms("h2_b1b7328a")}<br />{__cms("h2_8c6672e8")}</h2>
 			</div>
 			<div class="how-steps">
 				<article class="how-step">
 					<span class="how-num">01</span>
 					<div>
-						<h3>Listen first — don't rush to draw</h3>
-						<p>We start by listening to your context, so the signal we read matches your actual life — not a generic pattern.</p>
+						<h3>{__cms("h3_91e3bf46")}</h3>
+						<p>{__cms("p_f61f38b3")}</p>
 					</div>
 				</article>
 				<article class="how-step">
 					<span class="how-num">02</span>
 					<div>
-						<h3>Read signals + cards as a tool</h3>
-						<p>Cards serve as one reference point alongside intuitive sensing — to catch signals that don't yet have language.</p>
+						<h3>{__cms("h3_84fe89d6")}</h3>
+						<p>{__cms("p_faae6dce")}</p>
 					</div>
 				</article>
 				<article class="how-step">
 					<span class="how-num">03</span>
 					<div>
-						<h3>Translate to actionable direction</h3>
-						<p>We don't stop at "now you see it" — we reframe what surfaced into a direction you can actually act on.</p>
+						<h3>{__cms("h3_92698357")}</h3>
+						<p>{__cms("p_32677166")}</p>
 					</div>
 				</article>
 			</div>
 		</div>
 	</section>
 
+	<!-- ─── BOUNDARIES ──────────────────────────────────── -->
 	<section class="boundaries-section section">
 		<div class="container">
 			<div class="boundaries-card">
-				<p class="eyebrow">Honest boundaries</p>
-				<h2>What this service is not</h2>
+				<p class="eyebrow">{__cms("p_82329396")}</p>
+				<h2>{__cms("h2_b1de77cf")}</h2>
 				<ul class="boundaries-list">
 					<li>
-						<strong>Not future-prediction</strong> — we don't decide what will happen for you;
-						we help you see choices more clearly.
-					</li>
+						<strong>{__cms("strong_fd82edfd")}</strong>{__cms("li_bfd503aa")}</li>
 					<li>
-						<strong>Not medical treatment</strong> — if you have psychiatric symptoms
-						or mental health concerns, please work with a clinician in parallel.
-					</li>
+						<strong>{__cms("strong_9d0e6294")}</strong>{__cms("li_f288193c")}</li>
 					<li>
-						<strong>Not for "lucky numbers" or gambling questions</strong> —
-						we read life patterns, not numbers.
-					</li>
+						<strong>{__cms("strong_08b8e257")}</strong>{__cms("li_ce2d4ec4")}</li>
 					<li>
-						<strong>Not for controlling someone else</strong> — if your question is "how do I get them back",
-						we will reframe it as "how do you understand yourself and the situation first".
-					</li>
+						<strong>{__cms("strong_d57b3a9e")}</strong>{__cms("li_0fe1767a")}</li>
 				</ul>
 			</div>
 		</div>
 	</section>
 
+	<!-- ─── FINAL CTA ───────────────────────────────────── -->
 	<section class="reading-cta section">
 		<div class="container">
 			<div class="reading-cta-inner">
-				<h2>Ready to read what doesn't yet have language?</h2>
-				<p>Pick a package — pay and lock your slot in one Cal × Stripe step.</p>
+				<h2>{__cms("h2_a5f88a8f")}</h2>
+				<p>{__cms("p_fb4daa96")}</p>
 				<div class="reading-cta-actions">
-					<a href="/en/booking?service=life-decision-session" class="btn btn-primary btn-lg">
-						Book a session →
-					</a>
-					<a href="#tiers" class="link-arrow">See all packages</a>
+					<a href={__cms("href_fdb3293e")} class="btn btn-primary btn-lg">{__cms("a_a64da9bc")}</a>
+					<a href={__cms("href_e4e1fa67")} class="link-arrow">{__cms("a_174a084c")}</a>
 				</div>
 			</div>
 		</div>
@@ -234,180 +226,400 @@ const readingStructuredData = {
 </Base>
 
 <style>
+	/* ── HERO ───────────────────────────────────────────── */
 	.reading-hero {
 		background: var(--paper-cream);
 		color: var(--ink-warm);
 		padding-top: clamp(3rem, 6vw, 5rem);
 		padding-bottom: clamp(3rem, 5vw, 4.5rem);
 	}
+
 	.reading-hero .eyebrow {
 		color: var(--accent-warm);
-		display: inline-flex; align-items: center; gap: 0.55rem;
-		font-family: var(--font-mono); font-size: 0.72rem;
-		letter-spacing: 0.18em; text-transform: uppercase;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
 	}
+
 	.eyebrow-dot {
-		width: 0.4rem; height: 0.4rem; border-radius: 999px;
+		width: 0.4rem;
+		height: 0.4rem;
+		border-radius: 999px;
 		background: var(--accent-warm);
 		box-shadow: 0 0 0 3px var(--accent-warm-soft);
 		flex-shrink: 0;
 		animation: soft-pulse 2.4s var(--ease-spring) infinite;
 	}
+
 	@keyframes soft-pulse {
 		0%, 100% { box-shadow: 0 0 0 3px var(--accent-warm-soft); opacity: 0.85; }
 		50% { box-shadow: 0 0 0 7px transparent; opacity: 1; }
 	}
+
 	.reading-hero-h1 {
 		font-size: clamp(2rem, 4vw, 2.85rem);
-		line-height: 1.15;
-		letter-spacing: -0.015em;
-		font-weight: 500; max-width: 38rem;
-		margin: 1.25rem 0 1.5rem; color: var(--ink-warm);
+		line-height: 1.2;
+		letter-spacing: -0.012em;
+		font-weight: 500;
+		max-width: 38rem;
+		margin: 1.25rem 0 1.5rem;
+		color: var(--ink-warm);
 	}
+
 	.hl {
 		background: linear-gradient(110deg, var(--accent-warm) 0%, #d99774 100%);
-		-webkit-background-clip: text; background-clip: text; color: transparent;
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
+
 	.reading-hero-lede {
-		font-size: var(--text-body-lg); line-height: 1.75;
-		color: var(--ink-warm); max-width: 38rem;
-		margin: 0 0 1.25rem; font-weight: 300;
+		font-size: var(--text-body-lg);
+		line-height: 1.85;
+		color: var(--ink-warm);
+		max-width: 38rem;
+		margin: 0 0 1.25rem;
+		font-weight: 300;
 	}
+
 	.reading-hero-note {
-		font-size: 0.95rem; line-height: 1.7;
-		color: var(--ink-warm-soft); max-width: 38rem; margin: 0;
-		padding: 1rem 1.2rem; background: var(--paper-cream-soft);
+		font-size: 0.95rem;
+		line-height: 1.8;
+		color: var(--ink-warm-soft);
+		max-width: 38rem;
+		margin: 0;
+		padding: 1rem 1.2rem;
+		background: var(--paper-cream-soft);
 		border-left: 2px solid var(--accent-warm);
 	}
-	.reading-hero-note strong { color: var(--accent-warm); font-weight: 500; }
 
-	.tiers-section { background: var(--paper); }
+	.reading-hero-note strong {
+		color: var(--accent-warm);
+		font-weight: 500;
+	}
+
+	/* ── TIERS ──────────────────────────────────────────── */
+	.tiers-section {
+		background: var(--paper);
+	}
+
 	.tiers-grid {
-		display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem; margin-top: 2.5rem;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin-top: 2.5rem;
 	}
+
 	.tier-card {
-		background: var(--paper); border: 1px solid var(--line);
-		border-radius: var(--radius-lg); padding: 1.75rem 1.5rem;
-		display: grid; gap: 1.25rem; align-content: start; position: relative;
-		transition: border-color var(--transition-fast),
-			transform var(--transition-fast), box-shadow var(--transition-fast);
+		background: var(--paper);
+		border: 1px solid var(--line);
+		border-radius: var(--radius-lg);
+		padding: 1.75rem 1.5rem;
+		display: grid;
+		gap: 1.25rem;
+		align-content: start;
+		position: relative;
+		transition:
+			border-color var(--transition-fast),
+			transform var(--transition-fast),
+			box-shadow var(--transition-fast);
 	}
+
 	.tier-card:hover {
-		border-color: var(--accent-warm); transform: translateY(-3px);
+		border-color: var(--accent-warm);
+		transform: translateY(-3px);
 		box-shadow: var(--shadow-card-hover);
 	}
-	.tier-card[data-tier="session"] { border-top: 3px solid var(--accent-warm); }
-	.tier-card[data-tier="quick"]   { border-top: 3px solid var(--cyan); }
-	.tier-card[data-tier="deep"]    { border-top: 3px solid var(--indigo); }
-	.tier-head { display: grid; gap: 0.5rem; }
-	.tier-index {
-		font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
-		letter-spacing: 0.1em; color: var(--ink-3);
-	}
-	.tier-name { font-size: 1.3rem; font-weight: 500; margin: 0; letter-spacing: -0.01em; }
-	.tier-fit { font-size: 0.9rem; color: var(--ink-2); line-height: 1.55; margin: 0; }
-	.tier-meta {
-		display: grid; gap: 0; margin: 0;
-		border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden;
-	}
-	.tier-meta div {
-		display: grid; grid-template-columns: 5rem 1fr;
-		gap: 0.75rem; padding: 0.7rem 0.85rem;
-		border-bottom: 1px solid var(--line); align-items: center;
-	}
-	.tier-meta div:last-child { border-bottom: none; }
-	.tier-meta dt {
-		font-family: var(--font-mono); font-size: 0.7rem;
-		letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3);
-	}
-	.tier-meta dd { font-size: 0.9rem; color: var(--ink-1); margin: 0; }
-	.tier-price { font-size: 1.1rem !important; font-weight: 500; }
-	.tier-details { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
-	.tier-details li {
-		font-size: 0.88rem; color: var(--ink-2); line-height: 1.55;
-		padding-left: 1.1rem; position: relative;
-	}
-	.tier-details li::before {
-		content: "→"; position: absolute; left: 0;
-		color: var(--accent-warm); font-family: var(--font-mono);
-	}
-	.tier-cta { margin-top: 0.5rem; }
-	.tier-cta :global(.booking-shell),
-	.tier-cta :global(.booking-btn) { width: 100%; }
 
-	.how-section { background: var(--paper-2); }
-	.how-grid {
-		display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-		gap: clamp(2rem, 5vw, 4rem); align-items: start;
+	.tier-card[data-tier="session"] {
+		border-top: 3px solid var(--accent-warm);
 	}
-	.how-meta { position: sticky; top: calc(var(--header-height) + 1.5rem); }
-	.how-meta h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-top: 0.75rem; line-height: 1.2; }
-	.how-steps { display: grid; gap: 1.5rem; }
+
+	.tier-card[data-tier="quick"] {
+		border-top: 3px solid var(--cyan);
+	}
+
+	.tier-card[data-tier="deep"] {
+		border-top: 3px solid var(--indigo);
+	}
+
+	.tier-head {
+		display: grid;
+		gap: 0.5rem;
+	}
+
+	.tier-index {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		color: var(--ink-3);
+	}
+
+	.tier-name {
+		font-size: 1.3rem;
+		font-weight: 500;
+		margin: 0;
+		letter-spacing: -0.01em;
+	}
+
+	.tier-fit {
+		font-size: 0.9rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+		margin: 0;
+	}
+
+	.tier-meta {
+		display: grid;
+		gap: 0;
+		margin: 0;
+		border: 1px solid var(--line);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+
+	.tier-meta div {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		gap: 0.75rem;
+		padding: 0.7rem 0.85rem;
+		border-bottom: 1px solid var(--line);
+		align-items: center;
+	}
+
+	.tier-meta div:last-child {
+		border-bottom: none;
+	}
+
+	.tier-meta dt {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-3);
+	}
+
+	.tier-meta dd {
+		font-size: 0.9rem;
+		color: var(--ink-1);
+		margin: 0;
+	}
+
+	.tier-price {
+		font-size: 1.1rem !important;
+		font-weight: 500;
+		color: var(--ink-1) !important;
+	}
+
+	.tier-details {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.tier-details li {
+		font-size: 0.88rem;
+		color: var(--ink-2);
+		line-height: 1.65;
+		padding-left: 1.1rem;
+		position: relative;
+	}
+
+	.tier-details li::before {
+		content: "→";
+		position: absolute;
+		left: 0;
+		color: var(--accent-warm);
+		font-family: var(--font-mono);
+	}
+
+	.tier-cta {
+		margin-top: 0.5rem;
+	}
+
+	.tier-cta :global(.booking-shell),
+	.tier-cta :global(.booking-btn) {
+		width: 100%;
+	}
+
+	/* ── HOW IT WORKS ───────────────────────────────────── */
+	.how-section {
+		background: var(--paper-2);
+	}
+
+	.how-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+		gap: clamp(2rem, 5vw, 4rem);
+		align-items: start;
+	}
+
+	.how-meta {
+		position: sticky;
+		top: calc(var(--header-height) + 1.5rem);
+	}
+
+	.how-meta h2 {
+		font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+		margin-top: 0.75rem;
+		line-height: 1.25;
+	}
+
+	.how-steps {
+		display: grid;
+		gap: 1.5rem;
+	}
+
 	.how-step {
-		display: grid; grid-template-columns: auto 1fr;
-		column-gap: 1.5rem; padding: 1.5rem 0;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: 1.5rem;
+		padding: 1.5rem 0;
 		border-top: 1px solid var(--line);
 	}
-	.how-step:first-child { border-top: none; padding-top: 0; }
-	.how-num {
-		font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500;
-		letter-spacing: 0.08em; color: var(--accent-warm); padding-top: 0.3rem;
-	}
-	.how-step h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
-	.how-step p { color: var(--ink-2); line-height: 1.7; margin: 0; max-width: 32rem; }
 
-	.boundaries-section { background: var(--paper); }
+	.how-step:first-child {
+		border-top: none;
+		padding-top: 0;
+	}
+
+	.how-num {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		color: var(--accent-warm);
+		padding-top: 0.3rem;
+	}
+
+	.how-step h3 {
+		font-size: 1.1rem;
+		margin: 0 0 0.4rem;
+	}
+
+	.how-step p {
+		color: var(--ink-2);
+		line-height: 1.8;
+		margin: 0;
+		max-width: 32rem;
+	}
+
+	/* ── BOUNDARIES ─────────────────────────────────────── */
+	.boundaries-section {
+		background: var(--paper);
+	}
+
 	.boundaries-card {
-		max-width: 48rem; margin: 0 auto;
+		max-width: 48rem;
+		margin: 0 auto;
 		padding: 2rem clamp(1.5rem, 3vw, 2.5rem);
 		background: var(--paper-cream-soft);
 		border: 1px solid var(--paper-cream-deep);
 		border-radius: var(--radius-lg);
 	}
+
 	.boundaries-card h2 {
 		font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-		margin: 0.5rem 0 1.5rem; color: var(--ink-warm);
+		margin: 0.5rem 0 1.5rem;
+		color: var(--ink-warm);
 	}
-	.boundaries-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-	.boundaries-list li {
-		font-size: 0.96rem; color: var(--ink-warm); line-height: 1.7;
-		padding-left: 1.25rem; position: relative;
-	}
-	.boundaries-list li::before {
-		content: "·"; position: absolute; left: 0;
-		color: var(--accent-warm); font-weight: 700;
-	}
-	.boundaries-list strong { color: var(--accent-warm); font-weight: 500; }
 
+	.boundaries-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.boundaries-list li {
+		font-size: 0.96rem;
+		color: var(--ink-warm);
+		line-height: 1.85;
+		padding-left: 1.25rem;
+		position: relative;
+	}
+
+	.boundaries-list li::before {
+		content: "·";
+		position: absolute;
+		left: 0;
+		color: var(--accent-warm);
+		font-weight: 700;
+	}
+
+	.boundaries-list strong {
+		color: var(--accent-warm);
+		font-weight: 500;
+	}
+
+	/* ── Final CTA ──────────────────────────────────────── */
 	.reading-cta {
 		background: var(--paper-cream);
 		padding-top: clamp(3rem, 5vw, 4rem);
 		padding-bottom: clamp(3.5rem, 6vw, 5rem);
 	}
+
 	.reading-cta-inner {
-		max-width: 36rem; margin: 0 auto; text-align: center;
-		display: grid; gap: 1.25rem; color: var(--ink-warm);
-	}
-	.reading-cta-inner h2 {
-		font-size: clamp(1.45rem, 2.6vw, 1.9rem);
-		margin: 0; color: var(--ink-warm); line-height: 1.3;
-	}
-	.reading-cta-inner > p { color: var(--ink-warm-soft); margin: 0; line-height: 1.6; }
-	.reading-cta-actions {
-		display: flex; gap: 1rem; align-items: center;
-		justify-content: center; margin-top: 0.5rem; flex-wrap: wrap;
-	}
-	.reading-cta-actions :global(.link-arrow) {
-		color: var(--accent-warm); border-color: var(--accent-warm-soft);
-	}
-	.reading-cta-actions :global(.link-arrow:hover) {
-		color: var(--accent-warm); border-color: var(--accent-warm);
+		max-width: 36rem;
+		margin: 0 auto;
+		text-align: center;
+		display: grid;
+		gap: 1.25rem;
+		color: var(--ink-warm);
 	}
 
+	.reading-cta-inner h2 {
+		font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+		margin: 0;
+		color: var(--ink-warm);
+		line-height: 1.35;
+	}
+
+	.reading-cta-inner > p {
+		color: var(--ink-warm-soft);
+		margin: 0;
+		line-height: 1.7;
+	}
+
+	.reading-cta-actions {
+		display: flex;
+		gap: 1rem;
+		align-items: center;
+		justify-content: center;
+		margin-top: 0.5rem;
+		flex-wrap: wrap;
+	}
+
+	.reading-cta-actions :global(.link-arrow) {
+		color: var(--accent-warm);
+		border-color: var(--accent-warm-soft);
+	}
+
+	.reading-cta-actions :global(.link-arrow:hover) {
+		color: var(--accent-warm);
+		border-color: var(--accent-warm);
+	}
+
+	/* ── Responsive ─────────────────────────────────────── */
 	@media (max-width: 880px) {
-		.tiers-grid { grid-template-columns: 1fr; }
-		.how-grid { grid-template-columns: 1fr; }
-		.how-meta { position: static; }
+		.tiers-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.how-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.how-meta {
+			position: static;
+		}
 	}
 </style>

@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ServicesPathwayPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { coreServicePathway, getService, servicePath, type ServiceLang } from "../data/service-pathway";
 import { commercialExperiment, experimentPath } from "../data/commercial-experiment";
@@ -7,7 +11,7 @@ import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 interface Props { lang?: ServiceLang }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const advisory = getService("strategic-decisions")!;
 const managed = await getManagedPageCopy("/services", lang);
 Astro.cache.set(managed.cacheHint);
@@ -17,41 +21,41 @@ const managedList = blockByKey(managed.entry, "list");
 const managedAdvisory = blockByKey(managed.entry, "advisory");
 const managedStop = blockByKey(managed.entry, "stop");
 const serviceOverrides = Object.fromEntries(coreServicePathway.map((service) => [service.slug, blockByKey(managed.entry, `service:${service.slug}`)]));
-const thaiHeroHeadline = "ก่อนเริ่มงาน คุณควรรู้ว่ากำลังซื้ออะไร จะได้รับอะไร และนำไปใช้ต่ออย่างไร";
+const thaiHeroHeadline = __cms("page_481eb18c");
 const heroHeadline = th && managedHero?.headline === "เมื่อรู้ว่าต้องตรวจอะไรต่อ คุณควรรู้ว่ากำลังจ่ายให้กับอะไร"
 	? thaiHeroHeadline
-	: managedHero?.headline || (th ? thaiHeroHeadline : "Once you know what needs examining, you should know exactly what the work includes.");
+	: managedHero?.headline || (th ? thaiHeroHeadline : __cms("page_2c4dd8fc"));
 ---
 
 	<Base
 	lang={lang}
-	title={managed.entry?.data?.title || (th ? "งานที่ว่าจ้างได้จาก SE Ocean" : "Work you can commission from SE Ocean")}
-	description={managed.entry?.data?.seo_description || (th ? "ขอบเขต สิ่งส่งมอบ ระยะเวลา ราคา และจุดจบของงานแต่ละระดับ โดยลงลึกเมื่อหลักฐานรองรับเท่านั้น" : "Scope, outputs, duration, price, and stopping point for each depth of SE Ocean work.")}
+	title={managed.entry?.data?.title || (th ? __cms("title_82d1e3d2") : __cms("title_f348bf7c"))}
+	description={managed.entry?.data?.seo_description || (th ? __cms("description_18db3e8a") : __cms("description_702940de"))}
 >
 	<section class="work-hero">
 		<div class="container work-hero__grid">
-			<div><a href={`${prefix}/problems`}>← {th ? "เริ่มจากสิ่งที่กำลังเกิดขึ้น" : "Start with what is happening"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "งานที่ว่าจ้างได้" : "Commissionable work")}</p><h1>{heroHeadline}</h1></div>
-			<aside><p>{managedHero?.principle || (th ? "แต่ละระดับจบในตัวเอง" : "Every depth stands alone.")}</p><strong>{managedHero?.lede || (th ? "งานถัดไปเริ่มเมื่อหลักฐานรองรับ ไม่ใช่เพราะต้องเดินตามเส้นทางให้ครบ" : "Later work opens when the evidence supports it—not because the pathway must continue.")}</strong></aside>
+			<div><a href={__cms.format("link_2b4d76c2",[prefix])}>← {th ? __cms("copy_8c428930") : __cms("copy_db1b418f")}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? __cms("copy_5a37b4a3") : __cms("copy_41438b47"))}</p><PageHeadline>{heroHeadline}</PageHeadline></div>
+			<aside><p>{managedHero?.principle || (th ? __cms("copy_25c2d927") : __cms("copy_77d0b2c0"))}</p><strong>{managedHero?.lede || (th ? __cms("copy_d7b4d878") : __cms("copy_aca24e77"))}</strong></aside>
 		</div>
 	</section>
 
 	<section class="current-entry section" data-track-offer-view>
 		<div class="container current-entry__grid">
-			<div><p class="eyebrow">{commercialExperiment.experimentLabel[lang]}</p><h2>{commercialExperiment.offerName[lang]}</h2><p>{commercialExperiment.proposition[lang]}</p><a href={experimentPath("offer", lang)}>{th ? "ดูขอบเขต สิ่งที่ได้รับ และจุดหยุด" : "See the scope, outputs, and stopping point"} →</a></div>
-			<aside data-track-pricing><strong>{commercialExperiment.price[lang].label}</strong><span>{commercialExperiment.duration[lang]}</span><p>{th ? "สำหรับปัญหาที่การตัดสินใจ การอนุมัติ หรือข้อยกเว้นยังย้อนกลับมาที่ผู้นำ งานนี้เป็นประตูหน้าเฉพาะเรื่อง ส่วนงานอ่านปัญหาก่อนตัดสินใจยังคงเป็นจุดเริ่มสำหรับปัญหาอื่นที่ยังเรียกชื่อยาก" : "For recurring decisions, approvals, or exceptions that return to a leader, this is the specific front door. Problem First Read remains available for consequential problems that do not fit this pattern."}</p><a class="btn btn-primary" href={experimentPath("start", lang)} data-track-cta="services-start">{th ? "เริ่มจากคอขวดหนึ่งเรื่อง" : "Start with one bottleneck"} →</a></aside>
+			<div><p class="eyebrow">{commercialExperiment.experimentLabel[lang]}</p><h2>{commercialExperiment.offerName[lang]}</h2><p>{commercialExperiment.proposition[lang]}</p><a href={experimentPath("offer", lang)}>{th ? __cms("copy_7a73af60") : __cms("copy_06438c80")} →</a></div>
+			<aside data-track-pricing><strong>{commercialExperiment.price[lang].label}</strong><span>{commercialExperiment.duration[lang]}</span><p>{th ? __cms("copy_ad38003c") : __cms("copy_2df64d21")}</p><a class="btn btn-primary" href={experimentPath("start", lang)} data-track-cta="services-start">{th ? __cms("copy_d0e9e816") : __cms("copy_62e74eef")} →</a></aside>
 		</div>
 	</section>
 
 	<section class="contract-rules section">
 		<div class="container contract-rules__grid">
-			<header><p class="eyebrow">{managedRules?.eyebrow || (th ? "ขอบเขตงานที่ชัด" : "Commercial clarity")}</p><h2>{managedRules?.title || (th ? "ขอบเขตที่ชัดไม่ทำให้งานตื้น แต่ทำให้รู้ว่าใครรับผิดชอบอะไร" : "A clear boundary does not make the work shallow. It makes complexity holdable.")}</h2></header>
-			<ul>{(managedRules?.items?.length ? managedRules.items : [{title: th ? "รู้ว่าต้องเปิดข้อมูลและให้ใครเข้าร่วม" : "Know what information and participation are required."}, {title: th ? "รู้ว่าจะได้รับเอกสาร แบบ หรือการตัดสินใจอะไร" : "Know which note, design, or decision artifact you receive."}, {title: th ? "รู้ว่างานตอบอะไรไม่ได้และจบเมื่อใด" : "Know what the work cannot establish and when it stops."}, {title: th ? "รู้ราคา ก่อนตัดสินใจลงลึก" : "Know the price before committing to greater depth."}]).map((item) => <li>{item.title}</li>)}</ul>
+			<header><p class="eyebrow">{managedRules?.eyebrow || (th ? __cms("copy_84269974") : __cms("copy_289e0d42"))}</p><h2>{managedRules?.title || (th ? __cms("copy_4a6de1e7") : __cms("copy_9f8c7351"))}</h2></header>
+			<ul>{(managedRules?.items?.length ? managedRules.items : [{title: th ? __cms("copy_2bd7ca05") : __cms("copy_bc44e082")}, {title: th ? __cms("copy_a53219ae") : __cms("copy_96962803")}, {title: th ? __cms("copy_f941bdf3") : __cms("copy_8c3b5fd1")}, {title: th ? __cms("copy_d5c0e355") : __cms("copy_0a1ebce0")}]).map((item) => <li>{item.title}</li>)}</ul>
 		</div>
 	</section>
 
 	<section class="commission-list section">
 		<div class="container">
-			<header class="section-head"><div><p class="eyebrow">{managedList?.eyebrow || (th ? "หนึ่งแกนงาน หลายระดับความลึก" : "One body of work, several depths")}</p><h2>{managedList?.title || (th ? "เริ่มให้แคบ แล้วลงลึกเท่าที่ระบบจริงต้องการ" : "Begin narrowly. Go only as deep as the real system requires.")}</h2></div><p class="section-head__guide">{managedList?.body || (th ? "ไม่ต้องไล่จาก 01 — เริ่มจากประโยคที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วดูว่างานในระดับนั้นให้อะไร" : "You do not have to begin at 01. Start with the sentence closest to what is happening, then see what that depth of work provides.")}</p></header>
+			<header class="section-head"><div><p class="eyebrow">{managedList?.eyebrow || (th ? __cms("copy_c834cb0f") : __cms("copy_0e4e99ce"))}</p><h2>{managedList?.title || (th ? __cms("copy_f429a07c") : __cms("copy_4ce7c08d"))}</h2></div><p class="section-head__guide">{managedList?.body || (th ? __cms("copy_192d50e4") : __cms("copy_152cc927"))}</p></header>
 			<div class="commission-list__items">
 				{coreServicePathway.map((service) => (
 					<a href={servicePath(service.slug, lang)}>
@@ -59,11 +63,11 @@ const heroHeadline = th && managedHero?.headline === "เมื่อรู้�
 						<header class="commission-list__identity">
 							<span>{service.level}</span>
 							<div>{!th && <small>{override?.eyebrow || service.name.en}</small>}<h3>{th ? service.name.th : (override?.title || service.short.en)}</h3></div>
-							<b>{th ? "ดูชิ้นงานและวิธีใช้" : "View outputs and use"}<i aria-hidden="true">↗</i></b>
+							<b>{th ? __cms("copy_820144ab") : __cms("copy_08ea9912")}<i aria-hidden="true">↗</i></b>
 						</header>
 						<div class="commission-list__body">
-							<div class="commission-list__situation"><small>{th ? "เริ่มที่นี่ เมื่อคุณกำลังคิดว่า" : "Begin here when you are thinking"}</small><blockquote>“{override?.note || service.feltSituation[lang]}”</blockquote></div>
-							<div class="commission-list__contract"><small>{th ? "เมื่อจบงาน คุณจะถืออะไรไปใช้ต่อ" : "What you can carry forward"}</small><p>{service.clientOutcome[lang]}</p><div class="commission-list__output"><span>{th ? "สิ่งส่งมอบหลักหนึ่งชุด" : "One integrated delivery package"}</span><div><strong>{service.deliveryPackage.name[lang]}</strong><small>{service.deliveryPackage.use[lang]}</small><em>{service.deliveryPackage.compositionNote[lang]}</em></div></div><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "การลงทุน" : "Investment"}</dt><dd>{service.price[lang]}</dd></div></dl></div>
+							<div class="commission-list__situation"><small>{th ? __cms("copy_781cfbb2") : __cms("copy_f4bb9d29")}</small><blockquote>“{override?.note || service.feltSituation[lang]}”</blockquote></div>
+							<div class="commission-list__contract"><small>{th ? __cms("copy_cea8053f") : __cms("copy_1ec0ed07")}</small><p>{service.clientOutcome[lang]}</p><div class="commission-list__output"><span>{th ? __cms("copy_50a8b982") : __cms("copy_1870fd41")}</span><div><strong>{service.deliveryPackage.name[lang]}</strong><small>{service.deliveryPackage.use[lang]}</small><em>{service.deliveryPackage.compositionNote[lang]}</em></div></div><dl><div><dt>{th ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? __cms("copy_3e4c08bb") : __cms("copy_40754039")}</dt><dd>{service.price[lang]}</dd></div></dl></div>
 						</div>
 						</> })()}
 					</a>
@@ -74,13 +78,13 @@ const heroHeadline = th && managedHero?.headline === "เมื่อรู้�
 
 	<section class="advisory section">
 		<div class="container advisory__grid">
-			<div><p class="eyebrow">{managedAdvisory?.eyebrow || (th ? "ทางคู่ขนาน" : "Parallel path")}</p><h2>{managedAdvisory?.title || advisory.name[lang]}</h2><blockquote>“{managedAdvisory?.note || advisory.feltSituation[lang]}”</blockquote></div>
-			<div><p>{managedAdvisory?.body || advisory.commission[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? "ดูชิ้นงานและขอบเขตงานที่ปรึกษา" : "Review the advisory commission"} →</a></div>
+			<div><p class="eyebrow">{managedAdvisory?.eyebrow || (th ? __cms("copy_ec52fc01") : __cms("copy_f49e34a0"))}</p><h2>{managedAdvisory?.title || advisory.name[lang]}</h2><blockquote>“{managedAdvisory?.note || advisory.feltSituation[lang]}”</blockquote></div>
+			<div><p>{managedAdvisory?.body || advisory.commission[lang]}</p><dl><div><dt>{th ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</dt><dd>{advisory.duration[lang]}</dd></div><div><dt>{th ? __cms("copy_1a425f68") : __cms("copy_93c91c85")}</dt><dd>{advisory.price[lang]}</dd></div></dl><a href={servicePath(advisory.slug, lang)}>{th ? __cms("copy_2386147c") : __cms("copy_f1f1ed02")} →</a></div>
 		</div>
 	</section>
 
 	<section class="stop-logic section">
-		<div class="container stop-logic__grid"><div><p class="eyebrow">{managedStop?.eyebrow || (th ? "ไม่จำเป็นต้องเดินต่อทุกระดับ" : "No mandatory progression")}</p><h2>{managedStop?.title || (th ? "หยุด จัดการเอง หรือส่งต่อ อาจเป็นคำตอบที่ถูกต้อง" : "Stop, self-handle, or refer can be the correct result.")}</h2></div><div><p>{managedStop?.body || (th ? "SE Ocean ไม่ได้วัดความสำเร็จจากการพาลูกค้าไปสู่งานที่ใหญ่ที่สุด แต่วัดจากการที่ลูกค้าตัดสินใจลงลึกเท่าที่มีเหตุผลรองรับ" : "SE Ocean does not measure success by moving a client into the largest engagement. Success is choosing only the depth that the evidence can justify.")}</p><a class="btn btn-primary btn-lg" href={`${prefix}/apply`}>{th ? "เล่าสิ่งที่กำลังเกิดขึ้น" : "Share what is happening"} →</a></div></div>
+		<div class="container stop-logic__grid"><div><p class="eyebrow">{managedStop?.eyebrow || (th ? __cms("copy_fb4efefb") : __cms("copy_7a73d700"))}</p><h2>{managedStop?.title || (th ? __cms("copy_2da8bfc4") : __cms("copy_41415a57"))}</h2></div><div><p>{managedStop?.body || (th ? __cms("copy_3daf7ee6") : __cms("copy_207ab153"))}</p><a class="btn btn-primary btn-lg" href={__cms.format("link_66b23009",[prefix])}>{th ? __cms("copy_f2219860") : __cms("copy_339b4680")} →</a></div></div>
 	</section>
 </Base>
 

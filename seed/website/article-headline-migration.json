@@ -1,0 +1,104 @@
+[
+  {
+    "slug": "recurring-organizational-problems",
+    "language": "en",
+    "from": "Why Recurring Problems Survive New Tools and Reorganizations",
+    "to": "Why Organizational Problems Keep Recurring After New Tools and Restructuring"
+  },
+  {
+    "slug": "ai-accountability-undefined",
+    "language": "en",
+    "from": "AI Adoption Fails When Accountability Is Undefined",
+    "to": "AI Adoption and Accountability: Define Ownership, Human Review, and Exceptions Before Launch"
+  },
+  {
+    "slug": "decision-path-before-workflow",
+    "language": "en",
+    "from": "Find the Decision Path Before Redesigning a Workflow",
+    "to": "Workflow Redesign: Map Decision Rights and Approval Bottlenecks Before Changing the Process"
+  },
+  {
+    "slug": "wrong-business-problem",
+    "language": "th",
+    "from": "เมื่อแก้ปัญหาธุรกิจไม่ตรงจุด",
+    "to": "แก้ปัญหาธุรกิจไม่ตรงจุด: วิธีแยกอาการออกจากสาเหตุก่อนเลือกทางแก้"
+  },
+  {
+    "slug": "structural-coherence-business",
+    "language": "th",
+    "from": "ธุรกิจที่ดูปกติ แข็งแรงแค่ไหน?",
+    "to": "Structural Coherence คืออะไร: เมื่อโครงสร้างองค์กรดูดี แต่คนกับงานยังไม่สอดคล้องกัน"
+  },
+  {
+    "slug": "founder-bottleneck",
+    "language": "th",
+    "from": "เมื่อทุกเรื่องรอเจ้าของตัดสินใจ",
+    "to": "เจ้าของธุรกิจต้องตัดสินใจทุกเรื่อง: รู้ทันคอขวดและเริ่มกระจายอำนาจให้ทีม"
+  },
+  {
+    "slug": "decisions-return-to-leader",
+    "language": "en",
+    "from": "Why Important Decisions Keep Returning to One Leader",
+    "to": "Founder Bottleneck: Why Decisions Return to the Leader and What to Examine First"
+  },
+  {
+    "slug": "tool-not-the-problem",
+    "language": "th",
+    "from": "เมื่อเครื่องมือเผยโครงสร้างเดิม",
+    "to": "ซื้อซอฟต์แวร์ใหม่แล้วงานยังติดขัด: ตรวจขั้นตอนงานและความรับผิดชอบก่อนเปลี่ยนระบบ"
+  },
+  {
+    "slug": "automation-readiness-before-tools",
+    "language": "th",
+    "from": "ก่อนทำระบบอัตโนมัติ",
+    "to": "ก่อนทำ Automation: เช็กความพร้อมของขั้นตอนงาน คน และกติกาการตัดสินใจ"
+  },
+  {
+    "slug": "before-you-adopt-ai",
+    "language": "en",
+    "from": "Before You Ask People to Adopt AI, Decide What Work Should Change",
+    "to": "AI Adoption at Work: Four Decisions to Make Before Asking Your Team to Use AI"
+  },
+  {
+    "slug": "before-ai-into-work",
+    "language": "th",
+    "from": "ก่อนนำ AI มาใช้กับทีม",
+    "to": "ก่อนนำ AI มาใช้ในองค์กร: กำหนดงาน บทบาท และความรับผิดชอบให้ชัด"
+  },
+  {
+    "slug": "tools-make-confusion-faster",
+    "language": "en",
+    "from": "When Tools Make Old Confusion Faster",
+    "to": "Technology Adoption: Five Boundaries to Clarify Before New Tools Amplify Confusion"
+  },
+  {
+    "slug": "tools-make-confusion-faster",
+    "language": "th",
+    "from": "เมื่อเครื่องมือเร่งความสับสน",
+    "to": "นำเทคโนโลยีมาใช้แล้วงานยิ่งสับสน: 5 ขอบเขตที่ต้องชัดก่อนวัดผลการใช้งาน"
+  },
+  {
+    "slug": "before-costly-change",
+    "language": "en",
+    "from": "Before You Hire, Restructure, or Add Approval: Test the Story First",
+    "to": "Before Hiring or Restructuring: Test Which Problem the Change Will Solve and Who Carries the Cost"
+  },
+  {
+    "slug": "before-costly-change",
+    "language": "th",
+    "from": "ก่อนเพิ่มคนหรือปรับโครงสร้าง",
+    "to": "ก่อนเพิ่มคนหรือปรับโครงสร้างองค์กร: ตรวจให้ชัดว่าจะแก้ปัญหาอะไร และใครรับภาระเพิ่ม"
+  },
+  {
+    "slug": "ai-adoption-vs-transformation",
+    "language": "en",
+    "from": "AI Adoption vs AI Transformation: What Actually Changes?",
+    "to": "AI Adoption vs AI Transformation: How Much Organizational Change Does Your Business Need?"
+  },
+  {
+    "slug": "ai-adoption-vs-transformation",
+    "language": "th",
+    "from": "ใช้ AI กับเปลี่ยนองค์กร ต่างกันอย่างไร?",
+    "to": "AI Adoption กับ AI Transformation ต่างกันอย่างไร: องค์กรควรปรับงานแค่ไหนก่อนลงทุน"
+  }
+]

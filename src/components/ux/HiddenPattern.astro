@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-HiddenPattern");
+
 interface Props {
 	eyebrow?: string;
 	title: string;
@@ -18,7 +21,7 @@ const { eyebrow, title, body, signals = [], shift, bodyAttrs } = Astro.props;
 		{body && <p class="hidden-pattern__body" {...bodyAttrs}>{body}</p>}
 	</div>
 	{signals.length > 0 && (
-		<ul class="hidden-pattern__signals" aria-label="Pattern signals">
+		<ul class="hidden-pattern__signals" aria-label={__cms("aria_label_411fb88d")}>
 			{signals.map((signal) => <li>{signal}</li>)}
 		</ul>
 	)}

@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-Logo");
+
 /**
  * SE Ocean wordmark + wave mark lockup.
  *
@@ -39,6 +42,7 @@ const wordmarkColor =
 		: variant === "light"
 			? "var(--ink-1)"
 			: "currentColor";
+const gradientId = `seo-logo-grad-${crypto.randomUUID()}`;
 ---
 
 <span class:list={["seo-logo", `seo-logo--${variant}`, className]}>
@@ -47,19 +51,18 @@ const wordmarkColor =
 		viewBox="0 0 32 32"
 		fill="none"
 		xmlns="http://www.w3.org/2000/svg"
-		role="img"
 		aria-hidden="true"
 		style={`width:${markSize}px;height:${markSize}px;`}
 	>
 		<defs>
-			<linearGradient id="seo-logo-grad" x1="0" y1="0" x2="1" y2="0">
+			<linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="0">
 				<stop offset="0" stop-color="var(--accent-indigo)"></stop>
 				<stop offset="1" stop-color="var(--accent-amber)"></stop>
 			</linearGradient>
 		</defs>
 		<g
 			fill="none"
-			stroke="url(#seo-logo-grad)"
+			stroke={`url(#${gradientId})`}
 			stroke-width="1.6"
 			stroke-linecap="round"
 		>
@@ -70,9 +73,7 @@ const wordmarkColor =
 	</svg>
 	{
 		showWordmark && (
-			<span class="seo-logo-text" style={`color:${wordmarkColor};`}>
-				SE Ocean
-			</span>
+			<span class="seo-logo-text" style={`color:${wordmarkColor};`}>{__cms("span_b8508d0c")}</span>
 		)
 	}
 </span>

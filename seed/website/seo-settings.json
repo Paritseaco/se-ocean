@@ -1,0 +1,11 @@
+{
+  "title": "SE Ocean",
+  "tagline": "คลี่โจทย์ซับซ้อน วางกลยุทธ์ให้ธุรกิจไปต่อ",
+  "url": "https://seocean.co.th",
+  "seo": {
+    "titleSeparator": " — ",
+    "disallowAiTraining": false
+  },
+  "defaultOgImageSource": "/og-company.png",
+  "defaultOgImageAlt": "SE Ocean — Business strategy, problem-solving and practical work connecting business, people and systems."
+}

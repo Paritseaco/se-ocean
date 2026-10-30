@@ -1,4 +1,9 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ServicePathPage");
+
+import SectionHeadline from './SectionHeadline.astro';
+import ServiceOverview from "./ServiceOverview.astro";
 import Base from "../layouts/Base.astro";
 import { coreServicePathway, servicePath, type ServiceLang, type ServicePathwayItem } from "../data/service-pathway";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
@@ -6,7 +11,7 @@ import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 interface Props { lang?: ServiceLang; service: ServicePathwayItem }
 const { lang = "en", service } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const managed = await getManagedPageCopy(servicePath(service.slug, "en"), lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
@@ -18,96 +23,98 @@ const managedOutputItems = service.outputs.map((_, index) => blockByKey(managed.
 const isProblemFirstRead = service.slug === "problem-first-read";
 const pageTitle = isProblemFirstRead
 	? (th
-		? "อ่านปัญหาก่อนตัดสินใจคืออะไร: สิ่งที่จะได้รับและสิ่งที่งานนี้ยังไม่อ้าง"
-		: "What is a Problem First Read? A bounded paid first step for one difficult decision.")
+		? __cms("page_4c3f666f")
+		: __cms("page_5104acb5"))
 	: service.name[lang];
 const pageDescription = isProblemFirstRead
 	? (th
-		? "งานเริ่มต้นแบบมีขอบเขตสำหรับปัญหาจริงหนึ่งเรื่อง: อ่านข้อมูลล่วงหน้า คุย 90 นาที และรับบันทึก 3–5 หน้าภายใน 3 วันทำการ โดยไม่อ้างว่าเป็นการวินิจฉัยเต็มรูปแบบ"
-		: "A bounded paid first step for one live problem: pre-read, a 90-minute session, and a 3–5 page decision note within three working days—without claiming a full diagnosis.")
+		? __cms("page_214fbda6")
+		: __cms("page_ac88ad80"))
 	: service.commission[lang];
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
 	name: service.name[lang],
 	description: service.commission[lang],
-	provider: { "@type": "Organization", name: "SE Ocean", url: "https://seocean.co.th" },
-	areaServed: "Worldwide",
+	provider: { "@type": "Organization", name: __cms("page_8ac5f06b"), url: "https://seocean.co.th" },
+	areaServed: __cms("text_42605c01"),
 };
 ---
 
 <Base lang={lang} title={pageTitle} description={pageDescription} structuredData={structuredData}>
-	<section class="situation-hero">
+	<ServiceOverview lang={lang} name={service.name[lang]} description={service.commission[lang]} outputs={service.outputs.map(output=>output.name[lang])} entry={service.slug} price={service.price[lang]} duration={service.duration[lang]} />
+	<div class="container service-situation-reading"><details class="suite-disclosure"><summary>{th?__cms("copy_2a8bdf52"):__cms("copy_5f3ec0ed")}</summary>	<section class="service-situation">
 		<div class="container situation-hero__grid">
-			<div><a href={`${prefix}/services`}>← {th ? "งานที่ว่าจ้างได้" : "Commissionable work"}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? "สถานการณ์ที่เราช่วยถือและทำความเข้าใจ" : "The situation we can help hold and understand")}</p><h1>“{managedHero?.title || service.feltSituation[lang]}”</h1><p class="situation-hero__note">{managedHero?.body || (th ? "ประโยคนี้เป็นพื้นที่เริ่มต้น ไม่ใช่การสรุปแทนคุณ เราจะยังไม่ถือว่าปัญหาอยู่ตรงไหนจนกว่าหลักฐานจะรองรับ" : "This is a place to begin, not a conclusion made for you. We do not decide where the problem sits until the evidence supports it.")}</p></div>
-			<aside><span>{th ? "สถานะการตัดสินใจ" : "Decision state"}</span><strong>{managedHero?.principle || service.decisionState[lang]}</strong></aside>
+			<div><a href={__cms.format("link_919d44f9",[prefix])}>← {th ? __cms("copy_5a37b4a3") : __cms("copy_41438b47")}</a><p class="eyebrow">{managedHero?.eyebrow || (th ? __cms("copy_00a4ee4c") : __cms("copy_967ac9cf"))}</p><p class="service-situation-quote">“{managedHero?.title || service.feltSituation[lang]}”</p><p class="situation-hero__note">{managedHero?.body || (th ? __cms("copy_3040429a") : __cms("copy_20e98610"))}</p></div>
+			<aside><span>{th ? __cms("copy_53986c7d") : __cms("copy_2c8a29c6")}</span><strong>{managedHero?.principle || service.decisionState[lang]}</strong></aside>
 		</div>
 	</section>
+</details></div>
 
 	<section class="commission-intro section">
 		<div class="container commission-intro__grid">
-				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? "งานที่คุณกำลังว่าจ้าง" : "The work you are commissioning")}</p><h2>{managedCommission?.title || (isProblemFirstRead ? (th ? "คุณกำลังซื้ออะไร" : "What you are buying") : service.name[lang])}</h2></header>
-				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "Stopping point"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{isProblemFirstRead && <nav class="service-quick-links" aria-label={th ? "ทางลัดรายละเอียดงาน" : "Service detail shortcuts"}><a href="#outputs-title">{th ? "ดูสิ่งที่จะได้รับ" : "See what you receive"} ↓</a><a href="#work-boundaries">{th ? "ดูสิ่งที่งานนี้ยังไม่รวม" : "See what this does not include"} ↓</a></nav>}{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
+				<header><p class="eyebrow">{managedCommission?.eyebrow || (th ? __cms("copy_c7412972") : __cms("copy_18ccff0d"))}</p><SectionHeadline>{managedCommission?.title || (isProblemFirstRead ? (th ? __cms("copy_4f19b004") : __cms("copy_9bf7f57a")) : service.name[lang])}</SectionHeadline></header>
+				<div><p class="commission-copy">{managedCommission?.body || service.commission[lang]}</p><dl><div><dt>{th ? __cms("copy_9b6d39af") : __cms("copy_0e27279b")}</dt><dd>{service.participants[lang]}</dd></div><div><dt>{th ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? __cms("copy_1a425f68") : __cms("copy_93c91c85")}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? __cms("copy_5939ba6c") : __cms("copy_ccc779b8")}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>{isProblemFirstRead && <nav class="service-quick-links" aria-label={th ? __cms("aria_label_9e04870c") : __cms("aria_label_1aae026c")}><a href={__cms("href_a96347a1")}>{th ? __cms("copy_f8927dcb") : __cms("copy_906e292a")} ↓</a><a href={__cms("href_9e2a5940")}>{th ? __cms("copy_3cd8402c") : __cms("copy_564a9d70")} ↓</a></nav>}{service.outputNote && <p class="output-note">{service.outputNote[lang]}</p>}</div>
 		</div>
 	</section>
 
-	{service.kind !== "advisory" && <nav class="depth-nav" aria-label={th ? "ระดับงาน" : "Service depth"}><div class="container">{coreServicePathway.map((item) => <a class:list={{ active: item.slug === service.slug }} href={servicePath(item.slug, lang)}><span>{item.level}</span>{item.name[lang]}</a>)}</div></nav>}
+	{service.kind !== "advisory" && <nav class="depth-nav" aria-label={th ? __cms("aria_label_9c5e19c8") : __cms("aria_label_b598a983")}><div class="container">{coreServicePathway.map((item) => <a class:list={{ active: item.slug === service.slug }} href={servicePath(item.slug, lang)}><span>{item.level}</span>{item.name[lang]}</a>)}</div></nav>}
 
 	<section class="fit section">
-		<div class="container fit__grid"><article><p class="eyebrow">{managedFit?.eyebrow || (th ? "งานนี้มีประโยชน์เมื่อ" : "This work is useful when")}</p><ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul></article><article><p class="eyebrow">{managedFit?.title || (th ? "ไม่ควรใช้เป็นทางลัดเมื่อ" : "This should not become a shortcut when")}</p><ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul></article></div>
+		<div class="container fit__grid"><article><p class="eyebrow">{managedFit?.eyebrow || (th ? __cms("copy_1c3490b9") : __cms("copy_1f19d381"))}</p><ul>{service.for[lang].map((item) => <li>{item}</li>)}</ul></article><article><p class="eyebrow">{managedFit?.title || (th ? __cms("copy_9ef52742") : __cms("copy_36aaa3d0"))}</p><ul>{service.notFor[lang].map((item) => <li>{item}</li>)}</ul></article></div>
 	</section>
 
-	{service.scopes && <section class="scopes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "ขอบเขตภายในงานเดียว" : "Scopes within one service"}</p><h2>{th ? "เพิ่มความลึกได้ โดยไม่ต้องเรียนรู้ชื่อบริการเพิ่ม" : "Change the depth without multiplying the catalogue."}</h2></header><div class="scopes__grid">{service.scopes.map((scope) => <article><h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p><dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? "ผู้เกี่ยวข้อง" : "Participants"}</dt><dd>{scope.participants[lang]}</dd></div>}</dl></article>)}</div></div></section>}
+	{service.scopes && <section class="scopes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? __cms("copy_56b2685f") : __cms("copy_74112fda")}</p><SectionHeadline>{th ? __cms("copy_58389577") : __cms("copy_30497122")}</SectionHeadline></header><div class="scopes__grid">{service.scopes.map((scope) => <article><h3>{scope.name[lang]}</h3><p>{scope.description[lang]}</p><dl><div><dt>{th ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</dt><dd>{scope.duration[lang]}</dd></div><div><dt>{th ? __cms("copy_1a425f68") : __cms("copy_93c91c85")}</dt><dd>{scope.price[lang]}</dd></div>{scope.participants && <div><dt>{th ? __cms("copy_9b6d39af") : __cms("copy_0e27279b")}</dt><dd>{scope.participants[lang]}</dd></div>}</dl></article>)}</div></div></section>}
 
 	<section class="outputs section" aria-labelledby="outputs-title">
 		<div class="container">
 			<header class="outputs__intro">
-				<div><p class="eyebrow">{managedOutputs?.eyebrow || (th ? "สิ่งที่คุณจะได้รับเมื่อจบงาน" : "What you will hold when the work ends")}</p><h2 id="outputs-title">{isProblemFirstRead ? (th ? "หลังจบงาน คุณจะถืออะไรกลับไป" : "What you will hold after the work ends.") : (th ? "หนึ่งชุดส่งมอบที่ประกอบขึ้นตามโจทย์จริง" : "One coherent delivery package composed for the real problem.")}</h2></div>
+				<div><p class="eyebrow">{managedOutputs?.eyebrow || (th ? __cms("copy_c49f51d4") : __cms("copy_4a86d1b4"))}</p><SectionHeadline id="outputs-title">{isProblemFirstRead ? (th ? __cms("copy_7d8ecc72") : __cms("copy_1a660c9c")) : (th ? __cms("copy_b82de0ae") : __cms("copy_9e059b57"))}</SectionHeadline></div>
 				<p>{managedOutputs?.body || service.clientOutcome[lang]}</p>
 			</header>
 			<article class="delivery-package">
-				<header><span>{th ? "สิ่งส่งมอบหลัก" : "Primary delivery"}</span><h3>{service.deliveryPackage.name[lang]}</h3><p>{service.deliveryPackage.compositionNote[lang]}</p></header>
+				<header><span>{th ? __cms("copy_6b5a37d3") : __cms("copy_c5e95703")}</span><h3>{service.deliveryPackage.name[lang]}</h3><p>{service.deliveryPackage.compositionNote[lang]}</p></header>
 				<dl>
-					<div><dt>{th ? "สิ่งนี้คืออะไร" : "What it is"}</dt><dd>{service.deliveryPackage.form[lang]}</dd></div>
-					<div><dt>{th ? "นำไปใช้อย่างไร" : "How to use it"}</dt><dd>{service.deliveryPackage.use[lang]}</dd></div>
-					<div><dt>{th ? "ช่วยอะไร" : "What it changes"}</dt><dd>{service.deliveryPackage.value[lang]}</dd></div>
+					<div><dt>{th ? __cms("copy_0055871c") : __cms("copy_1f36becc")}</dt><dd>{service.deliveryPackage.form[lang]}</dd></div>
+					<div><dt>{th ? __cms("copy_c6635b5d") : __cms("copy_ffa04c25")}</dt><dd>{service.deliveryPackage.use[lang]}</dd></div>
+					<div><dt>{th ? __cms("copy_cc0c11ce") : __cms("copy_09806456")}</dt><dd>{service.deliveryPackage.value[lang]}</dd></div>
 				</dl>
 			</article>
-			<p class="authority-completeness">{th ? "เราไม่ตัดสินใจแทนคุณ แต่ต้องส่งมอบงานให้ครบพอที่คุณจะเห็นทางเลือก ผลที่ตามมา ความเสี่ยง และสิ่งที่ยังต้องรู้ก่อนเลือก การรักษาอำนาจตัดสินใจของลูกค้าไม่ใช่เหตุผลให้งานจบแบบค้างคา" : "We do not make the executive decision for you. We do complete the work to the agreed decision point, so you can see the options, consequences, risks, and remaining unknowns before choosing. Preserving client authority is not an excuse for incomplete delivery."}</p>
+			<p class="authority-completeness">{th ? __cms("copy_16354631") : __cms("copy_17702b32")}</p>
 			<div class="outputs__components">
-				<header><p class="eyebrow">{th ? "องค์ประกอบที่อาจจำเป็น" : "Components selected when needed"}</p><h3>{th ? "ไม่ได้ใส่ทุกอย่างเพียงเพื่อให้รายงานดูครบ" : "Nothing is included merely to make the report look complete."}</h3><p>{th ? "เราเลือกเฉพาะส่วนที่ช่วยอธิบายปัญหา รองรับการตัดสินใจ หรือทำให้ทีมใช้ต่อได้ในขอบเขตที่ตกลง" : "We include only what explains the problem, supports the decision, or lets the team carry the agreed scope forward."}</p></header>
+				<header><p class="eyebrow">{th ? __cms("copy_e0739e0a") : __cms("copy_695e044c")}</p><h3>{th ? __cms("copy_b02659c9") : __cms("copy_008ea8d3")}</h3><p>{th ? __cms("copy_77959740") : __cms("copy_01948f36")}</p></header>
 				<div class="outputs__list">
 				{service.outputs.map((output, index) => {
 					const override = managedOutputItems[index];
 					return (
 					<article>
-						<header><span>{th ? "เลือกเมื่อจำเป็น" : "As required"}</span><h3>{override?.title || output.name[lang]}</h3></header>
+						<header><span>{th ? __cms("copy_3b00ebe6") : __cms("copy_2c9d4877")}</span><h3>{override?.title || output.name[lang]}</h3></header>
 						<dl>
-							<div><dt>{th ? "ส่วนนี้ทำหน้าที่อะไร" : "What this component does"}</dt><dd>{override?.body || output.form[lang]}</dd></div>
-							<div><dt>{th ? "นำไปใช้อย่างไร" : "How to use it"}</dt><dd>{override?.note || output.use[lang]}</dd></div>
-							<div><dt>{th ? "ช่วยอะไร" : "What it changes"}</dt><dd>{override?.principle || output.value[lang]}</dd></div>
+							<div><dt>{th ? __cms("copy_d23e194a") : __cms("copy_a3f81e55")}</dt><dd>{override?.body || output.form[lang]}</dd></div>
+							<div><dt>{th ? __cms("copy_c6635b5d") : __cms("copy_ffa04c25")}</dt><dd>{override?.note || output.use[lang]}</dd></div>
+							<div><dt>{th ? __cms("copy_cc0c11ce") : __cms("copy_09806456")}</dt><dd>{override?.principle || output.value[lang]}</dd></div>
 						</dl>
 					</article>
 				)})}
 				</div>
 			</div>
-			<aside class="evidence-validity"><strong>{th ? "ฐานเวลาของชิ้นงาน" : "Evidence and time boundary"}</strong><p>{service.evidenceValidity[lang]}</p></aside>
+			<aside class="evidence-validity"><strong>{th ? __cms("copy_beb59709") : __cms("copy_96369dca")}</strong><p>{service.evidenceValidity[lang]}</p></aside>
 		</div>
 	</section>
 
-	{service.deliveryModes && <section class="delivery-modes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? "เลือกจุดจบก่อนเริ่ม" : "Choose the stopping point before work begins"}</p><h2>{th ? "ออกแบบเพื่อช่วยตัดสินใจก็ได้ หรือออกแบบให้ทีมอื่นนำไปต่อก็ได้" : "Stop with a decision-ready design, or extend it until another team can carry it forward."}</h2></header><div class="delivery-modes__grid">{service.deliveryModes.map((mode, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{mode.name[lang]}</h3><p>{mode.description[lang]}</p><p class="mode-price"><strong>{th ? "ราคา" : "Price"}</strong> {mode.pricing[lang]}</p><ul>{mode.includes[lang].map((item) => <li>{item}</li>)}</ul></article>)}</div>{service.capabilityPath && <aside class="capability-path"><strong>{th ? "ก่อนให้ทีมภายในนำแบบไปใช้" : "Before an internal team carries the design"}</strong><p>{service.capabilityPath[lang]}</p></aside>}{service.capabilitySupport && <div class="capability-support"><article><span>{th ? "รวมอยู่ในงานออกแบบ" : "Included in architecture"}</span><p>{service.capabilitySupport.included[lang]}</p></article><article><span>{th ? "แยกเป็นงานเตรียมความพร้อมเมื่อจำเป็น" : "Separate capability work when required"}</span><p>{service.capabilitySupport.separate[lang]}</p></article></div>}</div></section>}
+	{service.deliveryModes && <section class="delivery-modes section"><div class="container"><header class="section-head"><p class="eyebrow">{th ? __cms("copy_2dd83489") : __cms("copy_b2048fd6")}</p><SectionHeadline>{th ? __cms("copy_0cbe340b") : __cms("copy_8a0abd50")}</SectionHeadline></header><div class="delivery-modes__grid">{service.deliveryModes.map((mode, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><h3>{mode.name[lang]}</h3><p>{mode.description[lang]}</p><p class="mode-price"><strong>{th ? __cms("copy_1a425f68") : __cms("copy_93c91c85")}</strong> {mode.pricing[lang]}</p><ul>{mode.includes[lang].map((item) => <li>{item}</li>)}</ul></article>)}</div>{service.capabilityPath && <aside class="capability-path"><strong>{th ? __cms("copy_b02b70c9") : __cms("copy_b25cffeb")}</strong><p>{service.capabilityPath[lang]}</p></aside>}{service.capabilitySupport && <div class="capability-support"><article><span>{th ? __cms("copy_8ea506fd") : __cms("copy_c9308a8b")}</span><p>{service.capabilitySupport.included[lang]}</p></article><article><span>{th ? __cms("copy_7c2b8064") : __cms("copy_4eed9e50")}</span><p>{service.capabilitySupport.separate[lang]}</p></article></div>}</div></section>}
 
 	<section id="work-boundaries" class="contract-details section">
 		<div class="container contract-details__grid">
-			<article><span>01</span><h2>{th ? "ข้อมูลและการเข้าถึงที่ต้องใช้" : "Information and access required"}</h2><ul>{service.inputs[lang].map((item) => <li>{item}</li>)}</ul></article>
-			<article><span>02</span><h2>{th ? "สิ่งที่ไม่รวมอยู่ในงาน" : "What the work does not include"}</h2><ul>{service.boundaries[lang].map((item) => <li>{item}</li>)}</ul></article>
+			<article><span>01</span><SectionHeadline>{th ? __cms("copy_f9d2853a") : __cms("copy_18145a7d")}</SectionHeadline><ul>{service.inputs[lang].map((item) => <li>{item}</li>)}</ul></article>
+			<article><span>02</span><SectionHeadline>{th ? __cms("copy_fd6ce272") : __cms("copy_39da9b85")}</SectionHeadline><ul>{service.boundaries[lang].map((item) => <li>{item}</li>)}</ul></article>
 		</div>
 	</section>
 
-	{service.specialistApplications && <section class="applications section"><div class="container applications__grid"><header><p class="eyebrow">{th ? "บริบทที่นำงานนี้ไปใช้ได้" : "Specialist applications"}</p><h2>{th ? "AI ขั้นตอนการทำงาน ตัวชี้วัด และการกำกับดูแล คือบริบทของปัญหา ไม่ใช่บริการที่แยกขาดจากกัน" : "AI, workflow, KPI, and governance are applications of the work—not competing service pillars."}</h2></header><ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul></div></section>}
+	{service.specialistApplications && <section class="applications section"><div class="container applications__grid"><header><p class="eyebrow">{th ? __cms("copy_2eabe455") : __cms("copy_42a4360c")}</p><SectionHeadline>{th ? __cms("copy_22e37dad") : __cms("copy_6632dc68")}</SectionHeadline></header><ul>{service.specialistApplications[lang].map((item) => <li>{item}</li>)}</ul></div></section>}
 
 	<section class="next-decision section">
-		<div class="container next-decision__grid"><div><p class="eyebrow">{managedNext?.eyebrow || (th ? "การตัดสินใจที่งานนี้รองรับ" : "The decision this work enables")}</p><h2>{managedNext?.title || service.nextDecision[lang]}</h2></div><div><p>{managedNext?.body || (th ? "งานถัดไปไม่ถูกหักราคาและไม่เกิดขึ้นอัตโนมัติ แต่ละระดับต้องมีเหตุผลและขอบเขตใหม่ของตัวเอง" : "Later work is not automatically credited or opened. Every additional depth requires its own justification and boundary.")}</p><div><a class="btn btn-primary btn-lg" href={`${prefix}/apply?interest=${service.slug}`}>{th ? "เล่าปัญหาเพื่อประเมินความเหมาะสม" : "Share the problem for fit review"} →</a><a href={`${prefix}/problems`}>{th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"} →</a></div></div></div>
+		<div class="container next-decision__grid"><div><p class="eyebrow">{managedNext?.eyebrow || (th ? __cms("copy_50baa8ff") : __cms("copy_07753cb5"))}</p><SectionHeadline>{managedNext?.title || service.nextDecision[lang]}</SectionHeadline></div><div><p>{managedNext?.body || (th ? __cms("copy_a9266faf") : __cms("copy_9c9f4d74"))}</p><div><a class="btn btn-primary btn-lg" href={__cms.format("link_81537e6b",[prefix,service.slug])}>{th ? __cms("copy_17c60216") : __cms("copy_f854e35d")} →</a><a href={__cms.format("link_2b4d76c2",[prefix])}>{th ? __cms("copy_02eeee2c") : __cms("copy_67625974")} →</a></div></div></div>
 	</section>
 </Base>
 

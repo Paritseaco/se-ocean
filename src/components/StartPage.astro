@@ -1,51 +1,59 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-StartPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { commercialExperiment, experimentPath, type CommercialLanguage } from "../data/commercial-experiment";
 
 interface Props { lang?: CommercialLanguage }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const offerPath = experimentPath("offer", lang);
 ---
 
 <Base
 	lang={lang}
-	title={th ? "เริ่มจากคอขวดการตัดสินใจหนึ่งเรื่อง — SE Ocean" : "Start with one decision bottleneck — SE Ocean"}
-	description={th ? "เล่าการตัดสินใจ การอนุมัติ หรือข้อยกเว้นหนึ่งเรื่องที่ย้อนกลับมาหาคุณ เพื่อประเมินความเหมาะสมของงานทบทวนคอขวดการตัดสินใจ" : "Share one recurring decision, approval, or exception so SE Ocean can assess fit for a Decision Bottleneck Review."}
+	title={th ? __cms("title_59df8b09") : __cms("title_18e2acd0")}
+	description={th ? __cms("description_19179b8c") : __cms("description_42a7bd8d")}
 >
 	<section class="start-hero">
 		<div class="container start-hero__grid">
-			<div><a href={offerPath}>← {th ? "ดูขอบเขตงานทบทวน" : "Review the engagement scope"}</a><p class="eyebrow">{th ? "เริ่มจากเรื่องเดียว" : "Start here"}</p><h1>{th ? "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้" : "What keeps coming back to you?"}</h1><p>{th ? "เล่าเพียงหนึ่งการตัดสินใจ การอนุมัติ ข้อยกเว้น หรือพื้นที่งานที่ใช้เวลาของคุณมากเกินไป ไม่ต้องวินิจฉัยสาเหตุมาก่อน" : "Describe one decision, approval, exception, or area of work that requires more of your attention than it should. You do not need to diagnose the cause."}</p></div>
-			<aside data-track-pricing><p class="eyebrow">{commercialExperiment.offerName[lang]}</p><strong>{commercialExperiment.price[lang].label}</strong><dl><div><dt>{th ? "ขอบเขต" : "Scope"}</dt><dd>{th ? "หนึ่งปัญหา หนึ่งขั้นตอน หรือหนึ่งรูปแบบการส่งเรื่องขึ้นมา" : "One problem, workflow, or escalation pattern"}</dd></div><div><dt>{th ? "เวลา" : "Time"}</dt><dd>{commercialExperiment.duration[lang]}</dd></div><div><dt>{th ? "สิ่งที่ได้รับ" : "Output"}</dt><dd>{th ? "แผนภาพ จุดพึ่งพาที่ควรตรวจ และสิ่งที่ควรทดลอง 2–3 ข้อ" : "Flow map, dependency hypotheses, and 2–3 practical tests"}</dd></div></dl><small>{th ? "การส่งข้อมูลยังไม่ใช่การซื้อบริการ ปาริศจะตอบกลับเพื่อยืนยันความเหมาะสมและขั้นตอนชำระเงิน" : "Submitting context is not a purchase. Parit will reply to confirm fit and the payment step."}</small></aside>
+			<div><a href={offerPath}>← {th ? __cms("copy_f2cb45c7") : __cms("copy_582e9d86")}</a><p class="eyebrow">{th ? __cms("copy_22843f48") : __cms("copy_2adc964c")}</p><PageHeadline>{th ? __cms("copy_975f5e0b") : __cms("copy_075bf16c")}</PageHeadline><p>{th ? __cms("copy_c6d46a91") : __cms("copy_624c837b")}</p></div>
+			<aside data-track-pricing><p class="eyebrow">{commercialExperiment.offerName[lang]}</p><strong>{commercialExperiment.price[lang].label}</strong><dl><div><dt>{th ? __cms("copy_b9462a1a") : __cms("copy_b073f6c6")}</dt><dd>{th ? __cms("copy_627bba46") : __cms("copy_068a6bcf")}</dd></div><div><dt>{th ? __cms("copy_f6ead25b") : __cms("copy_33b93476")}</dt><dd>{commercialExperiment.duration[lang]}</dd></div><div><dt>{th ? __cms("copy_fff7e0a6") : __cms("copy_b2439bcb")}</dt><dd>{th ? __cms("copy_ea62c518") : __cms("copy_4d1c8367")}</dd></div></dl><small>{th ? __cms("copy_cdb3c5f2") : __cms("copy_306ffef0")}</small></aside>
 		</div>
 	</section>
 
 	<section class="start-body section">
 		<div class="container start-grid">
 			<aside class="expectation">
-				<p class="eyebrow">{th ? "หลังจากส่งข้อมูล" : "After you submit"}</p>
-				<ol><li><span>01</span><p>{th ? "ปาริศอ่านข้อมูลด้วยตัวเอง" : "Parit reviews the context personally."}</p></li><li><span>02</span><p>{th ? "คุณจะได้รับคำตอบโดยปกติภายใน 2 วันทำการ" : "You can usually expect a reply within two working days."}</p></li><li><span>03</span><p>{th ? "หากไม่เหมาะกับงานนี้ เราจะบอกตรง ๆ และแนะนำทางอื่นเมื่อทำได้" : "If the review is not the right fit, we will say so and suggest another route when possible."}</p></li></ol>
-				<div><strong>{th ? "กรุณาอย่าส่ง" : "Please do not send"}</strong><p>{th ? "รหัสผ่าน ข้อมูลบัตร ข้อมูลสุขภาพ ข้อมูลส่วนบุคคลของพนักงาน หรือเอกสารลับที่ยังไม่จำเป็นต่อการประเมินเบื้องต้น" : "Passwords, card details, health data, employee personal data, or confidential files that are not necessary for an initial fit review."}</p></div>
+				<p class="eyebrow">{th ? __cms("copy_7e45ffa1") : __cms("copy_7a914899")}</p>
+				<ol><li><span>01</span><p>{th ? __cms("copy_5dd8ab69") : __cms("copy_34b58eab")}</p></li><li><span>02</span><p>{th ? __cms("copy_b6a32c2d") : __cms("copy_8196ccff")}</p></li><li><span>03</span><p>{th ? __cms("copy_56f815f3") : __cms("copy_802c918c")}</p></li></ol>
+				<div><strong>{th ? __cms("copy_336decee") : __cms("copy_4e9e017f")}</strong><p>{th ? __cms("copy_038a50c1") : __cms("copy_bf97c380")}</p></div>
 			</aside>
 
 			<form id="inquiry-form" class="start-form" data-lang={lang} data-experiment={commercialExperiment.id}>
-				<header><p class="eyebrow">{th ? "ข้อมูลที่พอสำหรับเริ่มต้น" : "Enough context to begin"}</p><h2>{th ? "ไม่ต้องเตรียมเอกสารให้สมบูรณ์" : "No polished brief required."}</h2><p>{th ? "ช่องที่จำเป็นมีเพียงข้อมูลติดต่อ บริษัท และสิ่งที่ย้อนกลับมาหาคุณ" : "The required fields are contact details, company, and the situation that keeps returning."}</p></header>
+				<header><p class="eyebrow">{th ? __cms("copy_550a65e2") : __cms("copy_da7ddf62")}</p><h2>{th ? __cms("copy_a98a5f65") : __cms("copy_cb0f0f19")}</h2><p>{th ? __cms("copy_86217f58") : __cms("copy_a369f0b7")}</p></header>
 				<input type="hidden" name="language" value={lang} />
 				<input type="hidden" name="interest" value="decision-bottleneck-review" />
 				<input type="hidden" name="timezone" value="" />
-				<div class="two"><label>{th ? "ชื่อ" : "Name"}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? "อีเมล" : "Email"}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
-				<label>{th ? "บริษัท" : "Company"}<input name="organization" autocomplete="organization" maxlength="200" required /></label>
-				<label for="problem_context">{th ? "อะไรยังย้อนกลับมาหาคุณ" : "What keeps coming back to you?"}<span>{th ? "เขียน 1–3 ประโยค อธิบายการตัดสินใจ การอนุมัติ ข้อยกเว้น หรือพื้นที่งานหนึ่งเรื่อง" : "In 1–3 sentences, describe one recurring decision, approval, exception, or area of work."}</span><textarea id="problem_context" name="problem_context" rows="5" maxlength="3000" placeholder={th ? "ตัวอย่าง: ผู้จัดการฝ่ายขายดูแลเป้าหมายเอง แต่ส่วนลดที่นอกกรอบเล็กน้อยยังต้องส่งมาให้ฉันตัดสินใจทุกครั้ง..." : "Example: Our sales manager owns the target, but every discount outside the standard range still comes to me..."} required></textarea></label>
-				<label>{th ? "เคยลองแก้อะไรแล้ว (ไม่บังคับ)" : "What have you already tried? (optional)"}<textarea name="tried" rows="3" maxlength="1800" placeholder={th ? "เช่น เพิ่มผู้จัดการ เขียนขั้นตอนใหม่ หรือกำหนดวงเงินอนุมัติ" : "For example: hired a manager, documented the process, or set approval limits."}></textarea></label>
-				<p class="privacy">{th ? "เราใช้ข้อมูลนี้เพื่อประเมินความเหมาะสมและติดต่อกลับเท่านั้น ไม่เผยแพร่บริบทของคุณ และไม่สร้างคำวินิจฉัยอัตโนมัติ" : "We use this information only to assess fit and reply. We do not publish your context or generate an automatic diagnosis."}</p>
+				<div class="two"><label>{th ? __cms("copy_9b449e21") : __cms("copy_dcd1d522")}<input name="name" autocomplete="name" maxlength="160" required /></label><label>{th ? __cms("copy_a486f0ed") : __cms("copy_969ccbd3")}<input name="email" type="email" autocomplete="email" maxlength="320" required /></label></div>
+				<label>{th ? __cms("copy_a2f7300c") : __cms("copy_de4743c8")}<input name="organization" autocomplete="organization" maxlength="200" required /></label>
+				<label for="problem_context">{th ? __cms("copy_04bc8110") : __cms("copy_075bf16c")}<span>{th ? __cms("copy_4460d648") : __cms("copy_c47fb494")}</span><textarea id="problem_context" name="problem_context" rows="5" maxlength="3000" placeholder={th ? __cms("placeholder_61c4775a") : __cms("placeholder_c934fcad")} required></textarea></label>
+				<label>{th ? __cms("copy_086bd549") : __cms("copy_67dfd215")}<textarea name="tried" rows="3" maxlength="1800" placeholder={th ? __cms("placeholder_4ac1666d") : __cms("placeholder_ee2cf2a1")}></textarea></label>
+				<p class="privacy">{th ? __cms("copy_a0168b67") : __cms("copy_ab7117c8")}</p>
 				<p id="form-error" class="form-error" role="alert"></p>
-				<div class="submit-row"><button class="btn btn-primary btn-lg" type="submit" data-error-message={th ? "ส่งข้อมูลไม่สำเร็จ โปรดลองอีกครั้งหรือส่งอีเมลถึง hello@seocean.co.th" : "Submission failed. Please try again or email hello@seocean.co.th."}>{th ? "ส่งคอขวดให้ปาริศอ่าน" : "Send the bottleneck to Parit"} →</button><a href={`${prefix}/commercial-terms`}>{th ? "เงื่อนไขการว่าจ้าง" : "Commercial terms"}</a></div>
+				<div class="submit-row"><button class="btn btn-primary btn-lg" type="submit" data-error-message={th ? __cms("data_error_message_b9983680") : __cms("data_error_message_502f32c6")}>{th ? __cms("copy_56b09a06") : __cms("copy_d3ac2c1d")} →</button><a href={__cms.format("link_b7435213",[prefix])}>{th ? __cms("copy_89643fa8") : __cms("copy_9854bf4c")}</a></div>
 			</form>
 		</div>
 	</section>
 
 	<script is:inline>
+const __cmsClient_components_StartPage = Object.assign((key) => JSON.parse(document.getElementById("cms-components-StartPage")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-StartPage")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 		const form = document.getElementById("inquiry-form");
 		form?.addEventListener("submit", async (event) => {
 			event.preventDefault();
@@ -63,14 +71,14 @@ const offerPath = experimentPath("offer", lang);
 				if (!response.ok) throw new Error(result.error || "submit_failed");
 				document.dispatchEvent(new CustomEvent("se-ocean:contact-submit"));
 				const language = form.dataset.lang;
-				location.href = `${language === "th" ? "/th" : ""}/apply/thanks?ref=${encodeURIComponent(result.ref)}`;
+				location.href = `${language === "th" ? '' : '/en'}/apply/thanks?ref=${encodeURIComponent(result.ref)}`;
 			} catch {
-				error.textContent = button.dataset.errorMessage || "Submission failed.";
+				error.textContent = button.dataset.errorMessage || __cmsClient_components_StartPage("message_2d31976e");
 				button.disabled = false;
 			}
 		});
 	</script>
-</Base>
+<script is:inline type="application/json" id="cms-components-StartPage" set:html={JSON.stringify(Object.fromEntries(["message_2d31976e"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/></Base>
 
 <style>
 	.start-hero { border-bottom: 1px solid var(--line); background: var(--paper); }

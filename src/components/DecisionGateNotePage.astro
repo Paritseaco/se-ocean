@@ -1,11 +1,16 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-DecisionGateNotePage");
+
+import SectionHeadline from './SectionHeadline.astro';
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 
 interface Props { lang?: "en" | "th" }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 
 const managed = await getManagedPageCopy("/decision-gates/before-restructure", lang);
 Astro.cache.set(managed.cacheHint);
@@ -17,41 +22,41 @@ const managedQuestions = blockByKey(managed.entry, "questions");
 const managedGate = blockByKey(managed.entry, "gate");
 const managedNext = blockByKey(managed.entry, "next");
 const fallbackCopy = th ? {
-	title: "ก่อนปรับโครงสร้าง: ถ้าอำนาจตัดสินใจยังอยู่ที่เดิม การเปลี่ยน reporting line อาจยังไม่เปลี่ยนระบบ",
-	description: "Decision Gate Note แบบ synthetic สำหรับผู้นำที่กำลังพิจารณา restructure เมื่อการตัดสินใจสำคัญยังย้อนกลับมาที่เดิม",
-	label: "Synthetic Decision Gate Note · ไม่ใช่กรณีศึกษาลูกค้า",
-	intro: "บันทึกนี้ใช้สถานการณ์สมมติที่รวม pattern ทั่วไป เพื่อสาธิตวิธีอ่านของ SE Ocean ไม่ใช่ข้อมูลจากองค์กรใดองค์กรหนึ่ง และไม่ควรถูกใช้เป็นคำวินิจฉัยแทนการตรวจหลักฐานจริง",
-	visibleTitle: "สิ่งที่มองเห็นได้",
-	visible: ["มีการเสนอให้ปรับโครงสร้างเพราะการตัดสินใจสำคัญล่าช้าและต้องย้อนกลับมาขอความเห็นจากผู้นำ", "หลังปรับ reporting line แล้ว การอนุมัติ ข้อยกเว้น และคำถามที่มี consequence ยังกลับมาที่คนเดิม", "ทีมมีบทบาทใหม่บนกระดาษ แต่ยังไม่แน่ใจว่าใครมีสิทธิ์ตัดสินใจเมื่อข้อมูลไม่ครบหรือความเสี่ยงสูง"],
-	hypothesisTitle: "สิ่งที่อาจกำลังเกิดขึ้น",
-	hypotheses: [["อำนาจกับความรับผิดชอบไม่ตรงกัน", "โครงสร้างอาจเปลี่ยนชื่อบทบาท แต่ไม่ได้ย้าย permission, information หรือ consequence ที่ทำให้คนตัดสินใจได้จริง"], ["ระบบกำลังส่ง exception กลับขึ้นบน", "ทีมอาจถูกฝึกให้ส่งเรื่องที่คลุมเครือกลับไป เพราะไม่มีเกณฑ์ escalation หรือ acceptance ที่ชัด"], ["ปัญหาอาจอยู่ที่ข้อมูล ไม่ใช่ reporting line", "ผู้ตัดสินใจอาจยังไม่ได้รับข้อมูลในเวลาหรือรูปแบบที่พอจะรับ consequence ได้"]],
-	notTitle: "สิ่งนี้ยังไม่ได้พิสูจน์",
-	not: ["ไม่ได้พิสูจน์ว่าการ restructure ผิด หรือผู้นำไม่ยอมมอบอำนาจ", "ไม่ได้พิสูจน์ว่าทีมขาดความสามารถหรือไม่รับผิดชอบ", "ไม่ได้พิสูจน์ว่าต้องออกแบบ operating model ใหม่ทั้งองค์กร", "ไม่ได้พิสูจน์ว่ามี root cause เดียว"],
-	questionsTitle: "หลักฐานที่ควรตรวจ ก่อนเปลี่ยนโครงสร้างอีกครั้ง",
-	questions: ["ใน decision หนึ่งเรื่องล่าสุด ใครเป็นคนตัดสินใจจริง ใครมีข้อมูล และใครรับผลหากตัดสินใจผิด", "มี exception ประเภทใดที่ถูกส่งกลับขึ้นมา และเกณฑ์ใดทำให้คนรู้ว่าควร escalate", "บทบาทใหม่มี permission ที่ต่างจากเดิมตรงไหน หรือเปลี่ยนเพียง reporting line", "ข้อมูลใดมาถึงช้า ขาดเจ้าของ หรือไม่อยู่ในรูปที่ผู้ตัดสินใจใช้ได้", "ถ้าไม่เปลี่ยนโครงสร้าง มีการเปลี่ยน decision rule, handoff หรือ acceptance condition จุดใดที่ทดสอบได้"],
-	gateTitle: "Decision Gate",
-	gate: "อย่าใช้ restructure เพื่อแก้การตัดสินใจที่ยังไม่ได้อ่านให้เห็นว่าใครมีอำนาจ ใครถือข้อมูล ใครรับ consequence และ exception ถูกส่งต่ออย่างไร",
-	nextTitle: "ก้าวที่รับผิดชอบต่อไป",
-	next: "เลือก decision path หนึ่งเรื่องที่เกิดขึ้นจริง ทำแผนที่ authority, information, handoff และ exception ให้เห็นก่อน หากยังไม่มีหลักฐานพอ ควรหยุดไว้ที่การตรวจ ไม่รีบตั้งชื่อคนหรือออกแบบโครงสร้างใหม่",
-	links: [["อ่าน pattern ที่โครงสร้างเปลี่ยน แต่อำนาจไม่เปลี่ยน", "/th/problems/structure-changes-authority-does-not"], ["ดูวิธีทำ System Diagnostic", "/th/services/system-diagnostic"], ["เริ่มจากปัญหาหนึ่งเรื่อง", "/th/one-problem-brief"]],
+	title: __cms("page_33978194"),
+	description: __cms("page_86647ba5"),
+	label: __cms("page_47740598"),
+	intro: __cms("page_0ad0cef2"),
+	visibleTitle: __cms("page_2ba0765e"),
+	visible: [__cms("page_e89d218e"), __cms("page_09a23989"), __cms("page_f532315e")],
+	hypothesisTitle: __cms("page_6cf49165"),
+	hypotheses: [[__cms("page_957aa375"), __cms("page_2b892c1c")], [__cms("page_a8698085"), __cms("page_1346928f")], [__cms("page_f97f12ef"), __cms("page_a5278a2e")]],
+	notTitle: __cms("page_1f344f9a"),
+	not: [__cms("page_87d1af22"), __cms("page_078833b2"), __cms("page_f01cb56b"), __cms("page_3ec61191")],
+	questionsTitle: __cms("page_67a49cd6"),
+	questions: [__cms("page_fd1e99d9"), __cms("page_309f8c63"), __cms("page_167caf1e"), __cms("page_796749f1"), __cms("page_b90f109e")],
+	gateTitle: __cms("page_0ce240e9"),
+	gate: __cms("page_6ec4af27"),
+	nextTitle: __cms("page_6563d6d1"),
+	next: __cms("page_e3c55509"),
+	links: [[__cms("page_912da887"), "/problems/structure-changes-authority-does-not"], [__cms("page_d813f468"), "/services/system-diagnostic"], [__cms("page_5a68f42e"), "/one-problem-brief"]],
 } : {
-	title: "Before You Restructure: A new reporting line may not change a system whose decision authority stays where it was",
-	description: "A synthetic Decision Gate Note for leaders considering restructuring when consequential decisions still return to the same place.",
-	label: "Synthetic Decision Gate Note · Not a client case",
-	intro: "This note uses a composite scenario to make SE Ocean’s reading method visible. It is not drawn from one organization and should not be treated as a diagnosis without examining real evidence.",
-	visibleTitle: "What is visible",
-	visible: ["A restructure is proposed because consequential decisions are slow and repeatedly return to leadership for approval.", "After reporting lines change, approvals, exceptions, and high-consequence questions still return to the same person.", "Teams have new roles on paper but cannot tell who may decide when information is incomplete or risk is high."],
-	hypothesisTitle: "What may be happening",
-	hypotheses: [["Authority and responsibility do not match", "The structure may rename roles without moving the permission, information, or consequence required to decide."], ["The system is sending exceptions upward", "Teams may have learned to escalate ambiguity because escalation triggers and acceptance conditions are unclear."], ["The information path is the constraint", "The decision owner may not receive the information in time or in a form that makes the consequence holdable."]],
-	notTitle: "What this does not yet prove",
-	not: ["It does not prove that the restructure was wrong or that a leader refuses to delegate.", "It does not prove that a team lacks capability or accountability.", "It does not prove that the whole operating model needs redesign.", "It does not prove there is one root cause."],
-	questionsTitle: "Evidence to examine before changing the structure again",
-	questions: ["In one recent decision, who actually decided, who held the information, and who carried the consequence if it was wrong?", "Which exceptions travelled upward, and what rule told people when escalation was required?", "What permission changed with the new role, beyond the reporting line?", "Which information arrived late, lacked an owner, or was not usable by the decision owner?", "If the structure stays still, which decision rule, handoff, or acceptance condition could be tested instead?"],
-	gateTitle: "Decision Gate",
-	gate: "Do not use a restructure to solve a decision path you have not yet read: who has authority, who holds information, who carries consequence, and how exceptions travel.",
-	nextTitle: "The responsible next step",
-	next: "Choose one real decision path and map its authority, information, handoffs, and exceptions before changing the structure again. If the evidence is not ready, stop at the investigation rather than naming a person or redesigning the organization.",
-	links: [["Read the pattern: The structure changes. Authority does not.", "/problems/structure-changes-authority-does-not"], ["See how System Diagnostic works", "/services/system-diagnostic"], ["Prepare one difficult problem", "/one-problem-brief"]],
+	title: __cms("page_0bafe85d"),
+	description: __cms("page_c7456a84"),
+	label: __cms("page_3f703741"),
+	intro: __cms("page_035c30ad"),
+	visibleTitle: __cms("page_a5325704"),
+	visible: [__cms("page_b29955f2"), __cms("page_91afc161"), __cms("page_0f05640d")],
+	hypothesisTitle: __cms("page_8dd23c26"),
+	hypotheses: [[__cms("page_81de9816"), __cms("page_180a0bd2")], [__cms("page_6082244c"), __cms("page_8a27b459")], [__cms("page_979919fa"), __cms("page_982bd75c")]],
+	notTitle: __cms("page_c171d13c"),
+	not: [__cms("page_3713584d"), __cms("page_96efa118"), __cms("page_edcd263b"), __cms("page_7de55f5b")],
+	questionsTitle: __cms("page_79200bc5"),
+	questions: [__cms("page_4bf577d9"), __cms("page_a51685f0"), __cms("page_fc65b612"), __cms("page_ecfd8891"), __cms("page_f04bc7dc")],
+	gateTitle: __cms("page_0ce240e9"),
+	gate: __cms("page_e13ddb29"),
+	nextTitle: __cms("page_719bc033"),
+	next: __cms("page_76d0741f"),
+	links: [[__cms("page_d9c7cb67"), "/problems/structure-changes-authority-does-not"], [__cms("page_ed2f19df"), "/services/system-diagnostic"], [__cms("page_5bbb7456"), "/one-problem-brief"]],
 };
 const copy = {
 	...fallbackCopy,
@@ -76,17 +81,17 @@ const copy = {
 
 <Base lang={lang} title={copy.title} description={copy.description}>
 	<article class="gate-note">
-		<header class="gate-hero section"><div class="container gate-hero__grid"><div><a href={`${prefix}/problems`} class="back-link">← {th ? "กลับไปดูปัญหาที่เราช่วยอ่าน" : "Back to problems we help read"}</a><p class="eyebrow">{copy.label}</p><h1>{copy.title}</h1><p class="lede">{copy.intro}</p></div><aside><span>DECISION GATE</span><strong>{th ? "ก่อนเปลี่ยนโครงสร้าง ให้ตรวจว่าอำนาจตัดสินใจเปลี่ยนจริงหรือไม่" : "Before changing structure, check whether decision authority actually moved."}</strong></aside></div></header>
+		<header class="gate-hero section"><div class="container gate-hero__grid"><div><a href={__cms.format("link_2b4d76c2",[prefix])} class="back-link">← {th ? __cms("copy_316e4478") : __cms("copy_bed665fd")}</a><p class="eyebrow">{copy.label}</p><PageHeadline>{copy.title}</PageHeadline><p class="lede">{copy.intro}</p></div><aside><span>{__cms("span_00d8460a")}</span><strong>{th ? __cms("copy_0e3c0722") : __cms("copy_ca3e34fe")}</strong></aside></div></header>
 
-		<section class="reading section"><div class="container reading__grid"><article><p class="eyebrow">{copy.visibleTitle}</p><h2>{th ? "เริ่มจากสิ่งที่เกิดขึ้น ไม่เริ่มจากคำอธิบาย" : "Begin with what is happening, not the first explanation."}</h2><ul>{copy.visible.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ul></article><article class="hypotheses"><p class="eyebrow">{copy.hypothesisTitle}</p><h2>{th ? "ถือหลายสมมติฐานไว้ก่อน" : "Hold more than one hypothesis."}</h2><div>{copy.hypotheses.map(([title, body], index) => <section><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></section>)}</div></article></div></section>
+		<section class="reading section"><div class="container reading__grid"><article><p class="eyebrow">{copy.visibleTitle}</p><SectionHeadline>{th ? __cms("copy_3058d729") : __cms("copy_57d33fee")}</SectionHeadline><ul>{copy.visible.map((item, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></li>)}</ul></article><article class="hypotheses"><p class="eyebrow">{copy.hypothesisTitle}</p><SectionHeadline>{th ? __cms("copy_f204614b") : __cms("copy_3a18ecb7")}</SectionHeadline><div>{copy.hypotheses.map(([title, body], index) => <section><span>{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{body}</p></section>)}</div></article></div></section>
 
-		<section class="non-proof section"><div class="container non-proof__grid"><header><p class="eyebrow">{copy.notTitle}</p><h2>{th ? "ความระมัดระวังคือส่วนหนึ่งของ judgment" : "Restraint is part of judgment."}</h2></header><ul>{copy.not.map((item) => <li>{item}</li>)}</ul></div></section>
+		<section class="non-proof section"><div class="container non-proof__grid"><header><p class="eyebrow">{copy.notTitle}</p><SectionHeadline>{th ? __cms("copy_57549a0c") : __cms("copy_b7f60690")}</SectionHeadline></header><ul>{copy.not.map((item) => <li>{item}</li>)}</ul></div></section>
 
-		<section class="evidence section"><div class="container evidence__grid"><header><p class="eyebrow">{copy.questionsTitle}</p><h2>{th ? "เปลี่ยนคำถามให้กลายเป็นหลักฐานที่ตรวจได้" : "Turn the question into evidence you can examine."}</h2></header><ol>{copy.questions.map((question, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>)}</ol></div></section>
+		<section class="evidence section"><div class="container evidence__grid"><header><p class="eyebrow">{copy.questionsTitle}</p><SectionHeadline>{th ? __cms("copy_f23aa8d3") : __cms("copy_86b11b0c")}</SectionHeadline></header><ol>{copy.questions.map((question, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>)}</ol></div></section>
 
 		<section class="gate-callout section"><div class="container gate-callout__grid"><p class="eyebrow">{copy.gateTitle}</p><blockquote>“{copy.gate}”</blockquote></div></section>
 
-		<section class="next section"><div class="container next__grid"><div><p class="eyebrow">{copy.nextTitle}</p><h2>{copy.next}</h2></div><div class="next-links">{copy.links.map(([label, href]) => <a href={href}>{label} →</a>)}</div></div></section>
+		<section class="next section"><div class="container next__grid"><div><p class="eyebrow">{copy.nextTitle}</p><SectionHeadline>{copy.next}</SectionHeadline></div><div class="next-links">{copy.links.map(([label, href]) => <a href={href}>{label} →</a>)}</div></div></section>
 	</article>
 </Base>
 

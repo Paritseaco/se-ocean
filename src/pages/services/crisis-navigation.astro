@@ -1,59 +1,62 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-services-crisis-navigation");
+
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl, bookingUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Crisis Navigation",
+	serviceType: __cms("page_851441c0"),
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
 	url: absoluteUrl("/services/crisis-navigation"),
 	inLanguage: "th",
 	description:
-		"Crisis Navigation — ตั้งหลักให้ระบบก่อน เมื่อการตัดสินใจค้างหรือหลายฝ่ายขัดแย้ง เริ่มด้วย Crisis Intake Session 90 นาที ฿6,900",
+		__cms("page_27678a5d"),
 	offers: {
 		"@type": "Offer",
 		price: "6900",
 		priceCurrency: "THB",
-		description: "Crisis Intake Session 90 นาที",
+		description: __cms("page_cf75835b"),
 	},
 };
 
 const symptoms = [
-	"การตัดสินใจค้างอยู่เพราะหลายฝ่ายขัดแย้ง และทุกคนรอให้อีกฝ่ายเดินก่อน",
-	"มีเหตุการณ์เกิดขึ้นแล้วและหน่วงไว้ไม่ได้ — คดีความ หนี้ การลาออกกะทันหัน วิกฤตกระแสเงินสด",
-	"ทีมผู้นำแตกกัน แต่องค์กรยังต้องเดินต่อ",
-	"คุณต้องตัดสินใจแทนคนอื่นหลายคน ในภาวะที่ตัวคุณเองก็ยังไม่ชัด",
-	"ปัญหาส่วนตัวและปัญหาธุรกิจพันกันจนแยกไม่ออก และทั้งคู่กำลังลุกลาม",
-	"โครงสร้างเดิมพังไปแล้ว ต้องสร้างระบบการทำงานใหม่กลางทาง",
+	__cms("page_24f2cba0"),
+	__cms("page_798ff1d6"),
+	__cms("page_134c9596"),
+	__cms("page_3ba907fd"),
+	__cms("page_a7ac53c9"),
+	__cms("page_114c7fb6"),
 ];
 
 const stabilises = [
-	"Triage — ดูว่าอะไรต้องตัดสินใจ *วันนี้* และอะไรรอได้",
-	"Authority clarification — ชี้ให้ชัดว่าใครมีอำนาจตัดสินใจจริงในสถานการณ์นี้",
-	"Unblocking — ปลดล็อกการตัดสินใจที่ค้างอยู่ ก่อนที่จะยิ่งซับซ้อน",
-	"Operating pattern — วางจังหวะการทำงานชั่วคราวที่ทุกฝ่ายเดินต่อได้ แม้ยังไม่มีทางออกระยะยาว",
-	"Structural read — เข้าใจว่ารากของปัญหาอยู่ที่ไหน เพื่อเตรียมขั้นต่อไปหลังวิกฤตผ่าน",
+	__cms("page_f571b41e"),
+	__cms("page_36675aa0"),
+	__cms("page_9b5550f6"),
+	__cms("page_7be86fc5"),
+	__cms("page_f5d3c7bf"),
 ];
 
 const whatYouGet = [
-	"ภาพรวมของวิกฤต — ใครเกี่ยวข้อง อะไรขวางอยู่ อะไรต้องตัดสินใจวันนี้",
-	"ลำดับการตั้งหลักที่แนะนำ (หรือคำตอบตรงไปตรงมาว่าควรเริ่มที่ไหน)",
-	"แนวทางทำงานต่อ — ราคา จำนวน session ที่เหมาะสมกับสถานการณ์",
+	__cms("page_8ebc98db"),
+	__cms("page_71e98946"),
+	__cms("page_21cd8023"),
 ];
 
 const notFor = [
 	{
-		title: "คนที่ต้องการให้ตัดสินใจแทนทั้งหมด",
-		detail: "Crisis Navigation ช่วยให้คุณตัดสินใจได้จริง — ไม่ได้รับภาระหรือรับผิดชอบแทนคุณ",
+		title: __cms("page_652ef4fb"),
+		detail: __cms("page_8a4a9f3d"),
 	},
 	{
-		title: "สถานการณ์ที่ยังไม่เร่งด่วน",
-		detail: "ถ้ายังมีเวลา Systems Diagnosis คือก้าวที่ถูกต้องกว่า — เพื่อเข้าใจก่อนลงมือ",
+		title: __cms("page_dba21f3c"),
+		detail: __cms("page_3e3b73a5"),
 	},
 	{
-		title: "คนที่ต้องการการรักษาเชิงจิตเวชหรือคำปรึกษากฎหมาย",
-		detail: "SE Ocean ชัดเจนเรื่องขอบเขต — บริการนี้ไม่ใช่การบำบัดหรือ legal counsel",
+		title: __cms("page_948d38fd"),
+		detail: __cms("page_2cf0d906"),
 	},
 ];
 
@@ -62,36 +65,27 @@ const bookHref = bookingUrl("crisis-navigation", "th");
 
 <Base
 	lang="th"
-	title="Crisis Navigation — ตั้งหลักก่อน เดินต่อได้จริง | SE Ocean"
-	description="เมื่อระบบไม่ยอมเดิน การตัดสินใจค้าง หรือหลายวิกฤตเกิดพร้อมกัน — SE Ocean ตั้งหลักให้ระบบก่อน แล้วค่อยหาทางออกจริง เริ่มที่ Crisis Intake ฿6,900"
+	title={__cms("title_16ebf0d7")}
+	description={__cms("description_07df0942")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Crisis Navigation · Complex Navigation</p>
-				<div class="phase-badges" aria-label="3 จังหวะ — Reading + Action">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("p_db3f5962")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_716e226b")}>
+					<span class="phase-badge phase-reading">{__cms("span_463816d0")}</span>
 					<span class="phase-arrow" aria-hidden="true">+</span>
-					<span class="phase-badge phase-action">Action</span>
+					<span class="phase-badge phase-action">{__cms("span_64cff131")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">
-				เมื่อระบบไม่ยอมเดิน<br />
-				<em>และต้องตัดสินใจวันนี้</em>
+			<h1 class="hero-h1">{__cms("h1_9755bb6b")}<br />
+				<em>{__cms("em_fd6bd678")}</em>
 			</h1>
-			<p class="hero-lede">
-				ไม่ใช่ที่ปรึกษาฉุกเฉิน — Crisis Navigation ตั้งหลักให้ระบบก่อน
-				แล้วค่อยหาทางออกจริง สำหรับสถานการณ์ที่หลายฝ่ายขัดแย้ง
-				การตัดสินใจค้าง หรือโครงสร้างเดิมรับสถานการณ์ไม่ไหวแล้ว
-			</p>
+			<p class="hero-lede">{__cms("p_c07df795")}</p>
 			<div class="hero-cta-cluster">
-				<a href={bookHref} class="btn btn-primary btn-lg">
-					จอง Crisis Intake ฿6,900 →
-				</a>
-				<a href="/services/complex-navigation" class="btn btn-secondary">
-					ดู Complex Navigation
-				</a>
+				<a href={bookHref} class="btn btn-primary btn-lg">{__cms("a_da037506")}</a>
+				<a href={__cms("href_f6bacc52")} class="btn btn-secondary">{__cms("a_b8dc2246")}</a>
 			</div>
 		</div>
 	</section>
@@ -99,8 +93,8 @@ const bookHref = bookingUrl("crisis-navigation", "th");
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">สัญญาณที่บอกว่าถึงเวลา</p>
-				<h2>เมื่อไหร่ที่ Crisis Navigation เหมาะ</h2>
+				<p class="eyebrow">{__cms("p_46f811d7")}</p>
+				<h2>{__cms("h2_311d1a42")}</h2>
 			</div>
 			<ul class="situation-list">
 				{symptoms.map((s) => <li>{s}</li>)}
@@ -111,8 +105,8 @@ const bookHref = bookingUrl("crisis-navigation", "th");
 	<section class="hub-answers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">ลำดับการทำให้ระบบมั่นคง</p>
-				<h2>5 สิ่งที่เราทำก่อน</h2>
+				<p class="eyebrow">{__cms("p_23b81019")}</p>
+				<h2>{__cms("h2_82f18cc8")}</h2>
 			</div>
 			<div class="answers-grid">
 				{stabilises.map((s, i) => (
@@ -128,39 +122,26 @@ const bookHref = bookingUrl("crisis-navigation", "th");
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">รูปแบบการทำงาน</p>
-				<h2>เริ่มที่ Crisis Intake Session</h2>
+				<p class="eyebrow">{__cms("p_6778b1f1")}</p>
+				<h2>{__cms("h2_c449c990")}</h2>
 			</div>
 			<div class="scope-block">
 				<p class="scope-lead">
-					<strong>Crisis Intake Session</strong> · 90 นาที · <strong>฿6,900</strong>
+					<strong>{__cms("strong_83eccdd4")}</strong>{__cms("p_0471c8a2")}<strong>฿6,900</strong>
 				</p>
-				<p>
-					เป็นการคุยร่วมกันเพื่อเข้าใจสถานการณ์จริง บริบทจริง
-					และอ่านโครงสร้างของวิกฤต ก่อนตัดสินใจว่าจะลงลึกต่อด้วยรูปแบบใด
-				</p>
-				<p>
-					ในวิกฤต การอ่านสถานการณ์ถูกต้องตั้งแต่ต้น มีค่ามากกว่าการรีบลงมือผิดจุด —
-					Crisis Intake คือการลงทุน 90 นาที เพื่อไม่ให้ขั้นต่อไปเดินผิดทาง
-				</p>
+				<p>{__cms("p_98138670")}</p>
+				<p>{__cms("p_24c3b044")}</p>
 			</div>
 
 			<div class="scope-next">
-				<p class="eyebrow">หลัง Crisis Intake</p>
-				<h3>รูปแบบที่อาจเสนอต่อ <span class="muted">(ราคาตามขอบเขต)</span></h3>
-				<p class="scope-prose">
-					Crisis Navigation engagement เป็น scope-based ออกแบบตามสถานการณ์จริง
-					ไม่มีแพ็กเกจตายตัว เพราะแต่ละวิกฤตมีโครงสร้างต่างกัน — จำนวน session
-					ความถี่ และระยะเวลา กำหนดร่วมกันหลัง Intake ตามความเร่งด่วน
-					จำนวนฝ่ายที่เกี่ยวข้อง และขอบเขตที่ต้องตั้งหลัก
-				</p>
+				<p class="eyebrow">{__cms("p_e6899771")}</p>
+				<h3>{__cms("h3_efe9202f")}<span class="muted">{__cms("span_d4e410c4")}</span></h3>
+				<p class="scope-prose">{__cms("p_10d0aae6")}</p>
 			</div>
 
 			<div class="hub-foot-cta">
-				<a href={bookHref} class="btn btn-primary btn-lg">
-					จอง Crisis Intake ฿6,900 →
-				</a>
-				<a href="/services/complex-navigation" class="link-arrow">ดู Complex Navigation ทั้งหมด →</a>
+				<a href={bookHref} class="btn btn-primary btn-lg">{__cms("a_da037506")}</a>
+				<a href={__cms("href_f6bacc52")} class="link-arrow">{__cms("a_7d619f41")}</a>
 			</div>
 		</div>
 	</section>
@@ -168,24 +149,21 @@ const bookHref = bookingUrl("crisis-navigation", "th");
 	<section class="hub-what-you-get section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">ความชัดเจนก่อนจ่าย</p>
-				<h2>สิ่งที่คุณได้จาก Crisis Intake</h2>
+				<p class="eyebrow">{__cms("p_482a0214")}</p>
+				<h2>{__cms("h2_cdaca6bd")}</h2>
 			</div>
 			<ul class="wyg-list">
 				{whatYouGet.map((w) => <li>{w}</li>)}
 			</ul>
-			<p class="wyg-foot">
-				คุณยังเลือกได้ว่าจะไปต่อหรือพอ — Crisis Intake
-				มีค่าด้วยตัวเองแม้ไม่ทำต่อ
-			</p>
+			<p class="wyg-foot">{__cms("p_e63dc776")}</p>
 		</div>
 	</section>
 
 	<section class="hub-not-for section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">ความซื่อสัตย์ที่สร้างความไว้วางใจ</p>
-				<h2>ลูกค้าที่บริการนี้ไม่เหมาะ</h2>
+				<p class="eyebrow">{__cms("p_932eaa02")}</p>
+				<h2>{__cms("h2_91718d2b")}</h2>
 			</div>
 			<div class="not-for-grid">
 				{notFor.map((item) => (
@@ -201,14 +179,14 @@ const bookHref = bookingUrl("crisis-navigation", "th");
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">ถ้าสถานการณ์ไม่เร่งด่วนขนาดนี้</p>
-				<h3><a href="/services/systems-diagnosis">Systems Diagnosis →</a></h3>
-				<p>เมื่อมีเวลาอ่าน root cause ก่อนตัดสินใจ</p>
+				<p class="eyebrow">{__cms("p_5a543617")}</p>
+				<h3><a href={__cms("href_069d0ed2")}>{__cms("a_c209d7d1")}</a></h3>
+				<p>{__cms("p_f8fcd0da")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">ดูภาพรวม</p>
-				<h3><a href="/services/complex-navigation">Complex Navigation →</a></h3>
-				<p>บริการทั้งหมดสำหรับสถานการณ์ที่ซับซ้อน</p>
+				<p class="eyebrow">{__cms("p_b1806e58")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_0184ca8d")}</p>
 			</div>
 		</div>
 	</section>

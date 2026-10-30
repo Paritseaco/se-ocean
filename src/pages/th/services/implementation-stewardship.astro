@@ -1,7 +1,0 @@
----
-import ServicePathPage from "../../../components/ServicePathPage.astro";
-import { getService } from "../../../data/service-pathway";
-const service = getService("implementation-stewardship");
-if (!service) return Astro.redirect("/th/services", 302);
----
-<ServicePathPage lang="th" service={service} />

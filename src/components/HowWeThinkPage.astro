@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-HowWeThinkPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import type { DecisionLang, DecisionPage } from "../data/decision-architecture";
 import { Button } from "./primitives";
@@ -30,7 +34,7 @@ const structuredData = {
 		<div class="container thinking-hero__grid">
 			<div class="thinking-hero__main">
 				<p class="eyebrow" {...page.kickerAttrs}>{t(page.kicker)}</p>
-				<h1 {...page.headlineAttrs}>{t(page.headline)}</h1>
+				<PageHeadline {...page.headlineAttrs}>{t(page.headline)}</PageHeadline>
 				<p class="thinking-hero__lede" {...page.ledeAttrs}>{t(page.lede)}</p>
 				<div class="thinking-hero__actions">
 					<Button href={t(page.ctaHref)} variant="primary" tone="dark" size="lg">{t(page.ctaLabel)}</Button>
@@ -40,7 +44,7 @@ const structuredData = {
 				</div>
 			</div>
 			<aside class="thinking-contract">
-				<p>{th ? "สิ่งที่คุณกำลังจ้าง" : "What you are hiring"}</p>
+				<p>{th ? __cms("copy_3cd1d23c") : __cms("copy_9e788461")}</p>
 				<strong {...page.decisionStateAttrs}>{t(page.decisionState)}</strong>
 			</aside>
 		</div>
@@ -49,8 +53,8 @@ const structuredData = {
 	<section class="thinking-map" aria-labelledby="thinking-map-title">
 		<div class="container">
 			<div class="thinking-map__head">
-				<p class="eyebrow">{th ? "แผนที่ของวิธีคิด" : "A map of the judgment"}</p>
-				<h2 id="thinking-map-title">{th ? "จากความไม่รู้ ไปสู่การตัดสินใจที่รับผิดชอบ" : "From unknowns to a responsible decision"}</h2>
+				<p class="eyebrow">{th ? __cms("copy_e84c64f1") : __cms("copy_1532b7a4")}</p>
+				<h2 id="thinking-map-title">{th ? __cms("copy_9f321c03") : __cms("copy_d13a63f2")}</h2>
 			</div>
 			<ol class="thinking-map__steps">
 				{orderedSections.slice(0, 4).map((section, index) => (
@@ -98,12 +102,12 @@ const structuredData = {
 	<section class="thinking-close">
 		<div class="container">
 			<NextDecision
-				title={th ? "ถ้าคุณกำลังอยู่ในโจทย์ที่ยังไม่มีคำตอบตรงไปตรงมา" : "If you are facing a problem with no straightforward answer"}
-				body={th ? "คุณไม่ต้องทำให้ปัญหาดูง่ายกว่าความจริง และไม่ต้องเลือกชื่อบริการก่อน เริ่มจากเล่าว่ากำลังเกิดอะไรขึ้นและการตัดสินใจใดกำลังเสี่ยง" : "You do not have to make the problem sound simpler than it is or choose a service first. Start with what is happening and which decision is at risk."}
-				primaryLabel={th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}
-				primaryHref={th ? "/th/services/problem-first-read" : "/services/problem-first-read"}
-				secondaryLabel={th ? "ดูวิธีทำงาน" : "See how the work proceeds"}
-				secondaryHref={th ? "/th/how-we-work" : "/how-we-work"}
+				title={th ? __cms("title_1a7f0286") : __cms("title_f579d61c")}
+				body={th ? __cms("body_7d475761") : __cms("body_5f18437c")}
+				primaryLabel={th ? __cms("primaryLabel_5a68f42e") : __cms("primaryLabel_fce7972d")}
+				primaryHref={th ? "/services/problem-first-read" : "/en/services/problem-first-read"}
+				secondaryLabel={th ? __cms("secondaryLabel_fc952a28") : __cms("secondaryLabel_a1567fb8")}
+				secondaryHref={th ? "/how-we-work" : "/en/how-we-work"}
 			/>
 		</div>
 	</section>

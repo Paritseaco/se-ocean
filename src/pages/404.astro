@@ -1,73 +1,14 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("pages-404");
+
 import Base from "../layouts/Base.astro";
+const th=!/^\/en(?:\/|$)/.test(Astro.url.pathname);
+const prefix=th?'':'/en';
 ---
-
-<Base
-	title="Page not found"
-	description="The page you requested could not be found on SE Ocean."
-	robots="noindex,follow"
->
-	<div class="not-found">
-		<div class="not-found-code">404</div>
-		<h1>Page not found</h1>
-		<p>The page you're looking for doesn't exist or has been moved.</p>
-		<div class="not-found-actions">
-			<a href="/" class="btn btn-primary btn-lg">Go home</a>
-			<a href="/contact" class="btn btn-secondary btn-lg">Contact us</a>
-		</div>
-	</div>
+<Base lang={th?'th':'en'} title={th?__cms("title_8c37c3a5"):__cms("title_a469ab4c")} description={th?__cms("description_7afa5271"):__cms("description_53030d03")} robots="noindex,follow">
+<section class="not-found"><div class="container"><p class="eyebrow">{__cms("p_16012c41")}</p><h1>{th?__cms("title_8c37c3a5"):__cms("copy_1ebc904c")}</h1><p>{th?__cms("copy_74d99678"):__cms("copy_217e9c07")}</p><div class="not-found-actions"><a href={__cms.format("link_919d44f9",[prefix])} class="btn btn-primary">{th?__cms("copy_6cd32d0d"):__cms("copy_fecbc83a")} ↗</a><a href={__cms.format("link_ead8c9f3",[prefix])} class="btn btn-secondary">{th?__cms("copy_869156cc"):__cms("copy_67310a7c")} →</a></div></div></section>
 </Base>
-
 <style>
-	.not-found {
-		text-align: center;
-		padding: var(--spacing-5xl) var(--spacing-lg);
-		max-width: var(--max-width);
-		margin: 0 auto;
-	}
-
-	.not-found-code {
-		font-size: 10rem;
-		font-weight: 800;
-		line-height: 1;
-		letter-spacing: -0.05em;
-		background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
-		opacity: 0.3;
-		margin-bottom: var(--spacing-lg);
-	}
-
-	.not-found h1 {
-		font-size: var(--font-size-3xl);
-		margin-bottom: var(--spacing-md);
-	}
-
-	.not-found p {
-		font-size: var(--font-size-lg);
-		color: var(--color-muted);
-		margin-bottom: var(--spacing-2xl);
-	}
-
-	.not-found-actions {
-		display: flex;
-		gap: var(--spacing-md);
-		justify-content: center;
-		flex-wrap: wrap;
-	}
-
-	@media (max-width: 480px) {
-		.not-found-code {
-			font-size: 6rem;
-		}
-
-		.not-found-actions {
-			flex-direction: column;
-		}
-
-		.not-found-actions .btn {
-			width: 100%;
-		}
-	}
+.not-found{padding:clamp(3rem,8vw,6rem) 0;background:var(--suite-head);border-bottom:1px solid var(--suite-border);min-height:55vh}.not-found h1{font-size:clamp(2rem,4vw,3.5rem);line-height:1.3;max-width:28ch}.not-found p:not(.eyebrow){max-width:42rem;margin:1.3rem 0;color:var(--ink-2);line-height:1.85}.not-found-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
 </style>

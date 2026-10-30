@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { editedSectionHeadline } from '../lib/page-headlines';
+type Props=HTMLAttributes<'h2'>;
+const original=await Astro.slots.render('default');
+const plain=original.replace(/<[^>]*>/g,'').trim();
+const headline=!/^\/en(?:\/|$)/.test(Astro.url.pathname) ? editedSectionHeadline(plain) : undefined;
+---
+<h2 {...Astro.props}>{headline ? headline : <slot/>}</h2>
+{headline && <p class="heading-explanation"><slot/></p>}

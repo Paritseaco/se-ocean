@@ -87,8 +87,15 @@ CREATE TABLE IF NOT EXISTS ec_engagement_inquiries (
 const COLLECTION_ID = "se_ocean_engagement_inquiries";
 
 const INQUIRY_FIELDS = [
+ ["contact_type", "Contact type", "string", "TEXT", 0],
+ ["resource_slug", "Requested resource", "string", "TEXT", 0],
+ ["source_path", "Source page", "string", "TEXT", 0],
+ ["marketing_opt_in", "Marketing opt in", "string", "TEXT", 0],
+ ["marketing_consent_at", "Consent recorded at", "string", "TEXT", 0],
+ ["consent_version", "Consent wording version", "string", "TEXT", 0],
+
 	["ref", "Inquiry ref", "string", "TEXT", 1],
-	["name", "Name", "string", "TEXT", 1],
+	["name", "Name", "string", "TEXT", 0],
 	["email", "Email", "string", "TEXT", 1],
 	["organization", "Organization", "string", "TEXT", 0],
 	["role", "Role", "string", "TEXT", 0],
@@ -119,6 +126,13 @@ const INQUIRY_FIELDS = [
 ] as const;
 
 const INQUIRY_TABLE_COLUMNS = [
+ ["contact_type", "TEXT"],
+ ["resource_slug", "TEXT"],
+ ["source_path", "TEXT"],
+ ["marketing_opt_in", "TEXT"],
+ ["marketing_consent_at", "TEXT"],
+ ["consent_version", "TEXT"],
+
 	["notification_status", "TEXT NOT NULL DEFAULT 'pending'"],
 	["notified_at", "TEXT"],
 	["notification_error", "TEXT"],
@@ -132,6 +146,13 @@ const INQUIRY_TABLE_COLUMNS = [
 ] as const;
 
 const INQUIRY_COLLECTION_COLUMNS = [
+ ["contact_type", "TEXT"],
+ ["resource_slug", "TEXT"],
+ ["source_path", "TEXT"],
+ ["marketing_opt_in", "TEXT"],
+ ["marketing_consent_at", "TEXT"],
+ ["consent_version", "TEXT"],
+
 	["ref", "TEXT NOT NULL DEFAULT ''"],
 	["name", "TEXT NOT NULL DEFAULT ''"],
 	["email", "TEXT NOT NULL DEFAULT ''"],
@@ -200,14 +221,14 @@ export async function ensureInquiryStorage(db: D1DB) {
 		INSERT OR IGNORE INTO _emdash_collections
 			(id, slug, label, label_singular, description, icon, supports, source)
 		VALUES (?, 'engagement_inquiries', 'Context Submissions', 'Context Submission',
-			'Context form submissions from /apply.', NULL, '[]', 'seed')
+			'Project enquiries and free-guide requests. Consent for updates is recorded separately.', NULL, '[]', 'seed')
 	`).bind(COLLECTION_ID).run();
 
 	await db.prepare(`
 		UPDATE _emdash_collections
 		SET label = 'Context Submissions',
 			label_singular = 'Context Submission',
-			description = 'Context form submissions from /apply.'
+			description = 'Project enquiries and free-guide requests. Consent for updates is recorded separately.'
 		WHERE slug = 'engagement_inquiries'
 	`).run();
 

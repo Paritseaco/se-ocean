@@ -1,38 +1,44 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-booking-confirm");
+
 import Base from "../../layouts/Base.astro";
 import BankTransferBlock from "../../components/BankTransferBlock.astro";
 import SlipUploadForm from "../../components/SlipUploadForm.astro";
 
 const url = Astro.url;
 const tierSlug  = url.searchParams.get("tier") ?? "";
-const langParam = url.searchParams.get("lang") ?? "th";
-const lang      = langParam === "en" ? "en" : "th";
-const isThai    = lang === "th";
+const lang = "th";
+const isThai = true;
 
 const tierMap: Record<string, { name: string; nameEn: string; amount: number }> = {
-	"soul-pattern-quick":   { name: "Quick Read",        nameEn: "Quick Read",        amount: 200  },
-	"soul-quick":           { name: "Quick Read",        nameEn: "Quick Read",        amount: 200  },
-	"soul-pattern-session": { name: "60-min Session",    nameEn: "60-min Session",    amount: 590  },
-	"soul-session":         { name: "60-min Session",    nameEn: "60-min Session",    amount: 590  },
-	"soul-pattern-deep":    { name: "Deep Soul Pattern", nameEn: "Deep Soul Pattern", amount: 700  },
-	"soul-deep":            { name: "Deep Soul Pattern", nameEn: "Deep Soul Pattern", amount: 700  },
-	"diagnostic":           { name: "Problem Mapping",   nameEn: "Problem Mapping",   amount: 3500 },
-	"hybrid-intake":        { name: "Hybrid Intake",     nameEn: "Hybrid Intake",     amount: 4900 },
-	"systems-diagnosis":    { name: "Diagnostic Session", nameEn: "Diagnostic Session", amount: 5900 },
-	"crisis-navigation":    { name: "Crisis Intake",     nameEn: "Crisis Intake",     amount: 6900 },
+	"soul-pattern-quick":   { name: __cms("page_c0b8754e"),        nameEn: __cms("page_c0b8754e"),        amount: 200  },
+	"soul-quick":           { name: __cms("page_c0b8754e"),        nameEn: __cms("page_c0b8754e"),        amount: 200  },
+	"soul-pattern-session": { name: __cms("page_a291dbcc"),    nameEn: __cms("page_a291dbcc"),    amount: 590  },
+	"soul-session":         { name: __cms("page_a291dbcc"),    nameEn: __cms("page_a291dbcc"),    amount: 590  },
+	"soul-pattern-deep":    { name: __cms("page_23a05967"), nameEn: __cms("page_23a05967"), amount: 700  },
+	"soul-deep":            { name: __cms("page_23a05967"), nameEn: __cms("page_23a05967"), amount: 700  },
+	"diagnostic":           { name: __cms("page_74ff25be"),   nameEn: __cms("page_74ff25be"),   amount: 3500 },
+	"hybrid-intake":        { name: __cms("page_8d251ca8"),     nameEn: __cms("page_8d251ca8"),     amount: 4900 },
+	"systems-diagnosis":    { name: __cms("page_db09b335"), nameEn: __cms("page_db09b335"), amount: 5900 },
+	"crisis-navigation":    { name: __cms("page_59c156c7"),     nameEn: __cms("page_59c156c7"),     amount: 6900 },
 };
 
 const tier = tierSlug ? tierMap[tierSlug] : null;
 const displayAmount = tier?.amount ?? 0;
 const displayName   = tier ? (isThai ? tier.name : tier.nameEn) : "";
+const alternateParams = new URLSearchParams({ lang: isThai ? "en" : "th" });
+if (tierSlug) alternateParams.set("tier", tierSlug);
+const languageAlternatePath = `/en/booking/confirm?${alternateParams}`;
 ---
 
 <Base
 	lang={lang}
-	title={isThai ? "ชำระเงินและยืนยันคิว — SE Ocean" : "Payment & Booking Confirmation — SE Ocean"}
+	languageAlternatePath={languageAlternatePath}
+	title={isThai ? __cms("title_8d143c54") : __cms("title_61b9b968")}
 	description={isThai
-		? "โอนเงินเข้าบัญชีบริษัทและอัปโหลด slip เพื่อยืนยันคิวกับ SE Ocean"
-		: "Transfer to the company account and upload your slip to confirm your booking with SE Ocean."}
+		? __cms("description_6e0dd52a")
+		: __cms("description_182b5a82")}
 	robots="noindex,nofollow"
 >
 	<section class="confirm-section section">
@@ -41,38 +47,38 @@ const displayName   = tier ? (isThai ? tier.name : tier.nameEn) : "";
 			<div class="confirm-info">
 				<p class="eyebrow eyebrow-indigo">
 					<span class="eyebrow-sq" aria-hidden="true"></span>
-					{isThai ? "ขั้นตอนชำระเงิน" : "Payment steps"}
+					{isThai ? __cms("copy_244a27ab") : __cms("copy_c8def33e")}
 				</p>
 				<h1 class="confirm-h1">
 					{isThai
-						? (tier ? `ชำระ ${displayName}` : "ชำระเงินยืนยันคิว")
-						: (tier ? `Pay for ${displayName}` : "Confirm your booking")}
+						? (tier ? __cms.format("format_4d8084d5",[displayName]) : __cms("copy_72076deb"))
+						: (tier ? __cms.format("format_168f67cb",[displayName]) : __cms("copy_add8d145"))}
 				</h1>
 				<p class="confirm-lede">
 					{isThai
-						? "คิวของคุณถูกล็อคใน Cal.com แล้ว โอนเงินเข้าบัญชีที่แสดง แล้วอัปโหลด slip ด้านขวาเพื่อยืนยัน"
-						: "Your slot is locked in Cal.com. Transfer to the account shown, then upload your slip to confirm."}
+						? __cms("copy_c8b4b09f")
+						: __cms("copy_2c794a52")}
 				</p>
 				<ol class="confirm-steps">
 					<li>
-						<span>{isThai ? "โอนเงิน" : "Transfer"}</span>
-						<p>{isThai ? "โอนยอดชำระเข้าบัญชีบริษัทที่แสดงด้านขวา" : "Transfer the exact amount to the company account shown on the right."}</p>
+						<span>{isThai ? __cms("copy_17f83f91") : __cms("copy_dde8bef7")}</span>
+						<p>{isThai ? __cms("copy_dbb4bd44") : __cms("copy_1cdbe843")}</p>
 					</li>
 					<li>
-						<span>{isThai ? "อัปโหลด slip" : "Upload slip"}</span>
-						<p>{isThai ? "กรอกฟอร์มและอัปโหลดหลักฐานการโอน" : "Fill in the form and upload your transfer receipt."}</p>
+						<span>{isThai ? __cms("copy_0f196ab9") : __cms("copy_01736b0a")}</span>
+						<p>{isThai ? __cms("copy_b1df072b") : __cms("copy_9c6de326")}</p>
 					</li>
 					<li>
-						<span>{isThai ? "รอยืนยัน" : "Wait for confirmation"}</span>
-						<p>{isThai ? "เราจะยืนยันคิวภายใน 24 ชม. ทาง email ที่ใช้จอง" : "We'll confirm within 24 hours via the email you used to book."}</p>
+						<span>{isThai ? __cms("copy_9f81582e") : __cms("copy_700d5560")}</span>
+						<p>{isThai ? __cms("copy_91397bb4") : __cms("copy_cf5f645a")}</p>
 					</li>
 				</ol>
 				<p class="confirm-note">
 					{isThai
-						? "ยังไม่ได้จองคิวใน Cal? "
-						: "Haven't booked a slot yet? "}
+						? __cms("copy_8c4b1ffc")
+						: __cms("copy_37ffbc27")}
 					<a href={isThai ? "/reading" : "/en/reading"} class="confirm-back">
-						{isThai ? "← กลับไปเลือกแพ็กเกจ" : "← Choose a package first"}
+						{isThai ? __cms("copy_f4abe0b6") : __cms("copy_6eef7532")}
 					</a>
 				</p>
 			</div>
@@ -82,13 +88,13 @@ const displayName   = tier ? (isThai ? tier.name : tier.nameEn) : "";
 					? <BankTransferBlock amount={displayAmount} tier={displayName} lang={lang} />
 					: (
 						<div class="confirm-no-tier">
-							<p>{isThai ? "ไม่พบข้อมูล tier — กรอกยอดโอนในหมายเหตุด้านล่าง" : "Tier not found — enter the transfer amount in the note field below."}</p>
+							<p>{isThai ? __cms("copy_eadc32d0") : __cms("copy_65ec0938")}</p>
 						</div>
 					)
 				}
 				<div class="confirm-form-wrap">
 					<p class="confirm-form-heading">
-						{isThai ? "อัปโหลด slip หลังโอนแล้ว" : "Upload slip after transferring"}
+						{isThai ? __cms("copy_edb815f6") : __cms("copy_7becf0ac")}
 					</p>
 					<SlipUploadForm tier={tierSlug} amount={displayAmount} lang={lang} />
 				</div>

@@ -1,0 +1,14 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyReasons");
+
+import PortableText from './SitePortableText.astro';
+import {siteSection,blockText,sectionGroups} from '../lib/site-sections';
+interface Props {lang?:'th'|'en'}
+const {lang='en'}=Astro.props;
+const section=await siteSection(`company-reasons-${lang}`);
+Astro.cache.set(false);
+const title=section.content.find(block=>block._type==='block'&&block.style==='h2');
+const reasons=sectionGroups(section.content);
+---
+<section class="experience-section reasons-section" aria-labelledby="company-reasons-heading"><div class="experience-wrap"><div class="section-intro"><p class="section-label">{__cms("p_4eafe662")}</p><h2 id="company-reasons-heading">{title?blockText(title):section.title}</h2></div><div class="reason-grid">{reasons.map(({heading,blocks})=><article><h3>{heading}</h3><PortableText value={blocks}/></article>)}</div></div></section>

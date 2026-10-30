@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ServicePage");
+
+import PageHeadline from './PageHeadline.astro';
 	import Base from "../layouts/Base.astro";
 	import ServiceHeroMotion from "./ServiceHeroMotion.astro";
 	import { servicesBySlug, type ServiceDetail } from "../data/services";
@@ -39,16 +43,16 @@ const serviceStructuredData = [
 		areaServed: [
 			{
 				"@type": "Country",
-				name: "Thailand",
+				name: __cms("text_6e49e650"),
 			},
 			{
 				"@type": "Place",
-				name: "International engagements",
+				name: __cms("page_6de69bf9"),
 			},
 		],
 		audience: {
 			"@type": "BusinessAudience",
-			audienceType: "Founders, executives, and leadership teams",
+			audienceType: __cms("page_69592c6a"),
 		},
 		hasOfferCatalog: {
 			"@type": "OfferCatalog",
@@ -71,7 +75,7 @@ const serviceStructuredData = [
 			{
 				"@type": "ListItem",
 				position: 1,
-				name: "Home",
+				name: __cms("text_3a786953"),
 				item: absoluteUrl(isTh ? "/" : "/en/"),
 			},
 			{
@@ -95,24 +99,23 @@ const serviceStructuredData = [
 	<section class="service-hero section">
 		<div class="container service-hero-grid">
 			<div class="service-copy">
-				<p class="service-eyebrow-mono">
-					ENTRY · {(isTh && service.th?.title ? service.th.title : service.title).toUpperCase()}
+				<p class="service-eyebrow-mono">{__cms("p_e05dfad2")}{(isTh && service.th?.title ? service.th.title : service.title).toUpperCase()}
 				</p>
-				<h1 class="service-h1">{isTh && service.th?.title ? service.th.title : service.title}</h1>
+				<PageHeadline class="service-h1">{isTh && service.th?.title ? service.th.title : service.title}</PageHeadline>
 				<p class="service-summary">{isTh && service.th?.summary ? service.th.summary : service.summary}</p>
 
 				{service.heroMeta && (
-					<dl class="service-meta-list" aria-label={isTh ? "ข้อมูลโดยย่อ" : "At a glance"}>
+					<dl class="service-meta-list" aria-label={isTh ? __cms("aria_label_a87a4ae3") : __cms("text_46b396c8")}>
 						<div class="meta-row">
-							<dt class="meta-label">SCOPE</dt>
+							<dt class="meta-label">{__cms("dt_f0350657")}</dt>
 							<dd class="meta-value">{isTh && service.heroMeta.thScope ? service.heroMeta.thScope : service.heroMeta.scope}</dd>
 						</div>
 						<div class="meta-row">
-							<dt class="meta-label">UNIT</dt>
+							<dt class="meta-label">{__cms("dt_30dc80dc")}</dt>
 							<dd class="meta-value">{isTh && service.heroMeta.thUnit ? service.heroMeta.thUnit : service.heroMeta.unit}</dd>
 						</div>
 						<div class="meta-row">
-							<dt class="meta-label">NEXT</dt>
+							<dt class="meta-label">{__cms("dt_7a66eabf")}</dt>
 							<dd class="meta-value">{isTh && service.heroMeta.thNext ? service.heroMeta.thNext : service.heroMeta.next}</dd>
 						</div>
 					</dl>
@@ -125,7 +128,7 @@ const serviceStructuredData = [
 						{primaryCta?.label ?? (isTh && service.th?.ctaLabel ? service.th.ctaLabel : service.ctaLabel)}
 					</a>
 					<a href={secondaryCta?.href ?? (isTh ? "/#process" : "/en/approach")} class="btn btn-secondary btn-lg">
-						{secondaryCta?.label ?? (isTh ? "ดูแนวทางทำงาน" : "View Approach")}
+						{secondaryCta?.label ?? (isTh ? __cms("copy_d0f86485") : __cms("copy_9618bb32"))}
 					</a>
 				</div>
 			</div>
@@ -134,11 +137,10 @@ const serviceStructuredData = [
 			<aside class="service-visual" aria-hidden="true">
 				<div class="service-visual-grid"></div>
 				<div class="service-visual-head">
-					<span class="sv-mono">Diagnostic · Live</span>
+					<span class="sv-mono">{__cms("span_93a96c01")}</span>
 					<span class="sv-mono sv-status">
 						<span class="sv-dot"></span>
-						{service.slug.toUpperCase()} · LIVE
-					</span>
+						{service.slug.toUpperCase()}{__cms("span_e3040365")}</span>
 				</div>
 				<div class="service-visual-motif">
 					<ServiceHeroMotion stripe={service.heroStripe} />
@@ -179,7 +181,7 @@ const serviceStructuredData = [
 		<div class="container">
 			<div class="section-heading">
 				<p class="eyebrow">{isTh && service.th?.diagramTitle ? service.th.diagramTitle : service.diagramTitle}</p>
-				<h2>{isTh ? "ขั้นตอนการทำงาน" : "How we work through this."}</h2>
+				<h2>{isTh ? __cms("copy_77e683c5") : __cms("copy_9e4b4a6e")}</h2>
 				<p>{isTh && service.th?.diagramIntro ? service.th.diagramIntro : service.diagramIntro}</p>
 			</div>
 
@@ -203,8 +205,8 @@ const serviceStructuredData = [
 
 			<p class="flow-note">
 				{isTh
-					? "แต่ละบริการสามารถเริ่มเป็นการมีส่วนร่วมเต็มรูปแบบหรือเป็นบริการย่อยที่แคบกว่าได้ เมื่อต้องการทำงานเฉพาะจุดของปัญหา"
-					: "Each service can begin as a full engagement or as a narrower sub-service when one layer of the problem needs focused work."}
+					? __cms("copy_8eb0730c")
+					: __cms("copy_137bdc87")}
 			</p>
 		</div>
 	</section>
@@ -238,7 +240,7 @@ const serviceStructuredData = [
 		<div class="container">
 			<div class="section-heading">
 				<p class="eyebrow">{isTh && service.th?.subservicesTitle ? service.th.subservicesTitle : service.subservicesTitle}</p>
-				<h2>{isTh ? "บริการย่อยเฉพาะทาง" : "Focused entry points are available."}</h2>
+				<h2>{isTh ? __cms("copy_82907ce4") : __cms("copy_ffb71676")}</h2>
 				<p>{isTh && service.th?.subservicesIntro ? service.th.subservicesIntro : service.subservicesIntro}</p>
 			</div>
 			<div class="subservice-grid">
@@ -251,11 +253,11 @@ const serviceStructuredData = [
 						<p class="subservice-desc">{item.description}</p>
 						<div class="subservice-meta">
 							<div class="meta-block">
-								<p class="meta-label">{isTh ? "เหมาะที่สุดเมื่อ" : "Best suited when"}</p>
+								<p class="meta-label">{isTh ? __cms("copy_124026ac") : __cms("copy_dbf2bb1c")}</p>
 								<p class="meta-value">{item.useCase}</p>
 							</div>
 							<div class="meta-block">
-								<p class="meta-label">{isTh ? "ผลลัพธ์ที่ได้" : "Typical output"}</p>
+								<p class="meta-label">{isTh ? __cms("copy_d954efbf") : __cms("copy_c28068a4")}</p>
 								<p class="meta-value">{item.deliverable}</p>
 							</div>
 						</div>
@@ -268,21 +270,21 @@ const serviceStructuredData = [
 	<section class="section service-links">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">{isTh ? "บริการที่เชื่อมต่อ" : "Related Paths"}</p>
-				<h2>{isTh ? "บริการที่มักต่อเนื่องจากจุดนี้" : "Where this service usually connects next."}</h2>
+				<p class="eyebrow">{isTh ? __cms("copy_03c387bc") : __cms("copy_5940c73c")}</p>
+				<h2>{isTh ? __cms("copy_a55f8c67") : __cms("copy_5f24cfc4")}</h2>
 				<p>
 					{isTh
-						? "งานเชิงโครงสร้างแทบไม่เคยอยู่แยกเดี่ยว บริการที่อยู่ใกล้เคียงเหล่านี้คือการเคลื่อนไหวต่อไปที่พบบ่อยที่สุด"
-						: "Structural work rarely sits in isolation. These adjacent services are the most common next moves once the present condition is clear."}
+						? __cms("copy_0b9b15d2")
+						: __cms("copy_01a2f954")}
 				</p>
 			</div>
 			<div class="related-grid">
 				{relatedServices.map((related) => (
-					<a href={isTh ? `/${related.slug}` : `/en/${related.slug}`} class="related-card card">
+					<a href={isTh ? __cms.format("link_08927948",[related.slug]) : __cms.format("link_d2715b65",[related.slug])} class="related-card card">
 						<p class="related-kicker">{related.kicker}</p>
 						<h3>{isTh && related.th?.title ? related.th.title : related.title}</h3>
 						<p>{isTh && related.th?.summary ? related.th.summary : related.summary}</p>
-						<span class="related-link">{isTh ? "ดูบริการ" : "View service"}</span>
+						<span class="related-link">{isTh ? __cms("copy_10060949") : __cms("copy_dc2a62fb")}</span>
 					</a>
 				))}
 			</div>
@@ -293,7 +295,7 @@ const serviceStructuredData = [
 		<div class="container">
 			<div class="section-heading">
 				<p class="eyebrow">{isTh && service.th?.signalsTitle ? service.th.signalsTitle : service.signalsTitle}</p>
-				<h2>{isTh ? "สัญญาณที่บ่งชี้ว่าควรใช้บริการนี้" : "Signals that usually point here."}</h2>
+				<h2>{isTh ? __cms("copy_ddf39371") : __cms("copy_21f0d446")}</h2>
 			</div>
 			<div class="signal-grid">
 				{service.signals.map((signal, index) => (
@@ -314,12 +316,12 @@ const serviceStructuredData = [
 		<div class="container">
 			<div class="final-cta-shell panel">
 				<div>
-					<p class="eyebrow">{isTh ? "ขั้นตอนต่อไป" : "Next Step"}</p>
-					<h2>{isTh ? "เริ่มจากสภาวะเชิงโครงสร้างในปัจจุบัน" : "Start with the present structural condition."}</h2>
+					<p class="eyebrow">{isTh ? __cms("copy_3b4a87d9") : __cms("copy_226366c3")}</p>
+					<h2>{isTh ? __cms("copy_56068dbd") : __cms("copy_8f8fe9c5")}</h2>
 					<p>
 						{isTh
-							? "นำปัญหาเชิงโครงสร้าง อำนาจตัดสินใจ หรือแรงกดดันในการเปลี่ยนแปลงที่มีอยู่มา SE Ocean จะพิจารณาว่าบริการนี้หรือบริการย่อยใดเป็นจุดเริ่มต้นที่เหมาะสม"
-							: `Bring the current friction, authority issue, or transformation pressure. SE Ocean can determine whether ${service.title.toLowerCase()} or one of its sub-services is the right entry point.`}
+							? __cms("copy_959c22d4")
+							: __cms.format("format_9a5faebe",[service.title.toLowerCase()])}
 					</p>
 				</div>
 				<a href={isTh ? "/contact" : "/en/contact"} class="btn btn-primary btn-lg">

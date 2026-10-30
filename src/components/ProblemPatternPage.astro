@@ -1,4 +1,9 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ProblemPatternPage");
+
+import SectionHeadline from './SectionHeadline.astro';
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { problemLanguagePatterns, type ProblemLanguageLang, type ProblemLanguagePattern } from "../data/problem-language";
 import { getService, servicePath } from "../data/service-pathway";
@@ -15,7 +20,7 @@ interface Props {
 
 const { lang = "en", pattern: fallbackPattern, problem, caseStudies = [] } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const cmsData = problem?.data as Record<string, unknown> | undefined;
 const cmsText = (key: string, fallback: string) => typeof cmsData?.[key] === "string" && String(cmsData[key]).trim() ? String(cmsData[key]) : fallback;
 const cmsList = (key: string, fallback: string[]) => Array.isArray(cmsData?.[key]) && cmsData[key].every((item) => typeof item === "string") ? cmsData[key] as string[] : fallback;
@@ -49,7 +54,7 @@ const structuredData = {
 	headline: seoTitle,
 	description: pattern.scene[lang],
 	inLanguage: lang,
-	author: { "@type": "Organization", name: "SE Ocean" },
+	author: { "@type": "Organization", name: __cms("page_8ac5f06b") },
 };
 ---
 
@@ -57,70 +62,70 @@ const structuredData = {
 	<section class="pattern-hero">
 		<div class="container pattern-hero__grid">
 			<div>
-				<a class="back-link" href={`${prefix}/problems`}>← {th ? "สิ่งที่กำลังเกิดขึ้น" : "What’s happening"}</a>
+				<a class="back-link" href={__cms.format("link_2b4d76c2",[prefix])}>← {th ? __cms("copy_a38fc6b3") : __cms("text_ce5188ba")}</a>
 				<p class="eyebrow">{pattern.category[lang]} · {String(pattern.order).padStart(2, "0")}</p>
-				<h1>{pattern.title[lang]}</h1>
+				<PageHeadline>{pattern.title[lang]}</PageHeadline>
 				<blockquote>“{pattern.privateTruth[lang]}”</blockquote>
 			</div>
 			<aside>
-				<span>{th ? "สิ่งสำคัญก่อนอ่านต่อ" : "Before reading further"}</span>
-				<p>{th ? "หน้านี้ไม่ได้บอกว่าปัญหาของคุณคืออะไร มันช่วยแยกคำอธิบายที่เป็นไปได้ออกจากข้อสรุปที่ยังไม่มีหลักฐาน" : "This page does not tell you what your problem is. It separates plausible explanations from conclusions the evidence does not yet support."}</p>
+				<span>{th ? __cms("copy_e5386120") : __cms("copy_93e2bc81")}</span>
+				<p>{th ? __cms("copy_475d53b5") : __cms("copy_f08e1a21")}</p>
 			</aside>
 		</div>
 	</section>
 
 	<section class="lived-scene section">
 		<div class="container lived-scene__grid">
-			<header><p class="eyebrow">{th ? "สิ่งที่สัปดาห์หนึ่งอาจเป็น" : "What an ordinary week may look like"}</p><h2>{th ? "ปัญหานี้อาจไม่ได้ปรากฏเป็นวิกฤต แต่มันอยู่ในวิธีที่งานต้องถูกประคองทุกวัน" : "This may not appear as a crisis. It may live in how work has to be held together every day."}</h2></header>
-			<div><p class="scene-copy">{pattern.scene[lang]}</p><div class="said-lines"><small>{th ? "สิ่งที่อาจได้ยิน" : "Things people may say"}</small>{pattern.thingsPeopleSay[lang].map((line) => <blockquote>“{line}”</blockquote>)}</div></div>
+			<header><p class="eyebrow">{th ? __cms("copy_9cd0c668") : __cms("copy_a6034616")}</p><SectionHeadline>{th ? __cms("copy_5e47ad2c") : __cms("copy_06a6bb95")}</SectionHeadline></header>
+			<div><p class="scene-copy">{pattern.scene[lang]}</p><div class="said-lines"><small>{th ? __cms("copy_298f34c6") : __cms("copy_159f7605")}</small>{pattern.thingsPeopleSay[lang].map((line) => <blockquote>“{line}”</blockquote>)}</div></div>
 		</div>
 	</section>
 
 	<section class="reading-frame section">
 		<div class="container">
-			<header class="section-head"><p class="eyebrow">{th ? "แยกการมองเห็นออกจากการสรุป" : "Separate observation from conclusion"}</p><h2>{th ? "สิ่งเดียวกันอาจมีคำอธิบายได้หลายแบบ และแต่ละแบบพาไปสู่การเปลี่ยนที่ไม่เหมือนกัน" : "The same visible pattern can have several explanations—and each points to a different intervention."}</h2></header>
+			<header class="section-head"><p class="eyebrow">{th ? __cms("copy_c79b1af1") : __cms("copy_23635c1f")}</p><SectionHeadline>{th ? __cms("copy_ddd7d237") : __cms("copy_dd05d417")}</SectionHeadline></header>
 			<div class="reading-frame__grid">
-				<article class="visible"><span>01 · {th ? "สิ่งที่มองเห็น" : "What is visible"}</span><ul>{pattern.visible[lang].map((item) => <li>{item}</li>)}</ul></article>
-				<article class="possible"><span>02 · {th ? "สิ่งที่อาจกำลังสร้างมัน" : "What may be producing it"}</span><ul>{pattern.possibleTensions[lang].map((item) => <li>{item}</li>)}</ul></article>
-				<article class="not-proof"><span>03 · {th ? "สิ่งที่ยังพิสูจน์ไม่ได้" : "What this does not yet prove"}</span><ul>{pattern.notYetProven[lang].map((item) => <li>{item}</li>)}</ul></article>
+				<article class="visible"><span>01 · {th ? __cms("copy_4be041d9") : __cms("copy_a5325704")}</span><ul>{pattern.visible[lang].map((item) => <li>{item}</li>)}</ul></article>
+				<article class="possible"><span>02 · {th ? __cms("copy_c0a99504") : __cms("copy_3c3fbfc2")}</span><ul>{pattern.possibleTensions[lang].map((item) => <li>{item}</li>)}</ul></article>
+				<article class="not-proof"><span>03 · {th ? __cms("copy_fa315fb0") : __cms("copy_c171d13c")}</span><ul>{pattern.notYetProven[lang].map((item) => <li>{item}</li>)}</ul></article>
 			</div>
 		</div>
 	</section>
 
 	<section class="decision-risk section">
 		<div class="container decision-risk__grid">
-			<header><p class="eyebrow">{th ? "การตัดสินใจที่กำลังเสี่ยง" : "The decision currently at risk"}</p><h2>{pattern.decisionAtRisk[lang]}</h2></header>
-			<div><p>{th ? "ความเสี่ยงไม่ได้แปลว่าการตัดสินใจนี้ผิด แต่แปลว่าคำอธิบายที่ใช้รองรับมันอาจยังไม่แข็งแรงพอ" : "Risk does not mean the decision is wrong. It means the explanation supporting it may not yet be strong enough."}</p><blockquote><small>{th ? "ต้นทุนหากอ่านผิด" : "Cost of the wrong explanation"}</small><strong>{pattern.wrongActionCost[lang]}</strong></blockquote></div>
+			<header><p class="eyebrow">{th ? __cms("copy_ccbb8e41") : __cms("copy_d484cb8b")}</p><SectionHeadline>{pattern.decisionAtRisk[lang]}</SectionHeadline></header>
+			<div><p>{th ? __cms("copy_978a70b1") : __cms("copy_258f8ebe")}</p><blockquote><small>{th ? __cms("copy_ba6d05df") : __cms("copy_800cf1a7")}</small><strong>{pattern.wrongActionCost[lang]}</strong></blockquote></div>
 		</div>
 	</section>
 
 	<section class="evidence-questions section">
 		<div class="container evidence-questions__grid">
-			<header><p class="eyebrow">{th ? "หลักฐานที่ควรตรวจก่อน" : "Evidence worth checking"}</p><h2>{th ? "ไม่ต้องเริ่มจากข้อมูลทั้งหมด เริ่มจากเคสจริงหนึ่งเรื่องที่ตามเส้นทางได้" : "You do not need all the data. Begin with one real case that can be traced."}</h2><p>{th ? "คำถามเหล่านี้ช่วยให้การสนทนาเปลี่ยนจากความเห็น ไปสู่สิ่งที่ตรวจสอบร่วมกันได้" : "These questions move the conversation from opinion toward something people can inspect together."}</p></header>
+			<header><p class="eyebrow">{th ? __cms("copy_8600c11f") : __cms("copy_8feb712e")}</p><SectionHeadline>{th ? __cms("copy_91325a45") : __cms("copy_bbcb9a50")}</SectionHeadline><p>{th ? __cms("copy_f4a69dcf") : __cms("copy_5c21b75e")}</p></header>
 			<ol>{pattern.evidenceQuestions[lang].map((question, index) => <li><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>)}</ol>
 		</div>
 	</section>
 
 	<section class="evidence-boundary section">
 		<div class="container evidence-boundary__grid">
-			<div><p class="eyebrow">{th ? "หลักฐานก่อนข้อเสนอ" : "Evidence before an offer"}</p><h2>{th ? "งานที่รับผิดชอบต้องยอมให้หลักฐานเปลี่ยนคำอธิบายได้" : "Responsible work must allow the evidence to change the explanation."}</h2><p>{th ? "SE Ocean แยกสิ่งที่สังเกต หลักฐาน สมมติฐาน การตีความ และคำแนะนำออกจากกัน หากหลักฐานชี้ว่าควรหยุด จัดการเอง หรือส่งต่อ นั่นคือผลลัพธ์ที่ใช้ได้" : "SE Ocean separates observation, evidence, hypothesis, interpretation, and recommendation. If the evidence supports stopping, self-handling, or referring, that is a valid outcome."}</p></div>
-			{evidenceCard ? <a class="evidence-card" href={caseStudyHref(evidenceCard, lang)}><small>{th ? "ตัวอย่างหลักฐานของงาน" : "Example of work evidence"}</small><h3>{evidenceCard.data.title}</h3><p>{evidenceCard.data.decision_improved || evidenceCard.data.summary}</p><span>{th ? "ดูกรณีศึกษา" : "View case"} →</span></a> : <aside class="evidence-card"><small>{th ? "สิ่งที่ยังไม่มีหลักฐาน" : "What remains unproven"}</small><h3>{th ? "ไม่มี case study ใดพิสูจน์ปัญหาขององค์กรอื่นแทนคุณได้" : "No case study can prove another organization’s problem for you."}</h3><p>{th ? "กรณีศึกษาช่วยแสดงวิธีคิดและขอบเขต ไม่ใช่ใช้ยืนยันว่าคำอธิบายเดียวกันต้องถูกกับทุกองค์กร" : "Cases demonstrate the way of seeing and its boundaries; they do not make one explanation universal."}</p></aside>}
+			<div><p class="eyebrow">{th ? __cms("copy_c8947c00") : __cms("copy_c225ed86")}</p><SectionHeadline>{th ? __cms("copy_cb66764e") : __cms("copy_c2ae7c1a")}</SectionHeadline><p>{th ? __cms("copy_3302f3bb") : __cms("copy_138fb885")}</p></div>
+			{evidenceCard ? <a class="evidence-card" href={caseStudyHref(evidenceCard, lang)}><small>{th ? __cms("copy_38f9b674") : __cms("copy_d269c92f")}</small><h3>{evidenceCard.data.title}</h3><p>{evidenceCard.data.decision_improved || evidenceCard.data.summary}</p><span>{th ? __cms("copy_94340bbd") : __cms("copy_d2de4714")} →</span></a> : <aside class="evidence-card"><small>{th ? __cms("copy_835a1111") : __cms("copy_254df086")}</small><h3>{th ? __cms("copy_2cfeb466") : __cms("copy_fee623c6")}</h3><p>{th ? __cms("copy_e61bd766") : __cms("text_05b76fda")}</p></aside>}
 		</div>
 	</section>
 
 	<section class="commercial-turn section">
 		<div class="container commercial-turn__grid">
-			<header><p class="eyebrow">{th ? "ถ้ามีการตัดสินใจจริงหนึ่งเรื่อง" : "If one live decision is at stake"}</p><h2>{th ? "สิ่งที่คุณซื้อได้ก่อน ไม่ใช่คำตอบสำเร็จรูป" : "The first thing you can buy is not a ready-made answer."}</h2><p>{th ? "เริ่มจากการอ่านปัญหาหนึ่งเรื่องให้แยกสิ่งที่เห็น สมมติฐาน และหลักฐานที่ยังขาดออกจากกันก่อน หากหลักฐานบอกว่าควรหยุด จัดการเอง หรือใช้ทีมอื่น นั่นคือผลลัพธ์ที่ใช้ได้" : "Begin by separating what is visible, hypothesized, and still missing around one problem. If the evidence supports stopping, self-handling, or another team, that is a useful outcome."}</p></header>
+			<header><p class="eyebrow">{th ? __cms("copy_88d487c7") : __cms("copy_2b36d77a")}</p><SectionHeadline>{th ? __cms("copy_7e27aef7") : __cms("copy_6f41f5d1")}</SectionHeadline><p>{th ? __cms("copy_c3efb94f") : __cms("copy_9a22a76b")}</p></header>
 			<article class="service-contract">
-				<div class="service-contract__head"><span>{th ? "จุดเริ่มแบบมีขอบเขต" : "Bounded first step"}</span><h3>{service.name[lang]}</h3><p>{th ? service.thaiName : service.short[lang]}</p></div>
-				<dl><div><dt>{th ? "ระยะเวลา" : "Duration"}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? "ราคา" : "Price"}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? "สิ่งที่จะได้รับ" : "What you receive"}</dt><dd>{service.deliverables[lang].slice(0, 3).join(" · ")}</dd></div><div><dt>{th ? "งานจบเมื่อ" : "The work stops when"}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>
-				<div class="service-contract__actions"><a href={servicePath(service.slug, lang)}>{th ? "ดูสิ่งที่จะได้รับและสิ่งที่งานนี้ยังไม่อ้าง" : "Review what you receive and what the work does not claim"} →</a><a href={`${prefix}/apply#contact-choice-title`}>{th ? "ยังไม่พร้อมเล่าบริบท? ติดตามวิธีคิดก่อน" : "Not ready to share context? Follow the thinking first"} →</a></div>
+				<div class="service-contract__head"><span>{th ? __cms("copy_3be38efb") : __cms("copy_cda615bf")}</span><h3>{service.name[lang]}</h3><p>{th ? service.thaiName : service.short[lang]}</p></div>
+				<dl><div><dt>{th ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</dt><dd>{service.duration[lang]}</dd></div><div><dt>{th ? __cms("copy_1a425f68") : __cms("copy_93c91c85")}</dt><dd>{service.price[lang]}</dd></div><div><dt>{th ? __cms("copy_651e1ddc") : __cms("copy_9cd024f9")}</dt><dd>{service.deliverables[lang].slice(0, 3).join(" · ")}</dd></div><div><dt>{th ? __cms("copy_5939ba6c") : __cms("copy_02ff2a42")}</dt><dd>{service.stoppingPoint[lang]}</dd></div></dl>
+				<div class="service-contract__actions"><a href={servicePath(service.slug, lang)}>{th ? __cms("copy_ae215e9d") : __cms("copy_47e1b3ac")} →</a><a href={__cms.format("link_f46c2714",[prefix])}>{th ? __cms("copy_ac073cce") : __cms("copy_95bb50c0")} →</a></div>
 			</article>
 		</div>
 	</section>
 
 	<section class="related section">
-		<div class="container"><header><p class="eyebrow">{th ? "ปัญหาที่มักอยู่ใกล้กัน" : "Problems that often sit nearby"}</p><h2>{th ? "องค์กรหนึ่งอาจอยู่ในหลายความจริงพร้อมกัน" : "One organization may be living inside several patterns at once."}</h2></header><div>{relatedPatterns.map((item) => <a href={`${prefix}/problems/${item.slug}`}><span>{String(item.order).padStart(2, "0")}</span><h3>{item.title[lang]}</h3><p>{item.privateTruth[lang]}</p></a>)}</div></div>
+		<div class="container"><header><p class="eyebrow">{th ? __cms("copy_b40fe6cf") : __cms("copy_199c3cf2")}</p><SectionHeadline>{th ? __cms("copy_4224ecab") : __cms("copy_6095ea80")}</SectionHeadline></header><div>{relatedPatterns.map((item) => <a href={__cms.format("link_eff4e530",[prefix,item.slug])}><span>{String(item.order).padStart(2, "0")}</span><h3>{item.title[lang]}</h3><p>{item.privateTruth[lang]}</p></a>)}</div></div>
 	</section>
 </Base>
 

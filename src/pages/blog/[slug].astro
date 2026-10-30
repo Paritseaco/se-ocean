@@ -3,9 +3,13 @@ import ArticlePage from "../../components/ArticlePage.astro";
 import { getArticleBySlug } from "../../lib/articles";
 
 const { slug } = Astro.params;
-const result = slug ? await getArticleBySlug(slug, "en") : null;
-if (!result?.article) return Astro.redirect("/404");
+const result = slug ? await getArticleBySlug(slug, "th") : null;
+if (!result?.article) {
+ const other=slug?await getArticleBySlug(slug,"en"):null;
+ if(other?.article)return Astro.redirect(`/en/blog/${slug}${Astro.url.search}`,301);
+ return Astro.rewrite('/404');
+}
 Astro.cache.set({ maxAge: 300, swr: 3600 });
 Astro.cache.set(result.cacheHint);
 ---
-<ArticlePage lang="en" article={result.article} articles={result.articles} />
+<ArticlePage lang="th" article={result.article} articles={result.articles} />

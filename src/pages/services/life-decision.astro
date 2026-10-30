@@ -1,16 +1,19 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("pages-services-life-decision");
+
 import Base from "../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl } from "../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Strategic Life Navigation",
+	serviceType: __cms("page_3bd03c4d"),
 	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
 	url: absoluteUrl("/services/life-decision"),
 	inLanguage: "th",
 	description:
-		"Strategic Life Navigation — ช่วยคนที่กำลังตัดสินใจเรื่องใหญ่ในชีวิต ให้เห็น pattern ชัดขึ้น และเดินต่อได้จริง เริ่ม Quick Read ฿200",
+		__cms("page_46e7a8f4"),
 	offers: {
 		"@type": "AggregateOffer",
 		priceCurrency: "THB",
@@ -20,92 +23,85 @@ const structuredData = {
 };
 
 const symptoms = [
-	"คิดวนเรื่องเดิมซ้ำ ๆ",
-	"ตัดสินใจไม่ได้ว่าจะไปต่อหรือพอ",
-	"เห็นสัญญาณบางอย่าง แต่ไม่มั่นใจว่าตัวเองคิดไปเองไหม",
-	"รู้ว่าชีวิตต้องเปลี่ยน แต่จับประตูแรกไม่เจอ",
-	"เหนื่อยกับการเข้าใจคนอื่น แต่ไม่มีใครช่วยสะท้อนตัวเองกลับมา",
-	"มีเรื่องซับซ้อนที่เล่าให้คนทั่วไปฟังแล้วเขาเข้าไม่ถึง",
-	"กำลังอยู่ในช่วงเปลี่ยนผ่าน — งาน เงิน ความสัมพันธ์ ย้ายประเทศ คดี หนี้ ครอบครัว เรียนต่อ ธุรกิจ",
-	"ต้องการคนช่วยสะท้อนทางเลือกตรงหน้า ไม่ใช่แค่คำปลอบ",
-	"พร้อมฟังสิ่งที่จริง แม้มันไม่หวาน",
+	__cms("page_3eb24b90"),
+	__cms("page_f5106723"),
+	__cms("page_ee4c9046"),
+	__cms("page_7cc1dd52"),
+	__cms("page_a6c5b869"),
+	__cms("page_8e0775c9"),
+	__cms("page_39ab9b76"),
+	__cms("page_472b0e5c"),
+	__cms("page_7efc48c6"),
 ];
 
 const answers = [
-	"ตอนนี้คุณอยู่ใน phase อะไร",
-	"จุดเสี่ยงจริงอยู่ตรงไหน",
-	"คุณควรตัดสินใจจากอะไร",
-	"pattern อะไรที่วนซ้ำในชีวิตคุณ",
-	"จังหวะไหนควรเดิน / รอ / แก้ / เปิดตัว",
-	"คุณควรจัดลำดับชีวิตอย่างไรในช่วงนี้",
+	__cms("page_edb07ea7"),
+	__cms("page_5c324f88"),
+	__cms("page_6628af2f"),
+	__cms("page_3549b288"),
+	__cms("page_cd0d2b6e"),
+	__cms("page_dac73128"),
 ];
 
 const tiers = [
 	{
-		name: "Quick Read",
-		price: "฿200",
-		duration: "ตอบภายใน 24–48 ชม.",
-		detail: "ส่งสถานการณ์/คำถาม รับการวิเคราะห์ pattern กลับภายใน 24–48 ชม.",
+		name: __cms("page_c0b8754e"),
+		price: __cms("page_1f7bb584"),
+		duration: __cms("page_6b6e757d"),
+		detail: __cms("page_986d1beb"),
 	},
 	{
-		name: "Life Decision Session",
-		price: "฿990",
-		duration: "60 นาที",
-		detail: "คุยสด 60 นาที อ่านสถานการณ์ ผสาน intuition + การวิเคราะห์โครงสร้าง",
+		name: __cms("page_22f951e0"),
+		price: __cms("page_c4336aae"),
+		duration: __cms("page_ef855d1d"),
+		detail: __cms("page_ff1e6a38"),
 		featured: true,
 	},
 	{
-		name: "Deep Session",
-		price: "฿1,500",
-		duration: "วิดีโอคอล + เอกสารสรุป",
-		detail: "วิดีโอคอลเชิงลึก + เอกสารสรุปทิศทาง สำหรับเรื่องซับซ้อน",
+		name: __cms("page_4d925ab5"),
+		price: __cms("page_0fc4f895"),
+		duration: __cms("page_d6da5a94"),
+		detail: __cms("page_d52d0218"),
 	},
 ];
 
 const notFor = [
 	{
-		title: "คนที่ต้องการให้ตัดสินใจแทน",
-		detail: "SE Ocean คืนการตัดสินใจให้คุณ ไม่แย่ง agency",
+		title: __cms("page_62500c5c"),
+		detail: __cms("page_58d9eec8"),
 	},
 	{
-		title: "คนที่ต้องการระบาย แต่ไม่พร้อมลงมือ",
-		detail: "session นี้มีทิศทางถ้าคุณพร้อมเดินต่อ",
+		title: __cms("page_7c529c9c"),
+		detail: __cms("page_8a47ef0d"),
 	},
 	{
-		title: "คนที่ต้องการการรักษาเชิงจิตเวช",
-		detail: "เกินขอบเขตงาน SE Ocean ซื่อสัตย์เรื่องนี้",
+		title: __cms("page_77f512cb"),
+		detail: __cms("page_bfadb015"),
 	},
 ];
 ---
 
 <Base
 	lang="th"
-	title="Strategic Life Navigation — ช่วยตัดสินใจเรื่องใหญ่ในชีวิต"
-	description="ไม่ใช่แค่ดูดวง — ช่วยให้เห็น phase ที่คุณอยู่ จุดเสี่ยงจริง pattern ที่วนซ้ำ และจังหวะที่ควรเดิน/รอ/แก้ เริ่ม Quick Read ฿200"
+	title={__cms("title_fa49dc8d")}
+	description={__cms("description_a1df4d76")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Strategic Life Navigation</p>
-				<div class="phase-badges" aria-label="Reading">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("page_3bd03c4d")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_463816d0")}>
+					<span class="phase-badge phase-reading">{__cms("aria_label_463816d0")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">
-				ช่วยคนที่กำลังตัดสินใจเรื่องใหญ่ในชีวิต<br />
-				<em>ให้เห็น pattern ชัดขึ้น และเดินต่อได้จริง</em>
+			<h1 class="hero-h1">{__cms("h1_115271a9")}<br />
+				<em>{__cms("em_6f0d5aca")}</em>
 			</h1>
-			<p class="hero-lede">
-				ไม่ใช่แค่ดูดวงว่า "จะเกิดอะไร" — แต่ช่วยตอบว่า
-				ตอนนี้คุณอยู่ใน phase อะไร จุดเสี่ยงจริงอยู่ตรงไหน
-				pattern อะไรที่วนซ้ำ และจังหวะไหนควรเดิน / รอ / แก้
-			</p>
+			<p class="hero-lede">{__cms("p_e18dff02")}</p>
 			<div class="hero-cta-cluster">
-				<a href="/booking?service=life-decision-session" class="btn btn-primary btn-lg">
-					จอง Session →
-				</a>
-				<a href="/reading" class="btn btn-secondary">ดูรายละเอียดทุก tier</a>
+				<a href={__cms("href_fdb3293e")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_1d4aec9e")} class="btn btn-secondary">{__cms("a_8978ab39")}</a>
 			</div>
 		</div>
 	</section>
@@ -113,8 +109,8 @@ const notFor = [
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">ถ้าคุณกำลังเจอสิ่งเหล่านี้</p>
-				<h2>อาการที่เคสนี้เหมาะ</h2>
+				<p class="eyebrow">{__cms("p_be62aae9")}</p>
+				<h2>{__cms("h2_e0c5369f")}</h2>
 			</div>
 			<ul class="situation-list">
 				{symptoms.map((s) => <li>{s}</li>)}
@@ -125,8 +121,8 @@ const notFor = [
 	<section class="hub-answers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">สิ่งที่เซสชั่นนี้ช่วยตอบ</p>
-				<h2>6 คำถามที่คุณจะได้คำตอบ</h2>
+				<p class="eyebrow">{__cms("p_f9f4f9e5")}</p>
+				<h2>{__cms("h2_62f10a79")}</h2>
 			</div>
 			<div class="answers-grid">
 				{answers.map((a, i) => (
@@ -142,8 +138,8 @@ const notFor = [
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">เลือกแบบที่เหมาะกับคุณ</p>
-				<h2>3 ระดับความลึก</h2>
+				<p class="eyebrow">{__cms("p_e924ac50")}</p>
+				<h2>{__cms("h2_4c3efcc5")}</h2>
 			</div>
 			<div class="tier-grid">
 				{tiers.map((t) => (
@@ -155,10 +151,8 @@ const notFor = [
 				))}
 			</div>
 			<div class="hub-foot-cta">
-				<a href="/booking?service=life-decision-session" class="btn btn-primary btn-lg">
-					จอง Session →
-				</a>
-				<a href="/reading" class="link-arrow">ดูหน้าเต็ม Strategic Life Navigation →</a>
+				<a href={__cms("href_fdb3293e")} class="btn btn-primary btn-lg">{__cms("a_7cc1f4f3")}</a>
+				<a href={__cms("href_1d4aec9e")} class="link-arrow">{__cms("a_0b0e17b5")}</a>
 			</div>
 		</div>
 	</section>
@@ -166,8 +160,8 @@ const notFor = [
 	<section class="hub-not-for section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">ความซื่อสัตย์ที่สร้างความไว้วางใจ</p>
-				<h2>ลูกค้าที่เราไม่รับ</h2>
+				<p class="eyebrow">{__cms("p_932eaa02")}</p>
+				<h2>{__cms("h2_40fcddd7")}</h2>
 			</div>
 			<div class="not-for-grid">
 				{notFor.map((item) => (
@@ -183,14 +177,14 @@ const notFor = [
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">ถ้าเรื่องเกี่ยวกับธุรกิจด้วย</p>
-				<h3><a href="/services/business-clarity">Business Clarity →</a></h3>
-				<p>เมื่อสิ่งที่ติดเป็นเรื่องงาน-ธุรกิจ-โครงสร้างการตัดสินใจ</p>
+				<p class="eyebrow">{__cms("p_aebdc655")}</p>
+				<h3><a href={__cms("href_a7d132e4")}>{__cms("a_3debc7f9")}</a></h3>
+				<p>{__cms("p_9ac44477")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">ถ้าทั้งสองเรื่องพันกัน</p>
-				<h3><a href="/services/complex-navigation">Complex Navigation →</a></h3>
-				<p>เมื่อชีวิตและธุรกิจแยกจากกันไม่ออก หรือเจอวิกฤตหลายชั้น</p>
+				<p class="eyebrow">{__cms("p_d07fc150")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_5f0b1525")}</p>
 			</div>
 		</div>
 	</section>

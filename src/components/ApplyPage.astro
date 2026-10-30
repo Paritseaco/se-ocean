@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ApplyPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { type PracticeLang } from "../data/practices";
 import { countryOptions } from "../data/countries";
@@ -16,37 +20,36 @@ const managed = await getManagedPageCopy("/apply", lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
 const managedReview = blockByKey(managed.entry, "review");
-const managedPrompts = blockByKey(managed.entry, "prompts");
 const managedForm = blockByKey(managed.entry, "form");
 const managedResponse = blockByKey(managed.entry, "response");
 const managedContactOptions = blockByKey(managed.entry, "contact-options");
 // A future roundtable is not open until a dated room and real capacity exist.
 // Preserve legacy URLs, but route them to the ordinary no-pressure inquiry path.
 const isRoundtable = false;
-const quickEmailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(th ? "ขอเริ่มจากข้อความสั้นถึง SE Ocean" : "A short note for SE Ocean")}`;
+const quickEmailHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(th ? __cms("page_e9404e94") : __cms("page_08cf71a3"))}`;
 const legacyThaiApplyTerms = /\b(?:brief|scenario|cohort|service|proposal|fit|privacy|invitation|automatic)\b/i;
 const textOrFallback = (value: string | undefined, fallback: string) =>
 	value && !(th && legacyThaiApplyTerms.test(value)) ? value : fallback;
 const responseFallbacks = th
-	? ["ตอบกลับทางอีเมลที่คุณระบุ", "โดยปกติภายใน 2 วันทำการ", "หากไม่ควรเริ่มงานกับ SE Ocean จะบอกเหตุผลหรือแนะนำทางอื่นเท่าที่ทำได้"]
-	: ["A reply goes to the email address you provide", "Usually within two working days", "If SE Ocean is not the right starting point, the reply will say why or suggest another direction where possible"];
+	? [__cms("page_3a1f0863"), __cms("page_fa6e86d9"), __cms("page_3893a6bb")]
+	: [__cms("page_eff2d999"), __cms("page_6468a9e4"), __cms("page_906ffb3e")];
 const responsePromise = {
-	eyebrow: textOrFallback(managedResponse?.eyebrow, th ? "ใครรับเรื่องนี้" : "Who receives this"),
-	title: textOrFallback(managedResponse?.title, th ? "ปาริศอ่านทุกข้อความด้วยตัวเอง" : "Parit reads every message personally"),
+	eyebrow: textOrFallback(managedResponse?.eyebrow, th ? __cms("page_db2ec13c") : __cms("page_0d8036ce")),
+	title: textOrFallback(managedResponse?.title, th ? __cms("page_96baea9e") : __cms("page_200af6ea")),
 	items: managedResponse?.items?.length
 		? managedResponse.items.map((item, index) => textOrFallback(item.body || item.title, responseFallbacks[index] || ""))
 		: responseFallbacks,
 };
 const contactOptionFallbacks = th
 	? [
-			{ title: "พร้อมเล่าบริบท", body: "ใช้แบบฟอร์มสั้นด้านล่าง ชื่อ อีเมล และสิ่งที่เกิดขึ้น 1–3 ประโยคก็พอ", label: "เริ่มเขียน", href: "#inquiry-form" },
-			{ title: "ยังไม่อยากกรอกแบบฟอร์ม", body: "ส่งอีเมลสั้นได้โดยตรง ไม่ต้องเตรียมข้อมูลตั้งต้นให้สมบูรณ์ และไม่ต้องรู้ว่าควรซื้อบริการใด", label: `ส่งอีเมลถึง ${CONTACT_EMAIL}`, href: quickEmailHref },
-			{ title: "อยากติดตามวิธีคิดก่อน", body: "ฟังแนวคิดทาง YouTube อ่านบทความฉบับเต็มที่ Paritsea Journal หรือติดตามบน LinkedIn โดยยังไม่ต้องเล่าปัญหาขององค์กร", label: "ช่องทางติดตาม", href: FOUNDER_YOUTUBE_URL, links: [{ label: "YouTube", href: FOUNDER_YOUTUBE_URL }, { label: "Paritsea Journal", href: PARITSEA_JOURNAL_URL }, { label: "LinkedIn", href: FOUNDER_LINKEDIN_URL }] },
+			{ title: __cms("page_d7955eef"), body: __cms("page_28ec418f"), label: __cms("page_f3a2b7ba"), href: "#inquiry-form" },
+			{ title: __cms("page_73a6d656"), body: __cms("page_7a97c4b6"), label: __cms.format("format_887dd194",[CONTACT_EMAIL]), href: quickEmailHref },
+			{ title: __cms("page_683e7c15"), body: __cms("page_afd8fda0"), label: __cms("page_8d5f9338"), href: FOUNDER_YOUTUBE_URL, links: [{ label: "YouTube", href: FOUNDER_YOUTUBE_URL }, { label: __cms("page_35dfdaa6"), href: PARITSEA_JOURNAL_URL }, { label: "LinkedIn", href: FOUNDER_LINKEDIN_URL }] },
 		]
 	: [
-			{ title: "Ready to share context", body: "Use the short form below. Your name, email, and one to three sentences about what is happening are enough.", label: "Begin writing", href: "#inquiry-form" },
-			{ title: "Prefer not to complete a form", body: "Send a short email directly. You do not need a polished brief or the name of a service.", label: `Email ${CONTACT_EMAIL}`, href: quickEmailHref },
-			{ title: "Follow the thinking first", body: "Listen on YouTube, read the full written thinking at Paritsea Journal, or follow on LinkedIn without disclosing an organizational problem.", label: "Ways to follow", href: FOUNDER_YOUTUBE_URL, links: [{ label: "YouTube", href: FOUNDER_YOUTUBE_URL }, { label: "Paritsea Journal", href: PARITSEA_JOURNAL_URL }, { label: "LinkedIn", href: FOUNDER_LINKEDIN_URL }] },
+			{ title: __cms("page_30bc44b5"), body: __cms("page_8809b552"), label: __cms("page_b57b1a89"), href: "#inquiry-form" },
+			{ title: __cms("page_9bfa4b74"), body: __cms("page_98ac707a"), label: __cms.format("format_22c41590",[CONTACT_EMAIL]), href: quickEmailHref },
+			{ title: __cms("page_98ed3bb2"), body: __cms("page_a54866e3"), label: __cms("page_0dc5bf01"), href: FOUNDER_YOUTUBE_URL, links: [{ label: "YouTube", href: FOUNDER_YOUTUBE_URL }, { label: __cms("page_35dfdaa6"), href: PARITSEA_JOURNAL_URL }, { label: "LinkedIn", href: FOUNDER_LINKEDIN_URL }] },
 		];
 const contactOptions = managedContactOptions?.items?.length
 	? managedContactOptions.items.map((item, index) => ({
@@ -59,78 +62,78 @@ const contactOptions = managedContactOptions?.items?.length
 	: contactOptionFallbacks;
 const modeCopy = isRoundtable
 	? (th ? {
-		title: "แจ้งความสนใจวงสนทนาการตัดสินใจ",
-		description: "แจ้งความสนใจวงสนทนาสำหรับผู้ถือการตัดสินใจ โดยไม่ต้องส่งสถานการณ์ภายในหรือข้อมูลลับ",
-		back: "กลับไปดูวงสนทนาการตัดสินใจ",
-		eyebrow: "ไม่ต้องส่งสถานการณ์ภายใน",
-		heroTitle: "เริ่มจากบทบาทและเหตุผลที่ห้องลักษณะนี้อาจมีประโยชน์",
-		heroBody: "ไม่ต้องเล่าชื่อองค์กร ปัญหาภายใน หรือข้อมูลของบุคคลอื่น การแจ้งความสนใจไม่ใช่การยืนยันที่นั่งและไม่ทำให้เกิดข้อเสนอขายอัตโนมัติ",
-		afterShare: "หลังจากแจ้งความสนใจ",
-		nextSteps: ["เราตรวจภาษา บทบาท และความเหมาะสมของกลุ่มผู้เข้าร่วม", "เราจะติดต่อเมื่อมีวงที่เหมาะ และไม่ใช้ข้อมูลนี้เพื่อวินิจฉัยหรือเสนอขายบริการ", "คุณเลือกตอบรับหรือปฏิเสธคำเชิญได้โดยไม่มีข้อผูกมัด"],
-		contextPrompts: ["บทบาทที่คุณถือในการตัดสินใจ", "ประเทศและภาษาที่สะดวก", "เหตุผลสั้น ๆ ว่าห้องลักษณะนี้อาจมีประโยชน์", "ไม่ต้องส่งชื่อองค์กรหรือสถานการณ์ภายใน"],
-		formTitle: "แจ้งบริบทเท่าที่จำเป็นสำหรับจัดกลุ่มผู้เข้าร่วม",
-		formBody: "เราต้องการเพียงข้อมูลที่ช่วยจัดวงให้เหมาะ ไม่ต้องพิสูจน์ว่าคุณมีปัญหาหรือเลือกบริการ",
-		situation: "เหตุใดวงสนทนาการตัดสินใจอาจมีประโยชน์กับบทบาทของคุณ",
-		placeholder: "ตัวอย่าง: ฉันถือการตัดสินใจข้ามหลายทีม และต้องการฝึกแยกสิ่งที่เห็นออกจากสมมติฐานก่อนอนุมัติการเปลี่ยนแปลง โดยยังไม่สะดวกเปิดเผยสถานการณ์ขององค์กรในขั้นนี้",
-		privacy: "เราใช้ข้อมูลนี้เพื่อพิจารณาความเหมาะสมของกลุ่มผู้เข้าร่วมและติดต่อเรื่องวงในอนาคตเท่านั้น ไม่เปิดเผยรายชื่อและไม่สร้างข้อเสนอขายอัตโนมัติ",
-		submit: "แจ้งความสนใจ",
+		title: __cms("page_94c77048"),
+		description: __cms("page_fedba35c"),
+		back: __cms("page_6584dfd2"),
+		eyebrow: __cms("page_82170162"),
+		heroTitle: __cms("page_b035f3ed"),
+		heroBody: __cms("page_38874f0a"),
+		afterShare: __cms("page_219d20e6"),
+		nextSteps: [__cms("page_08ade4e5"), __cms("page_802a5013"), __cms("page_168bf910")],
+		contextPrompts: [__cms("page_e5809052"), __cms("page_51319028"), __cms("page_dd93dde2"), __cms("page_bd962767")],
+		formTitle: __cms("page_204b5f77"),
+		formBody: __cms("page_9320fdc8"),
+		situation: __cms("page_f2c83516"),
+		placeholder: __cms("page_aaa12a7b"),
+		privacy: __cms("page_48a360c1"),
+		submit: __cms("page_e277957d"),
 	} : {
-		title: "Register interest in a Decision Roundtable",
-		description: "Register interest in a small room for decision owners without submitting a confidential scenario.",
-		back: "Return to the Decision Roundtable",
-		eyebrow: "No confidential scenario required",
-		heroTitle: "Begin with your role and why this kind of room may be useful.",
-		heroBody: "Do not share organization names, internal problems, or another person’s information. Registering interest does not confirm a place or trigger an automatic sales proposal.",
-		afterShare: "After you register interest",
-		nextSteps: ["We review language, role, and cohort fit.", "We contact you when a suitable room is forming; this information is not used to diagnose or pitch a service.", "You may accept or decline an invitation without obligation."],
-		contextPrompts: ["The decision role you hold", "Country and preferred language", "Why this kind of room may be useful", "No organization name or confidential scenario is needed"],
-		formTitle: "Share only enough context to form the right cohort.",
-		formBody: "We need only the information required to compose the room. You do not need to prove a problem or choose a service.",
-		situation: "Why might a Decision Roundtable be useful in your role?",
-		placeholder: "Example: I hold decisions across several teams and want to practice separating observation from hypothesis before approving a change. I am not sharing an organizational scenario at this stage.",
-		privacy: "We use this information only to consider cohort fit and contact you about a future room. We do not publish the participant list or generate an automatic proposal.",
-		submit: "Register interest",
+		title: __cms("page_da82a878"),
+		description: __cms("page_0a43d6d1"),
+		back: __cms("page_5d7aac3c"),
+		eyebrow: __cms("page_b087010c"),
+		heroTitle: __cms("page_dde105d7"),
+		heroBody: __cms("page_b1aaef4f"),
+		afterShare: __cms("page_312d1480"),
+		nextSteps: [__cms("page_d6cf24e5"), __cms("text_3f6b5b3a"), __cms("page_80705bec")],
+		contextPrompts: [__cms("page_46bba1a7"), __cms("page_d27fc081"), __cms("page_16055633"), __cms("page_a954af36")],
+		formTitle: __cms("page_8091a549"),
+		formBody: __cms("page_31d78eff"),
+		situation: __cms("page_77e120a4"),
+		placeholder: __cms("page_280cc6bd"),
+		privacy: __cms("page_34ef6605"),
+		submit: __cms("page_aff7ab77"),
 	})
 	: {
-		title: managed.entry?.data?.title || copy.title, description: managed.entry?.data?.seo_description || copy.description, back: th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening",
-		eyebrow: textOrFallback(managedHero?.eyebrow, th ? "เล่าบริบทเท่าที่ปลอดภัย" : "Share only what feels safe"), heroTitle: textOrFallback(managedHero?.title, copy.heroTitle), heroBody: textOrFallback(managedHero?.body, copy.heroBody),
-		afterShare: textOrFallback(managedReview?.eyebrow, copy.afterShare), nextSteps: managedReview?.items?.length ? managedReview.items.map((item, index) => textOrFallback(item.body, copy.nextSteps[index] || "")) : copy.nextSteps, contextPrompts: managedPrompts?.items?.length ? managedPrompts.items.map((item, index) => textOrFallback(item.title, copy.contextPrompts[index] || "")) : copy.contextPrompts,
-		formTitle: textOrFallback(managedForm?.title, th ? "เล่าบริบทเท่าที่จำเป็น" : "Share only the context needed for review."),
-		formBody: textOrFallback(managedForm?.body, th ? "ไม่ต้องเลือกบริการให้ถูก จุดสำคัญคือสิ่งที่กำลังเกิด หลักฐานที่มี และการตัดสินใจที่กำลังเสี่ยง" : "You do not need to choose the right service. The useful signals are what is happening, the evidence available, and the decision at risk."),
+		title: copy.title, description: copy.description, back: th ? __cms("page_85bb17e8") : __cms("page_12e49eba"),
+		eyebrow: textOrFallback(managedHero?.eyebrow, th ? __cms("page_6533247c") : __cms("page_d3df684a")), heroTitle: copy.heroTitle, heroBody: copy.heroBody,
+		afterShare: textOrFallback(managedReview?.eyebrow, copy.afterShare), nextSteps: managedReview?.items?.length ? managedReview.items.map((item, index) => textOrFallback(item.body, copy.nextSteps[index] || "")) : copy.nextSteps, contextPrompts: copy.contextPrompts,
+		formTitle: textOrFallback(managedForm?.title, th ? __cms("page_502de665") : __cms("page_46d8b8d3")),
+		formBody: textOrFallback(managedForm?.body, th ? __cms("page_2b716912") : __cms("page_307cd8c0")),
 		situation: textOrFallback(managedForm?.eyebrow, copy.labels.situation), placeholder: textOrFallback(managedForm?.note, copy.situationPlaceholder), privacy: copy.privacyNote, submit: copy.submit,
 	};
 const reviewNotes = isRoundtable
 	? (th
-		? [["01", "ความเหมาะสมของกลุ่ม", "ดูว่าบทบาท ภาษา และบริบทช่วยให้วงมีมุมมองที่พอดีหรือไม่"], ["02", "การรักษาความเป็นส่วนตัว", "ตรวจว่าข้อมูลไม่เปิดเผยสถานการณ์หรือบุคคลเกินจำเป็น"], ["03", "คำเชิญ", "ติดต่อเมื่อมีวงที่เหมาะ โดยไม่สร้างข้อเสนอขายอัตโนมัติ"]]
-		: [["01", "Cohort fit", "Check whether role, language, and context support a useful room."], ["02", "Privacy", "Ensure no scenario or person is exposed beyond what is necessary."], ["03", "Invitation", "Contact you when a suitable room forms, without an automatic proposal."]])
+		? [["01", __cms("page_7b2f5c5f"), __cms("page_460ffdbb")], ["02", __cms("page_c339e12f"), __cms("page_7726eb68")], ["03", __cms("page_8505b9f5"), __cms("page_74cfe05e")]]
+		: [["01", __cms("page_84b7ce7b"), __cms("page_94300afc")], ["02", __cms("text_54a57c31"), __cms("page_0fd93fa6")], ["03", __cms("text_af4ea028"), __cms("page_4946c1f2")]])
 	: th
 	? [
-		["01", "ความเหมาะสม", "ดูว่า SE Ocean เป็นจุดเริ่มที่รับผิดชอบหรือควรแนะนำทางอื่น"],
-		["02", "ระดับงาน", "แยกว่าควรหยุด เริ่มจากการอ่านปัญหาก่อนตัดสินใจ ตรวจระบบ ออกแบบ หรือกำกับการนำไปใช้"],
-		["03", "ขอบเขต", "ตรวจผลประโยชน์ขัดกัน การรักษาความลับ และสิ่งที่ไม่ควรรับงาน"],
+		["01", __cms("page_88b9f83f"), __cms("page_974bd208")],
+		["02", __cms("page_9c5e19c8"), __cms("page_b0499f97")],
+		["03", __cms("page_b9462a1a"), __cms("page_bf60429d")],
 	]
 	: [
-		["01", "Fit", "Assess whether SE Ocean is the responsible starting point or whether another path is better."],
-		["02", "Depth", "Separate whether to stop, begin with a Problem First Read, investigate, design, or steward implementation."],
-		["03", "Boundary", "Check conflicts, confidentiality, and work that should not be accepted."],
+		["01", __cms("text_9f872ed4"), __cms("page_d3fb6b66")],
+		["02", __cms("text_f1dbc339"), __cms("page_64a7f1eb")],
+		["03", __cms("text_fcf4b1a7"), __cms("page_ddea90cc")],
 	];
 ---
 <Base lang={lang} title={modeCopy.title} description={modeCopy.description}>
 <section class="apply-hero">
 	<div class="container apply-hero__grid">
-		<div><a href={isRoundtable ? `${th ? "/th" : ""}/decision-roundtable` : `${th ? "/th" : ""}/problems`}>← {modeCopy.back}</a><p class="eyebrow">{modeCopy.eyebrow}</p><h1>{modeCopy.heroTitle}</h1><p>{modeCopy.heroBody}</p></div>
+		<div><a href={isRoundtable ? __cms.format("link_7ce27274",[th ? '' : '/en']) : __cms.format("link_919d44f9",[th ? '' : '/en'])}>← {modeCopy.back}</a><p class="eyebrow">{modeCopy.eyebrow}</p><PageHeadline>{modeCopy.heroTitle}</PageHeadline><p>{modeCopy.heroBody}</p></div>
 		<aside class="response-promise">
 			<p class="eyebrow">{responsePromise.eyebrow}</p>
 			<h2>{responsePromise.title}</h2>
 			<ul>{responsePromise.items.map((item) => <li>{item}</li>)}</ul>
-			<small>{th ? "การส่งข้อมูลไม่ใช่การซื้อบริการหรือข้อผูกมัด" : "Sharing context is not a purchase or commitment"}</small>
+			<small>{th ? __cms("copy_03634ecb") : __cms("copy_89505278")}</small>
 		</aside>
 	</div>
 </section>
 {!isRoundtable && (
 	<section class="contact-choices" aria-labelledby="contact-choice-title">
 		<div class="container">
-			<header><p class="eyebrow">{th ? "เลือกจังหวะที่เหมาะกับคุณ" : "Choose the pace that fits"}</p><h2 id="contact-choice-title">{th ? "ไม่จำเป็นต้องพร้อมเล่าทุกอย่างในวันนี้" : "You do not need to be ready to explain everything today."}</h2></header>
+			<header><p class="eyebrow">{th ? __cms("copy_e3d68186") : __cms("copy_f8f9694e")}</p><h2 id="contact-choice-title">{th ? __cms("copy_6466eb73") : __cms("copy_4d444bbf")}</h2></header>
 			<div class="contact-choice-grid">
 				{contactOptions.map((option, index) => (
 					<article>
@@ -156,7 +159,7 @@ const reviewNotes = isRoundtable
 				<ol>{modeCopy.nextSteps.map((step, index) => <li><span>{String(index + 1).padStart(2, "0")}</span>{step}</li>)}</ol>
 			</div>
 			<div class="review-card review-card--quiet">
-				<h2>{th ? "สิ่งที่เราตรวจ" : "What we review"}</h2>
+				<h2>{th ? __cms("copy_cff59041") : __cms("copy_eaaa1ca8")}</h2>
 				<div class="review-notes">
 					{reviewNotes.map(([number, title, body]) => (
 						<article>
@@ -168,13 +171,13 @@ const reviewNotes = isRoundtable
 				</div>
 			</div>
 			<div class="context-prompts">
-				<h2>{th ? "เขียนแค่นี้ก็พอ" : "Enough context to begin"}</h2>
+				<h2>{th ? __cms("copy_25e619aa") : __cms("copy_da7ddf62")}</h2>
 				<ul>{modeCopy.contextPrompts.map((prompt) => <li>{prompt}</li>)}</ul>
 			</div>
 		</aside>
 		<form id="inquiry-form" class="inquiry-form" data-lang={lang}>
 			<header class="form-intro">
-				<p class="eyebrow">{th ? "ประเมินความเหมาะสมก่อนรับงาน" : "Fit review"}</p>
+				<p class="eyebrow">{th ? __cms("copy_a64b3d2b") : __cms("copy_007abc58")}</p>
 				<h2>{modeCopy.formTitle}</h2>
 				<p>{modeCopy.formBody}</p>
 			</header>
@@ -188,7 +191,7 @@ const reviewNotes = isRoundtable
 			<label for="problem_context">{modeCopy.situation}</label>
 			<textarea id="problem_context" name="problem_context" rows="4" maxlength="3000" placeholder={modeCopy.placeholder} required></textarea>
 			<details class="optional-details">
-				<summary>{th ? "เพิ่มข้อมูลประกอบ (ไม่บังคับ)" : "Add supporting context (optional)"}</summary>
+				<summary>{th ? __cms("copy_efabe9ed") : __cms("copy_c624f36a")}</summary>
 				<div class="optional-details__body">
 					<div class="two">
 						<label>{copy.labels.organization}<input name="organization" autocomplete="organization" maxlength="200" /></label>
@@ -196,30 +199,34 @@ const reviewNotes = isRoundtable
 					</div>
 					<div class="two">
 						<label>{copy.labels.country}<select name="country" autocomplete="country"><option value="">{copy.labels.selectCountry}</option>{countries.map((country) => <option value={country.code}>{country.label}</option>)}</select></label>
-						<label>{copy.labels.interest}<select name="decision_state"><option value="">{th ? "ยังไม่แน่ใจ" : "Not sure yet"}</option>{decisionStates.map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
+						<label>{copy.labels.interest}<select name="decision_state"><option value="">{th ? __cms("copy_c4ce2e58") : __cms("copy_42ebd6c8")}</option>{decisionStates.map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
 					</div>
 					<div class="two">
-						<label>{copy.labels.teamSize}<select name="team_size"><option value="">-</option><option value="Solo">{th ? "ทำงานคนเดียว" : "Solo"}</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label>
-						<label>{copy.labels.timeline}<select name="timeline"><option value="">-</option><option>{th ? "ภายใน 30 วัน" : "Within 30 days"}</option><option>{th ? "1-3 เดือน" : "1-3 months"}</option><option>{th ? "3-6 เดือน" : "3-6 months"}</option><option>{th ? "กำลังสำรวจ" : "Exploring"}</option></select></label>
+						<label>{copy.labels.teamSize}<select name="team_size"><option value="">-</option><option value="Solo">{th ? __cms("copy_6b2e525b") : __cms("copy_a6db4800")}</option><option>2-10</option><option>11-50</option><option>51-250</option><option>251+</option></select></label>
+						<label>{copy.labels.timeline}<select name="timeline"><option value="">-</option><option>{th ? __cms("copy_f3d51ca3") : __cms("text_c61f904c")}</option><option>{th ? __cms("copy_c6f0a43d") : __cms("text_e1c653b7")}</option><option>{th ? __cms("copy_9ca23cb0") : __cms("text_d4d2b0c8")}</option><option>{th ? __cms("copy_9b1184b4") : __cms("copy_39c32394")}</option></select></label>
 					</div>
 				</div>
 			</details>
 			<div class="form-boundary">
 				<p class="privacy-note">{modeCopy.privacy}</p>
 				<p class="support-links">
-					<a href={`${th ? "/th" : ""}/decision-risk-self-assessment`}>{th ? "แบบสำรวจความเสี่ยงในการตัดสินใจ" : "Decision Risk Self-Assessment"}</a>
+					<a href={__cms.format("link_20c478a0",[th ? '' : '/en'])}>{th ? __cms("copy_5c1aa241") : __cms("copy_513b2278")}</a>
 					<span>/</span>
-					<a href={`${th ? "/th" : ""}/faq`}>{th ? "คำถามที่พบบ่อย" : "FAQ"}</a>
+					<a href={__cms.format("link_ef830117",[th ? '' : '/en'])}>{th ? __cms("copy_28fa4761") : __cms("copy_dbc468a1")}</a>
 					<span>/</span>
-					<a href={`${th ? "/th" : ""}/commercial-terms`}>{th ? "เงื่อนไขการว่าจ้าง" : "Commercial Terms"}</a>
+					<a href={__cms.format("link_b7435213",[th ? '' : '/en'])}>{th ? __cms("copy_89643fa8") : __cms("copy_7967055b")}</a>
 				</p>
 			</div>
 			<p id="form-error" class="form-error" role="alert"></p>
-			<div class="submit-row"><button class="btn btn-primary btn-lg" type="submit" data-error-message={copy.submitError}>{modeCopy.submit} →</button><p>{th ? "ปาริศตอบกลับทางอีเมล โดยปกติภายใน 2 วันทำการ" : "Parit replies by email, usually within two working days."}</p></div>
+			<div class="submit-row"><button class="btn btn-primary btn-lg" type="submit" data-error-message={copy.submitError}>{modeCopy.submit} →</button><p>{th ? __cms("copy_a10545de") : __cms("copy_14b2a81f")}</p></div>
 		</form>
 	</div>
 </section>
 <script is:inline>
+const __cmsClient_components_ApplyPage = Object.assign((key) => JSON.parse(document.getElementById("cms-components-ApplyPage")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-ApplyPage")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 const form = document.getElementById("inquiry-form");
 form?.addEventListener("submit", async (event) => {
 	event.preventDefault();
@@ -228,11 +235,11 @@ form?.addEventListener("submit", async (event) => {
 	const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
 	const timezoneInput = form.querySelector('input[name="timezone"]'); if (timezoneInput) timezoneInput.value = timezone;
 	const fd = new FormData(form); const body = Object.fromEntries(fd.entries());
-	try { const response = await fetch("/api/inquiries", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "submit_failed"); const lang = form.dataset.lang; location.href = `${lang === "th" ? "/th" : ""}/apply/thanks?ref=${encodeURIComponent(result.ref)}`; }
-	catch { error.textContent = button.dataset.errorMessage || "Submission failed. Please try again or contact us by email."; button.disabled = false; }
+	try { const response = await fetch("/api/inquiries", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body) }); const result = await response.json(); if (!response.ok) throw new Error(result.error || "submit_failed"); const lang = form.dataset.lang; location.href = `${lang === "th" ? '' : '/en'}/apply/thanks?ref=${encodeURIComponent(result.ref)}`; }
+	catch { error.textContent = button.dataset.errorMessage || __cmsClient_components_ApplyPage("message_d61e3acf"); button.disabled = false; }
 });
 </script>
-</Base>
+<script is:inline type="application/json" id="cms-components-ApplyPage" set:html={JSON.stringify(Object.fromEntries(["message_d61e3acf"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/></Base>
 <style>
 	.apply-hero { border-bottom: 1px solid var(--line); background: var(--paper); color: var(--ink-1); }
 	.apply-hero__grid { display: grid; min-height: min(48svh, 32rem); grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr); gap: clamp(3rem, 8vw, 7rem); align-items: center; padding-block: 3.75rem; }

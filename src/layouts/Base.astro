@@ -1,10 +1,17 @@
 ---
+import { cmsCopy, resolveWebsiteAsset } from "../lib/website-content";
+const __cms = cmsCopy("layouts-Base");
+
 import { EmDashBodyEnd, EmDashBodyStart, EmDashHead } from "emdash/ui";
+import {getSeoMeta} from "emdash/seo";
+import {getSiteSettingsWithCacheHint,getMenuWithCacheHint} from "emdash";
+import {getRuntimeEnv,type D1DB} from "../lib/booking-service";
 import { createPublicPageContext } from "emdash/page";
 import {
 	ORGANIZATION_SCHEMA,
-	SITE_DESCRIPTION_EN,
-	SITE_DESCRIPTION_TH,
+ getSiteDescription,
+
+
 	SITE_NAME,
 	SITE_SOCIAL_IMAGE_ALT,
 	SITE_SOCIAL_IMAGE_PATH,
@@ -16,12 +23,21 @@ import {
 	inferLangFromPath,
 	type SiteLang,
 } from "../lib/site";
+import SiteSectionGuide from "../components/SiteSectionGuide.astro";
+import { sitePageFamily } from "../lib/site-design";
+import "../styles/site-workspace.css";
 import Logo from "../components/Logo.astro";
-import JourneyAnalytics from "../components/JourneyAnalytics.astro";
-import ProductLedAnalytics from "../components/ProductLedAnalytics.astro";
+import NativeMenuLinks from "../components/NativeMenuLinks.astro";
+import { companyDescription } from "../data/company-positioning";
+import PrivacyControls from "../components/PrivacyControls.astro";
+
 import { getNavigationContext } from "../lib/navigation-context";
 import "../styles/tokens.css";
 import "../styles/theme.css";
+import "../styles/company-experience.css";
+import "../styles/typography.css";
+import "../styles/responsive.css";
+import "../styles/content-tables.css";
 
 interface Props {
 	title?: string;
@@ -37,13 +53,17 @@ interface Props {
 	lang?: SiteLang;
 	robots?: string;
 	languageAlternatePath?: string | null;
+	navigationLanguagePath?: string;
 	/** A self-contained campaign / offer page: no global navigation or full site footer. */
 	landing?: boolean;
  canonicalPath?: string;
  hideContext?: boolean;
+ cmsSeo?: unknown;
+ cmsIdentity?: {collection:string;id:string};
 }
 
 const pathname = Astro.url.pathname;
+const pageFamily = sitePageFamily(pathname);
 const {
 	title,
 	description,
@@ -58,26 +78,42 @@ const {
 	lang = inferLangFromPath(pathname),
 	robots,
 	languageAlternatePath,
+	navigationLanguagePath,
 	landing = false,
  canonicalPath,
  hideContext = false,
+ cmsSeo,
+ cmsIdentity,
 } = Astro.props;
 const isThai = lang === "th";
 const seoPage = findSeoPage(pathname);
-const siteTitle = SITE_NAME;
-const resolvedTitle = title || seoPage?.title;
-const fullTitle = resolvedTitle ? (resolvedTitle.includes(siteTitle) ? resolvedTitle : `${resolvedTitle} — ${SITE_NAME}`) : SITE_NAME;
-const metaDescription = description || seoPage?.description || (isThai ? SITE_DESCRIPTION_TH : SITE_DESCRIPTION_EN);
+const {data:siteSettings,cacheHint:siteSettingsHint}=await getSiteSettingsWithCacheHint();
+Astro.cache.set(siteSettingsHint);
+const siteTitle = siteSettings.title || SITE_NAME;
+const titleSeparator=siteSettings.seo?.titleSeparator || " — ";
+const defaultSocialImage=siteSettings.seo?.defaultOgImage;
+let panel=cmsSeo&&typeof cmsSeo==='object'?cmsSeo as Record<string,unknown>:undefined;
+const cmsDb=getRuntimeEnv(Astro.locals)?.DB as D1DB|undefined;
+if(!panel&&cmsIdentity&&cmsDb){const row=await cmsDb.prepare('SELECT * FROM _emdash_seo WHERE collection=? AND content_id=?').bind(cmsIdentity.collection,cmsIdentity.id).first<Record<string,unknown>>();if(row)panel={title:row.seo_title,description:row.seo_description,image:row.seo_image,canonical:row.seo_canonical,noIndex:row.seo_no_index===1};}
+let panelImage=typeof panel?.image==='string'?panel.image:null;
+if(panelImage&&!/^(?:https?:|\/)/.test(panelImage)&&cmsDb){const media=await cmsDb.prepare('SELECT storage_key FROM media WHERE id=?').bind(panelImage).first<{storage_key:string}>();if(media)panelImage='/_emdash/api/media/file/'+media.storage_key.split('/').map(encodeURIComponent).join('/');}
+const meta=getSeoMeta({data:{seo:{title:typeof panel?.title==='string'?panel.title:null,description:typeof panel?.description==='string'?panel.description:null,image:panelImage,canonical:typeof panel?.canonical==='string'?panel.canonical:null,noIndex:panel?.noIndex===true}}},{siteUrl:SITE_URL,path:canonicalPath||pathname});
+const resolvedTitle = meta.title || title || seoPage?.title;
+const fullTitle = resolvedTitle ? (resolvedTitle.includes(siteTitle) ? resolvedTitle : `${resolvedTitle}${titleSeparator}${siteTitle}`) : siteTitle;
+const metaDescription = meta.description || description || seoPage?.description || (isThai ? getSiteDescription("th") : getSiteDescription("en"));
 const resolvedSocialTitle = socialTitle || fullTitle;
 const resolvedSocialDescription = socialDescription || metaDescription;
-const canonicalUrl = absoluteUrl(canonicalPath || pathname);
-const socialImageUrl = absoluteUrl(image || SITE_SOCIAL_IMAGE_PATH);
-const usesDefaultSocialImage = !image || image === SITE_SOCIAL_IMAGE_PATH || socialImageUrl.endsWith(SITE_SOCIAL_IMAGE_PATH);
-const socialImageAlt = imageAlt || (usesDefaultSocialImage ? SITE_SOCIAL_IMAGE_ALT : resolvedSocialTitle);
-const socialImageWidth = imageWidth || (usesDefaultSocialImage ? 1200 : undefined);
-const socialImageHeight = imageHeight || (usesDefaultSocialImage ? 630 : undefined);
-const robotsMeta = robots || "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
+const canonicalUrl = meta.canonical || absoluteUrl(canonicalPath || pathname);
+const socialImageUrl = meta.ogImage || absoluteUrl((image ? resolveWebsiteAsset(image) : defaultSocialImage?.url || resolveWebsiteAsset(isThai?"/og-company-th.png":SITE_SOCIAL_IMAGE_PATH)));
+const usesDefaultSocialImage = !meta.ogImage && (!image || image === SITE_SOCIAL_IMAGE_PATH || socialImageUrl.endsWith(SITE_SOCIAL_IMAGE_PATH));
+const socialImageAlt = imageAlt || (usesDefaultSocialImage ? (defaultSocialImage?.alt || (isThai?__cms("page_93084c02"):SITE_SOCIAL_IMAGE_ALT)) : resolvedSocialTitle);
+const socialImageWidth = imageWidth || (!image ? defaultSocialImage?.width : undefined) || (usesDefaultSocialImage ? 1200 : undefined);
+const socialImageHeight = imageHeight || (!image ? defaultSocialImage?.height : undefined) || (usesDefaultSocialImage ? 630 : undefined);
+const robotsMeta = meta.robots || robots || "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
 const alternatePath = languageAlternatePath === undefined ? (seoPage?.alternate || altLangPath(lang, pathname)) : languageAlternatePath;
+const switchUrl = new URL(navigationLanguagePath ?? alternatePath ?? (isThai ? '/en' : '/'),SITE_URL);
+switchUrl.searchParams.set('language',isThai ? 'en' : 'th');
+const languageSwitchHref = switchUrl.pathname + switchUrl.search + switchUrl.hash;
 
 const pageCtx = createPublicPageContext({
 	Astro,
@@ -108,114 +144,19 @@ const schemaGraph = [
 	...(structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : []),
 ];
 
-const prefix = isThai ? "/th" : "";
-const navigationContext = getNavigationContext(pathname, lang);
-const _navMenus = isThai
-	? [
-		{
-			label: "ปัญหาที่ช่วยแก้",
-			lede: "เลือกจากปัญหาที่คุณต้องการให้เราช่วย ไม่ต้องรู้ชื่อบริการก่อน",
-			href: "/th/problems",
-			links: [
-				{ label: "ดูปัญหาที่ช่วยแก้ทั้งหมด", href: "/th/problems", description: "หน้ารวม · เริ่มตรงนี้เมื่อยังไม่แน่ใจว่าปัญหาคืออะไร" },
-				{ label: "ช่วยไม่ให้ทุกเรื่องย้อนกลับมาที่ผู้นำ", href: "/th/problems/leaders-hold-every-exception", description: "เมื่อการตัดสินใจและข้อยกเว้นกองอยู่ที่คนคนเดียว" },
-				{ label: "ช่วยลดการพึ่งคนที่คอยประคองระบบเงียบ ๆ", href: "/th/problems/invisible-fixers-hold-system", description: "เมื่อระบบเดินได้เพราะบางคนคอยจำ แปล และตามแทน" },
-				{ label: "ช่วยให้เทคโนโลยีไม่เร่งความสับสนเดิม", href: "/th/problems/tools-accelerate-confusion", description: "เมื่อเครื่องมือใหม่เข้ามา แต่บทบาทและวิธีใช้ยังไม่ชัด" },
-				{ label: "ช่วยให้หลายฝ่ายเห็นปัญหาเดียวกัน", href: "/th/problems/different-explanations-same-problem", description: "เมื่อแต่ละฝ่ายมีเหตุผลของตัวเอง แต่ยังตัดสินใจร่วมกันไม่ได้" },
-			],
-		},
-		{
-			label: "วิธีคิดและผลงานจริง",
-			lede: "ดูวิธีอ่านความจริง ตัดสินใจภายใต้ข้อจำกัด และหลักฐานจากงานที่เกิดขึ้นจริง",
-			href: "/th/case-studies",
-			links: [
-				{ label: "ดูวิธีที่ปาริศอ่านและตัดสินใจ", href: "/th/how-we-think", description: "วิธีคิดฉบับเต็ม · จุดขายที่อยู่เบื้องหลังงานทุกชิ้น" },
-				{ label: "ดูกรณีจริงและหลักฐานทั้งหมด", href: "/th/case-studies", description: "หน้ารวม · แยกสิ่งที่ทำจริง ผลที่เกิดขึ้น และสิ่งที่ยังกล่าวอ้างไม่ได้" },
-				{ label: "ดูผลงานและบริบทที่หล่อหลอมวิธีทำงาน", href: "/th/work", description: "กรณีจริง ต้นแบบ และประสบการณ์ที่อ่านตามขอบเขตหลักฐาน" },
-				{ label: "ดูที่มาของความน่าเชื่อถือ", href: "/th/authority", description: "วิธีถืออำนาจตัดสินใจ ความรับผิดชอบ และหลักฐานที่มีอยู่" },
-			],
-		},
-		{
-			label: "เริ่มงานกับ SE Ocean",
-			lede: "ดูจุดเริ่ม ขอบเขต สิ่งที่ได้รับ ราคา และจุดที่งานควรหยุด",
-			href: "/th/services",
-			links: [
-				{ label: "เริ่มจากปัญหาหนึ่งเรื่อง", href: "/th/services/problem-first-read", description: "งานเริ่มต้นแบบมีขอบเขต · 90 นาที + บันทึกทิศทางภายใน 3 วันทำการ" },
-				{ label: "ดูงานที่ว่าจ้างได้ทั้งหมด", href: "/th/services", description: "หน้ารวม · เปรียบเทียบระดับความลึกของงานโดยไม่ต้องเดาชื่อบริการ" },
-				{ label: "ดูวิธีทำงานและจุดหยุด", href: "/th/how-we-work", description: "วิธีทำงานฉบับเต็ม · หลักฐาน การตัดสินใจ และขอบเขตอำนาจ" },
-				{ label: "นำเทคโนโลยีมาใช้กับงานจริง", href: "/th/technology-adoption", description: "เมื่อ AI หรือเครื่องมือใหม่ต้องเข้ากับคน บทบาท และขั้นตอนงานเดิม" },
-			],
-		},
-	]
-	: [
-		{
-			label: "Problems we help solve",
-			lede: "Choose the problem you need help with. You do not need to know a service name first.",
-			href: "/problems",
-			links: [
-				{ label: "See every problem we help solve", href: "/problems", description: "Overview · Start here when the problem still has no clear name." },
-				{ label: "Stop every exception returning to the leader", href: "/problems/leaders-hold-every-exception", description: "When one person holds the decisions and exceptions that keep work moving." },
-				{ label: "Reduce dependence on invisible fixers", href: "/problems/invisible-fixers-hold-system", description: "When the system works because a few people remember, translate, and chase for everyone." },
-				{ label: "Keep technology from accelerating old confusion", href: "/problems/tools-accelerate-confusion", description: "When a new tool arrives before roles and ways of working are clear." },
-				{ label: "Help functions see the same problem", href: "/problems/different-explanations-same-problem", description: "When each function has a valid explanation but the organization still cannot decide together." },
-			],
-		},
-		{
-			label: "Thinking and real work",
-			lede: "See how reality is read, decisions are made under constraint, and evidence is bounded.",
-			href: "/case-studies",
-			links: [
-				{ label: "How Parit reads and decides", href: "/how-we-think", description: "Core thinking · The judgment behind every engagement." },
-				{ label: "See every real case and evidence artifact", href: "/case-studies", description: "Overview · What was done, what changed, and what remains unclaimed." },
-				{ label: "See selected work and practice contexts", href: "/work", description: "Real cases, prototypes, and experience read within their evidence boundaries." },
-				{ label: "See where authority comes from", href: "/authority", description: "How decision authority, accountability, and available proof are held." },
-			],
-		},
-		{
-			label: "Start work with SE Ocean",
-			lede: "See the entry point, scope, outputs, price, and responsible stopping point.",
-			href: "/services",
-			links: [
-				{ label: "Start with one problem", href: "/services/problem-first-read", description: "Bounded entry work · 90 minutes plus written direction within three working days." },
-				{ label: "See all commissionable work", href: "/services", description: "Overview · Compare depth without guessing the right service name." },
-				{ label: "See the method and stopping points", href: "/how-we-work", description: "Full working method · Evidence, decisions, and authority boundaries." },
-				{ label: "Bring technology into real work", href: "/technology-adoption", description: "When AI or a new tool must fit people, roles, and existing workflows." },
-			],
-		},
-	];
-const _utilityNav = isThai
-	? [
-		{ href: "/th/insights", label: "บทความ" },
-		{ href: "/th/search", label: "ค้นหา" },
-		{ href: "/th/about", label: "เกี่ยวกับ" },
-	]
-	: [
-		{ href: "/insights", label: "Insights" },
-		{ href: "/search", label: "Search" },
-		{ href: "/about", label: "About" },
-	];
-// Retained as the source for any future progressive-navigation treatment; the
-// commercial header intentionally exposes only the flat primary navigation.
-void _navMenus;
-void _utilityNav;
-const footerGroups = isThai
-	? [
-		{ title: "ปัญหาที่ช่วยแก้", text: "เริ่มจากปัญหา ไม่ใช่ชื่อบริการ", links: [["ดูปัญหาทั้งหมด", "/th/problems"], ["เครื่องมือช่วยเรียกชื่อปัญหา", "/th/problem-naming-tool"], ["ประเมินความเสี่ยงของการตัดสินใจ", "/th/decision-risk-self-assessment"], ["คำถามที่พบบ่อย", "/th/faq"]] },
-		{ title: "วิธีคิดและผลงานจริง", text: "ดูสายตา เหตุผล และหลักฐาน", links: [["วิธีคิดฉบับเต็ม", "/th/how-we-think"], ["กรณีจริงทั้งหมด", "/th/case-studies"], ["ผลงานและบริบท", "/th/work"], ["ที่มาของความน่าเชื่อถือและหลักฐาน", "/th/authority"]] },
-		{ title: "เริ่มงานกับ SE Ocean", text: "ดูขอบเขต ชิ้นงาน วิธีใช้ และจุดจบ", links: [["ตรวจปัญหาก่อนเปลี่ยนองค์กร", "/th/services/structural-diagnostic-sprint"], ["งานที่ว่าจ้างได้ทั้งหมด", "/th/services"], ["วิธีทำงาน", "/th/how-we-work"], ["นำเทคโนโลยีไปใช้ในองค์กร", "/th/technology-adoption"], ["บทความ", "/th/insights"], ["ปาริศ ผู้ก่อตั้ง", "/th/founder"], ["เกี่ยวกับบริษัท", "/th/about"], ["เงื่อนไขการว่าจ้าง", "/th/commercial-terms"]] },
-	]
-	: [
-		{ title: "Problems we help solve", text: "Start with the problem, not a service name", links: [["See every problem", "/problems"], ["Name the problem", "/problem-naming-tool"], ["Assess decision risk", "/decision-risk-self-assessment"], ["FAQ", "/faq"]] },
-		{ title: "Thinking and real work", text: "See the eye, reasoning, and evidence", links: [["Core thinking", "/how-we-think"], ["All real cases", "/case-studies"], ["Selected work and contexts", "/work"], ["Authority and proof", "/authority"]] },
-		{ title: "Start work with SE Ocean", text: "See scope, outputs, and stopping points", links: [["Structural Diagnostic Sprint", "/services/structural-diagnostic-sprint"], ["All commissionable work", "/services"], ["Working method", "/how-we-work"], ["Technology adoption", "/technology-adoption"], ["Insights", "/insights"], ["Founder", "/founder"], ["About the company", "/about"], ["Commercial Terms", "/commercial-terms"]] },
-	];
-const isActiveHref = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-const primaryNav = [
- {href: `${prefix}/services`, label: isThai ? 'บริการ' : 'Work / Services'},
- {href: `${prefix}/how-we-work`, label: isThai ? 'วิธีทำงาน' : 'How We Work'},
- {href: `${prefix}/thinking`, label: isThai ? 'กรณีจริงและวิธีคิด' : 'Cases / Thinking'},
- {href: `${prefix}/founder`, label: isThai ? 'ปาริศ' : 'Founder'},
-];
+const prefix = isThai ? '' : '/en';
+const navigationContext = pageFamily==='company'?getNavigationContext(pathname,lang):undefined;
+const menuResults = landing ? [] : await Promise.all([
+ getMenuWithCacheHint('primary',{locale:lang}),
+ getMenuWithCacheHint('footer',{locale:lang}),
+]);
+for(const result of menuResults)Astro.cache.set(result.cacheHint);
+const primaryMenu=menuResults[0]?.data,footerMenu=menuResults[1]?.data;
+if(!landing&&(primaryMenu?.locale!==lang||footerMenu?.locale!==lang))throw new Error(`Missing native navigation menus for ${lang}`);
+const isMenuCta=(item:{cssClasses?:string})=>item.cssClasses?.split(/\s+/).includes('nav-cta');
+const primaryNav=primaryMenu?.items.filter(item=>!isMenuCta(item))||[];
+const primaryActions=primaryMenu?.items.filter(isMenuCta)||[];
+const contactAction=primaryActions[0];
 ---
 
 <!doctype html>
@@ -224,65 +165,53 @@ const primaryNav = [
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{fullTitle}</title>
-		<meta name="description" content={metaDescription} />
-		<meta name="robots" content={robotsMeta} />
 		<meta name="googlebot" content={robotsMeta} />
-		<meta name="theme-color" content="#f7f8f6" />
-		<link rel="canonical" href={canonicalUrl} />
+		<meta name="theme-color" content="#F4F0E7" />
 		<meta property="og:locale" content={isThai ? "th_TH" : "en_US"} />
 		<meta property="og:site_name" content={siteTitle} />
-		<meta property="og:type" content={ogType} />
-		<meta property="og:title" content={resolvedSocialTitle} />
-		<meta property="og:description" content={resolvedSocialDescription} />
-		<meta property="og:url" content={canonicalUrl} />
-		<meta property="og:image" content={socialImageUrl} />
 		<meta property="og:image:secure_url" content={socialImageUrl} />
 		{usesDefaultSocialImage && <meta property="og:image:type" content="image/png" />}
 		{socialImageWidth && <meta property="og:image:width" content={String(socialImageWidth)} />}
 		{socialImageHeight && <meta property="og:image:height" content={String(socialImageHeight)} />}
 		<meta property="og:image:alt" content={socialImageAlt} />
-		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:url" content={canonicalUrl} />
-		<meta name="twitter:title" content={resolvedSocialTitle} />
-		<meta name="twitter:description" content={resolvedSocialDescription} />
-		<meta name="twitter:image" content={socialImageUrl} />
 		<meta name="twitter:image:alt" content={socialImageAlt} />
 		<link rel="alternate" hreflang={lang} href={canonicalUrl} />
 		{alternatePath && <link rel="alternate" hreflang={isThai ? "en" : "th"} href={absoluteUrl(alternatePath)} />}
-		<link rel="alternate" hreflang="x-default" href={absoluteUrl(isThai && alternatePath ? alternatePath : pathname)} />
+		<link rel="alternate" hreflang="x-default" href={isThai ? canonicalUrl : (alternatePath ? absoluteUrl(alternatePath) : canonicalUrl)} />
 		<link rel="icon" href="/brand/se-ocean-favicon.svg" type="image/svg+xml" />
 		<link rel="sitemap" href="/sitemap.xml" />
-		<link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+		<link rel="alternate" type="text/plain" title={__cms("title_f43a9e2f")} href="/llms.txt" />
 		<EmDashHead page={pageCtx} />
-		<script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph)} />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(schemaGraph).replace(/</g,'\\u003c')} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 	</head>
-	<body class:list={["body-shell", isThai ? "lang-th" : "lang-en"]}>
+	<body class:list={["body-shell", "site-workspace", isThai ? "lang-th" : "lang-en"]}>
 		<EmDashBodyStart page={pageCtx} />
-		<a class="skip-link" href="#main-content">{isThai ? "ข้ามไปที่เนื้อหาหลัก" : "Skip to main content"}</a>
+		<a class="skip-link" href={__cms("href_1f7342bf")}>{isThai ? __cms("copy_fc4a463a") : __cms("copy_c887f134")}</a>
 		{landing ? (
-			<header class="landing-header" aria-label={isThai ? "ข้อมูลหน้าเสนอขาย" : "Offer page information"}>
+			<header class="landing-header" aria-label={isThai ? __cms("aria_label_3f6874dd") : __cms("aria_label_56fd3dc5")}>
 				<div class="landing-header__inner">
-					<a href="#top" class="landing-logo" aria-label="SE Ocean"><Logo variant="light" markSize={24} /></a>
+					<a href={__cms("href_916ce0de")} class="landing-logo" aria-label={__cms("aria_label_8ac5f06b")}><Logo variant="light" markSize={24} /></a>
 					<div class="landing-header__actions">
-						<a href={alternatePath ?? (isThai ? "/problem-first-review" : "/th/problem-first-review")} class="landing-language" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
-						<a href="#bring-a-problem" class="landing-header__cta">{isThai ? "เริ่มต้น" : "Start here"}</a>
+						<a href={languageSwitchHref} class="landing-language" hreflang={isThai ? "en" : "th"}>{isThai ? __cms("copy_69374b09") : __cms("copy_6d420ffd")}</a>
+						<a href={__cms("href_0d4d008e")} class="landing-header__cta">{isThai ? __cms("copy_6642c9d7") : __cms("copy_2adc964c")}</a>
 					</div>
 				</div>
 			</header>
 		) : <>
 		<header class="site-header">
 			<div class="nav-shell">
-				<a href={prefix || "/"} class="site-logo" aria-label="SE Ocean home"><Logo variant="light" markSize={24} /></a>
-				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>
-					<span></span><span></span><span></span><span class="sr-only">{isThai ? "เปิดเมนู" : "Open menu"}</span>
+				<a href={prefix || "/"} class="site-logo" aria-label={__cms("aria_label_3b487f08")}><Logo variant="light" markSize={24} /></a>
+				<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle data-open-label={isThai?__cms("data_open_label_3f20d36e"):__cms("data_open_label_b40b3713")} data-close-label={isThai?__cms("data_close_label_be2c2cdb"):__cms("data_close_label_6ccd5c78")}>
+					<span></span><span></span><span></span><span class="sr-only">{isThai ? __cms("data_open_label_3f20d36e") : __cms("data_open_label_b40b3713")}</span>
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
-					{primaryNav.map((item) => <a href={item.href} class:list={["nav-link", isActiveHref(item.href) ? "is-active" : ""]} aria-current={isActiveHref(item.href) ? "page" : undefined}>{item.label}</a>)}
-					<a href={alternatePath ?? (isThai ? "/" : "/th")} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? "EN" : "ไทย"}</a>
-					<a href={`${prefix}/start`} class="nav-cta" data-track-cta="nav-start">{isThai ? "เล่าปัญหาให้ฟัง" : "Start with the problem"}</a>
+					<NativeMenuLinks items={primaryNav} pathname={pathname} variant="primary" />
+					<a href={languageSwitchHref} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? __cms("copy_69374b09") : __cms("copy_6d420ffd")}</a>
+					{primaryActions.map(item=><a href={resolveWebsiteAsset(item.url)} target={item.target} rel={item.target==='_blank'?'noopener noreferrer':undefined} title={item.titleAttr} class="nav-cta" data-track-cta="nav-start">{item.label}</a>)}
 				</nav>
 			</div>
 		</header>
@@ -294,64 +223,65 @@ const primaryNav = [
 				button.addEventListener("click", () => {
 					const open = button.getAttribute("aria-expanded") === "true";
 					button.setAttribute("aria-expanded", String(!open));
+                    button.querySelector(".sr-only").textContent = !open ? button.dataset.closeLabel : button.dataset.openLabel;
 					panel.classList.toggle("is-open", !open);
 				});
-				document.addEventListener("keydown", (event) => { if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") { button.setAttribute("aria-expanded", "false"); panel.classList.remove("is-open"); button.focus(); } });
+				document.addEventListener("keydown", (event) => { if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") { button.setAttribute("aria-expanded", "false"); button.querySelector(".sr-only").textContent = button.dataset.openLabel; panel.classList.remove("is-open"); button.focus(); } });
                 panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-					button.setAttribute("aria-expanded", "false");
+					button.setAttribute("aria-expanded", "false"); button.querySelector(".sr-only").textContent = button.dataset.openLabel;
 					panel.classList.remove("is-open");
 				}));
 			})();
 		</script>
-		{navigationContext && !hideContext && (
-			<nav class="page-context" aria-label={isThai ? "ตำแหน่งของหน้านี้" : "Page location"}>
+		{navigationContext && !hideContext && pageFamily === "company" && (
+			<nav class="page-context" aria-label={isThai ? __cms("aria_label_2636fd25") : __cms("aria_label_356a2f6a")}>
 				<div class="page-context__inner">
 					<ol>
-						<li><a href={prefix || "/"}>{isThai ? "หน้าแรก" : "Home"}</a></li>
+						<li><a href={prefix || "/"}>{isThai ? __cms("copy_4e7df889") : __cms("copy_3a786953")}</a></li>
 						<li><a href={navigationContext.areaHref}>{navigationContext.areaLabel}</a></li>
 						<li aria-current="page">{navigationContext.roleLabel}</li>
 					</ol>
-					<p>{navigationContext.roleDescription}</p>
+
 				</div>
 			</nav>
 		)}
 		</>}
-		<main id="main-content"><slot /></main>
+		{!landing && !hideContext && !['company','reading'].includes(pageFamily) && <SiteSectionGuide lang={lang} family={pageFamily} />}
+		<main id="main-content" data-site-design="company-workspace-v2" data-company-experience="editorial-v3" data-page-family={pageFamily}><slot /></main>
 		{landing ? (
 			<footer class="landing-footer">
 				<div class="landing-footer__inner">
-					<p>© {new Date().getFullYear()} SE Ocean Co., Ltd. · {isThai ? "งานนี้นำโดยปาริศ ฤทธิ์ชัย" : "This engagement is led by Parit Ritchai."}</p>
-					<a href="mailto:hello@seocean.co.th">hello@seocean.co.th</a>
+					<p>© {new Date().getFullYear()}{__cms("p_946fe731")}{isThai ? __cms("copy_1ed64cf7") : __cms("copy_4216f413")}</p>
+					<a href={__cms("href_96e061fe")}>{__cms("a_d9e777cf")}</a>
 				</div>
 			</footer>
 		) : <footer class="site-footer">
 			<div class="container footer-grid">
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
-					<p>{isThai ? "อ่านปัญหาที่ซับซ้อนให้แม่น ก่อนองค์กรเปลี่ยนคน โครงสร้าง หรือเทคโนโลยีผิดจุด" : "Read a complex problem accurately before changing the wrong people, structure, or technology."}</p>
-					<a href={`${prefix}/start`} class="footer-apply">{isThai ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Start with one problem"}</a>
+					<p>{companyDescription[isThai ? 'th' : 'en'].footer}</p>
+					{contactAction&&<a href={resolveWebsiteAsset(contactAction.url)} target={contactAction.target} rel={contactAction.target==='_blank'?'noopener noreferrer':undefined} title={contactAction.titleAttr} class="footer-apply">{contactAction.label}</a>}
 				</div>
-				{footerGroups.map((group) => (
-					<div class="footer-group"><h2>{group.title}</h2><p>{group.text}</p>{group.links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+				{footerMenu?.items.map((group) => (
+					<nav class="footer-group" aria-label={group.label}><h2>{group.url==='#'?group.label:<a href={resolveWebsiteAsset(group.url)} target={group.target} rel={group.target==='_blank'?'noopener noreferrer':undefined} title={group.titleAttr}>{group.label}</a>}</h2><NativeMenuLinks items={group.children} pathname={pathname} variant="footer" /></nav>
 				))}
 			</div>
 			<div class="container footer-bottom">
-				<p>© {new Date().getFullYear()} SE Ocean Co., Ltd. · {isThai ? "ก่อตั้งโดยปาริศ ฤทธิ์ชัย" : "Founded by Parit Ritchai"}</p>
-				<a href={alternatePath ?? (isThai ? "/" : "/th")}>{isThai ? "English" : "ภาษาไทย"}</a>
+				<p>© {new Date().getFullYear()}{__cms("p_946fe731")}{isThai ? __cms("copy_ad51915d") : __cms("copy_c20516b2")}</p>
+				<a href={languageSwitchHref}>{isThai ? __cms("copy_ba118bf7") : __cms("copy_56aceba8")}</a>
 			</div>
 		</footer>
 		}
 		<EmDashBodyEnd page={pageCtx} />
-		<ProductLedAnalytics />
-        <JourneyAnalytics />
+        <PrivacyControls lang={lang} />
 	</body>
 </html>
 
 <style is:global>
 	* { box-sizing: border-box; }
-	html { scroll-behavior: smooth; }
+	html { scroll-behavior: auto; }
 	body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink-1); font-family: var(--font-body); font-size: 1rem; line-height: 1.72; text-rendering: optimizeLegibility; }
-	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); line-height: 1.75; }
+	body.lang-th { --font-body: var(--font-th); --font-heading: var(--font-th); font-size: 1.0625rem; line-height: 1.85; }
 	body.lang-th h1,
 	body.lang-th h2,
 	body.lang-th h3 {
@@ -389,7 +319,7 @@ const primaryNav = [
 	.nav-shell { display: flex; width: min(calc(100% - 4rem), var(--max-site)); min-height: var(--header-height); align-items: center; justify-content: space-between; margin-inline: auto; gap: 1.5rem; }
 	.site-logo { display: inline-flex; text-decoration: none; }
 	.nav-links { display: flex; align-items: center; gap: clamp(.7rem, 1.4vw, 1.25rem); }
-	.nav-link, .lang-switch { position: relative; color: var(--ink-2); font-size: .88rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+	.nav-link, .lang-switch { display: inline-flex; align-items: center; min-height: 44px; position: relative; color: var(--ink-2); font-size: .88rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
 	.nav-link:hover, .nav-link.is-active, .lang-switch:hover { color: var(--accent-indigo); }
 	.nav-link.is-active::after { content: ""; position: absolute; right: 0; bottom: -.55rem; left: 0; height: 1px; background: var(--accent-amber); }
 	.nav-menu { position: relative; }
@@ -408,7 +338,7 @@ const primaryNav = [
 	.nav-menu-label { color: var(--ink-1); font-size: .92rem; font-weight: 500; }
 	.nav-menu-panel a:hover .nav-menu-label { color: var(--accent-indigo-deep); }
 	.nav-menu-panel small { color: var(--ink-3); font-size: .73rem; line-height: 1.5; }
-	.nav-cta { display: inline-flex; min-height: 2.5rem; align-items: center; border: 1px solid var(--accent-indigo-deep); background: var(--accent-indigo-deep); color: #fff; padding: .55rem .85rem; font-size: .82rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background var(--transition-fast), transform var(--transition-fast); }
+	.nav-cta { display: inline-flex; min-height: 44px; align-items: center; border: 1px solid var(--accent-indigo-deep); background: var(--accent-indigo-deep); color: #fff; padding: .55rem .85rem; font-size: .82rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background var(--transition-fast), transform var(--transition-fast); }
 	.nav-cta:hover { background: var(--ocean-900); transform: translateY(-1px); }
 	.nav-toggle { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer; flex-direction: column; gap: 4px; }
 	.nav-toggle:focus-visible { outline: 2px solid var(--accent-indigo); outline-offset: 2px; }
@@ -422,11 +352,11 @@ const primaryNav = [
 	.page-context a:hover { color: var(--accent-indigo-deep); }
 	.page-context li[aria-current="page"] { overflow: hidden; color: var(--ink-1); font-weight: 500; text-overflow: ellipsis; }
 	.page-context p { justify-self: end; overflow: hidden; color: var(--ink-3); font-size: .7rem; line-height: 1.4; text-align: right; text-overflow: ellipsis; white-space: nowrap; }
-	.site-footer { border-top: 3px solid var(--accent-amber); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
+	.site-footer { border-top: 1px solid var(--ocean-700); background: var(--paper-dark); color: var(--ink-on-dark-soft); }
 	.landing-footer { border-top: 1px solid var(--line); background: var(--paper); }
 	.landing-footer__inner { display: flex; width: min(calc(100% - 4rem), 76rem); justify-content: space-between; gap: 1rem; margin-inline: auto; padding-block: 1.35rem; color: var(--ink-3); font-size: .75rem; }
 	.landing-footer a { color: inherit; }
-	.footer-grid { display: grid; grid-template-columns: minmax(15rem, 1.35fr) repeat(3, 1fr); gap: 2.5rem; padding-block: 4rem 3rem; }
+	.footer-grid { display: grid; grid-template-columns: minmax(15rem, 1.35fr) 1fr 1fr; gap: 2.5rem; padding-block: 2.6rem 2rem; }
 	.footer-brand { display: grid; align-content: start; gap: 1rem; max-width: 21rem; }
 	.footer-brand p { color: var(--ink-on-dark-soft); font-size: .9rem; }
 	.footer-apply { color: #fff; font-size: .88rem; text-decoration: none; }
@@ -472,8 +402,6 @@ const primaryNav = [
 	}
 	@media (max-width: 640px) {
 		.section { padding-block: 3.5rem; }
-		main section:first-child h1 { font-size: 2.15rem !important; line-height: 1.12; }
-		body.lang-th main section:first-child h1 { font-size: 2rem !important; line-height: 1.2; }
 		.container, .nav-shell, .page-context__inner, .landing-header__inner, .landing-footer__inner { width: min(calc(100% - 2rem), var(--max-site)); }
 		.landing-footer__inner { align-items: flex-start; flex-direction: column; }
 		.footer-grid { grid-template-columns: 1fr; }

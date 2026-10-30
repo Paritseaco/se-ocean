@@ -1,6 +1,10 @@
 ---
-import { Image } from "astro:assets";
-import founderPortrait from "../assets/founder/parit-ritchai-original.jpg";
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-TractionHomePage");
+
+import {Image} from "emdash/ui";
+import {cmsImage} from "../lib/website-content";
+const founderPortrait=cmsImage("founder-portrait");
 import Base from "../layouts/Base.astro";
 import { commercialExperiment, experimentPath, type CommercialLanguage } from "../data/commercial-experiment";
 
@@ -11,54 +15,55 @@ interface Props {
 
 const { lang = "en", caseStudies = [] } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const featuredCase = caseStudies.find((entry) => entry.id === commercialExperiment.featuredCaseSlug) || caseStudies[0];
+const preventHyphenBreaks = (value: unknown) => typeof value === "string" ? value.replace(/(?<=\p{L})-(?=\p{L})/gu, "‑") : value;
 const offerPath = experimentPath("offer", lang);
 const problemPath = experimentPath("problem", lang);
 const startPath = experimentPath("start", lang);
 const price = commercialExperiment.price[lang];
 const symptoms = th
 	? [
-		"พอคุณไม่อยู่ งานบางเรื่องก็หยุด",
-		"ผู้จัดการรับผิดชอบผลลัพธ์ แต่ยังต้องขออนุมัติ",
-		"ข้อยกเว้นแบบเดิมถูกส่งขึ้นมาซ้ำ ๆ",
-		"จ้างคนเพิ่มแล้ว แต่ภาระตัดสินใจของคุณไม่ได้ลดลง",
-		"ทีมต่างคนต่างทำงาน แต่คุณยังต้องเป็นคนเชื่อมทุกอย่าง",
+		__cms("page_f61b66e0"),
+		__cms("page_ca8008b2"),
+		__cms("page_efffad24"),
+		__cms("page_597200dd"),
+		__cms("page_02a8a968"),
 	]
 	: [
-		"Work slows when you are unavailable.",
-		"Managers own results but still ask permission.",
-		"The same exceptions repeatedly escalate upward.",
-		"You hired more people, but your decision load did not fall.",
-		"Teams stay busy, yet you still connect the pieces.",
+		__cms("page_8e3352bd"),
+		__cms("page_48b87522"),
+		__cms("page_53544eb8"),
+		__cms("page_e4aa8791"),
+		__cms("page_22c25265"),
 	];
 const possibleCauses = th
 	? [
-		["เกณฑ์ตัดสินใจไม่ชัด", "ทีมไม่รู้ว่าเรื่องระดับไหนตัดสินใจเองได้"],
-		["รับผิดชอบ แต่ไม่มีอำนาจ", "ผู้จัดการต้องรับผล แต่สิทธิ์อนุมัติยังอยู่ที่ผู้นำ"],
-		["ข้อมูลมาช้าเกินไป", "คนที่ควรตัดสินใจไม่มีข้อมูลครบในจังหวะที่ต้องเลือก"],
-		["ทางอนุมัติผูกกับผู้นำ", "ขั้นตอนปกติเดินได้ แต่ข้อยกเว้นทุกแบบยังถูกส่งกลับมาจุดเดิม"],
-		["ความรู้สำคัญอยู่ในหัวผู้ก่อตั้ง", "ทีมเห็นขั้นตอน แต่ยังไม่เห็นเหตุผลและขอบเขตที่ใช้ตัดสินใจ"],
+		[__cms("page_0bc81c40"), __cms("page_c578909a")],
+		[__cms("page_6951d7e4"), __cms("page_22faa08b")],
+		[__cms("page_ed10364b"), __cms("page_c198ac44")],
+		[__cms("page_0e7c8237"), __cms("page_79d6e33f")],
+		[__cms("page_6853fb0e"), __cms("page_b81239aa")],
 	]
 	: [
-		["Unclear decision thresholds", "The team cannot tell which decisions are safe to make alone."],
-		["Responsibility without authority", "Managers carry the outcome while approval stays with the leader."],
-		["Information arrives too late", "The person expected to decide lacks the evidence at the moment of choice."],
-		["Approval paths orbit the leader", "Routine work moves, but every exception returns to the same desk."],
-		["Founder knowledge stays implicit", "The team sees the steps but not the judgment or boundary behind them."],
+		[__cms("page_8bbbbc64"), __cms("page_905d39aa")],
+		[__cms("page_0624dd19"), __cms("page_7b77a410")],
+		[__cms("page_d8af9a18"), __cms("page_aaa98f9e")],
+		[__cms("page_fbf2cc86"), __cms("page_d191682d")],
+		[__cms("page_86f1dc12"), __cms("page_1d516785")],
 	];
 const otherProblems = th
 	? [
-		["งานเดินได้เพราะมีคนคอยตามและประคองเงียบ ๆ", "/th/problems/invisible-fixers-hold-system"],
-		["แต่ละฝ่ายอธิบายปัญหาเดียวกันคนละแบบ", "/th/problems/different-explanations-same-problem"],
-		["นำ AI หรือเครื่องมือใหม่เข้ามาแล้ว ความสับสนกลับเร็วขึ้น", "/th/problems/tools-accelerate-confusion"],
-		["เปลี่ยนโครงสร้างแล้ว แต่รูปแบบการตัดสินใจยังเหมือนเดิม", "/th/problems/structure-changes-authority-does-not"],
+		[__cms("page_eef6024e"), "/problems/invisible-fixers-hold-system"],
+		[__cms("page_92e7eebc"), "/problems/different-explanations-same-problem"],
+		[__cms("page_25d806d5"), "/problems/tools-accelerate-confusion"],
+		[__cms("page_5f3c6643"), "/problems/structure-changes-authority-does-not"],
 	]
 	: [
-		["Work depends on invisible fixers who keep chasing it", "/problems/invisible-fixers-hold-system"],
-		["Every function has a different explanation", "/problems/different-explanations-same-problem"],
-		["AI or new technology is accelerating old confusion", "/problems/tools-accelerate-confusion"],
-		["The org chart changed, but the decision pattern did not", "/problems/structure-changes-authority-does-not"],
+		[__cms("page_fb136efc"), "/problems/invisible-fixers-hold-system"],
+		[__cms("page_fe06a9cc"), "/problems/different-explanations-same-problem"],
+		[__cms("page_7c66a524"), "/problems/tools-accelerate-confusion"],
+		[__cms("page_e29efdf2"), "/problems/structure-changes-authority-does-not"],
 	];
 const serviceSchema = {
 	"@context": "https://schema.org",
@@ -77,27 +82,27 @@ const serviceSchema = {
 
 <Base
 	lang={lang}
-	title={th ? "การตัดสินใจยังย้อนกลับมาที่คุณ — SE Ocean" : "Too many decisions still come back to you — SE Ocean"}
+	title={th ? __cms("title_cb598920") : __cms("title_60cd2e60")}
 	description={commercialExperiment.subheadline[lang]}
 	structuredData={serviceSchema}
 >
 	<section class="traction-hero">
 		<div class="container traction-hero__grid">
 			<div class="traction-hero__copy">
-				<p class="eyebrow">{commercialExperiment.experimentLabel[lang]} · {commercialExperiment.offerName[lang]}</p>
+				<p class="eyebrow">{commercialExperiment.experimentLabel[lang]} · <span class="keep">{commercialExperiment.offerName[lang]}</span></p>
 				<h1>{commercialExperiment.headline[lang]}</h1>
 				<p class="traction-hero__lede">{commercialExperiment.subheadline[lang]}</p>
 				<div class="traction-actions">
 					<a class="btn btn-primary btn-lg" href={offerPath} data-track-cta="hero-offer">{commercialExperiment.primaryCta[lang]} →</a>
-					<a class="text-link" href="#how-it-works">{th ? "ดูว่างานนี้ทำอย่างไร" : "See how the review works"} ↓</a>
+					<a class="text-link" href={__cms("href_91c045f1")}>{th ? __cms("copy_11c0cb77") : __cms("copy_c61b8ff3")} ↓</a>
 				</div>
-				<p class="hero-price"><strong>{price.label}</strong><span>{th ? "งานหนึ่งเรื่อง · ไม่มีข้อผูกมัดให้จ้างต่อ" : "One problem · no commitment to continue"}</span></p>
+				<p class="hero-price"><strong>{price.label}</strong><span>{th ? __cms("copy_556aecc6") : __cms("copy_6c652c5c")}</span></p>
 			</div>
-			<div class="decision-return" role="img" aria-label={th ? "แผนภาพข้อยกเว้นจากสามทีมย้อนกลับมาที่ผู้นำ" : "Diagram showing exceptions from three teams returning to one leader"}>
-				<div class="decision-return__teams"><span>{th ? "ฝ่ายขาย" : "Sales"}</span><span>{th ? "ฝ่ายปฏิบัติการ" : "Operations"}</span><span>{th ? "ฝ่ายการเงิน" : "Finance"}</span></div>
+			<div class="decision-return" role="img" aria-label={th ? __cms("aria_label_117aa66a") : __cms("aria_label_e44e464f")}>
+				<div class="decision-return__teams"><span>{th ? __cms("copy_c27e6926") : __cms("copy_8de4e0ea")}</span><span>{th ? __cms("copy_0e2ab840") : __cms("copy_358cc201")}</span><span>{th ? __cms("copy_d7f1767c") : __cms("copy_b696d755")}</span></div>
 				<div class="decision-return__lines" aria-hidden="true"><i></i><i></i><i></i></div>
-				<div class="decision-return__desk"><small>{th ? "ข้อยกเว้น · การอนุมัติ · คำชี้ขาด" : "Exceptions · approvals · clarifications"}</small><strong>{th ? "ย้อนกลับมาที่คุณ" : "Back to you"}</strong></div>
-				<p>{th ? "ทีมมีความสามารถ แต่ระบบยังไม่ได้ทำให้การตัดสินใจปลอดภัยเมื่อไม่มีคุณ" : "The team may be capable. The system may not yet make decisions safe without you."}</p>
+				<div class="decision-return__desk"><small>{th ? __cms("copy_acb29a09") : __cms("text_622c9b68")}</small><strong>{th ? __cms("copy_46dbc4f3") : __cms("copy_bf671bc7")}</strong></div>
+				<p>{th ? __cms("copy_ba2eb346") : __cms("copy_86a64013")}</p>
 			</div>
 		</div>
 	</section>
@@ -105,9 +110,9 @@ const serviceSchema = {
 	<section class="recognition section" aria-labelledby="recognition-title">
 		<div class="container recognition__grid">
 			<header>
-				<p class="eyebrow">{th ? "ฟังดูคุ้นไหม" : "Does this sound familiar?"}</p>
-				<h2 id="recognition-title">{th ? "ทีมไม่ได้หยุดทำงาน แต่การตัดสินใจยังไม่เคลื่อนออกจากตัวคุณ" : "The team is working. The decisions have not moved with the work."}</h2>
-				<p>{th ? "อาการเหล่านี้อาจดูเหมือนปัญหาการมอบหมายงาน ผลงาน หรือการสื่อสาร บางครั้งก็ใช่ บางครั้งระบบกำลังสร้างให้ทุกเรื่องกลับมาที่ผู้นำ" : "These can look like delegation, performance, or communication problems. Sometimes they are. Sometimes the system is producing the dependency."}</p>
+				<p class="eyebrow">{th ? __cms("copy_5f555ecd") : __cms("copy_69a4db00")}</p>
+				<h2 id="recognition-title">{th ? __cms("copy_7ff84af6") : __cms("copy_b7a6fb7a")}</h2>
+				<p>{th ? __cms("copy_63459170") : __cms("copy_0a9116e8")}</p>
 			</header>
 			<div class="recognition__list">{symptoms.map((symptom, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{symptom}</p></article>)}</div>
 		</div>
@@ -116,76 +121,79 @@ const serviceSchema = {
 	<section id="how-it-works" class="entry-offer section" data-track-offer-view>
 		<div class="container">
 			<header class="section-split">
-				<div><p class="eyebrow">{th ? "จุดเริ่มที่ซื้อได้ง่าย" : "A bounded first engagement"}</p><h2>{commercialExperiment.offerName[lang]}</h2></div>
-				<div><p>{commercialExperiment.proposition[lang]}</p><a href={offerPath}>{th ? "ดูขอบเขตฉบับเต็ม" : "See the full scope"} ↗</a></div>
+				<div><p class="eyebrow">{th ? __cms("copy_fd811ccb") : __cms("copy_9a6e474e")}</p><h2>{commercialExperiment.offerName[lang]}</h2></div>
+				<div><p>{commercialExperiment.proposition[lang]}</p><a href={offerPath}>{th ? __cms("copy_b20de1ea") : __cms("copy_e4d158e9")} ↗</a></div>
 			</header>
 			<div class="offer-contract">
 				<div class="offer-contract__process">
 					<ol>
-						<li><span>01</span><div><strong>{th ? "ส่งข้อมูลตั้งต้นสั้น ๆ" : "Short pre-work"}</strong><p>{th ? "เลือกการตัดสินใจ การอนุมัติ หรือข้อยกเว้นที่ย้อนกลับมาซ้ำ" : "Choose one recurring decision, approval, exception, or escalation."}</p></div></li>
-						<li><span>02</span><div><strong>{th ? "คุยเจาะประเด็น 75 นาที" : "Focused 75-minute session"}</strong><p>{th ? "วางเส้นทางปัจจุบัน และแยกอำนาจ ความรับผิดชอบ ข้อมูล และขั้นตอน" : "Map the current flow and separate authority, responsibility, information, and workflow."}</p></div></li>
-						<li><span>03</span><div><strong>{th ? "บันทึกแนวทางภายใน 3 วันทำการ" : "Action note within 3 working days"}</strong><p>{th ? "รับสิ่งที่ควรทดลองเปลี่ยน 2–3 ข้อ พร้อมข้อจำกัดของคำแนะนำ" : "Receive two or three changes worth testing, with the limits of the recommendation."}</p></div></li>
+						<li><span>01</span><div><strong>{th ? __cms("copy_ce75d497") : __cms("copy_83c6b1ca")}</strong><p>{th ? __cms("copy_9a29685a") : __cms("copy_94dccbd6")}</p></div></li>
+						<li><span>02</span><div><strong>{th ? __cms("copy_5c93ab1a") : __cms("copy_82111fec")}</strong><p>{th ? __cms("copy_0eaed5df") : __cms("copy_176506ca")}</p></div></li>
+						<li><span>03</span><div><strong>{th ? <>{__cms("text_3b11fbfa")}<span class="keep">{__cms("span_a2676e7a")}</span></> : <>{__cms("text_3b1c7641")}<span class="keep">{__cms("span_f286b647")}</span></>}</strong><p>{th ? __cms("copy_ae0e84b3") : <>{__cms("text_1c99ba26")}<span class="keep">{__cms("span_b2220608")}</span></>}</p></div></li>
 					</ol>
 				</div>
 				<aside class="offer-contract__terms" data-track-pricing>
-					<p class="eyebrow">{th ? "ราคาทดลองสำหรับลูกค้ากลุ่มแรก" : "Founding Client / Pilot Price"}</p>
+					<p class="eyebrow">{th ? __cms("copy_9d2f3c60") : __cms("copy_02c11279")}</p>
 					<strong>{price.label}</strong>
-					<dl><div><dt>{th ? "เวลา" : "Time"}</dt><dd>{commercialExperiment.duration[lang]}</dd></div><div><dt>{th ? "สิ่งที่ได้รับ" : "You receive"}</dt><dd>{th ? "แผนภาพ + สิ่งที่ควรทดลอง 2–3 ข้อ + บันทึกแนวทาง" : "Flow map + 2–3 tests + concise action note"}</dd></div><div><dt>{th ? "จุดหยุด" : "Stopping point"}</dt><dd>{th ? "จบเมื่อคุณมีแนวทางที่รับผิดชอบสำหรับปัญหาหนึ่งเรื่อง" : "Stop when you have a responsible next move for one problem"}</dd></div></dl>
-					<a class="btn btn-primary" href={startPath} data-track-cta="offer-start">{th ? "เริ่มจากคอขวดหนึ่งเรื่อง" : "Start with one bottleneck"} →</a>
+					<dl><div><dt>{th ? __cms("copy_f6ead25b") : __cms("copy_33b93476")}</dt><dd>{th ? <>{__cms("text_d2c247a3")}<span class="keep">{__cms("span_a2676e7a")}</span></> : <>{__cms("text_375aceb4")}<span class="keep">{__cms("span_f286b647")}</span></>}</dd></div><div><dt>{th ? __cms("copy_fff7e0a6") : __cms("copy_edba6638")}</dt><dd>{th ? __cms("copy_b9fd6ed0") : __cms("copy_791e4181")}</dd></div><div><dt>{th ? __cms("copy_5fd60c98") : __cms("copy_ccc779b8")}</dt><dd>{th ? __cms("copy_8a58aa18") : __cms("copy_386e508a")}</dd></div></dl>
+					<a class="btn btn-primary" href={startPath} data-track-cta="offer-start">{th ? __cms("copy_d0e9e816") : __cms("copy_62e74eef")} →</a>
 				</aside>
 			</div>
-			<p class="offer-boundary">{th ? "ไม่ใช่งานเปลี่ยนทั้งองค์กร ไม่ใช่ outsourced COO ไม่ใช่การโค้ช และไม่รับปากว่าปัญหาทุกชั้นจะแก้ได้ในการคุยครั้งเดียว" : "Not a company-wide transformation, outsourced COO service, coaching engagement, or promise that every cause will be solved in one session."}</p>
+			<p class="offer-boundary">{th ? __cms("copy_ffef3e9b") : __cms("copy_3c3d7a7c")}</p>
 		</div>
 	</section>
 
 	<section class="causes section">
 		<div class="container causes__grid">
-			<header><p class="eyebrow">{th ? "อาการเดียวกัน สาเหตุต่างกัน" : "Same symptom, different causes"}</p><h2>“{th ? "ทำไมทุกเรื่องยังกลับมาที่ฉัน" : "Why does everything still come back to me?"}”</h2><p>{th ? "คำตอบไม่ควรถูกเดาจากอาการเพียงอย่างเดียว การทบทวนมีไว้เพื่อหาจุดที่ควรตรวจและทดลองเปลี่ยนก่อน" : "The answer should not be guessed from the symptom alone. The review identifies what should be examined and tested first."}</p></header>
+			<header><p class="eyebrow">{th ? __cms("copy_fbde85e6") : __cms("copy_7a9a7a5d")}</p><h2>“{th ? __cms("copy_392d4662") : __cms("copy_c7fac108")}”</h2><p>{th ? __cms("copy_07faa460") : __cms("copy_cc9628e0")}</p></header>
 			<div class="causes__list">{possibleCauses.map(([title, body]) => <article><i aria-hidden="true"></i><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>
 		</div>
 	</section>
 
 	<section class="evidence section">
 		<div class="container evidence__grid">
-			<header><p class="eyebrow">{th ? "หลักฐานจริง โดยไม่กล่าวเกินจริง" : "Real evidence, bounded claims"}</p><h2>{th ? "ความน่าเชื่อถือมาจากวิธีทำงานที่ตรวจสอบได้ ไม่ใช่การทำให้บริษัทดูใหญ่" : "Trust comes from inspectable work, not the appearance of scale."}</h2></header>
+			<header><p class="eyebrow">{th ? __cms("copy_418303d8") : __cms("copy_b30d7164")}</p><h2>{th ? __cms("copy_1963902e") : __cms("copy_afa873d9")}</h2></header>
 			{featuredCase ? (
 				<article class="evidence-case">
-					<div><span>{th ? "กรณีจริง" : "Published case"}</span><h3>{featuredCase.data.client_display_name || featuredCase.data.title}</h3><p>{featuredCase.data.one_line_summary || featuredCase.data.context}</p></div>
-					<dl><div><dt>{th ? "สิ่งที่ทำ" : "What was done"}</dt><dd>{featuredCase.data.intervention || featuredCase.data.method || (th ? "อ่านข้อจำกัด สร้างหลักฐาน และออกแบบทางเลือกที่นำไปใช้จริง" : "Read the constraints, build evidence, and design a viable path.")}</dd></div><div><dt>{th ? "ขอบเขตหลักฐาน" : "Evidence boundary"}</dt><dd>{featuredCase.data.proof_level || (th ? "อ่านผลลัพธ์ตามหลักฐานและบทบาทที่ระบุในเคส" : "Read outcomes within the evidence and role stated in the case.")}</dd></div></dl>
-					<a href={`${prefix}/case-studies/${featuredCase.id}`} data-track-cta="case">{th ? "อ่านบริบท การตัดสินใจ และสิ่งที่เคสนี้ยังพิสูจน์ไม่ได้" : "Read the context, decisions, and what this case does not prove"} →</a>
+					<div><span>{th ? __cms("copy_f3227dbf") : __cms("copy_27bb0342")}</span><h3>{preventHyphenBreaks(featuredCase.data.client_display_name || featuredCase.data.title)}</h3><p>{preventHyphenBreaks(featuredCase.data.one_line_summary || featuredCase.data.context)}</p></div>
+					<dl><div><dt>{th ? __cms("copy_01ee7903") : __cms("copy_9a2fc57b")}</dt><dd>{preventHyphenBreaks(featuredCase.data.intervention || featuredCase.data.method || (th ? __cms("copy_339ba314") : __cms("copy_a54c233e")))}</dd></div><div><dt>{th ? __cms("copy_c710f7e7") : __cms("copy_57cc1405")}</dt><dd>{preventHyphenBreaks(featuredCase.data.proof_level || (th ? __cms("copy_cb355598") : __cms("copy_bd1732ce")))}</dd></div></dl>
+					<a href={__cms.format("link_dab233ae",[prefix,featuredCase.id])} data-track-cta="case">{th ? __cms("copy_93b2b27c") : __cms("copy_b50be73c")} →</a>
 				</article>
-			) : <p>{th ? "กรณีจะเผยแพร่เมื่อมีหลักฐานและสิทธิ์เพียงพอ" : "Cases are published only when evidence and permission are sufficient."}</p>}
+			) : <p>{th ? __cms("copy_6a64dc69") : __cms("copy_97f417d9")}</p>}
 		</div>
 	</section>
 
 	<section class="depth section">
 		<div class="container">
-			<header class="section-split"><div><p class="eyebrow">{th ? "ถ้าปัญหาลึกกว่าที่เห็น" : "If the problem is deeper"}</p><h2>{th ? "ลงลึกเมื่อหลักฐานต้องการ ไม่ใช่เพราะมีขั้นขายต่อ" : "Go deeper only when the evidence justifies it."}</h2></div><p>{th ? "บางคอขวดเป็นปัญหาเฉพาะจุด บางคอขวดเป็นร่องรอยของระบบที่กว้างกว่า ผลของงานแรกอาจเป็นการหยุด จัดการเอง ส่งต่อ หรือตรวจลึกขึ้น" : "Some bottlenecks are local. Others reveal a wider system problem. The first engagement may responsibly end with stopping, self-handling, referral, or deeper work."}</p></header>
-			<ol class="depth-path"><li><span>01</span><strong>{th ? "ทบทวนคอขวดเฉพาะเรื่อง" : "Focused Review"}</strong></li><li><span>02</span><strong>{th ? "ตรวจระบบ" : "System Diagnostic"}</strong></li><li><span>03</span><strong>{th ? "ออกแบบระบบ" : "System Architecture"}</strong></li><li><span>04</span><strong>{th ? "กำกับการนำไปใช้" : "Implementation Stewardship"}</strong></li></ol>
-			<a class="depth-link" href={`${prefix}/services`}>{th ? "ดูงานทั้งหมดพร้อมขอบเขต ราคา และจุดหยุด" : "See all services, prices, boundaries, and stopping points"} →</a>
+			<header class="section-split"><div><p class="eyebrow">{th ? __cms("copy_50ddf379") : __cms("copy_3306c2f9")}</p><h2>{th ? __cms("copy_cf6b3795") : __cms("copy_6b0e4f2a")}</h2></div><p>{th ? __cms("copy_cb35b1f5") : __cms("copy_e467fb99")}</p></header>
+			<ol class="depth-path"><li><span>01</span><strong>{th ? __cms("copy_0efec8ab") : __cms("copy_d9be5b90")}</strong></li><li><span>02</span><strong>{th ? __cms("copy_3092dc7b") : __cms("copy_0ccbbca5")}</strong></li><li><span>03</span><strong>{th ? __cms("copy_f0d9f093") : __cms("copy_e42fba3f")}</strong></li><li><span>04</span><strong>{th ? __cms("copy_1139b812") : __cms("copy_898775c8")}</strong></li></ol>
+			<a class="depth-link" href={__cms.format("link_919d44f9",[prefix])}>{th ? __cms("copy_e5cdb7c8") : __cms("copy_636b3def")} →</a>
 		</div>
 	</section>
 
 	<section class="other-problems section">
 		<div class="container other-problems__grid">
-			<header><p class="eyebrow">{th ? "ไม่ใช่ทุกปัญหาจะเริ่มที่ผู้นำ" : "Not every difficult problem starts with a founder bottleneck"}</p><h2>{th ? "SE Ocean ยังช่วยอ่านสถานการณ์อื่นที่ข้ามคน งาน โครงสร้าง และเทคโนโลยี" : "SE Ocean also reads difficult situations that cross people, workflow, structure, and technology."}</h2><a href={`${prefix}/problems`}>{th ? "ดูปัญหาทั้งหมด" : "Explore all problems"} →</a></header>
+			<header><p class="eyebrow">{th ? __cms("copy_5d2eef0d") : __cms("copy_5b4be19f")}</p><h2>{th ? __cms("copy_1b4c3316") : __cms("copy_f790d9b0")}</h2><a href={__cms.format("link_2b4d76c2",[prefix])}>{th ? __cms("copy_10f0279d") : __cms("copy_e710e9ff")} →</a></header>
 			<div>{otherProblems.map(([label, href], index) => <a href={href}><span>{String(index + 1).padStart(2, "0")}</span><strong>{label}</strong><b aria-hidden="true">↗</b></a>)}</div>
 		</div>
 	</section>
 
 	<section class="founder section">
 		<div class="container founder__grid">
-			<figure><Image src={founderPortrait} alt={th ? "ปาริศ ฤทธิ์ชัย ผู้ก่อตั้ง SE Ocean" : "Parit Ritchai, founder of SE Ocean"} widths={[480, 720, 960]} sizes="(max-width: 800px) 100vw, 40vw" loading="lazy" /><figcaption>Parit Ritchai · {th ? "ผู้ก่อตั้งและผู้รับผิดชอบคุณภาพงาน" : "Founder and accountable design authority"}</figcaption></figure>
-			<div><p class="eyebrow">{th ? "ใครเป็นคนทำงาน" : "Who does the work"}</p><h2>{th ? "ปาริศเป็นคนอ่านปัญหาและรับผิดชอบคุณภาพของข้อสรุปด้วยตัวเอง" : "Parit personally holds the problem reading and the quality of the conclusion."}</h2><p>{th ? "SE Ocean ไม่แสร้งว่ารู้ทุกอุตสาหกรรม งานในบริบทที่ไม่คุ้นเคยเริ่มจากหลักฐาน ข้อจำกัด และคำถามที่ตรวจสอบได้ ผู้เชี่ยวชาญอาจเข้าร่วมเมื่อจำเป็น แต่การตัดสินใจของลูกค้ายังเป็นของลูกค้า" : "SE Ocean does not pretend expertise in every industry. Unfamiliar contexts are approached through evidence, constraints, and testable questions. Specialists may participate when needed; the client retains decision authority."}</p><a href={`${prefix}/about`}>{th ? "รู้จัก SE Ocean และปาริศ" : "About SE Ocean and Parit"} →</a></div>
+			<figure><Image image={founderPortrait} alt={th ? __cms("alt_0337e60e") : __cms("alt_22cd66a1")} sizes="(max-width: 800px) 100vw, 40vw" loading="lazy" /><figcaption>{__cms("figcaption_fcca5e64")}{th ? __cms("copy_87638101") : __cms("copy_c379cb02")}</figcaption></figure>
+			<div><p class="eyebrow">{th ? __cms("copy_c46d2c35") : __cms("copy_a6b1a6de")}</p><h2>{th ? __cms("copy_e782187d") : __cms("copy_4737990f")}</h2><p>{th ? __cms("copy_3f82e2d1") : __cms("text_187aca9e")}</p><a href={__cms.format("link_bce782f2",[prefix])}>{th ? __cms("copy_73db4208") : __cms("copy_1b2638a3")} →</a></div>
 		</div>
 	</section>
 
 	<section class="final-cta section">
-		<div class="container final-cta__grid"><div><p class="eyebrow">{th ? "เริ่มจากเรื่องเดียว" : "Begin with one recurring situation"}</p><h2>{th ? "เรื่องอะไรที่ไม่ควรต้องย้อนกลับมาหาคุณบ่อยขนาดนี้" : "What keeps coming back to you?"}</h2><p>{th ? "เล่าการตัดสินใจ การอนุมัติ หรือข้อยกเว้นหนึ่งเรื่องที่ใช้เวลาหรือความสนใจของคุณมากเกินไป" : "Describe one decision, approval, exception, or area of work that requires more of your attention than it should."}</p></div><div><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="final-start">{th ? "เล่าคอขวดหนึ่งเรื่อง" : "Share the bottleneck"} →</a><a href={problemPath}>{th ? "ยังไม่พร้อมเริ่มงาน อ่านปัญหานี้ก่อน" : "Not ready to start? Read the problem first"}</a></div></div>
+		<div class="container final-cta__grid"><div><p class="eyebrow">{th ? __cms("copy_22843f48") : __cms("copy_8d5c25d5")}</p><h2>{th ? __cms("copy_975f5e0b") : __cms("copy_075bf16c")}</h2><p>{th ? __cms("copy_4f1259b1") : __cms("copy_6a563748")}</p></div><div><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="final-start">{th ? __cms("copy_57b6e147") : __cms("copy_44489f81")} →</a><a href={problemPath}>{th ? __cms("copy_8351a7c7") : __cms("copy_35d45974")}</a></div></div>
 	</section>
 </Base>
 
 <style>
+	p, dd { text-wrap: pretty; }
+	h1, h2, h3 { overflow-wrap: normal; word-break: normal; }
+	.keep { white-space: nowrap; }
 	.traction-hero { border-bottom: 1px solid var(--line); background: var(--paper); }
 	.traction-hero__grid { display: grid; min-height: min(64svh, 39rem); grid-template-columns: minmax(0, 1.08fr) minmax(19rem, .86fr); gap: clamp(2.5rem, 5vw, 4.75rem); align-items: center; padding-block: clamp(3rem, 5vw, 5rem); }
 	.traction-hero h1 { max-width: 16ch; font-size: clamp(2.55rem, 3.8vw, 3.95rem); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }

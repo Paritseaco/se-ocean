@@ -1,101 +1,95 @@
 ---
+import { cmsCopy } from "../../../lib/website-content";
+const __cms = cmsCopy("pages-services-systems-diagnosis");
+
 import Base from "../../../layouts/Base.astro";
 import { SITE_NAME, absoluteUrl, bookingUrl } from "../../../lib/site";
 
 const structuredData = {
 	"@context": "https://schema.org",
 	"@type": "Service",
-	serviceType: "Systems Diagnosis",
-	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/en/") },
-	url: absoluteUrl("/en/services/systems-diagnosis"),
-	inLanguage: "en",
+	serviceType: __cms("page_79b8aec2"),
+	provider: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+	url: absoluteUrl("/services/systems-diagnosis"),
+	inLanguage: "th",
 	description:
-		"Systems Diagnosis — read root cause before acting. Starts with a 90-min Diagnostic Session at USD 180.",
+		__cms("page_7cd40089"),
 	offers: {
 		"@type": "Offer",
 		price: "5900",
-		priceCurrency: "USD",
-		description: "Diagnostic Session — 90 minutes",
+		priceCurrency: "THB",
+		description: __cms("page_b89f5cc0"),
 	},
 };
 
 const symptoms = [
-	"The team is moving — just slowly. No one knows where it's catching.",
-	"Decisions get made. Nothing shifts. Same meeting, same questions, a month later.",
-	"You brought in new people or new tools. The same problems are still here.",
-	"The same conflict keeps repeating — same people, same teams, same issues.",
-	"Your top people are spending more time on coordination than on actual work.",
-	"You're about to make a significant investment (hiring, funding, expansion, restructure) — but not sure the system can hold it.",
-	"The founder or owner is still the bottleneck, even though the team has grown.",
-	"Work is falling between people and teams, and no one can identify where the handoff is breaking.",
+	__cms("page_d9a5739d"),
+	__cms("page_17d51539"),
+	__cms("page_e76c3367"),
+	__cms("page_21aacad3"),
+	__cms("page_af19b638"),
+	__cms("page_cfaaf83f"),
+	__cms("page_5c27462b"),
+	__cms("page_b2396215"),
 ];
 
 const dimensions = [
-	"Authority — who actually holds decision power, vs who holds it on paper",
-	"Responsibility — who owns outcomes, vs who just owns tasks",
-	"Workflow — how work actually flows, not how it was planned to flow",
-	"Decision logic — how decisions really get made inside the organisation",
-	"Friction points — where work stops, slows, or has to restart",
-	"Root cause vs symptom — how much of what's been 'fixed' addressed the real problem",
+	__cms("page_a45db1ed"),
+	__cms("page_cf8fc2b3"),
+	__cms("page_a9ff23f8"),
+	__cms("page_bace7b5b"),
+	__cms("page_75d7fd12"),
+	__cms("page_2c45cc8d"),
 ];
 
 const whatYouGet = [
-	"An initial read of root cause, visible from the first 90 minutes",
-	"A recommended scope for what comes next (or a direct answer that nothing more is needed)",
-	"A working plan — pricing, number of sessions, fit for your situation",
+	__cms("page_5f6178ba"),
+	__cms("page_b9c0e49c"),
+	__cms("page_21cd8023"),
 ];
 
 const notFor = [
 	{
-		title: "Leaders who want a consultant to tell them what to do",
-		detail: "Diagnosis returns the decision to you — it doesn't replace your judgment.",
+		title: __cms("page_d811b10d"),
+		detail: __cms("page_586cbe86"),
 	},
 	{
-		title: "Organisations looking for a quick fix without understanding the system",
-		detail: "Reading root cause takes time. If the need is speed without understanding, this isn't the right fit.",
+		title: __cms("page_ebc6f20e"),
+		detail:
+			__cms("page_a6bbc3bf"),
 	},
 	{
-		title: "Teams that aren't ready for direct feedback",
-		detail: "Diagnosis tells you what's true — including what's uncomfortable.",
+		title: __cms("page_eff40682"),
+		detail: __cms("page_0744f71b"),
 	},
 ];
 
-const bookHref = bookingUrl("systems-diagnosis", "en");
+const bookHref = bookingUrl("systems-diagnosis", "th");
 ---
 
 <Base
-	lang="en"
-	title="Systems Diagnosis — read root cause before acting | SE Ocean"
-	description="You can see the system is stuck. You don't know where. SE Ocean reads the whole system as one picture before you hire, invest, or restructure. Starts at USD 180."
+	lang="th"
+	title={__cms("title_69621c2f")}
+	description={__cms("description_3b108c6a")}
 	structuredData={structuredData}
 >
 	<section class="hub-hero section">
 		<div class="container">
 			<div class="hero-badge-row">
-				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>Systems Diagnosis · Complex Navigation</p>
-				<div class="phase-badges" aria-label="3 phases — Reading → Translating Insight">
-					<span class="phase-badge phase-reading">Reading</span>
+				<p class="eyebrow"><span class="eyebrow-sq" aria-hidden="true"></span>{__cms("p_b1d87515")}</p>
+				<div class="phase-badges" aria-label={__cms("aria_label_54e1b139")}>
+					<span class="phase-badge phase-reading">{__cms("span_463816d0")}</span>
 					<span class="phase-arrow" aria-hidden="true">→</span>
-					<span class="phase-badge phase-translating">Translating Insight</span>
+					<span class="phase-badge phase-translating">{__cms("span_b23e6f85")}</span>
 				</div>
 			</div>
-			<h1 class="hero-h1">
-				You can see the system is stuck.<br />
-				<em>You just don't know where.</em>
+			<h1 class="hero-h1">{__cms("h1_8f543414")}<br />
+				<em>{__cms("em_db1e3168")}</em>
 			</h1>
-			<p class="hero-lede">
-				Before hiring, investing in tools, or restructuring anything —
-				you need to know whether you're solving the real problem or just
-				managing symptoms. Systems Diagnosis reads the whole system as
-				one picture before the next move begins.
-			</p>
+			<p class="hero-lede">{__cms("p_d1fe539f")}</p>
 			<div class="hero-cta-cluster">
-				<a href={bookHref} class="btn btn-primary btn-lg">
-					Book a Diagnostic Session — USD 180 →
-				</a>
-				<a href="/en/services/complex-navigation" class="btn btn-secondary">
-					See Complex Navigation
-				</a>
+				<a href={bookHref} class="btn btn-primary btn-lg">{__cms("a_0501dfe0")}</a>
+				<a href={__cms("href_f6bacc52")} class="btn btn-secondary">{__cms("a_b8dc2246")}</a>
 			</div>
 		</div>
 	</section>
@@ -103,8 +97,8 @@ const bookHref = bookingUrl("systems-diagnosis", "en");
 	<section class="hub-section section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">If any of these sound familiar</p>
-				<h2>Signs it's time for a diagnosis</h2>
+				<p class="eyebrow">{__cms("p_e54ded09")}</p>
+				<h2>{__cms("h2_50f104a2")}</h2>
 			</div>
 			<ul class="situation-list">
 				{symptoms.map((s) => <li>{s}</li>)}
@@ -115,8 +109,8 @@ const bookHref = bookingUrl("systems-diagnosis", "en");
 	<section class="hub-answers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">What Diagnosis surfaces</p>
-				<h2>Six dimensions, read together</h2>
+				<p class="eyebrow">{__cms("p_86467161")}</p>
+				<h2>{__cms("h2_41cdf2a9")}</h2>
 			</div>
 			<div class="answers-grid">
 				{dimensions.map((d, i) => (
@@ -132,52 +126,35 @@ const bookHref = bookingUrl("systems-diagnosis", "en");
 	<section class="hub-tiers section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">How we work</p>
-				<h2>Start with a Diagnostic Session</h2>
+				<p class="eyebrow">{__cms("p_6778b1f1")}</p>
+				<h2>{__cms("h2_7e2729b8")}</h2>
 			</div>
 			<div class="scope-block">
 				<p class="scope-lead">
-					<strong>Diagnostic Session</strong> · 90 minutes · <strong>USD 180</strong>
+					<strong>{__cms("strong_db09b335")}</strong>{__cms("p_0471c8a2")}<strong>฿5,900</strong>
 				</p>
-				<p>
-					A working conversation to understand the real situation and context
-					of your organisation, before deciding whether — and how — to go deeper.
-				</p>
-				<p>
-					This time has real value, even without a written deliverable —
-					reading the situation correctly from the start is worth more
-					than guessing forward.
-				</p>
+				<p>{__cms("p_d35149b4")}</p>
+				<p>{__cms("p_b652bead")}</p>
 			</div>
 
 			<div class="scope-next">
-				<p class="eyebrow">After the Diagnostic Session</p>
-				<h3>Possible next forms <span class="muted">(priced by scope)</span></h3>
+				<p class="eyebrow">{__cms("p_1aab2dee")}</p>
+				<h3>{__cms("h3_efe9202f")}<span class="muted">{__cms("span_d4e410c4")}</span></h3>
 				<div class="scope-modes">
 					<div class="scope-mode">
-						<h4>Targeted Review</h4>
-						<p>
-							For one clearly located friction point — one team, one process,
-							one decision point. 1–2 sessions to read that point precisely
-							before the next move.
-						</p>
+						<h4>{__cms("h4_8ea475ae")}<span class="mode-th">{__cms("span_47c8e06f")}</span></h4>
+						<p>{__cms("p_343a32f2")}</p>
 					</div>
 					<div class="scope-mode">
-						<h4>Full Systems Read</h4>
-						<p>
-							For organisations that need the whole system read at once —
-							authority, responsibility, workflow, and decision logic connected.
-							3–6 sessions depending on size.
-						</p>
+						<h4>{__cms("h4_ad8e6064")}<span class="mode-th">{__cms("span_c6e0ec40")}</span></h4>
+						<p>{__cms("p_612af6e3")}</p>
 					</div>
 				</div>
 			</div>
 
 			<div class="hub-foot-cta">
-				<a href={bookHref} class="btn btn-primary btn-lg">
-					Book a Diagnostic Session — USD 180 →
-				</a>
-				<a href="/en/services/complex-navigation" class="link-arrow">See full Complex Navigation →</a>
+				<a href={bookHref} class="btn btn-primary btn-lg">{__cms("a_0501dfe0")}</a>
+				<a href={__cms("href_f6bacc52")} class="link-arrow">{__cms("a_7d619f41")}</a>
 			</div>
 		</div>
 	</section>
@@ -185,24 +162,21 @@ const bookHref = bookingUrl("systems-diagnosis", "en");
 	<section class="hub-what-you-get section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Clarity before you pay</p>
-				<h2>What you take from a Diagnostic Session</h2>
+				<p class="eyebrow">{__cms("p_482a0214")}</p>
+				<h2>{__cms("h2_4721a5c4")}</h2>
 			</div>
 			<ul class="wyg-list">
 				{whatYouGet.map((w) => <li>{w}</li>)}
 			</ul>
-			<p class="wyg-foot">
-				You're still in charge of whether to go further —
-				the Diagnostic Session has standalone value even if you don't.
-			</p>
+			<p class="wyg-foot">{__cms("p_925dc936")}</p>
 		</div>
 	</section>
 
 	<section class="hub-not-for section">
 		<div class="container">
 			<div class="section-heading">
-				<p class="eyebrow">Honest about fit</p>
-				<h2>Who this isn't for</h2>
+				<p class="eyebrow">{__cms("p_932eaa02")}</p>
+				<h2>{__cms("h2_91718d2b")}</h2>
 			</div>
 			<div class="not-for-grid">
 				{notFor.map((item) => (
@@ -218,14 +192,14 @@ const bookHref = bookingUrl("systems-diagnosis", "en");
 	<section class="hub-bridge section">
 		<div class="container hub-bridge-grid">
 			<div>
-				<p class="eyebrow">If the situation is already urgent</p>
-				<h3><a href="/en/services/crisis-navigation">Crisis Navigation →</a></h3>
-				<p>For when you need to decide today — not after diagnosis is complete.</p>
+				<p class="eyebrow">{__cms("p_044e86bc")}</p>
+				<h3><a href={__cms("href_83667a28")}>{__cms("a_1b098227")}</a></h3>
+				<p>{__cms("p_27e44841")}</p>
 			</div>
 			<div>
-				<p class="eyebrow">See the full picture</p>
-				<h3><a href="/en/services/complex-navigation">Complex Navigation →</a></h3>
-				<p>All services for complex, multi-layered situations.</p>
+				<p class="eyebrow">{__cms("p_b1806e58")}</p>
+				<h3><a href={__cms("href_f6bacc52")}>{__cms("a_85f65194")}</a></h3>
+				<p>{__cms("p_0184ca8d")}</p>
 			</div>
 		</div>
 	</section>
@@ -289,9 +263,11 @@ const bookHref = bookingUrl("systems-diagnosis", "en");
 .scope-modes { display: grid; gap: 1.25rem; }
 .scope-mode { padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .scope-mode h4 { font-family: var(--font-serif); font-size: 1.15rem; margin: 0 0 0.5rem; }
+.scope-mode .mode-th { font-family: var(--font-sans, inherit); font-weight: 400; color: var(--text-muted); font-size: 0.95rem; }
 .scope-mode p { margin: 0; color: var(--text-muted); line-height: 1.65; }
 .hub-foot-cta { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
 
+/* What you get */
 .wyg-list { list-style: none; padding: 0; display: grid; gap: 0.75rem; max-width: 42rem; margin-bottom: 1.25rem; }
 .wyg-list li { padding: 1rem 1.25rem; border-left: 2px solid var(--accent-warm); background: var(--surface-soft); border-radius: 0 4px 4px 0; }
 .wyg-foot { max-width: 42rem; color: var(--text-muted); font-style: italic; }

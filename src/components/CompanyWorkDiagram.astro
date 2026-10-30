@@ -1,0 +1,9 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyWorkDiagram");
+
+interface Props {lang?:'th'|'en'}
+const {lang='en'}=Astro.props;const th=lang==='th';
+const rows=th?[[__cms("page_7fd626b6"),__cms("page_8f6e1183")],[__cms("page_e52c41c8"),__cms("page_3cdcf333")],[__cms("page_4b9039b4"),__cms("page_9cc382e9")]]:[[__cms("page_cf396de8"),__cms("page_1255bfa8")],[__cms("page_cabb0d09"),__cms("page_97e3b508")],[__cms("page_ca2b28ef"),__cms("page_4e5aa713")]];
+---
+<div class="work-diagram" role="img" aria-label={th?__cms("aria_label_5e113a06"):__cms("aria_label_4d17d385")}>{rows.map(([title,body],i)=><div class="work-diagram-row"><span class="diagram-node">{i+1}</span><div><strong>{title}</strong><p>{body}</p></div></div>)}<div class="diagram-return">↳ {th?__cms("copy_67cb9d42"):__cms("copy_2ba4542c")}</div></div>

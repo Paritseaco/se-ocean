@@ -5,4 +5,4 @@ import { getService } from "../../data/service-pathway";
 const service = getService(Astro.params.slug);
 if (!service || service.kind === "advisory") return Astro.redirect("/services", 302);
 ---
-<ServicePathPage lang="en" service={service} />
+<ServicePathPage lang="th" service={service} />

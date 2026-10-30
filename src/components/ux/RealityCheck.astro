@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-ux-RealityCheck");
+
 interface Props {
 	eyebrow?: string;
 	title: string;
@@ -16,9 +19,9 @@ interface Props {
 const {
 	eyebrow,
 	title,
-	appearanceLabel = "What appears visible",
+	appearanceLabel = __cms("page_9acac063"),
 	appearance,
-	realityLabel = "What may need understanding",
+	realityLabel = __cms("page_dc984ea0"),
 	reality,
 	items = [],
 	eyebrowAttrs,

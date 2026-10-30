@@ -1,0 +1,9 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyStoryFeature");
+
+interface Props {lang?:'th'|'en'}
+const {lang='en'}=Astro.props;const th=lang==='th',p=th?'':'/en';
+const steps=th?[[__cms("page_1891916f"),__cms("page_7cffe12c")],[__cms("page_c4dbe2dd"),__cms("page_331f09d9")],[__cms("page_63bff736"),__cms("page_edc46bd9")],[__cms("page_becf8e0e"),__cms("page_1c6a27c2")]]:[[__cms("page_443fa924"),__cms("page_4c8ff3e8")],[__cms("page_71c49e89"),__cms("page_04b16a86")],[__cms("page_b78afb95"),__cms("page_7d5e1605")],[__cms("page_c25dadfe"),__cms("page_7d09e6ce")]];
+---
+<section class="experience-section case-feature-v2" id="commissionable-work"><div class="experience-wrap"><div class="case-heading"><div><p class="section-label">{__cms("p_f00440f9")}</p><h2>{th?__cms("copy_a7055f2f"):__cms("copy_25ff304b")}</h2></div><p>{th?__cms("copy_631bf4ab"):__cms("copy_82cb7e81")}</p></div><div class="case-proof-composition"><div class="case-premise"><span>{th?__cms("copy_38b1d6d3"):__cms("copy_0b71a4ee")}</span><h3>{th?__cms("copy_a5aeb520"):__cms("copy_b66767d5")}</h3><p>{th?__cms("copy_c3e719aa"):__cms("copy_241d2db9")}</p><a class="experience-link" href={__cms.format("link_4512b9c8",[p])}>{th?__cms("copy_049bad57"):__cms("copy_bf993f5b")} ↗</a></div><div class="case-decision-map" aria-label={th?__cms("aria_label_3774fce2"):__cms("aria_label_1c8eaf1e")}>{steps.map(([title,body],i)=><div><span class="case-map-index">0{i+1}</span><strong>{title}</strong><p>{body}</p></div>)}</div></div><div class="case-reading-note"><strong>{th?__cms("copy_36190834"):__cms("copy_caa1fcf6")}</strong><p>{th?__cms("copy_4f14d214"):__cms("copy_36b0e64b")}</p></div></div></section>

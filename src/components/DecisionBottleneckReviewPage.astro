@@ -1,13 +1,16 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-DecisionBottleneckReviewPage");
+
+import ServiceOverview from "./ServiceOverview.astro";
 import Base from "../layouts/Base.astro";
 import { commercialExperiment, experimentPath, type CommercialLanguage } from "../data/commercial-experiment";
 
 interface Props { lang?: CommercialLanguage }
 const { lang = "en" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const startPath = experimentPath("start", lang);
-const problemPath = experimentPath("problem", lang);
 const price = commercialExperiment.price[lang];
 const serviceSchema = {
 	"@context": "https://schema.org",
@@ -15,7 +18,7 @@ const serviceSchema = {
 	name: commercialExperiment.offerName[lang],
 	description: commercialExperiment.proposition[lang],
 	provider: { "@id": "https://seocean.co.th/#organization" },
-	audience: { "@type": "Audience", audienceType: th ? "เจ้าของธุรกิจและผู้นำฝ่ายปฏิบัติการ" : "Founders and operating leaders" },
+	audience: { "@type": "Audience", audienceType: th ? __cms("page_cd8ba5a2") : __cms("page_52edee6c") },
 	offers: {
 		"@type": "Offer",
 		price: String(price.amount),
@@ -26,71 +29,66 @@ const serviceSchema = {
 };
 const steps = th
 	? [
-		["ข้อมูลตั้งต้น", "อธิบายหนึ่งการตัดสินใจ การอนุมัติ ข้อยกเว้น หรือพื้นที่งานที่ยังย้อนกลับมาหาคุณ พร้อมสิ่งที่เคยลอง"],
-		["คุยเจาะประเด็น 75 นาที", "วางเส้นทางจริงของงานและการส่งเรื่องขึ้นมา แยกสิ่งที่สังเกตได้ออกจากคำอธิบายที่ยังต้องตรวจ"],
-		["ระบุจุดพึ่งพา", "ดูว่าอำนาจ ความรับผิดชอบ ข้อมูล เกณฑ์ข้อยกเว้น หรือขั้นตอนตรงไหนอาจกำลังดึงการตัดสินใจกลับมาที่ผู้นำ"],
-		["เลือกสิ่งที่ควรทดลอง", "ระบุการเปลี่ยน 2–3 ข้อที่มีขอบเขตและความเสี่ยงเหมาะสมกับหลักฐานที่มี"],
-		["ส่งบันทึกแนวทาง", "รับแผนภาพ ข้อสังเกต สมมติฐาน สิ่งที่ควรทดลอง และสิ่งที่งานนี้ยังพิสูจน์ไม่ได้ภายใน 3 วันทำการ"],
+		[__cms("page_fd0384e8"), __cms("page_f7476451")],
+		[__cms("page_5c93ab1a"), __cms("page_9312edda")],
+		[__cms("page_1dc8a45c"), __cms("page_438c6aad")],
+		[__cms("page_857662fe"), __cms("page_08271305")],
+		[__cms("page_1f8ea63a"), __cms("page_296ec9c0")],
 	]
 	: [
-		["Short pre-work", "Describe one recurring decision, approval, exception, or area of work, plus what you have already tried."],
-		["Focused 75-minute session", "Map the real decision and escalation flow, separating observable facts from explanations that still need testing."],
-		["Locate the dependency", "Examine where authority, responsibility, information, exception rules, or workflow may be pulling decisions back to the leader."],
-		["Choose practical tests", "Identify two or three bounded changes whose risk is proportionate to the evidence available."],
-		["Receive the action note", "Within three working days, receive the map, observations, hypotheses, tests, and what this review cannot yet establish."],
+		[__cms("page_83c6b1ca"), __cms("page_72d5a065")],
+		[__cms("page_82111fec"), __cms("page_c655a725")],
+		[__cms("page_2a1c1755"), __cms("page_60635237")],
+		[__cms("page_6cc853fb"), __cms("page_1e5058e3")],
+		[__cms("page_33ec5f09"), __cms("page_ee8e9917")],
 	];
 ---
 
 <Base
 	lang={lang}
-	title={`${commercialExperiment.offerName[lang]} — SE Ocean`}
+	title={__cms.format("format_e94ac969",[commercialExperiment.offerName[lang]])}
 	description={commercialExperiment.proposition[lang]}
 	structuredData={serviceSchema}
 >
-	<section class="review-hero" data-track-offer-view>
-		<div class="container review-hero__grid">
-			<div><a href={problemPath}>← {th ? "กลับไปดูรูปแบบปัญหา" : "Back to the problem pattern"}</a><p class="eyebrow">{commercialExperiment.experimentLabel[lang]}</p><h1>{commercialExperiment.offerName[lang]}</h1><p>{commercialExperiment.proposition[lang]}</p><div class="hero-actions"><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="review-start">{th ? "เริ่มทบทวนหนึ่งเรื่อง" : "Start one review"} →</a><a href="#scope">{th ? "ดูขอบเขต" : "See the scope"} ↓</a></div></div>
-			<aside data-track-pricing><span>{th ? "ราคาทดลองสำหรับลูกค้ากลุ่มแรก" : "Founding Client / Pilot Price"}</span><strong>{price.label}</strong><p>{commercialExperiment.duration[lang]}</p><small>{price.note}</small></aside>
-		</div>
-	</section>
+	<div data-track-offer-view><ServiceOverview lang={lang} name={commercialExperiment.offerName[lang]} description={commercialExperiment.proposition[lang]} outputs={commercialExperiment.deliverables[lang]} entry="decision-bottleneck-review" price={price.label} duration={commercialExperiment.duration[lang]} priceNote={price.note}/></div>
 
 	<section class="fit section">
 		<div class="container fit__grid">
-			<article><p class="eyebrow">{th ? "เหมาะเมื่อ" : "Designed for"}</p><h2>{th ? "ทีมทำงานได้ แต่ผู้นำยังเป็นจุดรับข้อยกเว้น" : "A functioning team that still routes exceptions to the leader."}</h2><ul>{(th ? ["ผู้จัดการมีความสามารถ แต่ยังลังเลเมื่อต้องใช้ดุลยพินิจ", "เรื่องเดิมถูกส่งขึ้นมาซ้ำ แม้เคยตกลงวิธีทำแล้ว", "คุณอยากมอบหมายเพิ่ม แต่ยังไม่รู้ว่าขอบเขตไหนปลอดภัย", "เลือกขั้นตอนหรือพื้นที่งานหนึ่งเรื่องที่จะตรวจได้"] : ["Managers are capable but hesitate when judgment is required", "The same issue escalates even after a process was agreed", "You want to delegate more but do not know which boundary is safe", "You can choose one workflow or business area to examine"]).map((item) => <li>{item}</li>)}</ul></article>
-			<article><p class="eyebrow">{th ? "ไม่เหมาะเมื่อ" : "Not designed for"}</p><h2>{th ? "คุณต้องการคำตอบสำหรับทั้งองค์กร หรือการยืนยันข้อสรุปที่ตัดสินไว้แล้ว" : "You need a company-wide answer or validation of a conclusion already made."}</h2><ul>{commercialExperiment.notIncluded[lang].map((item) => <li>{item}</li>)}</ul></article>
+			<article><p class="eyebrow">{th ? __cms("copy_2d3bac8c") : __cms("copy_251b2969")}</p><h2>{th ? __cms("copy_128d59f3") : __cms("copy_ffe85be2")}</h2><ul>{(th ? [__cms("copy_f7a152ce"), __cms("copy_78a759c3"), __cms("copy_46cb8849"), __cms("copy_0b7bf981")] : [__cms("copy_424a6a89"), __cms("copy_651e8168"), __cms("copy_36d38caa"), __cms("copy_81b8f443")]).map((item) => <li>{item}</li>)}</ul></article>
+			<article><p class="eyebrow">{th ? __cms("copy_f21a3b07") : __cms("copy_78e4d87b")}</p><h2>{th ? __cms("copy_f371afcf") : __cms("copy_2ba0fe3e")}</h2><ul>{commercialExperiment.notIncluded[lang].map((item) => <li>{item}</li>)}</ul></article>
 		</div>
 	</section>
 
 	<section id="scope" class="process section">
 		<div class="container">
-			<header class="section-head"><div><p class="eyebrow">{th ? "สิ่งที่เกิดขึ้นในงานนี้" : "What happens"}</p><h2>{th ? "หนึ่งปัญหา หนึ่งเส้นทางการตัดสินใจ หนึ่งก้าวถัดไปที่รับผิดชอบ" : "One problem. One decision flow. One responsible next move."}</h2></div><p>{th ? "เราไม่เริ่มจากสมมติฐานว่าทีมไม่เก่งหรือผู้นำควรหายไปจากทุกเรื่อง เริ่มจากสิ่งที่เกิดขึ้นจริง แล้วให้หลักฐานเปลี่ยนคำอธิบายได้" : "We do not begin by assuming the team is weak or that the leader should disappear from every decision. We start with what happens and allow the evidence to change the explanation."}</p></header>
+			<header class="section-head"><div><p class="eyebrow">{th ? __cms("copy_e2530458") : __cms("copy_70fbb54b")}</p><h2>{th ? __cms("copy_94137391") : __cms("copy_5f09a153")}</h2></div><p>{th ? __cms("copy_a7d4f375") : __cms("copy_bb2ad05d")}</p></header>
 			<ol class="process-list">{steps.map(([title, body], index) => <li><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></li>)}</ol>
 		</div>
 	</section>
 
 	<section class="deliverables section">
 		<div class="container deliverables__grid">
-			<header><p class="eyebrow">{th ? "สิ่งที่คุณได้รับ" : "What you receive"}</p><h2>{th ? "บันทึกสั้นที่ใช้ตัดสินใจและทดลองเปลี่ยนได้" : "A concise note you can use to decide and test."}</h2><p>{th ? "ไม่ใช่รายงานยาวเพื่อให้ดูครบ แต่เป็นสิ่งที่จำเป็นต่อปัญหานี้" : "Not a long report made to look complete—only what this problem requires."}</p></header>
+			<header><p class="eyebrow">{th ? __cms("copy_4227487e") : __cms("copy_9cd024f9")}</p><h2>{th ? __cms("copy_2982ef9b") : __cms("copy_a33e4727")}</h2><p>{th ? __cms("copy_79a9fc80") : __cms("copy_d64d8233")}</p></header>
 			<div class="deliverables__list">{commercialExperiment.deliverables[lang].map((item, index) => <article><span>{String(index + 1).padStart(2, "0")}</span><p>{item}</p></article>)}</div>
 		</div>
 	</section>
 
 	<section class="contract section">
 		<div class="container">
-			<header class="section-head"><div><p class="eyebrow">{th ? "ขอบเขตการว่าจ้าง" : "Commercial contract"}</p><h2>{th ? "รู้ว่าซื้ออะไร ต้องเตรียมอะไร และงานหยุดเมื่อใด" : "Know what you are buying, what is required, and where the work stops."}</h2></div><p>{th ? "งานนี้จบในตัวเอง งานถัดไปไม่ถูกเปิดหรือขายต่อโดยอัตโนมัติ" : "This engagement stands alone. Later work is neither opened nor sold automatically."}</p></header>
+			<header class="section-head"><div><p class="eyebrow">{th ? __cms("copy_4aad2a70") : __cms("copy_a142ab12")}</p><h2>{th ? __cms("copy_4ea29383") : __cms("copy_1beb13c1")}</h2></div><p>{th ? __cms("copy_38519d26") : __cms("copy_5fa23496")}</p></header>
 			<div class="contract-grid">
-				<article><span>01</span><h3>{th ? "ข้อมูลที่ต้องใช้" : "Inputs required"}</h3><ul>{(th ? ["คำอธิบายปัญหา 1–3 ย่อหน้า", "สิ่งที่เคยลอง", "ตัวอย่างการตัดสินใจหรือข้อยกเว้น 1–3 ครั้ง", "เอกสารที่เกี่ยวข้องไม่เกิน 3 ชิ้น หากมี"] : ["A 1–3 paragraph description", "What you have already tried", "One to three examples of the recurring decision or exception", "Up to three relevant artifacts, if available"]).map((item) => <li>{item}</li>)}</ul></article>
-				<article><span>02</span><h3>{th ? "ระยะเวลา" : "Duration"}</h3><p>{commercialExperiment.duration[lang]}</p><p>{th ? "นัดติดตามสั้น ๆ เฉพาะเมื่อบันทึกต้องการคำอธิบายเพิ่ม" : "A short follow-up is included only when the note needs clarification."}</p></article>
-				<article data-track-pricing><span>03</span><h3>{th ? "ราคา" : "Price"}</h3><strong>{price.label}</strong><p>{price.note}</p></article>
-				<article><span>04</span><h3>{th ? "จุดหยุด" : "Stopping point"}</h3><p>{th ? "หยุดเมื่อคุณเห็นเส้นทางปัจจุบัน จุดพึ่งพาที่ควรตรวจ และสิ่งที่ควรทดลองเปลี่ยน 2–3 ข้อ พร้อมรู้ว่างานนี้ยังสรุปอะไรไม่ได้" : "Stop when you can see the current flow, the dependency worth examining, and two or three changes worth testing—plus what the review cannot conclude."}</p></article>
+				<article><span>01</span><h3>{th ? __cms("copy_60f73fa9") : __cms("copy_7ef4b55b")}</h3><ul>{(th ? [__cms("copy_53dfa7df"), __cms("copy_441ce02f"), __cms("copy_669261f1"), __cms("copy_ccb7c2c3")] : [__cms("copy_cc80f726"), __cms("copy_9d1c9a89"), __cms("copy_d21794fb"), __cms("copy_b864f01a")]).map((item) => <li>{item}</li>)}</ul></article>
+				<article><span>02</span><h3>{th ? __cms("copy_253ad477") : __cms("copy_4fc52a3c")}</h3><p>{commercialExperiment.duration[lang]}</p><p>{th ? __cms("copy_631df71b") : __cms("copy_c909f443")}</p></article>
+				<article data-track-pricing><span>03</span><h3>{th ? __cms("copy_1a425f68") : __cms("copy_93c91c85")}</h3><strong>{price.label}</strong><p>{price.note}</p></article>
+				<article><span>04</span><h3>{th ? __cms("copy_5fd60c98") : __cms("copy_ccc779b8")}</h3><p>{th ? __cms("copy_e60aa5a9") : __cms("copy_d58e2222")}</p></article>
 			</div>
 	</section>
 
 	<section class="deeper section">
-		<div class="container deeper__grid"><div><p class="eyebrow">{th ? "ถ้าพบว่าปัญหาลึกกว่าเรื่องเดียว" : "If the problem is wider than one bottleneck"}</p><h2>{th ? "ผลลัพธ์อาจเป็นการหยุด ทำเอง ส่งต่อ หรือตรวจระบบให้ลึกขึ้น" : "The result may be to stop, self-handle, refer, or investigate more deeply."}</h2></div><div><p>{th ? "System Diagnostic, System Architecture หรือ Implementation Stewardship จะเกิดขึ้นก็ต่อเมื่อหลักฐานและการตัดสินใจใหม่รองรับ งานทบทวนนี้ไม่ใช่เงินมัดจำสำหรับงานที่ใหญ่กว่า" : "System Diagnostic, System Architecture, or Implementation Stewardship begins only when new evidence and a new decision justify it. This review is not a deposit on a larger engagement."}</p><a href={`${prefix}/services`}>{th ? "ดูเส้นทางงานทั้งหมด" : "See the full service pathway"} →</a></div></div>
+		<div class="container deeper__grid"><div><p class="eyebrow">{th ? __cms("copy_16234f6c") : __cms("copy_b273915a")}</p><h2>{th ? __cms("copy_5b274d76") : __cms("copy_a43329b7")}</h2></div><div><p>{th ? __cms("copy_e9baa4a9") : __cms("copy_c324bbb9")}</p><a href={__cms.format("link_919d44f9",[prefix])}>{th ? __cms("copy_6c703d28") : __cms("copy_4df88c5a")} →</a></div></div>
 	</section>
 
-	<section class="review-cta section"><div class="container review-cta__grid"><div><p class="eyebrow">{th ? "เริ่มจากปัญหาหนึ่งเรื่อง" : "Begin with one problem"}</p><h2>{th ? "การตัดสินใจหรือข้อยกเว้นเรื่องไหนยังย้อนกลับมาที่คุณ" : "Which decision or exception still comes back to you?"}</h2></div><div><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="review-final">{th ? "เล่าคอขวด" : "Share the bottleneck"} →</a><p>{th ? "ปาริศอ่านข้อมูลด้วยตัวเอง โดยปกติตอบกลับภายใน 2 วันทำการ" : "Personally reviewed by Parit. Usually answered within two working days."}</p></div></div></section>
+	<section class="review-cta section"><div class="container review-cta__grid"><div><p class="eyebrow">{th ? __cms("copy_5a68f42e") : __cms("copy_9b21d124")}</p><h2>{th ? __cms("copy_f423e585") : __cms("copy_68118305")}</h2></div><div><a class="btn btn-primary btn-lg" href={startPath} data-track-cta="review-final">{th ? __cms("copy_9d1acad6") : __cms("copy_44489f81")} →</a><p>{th ? __cms("copy_487a62b2") : __cms("copy_0928b255")}</p></div></div></section>
 </Base>
 
 <style>

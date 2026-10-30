@@ -1,0 +1,100 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-WorkExample");
+
+import type { Language } from '../data/company-positioning';
+interface Props { kind: 'strategy' | 'new-work' | 'operating-design' | 'systems'; lang: Language }
+const { kind, lang } = Astro.props;
+const th = lang === 'th';
+const concepts = {
+ strategy: {
+  title: th ? __cms("page_a519cb8f") : __cms("page_bc746a86"),
+  labels: th ? [__cms("page_3fb166ca"), __cms("page_cd6c8169"), __cms("page_1dcb4094")] : [__cms("text_d0db8b5e"), __cms("text_9c8a9579"), __cms("text_fa8ed0bd")],
+ },
+ 'new-work': {
+  title: th ? __cms("page_85a69f00") : __cms("page_89d5ca63"),
+  labels: th ? [__cms("page_4cfc007b"), __cms("page_7289b7dc"), __cms("page_cd52b6cc")] : [__cms("text_b202bcb9"), __cms("text_85d6c071"), __cms("text_bdd254b6")],
+ },
+ 'operating-design': {
+  title: th ? __cms("page_13b82047") : __cms("page_eb1ac2bb"),
+  labels: th ? [__cms("page_84633b73"), __cms("page_d1623386"), __cms("page_c9d40972")] : [__cms("text_7db20897"), __cms("text_104ab921"), __cms("text_cfa6a08a")],
+ },
+ systems: {
+  title: th ? __cms("page_f126e464") : __cms("page_c9a50f2b"),
+  labels: th ? [__cms("page_b1b4a706"), __cms("page_e4eef67b"), __cms("page_9bcf71c4")] : [__cms("text_1cb0ba12"), __cms("text_d9148b16"), __cms("page_1af6805c")],
+ },
+};
+const concept = concepts[kind];
+---
+<figure class:list={['work-illustration', `illustration-${kind}`]} data-work-illustration={kind}>
+ <span class="illustration-eyebrow">{th ? __cms("copy_494362bf") : __cms("copy_3ccf01d0")}</span>
+ <svg class="illustration-scene" viewBox="0 0 560 280" fill="none" aria-hidden="true" focusable="false">
+  {kind === 'strategy' && <>
+   <path class="visual-guide" d="M88 193H476M88 135H476M88 77H476"/>
+   <path class="visual-alternative" d="M92 193C170 193 180 232 280 232H466M92 193C180 193 198 135 280 135H466"/>
+   <path class="visual-route visual-draw" pathLength="1" d="M92 193C185 193 183 135 280 135S376 77 466 77"/>
+   <circle class="visual-paper" cx="92" cy="193" r="13"/>
+   <circle class="visual-paper" cx="280" cy="135" r="13"/>
+   <circle class="visual-halo" cx="466" cy="77" r="40"/>
+   <g class="visual-finish visual-arrive"><path d="M456 97V55L483 63L456 73"/><path d="M445 99H473"/></g>
+  </>}
+  {kind === 'new-work' && <>
+   <path class="visual-alternative" d="M145 145H225M335 145H411"/>
+   <path class="visual-arrow" d="M217 138L225 145L217 152M403 138L411 145L403 152"/>
+   <circle class="visual-halo visual-idea" cx="95" cy="140" r="63"/>
+   <g class="visual-ink">
+    <path d="M79 163C78 155 69 150 69 133A26 26 0 0 1 121 133C121 150 112 155 111 163Z"/>
+    <path d="M81 174H109M87 184H103M95 160V142M83 134L95 142L107 134"/>
+    <path d="M95 86V77M52 100L45 93M138 100L145 93"/>
+   </g>
+   <g class="visual-prototype"><rect x="251" y="106" width="57" height="67" rx="5"/><rect x="264" y="119" width="57" height="67" rx="5"/><path d="M276 141H299M276 154H291"/></g>
+   <g class="visual-build visual-arrive"><path class="visual-solid" d="M430 126L465 107L500 126V166L465 185L430 166Z"/><path d="M430 126L465 146L500 126M465 146V185"/></g>
+  </>}
+  {kind === 'operating-design' && <>
+   <path class="visual-alternative" d="M124 150H235M325 150H435M112 108C174 46 386 46 448 108M112 192C174 254 386 254 448 192"/>
+   <path class="visual-route visual-draw" pathLength="1" d="M124 150H235M325 150H435"/>
+   <g class="visual-people"><circle cx="95" cy="125" r="16"/><path d="M65 177V170A30 30 0 0 1 125 170V177"/><path class="visual-secondary" d="M58 117A12 12 0 0 0 58 141M47 166A23 23 0 0 1 65 151"/></g>
+   <g class="visual-work"><rect class="visual-paper" x="240" y="104" width="80" height="92" rx="9"/><path d="M256 129H303M256 150H303M256 171H285"/></g>
+   <g class="visual-decide visual-arrive"><circle class="visual-halo" cx="465" cy="150" r="37"/><path d="M450 150L461 161L481 138"/></g>
+  </>}
+  {kind === 'systems' && <>
+   <path class="visual-alternative" d="M128 117H176Q194 117 194 135V150H238M128 183H176Q194 183 194 165V150M324 150H425"/>
+   <path class="visual-route visual-draw" pathLength="1" d="M128 117H176Q194 117 194 135V150H238M324 150H425"/>
+   <g class="visual-input"><rect class="visual-paper" x="62" y="94" width="66" height="46" rx="6"/><rect class="visual-paper" x="62" y="160" width="66" height="46" rx="6"/><path d="M78 111H111M78 123H97M78 177H111M78 189H97"/></g>
+   <g class="visual-system"><rect class="visual-tint" x="236" y="106" width="88" height="88" rx="18"/><path d="M263 132H297V167H263Z"/><path d="M272 106V92M288 106V92M272 208V194M288 208V194"/></g>
+   <g class="visual-result visual-arrive"><circle class="visual-solid" cx="465" cy="150" r="38"/><path d="M448 150L460 162L483 138"/></g>
+  </>}
+ </svg>
+ <div class="illustration-labels">{concept.labels.map(label => <span>{label}</span>)}</div>
+ <figcaption><h4>{concept.title}</h4></figcaption>
+</figure>
+<style>
+ .work-illustration { --visual-ink:#204f56; --visual-muted:#9baea6; --visual-tint:#dce8df; margin:0; min-width:0; padding:1.5rem 1.8rem 1.8rem; border-radius:12px; background:#f0f4ef; color:var(--visual-ink); }
+ .illustration-eyebrow { display:block; color:#53665d; font-size:.75rem; line-height:1.85; }
+ .illustration-scene { display:block; width:100%; height:auto; margin-top:.6rem; overflow:visible; stroke:var(--visual-ink); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+ .visual-guide { stroke:#e0e8df; stroke-width:1; }
+ .visual-alternative { stroke:var(--visual-muted); stroke-width:2; }
+ .illustration-strategy .visual-alternative { stroke-dasharray:5 9; }
+ .visual-route { stroke-width:4; }
+ .visual-paper { fill:#fff; }
+ .visual-halo { fill:var(--visual-tint); stroke:none; }
+ .visual-solid { fill:var(--visual-ink); }
+ .visual-tint { fill:var(--visual-tint); }
+ .visual-secondary { stroke:#7b9289; stroke-width:2; }
+ .visual-arrow { stroke:var(--visual-muted); stroke-width:2; }
+ .visual-idea { fill:#eee4c9; }
+ .visual-prototype { stroke-dasharray:4 6; fill:#f0f4ef; }
+ .visual-build { stroke:#f0f4ef; stroke-width:2; }
+ .visual-result { stroke:#fff; stroke-width:3; }
+ .visual-result circle { stroke:none; }
+ .illustration-labels { display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; text-align:center; font-size:.82rem; line-height:1.85; color:#435c50; }
+ figcaption { margin-top:1.5rem; text-align:center; }
+ figcaption h4 { margin:0; font-size:clamp(1.05rem,1.6vw,1.3rem); font-weight:500; line-height:1.65; text-wrap:balance; color:var(--visual-ink); }
+ @media (max-width:560px) {
+  .work-illustration { padding:1rem 1rem 1.3rem; }
+  .illustration-scene { margin-top:.2rem; }
+  .illustration-labels { font-size:.8rem; }
+  figcaption { margin-top:1.1rem; }
+  figcaption h4 { font-size:1.05rem; }
+ }
+</style>

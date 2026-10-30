@@ -1,4 +1,8 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ProblemNamingToolPage");
+
+import PageHeadline from './PageHeadline.astro';
 import Base from "../layouts/Base.astro";
 import { problemLanguagePatterns, type ProblemLanguageLang } from "../data/problem-language";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
@@ -10,29 +14,29 @@ interface Props {
 
 const { lang = "en", mode = "tool" } = Astro.props;
 const th = lang === "th";
-const prefix = th ? "/th" : "";
+const prefix = th ? '' : '/en';
 const isBrief = mode === "brief";
 const managed = await getManagedPageCopy(isBrief ? "/one-problem-brief" : "/problem-naming-tool", lang);
 Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero");
 const title = isBrief
-	? (th ? "One-Problem Brief — เตรียมปัญหาหนึ่งเรื่องให้พูดร่วมกันได้" : "One-Problem Brief — Prepare one problem for a better conversation")
-	: (th ? "เรียกชื่อปัญหาโดยไม่ต้องวินิจฉัย" : "Name the problem without diagnosing it");
+	? (th ? __cms("page_fd6c1e89") : __cms("page_9d04bd4d"))
+	: (th ? __cms("page_e0cc3a55") : __cms("page_fb9d2bad"));
 const description = isBrief
-	? (th ? "แบบเตรียมข้อมูลสั้น ๆ สำหรับปัญหาหนึ่งเรื่อง ใช้ในองค์กรหรือส่งให้ SE Ocean พิจารณาได้ โดยไม่ต้องเลือกบริการก่อน" : "A short preparation sheet for one difficult problem. Use it internally or share it with SE Ocean without choosing a service first.")
-	: (th ? "เลือกภาษาที่ใกล้กับสิ่งที่กำลังเกิดขึ้น แล้วแยกสิ่งที่เห็นออกจากสิ่งที่ยังต้องตรวจ" : "Find language close to what is happening, then separate what is visible from what still needs checking.");
+	? (th ? __cms("page_073b3306") : __cms("page_73be7944"))
+	: (th ? __cms("page_181b5f2d") : __cms("page_02551ef7"));
 ---
 
 <Base lang={lang} title={managed.entry?.data?.title || title} description={managed.entry?.data?.seo_description || description}>
 	<section class="naming-hero">
 		<div class="container naming-hero__grid">
 			<div>
-				<a class="back-link" href={`${prefix}/problems`}>← {th ? "กลับไปดูสิ่งที่กำลังเกิดขึ้น" : "Return to what’s happening"}</a>
-				<p class="eyebrow">{managedHero?.eyebrow || (isBrief ? (th ? "เครื่องมือเตรียมการคุย" : "Conversation preparation") : (th ? "Problem Naming Tool" : "Problem Naming Tool") )}</p>
-				<h1>{managedHero?.title || (isBrief ? (th ? "เขียนปัญหาหนึ่งเรื่องให้คนอื่นเห็นภาพเดียวกัน" : "Put one problem into words others can examine with you.") : (th ? "บางปัญหาไม่ได้ขาดคำตอบ แต่อาจยังไม่มีชื่อที่แม่นพอ" : "Some problems do not lack answers. They lack a name precise enough to examine."))}</h1>
-				<p>{managedHero?.body || (isBrief ? (th ? "ใช้แบบนี้ก่อนประชุม ก่อนส่งบริบท หรือก่อนตัดสินใจว่าจะขอความช่วยเหลือจากใคร" : "Use this before a meeting, before sharing context, or before deciding who should help.") : (th ? "เครื่องมือนี้ไม่ได้บอกว่าคุณมีปัญหาอะไร แต่ช่วยให้คุณเริ่มจากสิ่งที่เห็น สิ่งที่ได้ยิน และการตัดสินใจที่กำลังจะมาถึง" : "This tool does not diagnose your organization. It helps you start with what you see, what you hear, and the decision approaching."))}</p>
+				<a class="back-link" href={__cms.format("link_2b4d76c2",[prefix])}>← {th ? __cms("copy_02eeee2c") : __cms("copy_67625974")}</a>
+				<p class="eyebrow">{managedHero?.eyebrow || (isBrief ? (th ? __cms("copy_eb734db8") : __cms("copy_2b0bd3c7")) : (th ? __cms("copy_639de018") : __cms("copy_639de018")) )}</p>
+				<PageHeadline>{managedHero?.title || (isBrief ? (th ? __cms("copy_fef2000d") : __cms("copy_cf79dff2")) : (th ? __cms("copy_83fdb0e0") : __cms("copy_d91bc1f6")))}</PageHeadline>
+				<p>{managedHero?.body || (isBrief ? (th ? __cms("copy_03ac2bb0") : __cms("copy_bf366231")) : (th ? __cms("copy_024e0736") : __cms("copy_5079c69f")))}</p>
 			</div>
-			<aside><strong>{th ? "ข้อมูลไม่ถูกส่งออกจากหน้านี้" : "Nothing is sent from this page."}</strong><span>{th ? "สิ่งที่เขียนจะอยู่ใน browser จนกว่าคุณจะเลือกส่งเอง" : "What you write stays in this browser until you choose to share it."}</span></aside>
+			<aside><strong>{th ? __cms("copy_2f03de90") : __cms("copy_834e65d5")}</strong><span>{th ? __cms("copy_c9c8a1a5") : __cms("copy_5c13f0b1")}</span></aside>
 		</div>
 	</section>
 
@@ -40,35 +44,39 @@ const description = isBrief
 		<div class="container naming-workspace__grid">
 			<form id="problem-naming-form" class="naming-form" data-mode={mode}>
 				{!isBrief && <fieldset>
-					<legend>{th ? "ประโยคไหนใกล้กับสิ่งที่กำลังเกิดขึ้น" : "Which sentence is closest to what is happening?"}</legend>
-					<p class="field-note">{th ? "เลือกได้มากกว่าหนึ่งข้อ หรือข้ามไปเขียนเองก็ได้" : "Choose more than one, or skip this and write your own account."}</p>
+					<legend>{th ? __cms("copy_d18a9a86") : __cms("copy_caa99bd6")}</legend>
+					<p class="field-note">{th ? __cms("copy_03d5ee2c") : __cms("copy_e92735b3")}</p>
 					<div class="pattern-options">
 						{problemLanguagePatterns.map((pattern) => <label class="pattern-option"><input type="checkbox" name="pattern" value={pattern.slug} /><span><small>{String(pattern.order).padStart(2, "0")} · {pattern.category[lang]}</small><strong>{pattern.title[lang]}</strong><em>{pattern.privateTruth[lang]}</em></span></label>)}
 					</div>
 				</fieldset>}
-				<label>{th ? "ตอนนี้เกิดอะไรขึ้น" : "What is happening now?"}<textarea name="visible" rows="5" placeholder={th ? "เขียนสิ่งที่เกิดขึ้นจริง ไม่ต้องอธิบายว่าใครผิด" : "Describe what is happening. You do not need to explain who is at fault."} required></textarea></label>
-				<label>{th ? "เคยลองอะไรมาแล้ว" : "What has already been tried?"}<textarea name="tried" rows="4" placeholder={th ? "เช่น เปลี่ยนคน เพิ่มประชุม ซื้อระบบ ปรับโครงสร้าง หรือรอให้สถานการณ์ดีขึ้น" : "For example: changed people, added meetings, bought a system, restructured, or waited."} required></textarea></label>
-				<label>{th ? "กำลังจะตัดสินใจเรื่องใด" : "Which decision is approaching?"}<textarea name="decision" rows="4" placeholder={th ? "อะไรที่กำลังจะถูกเปลี่ยน อนุมัติ หยุด หรือเร่ง" : "What is about to be changed, approved, stopped, or accelerated?"} required></textarea></label>
-				<div class="form-actions"><button class="btn btn-primary btn-lg" type="submit">{isBrief ? (th ? "สร้าง One-Problem Brief" : "Create the One-Problem Brief") : (th ? "ช่วยเรียกชื่อปัญหา" : "Help name the problem")} →</button><button class="text-button" type="reset">{th ? "เริ่มใหม่" : "Start again"}</button></div>
+				<label>{th ? __cms("copy_9e754424") : __cms("copy_79579a17")}<textarea name="visible" rows="5" placeholder={th ? __cms("placeholder_c3d5fe8d") : __cms("placeholder_fa7488b7")} required></textarea></label>
+				<label>{th ? __cms("copy_8ec904c9") : __cms("copy_1d0d5ed2")}<textarea name="tried" rows="4" placeholder={th ? __cms("placeholder_1586e3e1") : __cms("placeholder_f5381643")} required></textarea></label>
+				<label>{th ? __cms("copy_867d4808") : __cms("copy_e95b6624")}<textarea name="decision" rows="4" placeholder={th ? __cms("placeholder_291186c2") : __cms("placeholder_ec2ac807")} required></textarea></label>
+				<div class="form-actions"><button class="btn btn-primary btn-lg" type="submit">{isBrief ? (th ? __cms("copy_43237dc5") : __cms("copy_2a4f0f74")) : (th ? __cms("copy_4111e97b") : __cms("copy_dc4646dd"))} →</button><button class="text-button" type="reset">{th ? __cms("copy_92f83d51") : __cms("copy_962e64b7")}</button></div>
 			</form>
 
 			<aside class="naming-result" aria-live="polite">
-				<div id="naming-empty"><p class="eyebrow">{th ? "พื้นที่สำหรับการมองครั้งแรก" : "A first reading"}</p><h2>{th ? "ผลลัพธ์จะปรากฏตรงนี้" : "Your working note will appear here."}</h2><p>{th ? "เราไม่กำลังหา root cause เรากำลังหาภาษาที่ช่วยให้การตัดสินใจถัดไปรับผิดชอบขึ้น" : "We are not looking for a root cause. We are finding language that makes the next decision more responsible."}</p></div>
-				<div id="naming-result" hidden>
-					<div class="result-toolbar"><p class="eyebrow">{isBrief ? "One-Problem Brief" : (th ? "บันทึกตั้งต้น" : "Working note")}</p><button id="print-brief" class="text-button" type="button">{th ? "พิมพ์ / บันทึก PDF" : "Print / save PDF"}</button></div>
+				<div id="naming-empty"><p class="eyebrow">{th ? __cms("copy_6b988208") : __cms("copy_b36c60ce")}</p><h2>{th ? __cms("copy_d3b8336e") : __cms("copy_5e8672d1")}</h2><p>{th ? __cms("copy_89066bed") : __cms("copy_6c96e836")}</p></div>
+				<div id="naming-result" tabindex="-1" role="region" aria-labelledby="result-heading" hidden>
+					<div class="result-toolbar"><p class="eyebrow">{isBrief ? __cms("copy_f95c1efc") : (th ? __cms("copy_bc61b50d") : __cms("copy_b80d9a54"))}</p><button id="print-brief" class="text-button" type="button">{th ? __cms("copy_d51055a3") : __cms("copy_aae8d3dc")}</button></div>
 					<h2 id="result-heading"></h2>
-					<div class="result-block"><span>{th ? "สิ่งที่เห็น" : "What is visible"}</span><p id="result-visible"></p></div>
-					<div class="result-block"><span>{th ? "สิ่งที่อาจกำลังสร้างมัน" : "What may be producing it"}</span><p id="result-possible"></p></div>
-					<div class="result-block"><span>{th ? "สิ่งที่ยังพิสูจน์ไม่ได้" : "What this does not yet prove"}</span><p id="result-not-proven"></p></div>
-					<div class="result-block"><span>{th ? "คำถามหลักฐานถัดไป" : "Evidence question"}</span><p id="result-question"></p></div>
-					<div class="result-block result-block--decision"><span>{th ? "การตัดสินใจที่ควรระวัง" : "Decision at risk"}</span><p id="result-decision"></p></div>
-					<div class="result-footer"><p>{th ? "นี่เป็นภาษาตั้งต้น ไม่ใช่คำวินิจฉัย หากต้องการให้เราช่วยอ่านต่อ" : "This is a working language, not a diagnosis. If you want help reading it further,"} <a href={`${prefix}/apply`}>{th ? "ส่งบริบทให้เราดู" : "share the context with us"} →</a></p><a class="brief-link" href={`${prefix}/one-problem-brief`}>{th ? "เปิดแบบ One-Problem Brief ฉบับเต็ม" : "Open the full One-Problem Brief"} →</a></div>
+					<div class="result-block"><span>{th ? __cms("copy_b57b7b9d") : __cms("copy_a5325704")}</span><p id="result-visible"></p></div>
+					<div class="result-block"><span>{th ? __cms("copy_c0a99504") : __cms("copy_3c3fbfc2")}</span><p id="result-possible"></p></div>
+					<div class="result-block"><span>{th ? __cms("copy_fa315fb0") : __cms("copy_c171d13c")}</span><p id="result-not-proven"></p></div>
+					<div class="result-block"><span>{th ? __cms("copy_035276f3") : __cms("copy_070169ab")}</span><p id="result-question"></p></div>
+					<div class="result-block result-block--decision"><span>{th ? __cms("copy_165b17d3") : __cms("copy_1e0446cf")}</span><p id="result-decision"></p></div>
+					<div class="result-footer"><p>{th ? __cms("copy_6ca8c42d") : __cms("copy_246b6e1d")} <a href={__cms.format("link_66b23009",[prefix])}>{th ? __cms("copy_8462207d") : __cms("copy_15ae6cb1")} →</a></p><a class="brief-link" href={__cms.format("link_36c57605",[prefix])}>{th ? __cms("copy_8e56f9d3") : __cms("copy_b00cddb9")} →</a></div>
 				</div>
 			</aside>
 		</div>
 	</section>
 
 	<script is:inline define:vars={{ patterns: problemLanguagePatterns, lang, isBrief }}>
+const __cmsClient_components_ProblemNamingToolPage = Object.assign((key) => JSON.parse(document.getElementById("cms-components-ProblemNamingToolPage")?.textContent||'{}')[key],{format:(key,values)=>JSON.parse(document.getElementById("cms-components-ProblemNamingToolPage")?.textContent||'{}')[key].replace(/\{(\d+)\}/g,(_match,index)=>String(values[Number(index)]??''))});
+
+
+
 		const form = document.getElementById("problem-naming-form");
 		const empty = document.getElementById("naming-empty");
 		const output = document.getElementById("naming-result");
@@ -82,20 +90,21 @@ const description = isBrief
 			const visible = String(data.get("visible") || "").trim();
 			const tried = String(data.get("tried") || "").trim();
 			const decision = String(data.get("decision") || "").trim();
-			const chosenTitle = first ? first.title[lang] : (lang === "th" ? "ปัญหาหนึ่งเรื่องที่ยังต้องอ่านให้ชัด" : "One problem that still needs a clearer reading");
-			const possible = first ? first.possibleTensions[lang][0] : (lang === "th" ? "สิ่งที่เกิดขึ้นอาจไม่ได้ถูกสร้างตรงจุดที่เห็น" : "What is visible may not be where the problem is produced.");
-			const notProven = first ? first.notYetProven[lang][0] : (lang === "th" ? "ยังสรุปไม่ได้ว่าคนหรือทางแก้ที่ชัดที่สุดคือต้นเหตุ" : "It does not yet prove that the most visible person or fix is the cause.");
-			const question = first ? first.evidenceQuestions[lang][0] : (lang === "th" ? "เหตุการณ์จริงหนึ่งเรื่องจะช่วยแยกสิ่งที่เกิดจากสิ่งที่คาดได้อย่างไร" : "Which real case would help separate what happened from what is assumed?");
+			const chosenTitle = first ? first.title[lang] : (lang === "th" ? __cmsClient_components_ProblemNamingToolPage("message_24b2b2e9") : __cmsClient_components_ProblemNamingToolPage("message_fb556be2"));
+			const possible = first ? first.possibleTensions[lang][0] : (lang === "th" ? __cmsClient_components_ProblemNamingToolPage("message_c089deb4") : __cmsClient_components_ProblemNamingToolPage("message_499a3148"));
+			const notProven = first ? first.notYetProven[lang][0] : (lang === "th" ? __cmsClient_components_ProblemNamingToolPage("message_1f81f675") : __cmsClient_components_ProblemNamingToolPage("message_022c3fbd"));
+			const question = first ? first.evidenceQuestions[lang][0] : (lang === "th" ? __cmsClient_components_ProblemNamingToolPage("message_aea23c8c") : __cmsClient_components_ProblemNamingToolPage("message_1423ad93"));
 			const risk = first ? first.decisionAtRisk[lang] : decision;
 			get("result-heading").textContent = chosenTitle;
-			get("result-visible").textContent = visible + (tried ? ` ${lang === "th" ? "สิ่งที่เคยลอง:" : "Tried:"} ${tried}` : "");
+			get("result-visible").textContent = visible + (tried ? ` ${lang === "th" ? __cmsClient_components_ProblemNamingToolPage("message_f370fb04") : __cmsClient_components_ProblemNamingToolPage("message_07c8a62a")} ${tried}` : "");
 			get("result-possible").textContent = possible;
 			get("result-not-proven").textContent = notProven;
 			get("result-question").textContent = question;
 			get("result-decision").textContent = risk;
 			empty.hidden = true;
 			output.hidden = false;
-			output.scrollIntoView({ behavior: "smooth", block: "start" });
+			output.focus({ preventScroll: true });
+			output.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
 		});
 		document.getElementById("print-brief")?.addEventListener("click", () => window.print());
 		form?.addEventListener("reset", () => {
@@ -105,7 +114,7 @@ const description = isBrief
 			}, 0);
 		});
 	</script>
-</Base>
+<script is:inline type="application/json" id="cms-components-ProblemNamingToolPage" set:html={JSON.stringify(Object.fromEntries(["message_24b2b2e9","message_fb556be2","message_c089deb4","message_499a3148","message_1f81f675","message_022c3fbd","message_aea23c8c","message_1423ad93","message_f370fb04","message_07c8a62a"].map(key=>[key,__cms(key)]))).replace(/</g,'\\u003c')}/></Base>
 
 <style>
 	.naming-hero { border-bottom: 1px solid var(--line); background: var(--paper); }

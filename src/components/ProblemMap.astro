@@ -1,38 +1,41 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ProblemMap");
+
 const layers = [
 	{
 		id: "symptom",
-		label: "อาการ",
+		label: __cms("page_87ab455f"),
 		detail:
-			"สิ่งที่เห็นบนผิวหน้า เช่น ยอดไม่ขยับ งานช้า ทีมโยนกันไปมา หรือเจ้าของต้องลงมาแก้เอง",
-		example: "ทีมทำงานหนัก แต่ผลลัพธ์ไม่ขยับ",
+			__cms("page_b48260c8"),
+		example: __cms("page_8b3c0445"),
 	},
 	{
 		id: "process",
-		label: "กระบวนการ",
+		label: __cms("page_6ceae42e"),
 		detail:
-			"วิธีที่งานไหลผ่านทีมจริง ๆ ตั้งแต่รับโจทย์ ตัดสินใจ ส่งต่อ ตรวจงาน ไปจนถึงแก้ข้อผิดพลาด",
-		example: "มี tool เยอะ แต่ workflow ยังติด",
+			__cms("page_8748929f"),
+		example: __cms("page_ab9b958d"),
 	},
 	{
 		id: "structure",
-		label: "โครงสร้าง",
+		label: __cms("page_6d5d6e98"),
 		detail:
-			"บทบาท ความรับผิดชอบ และขอบเขตงานที่ทำให้ปัญหาบางอย่างเกิดซ้ำ แม้ทุกคนพยายามเต็มที่",
-		example: "คนเพิ่ม แต่เจ้าของยังแบกเหมือนเดิม",
+			__cms("page_4e095e8e"),
+		example: __cms("page_d9be0ecf"),
 	},
 	{
 		id: "authority",
-		label: "อำนาจตัดสินใจ",
+		label: __cms("page_edcf5d31"),
 		detail:
-			"ชั้นที่บอกว่าใครมีสิทธิ์ตัดสินใจ อะไรต้อง escalate และทำไมบางเรื่องถึงค้างอยู่ที่คนเดิมเสมอ",
-		example: "ไม่มีใครเห็นภาพรวมจนตัดสินใจแทนกันไม่ได้",
+			__cms("page_a0588d29"),
+		example: __cms("page_af60bdeb"),
 	},
 ];
 ---
 
 <div class="problem-map" data-problem-map>
-	<div class="problem-stack" role="tablist" aria-label="Problem map layers">
+	<div class="problem-stack" role="tablist" aria-label={__cms("aria_label_d0cb4463")}>
 		{layers.map((layer, index) => (
 			<button
 				class:list={["problem-layer", index === 0 ? "is-active" : ""]}
@@ -43,7 +46,7 @@ const layers = [
 				id={`problem-tab-${layer.id}`}
 				data-layer={layer.id}
 			>
-				<span class="layer-code">L{String(index + 1).padStart(2, "0")}</span>
+				<span class="layer-code">{__cms("span_72dfcfb0")}{String(index + 1).padStart(2, "0")}</span>
 				<span>{layer.label}</span>
 			</button>
 		))}
@@ -58,11 +61,11 @@ const layers = [
 				aria-labelledby={`problem-tab-${layer.id}`}
 				data-panel={layer.id}
 			>
-				<p class="panel-kicker">Problem layer</p>
+				<p class="panel-kicker">{__cms("p_5a5b53b3")}</p>
 				<h3>{layer.label}</h3>
 				<p>{layer.detail}</p>
 				<div class="panel-example">
-					<span>ตัวอย่างสัญญาณ</span>
+					<span>{__cms("span_486ecaab")}</span>
 					<strong>{layer.example}</strong>
 				</div>
 			</article>

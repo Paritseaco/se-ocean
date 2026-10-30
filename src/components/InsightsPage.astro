@@ -1,40 +1,45 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-InsightsPage");
+
+import {articleCatalog} from '../lib/article-catalog';
+import {articlePath} from '../lib/locale-paths';
 import Base from "../layouts/Base.astro";
 import { ArchiveList, PageHero } from "./primitives";
 import type { PracticeLang } from "../data/practices";
 import type { UnifiedArticle } from "../lib/articles";
 interface Props { lang?: PracticeLang; articles: UnifiedArticle[] }
-const { lang = "en", articles } = Astro.props; const th = lang === "th";
-const prefix = th ? "/th" : "";
+const { lang = "th", articles:editions } = Astro.props; const articles=articleCatalog(editions,lang); const th = lang === "th";
+const prefix = th ? '' : '/en';
 ---
-<Base lang={lang} title={th ? "บทความและมุมมอง" : "Insights"} description={th ? "บทวิเคราะห์ด้านระบบ การตัดสินใจ AI workflow search และ structural coherence" : "Analysis on decision systems, operating models, AI workflows, search, growth, and structural coherence."}>
+<Base lang={lang} title={th ? __cms("title_46437d97") : __cms("title_2a932f90")} description={th ? __cms("description_3e7bf967") : __cms("description_09999d0c")}>
 <PageHero
-	eyebrow={th ? "Insights" : "Insights"}
-	title={th ? "อ่านเพื่อเห็นระบบ ก่อนรีบสร้างคำตอบ" : "Read until the system becomes visible."}
-	lede={th ? "บทความของ SE Ocean มีไว้ตั้งชื่อแรงตึงที่มองเห็นยาก แยกอาการออกจากโครงสร้าง และทดสอบวิธีคิดกับสถานการณ์จริง" : "SE Ocean writing names hard-to-see structural tensions, separates symptoms from systems, and tests the method against real operating situations."}
-	kicker={th ? "คลังบทความด้าน decision judgment, systems, AI workflow, search และ structural coherence" : "Publication archive for decision judgment, systems, AI workflow, search, and structural coherence"}
+	eyebrow={th ? __cms("title_46437d97") : __cms("title_2a932f90")}
+	title={th ? __cms("title_1be24883") : __cms("title_03f810cd")}
+	lede={th ? __cms("lede_1e0403c5") : __cms("lede_043a6303")}
+	kicker={th ? __cms("kicker_5a313e56") : __cms("kicker_b9f4c9ea")}
 	tone="dark"
 	showField
 />
 <section class="articles section">
 	<div class="container articles-grid">
 		<aside class="archive-note">
-			<span>{th ? "Reading path" : "Reading path"}</span>
-			<strong>{th ? "ไม่ต้องเริ่มจากบทความล่าสุด เริ่มจาก tension ที่ใกล้กับการตัดสินใจของคุณ" : "Start from the tension closest to your decision, not necessarily from the latest post."}</strong>
-			<p>{th ? "ถ้ายังไม่รู้ว่าจะอ่านอะไร ให้เริ่มจาก problem patterns หรือ search ก่อน" : "If you do not know what to read, begin with problem patterns or search."}</p>
-			<a href={`${prefix}/search`}>{th ? "ค้นหา" : "Search"} →</a>
+			<span>{th ? __cms("copy_1f0fcc2a") : __cms("copy_5551811d")}</span>
+			<strong>{th ? __cms("copy_2bae41d6") : __cms("copy_55ac0c2f")}</strong>
+			<p>{th ? __cms("copy_c1fd470f") : __cms("copy_50179bb7")}</p>
+			<a href={__cms.format("link_ead8c9f3",[prefix])}>{th ? __cms("copy_869156cc") : __cms("copy_49c266ba")} →</a>
 		</aside>
 		{articles.length === 0 ? (
 			<div class="empty-state">
-				<h2>{th ? "บทความภาษาไทยกำลังจัดลำดับใหม่" : "English insights are in preparation."}</h2>
-				<p>{th ? "เมื่อบทความพร้อมเผยแพร่ หน้านี้จะแสดงเป็น archive ที่อ่านตามเรื่องและสถานะการตัดสินใจได้ ไม่ใช่เพียงรายการข่าวล่าสุด" : "Published English analysis will appear here as an archive organized around judgment, systems, and decision context."}</p>
+				<h2>{th ? __cms("copy_19120c48") : __cms("copy_c2eaaad3")}</h2>
+				<p>{th ? __cms("copy_06be44af") : __cms("copy_130d8063")}</p>
 			</div>
 		) : (
 			<ArchiveList
-				label={th ? "บทความ" : "Insights"}
+				label={th ? __cms("label_562a7016") : __cms("title_2a932f90")}
 				items={articles.map((article) => ({
-					href: `${prefix}/blog/${article.slug}`,
-					meta: article.kicker,
+					href: articlePath(article),
+					meta: `${article.language.toUpperCase()} · ${article.kicker}`,
 					title: article.title,
 					body: article.excerpt,
 				}))}

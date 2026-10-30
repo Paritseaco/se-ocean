@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-primitives-RelatedLinks");
+
 export interface RelatedLink {
 	href: string;
 	label: string;
@@ -15,7 +18,7 @@ interface Props {
 const { title, items, emptyLabel } = Astro.props;
 ---
 
-<nav class="related-links" aria-label={title ?? "Related links"}>
+<nav class="related-links" aria-label={title ?? __cms("aria_label_e15056d8")}>
 	{title && <h2>{title}</h2>}
 	{items.length > 0 ? (
 		<ul>

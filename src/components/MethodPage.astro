@@ -1,26 +1,29 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-MethodPage");
+
 import Base from "../layouts/Base.astro";
 import type { PracticeLang } from "../data/practices";
 import { PageHero } from "./primitives";
 import { blockByKey, getManagedPageCopy } from "../lib/managed-page-copy";
 interface Props { lang?: PracticeLang }
-const { lang = "en" } = Astro.props; const th = lang === "th"; const prefix = th ? "/th" : "";
+const { lang = "en" } = Astro.props; const th = lang === "th"; const prefix = th ? '' : '/en';
 const managed = await getManagedPageCopy("/method", lang); Astro.cache.set(managed.cacheHint);
 const managedHero = blockByKey(managed.entry, "hero"); const managedSteps = blockByKey(managed.entry, "steps");
-const steps = th ? [["วินิจฉัย", "แยกอาการออกจากระบบที่สร้างมัน"], ["ออกแบบ", "กำหนด state เป้าหมายและ trade-off"], ["วางสถาปัตยกรรม", "แปลงความเข้าใจเป็น workflow, rules, data และ requirements"], ["กำกับการสร้าง", "รักษา design integrity ระหว่าง specialist implementation"], ["ให้คำปรึกษา", "ทบทวนการตัดสินใจเมื่อระบบและบริบทเปลี่ยน"]] : [["Diagnose", "Separate the visible symptom from the system producing it."], ["Design", "Define the target state and make the trade-offs explicit."], ["Architect", "Translate understanding into workflows, rules, data, and requirements."], ["Steward", "Hold design integrity through specialist implementation."], ["Advise", "Review decisions as the system and its context evolve."]];
+const steps = th ? [[__cms("page_e49590fa"), __cms("page_aaf46259")], [__cms("page_36a2cce7"), __cms("page_6fa1e1ad")], [__cms("page_63d9e054"), __cms("page_2ceac034")], [__cms("page_15ecfc3e"), __cms("page_c62b8605")], [__cms("page_c3eac2a9"), __cms("page_c462917e")]] : [[__cms("text_64dd65ed"), __cms("page_1719ae05")], [__cms("text_0072e6b9"), __cms("page_0e1ca6af")], [__cms("text_861eea32"), __cms("page_529c234f")], [__cms("text_492a08e5"), __cms("page_12a93b39")], [__cms("text_9dbfd598"), __cms("page_eba18e8c")]];
 ---
-<Base lang={lang} title={th ? "วิธีทำงาน" : "Method"} description={th ? "วิธีที่ SE Ocean เปลี่ยนความคลุมเครือเป็นระบบที่นำไปใช้ได้" : "How SE Ocean turns ambiguity into an operable system."}>
+<Base lang={lang} title={th ? __cms("title_6f0f0bee") : __cms("title_52a0f9b6")} description={th ? __cms("description_393ab295") : __cms("description_885fca4c")}>
 	<PageHero
-	eyebrow={managedHero?.eyebrow || "Method"}
-	title={managedHero?.title || (th ? "ความเข้าใจยังไม่พอ จนกว่าระบบจะทำงานต่างไปจากเดิม" : "Understanding is not enough until the system works differently.")}
-	lede={managedHero?.body || (th ? "วิธีทำงานของ SE Ocean เชื่อมการอ่านบริบท การวิเคราะห์โครงสร้าง การออกแบบ และการกำกับ implementation ให้เป็นกระบวนการเดียวที่รับผิดชอบต่อการตัดสินใจ" : "SE Ocean connects contextual reading, structural analysis, design, and implementation stewardship as one accountable process.")}
-	kicker={managedHero?.principle || (th ? "วินิจฉัย -> ออกแบบ -> วางสถาปัตยกรรม -> กำกับการสร้าง -> ทบทวนการตัดสินใจ" : "Diagnose -> design -> architect -> steward -> advise")}
+	eyebrow={managedHero?.eyebrow || __cms("title_52a0f9b6")}
+	title={managedHero?.title || (th ? __cms("title_aaf2bcd4") : __cms("title_249575a2"))}
+	lede={managedHero?.body || (th ? __cms("lede_a17a9872") : __cms("lede_654f597f"))}
+	kicker={managedHero?.principle || (th ? __cms("kicker_072404b6") : __cms("text_3f7d90c3"))}
 	tone="dark"
 	showField
 />
 <section class="steps section"><div class="container"><ol>{(managedSteps?.items?.length ? managedSteps.items.map((item) => [item.title || "", item.body || ""]) : steps).map(([name, desc], i) => <li><span>0{i + 1}</span><h2>{name}</h2><p>{desc}</p></li>)}</ol></div></section>
-<section class="evidence section"><div class="container evidence-grid"><div><p class="eyebrow">{th ? "หลักฐานและการตีความ" : "Evidence and interpretation"}</p><h2>{th ? "ข้อเท็จจริง การตีความ และเลนส์เชิงสัญลักษณ์ต้องไม่ถูกปนกัน" : "Facts, interpretation, and symbolic lenses must not be collapsed into one claim."}</h2></div><div><p>{th ? "Operational findings มาจาก artefacts, interviews, workflow และพฤติกรรมที่สังเกตได้ Pattern analysis ใช้สร้างสมมติฐาน ส่วนโหราศาสตร์ใช้เฉพาะเมื่อผู้รับบริการเลือก และไม่ใช้แทนหลักฐานหรือกำหนดการตัดสินใจ" : "Operational findings come from artefacts, interviews, workflows, and observable behaviour. Pattern analysis forms hypotheses. Astrology is optional and never substitutes for evidence or client judgment."}</p><a href={`${prefix}/advisory/founder-pattern`}>{th ? "อ่านขอบเขต Founder Pattern Advisory" : "Read the Founder Pattern Advisory boundaries"} →</a></div></div></section>
-<section class="license section"><div class="container evidence-grid"><div><p class="eyebrow">Paritsea</p><h2>Dual-licensed intellectual foundation</h2></div><div><p>{th ? "Paritsea และ SE Ocean ก่อตั้งโดยปาริศ ฤทธิ์ชัย ทั้งคู่ Paritsea เป็นกรอบอิสระภายใต้ Dual Licensing และ SE Ocean เป็นผู้ได้รับสิทธิ์ Commercial Use เพื่อพัฒนา advisory, architecture และ implementation engagements" : "Paritsea and SE Ocean were both founded by Parit Ritchai. Paritsea remains an independent dual-licensed framework, and SE Ocean is an authorised commercial user for advisory, architecture, and implementation engagements."}</p><a href="https://paritsea.co" target="_blank" rel="noreferrer">paritsea.co →</a></div></div></section>
+<section class="evidence section"><div class="container evidence-grid"><div><p class="eyebrow">{th ? __cms("copy_218b4f8d") : __cms("copy_3394c641")}</p><h2>{th ? __cms("copy_2c531515") : __cms("copy_a7dcdb25")}</h2></div><div><p>{th ? __cms("copy_102e8bcd") : __cms("copy_e9f9b96c")}</p><a href={__cms.format("link_aa484df8",[prefix])}>{th ? __cms("copy_9de0c73e") : __cms("copy_a8b8a125")} →</a></div></div></section>
+<section class="license section"><div class="container evidence-grid"><div><p class="eyebrow">{__cms("p_292ddb54")}</p><h2>{__cms("h2_8feb5183")}</h2></div><div><p>{th ? __cms("copy_79c47514") : __cms("copy_46c9aea5")}</p><a href={__cms("href_ee66ceb5")} target="_blank" rel="noreferrer">{__cms("a_d989c909")}</a></div></div></section>
 </Base>
 <style>
 .steps ol { margin: 0; padding: 0; border-top: 1px solid var(--ink-2); list-style: none; }

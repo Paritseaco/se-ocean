@@ -1,0 +1,9 @@
+---
+import {cmsData,type WebsiteLibrary} from '../lib/website-content';
+interface Props{lang:'th'|'en'}
+const {lang}=Astro.props;
+const p=lang==='th'?'':'/en';
+const c=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default')[lang];
+---
+<section class="experience-section" id="ways-to-work"><div class="experience-wrap"><h2>{c.labels.formats}</h2><p>{c.serviceDesign.formatsIntro}</p><div class="work-formats">{c.formats.map(([title,body],i)=><article><h3>{title}</h3><p>{body}</p><a href={i===0?'#advisory':`${p}/start?entry=${c.serviceDesign.formatEntries[i]}`}>{i===0?c.serviceDesign.paths[0][1]:c.serviceDesign.formatCta} →</a></article>)}</div></div></section>
+<style>.work-formats{display:grid;gap:0;margin-top:1.5rem}.work-formats article{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(9rem,.6fr);gap:1.5rem;align-items:start;border-top:1px solid var(--line);padding:1.4rem 0}.work-formats h3{margin:0}.work-formats p{margin:0}.work-formats a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:.25em}@media(max-width:760px){.work-formats article{grid-template-columns:1fr;gap:.7rem;padding:1.2rem 0}}</style>

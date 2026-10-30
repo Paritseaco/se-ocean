@@ -1,0 +1,32 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-CompanyFAQ");
+
+import type { CompanyFAQContext } from '../data/company-faq';
+import PortableText from './SitePortableText.astro';
+import {siteSection,blockText,sectionGroups} from '../lib/site-sections';
+interface Props { lang?: 'th' | 'en'; context: CompanyFAQContext }
+const { lang = 'en', context } = Astro.props;
+const th = lang === 'th';
+const section = await siteSection(`faq-${context}-${lang}`);
+Astro.cache.set(false);
+const title=section.content.find(block=>block._type==='block'&&block.style==='h2');
+const introduction=section.content.slice(1,section.content.findIndex(block=>block._type==='block'&&block.style==='h3'));
+const questions=sectionGroups(section.content);
+const headingId = `questions-${context}`;
+---
+<section class="experience-section company-questions" data-faq-context={context} aria-labelledby={headingId}>
+  <div class="experience-wrap question-layout">
+    <div>
+      <p class="section-label">{th ? __cms("copy_5e4ac1e7") : __cms("copy_26261ca1")}</p>
+      <h2 id={headingId}>{title?blockText(title):section.title}</h2>
+      <PortableText value={introduction}/>
+    </div>
+    <div class="company-faq">
+      {questions.map(({ heading, blocks }) => <details>
+        <summary><span>{heading}</span><span class="faq-toggle" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><PortableText value={blocks}/></div>
+      </details>)}
+    </div>
+  </div>
+</section>

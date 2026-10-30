@@ -1,11 +1,14 @@
 ---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-StructuralDiagram");
+
 interface Props { lang?: "en" | "th" }
 const { lang = "en" } = Astro.props;
 const labels = lang === "th"
-	? ["อำนาจตัดสินใจ", "Workflow", "ระบบ", "เทคโนโลยี"]
-	: ["Decision authority", "Workflows", "Systems", "Technology"];
+	? [__cms("page_edcf5d31"), __cms("text_2e2d5c56"), __cms("page_e4eef67b"), __cms("page_6f63a844")]
+	: [__cms("page_41b16b7b"), __cms("text_e2073645"), __cms("text_d9148b16"), __cms("text_3169ce64")];
 ---
-<div class="system-diagram" aria-label={lang === "th" ? "แผนภาพโครงสร้างการตัดสินใจและระบบ" : "Decision and operating system diagram"}>
+<div class="system-diagram" aria-label={lang === "th" ? __cms("aria_label_c4a75651") : __cms("aria_label_cf93b8cf")}>
 	<div class="diagram-labels">{labels.map((label) => <span>{label}</span>)}</div>
 	<svg viewBox="0 0 560 310" role="img" aria-hidden="true">
 		<g fill="none" stroke="currentColor" stroke-width="1.25">

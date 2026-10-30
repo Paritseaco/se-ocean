@@ -1,0 +1,30 @@
+---
+import { cmsCopy } from "../lib/website-content";
+const __cms = cmsCopy("components-ResourcesPage");
+
+import Base from '../layouts/Base.astro';
+import CompanyEvidence from './CompanyEvidence.astro';
+import ResourceCapture from './ResourceCapture.astro';
+import CompanyCTA from './CompanyCTA.astro';
+import CompanyFAQ from './CompanyFAQ.astro';
+interface Props{lang?:'th'|'en'}
+const {lang='en'}=Astro.props;const th=lang==='th',p=th?'':'/en';
+const guide=th?[
+ [__cms("page_6b7dffcc"),__cms("page_f4d7ac1c")],
+ [__cms("page_a9497986"),__cms("page_ee2c9a7a")],
+ [__cms("page_499d9b89"),__cms("page_ae1c9fad")],
+ [__cms("page_76e3813b"),__cms("page_115cb1ae")],
+ [__cms("page_b2c3725a"),__cms("page_45b1abe4")]
+]:[
+ [__cms("page_42a2fdf8"),__cms("page_cc6f62e9")],
+ [__cms("page_86f57dd0"),__cms("page_9cacc5fd")],
+ [__cms("page_17d69afb"),__cms("page_93bbbc58")],
+ [__cms("page_9cd4829e"),__cms("page_e0ecf2c9")],
+ [__cms("page_cc8c63d5"),__cms("page_2d549569")]
+];
+---
+<Base hideContext lang={lang} title={th?__cms("title_35cdc771"):__cms("title_d8866093")} description={th?__cms("description_1dd52672"):__cms("description_e7014058")}>
+<div class="company-experience brand-v2"><header class="experience-page-head"><div class="experience-wrap page-head-grid"><div><p class="section-label">{__cms("p_35e51f8a")}</p><h1>{th?__cms("copy_bc3fc559"):__cms("copy_82c23bfb")}</h1></div><p class="hero-lede">{th?__cms("copy_fa848b2b"):__cms("copy_34fb0425")}</p></div></header>
+<section class="experience-section"><div class="experience-wrap"><ResourceCapture lang={lang}/></div></section>
+<section class="experience-section quiet-section"><div class="experience-wrap two-column"><div><p class="section-label">{__cms("p_02294964")}</p><h2>{th?__cms("copy_ebbc7aa7"):__cms("copy_30bbe541")}</h2><p>{th?__cms("copy_ece29373"):__cms("copy_e0728ae9")}</p><p class="caption">{th?__cms("copy_9e114fa7"):__cms("copy_9d78cda9")}</p></div><div class="guide-outline">{guide.map(([title,body],i)=><article><span>0{i+1}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div></div></section>
+<section class="experience-section"><div class="experience-wrap"><div class="section-intro"><h2>{th?__cms("copy_7b954943"):__cms("copy_e333c8de")}</h2></div><div class="resource-paths"><article><p class="section-label">{__cms("p_85c4a462")}</p><h3>{th?__cms("copy_54bcd005"):__cms("copy_d817d15e")}</h3><p>{th?__cms("copy_8dc4fb5c"):__cms("copy_d2236747")}</p><a class="experience-link" href={__cms.format("link_b98e0825",[p])}>{th?__cms("copy_bb5637d8"):__cms("copy_71b92821")} ↗</a></article><article><p class="section-label">{__cms("p_c40e46b7")}</p><h3>{th?__cms("copy_4989eaaa"):__cms("copy_ec3fc104")}</h3><p>{th?__cms("copy_88c1f137"):__cms("copy_5cd90b2b")}</p><a class="experience-link" href={__cms.format("link_db71aa92",[p])}>{th?__cms("copy_565b0357"):__cms("copy_a474dd42")} ↗</a></article></div></div></section><CompanyFAQ lang={lang} context="resources"/><CompanyCTA lang={lang}/></div><CompanyEvidence lang={lang} compact/></Base>

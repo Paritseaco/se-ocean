@@ -1,4 +1,7 @@
 ---
+import { cmsCopy } from "../../lib/website-content";
+const __cms = cmsCopy("components-primitives-ArchiveList");
+
 export interface ArchiveItem {
 	href: string;
 	title: string;
@@ -12,7 +15,7 @@ interface Props {
 	label?: string;
 }
 
-const { items, label = "Archive list" } = Astro.props;
+const { items, label = __cms("page_596cdd56") } = Astro.props;
 ---
 
 <nav class="archive-list" aria-label={label}>
