@@ -1,12 +1,14 @@
 ---
+import {EXCLUDED_MEASUREMENT_QUERY_KEYS} from '../lib/company-measurement';
 import {publicPath} from '../lib/journey-analytics';
 import {cmsData,type WebsiteLibrary} from '../lib/website-content';
 interface Props {lang:'th'|'en'}
 const {lang}=Astro.props;
 const data=cmsData<WebsiteLibrary['company-release']['default']>('company-release','default');
 const c=data[lang].privacy;
+const measurementDisabled=EXCLUDED_MEASUREMENT_QUERY_KEYS.some(k=>Astro.url.searchParams.has(k))||Astro.cookies.get('emdash-edit-mode')?.value==='true';
 ---
-<aside data-privacy-controls data-locale={lang} data-page-path={publicPath(Astro.url.pathname)||"/other"} aria-label={c.title}>
+<aside data-privacy-controls data-measurement-disabled={measurementDisabled?'true':undefined} data-locale={lang} data-page-path={publicPath(Astro.url.pathname)||"/other"} aria-label={c.title}>
 <div class="privacy-banner" data-privacy-banner hidden><strong>{c.title}</strong><p>{c.summary}</p><div class="privacy-actions"><button type="button" data-privacy-reject>{c.reject}</button><button type="button" data-privacy-open>{c.settings}</button><button type="button" data-privacy-accept>{c.accept}</button></div><a href={lang==='th'?'/privacy':'/en/privacy'}>{c.notice}</a></div>
 <button class="privacy-settings" type="button" data-privacy-open>{c.settings}</button>
 <dialog data-privacy-dialog aria-labelledby="privacy-title"><h2 id="privacy-title">{c.title}</h2><p>{c.summary}</p><label><input type="checkbox" data-privacy-analytics/>{c.analytics}</label><p>{c.marketing}</p><div class="privacy-actions"><button type="button" data-privacy-reject>{c.reject}</button><button type="button" data-privacy-save>{c.save}</button><button type="button" data-privacy-close>{c.close}</button></div></dialog>

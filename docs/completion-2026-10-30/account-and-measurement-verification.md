@@ -20,8 +20,8 @@ These were QA actions, not business results. Exclude them when interpreting the 
 
 ## Local contracts
 
-`node scripts/test-company-measurement.mjs`: 13 tests passed.
+`node scripts/test-company-measurement.mjs`: 15 tests passed, including saved-consent EmDash preview/editor suppression and server-side edit/referrer guards.
 
 `node scripts/test-owner-email.mjs`: local isolation, Thai content, project/resource notices, consent, deduplication, concurrent lease, retry, recovery and history boundary passed with an in-memory database and a fake email binding. No external email sent.
 
-GTM remains unused; Meta remains off. No tracking/account configuration was changed in this follow-up. Existing timezone, retention and custom dimensions are documented in the earlier verified measurement release.
+GTM remains unused; Meta remains off. No account configuration was changed in this follow-up. Browser/server measurement guards were strengthened to exclude EmDash preview/edit sessions; ordinary consented delivery remains covered by the original contracts. Existing timezone, retention and custom dimensions are documented in the earlier verified measurement release.

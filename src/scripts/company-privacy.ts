@@ -1,3 +1,4 @@
+import {EXCLUDED_MEASUREMENT_QUERY_KEYS} from '../lib/company-measurement';
 import campaigns from '../data/company-campaigns.json';
 /** One consent-gated event path: first-party aggregate events + verified GA4. */
 const root=document.querySelector<HTMLElement>('[data-privacy-controls]');
@@ -16,7 +17,7 @@ if(root){
  const startVendor=()=>{if(vendorRunning)return;vendorRunning=true;disable(false);command('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});command('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});command('set','ads_data_redaction',true);command('set','url_passthrough',false);command('js',new Date());command('config',measurementId,{send_page_view:false,cookie_expires:5184000,cookie_update:false,allow_google_signals:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false,linker:{domains:[],accept_incoming:false},page_location:location.origin+pagePath,page_referrer:safeReferrer(),page_title:'SE Ocean',...(campaign?{campaign_source:campaign.source,campaign_medium:campaign.medium,campaign_name:campaign.campaign}:{})});const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+measurementId;document.head.appendChild(script);};
  const key='seocean-privacy-v1', banner=root.querySelector<HTMLElement>('[data-privacy-banner]')!, dialog=root.querySelector<HTMLDialogElement>('dialog')!, checkbox=root.querySelector<HTMLInputElement>('[data-privacy-analytics]')!;
  const blocked=navigator.doNotTrack==='1'||Boolean((navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl);
- const production=location.protocol==='https:'&&location.hostname==='seocean.co.th'&&!/^\/(?:en\/)?(?:_emdash|admin|api)(?:\/|$)/.test(location.pathname)&&!['preview','measurement_test','no_tracking'].some(k=>new URLSearchParams(location.search).has(k));
+ const production=location.protocol==='https:'&&location.hostname==='seocean.co.th'&&!/^\/(?:en\/)?(?:_emdash|admin|api)(?:\/|$)/.test(location.pathname)&&root.dataset.measurementDisabled!=='true'&&!EXCLUDED_MEASUREMENT_QUERY_KEYS.some(k=>new URLSearchParams(location.search).has(k));
  type Consent={version:1;analytics:boolean;marketing:false;updatedAt:string};
  const read=():Consent|null=>{try{const c=JSON.parse(localStorage.getItem(key)||'null');return c?.version===1&&typeof c.analytics==='boolean'&&c.marketing===false?c:null;}catch{return null;}};
  let consent=read(),opener:HTMLElement|null=null,started=false;

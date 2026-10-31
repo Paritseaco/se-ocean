@@ -5,7 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "astro dev",
-		"build": "astro build && node scripts/minify-worker.mjs",
+		"build": "node scripts/cms/map-content-routes.mjs && astro build && node scripts/minify-worker.mjs",
 		"preview": "astro preview",
 		"test:smoke": "node scripts/smoke-test.mjs",
 		"deploy": "npm run build && wrangler deploy",

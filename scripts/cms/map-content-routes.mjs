@@ -8,6 +8,6 @@ function dependencies(file,seen=new Set()){
  for(const n of sf.statements)if((ts.isImportDeclaration(n)||ts.isExportDeclaration(n))&&n.moduleSpecifier&&ts.isStringLiteral(n.moduleSpecifier)&&n.moduleSpecifier.text.startsWith('.')&&!n.importClause?.isTypeOnly){const base=path.resolve(path.dirname(file),n.moduleSpecifier.text);const candidate=[base,base+'.ts',base+'.astro',path.join(base,'index.ts')].find(f=>existsSync(f)&&/\.(?:astro|ts)$/.test(f));if(candidate)for(const key of dependencies(candidate,new Set(seen)))keys.add(key);}
  cache.set(file,[...keys]);return keys;
 }
-const map={};for(const file of walk('src/pages').filter(f=>f.endsWith('.astro')&&!f.includes('/en/'))){const route='/'+path.relative('src/pages',file).replace(/(?:\/index|^index)?\.astro$/,'').replace(/\/$/,'');map[route||'/']=[...dependencies(path.resolve(file))].sort();}
+const map={};for(const file of walk('src/pages').filter(f=>f.endsWith('.astro'))){const route='/'+path.relative('src/pages',file).replace(/(?:\/index|^index)?\.astro$/,'').replace(/\/$/,'');map[route||'/']=[...dependencies(path.resolve(file))].sort();}
 for(const route of ['/llms.txt','/ai.txt','/sitemap.xml'])map[route]=[...dependencies(path.resolve(`src/pages/${route.slice(1)}.ts`))].sort();
 writeFileSync('src/lib/website-content-map.json',JSON.stringify(map,null,2)+'\n');console.log({mappedPagePatterns:Object.keys(map).length,homeSources:map['/'].length});

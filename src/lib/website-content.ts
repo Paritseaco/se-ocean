@@ -10,24 +10,30 @@ const contextKey = Symbol.for('seocean.website-content.context');
 const globals = globalThis as unknown as Record<symbol, AsyncLocalStorage<ContentContext>>;
 const context = globals[contextKey] ??= new AsyncLocalStorage<ContentContext>();
 
-export async function loadWebsiteContent(routePattern?:string,db?:D1DB): Promise<ContentContext> {
+export async function loadWebsiteContent(routePattern?:string,db?:D1DB,preferApi=false): Promise<ContentContext> {
  // These bilingual routes render the same components and CMS records.
  // Reuse the existing dependency map instead of querying the whole library for English.
  const contentRoute=routePattern&&['/en','/en/services','/en/start','/en/apply'].includes(routePattern)?routePattern.replace(/^\/en(?=\/|$)/,'')||'/':routePattern;
  const records = new Map<string, Record<string, unknown>>();
- let cursor: string | undefined;
  let cacheHint: CacheHint = {};
- do {
-  const required=routePattern&&!['/search','/en/search'].includes(routePattern)?(contentMap as Record<string,string[]>)[contentRoute!]:undefined;
-  const result = await getEmDashCollection('website_content', { status: 'published', limit: 200, ...(required?.length?{where:{slug:required}}:{}), ...(cursor ? { cursor } : {}) });
-  if (result.error) throw new Error('Website content could not be loaded from EmDash');
-  for (const entry of result.entries) {
-   const data = entry.data as { content?: Record<string, unknown> };
-   if (data.content && typeof data.content === 'object') records.set(entry.id, data.content);
-  }
-  cacheHint = result.cacheHint;
-  cursor = result.nextCursor;
- } while (cursor);
+ const required=contentRoute&&!['/search','/en/search'].includes(contentRoute)?(contentMap as Record<string,string[]>)[contentRoute]:undefined;
+ if(db&&!preferApi){
+  // EmDash keeps published materialised fields separate from pending revisions.
+  // Copy records contain plain bilingual JSON, so no image/byline hydration is needed.
+  const filter=required?.length?` AND slug IN (${required.map(()=>'?').join(',')})`:'';
+  const result=await db.prepare(`SELECT id,slug,content,updated_at FROM ec_website_content WHERE status='published' AND deleted_at IS NULL${filter}`).bind(...(required||[])).all<{id:string;slug:string;content:string;updated_at:string}>();
+  let newest:Date|undefined;
+  for(const row of result.results){if(records.has(row.slug))throw new Error('Ambiguous published website content slug');const value=JSON.parse(row.content);if(value&&typeof value==='object')records.set(row.slug,value);const modified=new Date(row.updated_at);if(!Number.isNaN(modified.getTime())&&(!newest||modified>newest))newest=modified;}
+  cacheHint={tags:['website_content',...result.results.map(row=>row.id)],...(newest?{lastModified:newest}:{})};
+ }else{
+  let cursor: string | undefined;
+  do{
+   const result=await getEmDashCollection('website_content',{status:'published',limit:200,...(required?.length?{where:{slug:required}}:{}),...(cursor?{cursor}:{})});
+   if(result.error)throw new Error('Website content could not be loaded from EmDash');
+   for(const entry of result.entries){const data=entry.data as {content?:Record<string,unknown>};if(data.content&&typeof data.content==='object')records.set(entry.id,data.content);}
+   cacheHint=result.cacheHint;cursor=result.nextCursor;
+  }while(cursor);
+ }
  if (!records.size) throw new Error('The website content migration has not been applied');
  // XML uses only published route metadata; it has no images or file widgets.
  if(['/sitemap.xml','/llms.txt','/ai.txt','/knowledge.json'].includes(routePattern||''))return {records,cacheHints:[cacheHint]};

@@ -1,3 +1,4 @@
+export const EXCLUDED_MEASUREMENT_QUERY_KEYS=['preview','_preview','_edit','measurement_test','no_tracking'] as const;
 export const COMPANY_EVENTS=new Set(['page_view','service_view','case_study_view','company_profile_download','contact_click','generate_lead']);
 const serviceIds=new Set(['strategy','new-work','operating-design','systems']);
 export function cleanCompanyEvent(value:unknown){
@@ -15,4 +16,9 @@ export function cleanCompanyEvent(value:unknown){
  if(['navigation','content'].includes(String(p.placement)))parameters.placement=String(p.placement);
  return {event:String(v.event),path:v.path,language:v.path==='/en'||v.path.startsWith('/en/')?'en':'th',parameters};
 }
-export function measurementRequestAllowed(request:Request){const u=new URL(request.url);return u.origin==='https://seocean.co.th'&&request.headers.get('origin')===u.origin&&request.headers.get('dnt')!=='1'&&request.headers.get('sec-gpc')!=='1'&&!['preview','measurement_test','no_tracking'].some(k=>u.searchParams.has(k));}
+export function measurementRequestAllowed(request:Request){
+ const u=new URL(request.url);const excluded=(url:URL)=>EXCLUDED_MEASUREMENT_QUERY_KEYS.some(k=>url.searchParams.has(k));
+ if(u.origin!=='https://seocean.co.th'||request.headers.get('origin')!==u.origin||request.headers.get('dnt')==='1'||request.headers.get('sec-gpc')==='1'||excluded(u)||/(?:^|;\s*)emdash-edit-mode=true(?:;|$)/.test(request.headers.get('cookie')||''))return false;
+ const ref=request.headers.get('referer');if(ref){try{const source=new URL(ref);if(source.origin!==u.origin||excluded(source))return false;}catch{return false;}}
+ return true;
+}

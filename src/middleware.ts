@@ -82,7 +82,7 @@ export const onRequest = defineMiddleware(async ({ request, redirect, locals, se
  }
  const contentRequest = ['GET','HEAD'].includes(request.method) && !path.startsWith('/_emdash') && !path.startsWith('/api/') && !path.startsWith('/content-view/') && !path.startsWith('/pages/') && !path.startsWith('/website_content/') && !path.startsWith('/_astro/') && path!=='/_image' && path!=='/robots.txt' && (!/\.(?:css|js|png|jpe?g|webp|svg|woff2?|pdf|docx|pptx|ico)$/.test(path)||routePattern==='/[...page]'||routePattern==='/404');
 	const response = contentRequest ? await (async () => {
-  const content = await loadWebsiteContent(routePattern,getD1(locals));
+  const content = await loadWebsiteContent(routePattern,getD1(locals),url.searchParams.has('_preview')||url.searchParams.has('_edit')||cookies.get('emdash-edit-mode')?.value==='true');
   for(const hint of content.cacheHints)cache?.set(hint);
   return runWithWebsiteContent(content, async () => {
    const rendered = await next();
