@@ -1,0 +1,73 @@
+{
+  "as_of": "2026-11-19",
+  "currency": "THB",
+  "interpretation": "Personal floor and no reserve are owner-confirmed. Fees, costs, hours and completed-sales counts are proposed tests. All amounts exclude tax. Zero incremental fixed cost assumes the first work uses already-available tools; confirm any genuinely payable costs before acceptance. No monthly income is assured.",
+  "income_basis": "Completed, accepted and paid work; gross prepayments for uncompleted work remain delivery obligations.",
+  "personal_income_floor": 10000,
+  "review_contribution_before_personal_income_and_tax": 5800,
+  "review_count_covering_floor_before_tax": 2,
+  "bridge_count_covering_floor_before_tax": 4,
+  "capacity_status": "Unknown until owner provides available hours per day and existing commitments.",
+  "scenarios": {
+    "zero_sales": {
+      "reviews_delivered": 0,
+      "bridge_deliverables_delivered": 0,
+      "earned_revenue_and_cash_receipts": 0,
+      "direct_cash_costs": 0,
+      "contribution_available_before_personal_income_and_tax": 0,
+      "minimum_founder_hours_including_proposed_non_delivery_hours": 16,
+      "capacity_verified": false,
+      "personal_income_shortfall_before_tax": 10000,
+      "cash_after_personal_floor_before_tax": -10000,
+      "new_external_cash_commitment_before_customer_prepayment": 0
+    },
+    "one_review": {
+      "reviews_delivered": 1,
+      "bridge_deliverables_delivered": 0,
+      "earned_revenue_and_cash_receipts": 6000,
+      "direct_cash_costs": 200,
+      "contribution_available_before_personal_income_and_tax": 5800,
+      "minimum_founder_hours_including_proposed_non_delivery_hours": 22,
+      "capacity_verified": false,
+      "personal_income_shortfall_before_tax": 4200,
+      "cash_after_personal_floor_before_tax": -4200,
+      "new_external_cash_commitment_before_customer_prepayment": 0
+    },
+    "two_reviews": {
+      "reviews_delivered": 2,
+      "bridge_deliverables_delivered": 0,
+      "earned_revenue_and_cash_receipts": 12000,
+      "direct_cash_costs": 400,
+      "contribution_available_before_personal_income_and_tax": 11600,
+      "minimum_founder_hours_including_proposed_non_delivery_hours": 28,
+      "capacity_verified": false,
+      "personal_income_shortfall_before_tax": 0,
+      "cash_after_personal_floor_before_tax": 1600,
+      "new_external_cash_commitment_before_customer_prepayment": 0
+    },
+    "mixed_bridge": {
+      "reviews_delivered": 1,
+      "bridge_deliverables_delivered": 2,
+      "earned_revenue_and_cash_receipts": 12000,
+      "direct_cash_costs": 320,
+      "contribution_available_before_personal_income_and_tax": 11680,
+      "minimum_founder_hours_including_proposed_non_delivery_hours": 30,
+      "capacity_verified": false,
+      "personal_income_shortfall_before_tax": 0,
+      "cash_after_personal_floor_before_tax": 1680,
+      "new_external_cash_commitment_before_customer_prepayment": 0
+    },
+    "bridge_only": {
+      "reviews_delivered": 0,
+      "bridge_deliverables_delivered": 4,
+      "earned_revenue_and_cash_receipts": 12000,
+      "direct_cash_costs": 240,
+      "contribution_available_before_personal_income_and_tax": 11760,
+      "minimum_founder_hours_including_proposed_non_delivery_hours": 32,
+      "capacity_verified": false,
+      "personal_income_shortfall_before_tax": 0,
+      "cash_after_personal_floor_before_tax": 1760,
+      "new_external_cash_commitment_before_customer_prepayment": 0
+    }
+  }
+}

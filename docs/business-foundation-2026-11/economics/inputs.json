@@ -1,0 +1,30 @@
+{
+  "as_of": "2026-11-19",
+  "currency": "THB",
+  "owner_confirmed": {
+    "minimum_monthly_personal_income": 10000,
+    "opening_business_reserve": 0,
+    "availability_days_per_week": 7,
+    "available_hours_per_day": null
+  },
+  "proposed_assumptions": {
+    "incremental_monthly_fixed_business_cash_cost": 0,
+    "monthly_sales_admin_learning_hours": 16,
+    "tax_or_withholding_reserve": null,
+    "review_fee": 6000,
+    "review_direct_cash_cost": 200,
+    "review_founder_delivery_hours": 6,
+    "bridge_deliverable_fee": 3000,
+    "bridge_deliverable_direct_cash_cost": 60,
+    "bridge_deliverable_founder_hours": 4,
+    "payment_before_start_fraction": 1,
+    "counts_for_each_scenario": {
+      "zero_sales": {"reviews_delivered": 0, "bridge_deliverables_delivered": 0},
+      "one_review": {"reviews_delivered": 1, "bridge_deliverables_delivered": 0},
+      "two_reviews": {"reviews_delivered": 2, "bridge_deliverables_delivered": 0},
+      "mixed_bridge": {"reviews_delivered": 1, "bridge_deliverables_delivered": 2},
+      "bridge_only": {"reviews_delivered": 0, "bridge_deliverables_delivered": 4}
+    }
+  },
+  "interpretation": "Personal floor and no reserve are owner-confirmed. Fees, costs, hours and completed-sales counts are proposed tests. All amounts exclude tax. Zero incremental fixed cost assumes the first work uses already-available tools; confirm any genuinely payable costs before acceptance. No monthly income is assured."
+}

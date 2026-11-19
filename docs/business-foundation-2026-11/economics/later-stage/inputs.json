@@ -1,0 +1,60 @@
+{
+  "model_version": "2026-11-19-v1",
+  "currency": "THB",
+  "tax_basis": "All fees and costs exclude VAT and tax; tax liabilities, withholding and registration status require owner/accountant inputs.",
+  "status": "Proposed assumptions for decision-making; no actual customer demand or financial records supplied.",
+  "monthly": {
+    "founder_available_hours": 160,
+    "sales_and_partnership_hours": 32,
+    "administration_hours": 16,
+    "learning_hours": 8,
+    "contingency_hours": 16,
+    "founder_compensation_requirement": 60000,
+    "fixed_cash_costs": 10000,
+    "maximum_active_pilots": 1,
+    "maximum_care_clients": 3,
+    "opening_cash": 0,
+    "contingency_cash": 10000,
+    "reserve_months_fixed_requirements": 3
+  },
+  "offers": {
+    "discovery": {
+      "fee": 24000,
+      "founder_delivery_hours": 12,
+      "direct_cash_cost": 1500,
+      "cash_terms": "100% before start; completed and earned within start month"
+    },
+    "pilot": {
+      "fee": 90000,
+      "founder_delivery_hours": 44,
+      "direct_cash_cost": 22000,
+      "cash_terms": "50% before start, 30% following agreed test milestone in month +1, 20% collected month +2; full fee earned on acceptance in month +1",
+      "delivery_month_weights": [0.5, 0.5],
+      "direct_cost_month_weights": [0.6, 0.4],
+      "collection_month_weights": [0.5, 0.3, 0.2]
+    },
+    "care": {
+      "fee": 18000,
+      "founder_delivery_hours": 8,
+      "direct_cash_cost": 1500,
+      "cash_terms": "Monthly prepaid; earned within paid month"
+    }
+  },
+  "scenarios": {
+    "low": {
+      "discovery_starts": [0,1,1,1,1,1,1,1,1,1,1,1],
+      "pilot_starts": [0,0,0,1,0,0,0,1,0,0,0,0],
+      "active_care_clients": [0,0,0,0,0,1,1,1,1,1,1,1]
+    },
+    "base": {
+      "discovery_starts": [1,1,1,1,1,1,1,1,1,1,1,1],
+      "pilot_starts": [0,0,1,0,1,0,1,0,1,0,1,0],
+      "active_care_clients": [0,0,0,0,1,1,1,1,2,2,2,2]
+    },
+    "high": {
+      "discovery_starts": [1,1,2,2,2,2,2,2,2,2,2,2],
+      "pilot_starts": [0,1,0,1,1,0,1,1,0,1,1,0],
+      "active_care_clients": [0,0,1,1,1,2,2,2,2,2,2,2]
+    }
+  }
+}
