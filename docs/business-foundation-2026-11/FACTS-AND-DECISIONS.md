@@ -40,3 +40,7 @@ D08 Review offer demand, collected cash, founder time and delivery outcomes ever
 This package supersedes the November 18 short operating and manufacturing-entry plans for business-planning decisions. Keep those older documents as historical drafts. This package remains a proposed model until the founder confirms individual decisions.
 
 Update F facts only from founder confirmation or verified evidence. Record the date, old value, new value, reason and affected documents. Keep D proposals distinct from confirmed decisions. Preserve an original customer quote only with context and permission. Recheck external prices and partner entry criteria immediately before quoting or applying; refresh the benchmark review every 90 days or when a material source changes.
+
+## Founder corrections — 22–24 November 2026
+
+SE Ocean is the single public brand. Paritsea has been consolidated into it; earlier separate-brand descriptions are superseded. Retain original authorship and historical project attribution. Workshops and speaking are core offers. Social content must provide usable tools, worked examples and practical next steps, not stand-alone aphorisms.
