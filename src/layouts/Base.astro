@@ -209,6 +209,7 @@ const contactAction=primaryActions[0];
 					<span></span><span></span><span></span><span class="sr-only">{isThai ? __cms("data_open_label_3f20d36e") : __cms("data_open_label_b40b3713")}</span>
 				</button>
 				<nav id="primary-nav" class="nav-links" data-nav-panel>
+					<a href={prefix+"/products/quotation"} title={isThai?"ระบบเสนอราคาให้ลูกค้าเลือกเอง":"Self-service quotations"}>SE Ocean Quotation</a>
 					<NativeMenuLinks items={primaryNav} pathname={pathname} variant="primary" />
 					<a href={languageSwitchHref} class="lang-switch" hreflang={isThai ? "en" : "th"}>{isThai ? __cms("copy_69374b09") : __cms("copy_6d420ffd")}</a>
 					{primaryActions.map(item=><a href={resolveWebsiteAsset(item.url)} target={item.target} rel={item.target==='_blank'?'noopener noreferrer':undefined} title={item.titleAttr} class="nav-cta" data-track-cta="nav-start">{item.label}</a>)}
@@ -259,7 +260,7 @@ const contactAction=primaryActions[0];
 			<div class="container footer-grid">
 				<div class="footer-brand">
 					<Logo variant="dark" markSize={26} />
-					<p>{companyDescription[isThai ? 'th' : 'en'].footer}</p>
+					<p>{companyDescription[isThai ? 'th' : 'en'].footer}</p><a href={prefix+'/products/quotation'}>SE Ocean Quotation</a>
 					{contactAction&&<a href={resolveWebsiteAsset(contactAction.url)} target={contactAction.target} rel={contactAction.target==='_blank'?'noopener noreferrer':undefined} title={contactAction.titleAttr} class="footer-apply">{contactAction.label}</a>}
 				</div>
 				{footerMenu?.items.map((group) => (

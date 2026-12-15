@@ -1,0 +1,317 @@
+---
+import Base from "../../layouts/Base.astro";
+import { common, topics, topicFor, features, packages, version, type Topic, type Language } from "../../lib/discovery/config";
+const {lang} = Astro.props as {lang: Language};
+const th = lang === "th";
+const i = th ? 0 : 1;
+const prefix = th ? "" : "/en";
+const slug = Astro.url.searchParams.get("service") ?? "";
+const topic = Object.hasOwn(topics, slug) ? slug as Topic : topicFor(slug);
+const title = th ? "สำรวจความต้องการ" : "Discover your requirements";
+const steps = th ? ["บริบทธุรกิจ", "ปัญหา", "เป้าหมาย", "ความต้องการเฉพาะบริการ", "ข้อจำกัด", "สรุปและตัดสินใจ"] : ["Business context", "Challenges", "Objectives", "Service requirements", "Constraints", "Review and decide"];
+const sample = Astro.url.searchParams.has("sample");
+const alternate = (th ? "/en" : "") + "/discovery?service=" + topic + (sample ? "&sample=1" : "");
+Astro.response.headers.set("X-Robots-Tag", "noindex");
+Astro.cache.set(false);
+---
+<Base lang={lang} hideContext title={title} robots="noindex,follow" languageAlternatePath={alternate}>
+  <div class="container discovery">
+    <h1>{title}</h1>
+    {sample && <p>{th ? "ตัวอย่างโครงเอกสาร · รอยืนยันข้อมูลจากทีม" : "Sample document layout · details pending team confirmation"}</p>}
+    <p>{th ? "คำตอบจะอยู่ในแท็บนี้จนกว่าจะปิดหรือโหลดหน้าใหม่ คุณพิมพ์เอกสารได้โดยไม่ต้องส่งข้อมูลติดต่อ" : "Answers stay in this tab until it closes or reloads. Print your brief without sharing contact details."}</p>
+    <noscript><p>{th ? "เปิด JavaScript เพื่อใช้แบบสำรวจ" : "Enable JavaScript to use the questionnaire."}</p></noscript>
+    <div id="discovery" hidden data-lang={lang} data-sample={sample ? "yes" : "no"}>
+      <label for="discovery-topic">{th ? "เลือกบริการ" : "Choose a service"}</label>
+      <select id="discovery-topic">{Object.entries(topics).map(([key, value]) => <option value={key} selected={key === topic}>{value.title[i]}</option>)}</select>
+      <p id="discovery-progress" aria-live="polite"></p>
+      <form id="discovery-form" method="post">
+        {steps.slice(0, 5).map((step, index) => <fieldset data-step hidden>
+          <legend tabindex="-1">{step}</legend>
+          {(index === 3 ? [] : common[index]).map((question, n) => <label>{question[i]}<textarea maxlength="600" name={`common-${index}-${n}`}></textarea></label>)}
+          {index === 3 && Object.entries(topics).map(([key, value]) => <div data-topic={key} hidden>
+            {value.questions.map((question, n) => <label>{question[i]}<textarea maxlength="600" name={`${key}-${n}`}></textarea></label>)}
+            {key === "ecommerce" && <fieldset><legend>{th ? "ความสามารถที่ต้องการ" : "Capabilities you need"}</legend>{features.map(feature => <label class="choice"><input type="checkbox" name="feature" value={feature.id}/>{feature.label[i]}</label>)}</fieldset>}
+            {key === "ecommerce" && <label data-conditional="payment-api" hidden>{th ? "ผู้ให้บริการชำระเงินที่ใช้อยู่และเงื่อนไขคืนเงิน" : "Current payment provider and refund requirements"}<textarea maxlength="600" name="ecommerce-payment"></textarea></label>}
+          </div>)}
+          <p>{th ? "เว้นว่างได้ หรือระบุว่ายังไม่แน่ใจ ต้องหารือกับทีม ต้องการคำแนะนำ หรือไม่เกี่ยวข้อง" : "Leave blank or enter unsure, discuss with the team, advice wanted or not applicable."}</p>
+        </fieldset>)}
+        <section data-step hidden>
+          <h2 tabindex="-1">{steps[5]}</h2>
+          <div id="discovery-edit">{steps.slice(0, 5).map((step, index) => <button type="button" data-edit={index}>{step}</button>)}</div>
+          <section id="discovery-packages" hidden>
+            <h3>{th ? "เลือกแพ็กเกจ" : "Select a package"}</h3>
+            <p id="discovery-match"></p>
+            <fieldset><legend>{th ? "แพ็กเกจอีคอมเมิร์ซ" : "E-commerce packages"}</legend>
+              {packages.map(pkg => <label class="choice"><input type="radio" name="package" value={pkg.id}/><span><strong>{pkg.name} · {pkg.total.toLocaleString("en")} THB</strong><br/>{pkg.scope[i]}</span></label>)}
+            </fieldset>
+          </section>
+          <article id="discovery-document">
+            <header><img width="144" src="/images/logo/se-ocean/seocean-logo-primary.svg" alt="SE Ocean"/><h2 id="document-title"></h2><p id="document-ref"></p></header>
+            <section id="document-brief"><div id="document-answers"></div>
+              <h3>{th ? "ประเด็นหารือกับทีม" : "Internal discussion"}</h3>
+              <p>{th ? "ยืนยันเป้าหมาย ขอบเขต งบประมาณ ผู้อนุมัติ และวันเริ่มงาน" : "Confirm objectives, scope, budget, decision owner and start date."}</p>
+            </section>
+            <div id="document-quote"></div>
+            <footer>
+              <p>{th ? "เอกสารนี้เป็นข้อมูลและใบเสนอราคาเบื้องต้นสำหรับการพิจารณาภายในองค์กร ไม่ถือเป็นสัญญาว่าจ้างหรือการยืนยันขอบเขตงานขั้นสุดท้าย" : "This indicative document is for internal consideration. It is neither an engagement contract nor final confirmation of scope."}</p>
+              <p>{th ? "บริษัท เอสอีโอเชี่ยน จำกัด" : "SE Ocean Co., Ltd."} · 0505567005691<br/>28/2 หมู่ 1 ตำบลริมเหนือ อำเภอแม่ริม จังหวัดเชียงใหม่<br/>seocean.co.th · hello@seocean.co.th · {version}</p>
+            </footer>
+          </article>
+          <button type="button" data-print="brief">{th ? "พิมพ์ / บันทึกบรีฟ PDF" : "Print / save brief as PDF"}</button>
+          <button type="button" data-print="quote" hidden>{th ? "พิมพ์ / บันทึกใบเสนอราคา PDF" : "Print / save quotation as PDF"}</button>
+          <button type="button" data-print="combined" hidden>{th ? "พิมพ์ / บันทึกเอกสารรวม PDF" : "Print / save combined PDF"}</button>
+
+          <a href={prefix + "/start"}>{th ? "คุยกับ SE Ocean" : "Talk to SE Ocean"}</a>
+        </section>
+        <div class="discovery-actions">
+          <button type="button" id="discovery-back">{th ? "ย้อนกลับ" : "Back"}</button>
+          <button type="button" id="discovery-next">{th ? "ถัดไป" : "Next"}</button>
+          <button type="button" id="discovery-clear">{th ? "ล้างคำตอบ" : "Clear answers"}</button>
+        </div>
+      </form>
+      <details id="discovery-share" hidden>
+        <summary>{th ? "ส่ง Requirement นี้ให้ SE Ocean" : "Share these requirements with SE Ocean"}</summary>
+        <p>{th ? "ข้อมูลนี้ใช้เพื่อคุยรายละเอียดและติดต่อกลับ ตรวจข้อมูลก่อนส่งและลบข้อมูลลับออก" : "We use this information to assess your project and reply. Review the text and remove confidential information before sending."}</p>
+        <form id="discovery-inquiry" method="post" action="/api/inquiries">
+          <label>{th ? "ชื่อ" : "Name"}<input required name="name" autocomplete="name" maxlength="160"/></label>
+          <label>{th ? "อีเมล" : "Email"}<input required type="email" name="email" autocomplete="email" maxlength="320"/></label>
+          <label>{th ? "ข้อความที่จะส่ง" : "Text to share"}<textarea required name="situation" maxlength="3000"></textarea></label>
+          <input hidden name="contact_website" tabindex="-1" autocomplete="off"/>
+          <button>{th ? "ส่งข้อมูลและขอให้ติดต่อกลับ" : "Send and request a reply"}</button>
+          <p role="status"></p>
+        </form>
+      </details>
+    </div>
+    <p><a href={prefix+"/products/quotation"}>{th?"อยากมีระบบเสนอราคาแบบนี้สำหรับธุรกิจ? รู้จัก SE Ocean Quotation":"Want this quotation experience for your business? Explore SE Ocean Quotation"} ↗</a></p>
+  </div>
+</Base>
+<script>
+  import {features, match, packages, paymentSchedule, pricingFor, topics, type Topic} from "../../lib/discovery/config";
+  const root = document.querySelector<HTMLElement>("#discovery")!;
+  const form = root.querySelector<HTMLFormElement>("form")!;
+  const select = root.querySelector("select") as unknown as HTMLSelectElement;
+  const steps = [...form.querySelectorAll<HTMLElement>("[data-step]")];
+  const th = root.dataset.lang === "th";
+  const locale = th ? 0 : 1;
+  const t = (a: string, b: string) => th ? a : b;
+  const ref = crypto.randomUUID().slice(0, 8).toUpperCase();
+  const buttons = [...form.querySelectorAll<HTMLButtonElement>("[data-print]")];
+  const back = form.querySelector<HTMLButtonElement>("#discovery-back")!;
+  const next = form.querySelector<HTMLButtonElement>("#discovery-next")!;
+  const share = root.querySelector<HTMLDetailsElement>("#discovery-share")!;
+  const inquiry = share.querySelector<HTMLFormElement>("form")!;
+  const interestByTopic: Record<Topic, string> = {
+    ecommerce: "systems", automation: "ai-workflow-architecture", systems: "systems",
+    governance: "decision-bottleneck-review", transformation: "operating-design",
+    intervention: "structural-crisis-chaos-room", search: "search-discovery-systems",
+  };
+  let step = 0;
+  let started = false;
+  let completed = false;
+  function track(event: string, parameters: Record<string, string> = {}) {
+    if (root.dataset.sample === "yes") return;
+    document.dispatchEvent(new CustomEvent("se-ocean:discovery", {
+      detail: {event, parameters: {service_id: select.value, ...parameters}},
+    }));
+  }
+
+  function render(focus = false) {
+    const topic = select.value as Topic;
+    for (const panel of form.querySelectorAll<HTMLElement>("[data-topic]")) {
+      panel.hidden = panel.dataset.topic !== topic;
+    }
+    const paymentQuestion = form.querySelector<HTMLElement>("[data-conditional]")!;
+    const paymentSelected = form.querySelector<HTMLInputElement>('[value="payment-api"]')!.checked;
+    paymentQuestion.hidden = !paymentSelected;
+    paymentQuestion.querySelector("textarea")!.disabled = !paymentSelected;
+    steps.forEach((panel, index) => panel.hidden = index !== step);
+    root.querySelector("#discovery-progress")!.textContent = t("ขั้นตอน", "Step") + ` ${step + 1} / ${steps.length}`;
+    back.hidden = step === 0;
+    next.hidden = step === steps.length - 1;
+    share.hidden = !next.hidden || root.dataset.sample === "yes";
+    if (next.hidden) review(topic);
+    if (focus) steps[step].querySelector<HTMLElement>("legend, h2")?.focus();
+  }
+
+  function review(topic: Topic) {
+    const data = new FormData(form);
+    const result = match(data.getAll("feature").map(String));
+    const pricing = pricingFor(topic);
+    const ecommerce = pricing.mode === "fixed-package";
+    const packagePanel = root.querySelector<HTMLElement>("#discovery-packages")!;
+    packagePanel.hidden = !ecommerce;
+    const recommendation = ecommerce
+      ? (packages[result.level]?.name ?? t("ประเมินขอบเขตเพิ่มเติม", "Custom scope review"))
+      : t("หารือขอบเขตและลำดับงานกับ SE Ocean", "Discuss scope and priorities with SE Ocean");
+    const reasons = ecommerce ? result.selected.map(feature => feature.label[locale]).join(", ") : "";
+    const advice = t("คำแนะนำเบื้องต้น", "Initial recommendation") + " — " + recommendation + (reasons ? " — " + reasons : "");
+    root.querySelector("#discovery-match")!.textContent = advice;
+    root.querySelector("#document-title")!.textContent = topics[topic].title[locale];
+    root.querySelector("#document-ref")!.textContent = "Draft " + ref + " · " + new Date().toLocaleDateString(th ? "th-TH" : "en-GB");
+    const answers = root.querySelector<HTMLElement>("#document-answers")!;
+    answers.replaceChildren();
+    const add = (target: HTMLElement, title: string, body: string) => {
+      const heading = document.createElement("h3");
+      const paragraph = document.createElement("p");
+      heading.textContent = title;
+      paragraph.textContent = body;
+      target.appendChild(heading);
+      target.appendChild(paragraph);
+    };
+    add(answers, t("สรุป", "Summary"), advice + (topic === "search" ? t(" การสำรวจนี้ไม่ได้ตรวจเว็บไซต์จริง", " This checklist does not audit the live website.") : ""));
+    for (const field of form.querySelectorAll<HTMLTextAreaElement>("textarea")) {
+      const group = field.closest<HTMLElement>("[data-topic]");
+      if (field.disabled || (group && group.dataset.topic !== topic)) continue;
+      add(answers, field.labels?.[0]?.textContent?.trim() ?? "", field.value.trim() || t("รอยืนยัน", "To confirm"));
+    }
+    const selected = ecommerce ? packages.find(pkg => pkg.id === data.get("package")) : undefined;
+    const quote = root.querySelector<HTMLElement>("#document-quote")!;
+    quote.replaceChildren();
+    buttons.forEach(button => button.hidden = button.dataset.print !== "brief" && !selected);
+    const money = (amount: number) => amount.toLocaleString("en") + " THB";
+    if (!selected) {
+      let summary = t("ประเมินราคาตามขอบเขตงาน", "Pricing depends on agreed scope.");
+      if (pricing.mode === "starting-from") summary = t("เริ่มต้นที่ ", "Starting from ") + money(pricing.minimum);
+      if (pricing.mode === "estimated-range") summary = money(pricing.minimum) + " – " + money(pricing.maximum);
+      if (ecommerce) summary = t("เลือกแพ็กเกจเพื่อดูราคาและยอดแบ่งชำระ", "Select a package to see the price and payment milestones.");
+      add(quote, t("ราคา", "Pricing"), summary);
+      return;
+    }
+    if (pricing.mode !== "fixed-package") return;
+    const schedule = paymentSchedule(selected.total, pricing.depositPercent);
+    const payment = money(selected.total) + " · " + t("มัดจำก่อนเริ่ม", "Deposit before work") + " " + money(schedule.deposit) + " · " + t("หลังส่งมอบ", "On delivery") + " " + money(schedule.final);
+    add(quote, selected.name, selected.scope[locale]);
+    add(quote, t("ราคาและการชำระเงิน", "Price and payment"), payment + " · " + t("ไม่รวม VAT หากมีหน้าที่เรียกเก็บ", "Excludes VAT where applicable"));
+    add(quote, t("การแก้ไขและรับประกันบั๊ก", "Revisions and bug warranty"), `${selected.revisions} ${t("รอบ", "rounds")} · ${selected.warranty} ${t("วัน", "days")}`);
+    add(quote, t("อายุราคา", "Quote validity"), t("ราคา ณ วันที่จัดทำ โปรดยืนยันราคาและขอบเขตก่อนเริ่มงาน", "Pricing as of the generation date. Confirm current pricing and scope before commissioning."));
+    const missing = features.filter(feature => result.selected.includes(feature) && feature.level > packages.indexOf(selected));
+    if (missing.length) add(quote, t("ต้องประเมินเพิ่ม", "Requires additional scoping"), missing.map(feature => feature.label[locale]).join(", "));
+    add(quote, t("สิ่งที่ไม่รวม", "Exclusions"), t("ลงข้อมูลและผลิตเนื้อหาสินค้า ค่าบริการภายนอก ERP สมาชิกซับซ้อน ระบบขนส่งอัตโนมัติ งานนอกขอบเขต และดูแลต่อเนื่อง", "Product data entry and content production, third-party fees, ERP, complex membership, automated shipping, out-of-scope work and ongoing maintenance."));
+  }
+
+  back.onclick = () => { step--; render(true); };
+  next.onclick = () => {
+    if (!started) track("discovery_started");
+    started = true;
+    track("discovery_step_completed", {step_id: String(step + 1)});
+    step++;
+    if (step === steps.length - 1 && !completed) {
+      track("discovery_completed");
+      completed = true;
+    }
+    render(true);
+  };
+  form.onsubmit = event => event.preventDefault();
+  form.onchange = event => {
+    const target = event.target as HTMLInputElement;
+    if (target.name === "package") track("quotation_package_selected", {package_id: target.value});
+    render();
+  };
+  select.onchange = () => { step = 0; render(true); };
+  form.querySelector<HTMLButtonElement>("#discovery-clear")!.onclick = () => {
+    if (!window.confirm(t("ล้างคำตอบทั้งหมดในแท็บนี้?", "Clear all answers in this tab?"))) return;
+    form.reset();
+    inquiry.reset();
+    inquiry.querySelector<HTMLButtonElement>("button")!.disabled = false;
+    inquiry.querySelector("[role=status]")!.textContent = "";
+    share.open = false;
+    step = 0;
+    render(true);
+  };
+  form.querySelectorAll<HTMLButtonElement>("[data-edit]").forEach(button => {
+    button.onclick = () => { step = Number(button.dataset.edit); render(true); };
+  });
+  buttons.forEach(button => {
+    button.onclick = () => {
+      document.body.dataset.discoveryPrint = button.dataset.print;
+      track("discovery_print_requested", {document_type: button.dataset.print ?? "brief"});
+      window.print();
+    };
+  });
+  window.addEventListener("afterprint", () => delete document.body.dataset.discoveryPrint);
+  const message = inquiry.querySelector<HTMLTextAreaElement>("textarea")!;
+  share.addEventListener("toggle", () => {
+    if (!share.open || message.value) return;
+    track("discovery_inquiry_started");
+    const fields = [...form.querySelectorAll<HTMLTextAreaElement>("textarea")]
+      .filter(field => !field.disabled && field.value.trim() && !field.closest("[data-topic][hidden]"));
+    message.value = [topics[select.value as Topic].title[locale], ...fields.map(field =>
+      field.labels?.[0]?.textContent?.trim() + ": " + field.value.trim()
+    )].join("\n").slice(0, 3000);
+  });
+  let previous: {body: string; key: string} | undefined;
+  inquiry.addEventListener("submit", async event => {
+    event.preventDefault();
+    const submit = inquiry.querySelector<HTMLButtonElement>("button")!;
+    const status = inquiry.querySelector<HTMLElement>("[role=status]")!;
+    if (submit.disabled) return;
+    submit.disabled = true;
+    try {
+      const body = JSON.stringify({
+        ...Object.fromEntries(new FormData(inquiry)),
+        language: root.dataset.lang,
+        source_path: location.pathname,
+        interest: interestByTopic[select.value as Topic],
+      });
+      if (previous?.body !== body) previous = {body, key: crypto.randomUUID()};
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Idempotency-Key": previous.key},
+        body,
+      });
+      const result = await response.json() as {ref?: unknown} | null;
+      if (!response.ok || typeof result?.ref !== "string") throw new Error("Inquiry failed");
+      document.dispatchEvent(new CustomEvent("se-ocean:contact-submit", {detail:{eventId:previous.key,leadType:"inquiry"}}));
+      status.textContent = t("ส่งแล้ว เลขอ้างอิง ", "Sent. Reference ") + result.ref;
+    } catch {
+      status.textContent = t("ยังยืนยันการส่งไม่ได้ กรุณาลองอีกครั้ง", "Could not confirm delivery. Please try again.");
+      submit.disabled = false;
+    }
+  });
+  root.hidden = false;
+  window.addEventListener("load", () => track("discovery_viewed"), {once:true});
+  if (root.dataset.sample === "yes") step = steps.length - 1;
+  render();
+</script>
+<style is:global>
+.discovery{--color-bg:var(--paper);--color-bg-warm:var(--paper-2);--color-bg-subtle:var(--paper-2);--color-text:var(--ink-1);--color-text-secondary:var(--ink-2);--color-border:var(--line);--color-border-subtle:var(--line-soft);--color-accent:var(--ocean-700);--color-accent-hover:var(--ocean-950);--color-on-accent:var(--paper-pure);--font-sans:var(--font-body);}
+  body #main-content .discovery { width: min(920px, calc(100% - 96px)); max-width: none; margin-inline: auto; padding-block: clamp(36px, 6vw, 76px); }
+  body #main-content .discovery h1 { font-size: clamp(34px, 4vw, 52px); line-height: 1.3; margin: 0 0 16px; }
+  body #main-content .discovery > p { max-width: 70ch; color: var(--color-text-secondary); line-height: 1.85; margin-bottom: 30px; }
+  body #main-content .discovery #discovery { background: var(--color-bg-warm); border: 1px solid var(--color-border-subtle); border-radius: 16px; padding: clamp(20px, 4vw, 40px); }
+  body #main-content .discovery #discovery-topic { margin: 8px 0 20px; }
+  body #main-content .discovery #discovery-progress { color: var(--color-accent); font-size: 14px; font-weight: 600; letter-spacing: .03em; }
+  .discovery [hidden] { display: none !important; }
+  body #main-content .discovery fieldset { min-width: 0; padding: clamp(16px, 3vw, 28px); margin-block: 20px; border: 1px solid var(--color-border); border-radius: 10px; }
+  body #main-content .discovery legend { padding-inline: 8px; font-size: clamp(20px, 2.5vw, 26px); }
+  body #main-content .discovery label { display: block; margin-block: 18px; line-height: 1.6; }
+  body #main-content .discovery textarea, body #main-content .discovery select, body #main-content .discovery input:not([type=checkbox]):not([type=radio]) { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-bg); color: var(--color-text); font: inherit; }
+  body #main-content .discovery textarea { display: block; min-height: 96px; margin-top: 8px; resize: vertical; }
+  .discovery .choice { display: flex; align-items: center; gap: .75rem; min-height: 44px; }
+  body #main-content .discovery button { min-height: 44px; margin: 4px; padding: 9px 17px; border: 1px solid var(--color-border); border-radius: 7px; background: var(--color-bg); color: var(--color-text); font: inherit; cursor: pointer; }
+  body #main-content .discovery #discovery-next, body #main-content .discovery [data-print] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); }
+  body #main-content .discovery .discovery-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  body #main-content .discovery #discovery-share { margin-top: 28px; border-top: 1px solid var(--color-border); padding-top: 20px; }
+  body #main-content .discovery #discovery-document { margin-block: 24px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 10px; }
+  #discovery-document { padding: 1rem; overflow-wrap: anywhere; }
+  #document-answers p { white-space: pre-wrap; }
+  @media (max-width: 700px) { body #main-content .discovery { width: calc(100% - 40px); } body #main-content .discovery #discovery { padding: 18px; } body #main-content .discovery fieldset { padding: 14px; } }
+  @page {
+    size: A4;
+    margin: 16mm;
+    @bottom-center {
+      content: "SE Ocean · " counter(page) " / " counter(pages);
+      font-size: 9pt;
+    }
+  }
+  @media print {
+    body[data-discovery-print] * { visibility: hidden !important; }
+    body[data-discovery-print] #discovery-document,
+    body[data-discovery-print] #discovery-document * { visibility: visible !important; }
+    body[data-discovery-print] *:not(#discovery-document):not(#discovery-document *):not(:has(#discovery-document)) { display: none !important; }
+    body[data-discovery-print="quote"] #document-brief,
+    body[data-discovery-print="brief"] #document-quote { display: none !important; }
+    #discovery-document { color: #12313a; background: white; }
+    #discovery-document h3 { break-after: avoid; }
+  }
+</style>

@@ -18,6 +18,7 @@ const isLocal = (url: string) => ['localhost', '127.0.0.1', '[::1]'].includes(ne
 const base64 = (value: string) => btoa(String.fromCharCode(...new TextEncoder().encode(value)));
 
 export function ownerEmailContent(row: Submission) {
+  if(row.contact_type==='quotation_waitlist')return {subject:'[SE Ocean Quotation] ขอรับ Invite code',text:`Email: ${row.email}\nLanguage: ${row.language}\nReceived: ${row.created_at}\nReference: ${row.ref}\nReview this request and send an invitation manually. This is not a newsletter subscription.`,replyTo:validEmail(row.email)?row.email:undefined};
   const resource = row.contact_type === 'resource';
   const subject = resource ? '[SE Ocean] มีผู้ขอคู่มือใหม่' : '[SE Ocean] มีผู้ติดต่อเรื่องธุรกิจ';
   const fields: [string, string | null][] = [
@@ -70,23 +71,29 @@ async function deliver(db: D1DB, env: Env, ref: string) {
     RETURNING attempts`).bind(lease, ref, MAX_ATTEMPTS, now, now).first<{ attempts: number }>();
   if (!claim) return;
   try {
-    const row = await db.prepare('SELECT * FROM engagement_inquiries WHERE ref=?').bind(ref).first<Submission>();
+    const row = await db.prepare(ref.startsWith('quotation_')?"SELECT *, 'quotation_waitlist' AS contact_type FROM quotation_waitlist WHERE ref=?":'SELECT * FROM engagement_inquiries WHERE ref=?').bind(ref).first<Submission>();
     if (!row) throw new Error('submission_not_found');
     const { EmailMessage } = await import('cloudflare:email');
     await binding.send(new EmailMessage(from, to, ownerEmailMime(row, from, to)));
     await db.prepare("UPDATE owner_email_notifications SET status='sent', sent_at=?, locked_until=NULL, last_error=NULL WHERE ref=?")
       .bind(new Date().toISOString(), ref).run();
+    if(ref.startsWith('quotation_'))await db.prepare("UPDATE quotation_waitlist SET notification_status='sent',notification_error=NULL WHERE ref=?").bind(ref).run();
   } catch (error) {
     const delay = Math.min(60, 5 * 2 ** (claim.attempts - 1)) * 60_000;
     const next = new Date(Date.now() + delay).toISOString();
     const message = error instanceof Error ? error.message.slice(0, 300) : 'email_send_failed';
     await db.prepare('UPDATE owner_email_notifications SET status=?, next_attempt_at=?, locked_until=NULL, last_error=? WHERE ref=?')
       .bind(claim.attempts >= MAX_ATTEMPTS ? 'failed' : 'pending', next, message, ref).run();
+    if(ref.startsWith('quotation_'))await db.prepare('UPDATE quotation_waitlist SET notification_status=?,notification_error=? WHERE ref=?').bind(claim.attempts>=MAX_ATTEMPTS?'failed':'pending',message,ref).run();
     console.error('Owner email notification failed', { ref, attempt: claim.attempts });
   }
 }
 
 export async function notifyOwner(db: D1DB, env: Env, ref: string, requestUrl: string, context?: { waitUntil(work: Promise<unknown>): void }) {
+  if(ref.startsWith('quotation_')&&env.INQUIRY_NOTIFICATION_MODE==='mock'){
+    await db.prepare("UPDATE owner_email_notifications SET status='mocked' WHERE ref=?").bind(ref).run();
+    await db.prepare("UPDATE quotation_waitlist SET notification_status='mocked' WHERE ref=?").bind(ref).run();return;
+  }
   // Local tests never enqueue work that could later reach a real inbox.
   if (isLocal(requestUrl)) return;
   await db.prepare(OWNER_EMAIL_TABLE_SQL).run();

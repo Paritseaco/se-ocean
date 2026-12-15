@@ -12,6 +12,7 @@ export async function publicSitemap(db:Pick<D1Database,'prepare'>):Promise<Respo
  for(const a of articles.results)urls.set(articlePath(a),a.updated_at.slice(0,10));
  for(const p of pages.results)urls.set(localizedPath(p.language,p.route_path||'/'+p.slug),undefined);
  for(const c of cases.results)urls.set(c.canonical_path||localizedPath(c.language,'/case-studies/'+c.slug),undefined);
+ for(const prefix of ['', '/en']) urls.set(prefix+'/products/quotation',undefined);
  const xml=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const entries=[...urls].filter(([p])=>typeof p==='string'&&p.startsWith('/')&&!p.startsWith('//'));
  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map(([p,d])=>`<url><loc>${xml(new URL(p,'https://seocean.co.th').href)}</loc>${d?`<lastmod>${xml(d)}</lastmod>`:''}</url>`).join('\n')}\n</urlset>`,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}});

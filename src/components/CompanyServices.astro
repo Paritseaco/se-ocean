@@ -1,4 +1,5 @@
 ---
+import QuotationProductEntry from "./QuotationProductEntry.astro";
 import { cmsCopy } from "../lib/website-content";
 const __cms = cmsCopy("components-CompanyServices");
 
@@ -37,6 +38,6 @@ const {lang='en'}=Astro.props;const th=lang==='th',p=th?'':'/en',c=depth[lang];
 })();
 </script>
 
-</Base>
+<QuotationProductEntry locale={lang}/></Base>
 
 <style is:global>body.body-shell .company-experience .artifact-flow>span{display:grid;grid-template-columns:minmax(0,1fr) 1.5em;min-width:0} .company-experience .artifact-flow b{display:inline-flex;align-self:center;align-items:center;justify-content:center;width:1em;height:1em;line-height:1;flex:none}.company-experience .capability-diagram ol{padding-inline:0;list-style:none}</style>
